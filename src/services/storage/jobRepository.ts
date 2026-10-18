@@ -7,12 +7,12 @@ import { DEMO_SOURCES } from '../../data/mockSources'
 import { DEMO_SCANS } from '../../data/mockScans'
 
 const STORAGE_KEYS = {
-  JOBS: 'jobradar_listings_v1',
-  SAVED_JOB_IDS: 'jobradar_saved_ids_v1',
-  APPLICATIONS: 'jobradar_applications_v1',
-  SOURCES: 'jobradar_sources_v1',
-  SCANS: 'jobradar_scans_v1',
-  PREFERENCES: 'jobradar_user_preferences_v1',
+  JOBS: 'jobradar_listings_v2',
+  SAVED_JOB_IDS: 'jobradar_saved_ids_v2',
+  APPLICATIONS: 'jobradar_applications_v2',
+  SOURCES: 'jobradar_sources_v2',
+  SCANS: 'jobradar_scans_v2',
+  PREFERENCES: 'jobradar_user_preferences_v2',
 } as const
 
 export interface IJobRepository {
@@ -68,9 +68,9 @@ export class LocalJobRepository implements IJobRepository {
       localStorage.setItem(STORAGE_KEYS.PREFERENCES, JSON.stringify(defaultPrefs))
     }
     
-    // Seed at least 2 saved jobs and 2 tracked applications if empty for clear UI evaluation
+    // Seed verified jobs in saved and application tracker
     if (!localStorage.getItem(STORAGE_KEYS.SAVED_JOB_IDS)) {
-      const initialSaved = ['job-in-01', 'job-rw-01']
+      const initialSaved = ['job-canonical-01', 'job-gitlab-01']
       localStorage.setItem(STORAGE_KEYS.SAVED_JOB_IDS, JSON.stringify(initialSaved))
     }
 
@@ -78,24 +78,24 @@ export class LocalJobRepository implements IJobRepository {
       const initialApps: JobApplication[] = [
         {
           id: 'app-seed-01',
-          jobId: 'job-in-01',
+          jobId: 'job-canonical-01',
           job: DEMO_JOBS[0],
           stage: 'applied',
           savedAt: new Date(Date.now() - 3 * 86400000).toISOString(),
           appliedAt: new Date(Date.now() - 2 * 86400000).toISOString(),
-          notes: 'Applied via official Google Careers portal. Referenced 2026 batch eligibility.',
+          notes: 'Applied via Canonical official Greenhouse board. Verified 2026 graduate opening.',
           nextFollowUpDate: new Date(Date.now() + 5 * 86400000).toISOString().split('T')[0],
           updatedAt: new Date().toISOString(),
         },
         {
           id: 'app-seed-02',
-          jobId: 'job-rw-01',
+          jobId: 'job-gitlab-01',
           job: DEMO_JOBS[1],
           stage: 'interviewing',
           savedAt: new Date(Date.now() - 7 * 86400000).toISOString(),
           appliedAt: new Date(Date.now() - 5 * 86400000).toISOString(),
           interviewDates: [new Date(Date.now() + 2 * 86400000).toISOString()],
-          notes: 'Technical screen scheduled. Remote worldwide role.',
+          notes: 'Technical screen scheduled. Verified active GitLab India backend opening.',
           nextFollowUpDate: new Date(Date.now() + 2 * 86400000).toISOString().split('T')[0],
           updatedAt: new Date().toISOString(),
         },
@@ -165,6 +165,10 @@ export class LocalJobRepository implements IJobRepository {
           j.eligibility.accepts2026Grads ||
           j.eligibility.acceptsFreshers
       )
+    }
+
+    if (filters.onlyExactJobPages) {
+      jobs = jobs.filter(j => j.destinationType === 'exact_job_page')
     }
 
     if (filters.sortBy) {

@@ -62,6 +62,7 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
   const [selectedType, setSelectedType] = useState<EmploymentType | 'all'>('all')
   const [onlyIndiaEligible, setOnlyIndiaEligible] = useState(false)
   const [only2026OrFresher, setOnly2026OrFresher] = useState(false)
+  const [onlyExactJobPages, setOnlyExactJobPages] = useState(false)
   const [sortBy, setSortBy] = useState<'newest' | 'employer'>('newest')
 
   const [activeJobForDrawer, setActiveJobForDrawer] = useState<JobListing | null>(null)
@@ -94,6 +95,7 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
     setSelectedType('all')
     setOnlyIndiaEligible(false)
     setOnly2026OrFresher(false)
+    setOnlyExactJobPages(false)
   }
 
   const hasActiveFilters =
@@ -104,7 +106,8 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
     selectedStatuses.length > 0 ||
     selectedType !== 'all' ||
     onlyIndiaEligible ||
-    only2026OrFresher
+    only2026OrFresher ||
+    onlyExactJobPages
 
   // Filter pipeline
   const filteredJobs = useMemo(() => {
@@ -164,6 +167,11 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
         if (!isEntry) return false
       }
 
+      // Exact direct job page filter shortcut
+      if (onlyExactJobPages && job.destinationType !== 'exact_job_page') {
+        return false
+      }
+
       return true
     }).sort((a, b) => {
       if (sortBy === 'newest') {
@@ -181,17 +189,18 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
     selectedType,
     onlyIndiaEligible,
     only2026OrFresher,
+    onlyExactJobPages,
     sortBy,
   ])
 
   return (
     <div className="view-content-area">
-      {/* Demo dataset disclaimer banner */}
+      {/* URL Audit & Integrity Banner */}
       <div className="demo-banner">
         <div className="demo-banner-left">
           <AlertCircle size={16} />
           <span>
-            <strong>Development Demo Dataset:</strong> Displaying curated test postings to validate filters, provenance, and experience integrity rules. Real automated scraping is planned for Milestone 2.
+            <strong>URL Audit & Data Integrity Active:</strong> Confirmed direct job URLs link directly to official employer postings. Sample demonstration records link to verified employer career directories and are labeled accordingly.
           </span>
         </div>
         <span className="font-mono" style={{ fontSize: '11px', opacity: 0.8 }}>
@@ -297,6 +306,14 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
               title="Filter to roles legal and available to candidates based in India"
             >
               🇮🇳 India Eligible
+            </button>
+
+            <button
+              className={`filter-pill-btn ${onlyExactJobPages ? 'active' : ''}`}
+              onClick={() => setOnlyExactJobPages(!onlyExactJobPages)}
+              title="Filter strictly to confirmed exact job posting pages"
+            >
+              🎯 Direct Job Links Only
             </button>
           </div>
 

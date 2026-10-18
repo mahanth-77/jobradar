@@ -138,16 +138,39 @@ export const SavedJobsView: React.FC<SavedJobsViewProps> = ({
                   <span>Track Application</span>
                 </button>
 
-                <a
-                  href={job.employerApplyUrl || job.originalSourceUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-secondary"
-                  title="Apply on official career page"
-                >
-                  <span>Apply</span>
-                  <ExternalLink size={13} />
-                </a>
+                {(() => {
+                  const isClosed = job.verificationStatus === 'Closed'
+                  if (isClosed) {
+                    return (
+                      <button
+                        className="btn-secondary"
+                        disabled
+                        style={{ opacity: 0.6, cursor: 'not-allowed', color: 'var(--accent-rose)' }}
+                        title="Posting closed on employer portal"
+                      >
+                        <span>Closed</span>
+                      </button>
+                    )
+                  }
+                  const label =
+                    job.destinationType === 'careers_homepage'
+                      ? 'Visit Careers'
+                      : job.destinationType === 'search_results_page'
+                      ? 'Search Portal'
+                      : 'Apply'
+                  return (
+                    <a
+                      href={job.employerApplyUrl || job.originalSourceUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-secondary"
+                      title={job.destinationType === 'careers_homepage' ? 'Opens company careers homepage' : 'Apply on official career page'}
+                    >
+                      <span>{label}</span>
+                      <ExternalLink size={13} />
+                    </a>
+                  )
+                })()}
 
                 <button
                   className="btn-ghost"

@@ -13,8 +13,11 @@ import {
   ExternalLink,
   ShieldCheck,
   GraduationCap,
+  Clock,
+  Compass,
 } from 'lucide-react'
 import type { JobListing, VerificationStatus, RemoteEligibility } from '../../types/job'
+import { getLinkActionDescriptor } from '../../services/verification/urlVerifier'
 
 interface JobCardProps {
   job: JobListing
@@ -29,32 +32,38 @@ export const JobCard: React.FC<JobCardProps> = ({
   onToggleSave,
   onSelectJob,
 }) => {
+  const linkDescriptor = getLinkActionDescriptor(
+    job.destinationType,
+    job.verificationStatus,
+    job.isSampleData
+  )
+
   const renderVerificationBadge = (status: VerificationStatus) => {
     switch (status) {
       case 'Verified':
         return (
-          <span className="badge-status badge-verified" title="Job verified open with authentic application link">
+          <span className="badge-status badge-verified" title="Job confirmed open with authentic direct job URL">
             <CheckCircle2 size={12} />
-            <span>Verified</span>
+            <span>Verified Live</span>
           </span>
         )
       case 'Needs recheck':
         return (
-          <span className="badge-status badge-recheck" title="Listing requires review or missing qualification details">
+          <span className="badge-status badge-recheck" title={job.lastVerificationResult}>
             <AlertTriangle size={12} />
             <span>Needs recheck</span>
           </span>
         )
       case 'Closed':
         return (
-          <span className="badge-status badge-closed" title="Authoritatively closed on source portal">
+          <span className="badge-status badge-closed" title={job.closureEvidence || 'Job is closed on source'}>
             <XCircle size={12} />
             <span>Closed</span>
           </span>
         )
       case 'Source error':
         return (
-          <span className="badge-status badge-error" title="Source endpoint returned error during last check">
+          <span className="badge-status badge-error" title={job.lastVerificationResult}>
             <AlertOctagon size={12} />
             <span>Source error</span>
           </span>
@@ -95,9 +104,49 @@ export const JobCard: React.FC<JobCardProps> = ({
     }
   }
 
+  const renderDestinationBadge = () => {
+    switch (job.destinationType) {
+      case 'exact_job_page':
+        return (
+          <span className="job-pill" style={{ color: 'var(--accent-emerald)', borderColor: 'rgba(16, 185, 129, 0.3)' }} title="Link opens specific job detail page">
+            <Compass size={11} />
+            <span>Exact Job Page</span>
+          </span>
+        )
+      case 'careers_homepage':
+        return (
+          <span className="job-pill" style={{ color: 'var(--accent-amber)', borderColor: 'rgba(245, 158, 11, 0.3)' }} title="Direct link unavailable; opens company careers homepage">
+            <Compass size={11} />
+            <span>Careers Homepage</span>
+          </span>
+        )
+      case 'search_results_page':
+        return (
+          <span className="job-pill" style={{ color: 'var(--accent-cyan)', borderColor: 'rgba(56, 189, 248, 0.3)' }} title="Opens search results page on employer portal">
+            <Compass size={11} />
+            <span>Search Page</span>
+          </span>
+        )
+      case 'unreachable':
+        return (
+          <span className="job-pill" style={{ color: 'var(--accent-rose)', borderColor: 'rgba(244, 63, 94, 0.3)' }} title="External domain is not reachable">
+            <AlertOctagon size={11} />
+            <span>Inaccessible Domain</span>
+          </span>
+        )
+      default:
+        return null
+    }
+  }
+
   const formattedDeadline = job.deadline
     ? new Date(job.deadline).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
     : null
+
+  const formattedLastChecked = new Date(job.lastCheckedAt).toLocaleTimeString([], {
+    hour: '2-digit',
+    minute: '2-digit',
+  })
 
   const isClosed = job.verificationStatus === 'Closed'
 
@@ -108,7 +157,25 @@ export const JobCard: React.FC<JobCardProps> = ({
     >
       <div className="job-card-header">
         <div className="job-employer-title-group">
-          <div className="job-employer-name">{job.employer}</div>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <span className="job-employer-name">{job.employer}</span>
+            {job.isSampleData && (
+              <span
+                style={{
+                  fontSize: '9.5px',
+                  fontWeight: 600,
+                  textTransform: 'uppercase',
+                  padding: '1px 5px',
+                  borderRadius: '3px',
+                  background: 'rgba(245, 158, 11, 0.15)',
+                  color: 'var(--accent-amber)',
+                  border: '1px solid rgba(245, 158, 11, 0.3)',
+                }}
+              >
+                Sample Data
+              </span>
+            )}
+          </div>
           <h2 className="job-title-text">{job.title}</h2>
         </div>
 
@@ -132,7 +199,7 @@ export const JobCard: React.FC<JobCardProps> = ({
         </div>
       </div>
 
-      {/* Pill Row: Experience, Location, Type */}
+      {/* Pill Row: Experience, Location, Type, Destination */}
       <div className="job-pill-row">
         {job.isExperienceUnspecified ? (
           <span className="pill-unspecified-warning" title="Experience requirement is missing or unclear in original posting. Never assume qualification.">
@@ -146,6 +213,7 @@ export const JobCard: React.FC<JobCardProps> = ({
         )}
 
         {renderRemoteBadge(job.remoteEligibility)}
+        {renderDestinationBadge()}
 
         <span className="job-pill">
           {job.location}
@@ -179,24 +247,40 @@ export const JobCard: React.FC<JobCardProps> = ({
         </div>
       )}
 
-      {/* Provenance Footer */}
+      {/* Provenance & Verified Link Footer */}
       <div className="job-card-footer">
-        <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }} title="Provenance source name">
-          <ShieldCheck size={13} color="var(--text-muted)" />
-          <span>Source: <strong>{job.sourceName}</strong></span>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }} title="Provenance source name">
+            <ShieldCheck size={13} color="var(--text-muted)" />
+            <span>{job.sourceName}</span>
+          </div>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '4px', fontSize: '11px', color: 'var(--text-muted)' }} title={`Last checked: ${new Date(job.lastCheckedAt).toLocaleString()}`}>
+            <Clock size={11} />
+            <span>{formattedLastChecked}</span>
+          </div>
         </div>
 
-        <a
-          href={job.originalSourceUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="provenance-link"
-          onClick={e => e.stopPropagation()}
-          title="Direct link to official posting (preserves provenance)"
-        >
-          <span>Official Link</span>
-          <ExternalLink size={12} />
-        </a>
+        {linkDescriptor.isEnabled ? (
+          <a
+            href={job.originalSourceUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="provenance-link"
+            onClick={e => e.stopPropagation()}
+            title={linkDescriptor.badgeText || 'Open link'}
+          >
+            <span>{linkDescriptor.label}</span>
+            <ExternalLink size={12} />
+          </a>
+        ) : (
+          <span
+            style={{ fontSize: '11.5px', color: 'var(--accent-rose)', display: 'inline-flex', alignItems: 'center', gap: '4px' }}
+            title={linkDescriptor.disabledReason}
+          >
+            <XCircle size={12} />
+            <span>{linkDescriptor.label}</span>
+          </span>
+        )}
       </div>
     </div>
   )

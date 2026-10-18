@@ -43,8 +43,14 @@ describe('LocalJobRepository', () => {
     )).toBe(true)
   })
 
+  it('filters by exact job pages only', async () => {
+    const exactJobs = await repo.getJobs({ onlyExactJobPages: true })
+    expect(exactJobs.length).toBeGreaterThan(0)
+    expect(exactJobs.every(j => j.destinationType === 'exact_job_page')).toBe(true)
+  })
+
   it('toggles saved status correctly and persists in storage', async () => {
-    const testJobId = 'job-sdet-01'
+    const testJobId = 'job-demo-zepto-01'
     const initialSaved = await repo.getSavedJobIds()
     const wasSavedInitially = initialSaved.includes(testJobId)
 

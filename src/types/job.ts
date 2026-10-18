@@ -39,6 +39,39 @@ export type VerificationStatus =
   | 'Closed'
   | 'Source error'
 
+export type DestinationType =
+  | 'exact_job_page'
+  | 'careers_homepage'
+  | 'search_results_page'
+  | 'generic_portal'
+  | 'unreachable'
+  | 'unknown'
+
+export type VerificationResponseType =
+  | 'success_confirmed'
+  | 'soft_404_generic_content'
+  | 'redirect_to_homepage'
+  | 'redirect_to_search'
+  | 'http_404_not_found'
+  | 'access_denied_bot_protection' // HTTP 403 / Cloudflare
+  | 'rate_limited' // HTTP 429
+  | 'timeout'
+  | 'network_error'
+  | 'unverified_demo'
+
+export interface UrlVerificationRecord {
+  originalUrl: string
+  finalUrl?: string
+  checkedAt: string
+  httpStatus?: number
+  responseType: VerificationResponseType
+  destinationType: DestinationType
+  isExactJobConfirmed: boolean
+  isSampleData: boolean
+  uncertaintyNotes?: string
+  evidenceDetails: string
+}
+
 export interface SalaryEvidence {
   currency: string
   min?: number
@@ -85,8 +118,11 @@ export interface JobListing {
   // Provenance & URLs (never overwrite original with tracking)
   originalSourceUrl: string
   employerApplyUrl: string
+  destinationType: DestinationType // e.g. exact_job_page vs careers_homepage vs search_results_page
+  applyDestinationType?: DestinationType
   sourceName: string
   sourceId: string
+  isSampleData: boolean // Flag identifying demonstration records vs live verified records
   
   // Timestamps (ISO)
   firstDiscoveredAt: string
@@ -96,6 +132,7 @@ export interface JobListing {
   // Verification lifecycle
   verificationStatus: VerificationStatus
   lastVerificationResult: string
+  verificationRecord?: UrlVerificationRecord
   closureEvidence?: string
   uncertaintyNotes?: string
   
@@ -114,6 +151,7 @@ export interface JobFilterState {
   verificationStatuses: VerificationStatus[]
   onlyIndiaEligible: boolean
   only2026OrFresher: boolean
+  onlyExactJobPages?: boolean
   postedWithinDays?: number
   sortBy: 'discovered_desc' | 'discovered_asc' | 'deadline_asc' | 'employer_asc'
 }

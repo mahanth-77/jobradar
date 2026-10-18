@@ -19,6 +19,7 @@ describe('DiscoverView Component', () => {
 
     expect(screen.getByText(/matching software engineering opportunities/i)).toBeInTheDocument()
     expect(screen.getByText('Google India')).toBeInTheDocument()
+    expect(screen.getByText('Canonical')).toBeInTheDocument()
     expect(screen.getByText('GitLab')).toBeInTheDocument()
   })
 
@@ -33,10 +34,10 @@ describe('DiscoverView Component', () => {
     )
 
     const searchInput = screen.getByPlaceholderText(/search roles, employers, skills/i)
-    fireEvent.change(searchInput, { target: { value: 'Google' } })
+    fireEvent.change(searchInput, { target: { value: 'Canonical' } })
 
-    expect(screen.getByText('Google India')).toBeInTheDocument()
-    expect(screen.queryByText('GitLab')).not.toBeInTheDocument()
+    expect(screen.getByText('Canonical')).toBeInTheDocument()
+    expect(screen.queryByText('Google India')).not.toBeInTheDocument()
   })
 
   it('accurately displays "Experience not specified" badge for jobs lacking explicit requirements', () => {
@@ -51,6 +52,43 @@ describe('DiscoverView Component', () => {
 
     const unspecifiedBadges = screen.getAllByText('Experience not specified')
     expect(unspecifiedBadges.length).toBeGreaterThan(0)
+  })
+
+  it('filters strictly to exact direct job links when "Direct Job Links Only" is clicked', () => {
+    render(
+      <DiscoverView
+        jobs={DEMO_JOBS}
+        savedJobIds={[]}
+        onToggleSave={vi.fn()}
+        onTrackApplication={vi.fn()}
+      />
+    )
+
+    const directFilterBtn = screen.getByText(/Direct Job Links Only/i)
+    fireEvent.click(directFilterBtn)
+
+    // Confirmed exact jobs should be present
+    expect(screen.getByText('Canonical')).toBeInTheDocument()
+    expect(screen.getByText('GitLab')).toBeInTheDocument()
+
+    // Generic homepages / search results should be filtered out
+    expect(screen.queryByText('Google India')).not.toBeInTheDocument()
+    expect(screen.queryByText('Amazon')).not.toBeInTheDocument()
+  })
+
+  it('labels generic homepages honestly with "Visit Company Careers" rather than misleading "Apply"', () => {
+    render(
+      <DiscoverView
+        jobs={DEMO_JOBS}
+        savedJobIds={[]}
+        onToggleSave={vi.fn()}
+        onTrackApplication={vi.fn()}
+      />
+    )
+
+    // Careers homepage destination should be labeled "Visit Company Careers"
+    const careerVisitLinks = screen.getAllByText('Visit Company Careers')
+    expect(careerVisitLinks.length).toBeGreaterThan(0)
   })
 
   it('toggles bookmark save button when clicked', () => {

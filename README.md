@@ -60,9 +60,12 @@ jobradar/
 │   ├── services/
 │   │   ├── connectors/
 │   │   │   └── types.ts                # IJobSourceConnector & adapter interface
-│   │   └── storage/
-│   │       ├── jobRepository.ts        # Storage repository interface & local impl
-│   │       └── jobRepository.test.ts   # Repository unit tests
+│   │   ├── storage/
+│   │   │   ├── jobRepository.ts        # Storage repository interface & local impl
+│   │   │   └── jobRepository.test.ts   # Repository unit tests
+│   │   └── verification/
+│   │       ├── urlVerifier.ts          # Server/connector level URL verification engine
+│   │       └── urlVerifier.test.ts     # Verification & soft-404 unit tests
 │   ├── test/
 │   │   └── setup.ts                    # Vitest and jest-dom matchers setup
 │   ├── types/

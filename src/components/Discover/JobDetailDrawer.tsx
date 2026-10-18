@@ -15,8 +15,11 @@ import {
   Code2,
   ChevronDown,
   ChevronUp,
+  Clock,
+  Info,
 } from 'lucide-react'
 import type { JobListing } from '../../types/job'
+import { getLinkActionDescriptor } from '../../services/verification/urlVerifier'
 
 interface JobDetailDrawerProps {
   job: JobListing | null
@@ -39,6 +42,18 @@ export const JobDetailDrawer: React.FC<JobDetailDrawerProps> = ({
 
   if (!isOpen || !job) return null
 
+  const linkDescriptor = getLinkActionDescriptor(
+    job.destinationType,
+    job.verificationStatus,
+    job.isSampleData
+  )
+
+  const isClosed = job.verificationStatus === 'Closed'
+  const hasDistinctApplyUrl =
+    Boolean(job.employerApplyUrl) &&
+    job.employerApplyUrl !== job.originalSourceUrl &&
+    job.applyDestinationType !== 'unreachable'
+
   return (
     <div className="drawer-backdrop" onClick={onClose}>
       <aside
@@ -48,7 +63,25 @@ export const JobDetailDrawer: React.FC<JobDetailDrawerProps> = ({
       >
         <div className="drawer-header">
           <div>
-            <div className="job-employer-name">{job.employer}</div>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <span className="job-employer-name">{job.employer}</span>
+              {job.isSampleData && (
+                <span
+                  style={{
+                    fontSize: '10px',
+                    fontWeight: 600,
+                    textTransform: 'uppercase',
+                    padding: '2px 6px',
+                    borderRadius: '4px',
+                    background: 'rgba(245, 158, 11, 0.15)',
+                    color: 'var(--accent-amber)',
+                    border: '1px solid rgba(245, 158, 11, 0.3)',
+                  }}
+                >
+                  Demonstration Record
+                </span>
+              )}
+            </div>
             <h2 style={{ fontSize: '18px', fontWeight: 700, color: 'var(--text-primary)', marginTop: '4px' }}>
               {job.title}
             </h2>
@@ -67,18 +100,69 @@ export const JobDetailDrawer: React.FC<JobDetailDrawerProps> = ({
         </div>
 
         <div className="drawer-content">
-          {/* Action Row */}
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px' }}>
-            <a
-              href={job.employerApplyUrl || job.originalSourceUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-primary"
-              style={{ textDecoration: 'none' }}
+          {/* Sample Data Notice if applicable */}
+          {job.isSampleData && (
+            <div
+              style={{
+                padding: '10px 14px',
+                borderRadius: 'var(--radius-md)',
+                background: 'rgba(245, 158, 11, 0.1)',
+                border: '1px solid rgba(245, 158, 11, 0.3)',
+                display: 'flex',
+                alignItems: 'center',
+                gap: '8px',
+                fontSize: '12px',
+                color: 'var(--accent-amber)',
+              }}
             >
-              <span>Apply on Employer Portal</span>
-              <ExternalLink size={14} />
-            </a>
+              <Info size={16} style={{ flexShrink: 0 }} />
+              <span>
+                <strong>Sample Demo Record:</strong> This entry demonstrates pipeline capabilities and eligibility classification. The destination URL leads to the employer's official search or careers homepage, not a guaranteed live posting.
+              </span>
+            </div>
+          )}
+
+          {/* Action Row: Distinct apply & view buttons */}
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px' }}>
+            {/* Primary Action Button */}
+            {linkDescriptor.isEnabled ? (
+              <a
+                href={job.employerApplyUrl || job.originalSourceUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-primary"
+                style={{ textDecoration: 'none' }}
+                title={linkDescriptor.badgeText}
+              >
+                <span>{linkDescriptor.label}</span>
+                <ExternalLink size={14} />
+              </a>
+            ) : (
+              <button
+                className="btn-secondary"
+                disabled
+                style={{ opacity: 0.6, cursor: 'not-allowed', color: 'var(--accent-rose)', borderColor: 'rgba(244, 63, 94, 0.3)' }}
+                title={linkDescriptor.disabledReason}
+              >
+                <XCircle size={14} />
+                <span>{linkDescriptor.label}</span>
+              </button>
+            )}
+
+            {/* Separate View Job Details link when distinct from apply destination */}
+            {hasDistinctApplyUrl && !isClosed && (
+              <a
+                href={job.originalSourceUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-secondary"
+                style={{ textDecoration: 'none' }}
+                title="View full job posting specification"
+              >
+                <span>View Job Details</span>
+                <ExternalLink size={14} />
+              </a>
+            )}
 
             <button
               className="btn-secondary"
@@ -96,6 +180,26 @@ export const JobDetailDrawer: React.FC<JobDetailDrawerProps> = ({
               <span>Track in Pipeline</span>
             </button>
           </div>
+
+          {/* Disabled action explanation banner if closed or unreachable */}
+          {!linkDescriptor.isEnabled && linkDescriptor.disabledReason && (
+            <div
+              style={{
+                padding: '10px 14px',
+                borderRadius: 'var(--radius-md)',
+                background: 'rgba(244, 63, 94, 0.1)',
+                border: '1px solid rgba(244, 63, 94, 0.3)',
+                color: 'var(--accent-rose)',
+                fontSize: '12px',
+                display: 'flex',
+                alignItems: 'center',
+                gap: '8px',
+              }}
+            >
+              <XCircle size={16} style={{ flexShrink: 0 }} />
+              <span>{linkDescriptor.disabledReason}</span>
+            </div>
+          )}
 
           {/* Verification Status & Provenance Alert */}
           <div
@@ -117,21 +221,33 @@ export const JobDetailDrawer: React.FC<JobDetailDrawerProps> = ({
               }`,
             }}
           >
-            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontWeight: 600, fontSize: '13px' }}>
-              {job.verificationStatus === 'Verified' && <CheckCircle2 size={16} color="var(--accent-emerald)" />}
-              {job.verificationStatus === 'Closed' && <XCircle size={16} color="var(--accent-rose)" />}
-              {job.verificationStatus === 'Needs recheck' && <AlertTriangle size={16} color="var(--accent-amber)" />}
-              {job.verificationStatus === 'Source error' && <AlertOctagon size={16} color="var(--accent-rose)" />}
-              <span>Verification Status: {job.verificationStatus}</span>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontWeight: 600, fontSize: '13px' }}>
+                {job.verificationStatus === 'Verified' && <CheckCircle2 size={16} color="var(--accent-emerald)" />}
+                {job.verificationStatus === 'Closed' && <XCircle size={16} color="var(--accent-rose)" />}
+                {job.verificationStatus === 'Needs recheck' && <AlertTriangle size={16} color="var(--accent-amber)" />}
+                {job.verificationStatus === 'Source error' && <AlertOctagon size={16} color="var(--accent-rose)" />}
+                <span>Verification Status: {job.verificationStatus}</span>
+              </div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '4px', fontSize: '11px', color: 'var(--text-muted)' }}>
+                <Clock size={12} />
+                <span>Last checked: {new Date(job.lastCheckedAt).toLocaleDateString()}</span>
+              </div>
             </div>
-            <div style={{ marginTop: '6px', fontSize: '12.5px', color: 'var(--text-secondary)' }}>
+
+            <div style={{ marginTop: '8px', fontSize: '12.5px', color: 'var(--text-secondary)', lineHeight: '1.4' }}>
               {job.lastVerificationResult}
             </div>
+
             {job.closureEvidence && (
-              <div style={{ marginTop: '6px', fontSize: '12.5px', color: 'var(--accent-rose)', fontWeight: 500 }}>
-                Closure Evidence: {job.closureEvidence}
+              <div style={{ marginTop: '8px', fontSize: '12.5px', color: 'var(--accent-rose)', fontWeight: 500 }}>
+                Authoritative Closure Evidence: {job.closureEvidence}
               </div>
             )}
+
+            <div style={{ marginTop: '8px', fontSize: '11.5px', color: 'var(--text-muted)' }}>
+              Destination classification: <strong>{job.destinationType.replace(/_/g, ' ').toUpperCase()}</strong>
+            </div>
           </div>
 
           {/* Strict Experience & Eligibility Evidence */}
@@ -228,6 +344,9 @@ export const JobDetailDrawer: React.FC<JobDetailDrawerProps> = ({
               <div>First Discovered: {new Date(job.firstDiscoveredAt).toLocaleString()}</div>
               <div>Last Verified Check: {new Date(job.lastCheckedAt).toLocaleString()}</div>
               <div>Canonical Link: <a href={job.originalSourceUrl} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--accent-cyan)' }}>{job.originalSourceUrl}</a></div>
+              {job.employerApplyUrl && job.employerApplyUrl !== job.originalSourceUrl && (
+                <div>Direct Apply Link: <a href={job.employerApplyUrl} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--accent-cyan)' }}>{job.employerApplyUrl}</a></div>
+              )}
             </div>
           </div>
 
