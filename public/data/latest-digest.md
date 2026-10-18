@@ -1,5 +1,5 @@
 # JobRadar Daily Opportunity Digest
-**Scan ID:** `scan-2026-10-18T11-29-37-778Z` | **Generated At:** 2026-10-18T11:29:37.819Z | **Status:** SUCCESS
+**Scan ID:** `scan-2026-10-18T13-24-55-607Z` | **Generated At:** 2026-10-18T13:24:55.620Z | **Status:** SUCCESS
 
 ## Executive Summary
 | Metric | Count |
@@ -24,372 +24,372 @@
 *No new jobs discovered since the previous successful scan.*
 
 ## 2026 Graduate & Fresher Opportunities (15)
-- **[Lead Internal Events & Production Strategist](https://job-boards.greenhouse.io/gitlab/jobs/8617777002)** — GitLab
+- **[Lead Internal Events & Production Strategist](https://job-boards.greenhouse.io/gitlab/jobs/8617777002#app)** — GitLab
   - **Location:** Remote, United States | **Source:** GitLab Greenhouse Official API
   - **Experience:** Internship (Student)
-- **[Talent Scientist - Graduate Lead](https://job-boards.greenhouse.io/canonical/jobs/7214510)** — Canonical
+- **[Talent Scientist - Graduate Lead](https://job-boards.greenhouse.io/canonical/jobs/7214510#app)** — Canonical
   - **Location:** Home based - EMEA | **Source:** Canonical Greenhouse Official API
   - **Experience:** Graduate / Early Career
-- **[Software Engineer - Python - Cloud - graduate level](https://job-boards.greenhouse.io/canonical/jobs/3257589)** — Canonical
+- **[Software Engineer - Python - Cloud - graduate level](https://job-boards.greenhouse.io/canonical/jobs/3257589#app)** — Canonical
   - **Location:** Home Based - Americas | **Source:** Canonical Greenhouse Official API
   - **Experience:** Graduate / Early Career
-- **[Linux Kernel Engineer](https://job-boards.greenhouse.io/canonical/jobs/5151903)** — Canonical
+- **[Linux Kernel Engineer](https://job-boards.greenhouse.io/canonical/jobs/5151903#app)** — Canonical
   - **Location:** Home based - Worldwide | **Source:** Canonical Greenhouse Official API
   - **Experience:** Graduate / Early Career
-- **[Junior Linux Kernel Engineer - Ubuntu](https://job-boards.greenhouse.io/canonical/jobs/5370815)** — Canonical
+- **[Junior Linux Kernel Engineer - Ubuntu](https://job-boards.greenhouse.io/canonical/jobs/5370815#app)** — Canonical
   - **Location:** Home based - Worldwide | **Source:** Canonical Greenhouse Official API
   - **Experience:** Graduate / Early Career
-- **[Internal Auditor](https://job-boards.greenhouse.io/canonical/jobs/8008666)** — Canonical
+- **[Internal Auditor](https://job-boards.greenhouse.io/canonical/jobs/8008666#app)** — Canonical
   - **Location:** Home Based - Americas; Home based - EMEA; Office Based - London, UK | **Source:** Canonical Greenhouse Official API
   - **Experience:** Internship (Student)
-- **[Graduate Talent Scientist](https://job-boards.greenhouse.io/canonical/jobs/6464146)** — Canonical
+- **[Graduate Talent Scientist](https://job-boards.greenhouse.io/canonical/jobs/6464146#app)** — Canonical
   - **Location:** Home based - EMEA | **Source:** Canonical Greenhouse Official API
   - **Experience:** Graduate / Early Career
-- **[Graduate Software Engineer, Open Source and Linux, Canonical Ubuntu](https://job-boards.greenhouse.io/canonical/jobs/8249005)** — Canonical
+- **[Graduate Software Engineer, Open Source and Linux, Canonical Ubuntu](https://job-boards.greenhouse.io/canonical/jobs/8249005#app)** — Canonical
   - **Location:** Home based - Worldwide | **Source:** Canonical Greenhouse Official API
   - **Experience:** 2026 Batch Eligible
-- **[Graduate Sales Development Representative (UK)](https://job-boards.greenhouse.io/canonical/jobs/7661586)** — Canonical
+- **[Graduate Sales Development Representative (UK)](https://job-boards.greenhouse.io/canonical/jobs/7661586#app)** — Canonical
   - **Location:** Office Based - London, UK | **Source:** Canonical Greenhouse Official API
   - **Experience:** Graduate / Early Career
-- **[Graduate Sales Development Representative - Canada (Remote)](https://job-boards.greenhouse.io/canonical/jobs/7981854)** — Canonical
+- **[Graduate Sales Development Representative - Canada (Remote)](https://job-boards.greenhouse.io/canonical/jobs/7981854#app)** — Canonical
   - **Location:** Home Based - Americas | **Source:** Canonical Greenhouse Official API
   - **Experience:** Graduate / Early Career
-- **[Graduate Sales Development Representative](https://job-boards.greenhouse.io/canonical/jobs/5915299)** — Canonical
+- **[Graduate Sales Development Representative](https://job-boards.greenhouse.io/canonical/jobs/5915299#app)** — Canonical
   - **Location:** Home based - Worldwide | **Source:** Canonical Greenhouse Official API
   - **Experience:** Graduate / Early Career
-- **[Graduate Partner Marketing Manager](https://job-boards.greenhouse.io/canonical/jobs/4981249)** — Canonical
+- **[Graduate Partner Marketing Manager](https://job-boards.greenhouse.io/canonical/jobs/4981249#app)** — Canonical
   - **Location:** Home Based - Americas | **Source:** Canonical Greenhouse Official API
   - **Experience:** Graduate / Early Career
-- **[Graduate HR Generalist - APAC](https://job-boards.greenhouse.io/canonical/jobs/5253092)** — Canonical
+- **[Graduate HR Generalist - APAC](https://job-boards.greenhouse.io/canonical/jobs/5253092#app)** — Canonical
   - **Location:** Home Based - APAC | **Source:** Canonical Greenhouse Official API
   - **Experience:** Graduate / Early Career
-- **[Graduate HR Generalist - Americas](https://job-boards.greenhouse.io/canonical/jobs/7048263)** — Canonical
+- **[Graduate HR Generalist - Americas](https://job-boards.greenhouse.io/canonical/jobs/7048263#app)** — Canonical
   - **Location:** Home Based - Americas | **Source:** Canonical Greenhouse Official API
   - **Experience:** Graduate / Early Career
-- **[Graduate Customer Success Manager](https://job-boards.greenhouse.io/canonical/jobs/6103331)** — Canonical
+- **[Graduate Customer Success Manager](https://job-boards.greenhouse.io/canonical/jobs/6103331#app)** — Canonical
   - **Location:** Home based - Worldwide | **Source:** Canonical Greenhouse Official API
   - **Experience:** Graduate / Early Career
 
 ## India-Eligible Roles (Remote & On-Site) (102)
-- **[Threat Research Engineer](https://job-boards.greenhouse.io/gitlab/jobs/8867649002)** — GitLab (Bangalore, India)
+- **[Threat Research Engineer](https://job-boards.greenhouse.io/gitlab/jobs/8867649002#app)** — GitLab (Bangalore, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/gitlab/jobs/8867649002)
-- **[Staff Software Engineer - NLP](https://job-boards.greenhouse.io/gitlab/jobs/8781299002)** — GitLab (Bangalore, India)
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/gitlab/jobs/8867649002#app)
+- **[Staff Software Engineer - NLP](https://job-boards.greenhouse.io/gitlab/jobs/8781299002#app)** — GitLab (Bangalore, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/gitlab/jobs/8781299002)
-- **[Staff Site Reliability Engineer - Monitoring and Anomaly Detection (Monetization)](https://job-boards.greenhouse.io/gitlab/jobs/8615268002)** — GitLab (Bangalore, India)
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/gitlab/jobs/8781299002#app)
+- **[Staff Site Reliability Engineer - Monitoring and Anomaly Detection (Monetization)](https://job-boards.greenhouse.io/gitlab/jobs/8615268002#app)** — GitLab (Bangalore, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/gitlab/jobs/8615268002)
-- **[Staff Frontend Engineer](https://job-boards.greenhouse.io/gitlab/jobs/8826965002)** — GitLab (Bangalore, India)
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/gitlab/jobs/8615268002#app)
+- **[Staff Frontend Engineer](https://job-boards.greenhouse.io/gitlab/jobs/8826965002#app)** — GitLab (Bangalore, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/gitlab/jobs/8826965002)
-- **[Staff Backend Engineer, India](https://job-boards.greenhouse.io/gitlab/jobs/8775136002)** — GitLab (Bangalore, India)
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/gitlab/jobs/8826965002#app)
+- **[Staff Backend Engineer, India](https://job-boards.greenhouse.io/gitlab/jobs/8775136002#app)** — GitLab (Bangalore, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/gitlab/jobs/8775136002)
-- **[Staff Backend Engineer - Database Change Management](https://job-boards.greenhouse.io/gitlab/jobs/8716271002)** — GitLab (Bangalore, India)
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/gitlab/jobs/8775136002#app)
+- **[Staff Backend Engineer - Database Change Management](https://job-boards.greenhouse.io/gitlab/jobs/8716271002#app)** — GitLab (Bangalore, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/gitlab/jobs/8716271002)
-- **[Site Reliability Engineer, Cells Infrastructure](https://job-boards.greenhouse.io/gitlab/jobs/8867756002)** — GitLab (Bangalore, India)
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/gitlab/jobs/8716271002#app)
+- **[Site Reliability Engineer, Cells Infrastructure](https://job-boards.greenhouse.io/gitlab/jobs/8867756002#app)** — GitLab (Bangalore, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/gitlab/jobs/8867756002)
-- **[Senior Support Engineer](https://job-boards.greenhouse.io/gitlab/jobs/8692874002)** — GitLab (Bangalore, India)
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/gitlab/jobs/8867756002#app)
+- **[Senior Support Engineer](https://job-boards.greenhouse.io/gitlab/jobs/8692874002#app)** — GitLab (Bangalore, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/gitlab/jobs/8692874002)
-- **[Senior Solutions Architect](https://job-boards.greenhouse.io/gitlab/jobs/8731996002)** — GitLab (Bangalore, India)
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/gitlab/jobs/8692874002#app)
+- **[Senior Solutions Architect](https://job-boards.greenhouse.io/gitlab/jobs/8731996002#app)** — GitLab (Bangalore, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/gitlab/jobs/8731996002)
-- **[Senior Software Engineer, SSCS : Authentication](https://job-boards.greenhouse.io/gitlab/jobs/8878486002)** — GitLab (Bangalore, India)
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/gitlab/jobs/8731996002#app)
+- **[Senior Software Engineer, SSCS : Authentication](https://job-boards.greenhouse.io/gitlab/jobs/8878486002#app)** — GitLab (Bangalore, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/gitlab/jobs/8878486002)
-- **[Senior Site Reliability Engineer - Monitoring and Anomaly Detection (Monetization)](https://job-boards.greenhouse.io/gitlab/jobs/8615319002)** — GitLab (Bangalore, India)
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/gitlab/jobs/8878486002#app)
+- **[Senior Site Reliability Engineer - Monitoring and Anomaly Detection (Monetization)](https://job-boards.greenhouse.io/gitlab/jobs/8615319002#app)** — GitLab (Bangalore, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/gitlab/jobs/8615319002)
-- **[Senior Release Engineer](https://job-boards.greenhouse.io/gitlab/jobs/8730125002)** — GitLab (Bangalore, India)
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/gitlab/jobs/8615319002#app)
+- **[Senior Release Engineer](https://job-boards.greenhouse.io/gitlab/jobs/8730125002#app)** — GitLab (Bangalore, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/gitlab/jobs/8730125002)
-- **[Senior Frontend Engineer](https://job-boards.greenhouse.io/gitlab/jobs/8826920002)** — GitLab (Bangalore, India)
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/gitlab/jobs/8730125002#app)
+- **[Senior Frontend Engineer](https://job-boards.greenhouse.io/gitlab/jobs/8826920002#app)** — GitLab (Bangalore, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/gitlab/jobs/8826920002)
-- **[Senior Engineering Manager - Continuous Deployment](https://job-boards.greenhouse.io/gitlab/jobs/8755524002)** — GitLab (Bangalore, India)
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/gitlab/jobs/8826920002#app)
+- **[Senior Engineering Manager - Continuous Deployment](https://job-boards.greenhouse.io/gitlab/jobs/8755524002#app)** — GitLab (Bangalore, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/gitlab/jobs/8755524002)
-- **[Senior Backend Engineer, India](https://job-boards.greenhouse.io/gitlab/jobs/8716143002)** — GitLab (Bangalore, India)
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/gitlab/jobs/8755524002#app)
+- **[Senior Backend Engineer, India](https://job-boards.greenhouse.io/gitlab/jobs/8716143002#app)** — GitLab (Bangalore, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/gitlab/jobs/8716143002)
-- **[People Systems Engineer](https://job-boards.greenhouse.io/gitlab/jobs/8861748002)** — GitLab (Bangalore, India; Remote, Poland (Remote India))
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/gitlab/jobs/8716143002#app)
+- **[People Systems Engineer](https://job-boards.greenhouse.io/gitlab/jobs/8861748002#app)** — GitLab (Bangalore, India; Remote, Poland (Remote India))
   - **Arrangement:** remote | **Remote Scope:** india_only
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/gitlab/jobs/8861748002)
-- **[Intermediate Backend Engineer, India](https://job-boards.greenhouse.io/gitlab/jobs/8775507002)** — GitLab (Bangalore, India)
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/gitlab/jobs/8861748002#app)
+- **[Intermediate Backend Engineer, India](https://job-boards.greenhouse.io/gitlab/jobs/8775507002#app)** — GitLab (Bangalore, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/gitlab/jobs/8775507002)
-- **[Intermediate Backend Engineer - Code Security](https://job-boards.greenhouse.io/gitlab/jobs/8894531002)** — GitLab (Bangalore, India)
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/gitlab/jobs/8775507002#app)
+- **[Intermediate Backend Engineer - Code Security](https://job-boards.greenhouse.io/gitlab/jobs/8894531002#app)** — GitLab (Bangalore, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/gitlab/jobs/8894531002)
-- **[Engineering Manager, SSCS: Supply Chain](https://job-boards.greenhouse.io/gitlab/jobs/8478405002)** — GitLab (Bangalore, India; Remote, Australia; Remote, Canada; Remote, Israel; Remote, United States (Remote India))
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/gitlab/jobs/8894531002#app)
+- **[Engineering Manager, SSCS: Supply Chain](https://job-boards.greenhouse.io/gitlab/jobs/8478405002#app)** — GitLab (Bangalore, India; Remote, Australia; Remote, Canada; Remote, Israel; Remote, United States (Remote India))
   - **Arrangement:** remote | **Remote Scope:** india_only
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/gitlab/jobs/8478405002)
-- **[Engineering Manager - Nonlinear Productivity (Friction Elimination & Solutions)](https://job-boards.greenhouse.io/gitlab/jobs/8632388002)** — GitLab (Bangalore, India)
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/gitlab/jobs/8478405002#app)
+- **[Engineering Manager - Nonlinear Productivity (Friction Elimination & Solutions)](https://job-boards.greenhouse.io/gitlab/jobs/8632388002#app)** — GitLab (Bangalore, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/gitlab/jobs/8632388002)
-- **[Engineering Manager - Git & Gitaly Operations](https://job-boards.greenhouse.io/gitlab/jobs/8626740002)** — GitLab (Bangalore, India)
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/gitlab/jobs/8632388002#app)
+- **[Engineering Manager - Git & Gitaly Operations](https://job-boards.greenhouse.io/gitlab/jobs/8626740002#app)** — GitLab (Bangalore, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/gitlab/jobs/8626740002)
-- **[Engineering Manager, Dedicated Integrations Team](https://job-boards.greenhouse.io/gitlab/jobs/8725225002)** — GitLab (Bangalore, India)
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/gitlab/jobs/8626740002#app)
+- **[Engineering Manager, Dedicated Integrations Team](https://job-boards.greenhouse.io/gitlab/jobs/8725225002#app)** — GitLab (Bangalore, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/gitlab/jobs/8725225002)
-- **[Engineering Manager](https://job-boards.greenhouse.io/gitlab/jobs/8799044002)** — GitLab (Bangalore, India)
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/gitlab/jobs/8725225002#app)
+- **[Engineering Manager](https://job-boards.greenhouse.io/gitlab/jobs/8799044002#app)** — GitLab (Bangalore, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/gitlab/jobs/8799044002)
-- **[Director of Recruiting, Engineering & IT, Bangalore India](https://job-boards.greenhouse.io/gitlab/jobs/8726744002)** — GitLab (Bangalore, India)
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/gitlab/jobs/8799044002#app)
+- **[Director of Recruiting, Engineering & IT, Bangalore India](https://job-boards.greenhouse.io/gitlab/jobs/8726744002#app)** — GitLab (Bangalore, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/gitlab/jobs/8726744002)
-- **[Director, Engineering, Platform Operations & Productivity](https://job-boards.greenhouse.io/gitlab/jobs/8626772002)** — GitLab (Bangalore, India)
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/gitlab/jobs/8726744002#app)
+- **[Director, Engineering, Platform Operations & Productivity](https://job-boards.greenhouse.io/gitlab/jobs/8626772002#app)** — GitLab (Bangalore, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/gitlab/jobs/8626772002)
-- **[Web Frontend Engineer - JS, CSS, React, Flutter](https://job-boards.greenhouse.io/canonical/jobs/5150422)** — Canonical (Home based - Worldwide)
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/gitlab/jobs/8626772002#app)
+- **[Web Frontend Engineer - JS, CSS, React, Flutter](https://job-boards.greenhouse.io/canonical/jobs/5150422#app)** — Canonical (Home based - Worldwide)
   - **Arrangement:** remote | **Remote Scope:** open_worldwide
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/5150422)
-- **[Ubuntu Software Engineer](https://job-boards.greenhouse.io/canonical/jobs/6707824)** — Canonical (Home based - Worldwide)
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/5150422#app)
+- **[Ubuntu Software Engineer](https://job-boards.greenhouse.io/canonical/jobs/6707824#app)** — Canonical (Home based - Worldwide)
   - **Arrangement:** remote | **Remote Scope:** open_worldwide
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/6707824)
-- **[Ubuntu Security Engineer](https://job-boards.greenhouse.io/canonical/jobs/2925180)** — Canonical (Home based - Worldwide)
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/6707824#app)
+- **[Ubuntu Security Engineer](https://job-boards.greenhouse.io/canonical/jobs/2925180#app)** — Canonical (Home based - Worldwide)
   - **Arrangement:** remote | **Remote Scope:** open_worldwide
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/2925180)
-- **[Ubuntu Sales Engineer (Entry-Level)](https://job-boards.greenhouse.io/canonical/jobs/5643282)** — Canonical (Home based - Worldwide)
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/2925180#app)
+- **[Ubuntu Sales Engineer (Entry-Level)](https://job-boards.greenhouse.io/canonical/jobs/5643282#app)** — Canonical (Home based - Worldwide)
   - **Arrangement:** remote | **Remote Scope:** open_worldwide
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/5643282)
-- **[Ubuntu Package Management - Engineering Manager](https://job-boards.greenhouse.io/canonical/jobs/7732724)** — Canonical (Home based - Worldwide)
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/5643282#app)
+- **[Ubuntu Package Management - Engineering Manager](https://job-boards.greenhouse.io/canonical/jobs/7732724#app)** — Canonical (Home based - Worldwide)
   - **Arrangement:** remote | **Remote Scope:** open_worldwide
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/7732724)
-- **[Ubuntu Linux Kernel Engineer - Silicon Enablement](https://job-boards.greenhouse.io/canonical/jobs/6076909)** — Canonical (Home based - Worldwide)
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/7732724#app)
+- **[Ubuntu Linux Kernel Engineer - Silicon Enablement](https://job-boards.greenhouse.io/canonical/jobs/6076909#app)** — Canonical (Home based - Worldwide)
   - **Arrangement:** remote | **Remote Scope:** open_worldwide
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/6076909)
-- **[Ubuntu Engineering Manager](https://job-boards.greenhouse.io/canonical/jobs/7521220)** — Canonical (Home based - Worldwide)
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/6076909#app)
+- **[Ubuntu Engineering Manager](https://job-boards.greenhouse.io/canonical/jobs/7521220#app)** — Canonical (Home based - Worldwide)
   - **Arrangement:** remote | **Remote Scope:** open_worldwide
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/7521220)
-- **[Ubuntu Engineering Lead](https://job-boards.greenhouse.io/canonical/jobs/6707885)** — Canonical (Home based - Worldwide)
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/7521220#app)
+- **[Ubuntu Engineering Lead](https://job-boards.greenhouse.io/canonical/jobs/6707885#app)** — Canonical (Home based - Worldwide)
   - **Arrangement:** remote | **Remote Scope:** open_worldwide
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/6707885)
-- **[Technical Manager - Automotive and Industrial](https://job-boards.greenhouse.io/canonical/jobs/4541445)** — Canonical (Home based - Worldwide)
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/6707885#app)
+- **[Technical Manager - Automotive and Industrial](https://job-boards.greenhouse.io/canonical/jobs/4541445#app)** — Canonical (Home based - Worldwide)
   - **Arrangement:** remote | **Remote Scope:** open_worldwide
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/4541445)
-- **[Technical Author (multiple roles and seniority levels)](https://job-boards.greenhouse.io/canonical/jobs/3798310)** — Canonical (Home based - Worldwide)
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/4541445#app)
+- **[Technical Author (multiple roles and seniority levels)](https://job-boards.greenhouse.io/canonical/jobs/3798310#app)** — Canonical (Home based - Worldwide)
   - **Arrangement:** remote | **Remote Scope:** open_worldwide
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/3798310)
-- **[Sustaining Operations Engineer](https://job-boards.greenhouse.io/canonical/jobs/3737190)** — Canonical (Home based - Worldwide)
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/3798310#app)
+- **[Sustaining Operations Engineer](https://job-boards.greenhouse.io/canonical/jobs/3737190#app)** — Canonical (Home based - Worldwide)
   - **Arrangement:** remote | **Remote Scope:** open_worldwide
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/3737190)
-- **[Support Engineering Manager](https://job-boards.greenhouse.io/canonical/jobs/6854119)** — Canonical (Home based - Worldwide)
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/3737190#app)
+- **[Support Engineering Manager](https://job-boards.greenhouse.io/canonical/jobs/6854119#app)** — Canonical (Home based - Worldwide)
   - **Arrangement:** remote | **Remote Scope:** open_worldwide
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/6854119)
-- **[Staff Security Operations Engineer](https://job-boards.greenhouse.io/canonical/jobs/6485081)** — Canonical (Home based - Worldwide)
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/6854119#app)
+- **[Staff Security Operations Engineer](https://job-boards.greenhouse.io/canonical/jobs/6485081#app)** — Canonical (Home based - Worldwide)
   - **Arrangement:** remote | **Remote Scope:** open_worldwide
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/6485081)
-- **[Solutions Architect for Automotive](https://job-boards.greenhouse.io/canonical/jobs/6292448)** — Canonical (Home based - Worldwide)
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/6485081#app)
+- **[Solutions Architect for Automotive](https://job-boards.greenhouse.io/canonical/jobs/6292448#app)** — Canonical (Home based - Worldwide)
   - **Arrangement:** remote | **Remote Scope:** open_worldwide
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/6292448)
-- **[Solution Architecture Manager](https://job-boards.greenhouse.io/canonical/jobs/5516858)** — Canonical (Home based - Worldwide)
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/6292448#app)
+- **[Solution Architecture Manager](https://job-boards.greenhouse.io/canonical/jobs/5516858#app)** — Canonical (Home based - Worldwide)
   - **Arrangement:** remote | **Remote Scope:** open_worldwide
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/5516858)
-- **[Software Support Engineer](https://job-boards.greenhouse.io/canonical/jobs/6635593)** — Canonical (Home based - Worldwide)
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/5516858#app)
+- **[Software Support Engineer](https://job-boards.greenhouse.io/canonical/jobs/6635593#app)** — Canonical (Home based - Worldwide)
   - **Arrangement:** remote | **Remote Scope:** open_worldwide
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/6635593)
-- **[Software Maintenance Engineer](https://job-boards.greenhouse.io/canonical/jobs/6635681)** — Canonical (Home based - Worldwide)
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/6635593#app)
+- **[Software Maintenance Engineer](https://job-boards.greenhouse.io/canonical/jobs/6635681#app)** — Canonical (Home based - Worldwide)
   - **Arrangement:** remote | **Remote Scope:** open_worldwide
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/6635681)
-- **[Software Engineer, Sustaining Engineering](https://job-boards.greenhouse.io/canonical/jobs/3326693)** — Canonical (Home based - Worldwide)
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/6635681#app)
+- **[Software Engineer, Sustaining Engineering](https://job-boards.greenhouse.io/canonical/jobs/3326693#app)** — Canonical (Home based - Worldwide)
   - **Arrangement:** remote | **Remote Scope:** open_worldwide
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/3326693)
-- **[Software Engineer - Solutions Engineering](https://job-boards.greenhouse.io/canonical/jobs/3290946)** — Canonical (Home based - Worldwide)
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/3326693#app)
+- **[Software Engineer - Solutions Engineering](https://job-boards.greenhouse.io/canonical/jobs/3290946#app)** — Canonical (Home based - Worldwide)
   - **Arrangement:** remote | **Remote Scope:** open_worldwide
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/3290946)
-- **[Software Engineer - Python and K8s](https://job-boards.greenhouse.io/canonical/jobs/3752633)** — Canonical (Home based - Worldwide)
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/3290946#app)
+- **[Software Engineer - Python and K8s](https://job-boards.greenhouse.io/canonical/jobs/3752633#app)** — Canonical (Home based - Worldwide)
   - **Arrangement:** remote | **Remote Scope:** open_worldwide
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/3752633)
-- **[Software Engineer - L3 Support](https://job-boards.greenhouse.io/canonical/jobs/6635671)** — Canonical (Home based - Worldwide)
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/3752633#app)
+- **[Software Engineer - L3 Support](https://job-boards.greenhouse.io/canonical/jobs/6635671#app)** — Canonical (Home based - Worldwide)
   - **Arrangement:** remote | **Remote Scope:** open_worldwide
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/6635671)
-- **[Software Engineering Director](https://job-boards.greenhouse.io/canonical/jobs/5211861)** — Canonical (Home based - Worldwide)
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/6635671#app)
+- **[Software Engineering Director](https://job-boards.greenhouse.io/canonical/jobs/5211861#app)** — Canonical (Home based - Worldwide)
   - **Arrangement:** remote | **Remote Scope:** open_worldwide
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/5211861)
-- **[Software Engineer, Cloud - Sustaining Engineering](https://job-boards.greenhouse.io/canonical/jobs/3062022)** — Canonical (Home based - Worldwide)
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/5211861#app)
+- **[Software Engineer, Cloud - Sustaining Engineering](https://job-boards.greenhouse.io/canonical/jobs/3062022#app)** — Canonical (Home based - Worldwide)
   - **Arrangement:** remote | **Remote Scope:** open_worldwide
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/3062022)
-- **[Software Engineer - App Stores](https://job-boards.greenhouse.io/canonical/jobs/3159992)** — Canonical (Home based - Worldwide)
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/3062022#app)
+- **[Software Engineer - App Stores](https://job-boards.greenhouse.io/canonical/jobs/3159992#app)** — Canonical (Home based - Worldwide)
   - **Arrangement:** remote | **Remote Scope:** open_worldwide
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/3159992)
-- **[Site Reliability / Gitops Engineer](https://job-boards.greenhouse.io/canonical/jobs/1747487)** — Canonical (Home based - Worldwide)
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/3159992#app)
+- **[Site Reliability / Gitops Engineer](https://job-boards.greenhouse.io/canonical/jobs/1747487#app)** — Canonical (Home based - Worldwide)
   - **Arrangement:** remote | **Remote Scope:** open_worldwide
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/1747487)
-- **[Site Reliability Engineer](https://job-boards.greenhouse.io/canonical/jobs/4468036)** — Canonical (Home based - Worldwide)
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/1747487#app)
+- **[Site Reliability Engineer](https://job-boards.greenhouse.io/canonical/jobs/4468036#app)** — Canonical (Home based - Worldwide)
   - **Arrangement:** remote | **Remote Scope:** open_worldwide
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/4468036)
-- **[Senior/Staff/Principal Engineer](https://job-boards.greenhouse.io/canonical/jobs/5142887)** — Canonical (Home based - Worldwide)
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/4468036#app)
+- **[Senior/Staff/Principal Engineer](https://job-boards.greenhouse.io/canonical/jobs/5142887#app)** — Canonical (Home based - Worldwide)
   - **Arrangement:** remote | **Remote Scope:** open_worldwide
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/5142887)
-- **[Senior Site Reliability / Gitops Engineer](https://job-boards.greenhouse.io/canonical/jobs/5517891)** — Canonical (Home based - Worldwide)
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/5142887#app)
+- **[Senior Site Reliability / Gitops Engineer](https://job-boards.greenhouse.io/canonical/jobs/5517891#app)** — Canonical (Home based - Worldwide)
   - **Arrangement:** remote | **Remote Scope:** open_worldwide
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/5517891)
-- **[Senior Site Reliability Engineer](https://job-boards.greenhouse.io/canonical/jobs/3029798)** — Canonical (Home based - Worldwide)
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/5517891#app)
+- **[Senior Site Reliability Engineer](https://job-boards.greenhouse.io/canonical/jobs/3029798#app)** — Canonical (Home based - Worldwide)
   - **Arrangement:** remote | **Remote Scope:** open_worldwide
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/3029798)
-- **[Senior Security Operations Engineer](https://job-boards.greenhouse.io/canonical/jobs/5391149)** — Canonical (Home based - Worldwide)
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/3029798#app)
+- **[Senior Security Operations Engineer](https://job-boards.greenhouse.io/canonical/jobs/5391149#app)** — Canonical (Home based - Worldwide)
   - **Arrangement:** remote | **Remote Scope:** open_worldwide
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/5391149)
-- **[Security Software Engineer](https://job-boards.greenhouse.io/canonical/jobs/5146620)** — Canonical (Home based - Worldwide)
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/5391149#app)
+- **[Security Software Engineer](https://job-boards.greenhouse.io/canonical/jobs/5146620#app)** — Canonical (Home based - Worldwide)
   - **Arrangement:** remote | **Remote Scope:** open_worldwide
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/5146620)
-- **[Security Risk Management Specialist](https://job-boards.greenhouse.io/canonical/jobs/5422575)** — Canonical (Home based - Worldwide)
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/5146620#app)
+- **[Security Risk Management Specialist](https://job-boards.greenhouse.io/canonical/jobs/5422575#app)** — Canonical (Home based - Worldwide)
   - **Arrangement:** remote | **Remote Scope:** open_worldwide
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/5422575)
-- **[Rust Engineering Lead - Linux and Open Source](https://job-boards.greenhouse.io/canonical/jobs/5833620)** — Canonical (Home based - Worldwide)
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/5422575#app)
+- **[Rust Engineering Lead - Linux and Open Source](https://job-boards.greenhouse.io/canonical/jobs/5833620#app)** — Canonical (Home based - Worldwide)
   - **Arrangement:** remote | **Remote Scope:** open_worldwide
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/5833620)
-- **[Python Engineer](https://job-boards.greenhouse.io/canonical/jobs/5143074)** — Canonical (Home based - Worldwide)
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/5833620#app)
+- **[Python Engineer](https://job-boards.greenhouse.io/canonical/jobs/5143074#app)** — Canonical (Home based - Worldwide)
   - **Arrangement:** remote | **Remote Scope:** open_worldwide
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/5143074)
-- **[Python and Kubernetes Software Engineer - Data, Workflows, AI/ML & Analytics](https://job-boards.greenhouse.io/canonical/jobs/5703396)** — Canonical (Home based - Worldwide)
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/5143074#app)
+- **[Python and Kubernetes Software Engineer - Data, Workflows, AI/ML & Analytics](https://job-boards.greenhouse.io/canonical/jobs/5703396#app)** — Canonical (Home based - Worldwide)
   - **Arrangement:** remote | **Remote Scope:** open_worldwide
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/5703396)
-- **[Performance Engineer - Open Source](https://job-boards.greenhouse.io/canonical/jobs/5792361)** — Canonical (Home based - Worldwide)
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/5703396#app)
+- **[Performance Engineer - Open Source](https://job-boards.greenhouse.io/canonical/jobs/5792361#app)** — Canonical (Home based - Worldwide)
   - **Arrangement:** remote | **Remote Scope:** open_worldwide
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/5792361)
-- **[OpenStack Engineering Manager](https://job-boards.greenhouse.io/canonical/jobs/4676858)** — Canonical (Home based - Worldwide)
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/5792361#app)
+- **[OpenStack Engineering Manager](https://job-boards.greenhouse.io/canonical/jobs/4676858#app)** — Canonical (Home based - Worldwide)
   - **Arrangement:** remote | **Remote Scope:** open_worldwide
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/4676858)
-- **[MLOps Field Engineer](https://job-boards.greenhouse.io/canonical/jobs/6783943)** — Canonical (Home based - Worldwide)
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/4676858#app)
+- **[MLOps Field Engineer](https://job-boards.greenhouse.io/canonical/jobs/6783943#app)** — Canonical (Home based - Worldwide)
   - **Arrangement:** remote | **Remote Scope:** open_worldwide
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/6783943)
-- **[Microservices Engineer](https://job-boards.greenhouse.io/canonical/jobs/5191982)** — Canonical (Home based - Worldwide)
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/6783943#app)
+- **[Microservices Engineer](https://job-boards.greenhouse.io/canonical/jobs/5191982#app)** — Canonical (Home based - Worldwide)
   - **Arrangement:** remote | **Remote Scope:** open_worldwide
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/5191982)
-- **[Linux Platform Integration - Ubuntu Systems Senior Engineer](https://job-boards.greenhouse.io/canonical/jobs/6062471)** — Canonical (Home based - Worldwide)
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/5191982#app)
+- **[Linux Platform Integration - Ubuntu Systems Senior Engineer](https://job-boards.greenhouse.io/canonical/jobs/6062471#app)** — Canonical (Home based - Worldwide)
   - **Arrangement:** remote | **Remote Scope:** open_worldwide
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/6062471)
-- **[Linux Kernel Engineer](https://job-boards.greenhouse.io/canonical/jobs/5151903)** — Canonical (Home based - Worldwide)
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/6062471#app)
+- **[Linux Kernel Engineer](https://job-boards.greenhouse.io/canonical/jobs/5151903#app)** — Canonical (Home based - Worldwide)
   - **Arrangement:** remote | **Remote Scope:** open_worldwide
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/5151903)
-- **[Linux Devices Software Engineer](https://job-boards.greenhouse.io/canonical/jobs/5140562)** — Canonical (Home based - Worldwide; Office Based - Taipei, Taiwan)
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/5151903#app)
+- **[Linux Devices Software Engineer](https://job-boards.greenhouse.io/canonical/jobs/5140562#app)** — Canonical (Home based - Worldwide; Office Based - Taipei, Taiwan)
   - **Arrangement:** remote | **Remote Scope:** open_worldwide
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/5140562)
-- **[Linux Cryptography and Security Engineer](https://job-boards.greenhouse.io/canonical/jobs/4717512)** — Canonical (Home based - Worldwide)
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/5140562#app)
+- **[Linux Cryptography and Security Engineer](https://job-boards.greenhouse.io/canonical/jobs/4717512#app)** — Canonical (Home based - Worldwide)
   - **Arrangement:** remote | **Remote Scope:** open_worldwide
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/4717512)
-- **[Lead Linux Kernel Engineer - Ubuntu](https://job-boards.greenhouse.io/canonical/jobs/6010955)** — Canonical (Home based - Worldwide)
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/4717512#app)
+- **[Lead Linux Kernel Engineer - Ubuntu](https://job-boards.greenhouse.io/canonical/jobs/6010955#app)** — Canonical (Home based - Worldwide)
   - **Arrangement:** remote | **Remote Scope:** open_worldwide
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/6010955)
-- **[Junior Ubuntu Software Engineer](https://job-boards.greenhouse.io/canonical/jobs/6707669)** — Canonical (Home based - Worldwide)
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/6010955#app)
+- **[Junior Ubuntu Software Engineer](https://job-boards.greenhouse.io/canonical/jobs/6707669#app)** — Canonical (Home based - Worldwide)
   - **Arrangement:** remote | **Remote Scope:** open_worldwide
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/6707669)
-- **[Junior Linux Kernel Engineer - Ubuntu](https://job-boards.greenhouse.io/canonical/jobs/5370815)** — Canonical (Home based - Worldwide)
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/6707669#app)
+- **[Junior Linux Kernel Engineer - Ubuntu](https://job-boards.greenhouse.io/canonical/jobs/5370815#app)** — Canonical (Home based - Worldwide)
   - **Arrangement:** remote | **Remote Scope:** open_worldwide
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/5370815)
-- **[IoT Solutions Architecture Manager (Americas only)](https://job-boards.greenhouse.io/canonical/jobs/6587365)** — Canonical (Home based - Worldwide)
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/5370815#app)
+- **[IoT Solutions Architecture Manager (Americas only)](https://job-boards.greenhouse.io/canonical/jobs/6587365#app)** — Canonical (Home based - Worldwide)
   - **Arrangement:** remote | **Remote Scope:** open_worldwide
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/6587365)
-- **[Head of Security Operations](https://job-boards.greenhouse.io/canonical/jobs/4209375)** — Canonical (Home based - Worldwide)
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/6587365#app)
+- **[Head of Security Operations](https://job-boards.greenhouse.io/canonical/jobs/4209375#app)** — Canonical (Home based - Worldwide)
   - **Arrangement:** remote | **Remote Scope:** open_worldwide
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/4209375)
-- **[Graduate Software Engineer, Open Source and Linux, Canonical Ubuntu](https://job-boards.greenhouse.io/canonical/jobs/8249005)** — Canonical (Home based - Worldwide)
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/4209375#app)
+- **[Graduate Software Engineer, Open Source and Linux, Canonical Ubuntu](https://job-boards.greenhouse.io/canonical/jobs/8249005#app)** — Canonical (Home based - Worldwide)
   - **Arrangement:** remote | **Remote Scope:** open_worldwide
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/8249005)
-- **[Graduate Sales Development Representative](https://job-boards.greenhouse.io/canonical/jobs/5915299)** — Canonical (Home based - Worldwide)
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/8249005#app)
+- **[Graduate Sales Development Representative](https://job-boards.greenhouse.io/canonical/jobs/5915299#app)** — Canonical (Home based - Worldwide)
   - **Arrangement:** remote | **Remote Scope:** open_worldwide
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/5915299)
-- **[Graduate Customer Success Manager](https://job-boards.greenhouse.io/canonical/jobs/6103331)** — Canonical (Home based - Worldwide)
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/5915299#app)
+- **[Graduate Customer Success Manager](https://job-boards.greenhouse.io/canonical/jobs/6103331#app)** — Canonical (Home based - Worldwide)
   - **Arrangement:** remote | **Remote Scope:** open_worldwide
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/6103331)
-- **[Golang Engineer](https://job-boards.greenhouse.io/canonical/jobs/5146709)** — Canonical (Home based - Worldwide)
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/6103331#app)
+- **[Golang Engineer](https://job-boards.greenhouse.io/canonical/jobs/5146709#app)** — Canonical (Home based - Worldwide)
   - **Arrangement:** remote | **Remote Scope:** open_worldwide
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/5146709)
-- **[Engineering Manager - Ubuntu Security](https://job-boards.greenhouse.io/canonical/jobs/4192903)** — Canonical (Home based - Worldwide)
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/5146709#app)
+- **[Engineering Manager - Ubuntu Security](https://job-boards.greenhouse.io/canonical/jobs/4192903#app)** — Canonical (Home based - Worldwide)
   - **Arrangement:** remote | **Remote Scope:** open_worldwide
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/4192903)
-- **[Engineering Manager - Ubuntu Linux Kernel](https://job-boards.greenhouse.io/canonical/jobs/3542384)** — Canonical (Home based - Worldwide)
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/4192903#app)
+- **[Engineering Manager - Ubuntu Linux Kernel](https://job-boards.greenhouse.io/canonical/jobs/3542384#app)** — Canonical (Home based - Worldwide)
   - **Arrangement:** remote | **Remote Scope:** open_worldwide
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/3542384)
-- **[Engineering Manager - Solutions Engineering](https://job-boards.greenhouse.io/canonical/jobs/3313558)** — Canonical (Home based - Worldwide)
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/3542384#app)
+- **[Engineering Manager - Solutions Engineering](https://job-boards.greenhouse.io/canonical/jobs/3313558#app)** — Canonical (Home based - Worldwide)
   - **Arrangement:** remote | **Remote Scope:** open_worldwide
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/3313558)
-- **[Engineering Manager - Security Standards and Hardening](https://job-boards.greenhouse.io/canonical/jobs/6215514)** — Canonical (Home based - Worldwide)
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/3313558#app)
+- **[Engineering Manager - Security Standards and Hardening](https://job-boards.greenhouse.io/canonical/jobs/6215514#app)** — Canonical (Home based - Worldwide)
   - **Arrangement:** remote | **Remote Scope:** open_worldwide
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/6215514)
-- **[Engineering Manager - MLOps & Analytics](https://job-boards.greenhouse.io/canonical/jobs/4810491)** — Canonical (Home based - Worldwide)
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/6215514#app)
+- **[Engineering Manager - MLOps & Analytics](https://job-boards.greenhouse.io/canonical/jobs/4810491#app)** — Canonical (Home based - Worldwide)
   - **Arrangement:** remote | **Remote Scope:** open_worldwide
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/4810491)
-- **[Engineering Manager, Managed Services](https://job-boards.greenhouse.io/canonical/jobs/4676823)** — Canonical (Home based - Worldwide)
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/4810491#app)
+- **[Engineering Manager, Managed Services](https://job-boards.greenhouse.io/canonical/jobs/4676823#app)** — Canonical (Home based - Worldwide)
   - **Arrangement:** remote | **Remote Scope:** open_worldwide
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/4676823)
-- **[Engineering Manager - Data Platform](https://job-boards.greenhouse.io/canonical/jobs/5667860)** — Canonical (Home based - Worldwide)
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/4676823#app)
+- **[Engineering Manager - Data Platform](https://job-boards.greenhouse.io/canonical/jobs/5667860#app)** — Canonical (Home based - Worldwide)
   - **Arrangement:** remote | **Remote Scope:** open_worldwide
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/5667860)
-- **[Engineering Manager - App Stores](https://job-boards.greenhouse.io/canonical/jobs/5127399)** — Canonical (Home based - Worldwide)
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/5667860#app)
+- **[Engineering Manager - App Stores](https://job-boards.greenhouse.io/canonical/jobs/5127399#app)** — Canonical (Home based - Worldwide)
   - **Arrangement:** remote | **Remote Scope:** open_worldwide
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/5127399)
-- **[Engineering Manager - AppArmor](https://job-boards.greenhouse.io/canonical/jobs/6215502)** — Canonical (Home based - Worldwide)
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/5127399#app)
+- **[Engineering Manager - AppArmor](https://job-boards.greenhouse.io/canonical/jobs/6215502#app)** — Canonical (Home based - Worldwide)
   - **Arrangement:** remote | **Remote Scope:** open_worldwide
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/6215502)
-- **[Engineering Manager](https://job-boards.greenhouse.io/canonical/jobs/5188002)** — Canonical (Home based - Worldwide)
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/6215502#app)
+- **[Engineering Manager](https://job-boards.greenhouse.io/canonical/jobs/5188002#app)** — Canonical (Home based - Worldwide)
   - **Arrangement:** remote | **Remote Scope:** open_worldwide
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/5188002)
-- **[Embedded Linux Senior Software Engineer - Optimisation](https://job-boards.greenhouse.io/canonical/jobs/6189337)** — Canonical (Home based - Worldwide)
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/5188002#app)
+- **[Embedded Linux Senior Software Engineer - Optimisation](https://job-boards.greenhouse.io/canonical/jobs/6189337#app)** — Canonical (Home based - Worldwide)
   - **Arrangement:** remote | **Remote Scope:** open_worldwide
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/6189337)
-- **[Embedded Linux Field Engineer for Devices/IoT](https://job-boards.greenhouse.io/canonical/jobs/3362765)** — Canonical (Home based - Worldwide)
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/6189337#app)
+- **[Embedded Linux Field Engineer for Devices/IoT](https://job-boards.greenhouse.io/canonical/jobs/3362765#app)** — Canonical (Home based - Worldwide)
   - **Arrangement:** remote | **Remote Scope:** open_worldwide
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/3362765)
-- **[Embedded & Desktop Linux Systems Engineer - Optimisation](https://job-boards.greenhouse.io/canonical/jobs/3821346)** — Canonical (Home based - Worldwide)
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/3362765#app)
+- **[Embedded & Desktop Linux Systems Engineer - Optimisation](https://job-boards.greenhouse.io/canonical/jobs/3821346#app)** — Canonical (Home based - Worldwide)
   - **Arrangement:** remote | **Remote Scope:** open_worldwide
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/3821346)
-- **[Distributed Systems Engineer](https://job-boards.greenhouse.io/canonical/jobs/4581200)** — Canonical (Home based - Worldwide)
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/3821346#app)
+- **[Distributed Systems Engineer](https://job-boards.greenhouse.io/canonical/jobs/4581200#app)** — Canonical (Home based - Worldwide)
   - **Arrangement:** remote | **Remote Scope:** open_worldwide
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/4581200)
-- **[Devices & IOT Field Engineering Manager (Americas)](https://job-boards.greenhouse.io/canonical/jobs/3756791)** — Canonical (Home based - Worldwide)
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/4581200#app)
+- **[Devices & IOT Field Engineering Manager (Americas)](https://job-boards.greenhouse.io/canonical/jobs/3756791#app)** — Canonical (Home based - Worldwide)
   - **Arrangement:** remote | **Remote Scope:** open_worldwide
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/3756791)
-- **[Containerization & Virtualisation Engineer](https://job-boards.greenhouse.io/canonical/jobs/5172247)** — Canonical (Home based - Worldwide)
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/3756791#app)
+- **[Containerization & Virtualisation Engineer](https://job-boards.greenhouse.io/canonical/jobs/5172247#app)** — Canonical (Home based - Worldwide)
   - **Arrangement:** remote | **Remote Scope:** open_worldwide
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/5172247)
-- **[Community Engineer (multiple roles and seniority levels)](https://job-boards.greenhouse.io/canonical/jobs/3275433)** — Canonical (Home based - Worldwide)
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/5172247#app)
+- **[Community Engineer (multiple roles and seniority levels)](https://job-boards.greenhouse.io/canonical/jobs/3275433#app)** — Canonical (Home based - Worldwide)
   - **Arrangement:** remote | **Remote Scope:** open_worldwide
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/3275433)
-- **[Cloud Support Engineer](https://job-boards.greenhouse.io/canonical/jobs/2456563)** — Canonical (Home based - Worldwide)
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/3275433#app)
+- **[Cloud Support Engineer](https://job-boards.greenhouse.io/canonical/jobs/2456563#app)** — Canonical (Home based - Worldwide)
   - **Arrangement:** remote | **Remote Scope:** open_worldwide
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/2456563)
-- **[Cloud Solutions Architect - Alliances](https://job-boards.greenhouse.io/canonical/jobs/5915936)** — Canonical (Home based - Worldwide)
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/2456563#app)
+- **[Cloud Solutions Architect - Alliances](https://job-boards.greenhouse.io/canonical/jobs/5915936#app)** — Canonical (Home based - Worldwide)
   - **Arrangement:** remote | **Remote Scope:** open_worldwide
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/5915936)
-- **[Cloud Professional Services Manager](https://job-boards.greenhouse.io/canonical/jobs/6283017)** — Canonical (Home based - Worldwide)
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/5915936#app)
+- **[Cloud Professional Services Manager](https://job-boards.greenhouse.io/canonical/jobs/6283017#app)** — Canonical (Home based - Worldwide)
   - **Arrangement:** remote | **Remote Scope:** open_worldwide
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/6283017)
-- **[Cloud Field Engineering Manager](https://job-boards.greenhouse.io/canonical/jobs/7410479)** — Canonical (Home based - Worldwide)
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/6283017#app)
+- **[Cloud Field Engineering Manager](https://job-boards.greenhouse.io/canonical/jobs/7410479#app)** — Canonical (Home based - Worldwide)
   - **Arrangement:** remote | **Remote Scope:** open_worldwide
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/7410479)
-- **[Cloud Field Engineer](https://job-boards.greenhouse.io/canonical/jobs/6132532)** — Canonical (Home based - Worldwide)
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/7410479#app)
+- **[Cloud Field Engineer](https://job-boards.greenhouse.io/canonical/jobs/6132532#app)** — Canonical (Home based - Worldwide)
   - **Arrangement:** remote | **Remote Scope:** open_worldwide
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/6132532)
-- **[Cloud Engineering Manager](https://job-boards.greenhouse.io/canonical/jobs/4676649)** — Canonical (Home based - Worldwide)
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/6132532#app)
+- **[Cloud Engineering Manager](https://job-boards.greenhouse.io/canonical/jobs/4676649#app)** — Canonical (Home based - Worldwide)
   - **Arrangement:** remote | **Remote Scope:** open_worldwide
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/4676649)
-- **[Associate Linux Support Engineer](https://job-boards.greenhouse.io/canonical/jobs/6448444)** — Canonical (Home based - Worldwide)
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/4676649#app)
+- **[Associate Linux Support Engineer](https://job-boards.greenhouse.io/canonical/jobs/6448444#app)** — Canonical (Home based - Worldwide)
   - **Arrangement:** remote | **Remote Scope:** open_worldwide
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/6448444)
-- **[Alliances Field Engineer](https://job-boards.greenhouse.io/canonical/jobs/3433732)** — Canonical (Home based - Worldwide)
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/6448444#app)
+- **[Alliances Field Engineer](https://job-boards.greenhouse.io/canonical/jobs/3433732#app)** — Canonical (Home based - Worldwide)
   - **Arrangement:** remote | **Remote Scope:** open_worldwide
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/3433732)
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/3433732#app)
 
 ## Roles with Unspecified Experience Criteria (198)
 *Note: JobRadar strictly separates roles whose postings do not state minimum or maximum years of experience.*
-- **[Security Engineer - Enterprise Security](https://jobs.lever.co/spotify/234ec969-a406-4956-8d85-365b9053ccf5)** — Spotify (London, Stockholm) [Experience not specified]
-- **[Security Engineer - Detection and Response](https://jobs.lever.co/spotify/cb29d857-395b-401d-9749-367e666ff870)** — Spotify (Remote (New York, NY)) [Experience not specified]
-- **[Product Manager - Customer Service Platform](https://jobs.lever.co/spotify/7f0a8faa-f4f5-4db9-9f51-4101d6a29b34)** — Spotify (London) [Experience not specified]
-- **[Engineering Manager - Experimentation](https://jobs.lever.co/spotify/9d0ac2f3-1bef-4e8d-a3cb-a3c855d2b2bd)** — Spotify (Remote (London)) [Experience not specified]
-- **[Engineering Manager - Experimentation](https://jobs.lever.co/spotify/64ef2493-3b1e-407a-ac07-9e95a57f6d7c)** — Spotify (Stockholm) [Experience not specified]
-- **[Engineering Manager - Data Platform](https://jobs.lever.co/spotify/abcc8b41-7553-4054-b5eb-8d3e49e00e25)** — Spotify (Remote (London)) [Experience not specified]
-- **[Data Scientist, Company Planning & Execution](https://jobs.lever.co/spotify/8a9cc53c-48c0-4d43-8287-d81ab09e74fa)** — Spotify (Stockholm, London) [Experience not specified]
-- **[Data Scientist - Music Promotion](https://jobs.lever.co/spotify/56ea6f2e-f20b-4e46-ab94-d3eb0a89482d)** — Spotify (Remote (New York, NY)) [Experience not specified]
-- **[Data Scientist - Music Mission](https://jobs.lever.co/spotify/1bbaf909-5ff3-4ed6-87ca-f7ff007a169c)** — Spotify (Remote (New York, NY)) [Experience not specified]
-- **[Backend Engineer II - Data Platform](https://jobs.lever.co/spotify/186b763a-2a61-4563-8813-ff6b40c9c8a7)** — Spotify (Stockholm, London) [Experience not specified]
+- **[Security Engineer - Enterprise Security](https://jobs.lever.co/spotify/234ec969-a406-4956-8d85-365b9053ccf5/apply)** — Spotify (London, Stockholm) [Experience not specified]
+- **[Security Engineer - Detection and Response](https://jobs.lever.co/spotify/cb29d857-395b-401d-9749-367e666ff870/apply)** — Spotify (Remote (New York, NY)) [Experience not specified]
+- **[Product Manager - Customer Service Platform](https://jobs.lever.co/spotify/7f0a8faa-f4f5-4db9-9f51-4101d6a29b34/apply)** — Spotify (London) [Experience not specified]
+- **[Engineering Manager - Experimentation](https://jobs.lever.co/spotify/9d0ac2f3-1bef-4e8d-a3cb-a3c855d2b2bd/apply)** — Spotify (Remote (London)) [Experience not specified]
+- **[Engineering Manager - Experimentation](https://jobs.lever.co/spotify/64ef2493-3b1e-407a-ac07-9e95a57f6d7c/apply)** — Spotify (Stockholm) [Experience not specified]
+- **[Engineering Manager - Data Platform](https://jobs.lever.co/spotify/abcc8b41-7553-4054-b5eb-8d3e49e00e25/apply)** — Spotify (Remote (London)) [Experience not specified]
+- **[Data Scientist, Company Planning & Execution](https://jobs.lever.co/spotify/8a9cc53c-48c0-4d43-8287-d81ab09e74fa/apply)** — Spotify (Stockholm, London) [Experience not specified]
+- **[Data Scientist - Music Promotion](https://jobs.lever.co/spotify/56ea6f2e-f20b-4e46-ab94-d3eb0a89482d/apply)** — Spotify (Remote (New York, NY)) [Experience not specified]
+- **[Data Scientist - Music Mission](https://jobs.lever.co/spotify/1bbaf909-5ff3-4ed6-87ca-f7ff007a169c/apply)** — Spotify (Remote (New York, NY)) [Experience not specified]
+- **[Backend Engineer II - Data Platform](https://jobs.lever.co/spotify/186b763a-2a61-4563-8813-ff6b40c9c8a7/apply)** — Spotify (Stockholm, London) [Experience not specified]
 - *...and 188 more unspecified experience roles.*
 
 ## Confirmed Closed Listings (3)
