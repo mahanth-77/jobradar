@@ -292,7 +292,7 @@ export const SourcesView: React.FC<SourcesViewProps> = ({
             style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '9px 16px', cursor: 'pointer' }}
           >
             <RefreshCw size={14} className={isFullSyncing ? 'spin' : ''} />
-            <span>{isFullSyncing ? 'Scanning All Sources...' : 'Scan All 47 Sources'}</span>
+            <span>{isFullSyncing ? 'Scanning All Sources...' : `Scan All ${totalDiscoveredCompanies} Sources`}</span>
           </button>
         )}
       </div>

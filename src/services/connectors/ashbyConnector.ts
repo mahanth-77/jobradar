@@ -228,6 +228,40 @@ export class AshbyJobBoardConnector implements IJobSourceConnector {
         // Skip non-listed jobs if specified
         if (item.isListed === false) continue
 
+        // Filter to technical / engineering / research / data opportunities
+        const titleLower = item.title.toLowerCase()
+        const deptLower = (item.department || '').toLowerCase()
+        const teamLower = (item.team || '').toLowerCase()
+        const isTechnical =
+          titleLower.includes('engineer') ||
+          titleLower.includes('developer') ||
+          titleLower.includes('programmer') ||
+          titleLower.includes('architect') ||
+          titleLower.includes('sre') ||
+          titleLower.includes('devops') ||
+          titleLower.includes('qa') ||
+          titleLower.includes('sdet') ||
+          titleLower.includes('cloud') ||
+          titleLower.includes('intern') ||
+          titleLower.includes('graduate') ||
+          titleLower.includes('kernel') ||
+          titleLower.includes('systems') ||
+          titleLower.includes('security') ||
+          titleLower.includes('research') ||
+          titleLower.includes('scientist') ||
+          titleLower.includes('platform') ||
+          titleLower.includes('infra') ||
+          titleLower.includes('data') ||
+          deptLower.includes('engineering') ||
+          deptLower.includes('research') ||
+          deptLower.includes('product') ||
+          teamLower.includes('engineering') ||
+          teamLower.includes('research')
+
+        if (!isTechnical) {
+          continue
+        }
+
         const description = item.descriptionPlain || (item.descriptionHtml ? sanitizeHtmlContent(item.descriptionHtml) : '')
         const { workArrangement, remoteEligibility, locationString, allowedCountries } =
           parseAshbyWorkplaceAndLocations(

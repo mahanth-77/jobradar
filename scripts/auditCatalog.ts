@@ -18,7 +18,11 @@ if (cleaned > 0) {
 }
 
 console.log('--- CATALOG AUDIT REPORT ---')
-console.log('Total live jobs:', jobs.length)
+console.log('Total catalog jobs:', jobs.length)
+const openJobs = jobs.filter(j => j.verificationStatus === 'Verified')
+const closedJobs = jobs.filter(j => j.verificationStatus === 'Closed')
+console.log('Currently Open (Verified):', openJobs.length)
+console.log('Historical Closed:', closedJobs.length)
 
 const sampleJobs = jobs.filter(j => j.isSampleData === true)
 console.log('Sample/Mock jobs:', sampleJobs.length)

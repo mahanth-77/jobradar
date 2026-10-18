@@ -1,55 +1,55 @@
 # JobRadar Daily Opportunity Digest
-**Scan ID:** `scan-2026-10-18T16-05-30-954Z` | **Generated At:** 2026-10-18T16:05:31.057Z | **Status:** SUCCESS
+**Scan ID:** `scan-2026-10-18T16-23-27-990Z` | **Generated At:** 2026-10-18T16:23:28.089Z | **Status:** SUCCESS
 
 ## Executive Summary
 | Metric | Count |
 | :--- | :--- |
-| Total Active Verified Jobs | **5497** |
-| Newly Discovered Listings | **+217** |
+| Total Active Verified Jobs | **4807** |
+| Newly Discovered Listings | **+0** |
 | Materially Changed Listings | **0** |
-| Confirmed Closed Requisitions | **2** |
-| Explicitly Eligible 2026 / Freshers | **259** |
-| India-Eligible Remote / Onsite Roles | **399** |
-| Unspecified Experience Roles | **2066** |
+| Confirmed Closed Requisitions | **692** |
+| Explicitly Eligible 2026 / Freshers | **258** |
+| India-Eligible Remote / Onsite Roles | **388** |
+| Unspecified Experience Roles | **1812** |
 | Source Sync Failures | **0** |
 
 ## Source Audit & Pipeline Health
 | Source | Status | Fetched | Ingested | New | Closed | Notes |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | InMobi (GREENHOUSE) | `success` | 79 | 79 | +0 | 0 | All listings verified |
-| Meesho (LEVER) | `success` | 59 | 59 | +13 | 0 | All listings verified |
+| Meesho (LEVER) | `success` | 59 | 59 | +0 | 0 | All listings verified |
 | CRED (LEVER) | `success` | 7 | 7 | +0 | 0 | All listings verified |
 | Groww (GREENHOUSE) | `success` | 10 | 10 | +0 | 0 | All listings verified |
-| Atlan (ASHBY) | `success` | 7 | 7 | +0 | 0 | All listings verified |
+| Atlan (ASHBY) | `success` | 7 | 7 | +0 | 4 | All listings verified |
 | Rubrik (GREENHOUSE) | `success` | 143 | 143 | +0 | 0 | All listings verified |
 | Canonical (GREENHOUSE) | `success` | 309 | 309 | +0 | 0 | All listings verified |
 | GitLab (GREENHOUSE) | `success` | 232 | 232 | +0 | 0 | All listings verified |
-| OpenAI (ASHBY) | `success` | 813 | 813 | +0 | 0 | All listings verified |
+| OpenAI (ASHBY) | `success` | 813 | 813 | +0 | 257 | All listings verified |
 | Anthropic (GREENHOUSE) | `success` | 656 | 656 | +0 | 0 | All listings verified |
-| Perplexity AI (ASHBY) | `success` | 133 | 133 | +0 | 0 | All listings verified |
-| Cursor (Anysphere) (ASHBY) | `success` | 133 | 133 | +0 | 0 | All listings verified |
-| Cohere (ASHBY) | `success` | 118 | 118 | +0 | 0 | All listings verified |
-| LangChain (ASHBY) | `success` | 102 | 102 | +0 | 0 | All listings verified |
-| Linear (ASHBY) | `success` | 29 | 29 | +0 | 0 | All listings verified |
-| Supabase (ASHBY) | `success` | 54 | 54 | +0 | 0 | All listings verified |
-| Sentry (ASHBY) | `success` | 46 | 46 | +0 | 0 | All listings verified |
-| Modal Labs (ASHBY) | `success` | 43 | 43 | +0 | 0 | All listings verified |
-| Replit (ASHBY) | `success` | 65 | 65 | +0 | 0 | All listings verified |
-| Resend (ASHBY) | `success` | 14 | 14 | +0 | 0 | All listings verified |
-| Browserbase (ASHBY) | `success` | 9 | 9 | +0 | 0 | All listings verified |
+| Perplexity AI (ASHBY) | `success` | 133 | 133 | +0 | 63 | All listings verified |
+| Cursor (Anysphere) (ASHBY) | `success` | 133 | 133 | +0 | 66 | All listings verified |
+| Cohere (ASHBY) | `success` | 118 | 118 | +0 | 49 | All listings verified |
+| LangChain (ASHBY) | `success` | 102 | 102 | +0 | 42 | All listings verified |
+| Linear (ASHBY) | `success` | 29 | 29 | +0 | 11 | All listings verified |
+| Supabase (ASHBY) | `success` | 54 | 54 | +0 | 9 | All listings verified |
+| Sentry (ASHBY) | `success` | 46 | 46 | +0 | 8 | All listings verified |
+| Modal Labs (ASHBY) | `success` | 43 | 43 | +0 | 15 | All listings verified |
+| Replit (ASHBY) | `success` | 65 | 65 | +0 | 21 | All listings verified |
+| Resend (ASHBY) | `success` | 14 | 14 | +0 | 1 | All listings verified |
+| Browserbase (ASHBY) | `success` | 9 | 9 | +0 | 4 | All listings verified |
 | Stripe (GREENHOUSE) | `success` | 731 | 731 | +0 | 0 | All listings verified |
 | Cloudflare (GREENHOUSE) | `success` | 434 | 434 | +0 | 0 | All listings verified |
 | Databricks (GREENHOUSE) | `success` | 898 | 898 | +0 | 0 | All listings verified |
 | Datadog (GREENHOUSE) | `success` | 433 | 433 | +0 | 0 | All listings verified |
 | MongoDB (GREENHOUSE) | `success` | 401 | 401 | +0 | 0 | All listings verified |
 | Elastic (GREENHOUSE) | `success` | 380 | 380 | +0 | 0 | All listings verified |
-| Palantir (LEVER) | `success` | 310 | 310 | +204 | 0 | All listings verified |
+| Palantir (LEVER) | `success` | 310 | 310 | +0 | 0 | All listings verified |
 | Spotify (LEVER) | `success` | 82 | 82 | +0 | 0 | All listings verified |
 | Okta (GREENHOUSE) | `success` | 393 | 393 | +0 | 0 | All listings verified |
 | Coinbase (GREENHOUSE) | `success` | 226 | 226 | +0 | 0 | All listings verified |
 | Samsara (GREENHOUSE) | `success` | 263 | 263 | +0 | 0 | All listings verified |
 | Airbnb (GREENHOUSE) | `success` | 174 | 174 | +0 | 0 | All listings verified |
-| Ramp (ASHBY) | `success` | 167 | 167 | +0 | 0 | All listings verified |
+| Ramp (ASHBY) | `success` | 167 | 167 | +0 | 107 | All listings verified |
 | Brex (GREENHOUSE) | `success` | 260 | 260 | +0 | 0 | All listings verified |
 | Figma (GREENHOUSE) | `success` | 139 | 139 | +0 | 0 | All listings verified |
 | Reddit (GREENHOUSE) | `success` | 146 | 146 | +0 | 0 | All listings verified |
@@ -58,666 +58,16 @@
 | Twilio (GREENHOUSE) | `success` | 133 | 133 | +0 | 0 | All listings verified |
 | Instacart (GREENHOUSE) | `success` | 126 | 126 | +0 | 0 | All listings verified |
 | Gusto (GREENHOUSE) | `success` | 103 | 103 | +0 | 0 | All listings verified |
-| Vanta (ASHBY) | `success` | 85 | 85 | +0 | 0 | All listings verified |
+| Vanta (ASHBY) | `success` | 85 | 85 | +0 | 33 | All listings verified |
 | Duolingo (GREENHOUSE) | `success` | 63 | 63 | +0 | 0 | All listings verified |
 | Coursera (GREENHOUSE) | `success` | 20 | 20 | +0 | 0 | All listings verified |
 | Dropbox (GREENHOUSE) | `success` | 18 | 18 | +0 | 0 | All listings verified |
 | Cockroach Labs (GREENHOUSE) | `success` | 18 | 18 | +0 | 0 | All listings verified |
 
-## Newly Discovered Opportunities (217)
-- **[Year at Palantir - Software Engineer, Internship](https://jobs.lever.co/palantir/655f9937-a4ce-4e7d-80e2-a6659af07329/apply)** — Palantir
-  - **Location:** New York, NY (on_site, not_remote)
-  - **Experience:** Internship (Student) | **2026 Eligible:** Yes
-- **[Year at Palantir - Forward Deployed Software Engineer, Internship - USG](https://jobs.lever.co/palantir/5c7bb70c-83ea-43e7-8055-0c8f319f4333/apply)** — Palantir
-  - **Location:** New York, NY (on_site, not_remote)
-  - **Experience:** Internship (Student) | **2026 Eligible:** Yes
-- **[Year at Palantir - Forward Deployed Software Engineer, Internship - USG](https://jobs.lever.co/palantir/5c4c65c5-77da-4d36-856c-4ade87631019/apply)** — Palantir
-  - **Location:** Washington, D.C. (on_site, not_remote)
-  - **Experience:** Internship (Student) | **2026 Eligible:** Yes
-- **[Year at Palantir - Forward Deployed Software Engineer, Internship - Commercial](https://jobs.lever.co/palantir/e6789b17-62fb-4226-a079-f8c17ff19e2d/apply)** — Palantir
-  - **Location:** New York, NY (on_site, not_remote)
-  - **Experience:** Internship (Student) | **2026 Eligible:** Yes
-- **[Year at Palantir - Forward Deployed Software Engineer, Internship - Commercial](https://jobs.lever.co/palantir/75cc1c09-8ebd-44c8-b3bc-d122cd1fecb3/apply)** — Palantir
-  - **Location:** Chicago, IL (on_site, not_remote)
-  - **Experience:** Internship (Student) | **2026 Eligible:** Yes
-- **[Web Design Engineer](https://jobs.lever.co/palantir/a3eaa0ef-3378-495f-8308-edbd9a93d26c/apply)** — Palantir
-  - **Location:** New York, NY (hybrid, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Web Application Developer - Defense](https://jobs.lever.co/palantir/96e4295f-3af7-48e5-a2c8-74622eaf5587/apply)** — Palantir
-  - **Location:** Palo Alto, CA (on_site, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Web Application Developer - Defense](https://jobs.lever.co/palantir/6a82fd06-5754-46c2-8214-9ca4cd89fb9d/apply)** — Palantir
-  - **Location:** New York, NY (on_site, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Web Application Developer - Defense](https://jobs.lever.co/palantir/4255e21c-d0f2-4f57-b5db-1f65830d6425/apply)** — Palantir
-  - **Location:** Washington, D.C. (on_site, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Support Engineer](https://jobs.lever.co/palantir/838bce97-415d-4cdc-95ea-904005feb131/apply)** — Palantir
-  - **Location:** New York, NY (on_site, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Support Engineer](https://jobs.lever.co/palantir/40d0499b-e2ec-42cc-8a19-c454ed510195/apply)** — Palantir
-  - **Location:** London, United Kingdom (on_site, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Software Engineer, New Grad - Production Infrastructure](https://jobs.lever.co/palantir/e1a6c138-98bf-45e2-97f7-2c70371cc38a/apply)** — Palantir
-  - **Location:** New York, NY (hybrid, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Software Engineer, New Grad - Production Infrastructure](https://jobs.lever.co/palantir/4d5a144e-87ea-45e2-a68c-3fad590629af/apply)** — Palantir
-  - **Location:** Seattle, WA (hybrid, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Software Engineer, New Grad - Production Infrastructure](https://jobs.lever.co/palantir/15844944-fb69-4b57-9531-e988650b20c6/apply)** — Palantir
-  - **Location:** Washington, D.C. (hybrid, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Software Engineer, New Grad - Infrastructure](https://jobs.lever.co/palantir/9265acce-12cd-4179-8c50-55d15963532b/apply)** — Palantir
-  - **Location:** London, United Kingdom (hybrid, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Software Engineer, New Grad - Infrastructure](https://jobs.lever.co/palantir/7d75bed5-45d8-4876-840a-2d92ea79c98d/apply)** — Palantir
-  - **Location:** Palo Alto, CA (hybrid, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Software Engineer, New Grad - Infrastructure](https://jobs.lever.co/palantir/4abf26b4-795c-420a-bf22-1ab98db268b4/apply)** — Palantir
-  - **Location:** New York, NY (hybrid, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Software Engineer, New Grad - Defense](https://jobs.lever.co/palantir/f362d7aa-360d-4059-ab38-f482742693b3/apply)** — Palantir
-  - **Location:** Palo Alto, CA (hybrid, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Software Engineer, New Grad - Defense](https://jobs.lever.co/palantir/18d901fc-93bb-4d18-9f04-c72031e20d79/apply)** — Palantir
-  - **Location:** Washington, D.C. (hybrid, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Software Engineer, New Grad - Defense](https://jobs.lever.co/palantir/0a838e66-1ab0-4fc4-b4d3-4671c0352278/apply)** — Palantir
-  - **Location:** New York, NY (hybrid, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Software Engineer, New Grad](https://jobs.lever.co/palantir/d372c805-d0cd-4a10-9522-fbecc78d6f3e/apply)** — Palantir
-  - **Location:** London, United Kingdom (hybrid, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Software Engineer, New Grad](https://jobs.lever.co/palantir/c34b424e-caf2-455a-b104-ae1096ccca29/apply)** — Palantir
-  - **Location:** Denver, CO (hybrid, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Software Engineer, New Grad](https://jobs.lever.co/palantir/94984771-0704-446c-88c6-91ce748f6d92/apply)** — Palantir
-  - **Location:** New York, NY (hybrid, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Software Engineer, New Grad](https://jobs.lever.co/palantir/2458ba08-de79-4e8f-b553-060f9568727e/apply)** — Palantir
-  - **Location:** Singapore, Singapore (hybrid, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Software Engineer, Internship - Production Infrastructure](https://jobs.lever.co/palantir/3ab9e715-1ea9-4c6c-ad50-7340eac14e86/apply)** — Palantir
-  - **Location:** Washington, D.C. (on_site, not_remote)
-  - **Experience:** Internship (Student) | **2026 Eligible:** Yes
-- **[Software Engineer, Internship - Production Infrastructure](https://jobs.lever.co/palantir/37964982-9b4c-471e-a1d8-fb8f45d7f116/apply)** — Palantir
-  - **Location:** New York, NY (on_site, not_remote)
-  - **Experience:** Internship (Student) | **2026 Eligible:** Yes
-- **[Software Engineer, Internship - Production Infrastructure](https://jobs.lever.co/palantir/373367a9-3160-49d8-b7af-2efec062fad1/apply)** — Palantir
-  - **Location:** Seattle, WA (on_site, not_remote)
-  - **Experience:** Internship (Student) | **2026 Eligible:** Yes
-- **[Software Engineer, Internship - Infrastructure](https://jobs.lever.co/palantir/fd3603a9-7016-45c6-9c8d-04c9279ab85e/apply)** — Palantir
-  - **Location:** London, United Kingdom (on_site, not_remote)
-  - **Experience:** Internship (Student) | **2026 Eligible:** Yes
-- **[Software Engineer, Internship - Infrastructure](https://jobs.lever.co/palantir/f221738b-e97c-4ce3-a12a-17ada2b855e4/apply)** — Palantir
-  - **Location:** Palo Alto, CA (on_site, not_remote)
-  - **Experience:** Internship (Student) | **2026 Eligible:** Yes
-- **[Software Engineer, Internship - Infrastructure](https://jobs.lever.co/palantir/b229baac-494b-4a0d-9a13-2e38806e06f3/apply)** — Palantir
-  - **Location:** New York, NY (on_site, not_remote)
-  - **Experience:** Internship (Student) | **2026 Eligible:** Yes
-- **[Software Engineer, Internship - Defense Tech](https://jobs.lever.co/palantir/f17e98d0-046a-4e6e-9d65-ed0b12dd0ff7/apply)** — Palantir
-  - **Location:** Washington, D.C. (on_site, not_remote)
-  - **Experience:** Internship (Student) | **2026 Eligible:** Yes
-- **[Software Engineer, Internship - Defense Tech](https://jobs.lever.co/palantir/a483f41b-0da9-42ea-8ed6-cbf6eb93cc6d/apply)** — Palantir
-  - **Location:** Palo Alto, CA (on_site, not_remote)
-  - **Experience:** Internship (Student) | **2026 Eligible:** Yes
-- **[Software Engineer, Internship - Defense Tech](https://jobs.lever.co/palantir/8bcf4f33-0a79-4248-bbfd-49ac4be9dd8e/apply)** — Palantir
-  - **Location:** New York, NY (on_site, not_remote)
-  - **Experience:** Internship (Student) | **2026 Eligible:** Yes
-- **[Software Engineer, Internship](https://jobs.lever.co/palantir/e27af7ab-41fc-40c9-b31d-02c6cb1c505c/apply)** — Palantir
-  - **Location:** Palo Alto, CA (on_site, not_remote)
-  - **Experience:** Internship (Student) | **2026 Eligible:** Yes
-- **[Software Engineer, Internship](https://jobs.lever.co/palantir/bdcfb29f-4f27-42de-933f-7f83a359b9f0/apply)** — Palantir
-  - **Location:** Washington, D.C. (on_site, not_remote)
-  - **Experience:** Internship (Student) | **2026 Eligible:** Yes
-- **[Software Engineer, Internship](https://jobs.lever.co/palantir/7d69cf8a-06fd-4f05-bd84-27149db29c4d/apply)** — Palantir
-  - **Location:** New York, NY (on_site, not_remote)
-  - **Experience:** Internship (Student) | **2026 Eligible:** Yes
-- **[Software Engineer, Internship](https://jobs.lever.co/palantir/76a60923-bb49-40f5-b061-7c7eb1299602/apply)** — Palantir
-  - **Location:** London, United Kingdom (on_site, not_remote)
-  - **Experience:** Internship (Student) | **2026 Eligible:** Yes
-- **[Software Engineer, Internship](https://jobs.lever.co/palantir/373eb939-6f57-4836-8479-be79a5e07249/apply)** — Palantir
-  - **Location:** Denver, CO (on_site, not_remote)
-  - **Experience:** Internship (Student) | **2026 Eligible:** Yes
-- **[Software Engineer, Internship](https://jobs.lever.co/palantir/3531977a-9b2f-40a0-a486-4eeb38e75fc1/apply)** — Palantir
-  - **Location:** Singapore, Singapore (on_site, not_remote)
-  - **Experience:** Internship (Student) | **2026 Eligible:** Yes
-- **[Software Engineer – Query Engines](https://jobs.lever.co/palantir/a576c5ef-2a51-4522-9c98-bca5ac2abbb3/apply)** — Palantir
-  - **Location:** New York, NY (hybrid, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Software Engineer – Query Engines](https://jobs.lever.co/palantir/4056c8f6-0e6a-43f7-b387-4a97bd3dbb19/apply)** — Palantir
-  - **Location:** London, United Kingdom (hybrid, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Software Engineer - Mission Manager](https://jobs.lever.co/palantir/e168a922-a2f0-45d0-912c-678d66e15118/apply)** — Palantir
-  - **Location:** Seattle, WA (hybrid, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Software Engineer - Mission Manager](https://jobs.lever.co/palantir/c0b60d64-1244-4270-9d55-14115c97c24b/apply)** — Palantir
-  - **Location:** New York, NY (hybrid, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Software Engineer - Mission Manager](https://jobs.lever.co/palantir/8aec0fba-0ac9-48a5-8f54-f2d8465d6698/apply)** — Palantir
-  - **Location:** Washington, D.C. (hybrid, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Software Engineer - Hosted Model Infrastructure](https://jobs.lever.co/palantir/e9aecd15-c7e9-4803-9928-fc0b67e70f5b/apply)** — Palantir
-  - **Location:** Palo Alto, CA (hybrid, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Software Engineer - Hosted Model Infrastructure](https://jobs.lever.co/palantir/7a9600be-cdcb-4311-bb5c-65b6939b5956/apply)** — Palantir
-  - **Location:** Washington, D.C. (hybrid, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Software Engineer - Hosted Model Infrastructure](https://jobs.lever.co/palantir/4df4cca5-e361-498b-806d-05f21638c93a/apply)** — Palantir
-  - **Location:** New York, NY (hybrid, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Software Engineer - Frontend Developer Productivity](https://jobs.lever.co/palantir/71ed917e-850a-484b-9454-fa66bdf24540/apply)** — Palantir
-  - **Location:** New York, NY (hybrid, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Software Engineer - Environment Platform](https://jobs.lever.co/palantir/d5d83a8f-cb96-41cc-9612-c7224fbb2fbc/apply)** — Palantir
-  - **Location:** New York, NY (hybrid, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Software Engineer - Environment Platform](https://jobs.lever.co/palantir/cd2423c6-da68-430c-8be5-0ae7eea36497/apply)** — Palantir
-  - **Location:** Seattle, WA (hybrid, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Software Engineer - Edge AI Systems](https://jobs.lever.co/palantir/67110929-adea-41c3-851a-8882e222d9e4/apply)** — Palantir
-  - **Location:** Seattle, WA (hybrid, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Software Engineer - Edge](https://jobs.lever.co/palantir/397fb983-47b7-4a53-a7df-f080f43f7720/apply)** — Palantir
-  - **Location:** Washington, D.C. (hybrid, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Software Engineer - Developer Productivity](https://jobs.lever.co/palantir/3c84af24-b7aa-483e-b2c3-e1d83494fe15/apply)** — Palantir
-  - **Location:** New York, NY (hybrid, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Software Engineer - Defense Applications](https://jobs.lever.co/palantir/f7dbfdf1-0bb1-4c11-ac15-6a139cee3410/apply)** — Palantir
-  - **Location:** Washington, D.C. (on_site, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Software Engineer - Defense Applications](https://jobs.lever.co/palantir/c288bb43-3c63-4557-bd96-600ef0d1b7a6/apply)** — Palantir
-  - **Location:** New York, NY (on_site, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Software Engineer - Core Interfaces](https://jobs.lever.co/palantir/cf76738e-3030-42fa-92ac-a9446df956fc/apply)** — Palantir
-  - **Location:** Palo Alto, CA (on_site, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Software Engineer - Core Interfaces](https://jobs.lever.co/palantir/3b4ae28e-c4f2-4654-83b4-64366bfe72fa/apply)** — Palantir
-  - **Location:** New York, NY (on_site, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Software Engineer - Apollo Systems](https://jobs.lever.co/palantir/e47d4410-2542-47d8-b558-b5295fc28821/apply)** — Palantir
-  - **Location:** Seattle, WA (hybrid, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Software Engineer - Apollo Systems](https://jobs.lever.co/palantir/832e4652-5088-4e5b-aeac-1e82ec3ebad4/apply)** — Palantir
-  - **Location:** New York, NY (hybrid, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Software Engineer - Apollo Platform](https://jobs.lever.co/palantir/f75cb0d2-6608-450b-848e-0f27937c930d/apply)** — Palantir
-  - **Location:** London, United Kingdom (hybrid, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Software Engineer - Apollo Platform](https://jobs.lever.co/palantir/afea07a8-2721-45e6-a9ca-6580f3f9783c/apply)** — Palantir
-  - **Location:** Seattle, WA (hybrid, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Software Engineer - Apollo Platform](https://jobs.lever.co/palantir/8f308f3e-43d2-49c9-accd-cc7af0f1565c/apply)** — Palantir
-  - **Location:** New York, NY (hybrid, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Site Reliability Engineer - US Government](https://jobs.lever.co/palantir/211f99dc-269e-4f25-84d3-d73dea782080/apply)** — Palantir
-  - **Location:** Washington, D.C. (hybrid, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Senior Software Engineer, Substrate](https://jobs.lever.co/palantir/c38bb622-6f8e-43a1-8ae7-32291da328a8/apply)** — Palantir
-  - **Location:** Seattle, WA (hybrid, not_remote)
-  - **Experience:** Senior / Experienced | **2026 Eligible:** No
-- **[Senior Software Engineer, Substrate](https://jobs.lever.co/palantir/b80d45be-7fe8-4a11-b159-65551320c61f/apply)** — Palantir
-  - **Location:** London, United Kingdom (hybrid, not_remote)
-  - **Experience:** Senior / Experienced | **2026 Eligible:** No
-- **[Senior Software Engineer, Substrate](https://jobs.lever.co/palantir/68d690cf-fc8a-4755-9b69-abe13f93d262/apply)** — Palantir
-  - **Location:** New York, NY (hybrid, not_remote)
-  - **Experience:** Senior / Experienced | **2026 Eligible:** No
-- **[Senior Software Engineer, Substrate](https://jobs.lever.co/palantir/26176860-7b27-412a-9959-d8b8705acf53/apply)** — Palantir
-  - **Location:** Washington, D.C. (hybrid, not_remote)
-  - **Experience:** Senior / Experienced | **2026 Eligible:** No
-- **[Senior Software Engineer, Network Infrastructure](https://jobs.lever.co/palantir/89a77547-8b74-45b2-8590-f04b16e19a59/apply)** — Palantir
-  - **Location:** Washington, D.C. (hybrid, not_remote)
-  - **Experience:** Senior / Experienced | **2026 Eligible:** No
-- **[Senior Software Engineer, Network Infrastructure](https://jobs.lever.co/palantir/55005ee7-4e06-4520-b569-f6e8f26745cb/apply)** — Palantir
-  - **Location:** New York, NY (hybrid, not_remote)
-  - **Experience:** Senior / Experienced | **2026 Eligible:** No
-- **[Senior Software Engineer, Network Infrastructure](https://jobs.lever.co/palantir/39c57909-ae76-4c86-9290-9fb50c689c4f/apply)** — Palantir
-  - **Location:** Seattle, WA (hybrid, not_remote)
-  - **Experience:** Senior / Experienced | **2026 Eligible:** No
-- **[Senior Software Engineer - Observability](https://jobs.lever.co/palantir/8a95dba1-b814-4243-be14-eba1df340ceb/apply)** — Palantir
-  - **Location:** New York, NY (hybrid, not_remote)
-  - **Experience:** Senior / Experienced | **2026 Eligible:** No
-- **[Senior Software Engineer - Autonomous Systems](https://jobs.lever.co/palantir/d7030550-f80f-422c-965f-3120db433dea/apply)** — Palantir
-  - **Location:** Palo Alto, CA (hybrid, not_remote)
-  - **Experience:** Senior / Experienced | **2026 Eligible:** No
-- **[Senior Software Engineer - Autonomous Systems](https://jobs.lever.co/palantir/d40d5d19-8f9e-4e6b-b4d3-b7457c90adec/apply)** — Palantir
-  - **Location:** Washington, D.C. (hybrid, not_remote)
-  - **Experience:** Senior / Experienced | **2026 Eligible:** No
-- **[Senior Software Engineer - Autonomous Systems](https://jobs.lever.co/palantir/bba1ecbc-e56d-48b0-b33a-aefcbffbd655/apply)** — Palantir
-  - **Location:** New York, NY (hybrid, not_remote)
-  - **Experience:** Senior / Experienced | **2026 Eligible:** No
-- **[Senior Software Engineer - Autonomous Systems](https://jobs.lever.co/palantir/88f8f593-af1f-4d27-9042-454c24a64d3f/apply)** — Palantir
-  - **Location:** Seattle, WA (hybrid, not_remote)
-  - **Experience:** Senior / Experienced | **2026 Eligible:** No
-- **[Senior Identity Security Engineer](https://jobs.lever.co/palantir/bb7af139-064c-4a59-a784-9ba8c4324d21/apply)** — Palantir
-  - **Location:** Palo Alto, CA (hybrid, not_remote)
-  - **Experience:** Senior / Experienced | **2026 Eligible:** No
-- **[Senior Identity Security Engineer](https://jobs.lever.co/palantir/146aba99-2a9a-44ee-9fb3-42dd1e211221/apply)** — Palantir
-  - **Location:** Washington, D.C. (hybrid, not_remote)
-  - **Experience:** Senior / Experienced | **2026 Eligible:** No
-- **[Senior Identity Security Engineer](https://jobs.lever.co/palantir/144f32bc-21e5-42bd-9710-7165a22d51e1/apply)** — Palantir
-  - **Location:** New York, NY (hybrid, not_remote)
-  - **Experience:** Senior / Experienced | **2026 Eligible:** No
-- **[Senior Front End Software Engineer - Application Development](https://jobs.lever.co/palantir/d2a87a1d-63f4-4dcd-b0d0-f6be91fed4d3/apply)** — Palantir
-  - **Location:** New York, NY (hybrid, not_remote)
-  - **Experience:** Senior / Experienced | **2026 Eligible:** No
-- **[Senior Front End Software Engineer - Application Development](https://jobs.lever.co/palantir/4e7d0732-f477-4c7a-aac9-abd62f8c9987/apply)** — Palantir
-  - **Location:** London, United Kingdom (hybrid, not_remote)
-  - **Experience:** Senior / Experienced | **2026 Eligible:** No
-- **[Senior Backend Software Engineer - Infrastructure](https://jobs.lever.co/palantir/b5ad6660-8145-4be5-97e2-3799f2912f5b/apply)** — Palantir
-  - **Location:** New York, NY (hybrid, not_remote)
-  - **Experience:** Senior / Experienced | **2026 Eligible:** No
-- **[Senior Backend Software Engineer - Infrastructure](https://jobs.lever.co/palantir/2cd25c0b-088d-4a5c-9b96-1165a33fe652/apply)** — Palantir
-  - **Location:** London, United Kingdom (hybrid, not_remote)
-  - **Experience:** Senior / Experienced | **2026 Eligible:** No
-- **[Senior Backend Software Engineer - Application Development](https://jobs.lever.co/palantir/a92b55d0-1d36-4884-8e65-f456450b3a74/apply)** — Palantir
-  - **Location:** London, United Kingdom (hybrid, not_remote)
-  - **Experience:** Senior / Experienced | **2026 Eligible:** No
-- **[Senior Backend Software Engineer - Application Development](https://jobs.lever.co/palantir/7177acab-5c64-4005-9b28-93f33b3e172a/apply)** — Palantir
-  - **Location:** New York, NY (hybrid, not_remote)
-  - **Experience:** Senior / Experienced | **2026 Eligible:** No
-- **[Security Systems Engineer](https://jobs.lever.co/palantir/fdbc68df-8817-49dc-96f3-18a53f4fcd4c/apply)** — Palantir
-  - **Location:** New York, NY (hybrid, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Security Systems Engineer](https://jobs.lever.co/palantir/a9788f77-d6d2-4ef9-9d57-7002d587b84f/apply)** — Palantir
-  - **Location:** Palo Alto, CA (hybrid, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Security Systems Engineer](https://jobs.lever.co/palantir/98c244fc-444b-43ba-b152-30227191170b/apply)** — Palantir
-  - **Location:** Seattle, WA (hybrid, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Security Systems Engineer](https://jobs.lever.co/palantir/8704b8c0-80b3-48b1-a82c-939994a0316c/apply)** — Palantir
-  - **Location:** Denver, CO (hybrid, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Production Engineer - Database Operations](https://jobs.lever.co/palantir/c80690ca-704b-46c2-9d95-e4f6e98ce4e2/apply)** — Palantir
-  - **Location:** Singapore, Singapore (hybrid, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Product Reliability Engineer - Defense](https://jobs.lever.co/palantir/57699414-b373-4a5e-9be8-6fb7de41ea72/apply)** — Palantir
-  - **Location:** Washington, D.C. (hybrid, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Product Reliability Engineer - Defense](https://jobs.lever.co/palantir/250f623c-9afb-4c91-b0c0-25d4e83005ec/apply)** — Palantir
-  - **Location:** New York, NY (hybrid, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Product Designer, Internship - US Government](https://jobs.lever.co/palantir/fa060d94-f85d-4d02-be58-b81787fe57e5/apply)** — Palantir
-  - **Location:** Washington, D.C. (on_site, not_remote)
-  - **Experience:** Internship (Student) | **2026 Eligible:** Yes
-- **[Product Designer, Internship - US Government](https://jobs.lever.co/palantir/9db71277-3a9a-481b-a2a3-25c3125b0e8a/apply)** — Palantir
-  - **Location:** Palo Alto, CA (on_site, not_remote)
-  - **Experience:** Internship (Student) | **2026 Eligible:** Yes
-- **[Product Designer, Internship - US Government](https://jobs.lever.co/palantir/8f7bbffa-92aa-4d25-9586-943b3322a27d/apply)** — Palantir
-  - **Location:** New York, NY (on_site, not_remote)
-  - **Experience:** Internship (Student) | **2026 Eligible:** Yes
-- **[Product Designer, Internship](https://jobs.lever.co/palantir/44129013-01e0-4699-8fc1-7a189bb37b63/apply)** — Palantir
-  - **Location:** London, United Kingdom (on_site, not_remote)
-  - **Experience:** Internship (Student) | **2026 Eligible:** Yes
-- **[Product Designer, Internship](https://jobs.lever.co/palantir/1a935143-e857-480c-bc5a-ad625d754eb6/apply)** — Palantir
-  - **Location:** New York, NY (on_site, not_remote)
-  - **Experience:** Internship (Student) | **2026 Eligible:** Yes
-- **[Privacy and Civil Liberties Software Engineer, Internship](https://jobs.lever.co/palantir/09846827-b931-4a9f-bd64-c3bb8860187b/apply)** — Palantir
-  - **Location:** New York, NY (on_site, not_remote)
-  - **Experience:** Internship (Student) | **2026 Eligible:** Yes
-- **[Privacy & Civil Liberties Engineer - New Grad](https://jobs.lever.co/palantir/95e0d2b0-437a-4096-a5c6-0f247f426c90/apply)** — Palantir
-  - **Location:** New York, NY (hybrid, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Platform Intelligence Engineer](https://jobs.lever.co/palantir/a753a9e7-a361-426b-9c25-3cf2488c1730/apply)** — Palantir
-  - **Location:** New York, NY (hybrid, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Platform Engineer - Identity Infrastructure](https://jobs.lever.co/palantir/cf08f44c-bf75-45ed-9fab-f4836e51013e/apply)** — Palantir
-  - **Location:** New York, NY (hybrid, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Platform Engineer - Identity Infrastructure](https://jobs.lever.co/palantir/a80afc2b-2564-4a98-84c2-34cdcc0402df/apply)** — Palantir
-  - **Location:** Washington, D.C. (hybrid, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Platform Engineer - Identity Infrastructure](https://jobs.lever.co/palantir/721fe5ca-73b8-4223-826e-93a528194821/apply)** — Palantir
-  - **Location:** Palo Alto, CA (hybrid, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Offensive Security Engineer](https://jobs.lever.co/palantir/5b1eac37-708b-4eb2-94f0-d2abe7945989/apply)** — Palantir
-  - **Location:** New York, NY (hybrid, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Offensive Security Engineer](https://jobs.lever.co/palantir/5614a901-ef96-4b9c-928d-4a9c338c8aad/apply)** — Palantir
-  - **Location:** Washington, D.C. (hybrid, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Mixed Reality Developer](https://jobs.lever.co/palantir/74aed644-d963-4c5d-b7a0-149bc35f9c50/apply)** — Palantir
-  - **Location:** Washington, D.C. (on_site, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[International Tax Manager](https://jobs.lever.co/palantir/ff2c33a1-f707-4fc2-b003-4ba878812edf/apply)** — Palantir
-  - **Location:** Palo Alto, CA (hybrid, not_remote)
-  - **Experience:** Internship (Student) | **2026 Eligible:** Yes
-- **[International Accountant](https://jobs.lever.co/palantir/20f220d8-02bb-404f-bbf1-1022ff3df6b7/apply)** — Palantir
-  - **Location:** London, United Kingdom (hybrid, not_remote)
-  - **Experience:** Internship (Student) | **2026 Eligible:** Yes
-- **[Information Security Engineer, Internship](https://jobs.lever.co/palantir/ef725594-42dd-4f0d-ba8e-df8179dbc6cb/apply)** — Palantir
-  - **Location:** New York, NY (hybrid, not_remote)
-  - **Experience:** Internship (Student) | **2026 Eligible:** Yes
-- **[Information Security Engineer - Insider Risk](https://jobs.lever.co/palantir/b0e1823a-fbe7-4c9d-a4d3-a1e738db2589/apply)** — Palantir
-  - **Location:** Washington, D.C. (hybrid, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Information Security Engineer - Insider Risk](https://jobs.lever.co/palantir/2127f3af-1fb3-4aa3-9aa1-eb06967e0166/apply)** — Palantir
-  - **Location:** New York, NY (hybrid, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Information Security Engineer - Infrastructure Security](https://jobs.lever.co/palantir/4bfef5e0-6689-4db8-9ffe-ab6df6836845/apply)** — Palantir
-  - **Location:** Washington, D.C. (hybrid, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Information Security Engineer - Infrastructure Security](https://jobs.lever.co/palantir/1e77a5e8-9843-4516-a186-7c24f0ff07a0/apply)** — Palantir
-  - **Location:** New York, NY (hybrid, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Information Security Engineer](https://jobs.lever.co/palantir/e2a8360a-710a-4185-b2a9-3b7d9fe590b1/apply)** — Palantir
-  - **Location:** New York, NY (hybrid, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Information Security Engineer](https://jobs.lever.co/palantir/36703f67-6fae-445c-9277-f946121faaa0/apply)** — Palantir
-  - **Location:** Washington, D.C. (hybrid, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Information Security Engineer](https://jobs.lever.co/palantir/1124402c-2088-40c6-b6aa-b9ef7777519b/apply)** — Palantir
-  - **Location:** Seattle, WA (hybrid, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Incident Management Engineer](https://jobs.lever.co/palantir/b72abc17-293d-47e0-a094-c1ab0016b794/apply)** — Palantir
-  - **Location:** New York, NY (hybrid, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Full Stack Software Engineer - Application Development](https://jobs.lever.co/palantir/c44510a1-9537-4c52-ae81-51546979fe47/apply)** — Palantir
-  - **Location:** London, United Kingdom (hybrid, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Full Stack Software Engineer - Application Development](https://jobs.lever.co/palantir/2da4be12-bc7a-4950-87db-e9d68d955ff7/apply)** — Palantir
-  - **Location:** New York, NY (hybrid, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Forward Deployed Software Engineer, New Grad - US Government](https://jobs.lever.co/palantir/d1ac83d0-e923-42a5-8e6d-58dd0cab25ca/apply)** — Palantir
-  - **Location:** New York, NY (on_site, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Forward Deployed Software Engineer, New Grad - US Government](https://jobs.lever.co/palantir/cbe90327-3e6e-451c-a54c-1d3cbcef5aeb/apply)** — Palantir
-  - **Location:** Washington, D.C. (on_site, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Forward Deployed Software Engineer, New Grad - UK Government](https://jobs.lever.co/palantir/b4aa51a2-bc43-4d67-bf55-12db7feefb3a/apply)** — Palantir
-  - **Location:** London, United Kingdom (hybrid, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Forward Deployed Software Engineer, New Grad - Intel, US Government](https://jobs.lever.co/palantir/fbca0358-083a-4222-bdbb-3bd729b48382/apply)** — Palantir
-  - **Location:** Washington, D.C. (on_site, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Forward Deployed Software Engineer, New Grad - Commercial](https://jobs.lever.co/palantir/e500bcf3-19d8-4d3c-b340-4d76e4a55b40/apply)** — Palantir
-  - **Location:** Chicago, IL (hybrid, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Forward Deployed Software Engineer, New Grad - Commercial](https://jobs.lever.co/palantir/341d5cae-a473-4813-9a6c-0f67fcc1b253/apply)** — Palantir
-  - **Location:** Seoul, South Korea (hybrid, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Forward Deployed Software Engineer, New Grad - Commercial](https://jobs.lever.co/palantir/2e6b0ac8-83e9-4be5-a3aa-cf319f751728/apply)** — Palantir
-  - **Location:** New York, NY (hybrid, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Forward Deployed Software Engineer, New Grad - Commercial](https://jobs.lever.co/palantir/2aa14e4f-d406-486e-9aa8-6ff3358d70a0/apply)** — Palantir
-  - **Location:** London, United Kingdom (hybrid, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Forward Deployed Software Engineer, Internship - US Government](https://jobs.lever.co/palantir/e6ff8bf2-135e-474d-ad37-24f490ae1dd2/apply)** — Palantir
-  - **Location:** Washington, D.C. (on_site, not_remote)
-  - **Experience:** Internship (Student) | **2026 Eligible:** Yes
-- **[Forward Deployed Software Engineer, Internship - US Government](https://jobs.lever.co/palantir/e0010393-c300-446f-bf67-fa2ef067f16f/apply)** — Palantir
-  - **Location:** New York, NY (on_site, not_remote)
-  - **Experience:** Internship (Student) | **2026 Eligible:** Yes
-- **[Forward Deployed Software Engineer, Internship - US Government](https://jobs.lever.co/palantir/315f695d-04d1-4a9a-848e-cb2bec7a997e/apply)** — Palantir
-  - **Location:** Honolulu, HI (on_site, not_remote)
-  - **Experience:** Internship (Student) | **2026 Eligible:** Yes
-- **[Forward Deployed Software Engineer, Internship - UK Government](https://jobs.lever.co/palantir/26e23f5d-083b-45aa-b223-1a6e43d960bf/apply)** — Palantir
-  - **Location:** London, United Kingdom (on_site, not_remote)
-  - **Experience:** Internship (Student) | **2026 Eligible:** Yes
-- **[Forward Deployed Software Engineer, Internship - Intel](https://jobs.lever.co/palantir/9e40d77f-b07c-437b-98e7-def9b0184d89/apply)** — Palantir
-  - **Location:** Washington, D.C. (on_site, not_remote)
-  - **Experience:** Internship (Student) | **2026 Eligible:** Yes
-- **[Forward Deployed Software Engineer, Internship - France](https://jobs.lever.co/palantir/ac0dc094-2480-43c2-8495-26ade227ff4f/apply)** — Palantir
-  - **Location:** New York, NY (hybrid, not_remote)
-  - **Experience:** Internship (Student) | **2026 Eligible:** Yes
-- **[Forward Deployed Software Engineer, Internship - Defense Tech](https://jobs.lever.co/palantir/cccfe1bd-f15b-4fe5-b044-c793e7961c1b/apply)** — Palantir
-  - **Location:** Washington, D.C. (on_site, not_remote)
-  - **Experience:** Internship (Student) | **2026 Eligible:** Yes
-- **[Forward Deployed Software Engineer, Internship - Commercial](https://jobs.lever.co/palantir/d5486403-c050-4920-b2e0-91b69b61ebb2/apply)** — Palantir
-  - **Location:** Chicago, IL (on_site, not_remote)
-  - **Experience:** Internship (Student) | **2026 Eligible:** Yes
-- **[Forward Deployed Software Engineer, Internship - Commercial](https://jobs.lever.co/palantir/599b1907-aba1-4303-837b-66e69a521636/apply)** — Palantir
-  - **Location:** London, United Kingdom (on_site, not_remote)
-  - **Experience:** Internship (Student) | **2026 Eligible:** Yes
-- **[Forward Deployed Software Engineer, Internship - Commercial](https://jobs.lever.co/palantir/4d29249a-d7e8-4c39-880d-3b35d7b2f6f6/apply)** — Palantir
-  - **Location:** New York, NY (on_site, not_remote)
-  - **Experience:** Internship (Student) | **2026 Eligible:** Yes
-- **[Forward Deployed Software Engineer, Internship - Commercial](https://jobs.lever.co/palantir/2ad0ab10-34c3-410d-883b-8052864a95cd/apply)** — Palantir
-  - **Location:** Seoul, South Korea (on_site, not_remote)
-  - **Experience:** Internship (Student) | **2026 Eligible:** Yes
-- **[Forward Deployed Software Engineer, Internship - AUS Government](https://jobs.lever.co/palantir/395a4483-fc3d-4b77-a500-501923fd0976/apply)** — Palantir
-  - **Location:** Sydney, Australia (hybrid, not_remote)
-  - **Experience:** Internship (Student) | **2026 Eligible:** Yes
-- **[Forward Deployed Software Engineer, Internship](https://jobs.lever.co/palantir/1b6f1d82-d459-4dea-8bc2-8d2ffe6f881a/apply)** — Palantir
-  - **Location:** Paris, France (on_site, not_remote)
-  - **Experience:** Internship (Student) | **2026 Eligible:** Yes
-- **[Forward Deployed Software Engineer - Warp Speed](https://jobs.lever.co/palantir/13f99633-43b5-4459-8e84-25073f257c18/apply)** — Palantir
-  - **Location:** New York, NY (hybrid, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Forward Deployed Software Engineer - US Government - Federal Health and Civilian](https://jobs.lever.co/palantir/e7100322-be11-40c8-9dba-7a21b7302c08/apply)** — Palantir
-  - **Location:** Washington, D.C. (hybrid, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Forward Deployed Software Engineer - US Government - Federal Health and Civilian](https://jobs.lever.co/palantir/be4ab5cb-9caa-4c2a-97b9-c73805fca4fc/apply)** — Palantir
-  - **Location:** New York, NY (hybrid, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Forward Deployed Software Engineer - US Government](https://jobs.lever.co/palantir/e82b696e-a085-4bbf-8bcb-6d2c4f8cf2f7/apply)** — Palantir
-  - **Location:** New York, NY (on_site, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Forward Deployed Software Engineer - US Government](https://jobs.lever.co/palantir/d83fac1c-353e-4b77-a586-3276b1090b6e/apply)** — Palantir
-  - **Location:** Fayetteville, NC (hybrid, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Forward Deployed Software Engineer - US Government](https://jobs.lever.co/palantir/ce8ca664-60dc-4f9a-8986-3c96673bcfdf/apply)** — Palantir
-  - **Location:** Honolulu, HI (on_site, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Forward Deployed Software Engineer - US Government](https://jobs.lever.co/palantir/a2e9ab0f-4dd1-4744-92b9-edc7ae393c58/apply)** — Palantir
-  - **Location:** Kitsap, WA (on_site, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Forward Deployed Software Engineer - US Government](https://jobs.lever.co/palantir/84131e3f-455e-47fc-9c11-898d95f09048/apply)** — Palantir
-  - **Location:** San Diego, CA (on_site, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Forward Deployed Software Engineer - US Government](https://jobs.lever.co/palantir/5b0f37e6-8569-4a62-9e38-c5a4edc67dcf/apply)** — Palantir
-  - **Location:** Norfolk, VA (on_site, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Forward Deployed Software Engineer - US Government](https://jobs.lever.co/palantir/29630180-0f10-4826-801f-12e226d3c7f1/apply)** — Palantir
-  - **Location:** Laurel, MD (on_site, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Forward Deployed Software Engineer - US Government](https://jobs.lever.co/palantir/289ad049-7b4e-41e3-8a39-146fbeb6fb64/apply)** — Palantir
-  - **Location:** Washington, D.C. (on_site, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Forward Deployed Software Engineer - UK Government](https://jobs.lever.co/palantir/57a3f928-e7d3-4037-8196-b38e2f867152/apply)** — Palantir
-  - **Location:** London, United Kingdom (on_site, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Forward Deployed Software Engineer - Tactical Edge](https://jobs.lever.co/palantir/3d0d9d92-0321-4459-a17d-fa1a76636a43/apply)** — Palantir
-  - **Location:** Washington, D.C. (on_site, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Forward Deployed Software Engineer - Spain](https://jobs.lever.co/palantir/53fb4c05-f949-4146-a046-5c063c36a628/apply)** — Palantir
-  - **Location:** Madrid, Spain (on_site, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Forward Deployed Software Engineer - NATO](https://jobs.lever.co/palantir/73d1a90c-162d-4cb6-9e0c-4c8de9561ad0/apply)** — Palantir
-  - **Location:** London, United Kingdom (on_site, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Forward Deployed Software Engineer - Korea Forward Deployed](https://jobs.lever.co/palantir/a39bf84c-6648-4871-bd07-9b882d401c4c/apply)** — Palantir
-  - **Location:** Washington, D.C. (on_site, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Forward Deployed Software Engineer - Japan Government](https://jobs.lever.co/palantir/12e94938-55cb-4ad9-9c05-405ebc9ef430/apply)** — Palantir
-  - **Location:** Tokyo, Japan (hybrid, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Forward Deployed Software Engineer - Japan Forward Deployed](https://jobs.lever.co/palantir/8aba5995-653d-4805-96e8-24488e6abf37/apply)** — Palantir
-  - **Location:** Washington, D.C. (on_site, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Forward Deployed Software Engineer - Intel](https://jobs.lever.co/palantir/34b3a697-6e22-4751-befd-0b7921abbd5f/apply)** — Palantir
-  - **Location:** Washington, D.C. (on_site, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Forward Deployed Software Engineer - Autonomous Systems C2](https://jobs.lever.co/palantir/c62264f5-5da8-40fe-9b44-f7f0f0012e11/apply)** — Palantir
-  - **Location:** Palo Alto, CA (hybrid, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Forward Deployed Software Engineer - Autonomous Systems C2](https://jobs.lever.co/palantir/0edf7365-49f0-4263-818a-19409ec4f430/apply)** — Palantir
-  - **Location:** Seattle, WA (hybrid, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Forward Deployed Software Engineer - AUS Government](https://jobs.lever.co/palantir/909875b4-1940-41bd-b08d-a269c7235100/apply)** — Palantir
-  - **Location:** Sydney, Australia (hybrid, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Forward Deployed Software Engineer  - Edge Autonomous Systems](https://jobs.lever.co/palantir/27bf5707-96fa-460e-8a5b-53bc192ca87b/apply)** — Palantir
-  - **Location:** Washington, D.C. (hybrid, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Forward Deployed Software Engineer](https://jobs.lever.co/palantir/dab396d4-2f14-4796-aac0-0d82883dccf0/apply)** — Palantir
-  - **Location:** New York, NY (hybrid, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Forward Deployed Software Engineer](https://jobs.lever.co/palantir/a8eb96f4-e39b-4c0f-b42e-610165b88f34/apply)** — Palantir
-  - **Location:** Munich, Germany (hybrid, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Forward Deployed Software Engineer](https://jobs.lever.co/palantir/98b81271-9e15-40b7-8dce-0c62f24702f9/apply)** — Palantir
-  - **Location:** Vilnius, Lithuania (on_site, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Forward Deployed Software Engineer](https://jobs.lever.co/palantir/90aa8748-3fef-4e2b-9ea9-c4dc5f37f0d2/apply)** — Palantir
-  - **Location:** Abu Dhabi, United Arab Emirates (hybrid, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Forward Deployed Software Engineer](https://jobs.lever.co/palantir/5168e8fd-fec1-4fea-b7a1-81bdaea65850/apply)** — Palantir
-  - **Location:** London, United Kingdom (hybrid, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Forward Deployed Software Engineer](https://jobs.lever.co/palantir/1bb19522-3936-4adc-9ced-c3df8b5900b9/apply)** — Palantir
-  - **Location:** Seoul, South Korea (hybrid, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Forward Deployed Site Reliability Engineer - US Government](https://jobs.lever.co/palantir/a194220b-684a-4b4e-b918-1f70154b464c/apply)** — Palantir
-  - **Location:** Washington, D.C. (hybrid, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Forward Deployed Security Engineer - US Government](https://jobs.lever.co/palantir/22053072-4c22-49c4-8299-28e107ceeb98/apply)** — Palantir
-  - **Location:** Washington, D.C. (on_site, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Forward Deployed Reliability Engineer](https://jobs.lever.co/palantir/689e6869-01bc-40f1-b580-adb33a020065/apply)** — Palantir
-  - **Location:** New York, NY (hybrid, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Forward Deployed Reliability Engineer](https://jobs.lever.co/palantir/5a99fe16-1bda-4313-ace2-a11ea6e58f0c/apply)** — Palantir
-  - **Location:** London, United Kingdom (hybrid, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Forward Deployed Infrastructure Engineer, New Grad - US Government](https://jobs.lever.co/palantir/91117724-9389-48dc-912f-98e48d4d45d8/apply)** — Palantir
-  - **Location:** New York, NY (hybrid, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Forward Deployed Infrastructure Engineer, New Grad - US Government](https://jobs.lever.co/palantir/701a9307-0619-45d3-b077-cabe9897cd12/apply)** — Palantir
-  - **Location:** Honolulu, HI (hybrid, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Forward Deployed Infrastructure Engineer, New Grad - US Government](https://jobs.lever.co/palantir/5a28f3a5-8655-47f2-ab19-a79b8a319da8/apply)** — Palantir
-  - **Location:** Washington, D.C. (hybrid, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Forward Deployed Infrastructure Engineer, New Grad - US Government](https://jobs.lever.co/palantir/33243fb5-6907-40c7-930c-968b25d825d0/apply)** — Palantir
-  - **Location:** Palo Alto, CA (hybrid, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Forward Deployed Infrastructure Engineer, New Grad - UK Government](https://jobs.lever.co/palantir/cadc0eb2-2703-43e4-8e4f-41edf5b071c6/apply)** — Palantir
-  - **Location:** London, United Kingdom (hybrid, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Forward Deployed Infrastructure Engineer, Internship - US Government](https://jobs.lever.co/palantir/8f362a1f-1eff-4327-94c1-ff46e2101c69/apply)** — Palantir
-  - **Location:** Palo Alto, CA (on_site, not_remote)
-  - **Experience:** Internship (Student) | **2026 Eligible:** Yes
-- **[Forward Deployed Infrastructure Engineer, Internship - US Government](https://jobs.lever.co/palantir/3db7e40a-28e0-4ad1-96c5-93de5bc96aa9/apply)** — Palantir
-  - **Location:** Washington, D.C. (on_site, not_remote)
-  - **Experience:** Internship (Student) | **2026 Eligible:** Yes
-- **[Forward Deployed Infrastructure Engineer - US Government](https://jobs.lever.co/palantir/b57f08e9-546c-4b9b-8d21-db0ebbc11363/apply)** — Palantir
-  - **Location:** New York, NY (hybrid, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Forward Deployed Infrastructure Engineer - US Government](https://jobs.lever.co/palantir/74748e0e-a0bc-4c53-a636-ef14e36d9b5e/apply)** — Palantir
-  - **Location:** Washington, D.C. (hybrid, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Forward Deployed Infrastructure Engineer - US Government](https://jobs.lever.co/palantir/0fccbe95-2520-4df3-8600-7897656c06a2/apply)** — Palantir
-  - **Location:** Honolulu, HI (hybrid, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Forward Deployed Infrastructure Engineer - UK Government](https://jobs.lever.co/palantir/72e51928-07f0-4be0-aae5-0ae6956a4846/apply)** — Palantir
-  - **Location:** London, United Kingdom (hybrid, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Forward Deployed Engineer - Mixed Reality](https://jobs.lever.co/palantir/96a0ce26-cf84-4fa8-934b-acc4363620b2/apply)** — Palantir
-  - **Location:** Washington, D.C. (on_site, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Forward Deployed Enablement Engineer - Customer Success](https://jobs.lever.co/palantir/a90eb029-19cc-413c-bd51-b8411053d7d4/apply)** — Palantir
-  - **Location:** Washington, D.C. (on_site, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Forward Deployed Enablement Engineer - Customer Success](https://jobs.lever.co/palantir/4cba9c95-d16f-440d-83e7-2352480f689f/apply)** — Palantir
-  - **Location:** New York, NY (on_site, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Forward Deployed Enablement Engineer - Customer Success](https://jobs.lever.co/palantir/00c2c97b-8514-4617-9883-e53e486b6dcd/apply)** — Palantir
-  - **Location:** London, United Kingdom (hybrid, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Forward Deployed AI Engineer](https://jobs.lever.co/palantir/ff1029bd-bb6d-4d78-a03e-5f9744d0b798/apply)** — Palantir
-  - **Location:** London, United Kingdom (hybrid, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Forward Deployed AI Engineer](https://jobs.lever.co/palantir/636fc05c-d348-4a06-be51-597cb9e07488/apply)** — Palantir
-  - **Location:** New York, NY (hybrid, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Edge Infrastructure Engineer](https://jobs.lever.co/palantir/3d06b4bc-6a7b-4f73-b5c5-4544354e3d0f/apply)** — Palantir
-  - **Location:** Warsaw, Poland (on_site, not_remote)
-  - **Experience:** 5+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[DevOps Engineer](https://jobs.lever.co/palantir/c3f40e41-6258-4233-a7f9-091bf67df30b/apply)** — Palantir
-  - **Location:** New York, NY (hybrid, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[DevOps Engineer](https://jobs.lever.co/palantir/51ea4a3b-7764-4c87-96e4-310e19c856d5/apply)** — Palantir
-  - **Location:** Washington, D.C. (hybrid, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Deployment Strategist, Internship - US Government](https://jobs.lever.co/palantir/a49d4181-a289-435a-b581-7f5af0497c8e/apply)** — Palantir
-  - **Location:** Honolulu, HI (on_site, not_remote)
-  - **Experience:** Internship (Student) | **2026 Eligible:** Yes
-- **[Deployment Strategist, Internship](https://jobs.lever.co/palantir/774cf5c9-bf6a-4d77-bf60-d50ef1beb1a0/apply)** — Palantir
-  - **Location:** Paris, France (on_site, not_remote)
-  - **Experience:** Internship (Student) | **2026 Eligible:** Yes
-- **[Data Engineer - Talent Acquisition Operations](https://jobs.lever.co/palantir/1b690123-1766-4e75-a0ef-0f58afa864b4/apply)** — Palantir
-  - **Location:** New York, NY (hybrid, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Backend Software Engineer - Infrastructure, Foundations](https://jobs.lever.co/palantir/fb2d3222-dbd8-4e03-8d39-47b820e9509c/apply)** — Palantir
-  - **Location:** New York, NY (hybrid, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Backend Software Engineer - Infrastructure, Foundations](https://jobs.lever.co/palantir/aaee4d20-7f1b-48b1-ad23-d52ffbf42a49/apply)** — Palantir
-  - **Location:** London, United Kingdom (hybrid, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Backend Software Engineer - Infrastructure](https://jobs.lever.co/palantir/f70cdff7-c62f-4b73-a136-909e5e3d1891/apply)** — Palantir
-  - **Location:** London, United Kingdom (hybrid, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Backend Software Engineer - Infrastructure](https://jobs.lever.co/palantir/6fe5515f-f677-4d98-8ac2-1775a425f5e7/apply)** — Palantir
-  - **Location:** New York, NY (hybrid, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Backend Software Engineer - Defense](https://jobs.lever.co/palantir/d33e0c31-ac7e-4f57-ba74-36f2df6ae2f5/apply)** — Palantir
-  - **Location:** New York, NY (on_site, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Backend Software Engineer - Defense](https://jobs.lever.co/palantir/a8174f9c-6f46-46b4-8e15-d1ff9e37c9eb/apply)** — Palantir
-  - **Location:** Palo Alto, CA (on_site, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Backend Software Engineer - Defense](https://jobs.lever.co/palantir/1345438c-ebfc-4fa5-b545-30c1414f317c/apply)** — Palantir
-  - **Location:** Washington, D.C. (on_site, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Backend Software Engineer - Application Development](https://jobs.lever.co/palantir/ab7e3425-81d5-4705-a7b5-cd60c8a45cdb/apply)** — Palantir
-  - **Location:** New York, NY (hybrid, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Backend Software Engineer - Application Development](https://jobs.lever.co/palantir/10dfc8bc-99ad-4ca2-ab76-853cb90a92c2/apply)** — Palantir
-  - **Location:** London, United Kingdom (hybrid, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Software Development Engineer III DevOps](https://jobs.lever.co/meesho/60e0d986-abe8-42ee-b172-0d9aecb307b7/apply)** — Meesho
-  - **Location:** Bangalore, Karnataka (hybrid, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Software Development Engineer III Data](https://jobs.lever.co/meesho/7bb1de7e-8756-412b-8c71-0ba40863edc8/apply)** — Meesho
-  - **Location:** Bangalore, Karnataka (on_site, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Senior Product Manager - Data & Analytics Platform](https://jobs.lever.co/meesho/97ce9e5a-a8bb-446d-a8db-9078603b106f/apply)** — Meesho
-  - **Location:** Bangalore, Karnataka (on_site, not_remote)
-  - **Experience:** Senior / Experienced | **2026 Eligible:** No
-- **[Security Engineer IV](https://jobs.lever.co/meesho/f4e2e8e1-6863-4fe0-85fb-7840189cad3f/apply)** — Meesho
-  - **Location:** Bangalore, Karnataka (on_site, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Security Engineer III](https://jobs.lever.co/meesho/d2f50690-efbf-45c6-8985-1494901725e6/apply)** — Meesho
-  - **Location:** Bangalore, Karnataka (on_site, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Security Architect - AI-Powered Security Engineering](https://jobs.lever.co/meesho/f2de8c5f-1636-428d-aaea-af1400142975/apply)** — Meesho
-  - **Location:** Bangalore, Karnataka (on_site, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Principal Data Scientist](https://jobs.lever.co/meesho/3d5bf582-493f-4298-b7de-e42a7d58a358/apply)** — Meesho
-  - **Location:** Bangalore, Karnataka (on_site, not_remote)
-  - **Experience:** Senior / Experienced | **2026 Eligible:** No
-- **[Engineering Manager- Platform](https://jobs.lever.co/meesho/c428c9f1-d06c-47a3-aa61-7bd445401816/apply)** — Meesho
-  - **Location:** Bangalore, Karnataka (on_site, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Engineering Manager – AI Engineering](https://jobs.lever.co/meesho/a1cc7ad9-a233-4ba6-b53b-e56116f6ac27/apply)** — Meesho
-  - **Location:** Bangalore, Karnataka (on_site, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Engineering Manager -Backend](https://jobs.lever.co/meesho/cb16706c-296f-4567-a41f-86206a54ee29/apply)** — Meesho
-  - **Location:** Bangalore, Karnataka (on_site, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Director Data Science](https://jobs.lever.co/meesho/64821526-2485-4a76-9198-610ee3938bb1/apply)** — Meesho
-  - **Location:** Bangalore, Karnataka (on_site, not_remote)
-  - **Experience:** Senior / Experienced | **2026 Eligible:** No
-- **[Data Scientist III (Team- Valmo)](https://jobs.lever.co/meesho/9c642a77-5b07-40a2-a7f0-0c396b2b97c5/apply)** — Meesho
-  - **Location:** Bangalore, Karnataka (on_site, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Data Scientist III](https://jobs.lever.co/meesho/489fe662-5d28-4305-953e-91ee21e8538c/apply)** — Meesho
-  - **Location:** Bangalore, Karnataka (on_site, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
+## Newly Discovered Opportunities (0)
+*No new jobs discovered since the previous successful scan.*
 
-## 2026 Graduate & Fresher Opportunities (259)
+## 2026 Graduate & Fresher Opportunities (258)
 - **[Year at Palantir - Software Engineer, Internship](https://jobs.lever.co/palantir/655f9937-a4ce-4e7d-80e2-a6659af07329/apply)** — Palantir
   - **Location:** New York, NY | **Source:** Palantir (LEVER)
   - **Experience:** Internship (Student)
@@ -856,259 +206,259 @@
 - **[Deployment Strategist, Internship](https://jobs.lever.co/palantir/774cf5c9-bf6a-4d77-bf60-d50ef1beb1a0/apply)** — Palantir
   - **Location:** Paris, France | **Source:** Palantir (LEVER)
   - **Experience:** Internship (Student)
-- **[IT Internal Controls](https://job-boards.greenhouse.io/gusto/jobs/7905578#app)** — Gusto (GREENHOUSE)
+- **[IT Internal Controls](https://job-boards.greenhouse.io/gusto/jobs/7905578#app)** — Gusto
   - **Location:** Denver, CO - Hybrid; New York, NY - Hybrid; San Francisco, CA - Hybrid | **Source:** Gusto (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Finance Intern (Summer 2027)](https://job-boards.greenhouse.io/gusto/jobs/8257115#app)** — Gusto (GREENHOUSE)
+- **[Finance Intern (Summer 2027)](https://job-boards.greenhouse.io/gusto/jobs/8257115#app)** — Gusto
   - **Location:** New York, NY - Hybrid | **Source:** Gusto (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Product Manager, MBA Intern](https://careers.duolingo.com/jobs/8888045002?gh_jid=8888045002#app)** — Duolingo (GREENHOUSE)
+- **[Product Manager, MBA Intern](https://careers.duolingo.com/jobs/8888045002?gh_jid=8888045002#app)** — Duolingo
   - **Location:** Pittsburgh, PA | **Source:** Duolingo (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Illustrator, Intern](https://careers.duolingo.com/jobs/8863967002?gh_jid=8863967002#app)** — Duolingo (GREENHOUSE)
+- **[Illustrator, Intern](https://careers.duolingo.com/jobs/8863967002?gh_jid=8863967002#app)** — Duolingo
   - **Location:** Detroit, MI | **Source:** Duolingo (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Data Scientist, Intern (PhD)](https://careers.duolingo.com/jobs/8888848002?gh_jid=8888848002#app)** — Duolingo (GREENHOUSE)
+- **[Data Scientist, Intern (PhD)](https://careers.duolingo.com/jobs/8888848002?gh_jid=8888848002#app)** — Duolingo
   - **Location:** New York, NY; Pittsburgh, PA | **Source:** Duolingo (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Data Scientist, Intern](https://careers.duolingo.com/jobs/8888721002?gh_jid=8888721002#app)** — Duolingo (GREENHOUSE)
+- **[Data Scientist, Intern](https://careers.duolingo.com/jobs/8888721002?gh_jid=8888721002#app)** — Duolingo
   - **Location:** New York, NY; Pittsburgh, PA | **Source:** Duolingo (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[AI Research Engineer, New PhD Graduate](https://careers.duolingo.com/jobs/8881612002?gh_jid=8881612002#app)** — Duolingo (GREENHOUSE)
+- **[AI Research Engineer, New PhD Graduate](https://careers.duolingo.com/jobs/8881612002?gh_jid=8881612002#app)** — Duolingo
   - **Location:** New York, NY; Pittsburgh, PA | **Source:** Duolingo (GREENHOUSE)
   - **Experience:** Graduate / Early Career
 - **[Head of Internal Communications](https://jobs.ashbyhq.com/vanta/4ecbf29d-7566-471a-96de-d604489ae5d0/application)** — Vanta
   - **Location:** Remote U.S. | **Source:** Vanta (ASHBY)
   - **Experience:** Internship (Student)
-- **[Senior International Payroll Analyst](https://job-boards.greenhouse.io/twilio/jobs/8249285#app)** — Twilio (GREENHOUSE)
+- **[Senior International Payroll Analyst](https://job-boards.greenhouse.io/twilio/jobs/8249285#app)** — Twilio
   - **Location:** Remote - Ireland | **Source:** Twilio (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Senior Internal Auditor](https://job-boards.greenhouse.io/twilio/jobs/8256427#app)** — Twilio (GREENHOUSE)
+- **[Senior Internal Auditor](https://job-boards.greenhouse.io/twilio/jobs/8256427#app)** — Twilio
   - **Location:** Remote - US | **Source:** Twilio (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Senior Internal Auditor](https://job-boards.greenhouse.io/twilio/jobs/8256912#app)** — Twilio (GREENHOUSE)
+- **[Senior Internal Auditor](https://job-boards.greenhouse.io/twilio/jobs/8256912#app)** — Twilio
   - **Location:** Remote - Canada | **Source:** Twilio (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[UX Quantitative Research Intern (USA)](https://www.pinterestcareers.com/jobs/?gh_jid=8140217#app)** — Pinterest (GREENHOUSE)
+- **[UX Quantitative Research Intern (USA)](https://www.pinterestcareers.com/jobs/?gh_jid=8140217#app)** — Pinterest
   - **Location:** Remote, US | **Source:** Pinterest (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Solutions Engineer Intern 2027 (USA)](https://www.pinterestcareers.com/jobs/?gh_jid=8214788#app)** — Pinterest (GREENHOUSE)
+- **[Solutions Engineer Intern 2027 (USA)](https://www.pinterestcareers.com/jobs/?gh_jid=8214788#app)** — Pinterest
   - **Location:** San Francisco, CA, US; Remote, US | **Source:** Pinterest (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Software Engineer Intern 2027 (USA)](https://www.pinterestcareers.com/jobs/?gh_jid=7838577#app)** — Pinterest (GREENHOUSE)
+- **[Software Engineer Intern 2027 (USA)](https://www.pinterestcareers.com/jobs/?gh_jid=7838577#app)** — Pinterest
   - **Location:** San Francisco, CA, US; Remote, US | **Source:** Pinterest (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Software Engineering Intern 2027 (Zurich)](https://www.pinterestcareers.com/jobs/?gh_jid=8214745#app)** — Pinterest (GREENHOUSE)
+- **[Software Engineering Intern 2027 (Zurich)](https://www.pinterestcareers.com/jobs/?gh_jid=8214745#app)** — Pinterest
   - **Location:** Zurich, CH | **Source:** Pinterest (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Software Engineering Intern 2027 (Toronto)](https://www.pinterestcareers.com/jobs/?gh_jid=8138039#app)** — Pinterest (GREENHOUSE)
+- **[Software Engineering Intern 2027 (Toronto)](https://www.pinterestcareers.com/jobs/?gh_jid=8138039#app)** — Pinterest
   - **Location:** Toronto, ON, CA | **Source:** Pinterest (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Software Engineering Intern 2027 (Dublin)](https://www.pinterestcareers.com/jobs/?gh_jid=8138034#app)** — Pinterest (GREENHOUSE)
+- **[Software Engineering Intern 2027 (Dublin)](https://www.pinterestcareers.com/jobs/?gh_jid=8138034#app)** — Pinterest
   - **Location:** Dublin, IE | **Source:** Pinterest (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[PhD Machine Learning Internship 2027 (USA)](https://www.pinterestcareers.com/jobs/?gh_jid=8140140#app)** — Pinterest (GREENHOUSE)
+- **[PhD Machine Learning Internship 2027 (USA)](https://www.pinterestcareers.com/jobs/?gh_jid=8140140#app)** — Pinterest
   - **Location:** San Francisco, CA, US; Palo Alto, CA, US; Seattle, WA, US; New York, NY, US | **Source:** Pinterest (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[PhD Data Science Internship 2027 (USA)](https://www.pinterestcareers.com/jobs/?gh_jid=8140169#app)** — Pinterest (GREENHOUSE)
+- **[PhD Data Science Internship 2027 (USA)](https://www.pinterestcareers.com/jobs/?gh_jid=8140169#app)** — Pinterest
   - **Location:** San Francisco, CA, US; Palo Alto, CA, US; Seattle, WA, US; New York, NY, US | **Source:** Pinterest (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Master's Machine Learning Internship 2027 (USA)](https://www.pinterestcareers.com/jobs/?gh_jid=8138090#app)** — Pinterest (GREENHOUSE)
+- **[Master's Machine Learning Internship 2027 (USA)](https://www.pinterestcareers.com/jobs/?gh_jid=8138090#app)** — Pinterest
   - **Location:** San Francisco, CA, US; Palo Alto, CA, US; Seattle, WA, US; New York, NY, US | **Source:** Pinterest (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Master's Data Science Internship 2027 (USA)](https://www.pinterestcareers.com/jobs/?gh_jid=8138097#app)** — Pinterest (GREENHOUSE)
+- **[Master's Data Science Internship 2027 (USA)](https://www.pinterestcareers.com/jobs/?gh_jid=8138097#app)** — Pinterest
   - **Location:** San Francisco, CA, US; Palo Alto, CA, US; Seattle, WA, US; New York, NY, US | **Source:** Pinterest (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Machine Learning Intern 2027 (Zurich)](https://www.pinterestcareers.com/jobs/?gh_jid=8214757#app)** — Pinterest (GREENHOUSE)
+- **[Machine Learning Intern 2027 (Zurich)](https://www.pinterestcareers.com/jobs/?gh_jid=8214757#app)** — Pinterest
   - **Location:** Zurich, CH | **Source:** Pinterest (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Machine Learning Intern 2027 (Toronto)](https://www.pinterestcareers.com/jobs/?gh_jid=8138080#app)** — Pinterest (GREENHOUSE)
+- **[Machine Learning Intern 2027 (Toronto)](https://www.pinterestcareers.com/jobs/?gh_jid=8138080#app)** — Pinterest
   - **Location:** Toronto, ON, CA | **Source:** Pinterest (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Machine Learning Intern 2027 (Dublin)](https://www.pinterestcareers.com/jobs/?gh_jid=8244922#app)** — Pinterest (GREENHOUSE)
+- **[Machine Learning Intern 2027 (Dublin)](https://www.pinterestcareers.com/jobs/?gh_jid=8244922#app)** — Pinterest
   - **Location:** Dublin, IE | **Source:** Pinterest (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Staff PM, International Growth & Expansion](https://boards.greenhouse.io/robinhood/jobs/8060585?t=gh_src=&gh_jid=8060585#app)** — Robinhood (GREENHOUSE)
+- **[Staff PM, International Growth & Expansion](https://boards.greenhouse.io/robinhood/jobs/8060585?t=gh_src=&gh_jid=8060585#app)** — Robinhood
   - **Location:** Menlo Park, CA; New York, NY | **Source:** Robinhood (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Senior Software Engineer, International](https://boards.greenhouse.io/robinhood/jobs/8126312?t=gh_src=&gh_jid=8126312#app)** — Robinhood (GREENHOUSE)
+- **[Senior Software Engineer, International](https://boards.greenhouse.io/robinhood/jobs/8126312?t=gh_src=&gh_jid=8126312#app)** — Robinhood
   - **Location:** Menlo Park, CA; New York, NY | **Source:** Robinhood (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Senior Software Engineer, International](https://boards.greenhouse.io/robinhood/jobs/8126314?t=gh_src=&gh_jid=8126314#app)** — Robinhood (GREENHOUSE)
+- **[Senior Software Engineer, International](https://boards.greenhouse.io/robinhood/jobs/8126314?t=gh_src=&gh_jid=8126314#app)** — Robinhood
   - **Location:** Toronto, Canada | **Source:** Robinhood (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Senior PM, International Trading](https://boards.greenhouse.io/robinhood/jobs/8060600?t=gh_src=&gh_jid=8060600#app)** — Robinhood (GREENHOUSE)
+- **[Senior PM, International Trading](https://boards.greenhouse.io/robinhood/jobs/8060600?t=gh_src=&gh_jid=8060600#app)** — Robinhood
   - **Location:** Menlo Park, CA; New York, NY | **Source:** Robinhood (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Product Designer, International](https://boards.greenhouse.io/robinhood/jobs/8240638?t=gh_src=&gh_jid=8240638#app)** — Robinhood (GREENHOUSE)
+- **[Product Designer, International](https://boards.greenhouse.io/robinhood/jobs/8240638?t=gh_src=&gh_jid=8240638#app)** — Robinhood
   - **Location:** Menlo Park, CA; New York, NY | **Source:** Robinhood (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[iOS Developer, International](https://boards.greenhouse.io/robinhood/jobs/8246088?t=gh_src=&gh_jid=8246088#app)** — Robinhood (GREENHOUSE)
+- **[iOS Developer, International](https://boards.greenhouse.io/robinhood/jobs/8246088?t=gh_src=&gh_jid=8246088#app)** — Robinhood
   - **Location:** Toronto, Canada | **Source:** Robinhood (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Investment Analyst MBA Intern, Robinhood Ventures (Summer 2027)](https://boards.greenhouse.io/robinhood/jobs/8198187?t=gh_src=&gh_jid=8198187#app)** — Robinhood (GREENHOUSE)
+- **[Investment Analyst MBA Intern, Robinhood Ventures (Summer 2027)](https://boards.greenhouse.io/robinhood/jobs/8198187?t=gh_src=&gh_jid=8198187#app)** — Robinhood
   - **Location:** Menlo Park, CA | **Source:** Robinhood (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Internal Audit Senior Manager, Crypto](https://boards.greenhouse.io/robinhood/jobs/8250286?t=gh_src=&gh_jid=8250286#app)** — Robinhood (GREENHOUSE)
+- **[Internal Audit Senior Manager, Crypto](https://boards.greenhouse.io/robinhood/jobs/8250286?t=gh_src=&gh_jid=8250286#app)** — Robinhood
   - **Location:** Menlo Park, CA; New York, NY | **Source:** Robinhood (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Internal Audit Senior Associate](https://boards.greenhouse.io/robinhood/jobs/8202146?t=gh_src=&gh_jid=8202146#app)** — Robinhood (GREENHOUSE)
+- **[Internal Audit Senior Associate](https://boards.greenhouse.io/robinhood/jobs/8202146?t=gh_src=&gh_jid=8202146#app)** — Robinhood
   - **Location:** Ljubljana, Slovenia | **Source:** Robinhood (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Fraud Operations Intern (Summer 2027)](https://boards.greenhouse.io/robinhood/jobs/8198241?t=gh_src=&gh_jid=8198241#app)** — Robinhood (GREENHOUSE)
+- **[Fraud Operations Intern (Summer 2027)](https://boards.greenhouse.io/robinhood/jobs/8198241?t=gh_src=&gh_jid=8198241#app)** — Robinhood
   - **Location:** Denver, CO | **Source:** Robinhood (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Engineering Manager, International](https://boards.greenhouse.io/robinhood/jobs/8175215?t=gh_src=&gh_jid=8175215#app)** — Robinhood (GREENHOUSE)
+- **[Engineering Manager, International](https://boards.greenhouse.io/robinhood/jobs/8175215?t=gh_src=&gh_jid=8175215#app)** — Robinhood
   - **Location:** Toronto, Canada | **Source:** Robinhood (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Engineering Manager, International](https://boards.greenhouse.io/robinhood/jobs/8175213?t=gh_src=&gh_jid=8175213#app)** — Robinhood (GREENHOUSE)
+- **[Engineering Manager, International](https://boards.greenhouse.io/robinhood/jobs/8175213?t=gh_src=&gh_jid=8175213#app)** — Robinhood
   - **Location:** New York, NY | **Source:** Robinhood (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Software Engineer Intern (Summer 2027)](https://boards.greenhouse.io/figma/jobs/6143238004?gh_jid=6143238004#app)** — Figma (GREENHOUSE)
+- **[Software Engineer Intern (Summer 2027)](https://boards.greenhouse.io/figma/jobs/6143238004?gh_jid=6143238004#app)** — Figma
   - **Location:** San Francisco, CA • New York, NY | **Source:** Figma (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Software Engineer Intern (London, United Kingdom) (Summer 2027)](https://boards.greenhouse.io/figma/jobs/6152695004?gh_jid=6152695004#app)** — Figma (GREENHOUSE)
+- **[Software Engineer Intern (London, United Kingdom) (Summer 2027)](https://boards.greenhouse.io/figma/jobs/6152695004?gh_jid=6152695004#app)** — Figma
   - **Location:** London, England | **Source:** Figma (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Product Design Intern (2027)](https://boards.greenhouse.io/figma/jobs/6180005004?gh_jid=6180005004#app)** — Figma (GREENHOUSE)
+- **[Product Design Intern (2027)](https://boards.greenhouse.io/figma/jobs/6180005004?gh_jid=6180005004#app)** — Figma
   - **Location:** San Francisco, CA • New York, NY | **Source:** Figma (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[PhD Intern, Software Engineer - Graphics (2027)](https://boards.greenhouse.io/figma/jobs/6219995004?gh_jid=6219995004#app)** — Figma (GREENHOUSE)
+- **[PhD Intern, Software Engineer - Graphics (2027)](https://boards.greenhouse.io/figma/jobs/6219995004?gh_jid=6219995004#app)** — Figma
   - **Location:** San Francisco, CA • New York, NY | **Source:** Figma (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[PhD Intern, Data Science (2027)](https://boards.greenhouse.io/figma/jobs/6200626004?gh_jid=6200626004#app)** — Figma (GREENHOUSE)
+- **[PhD Intern, Data Science (2027)](https://boards.greenhouse.io/figma/jobs/6200626004?gh_jid=6200626004#app)** — Figma
   - **Location:** San Francisco, CA • New York, NY | **Source:** Figma (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[PhD Intern, AI Applied Scientist (2027)](https://boards.greenhouse.io/figma/jobs/6207801004?gh_jid=6207801004#app)** — Figma (GREENHOUSE)
+- **[PhD Intern, AI Applied Scientist (2027)](https://boards.greenhouse.io/figma/jobs/6207801004?gh_jid=6207801004#app)** — Figma
   - **Location:** San Francisco, CA • New York, NY | **Source:** Figma (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Data Science Intern (2027)](https://boards.greenhouse.io/figma/jobs/6178857004?gh_jid=6178857004#app)** — Figma (GREENHOUSE)
+- **[Data Science Intern (2027)](https://boards.greenhouse.io/figma/jobs/6178857004?gh_jid=6178857004#app)** — Figma
   - **Location:** San Francisco, CA • New York, NY | **Source:** Figma (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Data Engineer Intern (2027)](https://boards.greenhouse.io/figma/jobs/6178851004?gh_jid=6178851004#app)** — Figma (GREENHOUSE)
+- **[Data Engineer Intern (2027)](https://boards.greenhouse.io/figma/jobs/6178851004?gh_jid=6178851004#app)** — Figma
   - **Location:** San Francisco, CA • New York, NY | **Source:** Figma (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Senior Software Engineer - Full Stack Internal Tooling (Build and Deployment Platform)](https://job-boards.greenhouse.io/reddit/jobs/7976852#app)** — Reddit (GREENHOUSE)
+- **[Senior Software Engineer - Full Stack Internal Tooling (Build and Deployment Platform)](https://job-boards.greenhouse.io/reddit/jobs/7976852#app)** — Reddit
   - **Location:** Remote - United States | **Source:** Reddit (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[International Payroll Analyst](https://job-boards.greenhouse.io/reddit/jobs/8192369#app)** — Reddit (GREENHOUSE)
+- **[International Payroll Analyst](https://job-boards.greenhouse.io/reddit/jobs/8192369#app)** — Reddit
   - **Location:** Remote - United States | **Source:** Reddit (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[International Payroll Analyst](https://job-boards.greenhouse.io/reddit/jobs/8234154#app)** — Reddit (GREENHOUSE)
+- **[International Payroll Analyst](https://job-boards.greenhouse.io/reddit/jobs/8234154#app)** — Reddit
   - **Location:** Remote - United Kingdom | **Source:** Reddit (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Software Engineering Internship - San Francisco](https://www.samsara.com/company/careers/roles/8082091?gh_jid=8082091#app)** — Samsara (GREENHOUSE)
+- **[Software Engineering Internship - San Francisco](https://www.samsara.com/company/careers/roles/8082091?gh_jid=8082091#app)** — Samsara
   - **Location:** San Francisco - SF9 | **Source:** Samsara (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Account Development Representative Intern - Phoenix](https://www.samsara.com/company/careers/roles/8099799?gh_jid=8099799#app)** — Samsara (GREENHOUSE)
+- **[Account Development Representative Intern - Phoenix](https://www.samsara.com/company/careers/roles/8099799?gh_jid=8099799#app)** — Samsara
   - **Location:** Phoenix, Arizona, United States | **Source:** Samsara (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Account Development Representative Intern - Atlanta](https://www.samsara.com/company/careers/roles/8103119?gh_jid=8103119#app)** — Samsara (GREENHOUSE)
+- **[Account Development Representative Intern - Atlanta](https://www.samsara.com/company/careers/roles/8103119?gh_jid=8103119#app)** — Samsara
   - **Location:** Atlanta, Georgia, United States | **Source:** Samsara (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Strategic Finance & Analytics Intern (MBA)](https://careers.airbnb.com/positions/8285171?gh_jid=8285171#app)** — Airbnb (GREENHOUSE)
+- **[Strategic Finance & Analytics Intern (MBA)](https://careers.airbnb.com/positions/8285171?gh_jid=8285171#app)** — Airbnb
   - **Location:** United States | **Source:** Airbnb (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Staff Experience Designer, International](https://careers.airbnb.com/positions/8121074?gh_jid=8121074#app)** — Airbnb (GREENHOUSE)
+- **[Staff Experience Designer, International](https://careers.airbnb.com/positions/8121074?gh_jid=8121074#app)** — Airbnb
   - **Location:** Singapore | **Source:** Airbnb (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[User Research Intern](https://www.coinbase.com/careers/positions/8175360?gh_jid=8175360#app)** — Coinbase (GREENHOUSE)
+- **[User Research Intern](https://www.coinbase.com/careers/positions/8175360?gh_jid=8175360#app)** — Coinbase
   - **Location:** Hybrid - San Francisco, CA | **Source:** Coinbase (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Tax Operations Intern](https://www.coinbase.com/careers/positions/8175453?gh_jid=8175453#app)** — Coinbase (GREENHOUSE)
+- **[Tax Operations Intern](https://www.coinbase.com/careers/positions/8175453?gh_jid=8175453#app)** — Coinbase
   - **Location:** Hybrid - New York, NY | **Source:** Coinbase (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Tax Information Reporting Intern](https://www.coinbase.com/careers/positions/8221241?gh_jid=8221241#app)** — Coinbase (GREENHOUSE)
+- **[Tax Information Reporting Intern](https://www.coinbase.com/careers/positions/8221241?gh_jid=8221241#app)** — Coinbase
   - **Location:** Hybrid - New York, NY | **Source:** Coinbase (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Strategic Finance Intern](https://www.coinbase.com/careers/positions/8175438?gh_jid=8175438#app)** — Coinbase (GREENHOUSE)
+- **[Strategic Finance Intern](https://www.coinbase.com/careers/positions/8175438?gh_jid=8175438#app)** — Coinbase
   - **Location:** Hybrid - New York, NY | **Source:** Coinbase (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Software Engineer Intern](https://www.coinbase.com/careers/positions/8168315?gh_jid=8168315#app)** — Coinbase (GREENHOUSE)
+- **[Software Engineer Intern](https://www.coinbase.com/careers/positions/8168315?gh_jid=8168315#app)** — Coinbase
   - **Location:** Hybrid - San Francisco, CA | **Source:** Coinbase (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Senior Internal Communications Manager, People](https://www.coinbase.com/careers/positions/8162914?gh_jid=8162914#app)** — Coinbase (GREENHOUSE)
+- **[Senior Internal Communications Manager, People](https://www.coinbase.com/careers/positions/8162914?gh_jid=8162914#app)** — Coinbase
   - **Location:** Remote - USA | **Source:** Coinbase (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Sales Intern](https://www.coinbase.com/careers/positions/8187551?gh_jid=8187551#app)** — Coinbase (GREENHOUSE)
+- **[Sales Intern](https://www.coinbase.com/careers/positions/8187551?gh_jid=8187551#app)** — Coinbase
   - **Location:** Hybrid - New York, NY | **Source:** Coinbase (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Real Estate & Builds Intern](https://www.coinbase.com/careers/positions/8175507?gh_jid=8175507#app)** — Coinbase (GREENHOUSE)
+- **[Real Estate & Builds Intern](https://www.coinbase.com/careers/positions/8175507?gh_jid=8175507#app)** — Coinbase
   - **Location:** Hybrid - New York, NY | **Source:** Coinbase (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Product Design Intern](https://www.coinbase.com/careers/positions/8175339?gh_jid=8175339#app)** — Coinbase (GREENHOUSE)
+- **[Product Design Intern](https://www.coinbase.com/careers/positions/8175339?gh_jid=8175339#app)** — Coinbase
   - **Location:** Hybrid - San Francisco, CA | **Source:** Coinbase (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Policy Intern](https://www.coinbase.com/careers/positions/8175556?gh_jid=8175556#app)** — Coinbase (GREENHOUSE)
+- **[Policy Intern](https://www.coinbase.com/careers/positions/8175556?gh_jid=8175556#app)** — Coinbase
   - **Location:** Hybrid - New York, NY | **Source:** Coinbase (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[People Analytics Intern](https://www.coinbase.com/careers/positions/8175517?gh_jid=8175517#app)** — Coinbase (GREENHOUSE)
+- **[People Analytics Intern](https://www.coinbase.com/careers/positions/8175517?gh_jid=8175517#app)** — Coinbase
   - **Location:** Hybrid - New York, NY | **Source:** Coinbase (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Payment Risk Intern](https://www.coinbase.com/careers/positions/8175447?gh_jid=8175447#app)** — Coinbase (GREENHOUSE)
+- **[Payment Risk Intern](https://www.coinbase.com/careers/positions/8175447?gh_jid=8175447#app)** — Coinbase
   - **Location:** Hybrid - New York, NY | **Source:** Coinbase (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Machine Learning Engineer Intern](https://www.coinbase.com/careers/positions/8175441?gh_jid=8175441#app)** — Coinbase (GREENHOUSE)
+- **[Machine Learning Engineer Intern](https://www.coinbase.com/careers/positions/8175441?gh_jid=8175441#app)** — Coinbase
   - **Location:** Hybrid - San Francisco, CA | **Source:** Coinbase (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Learning & Development Intern](https://www.coinbase.com/careers/positions/8175514?gh_jid=8175514#app)** — Coinbase (GREENHOUSE)
+- **[Learning & Development Intern](https://www.coinbase.com/careers/positions/8175514?gh_jid=8175514#app)** — Coinbase
   - **Location:** Hybrid - New York, NY | **Source:** Coinbase (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Internal Communications Manager](https://www.coinbase.com/careers/positions/8162911?gh_jid=8162911#app)** — Coinbase (GREENHOUSE)
+- **[Internal Communications Manager](https://www.coinbase.com/careers/positions/8162911?gh_jid=8162911#app)** — Coinbase
   - **Location:** Remote - USA | **Source:** Coinbase (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Internal Audit Senior Associate, Operations & Compliance](https://www.coinbase.com/careers/positions/8114684?gh_jid=8114684#app)** — Coinbase (GREENHOUSE)
+- **[Internal Audit Senior Associate, Operations & Compliance](https://www.coinbase.com/careers/positions/8114684?gh_jid=8114684#app)** — Coinbase
   - **Location:** Remote - USA | **Source:** Coinbase (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Internal Audit Manager](https://www.coinbase.com/careers/positions/8097292?gh_jid=8097292#app)** — Coinbase (GREENHOUSE)
+- **[Internal Audit Manager](https://www.coinbase.com/careers/positions/8097292?gh_jid=8097292#app)** — Coinbase
   - **Location:** Remote - Luxembourg | **Source:** Coinbase (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Internal Audit Intern](https://www.coinbase.com/careers/positions/8175432?gh_jid=8175432#app)** — Coinbase (GREENHOUSE)
+- **[Internal Audit Intern](https://www.coinbase.com/careers/positions/8175432?gh_jid=8175432#app)** — Coinbase
   - **Location:** Hybrid - New York, NY | **Source:** Coinbase (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Internal Audit Analytics Intern](https://www.coinbase.com/careers/positions/8221238?gh_jid=8221238#app)** — Coinbase (GREENHOUSE)
+- **[Internal Audit Analytics Intern](https://www.coinbase.com/careers/positions/8221238?gh_jid=8221238#app)** — Coinbase
   - **Location:** Hybrid - New York, NY | **Source:** Coinbase (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Institutional Operations Intern](https://www.coinbase.com/careers/positions/8175569?gh_jid=8175569#app)** — Coinbase (GREENHOUSE)
+- **[Institutional Operations Intern](https://www.coinbase.com/careers/positions/8175569?gh_jid=8175569#app)** — Coinbase
   - **Location:** Hybrid - New York, NY | **Source:** Coinbase (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Forward Deployed Engineer Intern (HR Technology)](https://www.coinbase.com/careers/positions/8175510?gh_jid=8175510#app)** — Coinbase (GREENHOUSE)
+- **[Forward Deployed Engineer Intern (HR Technology)](https://www.coinbase.com/careers/positions/8175510?gh_jid=8175510#app)** — Coinbase
   - **Location:** Hybrid - New York, NY | **Source:** Coinbase (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Employee and Workplace Experience Intern](https://www.coinbase.com/careers/positions/8175429?gh_jid=8175429#app)** — Coinbase (GREENHOUSE)
+- **[Employee and Workplace Experience Intern](https://www.coinbase.com/careers/positions/8175429?gh_jid=8175429#app)** — Coinbase
   - **Location:** Hybrid - New York, NY | **Source:** Coinbase (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Data Science Intern](https://www.coinbase.com/careers/positions/8175462?gh_jid=8175462#app)** — Coinbase (GREENHOUSE)
+- **[Data Science Intern](https://www.coinbase.com/careers/positions/8175462?gh_jid=8175462#app)** — Coinbase
   - **Location:** Hybrid - New York, NY | **Source:** Coinbase (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Data Engineer Intern](https://www.coinbase.com/careers/positions/8175459?gh_jid=8175459#app)** — Coinbase (GREENHOUSE)
+- **[Data Engineer Intern](https://www.coinbase.com/careers/positions/8175459?gh_jid=8175459#app)** — Coinbase
   - **Location:** Hybrid - San Francisco, CA | **Source:** Coinbase (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Crypto Inventory Operations Intern](https://www.coinbase.com/careers/positions/8175435?gh_jid=8175435#app)** — Coinbase (GREENHOUSE)
+- **[Crypto Inventory Operations Intern](https://www.coinbase.com/careers/positions/8175435?gh_jid=8175435#app)** — Coinbase
   - **Location:** Hybrid - New York, NY | **Source:** Coinbase (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Credit Risk Intern](https://www.coinbase.com/careers/positions/8175369?gh_jid=8175369#app)** — Coinbase (GREENHOUSE)
+- **[Credit Risk Intern](https://www.coinbase.com/careers/positions/8175369?gh_jid=8175369#app)** — Coinbase
   - **Location:** Hybrid - New York, NY | **Source:** Coinbase (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Compliance, International Investigations Associate](https://www.coinbase.com/careers/positions/8224726?gh_jid=8224726#app)** — Coinbase (GREENHOUSE)
+- **[Compliance, International Investigations Associate](https://www.coinbase.com/careers/positions/8224726?gh_jid=8224726#app)** — Coinbase
   - **Location:** Remote - UK | **Source:** Coinbase (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Business Controller Intern](https://www.coinbase.com/careers/positions/8175366?gh_jid=8175366#app)** — Coinbase (GREENHOUSE)
+- **[Business Controller Intern](https://www.coinbase.com/careers/positions/8175366?gh_jid=8175366#app)** — Coinbase
   - **Location:** Hybrid - New York, NY | **Source:** Coinbase (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Associate Product Manager Intern](https://www.coinbase.com/careers/positions/8168322?gh_jid=8168322#app)** — Coinbase (GREENHOUSE)
+- **[Associate Product Manager Intern](https://www.coinbase.com/careers/positions/8168322?gh_jid=8168322#app)** — Coinbase
   - **Location:** Hybrid - San Francisco, CA | **Source:** Coinbase (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Associate Manager, Internal Audit](https://www.coinbase.com/careers/positions/8154987?gh_jid=8154987#app)** — Coinbase (GREENHOUSE)
+- **[Associate Manager, Internal Audit](https://www.coinbase.com/careers/positions/8154987?gh_jid=8154987#app)** — Coinbase
   - **Location:** Remote - UK | **Source:** Coinbase (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Analytics Engineer Intern](https://www.coinbase.com/careers/positions/8175471?gh_jid=8175471#app)** — Coinbase (GREENHOUSE)
+- **[Analytics Engineer Intern](https://www.coinbase.com/careers/positions/8175471?gh_jid=8175471#app)** — Coinbase
   - **Location:** Hybrid - New York, NY | **Source:** Coinbase (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Accounting Intern](https://www.coinbase.com/careers/positions/8173991?gh_jid=8173991#app)** — Coinbase (GREENHOUSE)
+- **[Accounting Intern](https://www.coinbase.com/careers/positions/8173991?gh_jid=8173991#app)** — Coinbase
   - **Location:** Hybrid - New York, NY | **Source:** Coinbase (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Accelerations Programs Intern](https://www.coinbase.com/careers/positions/8175363?gh_jid=8175363#app)** — Coinbase (GREENHOUSE)
+- **[Accelerations Programs Intern](https://www.coinbase.com/careers/positions/8175363?gh_jid=8175363#app)** — Coinbase
   - **Location:** Hybrid - New York, NY | **Source:** Coinbase (GREENHOUSE)
   - **Experience:** Internship (Student)
 - **[Software Engineering Intern, iOS](https://jobs.ashbyhq.com/ramp/b66be397-240b-41a6-9b05-493299b270a9/application)** — Ramp
@@ -1132,217 +482,214 @@
 - **[Applied Scientist Intern](https://jobs.ashbyhq.com/ramp/b39ceb08-a0a7-4f8b-a760-2fb88e209956/application)** — Ramp
   - **Location:** Remote (New York, NY (HQ)) | **Source:** Ramp (ASHBY)
   - **Experience:** Internship (Student)
-- **[Senior Recruiter, Emerging Talent](https://jobs.ashbyhq.com/ramp/b0433f82-e0c0-4dd8-9d41-c6bf2371c2ea/application)** — Ramp
-  - **Location:** Remote (New York, NY (HQ)) | **Source:** Ramp (ASHBY)
-  - **Experience:** Internship (Student)
 - **[Product Manager | International](https://jobs.ashbyhq.com/ramp/8baec095-2235-41ab-ab64-9abc57823b4b/application)** — Ramp
   - **Location:** Remote (New York, NY (HQ), San Francisco, CA) | **Source:** Ramp (ASHBY)
   - **Experience:** Internship (Student)
-- **[Staff Product Manager - Internal AI](https://www.mongodb.com/careers/job/?gh_jid=7781724#app)** — MongoDB (GREENHOUSE)
+- **[Staff Product Manager - Internal AI](https://www.mongodb.com/careers/job/?gh_jid=7781724#app)** — MongoDB
   - **Location:** Palo Alto | **Source:** MongoDB (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Senior Specialist 2, Internal Audit](https://www.mongodb.com/careers/job/?gh_jid=8160600#app)** — MongoDB (GREENHOUSE)
+- **[Senior Specialist 2, Internal Audit](https://www.mongodb.com/careers/job/?gh_jid=8160600#app)** — MongoDB
   - **Location:** Gurugram | **Source:** MongoDB (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Product Manager, Internal Financial Data](https://www.mongodb.com/careers/job/?gh_jid=7908293#app)** — MongoDB (GREENHOUSE)
+- **[Product Manager, Internal Financial Data](https://www.mongodb.com/careers/job/?gh_jid=7908293#app)** — MongoDB
   - **Location:** Austin; New York City; Palo Alto; San Francisco; United States | **Source:** MongoDB (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[2027 - Software Engineer Intern, Dublin - 6 Month Internship](https://www.mongodb.com/careers/job/?gh_jid=8258279#app)** — MongoDB (GREENHOUSE)
+- **[2027 - Software Engineer Intern, Dublin - 6 Month Internship](https://www.mongodb.com/careers/job/?gh_jid=8258279#app)** — MongoDB
   - **Location:** Dublin | **Source:** MongoDB (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Senior Software Engineer - Query Engine, Database Internals - Elasticsearch](https://jobs.elastic.co/jobs?gh_jid=7723819&gh_jid=7723819#app)** — Elastic (GREENHOUSE)
+- **[Senior Software Engineer - Query Engine, Database Internals - Elasticsearch](https://jobs.elastic.co/jobs?gh_jid=7723819&gh_jid=7723819#app)** — Elastic
   - **Location:** United States | **Source:** Elastic (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Senior Software Developer - Query Engine, Database Internals - Elasticsearch](https://jobs.elastic.co/jobs?gh_jid=8174948&gh_jid=8174948#app)** — Elastic (GREENHOUSE)
+- **[Senior Software Developer - Query Engine, Database Internals - Elasticsearch](https://jobs.elastic.co/jobs?gh_jid=8174948&gh_jid=8174948#app)** — Elastic
   - **Location:** Canada | **Source:** Elastic (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Principal Software Engineer - Query Engine, Database Internals - Elasticsearch](https://jobs.elastic.co/jobs?gh_jid=7784606&gh_jid=7784606#app)** — Elastic (GREENHOUSE)
+- **[Principal Software Engineer - Query Engine, Database Internals - Elasticsearch](https://jobs.elastic.co/jobs?gh_jid=7784606&gh_jid=7784606#app)** — Elastic
   - **Location:** United States | **Source:** Elastic (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Principal Software Developer - Query Engine, Database Internals - Elasticsearch](https://jobs.elastic.co/jobs?gh_jid=8169102&gh_jid=8169102#app)** — Elastic (GREENHOUSE)
+- **[Principal Software Developer - Query Engine, Database Internals - Elasticsearch](https://jobs.elastic.co/jobs?gh_jid=8169102&gh_jid=8169102#app)** — Elastic
   - **Location:** Canada | **Source:** Elastic (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Staff Software Engineer - Database Engine Internals](https://databricks.com/company/careers/open-positions/job?gh_jid=8012818002#app)** — Databricks (GREENHOUSE)
+- **[Staff Software Engineer - Database Engine Internals](https://databricks.com/company/careers/open-positions/job?gh_jid=8012818002#app)** — Databricks
   - **Location:** Belgrade, Serbia | **Source:** Databricks (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Staff Software Engineer - Database Engine Internals](https://databricks.com/company/careers/open-positions/job?gh_jid=5646866002#app)** — Databricks (GREENHOUSE)
+- **[Staff Software Engineer - Database Engine Internals](https://databricks.com/company/careers/open-positions/job?gh_jid=5646866002#app)** — Databricks
   - **Location:** San Francisco, California | **Source:** Databricks (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Staff Software Engineer - Database Engine Internals](https://databricks.com/company/careers/open-positions/job?gh_jid=6544386002#app)** — Databricks (GREENHOUSE)
+- **[Staff Software Engineer - Database Engine Internals](https://databricks.com/company/careers/open-positions/job?gh_jid=6544386002#app)** — Databricks
   - **Location:** Mountain View, California | **Source:** Databricks (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Sr. Legal Counsel, International Public Sector Compliance](https://databricks.com/company/careers/open-positions/job?gh_jid=8750820002#app)** — Databricks (GREENHOUSE)
+- **[Sr. Legal Counsel, International Public Sector Compliance](https://databricks.com/company/careers/open-positions/job?gh_jid=8750820002#app)** — Databricks
   - **Location:** Ireland | **Source:** Databricks (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Software Engineering Intern (2027 Start) - Winter](https://databricks.com/company/careers/open-positions/job?gh_jid=8732364002#app)** — Databricks (GREENHOUSE)
+- **[Software Engineering Intern (2027 Start) - Winter](https://databricks.com/company/careers/open-positions/job?gh_jid=8732364002#app)** — Databricks
   - **Location:** Bellevue, Washington; Mountain View, California; San Francisco, California | **Source:** Databricks (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Software Engineering Intern (2027 Start) - London](https://databricks.com/company/careers/open-positions/job?gh_jid=8847738002#app)** — Databricks (GREENHOUSE)
+- **[Software Engineering Intern (2027 Start) - London](https://databricks.com/company/careers/open-positions/job?gh_jid=8847738002#app)** — Databricks
   - **Location:** London, United Kingdom | **Source:** Databricks (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Software Engineering Intern (2027 Start) - Berlin](https://databricks.com/company/careers/open-positions/job?gh_jid=6866531002#app)** — Databricks (GREENHOUSE)
+- **[Software Engineering Intern (2027 Start) - Berlin](https://databricks.com/company/careers/open-positions/job?gh_jid=6866531002#app)** — Databricks
   - **Location:** Berlin, Germany | **Source:** Databricks (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Software Engineering Intern (2027 Start) - Belgrade](https://databricks.com/company/careers/open-positions/job?gh_jid=7640764002#app)** — Databricks (GREENHOUSE)
+- **[Software Engineering Intern (2027 Start) - Belgrade](https://databricks.com/company/careers/open-positions/job?gh_jid=7640764002#app)** — Databricks
   - **Location:** Belgrade, Serbia | **Source:** Databricks (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Software Engineering Intern (2027 Start) - Amsterdam](https://databricks.com/company/careers/open-positions/job?gh_jid=6866534002#app)** — Databricks (GREENHOUSE)
+- **[Software Engineering Intern (2027 Start) - Amsterdam](https://databricks.com/company/careers/open-positions/job?gh_jid=6866534002#app)** — Databricks
   - **Location:** Amsterdam, Netherlands | **Source:** Databricks (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Software Engineering Intern (2027 Start) - Aarhus](https://databricks.com/company/careers/open-positions/job?gh_jid=8133710002#app)** — Databricks (GREENHOUSE)
+- **[Software Engineering Intern (2027 Start) - Aarhus](https://databricks.com/company/careers/open-positions/job?gh_jid=8133710002#app)** — Databricks
   - **Location:** Aarhus, Denmark | **Source:** Databricks (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Software Engineering Intern (2027)](https://databricks.com/company/careers/open-positions/job?gh_jid=6865687002#app)** — Databricks (GREENHOUSE)
+- **[Software Engineering Intern (2027)](https://databricks.com/company/careers/open-positions/job?gh_jid=6865687002#app)** — Databricks
   - **Location:** Bellevue, Washington; Mountain View, California; San Francisco, California; Vancouver, Canada | **Source:** Databricks (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Software Engineer - Database Engine Internals](https://databricks.com/company/careers/open-positions/job?gh_jid=8012658002#app)** — Databricks (GREENHOUSE)
+- **[Software Engineer - Database Engine Internals](https://databricks.com/company/careers/open-positions/job?gh_jid=8012658002#app)** — Databricks
   - **Location:** Belgrade, Serbia | **Source:** Databricks (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Senior Software Engineer - Database Engine Internals](https://databricks.com/company/careers/open-positions/job?gh_jid=5048461002#app)** — Databricks (GREENHOUSE)
+- **[Senior Software Engineer - Database Engine Internals](https://databricks.com/company/careers/open-positions/job?gh_jid=5048461002#app)** — Databricks
   - **Location:** San Francisco, California | **Source:** Databricks (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Senior Software Engineer - Database Engine Internals](https://databricks.com/company/careers/open-positions/job?gh_jid=8012809002#app)** — Databricks (GREENHOUSE)
+- **[Senior Software Engineer - Database Engine Internals](https://databricks.com/company/careers/open-positions/job?gh_jid=8012809002#app)** — Databricks
   - **Location:** Belgrade, Serbia | **Source:** Databricks (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Senior Software Engineer - Database Engine Internals](https://databricks.com/company/careers/open-positions/job?gh_jid=6544383002#app)** — Databricks (GREENHOUSE)
+- **[Senior Software Engineer - Database Engine Internals](https://databricks.com/company/careers/open-positions/job?gh_jid=6544383002#app)** — Databricks
   - **Location:** Mountain View, California | **Source:** Databricks (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Product Management Intern (Summer 2027)](https://databricks.com/company/careers/open-positions/job?gh_jid=6883068002#app)** — Databricks (GREENHOUSE)
+- **[Product Management Intern (Summer 2027)](https://databricks.com/company/careers/open-positions/job?gh_jid=6883068002#app)** — Databricks
   - **Location:** Bellevue, Washington; Mountain View, California; San Francisco, California | **Source:** Databricks (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Product Management Intern (2027) - Berlin](https://databricks.com/company/careers/open-positions/job?gh_jid=8145776002#app)** — Databricks (GREENHOUSE)
+- **[Product Management Intern (2027) - Berlin](https://databricks.com/company/careers/open-positions/job?gh_jid=8145776002#app)** — Databricks
   - **Location:** Berlin, Germany | **Source:** Databricks (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Product Management Intern (2027) - Belgrade](https://databricks.com/company/careers/open-positions/job?gh_jid=8863328002#app)** — Databricks (GREENHOUSE)
+- **[Product Management Intern (2027) - Belgrade](https://databricks.com/company/careers/open-positions/job?gh_jid=8863328002#app)** — Databricks
   - **Location:** Belgrade, Serbia | **Source:** Databricks (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Product Management Intern (2027) - Amsterdam](https://databricks.com/company/careers/open-positions/job?gh_jid=8133715002#app)** — Databricks (GREENHOUSE)
+- **[Product Management Intern (2027) - Amsterdam](https://databricks.com/company/careers/open-positions/job?gh_jid=8133715002#app)** — Databricks
   - **Location:** Amsterdam, Netherlands | **Source:** Databricks (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Product Design Intern (2027 Start)](https://databricks.com/company/careers/open-positions/job?gh_jid=8787352002#app)** — Databricks (GREENHOUSE)
+- **[Product Design Intern (2027 Start)](https://databricks.com/company/careers/open-positions/job?gh_jid=8787352002#app)** — Databricks
   - **Location:** San Francisco, California; Seattle, Washington | **Source:** Databricks (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[PhD GenAI Research Scientist Intern](https://databricks.com/company/careers/open-positions/job?gh_jid=7011263002#app)** — Databricks (GREENHOUSE)
+- **[PhD GenAI Research Scientist Intern](https://databricks.com/company/careers/open-positions/job?gh_jid=7011263002#app)** — Databricks
   - **Location:** San Francisco, California | **Source:** Databricks (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[International Accounts Payable Manager](https://databricks.com/company/careers/open-positions/job?gh_jid=8717004002#app)** — Databricks (GREENHOUSE)
+- **[International Accounts Payable Manager](https://databricks.com/company/careers/open-positions/job?gh_jid=8717004002#app)** — Databricks
   - **Location:** Bengaluru, India | **Source:** Databricks (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Director, International Communications](https://databricks.com/company/careers/open-positions/job?gh_jid=8632282002#app)** — Databricks (GREENHOUSE)
+- **[Director, International Communications](https://databricks.com/company/careers/open-positions/job?gh_jid=8632282002#app)** — Databricks
   - **Location:** London, United Kingdom | **Source:** Databricks (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Software Engineer Intern (2027) - Austin, TX](https://boards.greenhouse.io/cloudflare/jobs/8199958?gh_jid=8199958#app)** — Cloudflare (GREENHOUSE)
+- **[Software Engineer Intern (2027) - Austin, TX](https://boards.greenhouse.io/cloudflare/jobs/8199958?gh_jid=8199958#app)** — Cloudflare
   - **Location:** In-Office | **Source:** Cloudflare (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Software Engineer Intern (2027)](https://boards.greenhouse.io/cloudflare/jobs/8245211?gh_jid=8245211#app)** — Cloudflare (GREENHOUSE)
+- **[Software Engineer Intern (2027)](https://boards.greenhouse.io/cloudflare/jobs/8245211?gh_jid=8245211#app)** — Cloudflare
   - **Location:** In-Office | **Source:** Cloudflare (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Software Engineer Intern (2027)](https://boards.greenhouse.io/cloudflare/jobs/8245197?gh_jid=8245197#app)** — Cloudflare (GREENHOUSE)
+- **[Software Engineer Intern (2027)](https://boards.greenhouse.io/cloudflare/jobs/8245197?gh_jid=8245197#app)** — Cloudflare
   - **Location:** In-Office | **Source:** Cloudflare (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Senior Software Engineer, Internal Fraud Platform](https://boards.greenhouse.io/cloudflare/jobs/8185561?gh_jid=8185561#app)** — Cloudflare (GREENHOUSE)
+- **[Senior Software Engineer, Internal Fraud Platform](https://boards.greenhouse.io/cloudflare/jobs/8185561?gh_jid=8185561#app)** — Cloudflare
   - **Location:** Hybrid | **Source:** Cloudflare (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Engineering Manager, Agentic Internet & Data Insights](https://boards.greenhouse.io/cloudflare/jobs/8143649?gh_jid=8143649#app)** — Cloudflare (GREENHOUSE)
+- **[Engineering Manager, Agentic Internet & Data Insights](https://boards.greenhouse.io/cloudflare/jobs/8143649?gh_jid=8143649#app)** — Cloudflare
   - **Location:** Hybrid | **Source:** Cloudflare (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Staff Software Engineer - Frontend](https://careers.datadoghq.com/detail/8202699/?gh_jid=8202699#app)** — Datadog (GREENHOUSE)
+- **[Staff Software Engineer - Frontend](https://careers.datadoghq.com/detail/8202699/?gh_jid=8202699#app)** — Datadog
   - **Location:** New York, New York, USA | **Source:** Datadog (GREENHOUSE)
   - **Experience:** Graduate / Early Career
-- **[Software Engineering Intern (Summer)](https://careers.datadoghq.com/detail/8052118/?gh_jid=8052118#app)** — Datadog (GREENHOUSE)
+- **[Software Engineering Intern (Summer)](https://careers.datadoghq.com/detail/8052118/?gh_jid=8052118#app)** — Datadog
   - **Location:** Boston, Massachusetts, USA; New York, New York, USA | **Source:** Datadog (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Software Engineering Intern](https://careers.datadoghq.com/detail/8114161/?gh_jid=8114161#app)** — Datadog (GREENHOUSE)
+- **[Software Engineering Intern](https://careers.datadoghq.com/detail/8114161/?gh_jid=8114161#app)** — Datadog
   - **Location:** Madrid, Spain | **Source:** Datadog (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Software Engineering Intern](https://careers.datadoghq.com/detail/8114186/?gh_jid=8114186#app)** — Datadog (GREENHOUSE)
+- **[Software Engineering Intern](https://careers.datadoghq.com/detail/8114186/?gh_jid=8114186#app)** — Datadog
   - **Location:** Paris, France | **Source:** Datadog (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Research Science Intern (PhD)](https://careers.datadoghq.com/detail/8203657/?gh_jid=8203657#app)** — Datadog (GREENHOUSE)
+- **[Research Science Intern (PhD)](https://careers.datadoghq.com/detail/8203657/?gh_jid=8203657#app)** — Datadog
   - **Location:** New York, New York, USA; Pittsburgh, Pennsylvania, USA | **Source:** Datadog (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Product Management Intern](https://careers.datadoghq.com/detail/8143729/?gh_jid=8143729#app)** — Datadog (GREENHOUSE)
+- **[Product Management Intern](https://careers.datadoghq.com/detail/8143729/?gh_jid=8143729#app)** — Datadog
   - **Location:** Paris, France | **Source:** Datadog (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Product Management Intern](https://careers.datadoghq.com/detail/8108241/?gh_jid=8108241#app)** — Datadog (GREENHOUSE)
+- **[Product Management Intern](https://careers.datadoghq.com/detail/8108241/?gh_jid=8108241#app)** — Datadog
   - **Location:** New York, New York, USA | **Source:** Datadog (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Manager, Internal Product Analytics](https://careers.datadoghq.com/detail/8128810/?gh_jid=8128810#app)** — Datadog (GREENHOUSE)
+- **[Manager, Internal Product Analytics](https://careers.datadoghq.com/detail/8128810/?gh_jid=8128810#app)** — Datadog
   - **Location:** New York, New York, USA | **Source:** Datadog (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[IT Support Technician Intern](https://careers.datadoghq.com/detail/8129799/?gh_jid=8129799#app)** — Datadog (GREENHOUSE)
+- **[IT Support Technician Intern](https://careers.datadoghq.com/detail/8129799/?gh_jid=8129799#app)** — Datadog
   - **Location:** Paris, France | **Source:** Datadog (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Applied Science Intern](https://careers.datadoghq.com/detail/8181440/?gh_jid=8181440#app)** — Datadog (GREENHOUSE)
+- **[Applied Science Intern](https://careers.datadoghq.com/detail/8181440/?gh_jid=8181440#app)** — Datadog
   - **Location:** Paris, France | **Source:** Datadog (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Software Engineer, Intern (Summer or Winter)](https://stripe.com/jobs/search?gh_jid=8130805#app)** — Stripe (GREENHOUSE)
+- **[Software Engineer, Intern (Summer or Winter)](https://stripe.com/jobs/search?gh_jid=8130805#app)** — Stripe
   - **Location:** Toronto | **Source:** Stripe (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Software Engineer, Intern (Summer or Winter)](https://stripe.com/jobs/search?gh_jid=8097801#app)** — Stripe (GREENHOUSE)
+- **[Software Engineer, Intern (Summer or Winter)](https://stripe.com/jobs/search?gh_jid=8097801#app)** — Stripe
   - **Location:** Dublin | **Source:** Stripe (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Software Engineer, Intern (Summer or Winter)](https://stripe.com/jobs/search?gh_jid=8128745#app)** — Stripe (GREENHOUSE)
+- **[Software Engineer, Intern (Summer or Winter)](https://stripe.com/jobs/search?gh_jid=8128745#app)** — Stripe
   - **Location:** San Francisco, Seattle, New York City | **Source:** Stripe (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Software Engineer, Internal Systems](https://stripe.com/jobs/search?gh_jid=7543868#app)** — Stripe (GREENHOUSE)
+- **[Software Engineer, Internal Systems](https://stripe.com/jobs/search?gh_jid=7543868#app)** — Stripe
   - **Location:** Bengaluru, India | **Source:** Stripe (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Software Engineer, Internal Identity](https://stripe.com/jobs/search?gh_jid=8265763#app)** — Stripe (GREENHOUSE)
+- **[Software Engineer, Internal Identity](https://stripe.com/jobs/search?gh_jid=8265763#app)** — Stripe
   - **Location:** na | **Source:** Stripe (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Software Engineer, Intern](https://stripe.com/jobs/search?gh_jid=8130807#app)** — Stripe (GREENHOUSE)
+- **[Software Engineer, Intern](https://stripe.com/jobs/search?gh_jid=8130807#app)** — Stripe
   - **Location:** Bucharest | **Source:** Stripe (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Software Engineer, Intern](https://stripe.com/jobs/search?gh_jid=8031833#app)** — Stripe (GREENHOUSE)
+- **[Software Engineer, Intern](https://stripe.com/jobs/search?gh_jid=8031833#app)** — Stripe
   - **Location:** Bengaluru | **Source:** Stripe (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Software Engineer, Intern](https://stripe.com/jobs/search?gh_jid=8130867#app)** — Stripe (GREENHOUSE)
+- **[Software Engineer, Intern](https://stripe.com/jobs/search?gh_jid=8130867#app)** — Stripe
   - **Location:** London | **Source:** Stripe (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Software Engineer, Intern](https://stripe.com/jobs/search?gh_jid=8130883#app)** — Stripe (GREENHOUSE)
+- **[Software Engineer, Intern](https://stripe.com/jobs/search?gh_jid=8130883#app)** — Stripe
   - **Location:** Singapore | **Source:** Stripe (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Product Designer, Internal Tools](https://stripe.com/jobs/search?gh_jid=7954207#app)** — Stripe (GREENHOUSE)
+- **[Product Designer, Internal Tools](https://stripe.com/jobs/search?gh_jid=7954207#app)** — Stripe
   - **Location:** US / Canada | **Source:** Stripe (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[PhD Data Scientist, Intern](https://stripe.com/jobs/search?gh_jid=8194285#app)** — Stripe (GREENHOUSE)
+- **[PhD Data Scientist, Intern](https://stripe.com/jobs/search?gh_jid=8194285#app)** — Stripe
   - **Location:** Toronto | **Source:** Stripe (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[PhD Data Scientist, Intern](https://stripe.com/jobs/search?gh_jid=8194283#app)** — Stripe (GREENHOUSE)
+- **[PhD Data Scientist, Intern](https://stripe.com/jobs/search?gh_jid=8194283#app)** — Stripe
   - **Location:** New York, Seattle, South San Francisco HQ | **Source:** Stripe (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Partner Development Manager, International Bank Partnerships](https://stripe.com/jobs/search?gh_jid=8274773#app)** — Stripe (GREENHOUSE)
+- **[Partner Development Manager, International Bank Partnerships](https://stripe.com/jobs/search?gh_jid=8274773#app)** — Stripe
   - **Location:** United Kingdom; Ireland | **Source:** Stripe (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Internal Product Engineer, Developer Productivity AI](https://stripe.com/jobs/search?gh_jid=7896151#app)** — Stripe (GREENHOUSE)
+- **[Internal Product Engineer, Developer Productivity AI](https://stripe.com/jobs/search?gh_jid=7896151#app)** — Stripe
   - **Location:** Toronto, Canada | **Source:** Stripe (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Internal Audit - Treasury](https://stripe.com/jobs/search?gh_jid=7678541#app)** — Stripe (GREENHOUSE)
+- **[Internal Audit - Treasury](https://stripe.com/jobs/search?gh_jid=7678541#app)** — Stripe
   - **Location:** Dublin OR London | **Source:** Stripe (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Internal Audit - Regulatory Lead, EMEA](https://stripe.com/jobs/search?gh_jid=8205278#app)** — Stripe (GREENHOUSE)
+- **[Internal Audit - Regulatory Lead, EMEA](https://stripe.com/jobs/search?gh_jid=8205278#app)** — Stripe
   - **Location:** London | **Source:** Stripe (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Internal Auditor - APAC Regulatory & Financial Operations](https://stripe.com/jobs/search?gh_jid=8036233#app)** — Stripe (GREENHOUSE)
+- **[Internal Auditor - APAC Regulatory & Financial Operations](https://stripe.com/jobs/search?gh_jid=8036233#app)** — Stripe
   - **Location:** Singapore | **Source:** Stripe (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Internal Audit Data Analytics Lead](https://stripe.com/jobs/search?gh_jid=8026689#app)** — Stripe (GREENHOUSE)
+- **[Internal Audit Data Analytics Lead](https://stripe.com/jobs/search?gh_jid=8026689#app)** — Stripe
   - **Location:** Toronto, New York, San Francisco, Atlanta, Seattle | **Source:** Stripe (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Integration Reliability Engineer Intern, Technical Operations](https://stripe.com/jobs/search?gh_jid=8186367#app)** — Stripe (GREENHOUSE)
+- **[Integration Reliability Engineer Intern, Technical Operations](https://stripe.com/jobs/search?gh_jid=8186367#app)** — Stripe
   - **Location:** Singapore | **Source:** Stripe (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[High School Internship, Software Engineering (Summer 2027)](https://stripe.com/jobs/search?gh_jid=8241260#app)** — Stripe (GREENHOUSE)
+- **[High School Internship, Software Engineering (Summer 2027)](https://stripe.com/jobs/search?gh_jid=8241260#app)** — Stripe
   - **Location:** Seattle, San Francisco | **Source:** Stripe (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Financial Data Analyst Intern, Technical Operations](https://stripe.com/jobs/search?gh_jid=8186442#app)** — Stripe (GREENHOUSE)
+- **[Financial Data Analyst Intern, Technical Operations](https://stripe.com/jobs/search?gh_jid=8186442#app)** — Stripe
   - **Location:** Singapore | **Source:** Stripe (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Data Analyst, Intern](https://stripe.com/jobs/search?gh_jid=8194291#app)** — Stripe (GREENHOUSE)
+- **[Data Analyst, Intern](https://stripe.com/jobs/search?gh_jid=8194291#app)** — Stripe
   - **Location:** New York, Seattle, South San Francisco HQ | **Source:** Stripe (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Data Analyst, Intern](https://stripe.com/jobs/search?gh_jid=8194287#app)** — Stripe (GREENHOUSE)
+- **[Data Analyst, Intern](https://stripe.com/jobs/search?gh_jid=8194287#app)** — Stripe
   - **Location:** Toronto | **Source:** Stripe (GREENHOUSE)
   - **Experience:** Internship (Student)
 - **[Software Engineer, Intern (Summer 2027)](https://jobs.ashbyhq.com/sentry/fa522ac5-fc9f-4ce1-a191-842496a235a2/application)** — Sentry
@@ -1384,40 +731,40 @@
 - **[Internship - Search Machine Learning Engineer](https://jobs.ashbyhq.com/perplexity/9246cf02-26fd-4ae8-90c5-639c6e85e9e2/application)** — Perplexity AI
   - **Location:** Belgrade | **Source:** Perplexity AI (ASHBY)
   - **Experience:** Internship (Student)
-- **[Warehouse and Logistics Manager - International](https://job-boards.greenhouse.io/anthropic/jobs/5416979008#app)** — Anthropic (GREENHOUSE)
+- **[Warehouse and Logistics Manager - International](https://job-boards.greenhouse.io/anthropic/jobs/5416979008#app)** — Anthropic
   - **Location:** San Francisco, CA | New York City, NY | **Source:** Anthropic (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[National Security Partnerships Lead, Intelligence and International Security](https://job-boards.greenhouse.io/anthropic/jobs/5427236008#app)** — Anthropic (GREENHOUSE)
+- **[National Security Partnerships Lead, Intelligence and International Security](https://job-boards.greenhouse.io/anthropic/jobs/5427236008#app)** — Anthropic
   - **Location:** Washington, DC | **Source:** Anthropic (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[International Indirect Tax, VAT/GST](https://job-boards.greenhouse.io/anthropic/jobs/5358118008#app)** — Anthropic (GREENHOUSE)
+- **[International Indirect Tax, VAT/GST](https://job-boards.greenhouse.io/anthropic/jobs/5358118008#app)** — Anthropic
   - **Location:** Dublin, IE | **Source:** Anthropic (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[International Accounting, APAC](https://job-boards.greenhouse.io/anthropic/jobs/5440812008#app)** — Anthropic (GREENHOUSE)
+- **[International Accounting, APAC](https://job-boards.greenhouse.io/anthropic/jobs/5440812008#app)** — Anthropic
   - **Location:** Singapore | **Source:** Anthropic (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Internal Communications Manager, Tech](https://job-boards.greenhouse.io/anthropic/jobs/5383388008#app)** — Anthropic (GREENHOUSE)
+- **[Internal Communications Manager, Tech](https://job-boards.greenhouse.io/anthropic/jobs/5383388008#app)** — Anthropic
   - **Location:** San Francisco, CA | Seattle, WA | **Source:** Anthropic (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Internal Communications Manager: GTM](https://job-boards.greenhouse.io/anthropic/jobs/5442842008#app)** — Anthropic (GREENHOUSE)
+- **[Internal Communications Manager: GTM](https://job-boards.greenhouse.io/anthropic/jobs/5442842008#app)** — Anthropic
   - **Location:** San Francisco, CA | New York City, NY | **Source:** Anthropic (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Director, US International Tax Planning](https://job-boards.greenhouse.io/anthropic/jobs/5387009008#app)** — Anthropic (GREENHOUSE)
+- **[Director, US International Tax Planning](https://job-boards.greenhouse.io/anthropic/jobs/5387009008#app)** — Anthropic
   - **Location:** San Francisco, CA | New York City, NY | Seattle, WA | **Source:** Anthropic (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Director, US International Tax](https://job-boards.greenhouse.io/anthropic/jobs/5358120008#app)** — Anthropic (GREENHOUSE)
+- **[Director, US International Tax](https://job-boards.greenhouse.io/anthropic/jobs/5358120008#app)** — Anthropic
   - **Location:** San Francisco, CA | New York City, NY | Seattle, WA | **Source:** Anthropic (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Applied AI Architect, International Policy](https://job-boards.greenhouse.io/anthropic/jobs/5439830008#app)** — Anthropic (GREENHOUSE)
+- **[Applied AI Architect, International Policy](https://job-boards.greenhouse.io/anthropic/jobs/5439830008#app)** — Anthropic
   - **Location:** San Francisco, CA | New York City, NY | Washington, DC | **Source:** Anthropic (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Software Engineer (CPD) - Winter Intern](https://www.rubrik.com/company/careers/departments/job.8166537?gh_jid=8166537#app)** — Rubrik (GREENHOUSE)
+- **[Software Engineer (CPD) - Winter Intern](https://www.rubrik.com/company/careers/departments/job.8166537?gh_jid=8166537#app)** — Rubrik
   - **Location:** Bangalore | **Source:** Rubrik (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Product Growth Intern (MBA), Summer 2027](https://www.rubrik.com/company/careers/departments/job.8224424?gh_jid=8224424#app)** — Rubrik (GREENHOUSE)
+- **[Product Growth Intern (MBA), Summer 2027](https://www.rubrik.com/company/careers/departments/job.8224424?gh_jid=8224424#app)** — Rubrik
   - **Location:** Palo Alto, CA | **Source:** Rubrik (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[ENG Project/ Program - Intern](https://www.rubrik.com/company/careers/departments/job.8166514?gh_jid=8166514#app)** — Rubrik (GREENHOUSE)
+- **[ENG Project/ Program - Intern](https://www.rubrik.com/company/careers/departments/job.8166514?gh_jid=8166514#app)** — Rubrik
   - **Location:** Bangalore | **Source:** Rubrik (GREENHOUSE)
   - **Experience:** Internship (Student)
 - **[Internal Communications Lead,  Enterprise & Growth](https://jobs.ashbyhq.com/openai/5d5a4116-b409-4676-b357-7094ad87d15d/application)** — OpenAI
@@ -1441,13 +788,13 @@
 - **[Internal Communications, Enterprise & Growth](https://jobs.ashbyhq.com/openai/dcbb011b-bc0f-41e6-b3c6-34068d177e54/application)** — OpenAI
   - **Location:** Remote (San Francisco, New York City) | **Source:** OpenAI (ASHBY)
   - **Experience:** Internship (Student)
-- **[Intern - Creative & Communications, People Team](https://job-boards.greenhouse.io/inmobi/jobs/8207429#app)** — InMobi (GREENHOUSE)
+- **[Intern - Creative & Communications, People Team](https://job-boards.greenhouse.io/inmobi/jobs/8207429#app)** — InMobi
   - **Location:** Bangalore | **Source:** InMobi (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Video Editor Intern](https://job-boards.eu.greenhouse.io/groww/jobs/4956817101#app)** — Groww (GREENHOUSE)
+- **[Video Editor Intern](https://job-boards.eu.greenhouse.io/groww/jobs/4956817101#app)** — Groww
   - **Location:** Bengaluru-VTP, India | **Source:** Groww (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Assistant Manager - Internal Audit](https://job-boards.eu.greenhouse.io/groww/jobs/4970739101#app)** — Groww (GREENHOUSE)
+- **[Assistant Manager - Internal Audit](https://job-boards.eu.greenhouse.io/groww/jobs/4970739101#app)** — Groww
   - **Location:** Bengaluru-VTP, India | **Source:** Groww (GREENHOUSE)
   - **Experience:** Internship (Student)
 - **[Lead Internal Events & Production Strategist](https://job-boards.greenhouse.io/gitlab/jobs/8617777002#app)** — GitLab
@@ -1496,656 +843,656 @@
   - **Location:** Home based - Worldwide | **Source:** Canonical Greenhouse Official API
   - **Experience:** Graduate / Early Career
 
-## India-Eligible Roles (Remote & On-Site) (399)
-- **[Member of Technical Staff (Senior - Specialized Indexing)](https://www.cockroachlabs.com/careers/job/?gh_jid=7422578#app)** — Cockroach Labs (GREENHOUSE) (Bangalore, India)
+## India-Eligible Roles (Remote & On-Site) (388)
+- **[Member of Technical Staff (Senior - Specialized Indexing)](https://www.cockroachlabs.com/careers/job/?gh_jid=7422578#app)** — Cockroach Labs (Bangalore, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.cockroachlabs.com/careers/job/?gh_jid=7422578#app)
-- **[Manager, Technical Support (APAC)](https://www.cockroachlabs.com/careers/job/?gh_jid=8233337#app)** — Cockroach Labs (GREENHOUSE) (Bangalore, India)
+- **[Manager, Technical Support (APAC)](https://www.cockroachlabs.com/careers/job/?gh_jid=8233337#app)** — Cockroach Labs (Bangalore, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.cockroachlabs.com/careers/job/?gh_jid=8233337#app)
-- **[Senior Software Engineer, Backend & Infrastructure](https://job-boards.greenhouse.io/coursera/jobs/6126490004#app)** — Coursera (GREENHOUSE) (India)
+- **[Senior Software Engineer, Backend & Infrastructure](https://job-boards.greenhouse.io/coursera/jobs/6126490004#app)** — Coursera (India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/coursera/jobs/6126490004#app)
-- **[Senior Software Engineer, Applied AI and Customer Solutions](https://job-boards.greenhouse.io/coursera/jobs/6145774004#app)** — Coursera (GREENHOUSE) (India)
+- **[Senior Software Engineer, Applied AI and Customer Solutions](https://job-boards.greenhouse.io/coursera/jobs/6145774004#app)** — Coursera (India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/coursera/jobs/6145774004#app)
-- **[LLMops Engineer](https://job-boards.greenhouse.io/coursera/jobs/6212857004#app)** — Coursera (GREENHOUSE) (India)
+- **[LLMops Engineer](https://job-boards.greenhouse.io/coursera/jobs/6212857004#app)** — Coursera (India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/coursera/jobs/6212857004#app)
-- **[Enterprise Agentic AI Architect](https://job-boards.greenhouse.io/coursera/jobs/6223129004#app)** — Coursera (GREENHOUSE) (India)
+- **[Enterprise Agentic AI Architect](https://job-boards.greenhouse.io/coursera/jobs/6223129004#app)** — Coursera (India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/coursera/jobs/6223129004#app)
-- **[Technical Support Engineer 2](https://job-boards.greenhouse.io/twilio/jobs/7917665#app)** — Twilio (GREENHOUSE) (Remote - India (Remote India))
+- **[Technical Support Engineer 2](https://job-boards.greenhouse.io/twilio/jobs/7917665#app)** — Twilio (Remote - India (Remote India))
   - **Arrangement:** remote | **Remote Scope:** india_only
   - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/twilio/jobs/7917665#app)
-- **[Tech Lead /Sr. Principal Engineer (L6)](https://job-boards.greenhouse.io/twilio/jobs/7966928#app)** — Twilio (GREENHOUSE) (Remote - India (Remote India))
+- **[Tech Lead /Sr. Principal Engineer (L6)](https://job-boards.greenhouse.io/twilio/jobs/7966928#app)** — Twilio (Remote - India (Remote India))
   - **Arrangement:** remote | **Remote Scope:** india_only
   - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/twilio/jobs/7966928#app)
-- **[Staff Machine Learning Engineer (L4)](https://job-boards.greenhouse.io/twilio/jobs/8258593#app)** — Twilio (GREENHOUSE) (Remote - India (Remote India))
+- **[Staff Machine Learning Engineer (L4)](https://job-boards.greenhouse.io/twilio/jobs/8258593#app)** — Twilio (Remote - India (Remote India))
   - **Arrangement:** remote | **Remote Scope:** india_only
   - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/twilio/jobs/8258593#app)
-- **[Senior Network Engineer](https://job-boards.greenhouse.io/twilio/jobs/7657993#app)** — Twilio (GREENHOUSE) (Remote - India (Remote India))
+- **[Senior Network Engineer](https://job-boards.greenhouse.io/twilio/jobs/7657993#app)** — Twilio (Remote - India (Remote India))
   - **Arrangement:** remote | **Remote Scope:** india_only
   - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/twilio/jobs/7657993#app)
-- **[Senior Manager, Software Engineering (L5)](https://job-boards.greenhouse.io/twilio/jobs/8267554#app)** — Twilio (GREENHOUSE) (Remote - India (Remote India))
+- **[Senior Manager, Software Engineering (L5)](https://job-boards.greenhouse.io/twilio/jobs/8267554#app)** — Twilio (Remote - India (Remote India))
   - **Arrangement:** remote | **Remote Scope:** india_only
   - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/twilio/jobs/8267554#app)
-- **[Senior Engineering Manager (L5)](https://job-boards.greenhouse.io/twilio/jobs/8001804#app)** — Twilio (GREENHOUSE) (Remote - India (Remote India))
+- **[Senior Engineering Manager (L5)](https://job-boards.greenhouse.io/twilio/jobs/8001804#app)** — Twilio (Remote - India (Remote India))
   - **Arrangement:** remote | **Remote Scope:** india_only
   - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/twilio/jobs/8001804#app)
-- **[Principal, Machine Learning Engineer (L5)](https://job-boards.greenhouse.io/twilio/jobs/8258597#app)** — Twilio (GREENHOUSE) (Remote - India (Remote India))
+- **[Principal, Machine Learning Engineer (L5)](https://job-boards.greenhouse.io/twilio/jobs/8258597#app)** — Twilio (Remote - India (Remote India))
   - **Arrangement:** remote | **Remote Scope:** india_only
   - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/twilio/jobs/8258597#app)
-- **[Principal Engineer (L5)](https://job-boards.greenhouse.io/twilio/jobs/7996776#app)** — Twilio (GREENHOUSE) (Remote - India (Remote India))
+- **[Principal Engineer (L5)](https://job-boards.greenhouse.io/twilio/jobs/7996776#app)** — Twilio (Remote - India (Remote India))
   - **Arrangement:** remote | **Remote Scope:** india_only
   - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/twilio/jobs/7996776#app)
-- **[Machine Learning Engineer (L3)](https://job-boards.greenhouse.io/twilio/jobs/8258587#app)** — Twilio (GREENHOUSE) (Remote - India (Remote India))
+- **[Machine Learning Engineer (L3)](https://job-boards.greenhouse.io/twilio/jobs/8258587#app)** — Twilio (Remote - India (Remote India))
   - **Arrangement:** remote | **Remote Scope:** india_only
   - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/twilio/jobs/8258587#app)
-- **[Applications Engineer 2](https://job-boards.greenhouse.io/twilio/jobs/7781659#app)** — Twilio (GREENHOUSE) (Remote - India (Remote India))
+- **[Applications Engineer 2](https://job-boards.greenhouse.io/twilio/jobs/7781659#app)** — Twilio (Remote - India (Remote India))
   - **Arrangement:** remote | **Remote Scope:** india_only
   - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/twilio/jobs/7781659#app)
-- **[Staff Software Engineer - Platform and Infrastructure](https://www.samsara.com/company/careers/roles/7266287?gh_jid=7266287#app)** — Samsara (GREENHOUSE) (Bengaluru - BLR1)
+- **[Staff Software Engineer - Platform and Infrastructure](https://www.samsara.com/company/careers/roles/7266287?gh_jid=7266287#app)** — Samsara (Bengaluru - BLR1)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.samsara.com/company/careers/roles/7266287?gh_jid=7266287#app)
-- **[Product Support Engineer III](https://www.samsara.com/company/careers/roles/7960367?gh_jid=7960367#app)** — Samsara (GREENHOUSE) (Bengaluru - BLR1)
+- **[Product Support Engineer III](https://www.samsara.com/company/careers/roles/7960367?gh_jid=7960367#app)** — Samsara (Bengaluru - BLR1)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.samsara.com/company/careers/roles/7960367?gh_jid=7960367#app)
-- **[Network Engineer II](https://www.samsara.com/company/careers/roles/8168295?gh_jid=8168295#app)** — Samsara (GREENHOUSE) (Bengaluru - BLR1)
+- **[Network Engineer II](https://www.samsara.com/company/careers/roles/8168295?gh_jid=8168295#app)** — Samsara (Bengaluru - BLR1)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.samsara.com/company/careers/roles/8168295?gh_jid=8168295#app)
-- **[AI Engineering Manager](https://www.samsara.com/company/careers/roles/8020028?gh_jid=8020028#app)** — Samsara (GREENHOUSE) (Bengaluru - BLR1)
+- **[AI Engineering Manager](https://www.samsara.com/company/careers/roles/8020028?gh_jid=8020028#app)** — Samsara (Bengaluru - BLR1)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.samsara.com/company/careers/roles/8020028?gh_jid=8020028#app)
-- **[Senior Staff Software Engineer, Payments](https://careers.airbnb.com/positions/7525479?gh_jid=7525479#app)** — Airbnb (GREENHOUSE) (Remote - Bangalore, India (Remote India))
+- **[Senior Staff Software Engineer, Payments](https://careers.airbnb.com/positions/7525479?gh_jid=7525479#app)** — Airbnb (Remote - Bangalore, India (Remote India))
   - **Arrangement:** remote | **Remote Scope:** india_only
   - **Direct Apply:** [Official Posting](https://careers.airbnb.com/positions/7525479?gh_jid=7525479#app)
-- **[Senior Business Solutions Engineer, BizTech(LegalTech)](https://careers.airbnb.com/positions/8053132?gh_jid=8053132#app)** — Airbnb (GREENHOUSE) (Bangalore, India)
+- **[Senior Business Solutions Engineer, BizTech(LegalTech)](https://careers.airbnb.com/positions/8053132?gh_jid=8053132#app)** — Airbnb (Bangalore, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://careers.airbnb.com/positions/8053132?gh_jid=8053132#app)
-- **[Engineering Manager, Tech Foundations](https://careers.airbnb.com/positions/8288417?gh_jid=8288417#app)** — Airbnb (GREENHOUSE) (Bangalore, India)
+- **[Engineering Manager, Tech Foundations](https://careers.airbnb.com/positions/8288417?gh_jid=8288417#app)** — Airbnb (Bangalore, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://careers.airbnb.com/positions/8288417?gh_jid=8288417#app)
-- **[Staff Software Engineer, Security Platform](https://www.coinbase.com/careers/positions/8167571?gh_jid=8167571#app)** — Coinbase (GREENHOUSE) (Remote - India (Remote India))
+- **[Staff Software Engineer, Security Platform](https://www.coinbase.com/careers/positions/8167571?gh_jid=8167571#app)** — Coinbase (Remote - India (Remote India))
   - **Arrangement:** remote | **Remote Scope:** india_only
   - **Direct Apply:** [Official Posting](https://www.coinbase.com/careers/positions/8167571?gh_jid=8167571#app)
-- **[Staff Software Engineer, Customer Administration](https://www.coinbase.com/careers/positions/8054153?gh_jid=8054153#app)** — Coinbase (GREENHOUSE) (Remote - India (Remote India))
+- **[Staff Software Engineer, Customer Administration](https://www.coinbase.com/careers/positions/8054153?gh_jid=8054153#app)** — Coinbase (Remote - India (Remote India))
   - **Arrangement:** remote | **Remote Scope:** india_only
   - **Direct Apply:** [Official Posting](https://www.coinbase.com/careers/positions/8054153?gh_jid=8054153#app)
-- **[Software Engineer, Security Platform](https://www.coinbase.com/careers/positions/8165441?gh_jid=8165441#app)** — Coinbase (GREENHOUSE) (Remote - India (Remote India))
+- **[Software Engineer, Security Platform](https://www.coinbase.com/careers/positions/8165441?gh_jid=8165441#app)** — Coinbase (Remote - India (Remote India))
   - **Arrangement:** remote | **Remote Scope:** india_only
   - **Direct Apply:** [Official Posting](https://www.coinbase.com/careers/positions/8165441?gh_jid=8165441#app)
-- **[Senior Machine Learning Engineer](https://www.coinbase.com/careers/positions/7739592?gh_jid=7739592#app)** — Coinbase (GREENHOUSE) (Remote - India (Remote India))
+- **[Senior Machine Learning Engineer](https://www.coinbase.com/careers/positions/7739592?gh_jid=7739592#app)** — Coinbase (Remote - India (Remote India))
   - **Arrangement:** remote | **Remote Scope:** india_only
   - **Direct Apply:** [Official Posting](https://www.coinbase.com/careers/positions/7739592?gh_jid=7739592#app)
-- **[Senior IT Automation Engineer](https://www.coinbase.com/careers/positions/8054055?gh_jid=8054055#app)** — Coinbase (GREENHOUSE) (Remote - India (Remote India))
+- **[Senior IT Automation Engineer](https://www.coinbase.com/careers/positions/8054055?gh_jid=8054055#app)** — Coinbase (Remote - India (Remote India))
   - **Arrangement:** remote | **Remote Scope:** india_only
   - **Direct Apply:** [Official Posting](https://www.coinbase.com/careers/positions/8054055?gh_jid=8054055#app)
-- **[Senior Engineering Manager](https://www.coinbase.com/careers/positions/8265918?gh_jid=8265918#app)** — Coinbase (GREENHOUSE) (Remote - India (Remote India))
+- **[Senior Engineering Manager](https://www.coinbase.com/careers/positions/8265918?gh_jid=8265918#app)** — Coinbase (Remote - India (Remote India))
   - **Arrangement:** remote | **Remote Scope:** india_only
   - **Direct Apply:** [Official Posting](https://www.coinbase.com/careers/positions/8265918?gh_jid=8265918#app)
-- **[Machine Learning Engineer](https://www.coinbase.com/careers/positions/7985187?gh_jid=7985187#app)** — Coinbase (GREENHOUSE) (Remote - India (Remote India))
+- **[Machine Learning Engineer](https://www.coinbase.com/careers/positions/7985187?gh_jid=7985187#app)** — Coinbase (Remote - India (Remote India))
   - **Arrangement:** remote | **Remote Scope:** india_only
   - **Direct Apply:** [Official Posting](https://www.coinbase.com/careers/positions/7985187?gh_jid=7985187#app)
-- **[Solutions Architect](https://www.mongodb.com/careers/job/?gh_jid=8173661#app)** — MongoDB (GREENHOUSE) (Bengaluru; Gurugram; Hyderabad)
+- **[Solutions Architect](https://www.mongodb.com/careers/job/?gh_jid=8173661#app)** — MongoDB (Bengaluru; Gurugram; Hyderabad)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.mongodb.com/careers/job/?gh_jid=8173661#app)
-- **[Senior Software Engineer](https://www.mongodb.com/careers/job/?gh_jid=8178900#app)** — MongoDB (GREENHOUSE) (Bengaluru)
+- **[Senior Software Engineer](https://www.mongodb.com/careers/job/?gh_jid=8178900#app)** — MongoDB (Bengaluru)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.mongodb.com/careers/job/?gh_jid=8178900#app)
-- **[Senior Sales Compensation Engineer](https://www.mongodb.com/careers/job/?gh_jid=8121701#app)** — MongoDB (GREENHOUSE) (Bengaluru; Gurugram)
+- **[Senior Sales Compensation Engineer](https://www.mongodb.com/careers/job/?gh_jid=8121701#app)** — MongoDB (Bengaluru; Gurugram)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.mongodb.com/careers/job/?gh_jid=8121701#app)
-- **[Senior Engineering Manager, Atlas Agent Engine](https://www.mongodb.com/careers/job/?gh_jid=8239745#app)** — MongoDB (GREENHOUSE) (Bengaluru)
+- **[Senior Engineering Manager, Atlas Agent Engine](https://www.mongodb.com/careers/job/?gh_jid=8239745#app)** — MongoDB (Bengaluru)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.mongodb.com/careers/job/?gh_jid=8239745#app)
-- **[Senior Administrator - Business Systems](https://www.mongodb.com/careers/job/?gh_jid=7778975#app)** — MongoDB (GREENHOUSE) (India)
+- **[Senior Administrator - Business Systems](https://www.mongodb.com/careers/job/?gh_jid=7778975#app)** — MongoDB (India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.mongodb.com/careers/job/?gh_jid=7778975#app)
-- **[Cloud Operations Engineer](https://www.mongodb.com/careers/job/?gh_jid=8184637#app)** — MongoDB (GREENHOUSE) (Bengaluru)
+- **[Cloud Operations Engineer](https://www.mongodb.com/careers/job/?gh_jid=8184637#app)** — MongoDB (Bengaluru)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.mongodb.com/careers/job/?gh_jid=8184637#app)
-- **[Application Engineer](https://www.mongodb.com/careers/job/?gh_jid=8143980#app)** — MongoDB (GREENHOUSE) (Bengaluru)
+- **[Application Engineer](https://www.mongodb.com/careers/job/?gh_jid=8143980#app)** — MongoDB (Bengaluru)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.mongodb.com/careers/job/?gh_jid=8143980#app)
-- **[UX Engineer](https://jobs.elastic.co/jobs?gh_jid=8237463&gh_jid=8237463#app)** — Elastic (GREENHOUSE) (Bangalore, India)
+- **[UX Engineer](https://jobs.elastic.co/jobs?gh_jid=8237463&gh_jid=8237463#app)** — Elastic (Bangalore, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://jobs.elastic.co/jobs?gh_jid=8237463&gh_jid=8237463#app)
-- **[Senior Solutions Architect( Security)- Mumbai, India](https://jobs.elastic.co/jobs?gh_jid=8111756&gh_jid=8111756#app)** — Elastic (GREENHOUSE) (Mumbai, India)
+- **[Senior Solutions Architect( Security)- Mumbai, India](https://jobs.elastic.co/jobs?gh_jid=8111756&gh_jid=8111756#app)** — Elastic (Mumbai, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://jobs.elastic.co/jobs?gh_jid=8111756&gh_jid=8111756#app)
-- **[Senior Solution Architect, Mumbai](https://jobs.elastic.co/jobs?gh_jid=7817945&gh_jid=7817945#app)** — Elastic (GREENHOUSE) (Mumbai, India)
+- **[Senior Solution Architect, Mumbai](https://jobs.elastic.co/jobs?gh_jid=7817945&gh_jid=7817945#app)** — Elastic (Mumbai, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://jobs.elastic.co/jobs?gh_jid=7817945&gh_jid=7817945#app)
-- **[Senior Partner Solutions Architect](https://jobs.elastic.co/jobs?gh_jid=8226083&gh_jid=8226083#app)** — Elastic (GREENHOUSE) (Bangalore, India)
+- **[Senior Partner Solutions Architect](https://jobs.elastic.co/jobs?gh_jid=8226083&gh_jid=8226083#app)** — Elastic (Bangalore, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://jobs.elastic.co/jobs?gh_jid=8226083&gh_jid=8226083#app)
-- **[Marketing AI Engineer](https://jobs.elastic.co/jobs?gh_jid=8265123&gh_jid=8265123#app)** — Elastic (GREENHOUSE) (Bangalore, India)
+- **[Marketing AI Engineer](https://jobs.elastic.co/jobs?gh_jid=8265123&gh_jid=8265123#app)** — Elastic (Bangalore, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://jobs.elastic.co/jobs?gh_jid=8265123&gh_jid=8265123#app)
-- **[Lead Salesforce Full Stack AI Engineer](https://jobs.elastic.co/jobs?gh_jid=8138062&gh_jid=8138062#app)** — Elastic (GREENHOUSE) (Bangalore, India)
+- **[Lead Salesforce Full Stack AI Engineer](https://jobs.elastic.co/jobs?gh_jid=8138062&gh_jid=8138062#app)** — Elastic (Bangalore, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://jobs.elastic.co/jobs?gh_jid=8138062&gh_jid=8138062#app)
-- **[Consulting Architect - Search](https://jobs.elastic.co/jobs?gh_jid=7447236&gh_jid=7447236#app)** — Elastic (GREENHOUSE) (India)
+- **[Consulting Architect - Search](https://jobs.elastic.co/jobs?gh_jid=7447236&gh_jid=7447236#app)** — Elastic (India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://jobs.elastic.co/jobs?gh_jid=7447236&gh_jid=7447236#app)
-- **[Consulting Architect - Platform](https://jobs.elastic.co/jobs?gh_jid=7447426&gh_jid=7447426#app)** — Elastic (GREENHOUSE) (India)
+- **[Consulting Architect - Platform](https://jobs.elastic.co/jobs?gh_jid=7447426&gh_jid=7447426#app)** — Elastic (India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://jobs.elastic.co/jobs?gh_jid=7447426&gh_jid=7447426#app)
-- **[Consulting Architect - Observability](https://jobs.elastic.co/jobs?gh_jid=7447246&gh_jid=7447246#app)** — Elastic (GREENHOUSE) (India)
+- **[Consulting Architect - Observability](https://jobs.elastic.co/jobs?gh_jid=7447246&gh_jid=7447246#app)** — Elastic (India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://jobs.elastic.co/jobs?gh_jid=7447246&gh_jid=7447246#app)
-- **[Workday Extend Developer](https://www.okta.com/company/careers/opportunity/8195169?gh_jid=8195169#app)** — Okta (GREENHOUSE) (Bengaluru, India)
+- **[Workday Extend Developer](https://www.okta.com/company/careers/opportunity/8195169?gh_jid=8195169#app)** — Okta (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.okta.com/company/careers/opportunity/8195169?gh_jid=8195169#app)
-- **[Staff SRE for K8s Platform Team (AWS, Kubernetes, Platform Creation, Helm, Karpenter, Istio)](https://www.okta.com/company/careers/opportunity/8102369?gh_jid=8102369#app)** — Okta (GREENHOUSE) (Bengaluru, India)
+- **[Staff SRE for K8s Platform Team (AWS, Kubernetes, Platform Creation, Helm, Karpenter, Istio)](https://www.okta.com/company/careers/opportunity/8102369?gh_jid=8102369#app)** — Okta (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.okta.com/company/careers/opportunity/8102369?gh_jid=8102369#app)
-- **[Staff Software Engineer - Windows](https://www.okta.com/company/careers/opportunity/8007091?gh_jid=8007091#app)** — Okta (GREENHOUSE) (Bengaluru, India)
+- **[Staff Software Engineer - Windows](https://www.okta.com/company/careers/opportunity/8007091?gh_jid=8007091#app)** — Okta (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.okta.com/company/careers/opportunity/8007091?gh_jid=8007091#app)
-- **[Staff Software Engineer, SDKs & Open Source](https://www.okta.com/company/careers/opportunity/7703330?gh_jid=7703330#app)** — Okta (GREENHOUSE) (Bengaluru, India)
+- **[Staff Software Engineer, SDKs & Open Source](https://www.okta.com/company/careers/opportunity/7703330?gh_jid=7703330#app)** — Okta (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.okta.com/company/careers/opportunity/7703330?gh_jid=7703330#app)
-- **[Staff Software Engineer-Salesforce](https://www.okta.com/company/careers/opportunity/8053763?gh_jid=8053763#app)** — Okta (GREENHOUSE) (Bengaluru, India)
+- **[Staff Software Engineer-Salesforce](https://www.okta.com/company/careers/opportunity/8053763?gh_jid=8053763#app)** — Okta (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.okta.com/company/careers/opportunity/8053763?gh_jid=8053763#app)
-- **[Staff Software Engineer, Platform & Infrastructure](https://www.okta.com/company/careers/opportunity/8258803?gh_jid=8258803#app)** — Okta (GREENHOUSE) (Bengaluru, India)
+- **[Staff Software Engineer, Platform & Infrastructure](https://www.okta.com/company/careers/opportunity/8258803?gh_jid=8258803#app)** — Okta (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.okta.com/company/careers/opportunity/8258803?gh_jid=8258803#app)
-- **[Staff Software Engineer, macOS](https://www.okta.com/company/careers/opportunity/8102892?gh_jid=8102892#app)** — Okta (GREENHOUSE) (Bengaluru, India)
+- **[Staff Software Engineer, macOS](https://www.okta.com/company/careers/opportunity/8102892?gh_jid=8102892#app)** — Okta (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.okta.com/company/careers/opportunity/8102892?gh_jid=8102892#app)
-- **[Staff Software Engineer, Lifecycle Management](https://www.okta.com/company/careers/opportunity/8236530?gh_jid=8236530#app)** — Okta (GREENHOUSE) (Bengaluru, India)
+- **[Staff Software Engineer, Lifecycle Management](https://www.okta.com/company/careers/opportunity/8236530?gh_jid=8236530#app)** — Okta (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.okta.com/company/careers/opportunity/8236530?gh_jid=8236530#app)
-- **[Staff Software Engineer - Lifecycle Management](https://www.okta.com/company/careers/opportunity/6879868?gh_jid=6879868#app)** — Okta (GREENHOUSE) (Bengaluru, India)
+- **[Staff Software Engineer - Lifecycle Management](https://www.okta.com/company/careers/opportunity/6879868?gh_jid=6879868#app)** — Okta (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.okta.com/company/careers/opportunity/6879868?gh_jid=6879868#app)
-- **[Staff Software Engineer-FullStack](https://www.okta.com/company/careers/opportunity/8242227?gh_jid=8242227#app)** — Okta (GREENHOUSE) (Bengaluru, India)
+- **[Staff Software Engineer-FullStack](https://www.okta.com/company/careers/opportunity/8242227?gh_jid=8242227#app)** — Okta (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.okta.com/company/careers/opportunity/8242227?gh_jid=8242227#app)
-- **[Staff Software Engineer - Full Stack](https://www.okta.com/company/careers/opportunity/8242301?gh_jid=8242301#app)** — Okta (GREENHOUSE) (Bengaluru, India)
+- **[Staff Software Engineer - Full Stack](https://www.okta.com/company/careers/opportunity/8242301?gh_jid=8242301#app)** — Okta (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.okta.com/company/careers/opportunity/8242301?gh_jid=8242301#app)
-- **[Staff Software Engineer - Full Stack](https://www.okta.com/company/careers/opportunity/8236508?gh_jid=8236508#app)** — Okta (GREENHOUSE) (Bengaluru, India)
+- **[Staff Software Engineer - Full Stack](https://www.okta.com/company/careers/opportunity/8236508?gh_jid=8236508#app)** — Okta (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.okta.com/company/careers/opportunity/8236508?gh_jid=8236508#app)
-- **[Staff Software Engineer, Developer Experience](https://www.okta.com/company/careers/opportunity/7703326?gh_jid=7703326#app)** — Okta (GREENHOUSE) (Bengaluru, India)
+- **[Staff Software Engineer, Developer Experience](https://www.okta.com/company/careers/opportunity/7703326?gh_jid=7703326#app)** — Okta (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.okta.com/company/careers/opportunity/7703326?gh_jid=7703326#app)
-- **[Staff Software Engineer, Core Infrastructure](https://www.okta.com/company/careers/opportunity/7273087?gh_jid=7273087#app)** — Okta (GREENHOUSE) (Bengaluru, India)
+- **[Staff Software Engineer, Core Infrastructure](https://www.okta.com/company/careers/opportunity/7273087?gh_jid=7273087#app)** — Okta (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.okta.com/company/careers/opportunity/7273087?gh_jid=7273087#app)
-- **[Staff Software Engineer - Backend](https://www.okta.com/company/careers/opportunity/8242317?gh_jid=8242317#app)** — Okta (GREENHOUSE) (Bengaluru, India)
+- **[Staff Software Engineer - Backend](https://www.okta.com/company/careers/opportunity/8242317?gh_jid=8242317#app)** — Okta (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.okta.com/company/careers/opportunity/8242317?gh_jid=8242317#app)
-- **[Staff Software Engineer - Advanced Threat Protection](https://www.okta.com/company/careers/opportunity/8242386?gh_jid=8242386#app)** — Okta (GREENHOUSE) (Bengaluru, India)
+- **[Staff Software Engineer - Advanced Threat Protection](https://www.okta.com/company/careers/opportunity/8242386?gh_jid=8242386#app)** — Okta (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.okta.com/company/careers/opportunity/8242386?gh_jid=8242386#app)
-- **[Staff Software Engineer](https://www.okta.com/company/careers/opportunity/8081016?gh_jid=8081016#app)** — Okta (GREENHOUSE) (Bengaluru, India)
+- **[Staff Software Engineer](https://www.okta.com/company/careers/opportunity/8081016?gh_jid=8081016#app)** — Okta (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.okta.com/company/careers/opportunity/8081016?gh_jid=8081016#app)
-- **[Staff Software Engineer](https://www.okta.com/company/careers/opportunity/8220655?gh_jid=8220655#app)** — Okta (GREENHOUSE) (Bengaluru, India)
+- **[Staff Software Engineer](https://www.okta.com/company/careers/opportunity/8220655?gh_jid=8220655#app)** — Okta (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.okta.com/company/careers/opportunity/8220655?gh_jid=8220655#app)
-- **[Staff Software Engineer](https://www.okta.com/company/careers/opportunity/8071502?gh_jid=8071502#app)** — Okta (GREENHOUSE) (Bengaluru, India)
+- **[Staff Software Engineer](https://www.okta.com/company/careers/opportunity/8071502?gh_jid=8071502#app)** — Okta (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.okta.com/company/careers/opportunity/8071502?gh_jid=8071502#app)
-- **[Staff Software Engineer](https://www.okta.com/company/careers/opportunity/8018310?gh_jid=8018310#app)** — Okta (GREENHOUSE) (Bengaluru, India)
+- **[Staff Software Engineer](https://www.okta.com/company/careers/opportunity/8018310?gh_jid=8018310#app)** — Okta (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.okta.com/company/careers/opportunity/8018310?gh_jid=8018310#app)
-- **[Staff Software Engineer](https://www.okta.com/company/careers/opportunity/8266577?gh_jid=8266577#app)** — Okta (GREENHOUSE) (Bengaluru, India)
+- **[Staff Software Engineer](https://www.okta.com/company/careers/opportunity/8266577?gh_jid=8266577#app)** — Okta (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.okta.com/company/careers/opportunity/8266577?gh_jid=8266577#app)
-- **[Staff Software Engineer](https://www.okta.com/company/careers/opportunity/8220634?gh_jid=8220634#app)** — Okta (GREENHOUSE) (Bengaluru, India)
+- **[Staff Software Engineer](https://www.okta.com/company/careers/opportunity/8220634?gh_jid=8220634#app)** — Okta (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.okta.com/company/careers/opportunity/8220634?gh_jid=8220634#app)
-- **[Staff Software Engineer](https://www.okta.com/company/careers/opportunity/8236504?gh_jid=8236504#app)** — Okta (GREENHOUSE) (Bengaluru, India)
+- **[Staff Software Engineer](https://www.okta.com/company/careers/opportunity/8236504?gh_jid=8236504#app)** — Okta (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.okta.com/company/careers/opportunity/8236504?gh_jid=8236504#app)
-- **[Staff Software Engineer](https://www.okta.com/company/careers/opportunity/8220649?gh_jid=8220649#app)** — Okta (GREENHOUSE) (Bengaluru, India)
+- **[Staff Software Engineer](https://www.okta.com/company/careers/opportunity/8220649?gh_jid=8220649#app)** — Okta (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.okta.com/company/careers/opportunity/8220649?gh_jid=8220649#app)
-- **[Staff Site Reliability Engineer, Security- GCP](https://www.okta.com/company/careers/opportunity/6671260?gh_jid=6671260#app)** — Okta (GREENHOUSE) (Bengaluru, India)
+- **[Staff Site Reliability Engineer, Security- GCP](https://www.okta.com/company/careers/opportunity/6671260?gh_jid=6671260#app)** — Okta (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.okta.com/company/careers/opportunity/6671260?gh_jid=6671260#app)
-- **[Staff Site Reliability Engineer](https://www.okta.com/company/careers/opportunity/8255902?gh_jid=8255902#app)** — Okta (GREENHOUSE) (Bengaluru, India)
+- **[Staff Site Reliability Engineer](https://www.okta.com/company/careers/opportunity/8255902?gh_jid=8255902#app)** — Okta (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.okta.com/company/careers/opportunity/8255902?gh_jid=8255902#app)
-- **[Staff Site Reliability Engineer](https://www.okta.com/company/careers/opportunity/8242975?gh_jid=8242975#app)** — Okta (GREENHOUSE) (Bengaluru, India)
+- **[Staff Site Reliability Engineer](https://www.okta.com/company/careers/opportunity/8242975?gh_jid=8242975#app)** — Okta (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.okta.com/company/careers/opportunity/8242975?gh_jid=8242975#app)
-- **[Staff Network Engineer](https://www.okta.com/company/careers/opportunity/8110864?gh_jid=8110864#app)** — Okta (GREENHOUSE) (Bengaluru, India)
+- **[Staff Network Engineer](https://www.okta.com/company/careers/opportunity/8110864?gh_jid=8110864#app)** — Okta (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.okta.com/company/careers/opportunity/8110864?gh_jid=8110864#app)
-- **[Staff FullStack Engineer - Backend Focused (Java & React/Typescript)](https://www.okta.com/company/careers/opportunity/7929542?gh_jid=7929542#app)** — Okta (GREENHOUSE) (Bengaluru, India)
+- **[Staff FullStack Engineer - Backend Focused (Java & React/Typescript)](https://www.okta.com/company/careers/opportunity/7929542?gh_jid=7929542#app)** — Okta (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.okta.com/company/careers/opportunity/7929542?gh_jid=7929542#app)
-- **[Staff Engineer - Fullstack](https://www.okta.com/company/careers/opportunity/7593555?gh_jid=7593555#app)** — Okta (GREENHOUSE) (Bengaluru, India)
+- **[Staff Engineer - Fullstack](https://www.okta.com/company/careers/opportunity/7593555?gh_jid=7593555#app)** — Okta (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.okta.com/company/careers/opportunity/7593555?gh_jid=7593555#app)
-- **[Solutions Engineer, Okta](https://www.okta.com/company/careers/opportunity/8168822?gh_jid=8168822#app)** — Okta (GREENHOUSE) (Bengaluru, India)
+- **[Solutions Engineer, Okta](https://www.okta.com/company/careers/opportunity/8168822?gh_jid=8168822#app)** — Okta (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.okta.com/company/careers/opportunity/8168822?gh_jid=8168822#app)
-- **[Solution Engineer](https://www.okta.com/company/careers/opportunity/6839581?gh_jid=6839581#app)** — Okta (GREENHOUSE) (Bengaluru, India)
+- **[Solution Engineer](https://www.okta.com/company/careers/opportunity/6839581?gh_jid=6839581#app)** — Okta (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.okta.com/company/careers/opportunity/6839581?gh_jid=6839581#app)
-- **[Software Engineer, Professional Services R&D](https://www.okta.com/company/careers/opportunity/8056119?gh_jid=8056119#app)** — Okta (GREENHOUSE) (Bengaluru, India)
+- **[Software Engineer, Professional Services R&D](https://www.okta.com/company/careers/opportunity/8056119?gh_jid=8056119#app)** — Okta (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.okta.com/company/careers/opportunity/8056119?gh_jid=8056119#app)
-- **[Software Engineering Manager - Core & Resilience Engineering](https://www.okta.com/company/careers/opportunity/8001002?gh_jid=8001002#app)** — Okta (GREENHOUSE) (Bengaluru, India)
+- **[Software Engineering Manager - Core & Resilience Engineering](https://www.okta.com/company/careers/opportunity/8001002?gh_jid=8001002#app)** — Okta (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.okta.com/company/careers/opportunity/8001002?gh_jid=8001002#app)
-- **[Software Backend Architect](https://www.okta.com/company/careers/opportunity/7233212?gh_jid=7233212#app)** — Okta (GREENHOUSE) (Bengaluru, India)
+- **[Software Backend Architect](https://www.okta.com/company/careers/opportunity/7233212?gh_jid=7233212#app)** — Okta (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.okta.com/company/careers/opportunity/7233212?gh_jid=7233212#app)
-- **[Software Architect, Lifecycle Management](https://www.okta.com/company/careers/opportunity/7771673?gh_jid=7771673#app)** — Okta (GREENHOUSE) (Bengaluru, India)
+- **[Software Architect, Lifecycle Management](https://www.okta.com/company/careers/opportunity/7771673?gh_jid=7771673#app)** — Okta (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.okta.com/company/careers/opportunity/7771673?gh_jid=7771673#app)
-- **[Software Architect, Java Backend](https://www.okta.com/company/careers/opportunity/7882676?gh_jid=7882676#app)** — Okta (GREENHOUSE) (Bengaluru, India)
+- **[Software Architect, Java Backend](https://www.okta.com/company/careers/opportunity/7882676?gh_jid=7882676#app)** — Okta (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.okta.com/company/careers/opportunity/7882676?gh_jid=7882676#app)
-- **[Site Reliability Engineer](https://www.okta.com/company/careers/opportunity/8243101?gh_jid=8243101#app)** — Okta (GREENHOUSE) (Bengaluru, India)
+- **[Site Reliability Engineer](https://www.okta.com/company/careers/opportunity/8243101?gh_jid=8243101#app)** — Okta (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.okta.com/company/careers/opportunity/8243101?gh_jid=8243101#app)
-- **[ServiceNow Developer SAM](https://www.okta.com/company/careers/opportunity/7727730?gh_jid=7727730#app)** — Okta (GREENHOUSE) (Bengaluru, India)
+- **[ServiceNow Developer SAM](https://www.okta.com/company/careers/opportunity/7727730?gh_jid=7727730#app)** — Okta (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.okta.com/company/careers/opportunity/7727730?gh_jid=7727730#app)
-- **[Senior UI Software Engineer](https://www.okta.com/company/careers/opportunity/7902410?gh_jid=7902410#app)** — Okta (GREENHOUSE) (Bengaluru, India)
+- **[Senior UI Software Engineer](https://www.okta.com/company/careers/opportunity/7902410?gh_jid=7902410#app)** — Okta (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.okta.com/company/careers/opportunity/7902410?gh_jid=7902410#app)
-- **[Senior Software Engineer, Workflows (Fullstack Javascript Engineer)](https://www.okta.com/company/careers/opportunity/5772061?gh_jid=5772061#app)** — Okta (GREENHOUSE) (Bengaluru, India)
+- **[Senior Software Engineer, Workflows (Fullstack Javascript Engineer)](https://www.okta.com/company/careers/opportunity/5772061?gh_jid=5772061#app)** — Okta (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.okta.com/company/careers/opportunity/5772061?gh_jid=5772061#app)
-- **[Senior Software Engineer – Tooling & Platform (Terraform)](https://www.okta.com/company/careers/opportunity/7765038?gh_jid=7765038#app)** — Okta (GREENHOUSE) (Bengaluru, India)
+- **[Senior Software Engineer – Tooling & Platform (Terraform)](https://www.okta.com/company/careers/opportunity/7765038?gh_jid=7765038#app)** — Okta (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.okta.com/company/careers/opportunity/7765038?gh_jid=7765038#app)
-- **[Senior Software Engineer - SRE](https://www.okta.com/company/careers/opportunity/8263916?gh_jid=8263916#app)** — Okta (GREENHOUSE) (Bengaluru, India)
+- **[Senior Software Engineer - SRE](https://www.okta.com/company/careers/opportunity/8263916?gh_jid=8263916#app)** — Okta (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.okta.com/company/careers/opportunity/8263916?gh_jid=8263916#app)
-- **[Senior Software Engineer - SRE](https://www.okta.com/company/careers/opportunity/8263918?gh_jid=8263918#app)** — Okta (GREENHOUSE) (Bengaluru, India)
+- **[Senior Software Engineer - SRE](https://www.okta.com/company/careers/opportunity/8263918?gh_jid=8263918#app)** — Okta (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.okta.com/company/careers/opportunity/8263918?gh_jid=8263918#app)
-- **[Senior Software Engineer Salesforce](https://www.okta.com/company/careers/opportunity/8223817?gh_jid=8223817#app)** — Okta (GREENHOUSE) (Bengaluru, India)
+- **[Senior Software Engineer Salesforce](https://www.okta.com/company/careers/opportunity/8223817?gh_jid=8223817#app)** — Okta (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.okta.com/company/careers/opportunity/8223817?gh_jid=8223817#app)
-- **[Senior Software Engineer (NetSuite Developer)](https://www.okta.com/company/careers/opportunity/8154916?gh_jid=8154916#app)** — Okta (GREENHOUSE) (Bengaluru, India)
+- **[Senior Software Engineer (NetSuite Developer)](https://www.okta.com/company/careers/opportunity/8154916?gh_jid=8154916#app)** — Okta (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.okta.com/company/careers/opportunity/8154916?gh_jid=8154916#app)
-- **[Senior Software Engineer, Lifecycle Management](https://www.okta.com/company/careers/opportunity/8222464?gh_jid=8222464#app)** — Okta (GREENHOUSE) (Bengaluru, India)
+- **[Senior Software Engineer, Lifecycle Management](https://www.okta.com/company/careers/opportunity/8222464?gh_jid=8222464#app)** — Okta (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.okta.com/company/careers/opportunity/8222464?gh_jid=8222464#app)
-- **[Senior Software Engineer (Java & DSA)](https://www.okta.com/company/careers/opportunity/8239247?gh_jid=8239247#app)** — Okta (GREENHOUSE) (Bengaluru, India)
+- **[Senior Software Engineer (Java & DSA)](https://www.okta.com/company/careers/opportunity/8239247?gh_jid=8239247#app)** — Okta (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.okta.com/company/careers/opportunity/8239247?gh_jid=8239247#app)
-- **[Senior Software Engineer in Test (SET) — Access Essentials](https://www.okta.com/company/careers/opportunity/8236753?gh_jid=8236753#app)** — Okta (GREENHOUSE) (Bengaluru, India)
+- **[Senior Software Engineer in Test (SET) — Access Essentials](https://www.okta.com/company/careers/opportunity/8236753?gh_jid=8236753#app)** — Okta (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.okta.com/company/careers/opportunity/8236753?gh_jid=8236753#app)
-- **[Senior Software Engineer in Test](https://www.okta.com/company/careers/opportunity/8210918?gh_jid=8210918#app)** — Okta (GREENHOUSE) (Bengaluru, India)
+- **[Senior Software Engineer in Test](https://www.okta.com/company/careers/opportunity/8210918?gh_jid=8210918#app)** — Okta (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.okta.com/company/careers/opportunity/8210918?gh_jid=8210918#app)
-- **[Senior Software Engineer in Test](https://www.okta.com/company/careers/opportunity/7840417?gh_jid=7840417#app)** — Okta (GREENHOUSE) (Bengaluru, India)
+- **[Senior Software Engineer in Test](https://www.okta.com/company/careers/opportunity/7840417?gh_jid=7840417#app)** — Okta (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.okta.com/company/careers/opportunity/7840417?gh_jid=7840417#app)
-- **[Senior Software Engineer in Test](https://www.okta.com/company/careers/opportunity/8284518?gh_jid=8284518#app)** — Okta (GREENHOUSE) (Bengaluru, India)
+- **[Senior Software Engineer in Test](https://www.okta.com/company/careers/opportunity/8284518?gh_jid=8284518#app)** — Okta (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.okta.com/company/careers/opportunity/8284518?gh_jid=8284518#app)
-- **[Senior Software Engineer in Test](https://www.okta.com/company/careers/opportunity/8239048?gh_jid=8239048#app)** — Okta (GREENHOUSE) (Bengaluru, India)
+- **[Senior Software Engineer in Test](https://www.okta.com/company/careers/opportunity/8239048?gh_jid=8239048#app)** — Okta (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.okta.com/company/careers/opportunity/8239048?gh_jid=8239048#app)
-- **[Senior Software Engineer - Fullstack](https://www.okta.com/company/careers/opportunity/8128435?gh_jid=8128435#app)** — Okta (GREENHOUSE) (Bengaluru, India)
+- **[Senior Software Engineer - Fullstack](https://www.okta.com/company/careers/opportunity/8128435?gh_jid=8128435#app)** — Okta (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.okta.com/company/careers/opportunity/8128435?gh_jid=8128435#app)
-- **[Senior Software Engineer - Fullstack](https://www.okta.com/company/careers/opportunity/8203481?gh_jid=8203481#app)** — Okta (GREENHOUSE) (Bengaluru, India)
+- **[Senior Software Engineer - Fullstack](https://www.okta.com/company/careers/opportunity/8203481?gh_jid=8203481#app)** — Okta (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.okta.com/company/careers/opportunity/8203481?gh_jid=8203481#app)
-- **[Senior Software Engineer, Customer Dev Tools (Auth0)](https://www.okta.com/company/careers/opportunity/8113501?gh_jid=8113501#app)** — Okta (GREENHOUSE) (Bengaluru, India)
+- **[Senior Software Engineer, Customer Dev Tools (Auth0)](https://www.okta.com/company/careers/opportunity/8113501?gh_jid=8113501#app)** — Okta (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.okta.com/company/careers/opportunity/8113501?gh_jid=8113501#app)
-- **[Senior Software engineer - Advanced Threat Protection](https://www.okta.com/company/careers/opportunity/8242557?gh_jid=8242557#app)** — Okta (GREENHOUSE) (Bengaluru, India)
+- **[Senior Software engineer - Advanced Threat Protection](https://www.okta.com/company/careers/opportunity/8242557?gh_jid=8242557#app)** — Okta (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.okta.com/company/careers/opportunity/8242557?gh_jid=8242557#app)
-- **[Senior Software Engineer](https://www.okta.com/company/careers/opportunity/8039085?gh_jid=8039085#app)** — Okta (GREENHOUSE) (Bengaluru, India)
+- **[Senior Software Engineer](https://www.okta.com/company/careers/opportunity/8039085?gh_jid=8039085#app)** — Okta (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.okta.com/company/careers/opportunity/8039085?gh_jid=8039085#app)
-- **[Senior Software Engineer](https://www.okta.com/company/careers/opportunity/7599312?gh_jid=7599312#app)** — Okta (GREENHOUSE) (Bengaluru, India)
+- **[Senior Software Engineer](https://www.okta.com/company/careers/opportunity/7599312?gh_jid=7599312#app)** — Okta (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.okta.com/company/careers/opportunity/7599312?gh_jid=7599312#app)
-- **[Senior  Software Engineer](https://www.okta.com/company/careers/opportunity/8258817?gh_jid=8258817#app)** — Okta (GREENHOUSE) (Bengaluru, India)
+- **[Senior  Software Engineer](https://www.okta.com/company/careers/opportunity/8258817?gh_jid=8258817#app)** — Okta (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.okta.com/company/careers/opportunity/8258817?gh_jid=8258817#app)
-- **[Senior Site Reliability Engineer (K8s, Terraform, Python)](https://www.okta.com/company/careers/opportunity/8255904?gh_jid=8255904#app)** — Okta (GREENHOUSE) (Bengaluru, India)
+- **[Senior Site Reliability Engineer (K8s, Terraform, Python)](https://www.okta.com/company/careers/opportunity/8255904?gh_jid=8255904#app)** — Okta (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.okta.com/company/careers/opportunity/8255904?gh_jid=8255904#app)
-- **[Senior Site Reliability Engineer](https://www.okta.com/company/careers/opportunity/8242984?gh_jid=8242984#app)** — Okta (GREENHOUSE) (Bengaluru, India)
+- **[Senior Site Reliability Engineer](https://www.okta.com/company/careers/opportunity/8242984?gh_jid=8242984#app)** — Okta (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.okta.com/company/careers/opportunity/8242984?gh_jid=8242984#app)
-- **[Senior Site Reliability Engineer](https://www.okta.com/company/careers/opportunity/8015032?gh_jid=8015032#app)** — Okta (GREENHOUSE) (Bengaluru, India)
+- **[Senior Site Reliability Engineer](https://www.okta.com/company/careers/opportunity/8015032?gh_jid=8015032#app)** — Okta (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.okta.com/company/careers/opportunity/8015032?gh_jid=8015032#app)
-- **[Senior Manager, Engineering - Lifecycle Management](https://www.okta.com/company/careers/opportunity/8236528?gh_jid=8236528#app)** — Okta (GREENHOUSE) (Bengaluru, India)
+- **[Senior Manager, Engineering - Lifecycle Management](https://www.okta.com/company/careers/opportunity/8236528?gh_jid=8236528#app)** — Okta (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.okta.com/company/careers/opportunity/8236528?gh_jid=8236528#app)
-- **[Senior Java Engineer (Design & DSA)](https://www.okta.com/company/careers/opportunity/8159014?gh_jid=8159014#app)** — Okta (GREENHOUSE) (Bengaluru, India)
+- **[Senior Java Engineer (Design & DSA)](https://www.okta.com/company/careers/opportunity/8159014?gh_jid=8159014#app)** — Okta (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.okta.com/company/careers/opportunity/8159014?gh_jid=8159014#app)
-- **[Senior Fullstack Engineer (Java + React.js)](https://www.okta.com/company/careers/opportunity/8185311?gh_jid=8185311#app)** — Okta (GREENHOUSE) (Bengaluru, India)
+- **[Senior Fullstack Engineer (Java + React.js)](https://www.okta.com/company/careers/opportunity/8185311?gh_jid=8185311#app)** — Okta (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.okta.com/company/careers/opportunity/8185311?gh_jid=8185311#app)
-- **[Senior Fullstack Engineer (Java Heavy)](https://www.okta.com/company/careers/opportunity/8239244?gh_jid=8239244#app)** — Okta (GREENHOUSE) (Bengaluru, India)
+- **[Senior Fullstack Engineer (Java Heavy)](https://www.okta.com/company/careers/opportunity/8239244?gh_jid=8239244#app)** — Okta (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.okta.com/company/careers/opportunity/8239244?gh_jid=8239244#app)
-- **[Senior Data Engineer](https://www.okta.com/company/careers/opportunity/8132163?gh_jid=8132163#app)** — Okta (GREENHOUSE) (Bengaluru, India)
+- **[Senior Data Engineer](https://www.okta.com/company/careers/opportunity/8132163?gh_jid=8132163#app)** — Okta (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.okta.com/company/careers/opportunity/8132163?gh_jid=8132163#app)
-- **[Senior Data Engineer](https://www.okta.com/company/careers/opportunity/7572029?gh_jid=7572029#app)** — Okta (GREENHOUSE) (Bengaluru, India)
+- **[Senior Data Engineer](https://www.okta.com/company/careers/opportunity/7572029?gh_jid=7572029#app)** — Okta (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.okta.com/company/careers/opportunity/7572029?gh_jid=7572029#app)
-- **[Principal UI Software Engineer](https://www.okta.com/company/careers/opportunity/8229910?gh_jid=8229910#app)** — Okta (GREENHOUSE) (Bengaluru, India)
+- **[Principal UI Software Engineer](https://www.okta.com/company/careers/opportunity/8229910?gh_jid=8229910#app)** — Okta (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.okta.com/company/careers/opportunity/8229910?gh_jid=8229910#app)
-- **[Principal Software Engineer - macOS](https://www.okta.com/company/careers/opportunity/8007078?gh_jid=8007078#app)** — Okta (GREENHOUSE) (Bengaluru, India)
+- **[Principal Software Engineer - macOS](https://www.okta.com/company/careers/opportunity/8007078?gh_jid=8007078#app)** — Okta (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.okta.com/company/careers/opportunity/8007078?gh_jid=8007078#app)
-- **[Principal Software Engineer](https://www.okta.com/company/careers/opportunity/8071508?gh_jid=8071508#app)** — Okta (GREENHOUSE) (Bengaluru, India)
+- **[Principal Software Engineer](https://www.okta.com/company/careers/opportunity/8071508?gh_jid=8071508#app)** — Okta (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.okta.com/company/careers/opportunity/8071508?gh_jid=8071508#app)
-- **[Principal Software Engineer](https://www.okta.com/company/careers/opportunity/7781674?gh_jid=7781674#app)** — Okta (GREENHOUSE) (Bengaluru, India)
+- **[Principal Software Engineer](https://www.okta.com/company/careers/opportunity/7781674?gh_jid=7781674#app)** — Okta (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.okta.com/company/careers/opportunity/7781674?gh_jid=7781674#app)
-- **[Principal Software Engineer](https://www.okta.com/company/careers/opportunity/7849955?gh_jid=7849955#app)** — Okta (GREENHOUSE) (Bengaluru, India)
+- **[Principal Software Engineer](https://www.okta.com/company/careers/opportunity/7849955?gh_jid=7849955#app)** — Okta (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.okta.com/company/careers/opportunity/7849955?gh_jid=7849955#app)
-- **[Principal Software Engineer](https://www.okta.com/company/careers/opportunity/7741663?gh_jid=7741663#app)** — Okta (GREENHOUSE) (Bengaluru, India)
+- **[Principal Software Engineer](https://www.okta.com/company/careers/opportunity/7741663?gh_jid=7741663#app)** — Okta (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.okta.com/company/careers/opportunity/7741663?gh_jid=7741663#app)
-- **[Principal Site Reliability Engineer](https://www.okta.com/company/careers/opportunity/8002576?gh_jid=8002576#app)** — Okta (GREENHOUSE) (Bengaluru, India)
+- **[Principal Site Reliability Engineer](https://www.okta.com/company/careers/opportunity/8002576?gh_jid=8002576#app)** — Okta (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.okta.com/company/careers/opportunity/8002576?gh_jid=8002576#app)
-- **[Manager, Site Reliability Engineer](https://www.okta.com/company/careers/opportunity/7247309?gh_jid=7247309#app)** — Okta (GREENHOUSE) (Bengaluru, India)
+- **[Manager, Site Reliability Engineer](https://www.okta.com/company/careers/opportunity/7247309?gh_jid=7247309#app)** — Okta (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.okta.com/company/careers/opportunity/7247309?gh_jid=7247309#app)
-- **[Manager, Engineering - Identity Threat Protection](https://www.okta.com/company/careers/opportunity/8242296?gh_jid=8242296#app)** — Okta (GREENHOUSE) (Bengaluru, India)
+- **[Manager, Engineering - Identity Threat Protection](https://www.okta.com/company/careers/opportunity/8242296?gh_jid=8242296#app)** — Okta (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.okta.com/company/careers/opportunity/8242296?gh_jid=8242296#app)
-- **[Manager, Engineering](https://www.okta.com/company/careers/opportunity/8124367?gh_jid=8124367#app)** — Okta (GREENHOUSE) (Bengaluru, India)
+- **[Manager, Engineering](https://www.okta.com/company/careers/opportunity/8124367?gh_jid=8124367#app)** — Okta (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.okta.com/company/careers/opportunity/8124367?gh_jid=8124367#app)
-- **[Engineering Manager - Access Essentials - Core Product](https://www.okta.com/company/careers/opportunity/7587916?gh_jid=7587916#app)** — Okta (GREENHOUSE) (Bengaluru, India)
+- **[Engineering Manager - Access Essentials - Core Product](https://www.okta.com/company/careers/opportunity/7587916?gh_jid=7587916#app)** — Okta (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.okta.com/company/careers/opportunity/7587916?gh_jid=7587916#app)
-- **[Director, Site Reliability Engineering](https://www.okta.com/company/careers/opportunity/8155879?gh_jid=8155879#app)** — Okta (GREENHOUSE) (Bengaluru, India)
+- **[Director, Site Reliability Engineering](https://www.okta.com/company/careers/opportunity/8155879?gh_jid=8155879#app)** — Okta (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.okta.com/company/careers/opportunity/8155879?gh_jid=8155879#app)
-- **[Developer Support Engineer](https://www.okta.com/company/careers/opportunity/7770733?gh_jid=7770733#app)** — Okta (GREENHOUSE) (Bengaluru, India)
+- **[Developer Support Engineer](https://www.okta.com/company/careers/opportunity/7770733?gh_jid=7770733#app)** — Okta (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.okta.com/company/careers/opportunity/7770733?gh_jid=7770733#app)
-- **[Staff Technical Solutions Engineer (Platform)](https://databricks.com/company/careers/open-positions/job?gh_jid=7845334002#app)** — Databricks (GREENHOUSE) (Bengaluru, India)
+- **[Staff Technical Solutions Engineer (Platform)](https://databricks.com/company/careers/open-positions/job?gh_jid=7845334002#app)** — Databricks (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://databricks.com/company/careers/open-positions/job?gh_jid=7845334002#app)
-- **[Staff Software Engineer  (Search Ranking)](https://databricks.com/company/careers/open-positions/job?gh_jid=7958688002#app)** — Databricks (GREENHOUSE) (Bengaluru, India)
+- **[Staff Software Engineer  (Search Ranking)](https://databricks.com/company/careers/open-positions/job?gh_jid=7958688002#app)** — Databricks (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://databricks.com/company/careers/open-positions/job?gh_jid=7958688002#app)
-- **[Staff Software Engineer- Search Quality](https://databricks.com/company/careers/open-positions/job?gh_jid=8439348002#app)** — Databricks (GREENHOUSE) (Bengaluru, India)
+- **[Staff Software Engineer- Search Quality](https://databricks.com/company/careers/open-positions/job?gh_jid=8439348002#app)** — Databricks (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://databricks.com/company/careers/open-positions/job?gh_jid=8439348002#app)
-- **[Staff Software Engineer - Search Platform](https://databricks.com/company/careers/open-positions/job?gh_jid=7841778002#app)** — Databricks (GREENHOUSE) (Bengaluru, India)
+- **[Staff Software Engineer - Search Platform](https://databricks.com/company/careers/open-positions/job?gh_jid=7841778002#app)** — Databricks (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://databricks.com/company/careers/open-positions/job?gh_jid=7841778002#app)
-- **[Staff Software Engineer  - Partner Ecosystem](https://databricks.com/company/careers/open-positions/job?gh_jid=8476582002#app)** — Databricks (GREENHOUSE) (Bengaluru, India)
+- **[Staff Software Engineer  - Partner Ecosystem](https://databricks.com/company/careers/open-positions/job?gh_jid=8476582002#app)** — Databricks (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://databricks.com/company/careers/open-positions/job?gh_jid=8476582002#app)
-- **[Staff Software Engineer- Networking](https://databricks.com/company/careers/open-positions/job?gh_jid=7648669002#app)** — Databricks (GREENHOUSE) (Bengaluru, India)
+- **[Staff Software Engineer- Networking](https://databricks.com/company/careers/open-positions/job?gh_jid=7648669002#app)** — Databricks (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://databricks.com/company/careers/open-positions/job?gh_jid=7648669002#app)
-- **[Staff Software Engineer - Multi Cloud Efficiency](https://databricks.com/company/careers/open-positions/job?gh_jid=8593107002#app)** — Databricks (GREENHOUSE) (Bengaluru, India)
+- **[Staff Software Engineer - Multi Cloud Efficiency](https://databricks.com/company/careers/open-positions/job?gh_jid=8593107002#app)** — Databricks (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://databricks.com/company/careers/open-positions/job?gh_jid=8593107002#app)
-- **[Staff Software Engineer (Money)](https://databricks.com/company/careers/open-positions/job?gh_jid=7654349002#app)** — Databricks (GREENHOUSE) (Bengaluru, India)
+- **[Staff Software Engineer (Money)](https://databricks.com/company/careers/open-positions/job?gh_jid=7654349002#app)** — Databricks (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://databricks.com/company/careers/open-positions/job?gh_jid=7654349002#app)
-- **[Staff Software Engineer - Machine Learning (Search)](https://databricks.com/company/careers/open-positions/job?gh_jid=7958982002#app)** — Databricks (GREENHOUSE) (Bengaluru, India)
+- **[Staff Software Engineer - Machine Learning (Search)](https://databricks.com/company/careers/open-positions/job?gh_jid=7958982002#app)** — Databricks (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://databricks.com/company/careers/open-positions/job?gh_jid=7958982002#app)
-- **[Staff Software Engineer - Ingestion](https://databricks.com/company/careers/open-positions/job?gh_jid=8200692002#app)** — Databricks (GREENHOUSE) (Bengaluru, India)
+- **[Staff Software Engineer - Ingestion](https://databricks.com/company/careers/open-positions/job?gh_jid=8200692002#app)** — Databricks (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://databricks.com/company/careers/open-positions/job?gh_jid=8200692002#app)
-- **[Staff Software Engineer - Ingestion](https://databricks.com/company/careers/open-positions/job?gh_jid=8201686002#app)** — Databricks (GREENHOUSE) (Bengaluru, India)
+- **[Staff Software Engineer - Ingestion](https://databricks.com/company/careers/open-positions/job?gh_jid=8201686002#app)** — Databricks (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://databricks.com/company/careers/open-positions/job?gh_jid=8201686002#app)
-- **[Staff Software Engineer (Infrastructure)](https://databricks.com/company/careers/open-positions/job?gh_jid=7648674002#app)** — Databricks (GREENHOUSE) (Bengaluru, India)
+- **[Staff Software Engineer (Infrastructure)](https://databricks.com/company/careers/open-positions/job?gh_jid=7648674002#app)** — Databricks (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://databricks.com/company/careers/open-positions/job?gh_jid=7648674002#app)
-- **[Staff Software Engineer - Fullstack](https://databricks.com/company/careers/open-positions/job?gh_jid=8037500002#app)** — Databricks (GREENHOUSE) (Bengaluru, India)
+- **[Staff Software Engineer - Fullstack](https://databricks.com/company/careers/open-positions/job?gh_jid=8037500002#app)** — Databricks (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://databricks.com/company/careers/open-positions/job?gh_jid=8037500002#app)
-- **[Staff Software Engineer (Data Platform)](https://databricks.com/company/careers/open-positions/job?gh_jid=7652016002#app)** — Databricks (GREENHOUSE) (Bengaluru, India)
+- **[Staff Software Engineer (Data Platform)](https://databricks.com/company/careers/open-positions/job?gh_jid=7652016002#app)** — Databricks (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://databricks.com/company/careers/open-positions/job?gh_jid=7652016002#app)
-- **[Staff Software Engineer - Data Platform](https://databricks.com/company/careers/open-positions/job?gh_jid=7601572002#app)** — Databricks (GREENHOUSE) (Bengaluru, India)
+- **[Staff Software Engineer - Data Platform](https://databricks.com/company/careers/open-positions/job?gh_jid=7601572002#app)** — Databricks (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://databricks.com/company/careers/open-positions/job?gh_jid=7601572002#app)
-- **[Staff Software Engineer - Databases](https://databricks.com/company/careers/open-positions/job?gh_jid=7601565002#app)** — Databricks (GREENHOUSE) (Bengaluru, India)
+- **[Staff Software Engineer - Databases](https://databricks.com/company/careers/open-positions/job?gh_jid=7601565002#app)** — Databricks (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://databricks.com/company/careers/open-positions/job?gh_jid=7601565002#app)
-- **[Staff Software Engineer (Core Experiences)](https://databricks.com/company/careers/open-positions/job?gh_jid=6716344002#app)** — Databricks (GREENHOUSE) (Bengaluru, India)
+- **[Staff Software Engineer (Core Experiences)](https://databricks.com/company/careers/open-positions/job?gh_jid=6716344002#app)** — Databricks (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://databricks.com/company/careers/open-positions/job?gh_jid=6716344002#app)
-- **[Staff Software Engineer - Backend](https://databricks.com/company/careers/open-positions/job?gh_jid=8320187002#app)** — Databricks (GREENHOUSE) (Bengaluru, India)
+- **[Staff Software Engineer - Backend](https://databricks.com/company/careers/open-positions/job?gh_jid=8320187002#app)** — Databricks (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://databricks.com/company/careers/open-positions/job?gh_jid=8320187002#app)
-- **[Staff Software Engineer](https://databricks.com/company/careers/open-positions/job?gh_jid=7651346002#app)** — Databricks (GREENHOUSE) (Bengaluru, India)
+- **[Staff Software Engineer](https://databricks.com/company/careers/open-positions/job?gh_jid=7651346002#app)** — Databricks (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://databricks.com/company/careers/open-positions/job?gh_jid=7651346002#app)
-- **[Staff Forward Deployed Engineer](https://databricks.com/company/careers/open-positions/job?gh_jid=8530855002#app)** — Databricks (GREENHOUSE) (Remote - India (Remote India))
+- **[Staff Forward Deployed Engineer](https://databricks.com/company/careers/open-positions/job?gh_jid=8530855002#app)** — Databricks (Remote - India (Remote India))
   - **Arrangement:** remote | **Remote Scope:** india_only
   - **Direct Apply:** [Official Posting](https://databricks.com/company/careers/open-positions/job?gh_jid=8530855002#app)
-- **[Sr.Staff Software Engineer- Network Platform](https://databricks.com/company/careers/open-positions/job?gh_jid=8462811002#app)** — Databricks (GREENHOUSE) (Bengaluru, India)
+- **[Sr.Staff Software Engineer- Network Platform](https://databricks.com/company/careers/open-positions/job?gh_jid=8462811002#app)** — Databricks (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://databricks.com/company/careers/open-positions/job?gh_jid=8462811002#app)
-- **[Sr Staff Software Engineer (Backend)](https://databricks.com/company/careers/open-positions/job?gh_jid=7630152002#app)** — Databricks (GREENHOUSE) (Bengaluru, India)
+- **[Sr Staff Software Engineer (Backend)](https://databricks.com/company/careers/open-positions/job?gh_jid=7630152002#app)** — Databricks (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://databricks.com/company/careers/open-positions/job?gh_jid=7630152002#app)
-- **[Sr. Solutions Architect](https://databricks.com/company/careers/open-positions/job?gh_jid=8476064002#app)** — Databricks (GREENHOUSE) (Bengaluru, India)
+- **[Sr. Solutions Architect](https://databricks.com/company/careers/open-positions/job?gh_jid=8476064002#app)** — Databricks (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://databricks.com/company/careers/open-positions/job?gh_jid=8476064002#app)
-- **[Sr. Software Engineer - Observability](https://databricks.com/company/careers/open-positions/job?gh_jid=7925560002#app)** — Databricks (GREENHOUSE) (Bengaluru, India)
+- **[Sr. Software Engineer - Observability](https://databricks.com/company/careers/open-positions/job?gh_jid=7925560002#app)** — Databricks (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://databricks.com/company/careers/open-positions/job?gh_jid=7925560002#app)
-- **[Sr Software Engineer - Backend](https://databricks.com/company/careers/open-positions/job?gh_jid=7955601002#app)** — Databricks (GREENHOUSE) (Bengaluru, India)
+- **[Sr Software Engineer - Backend](https://databricks.com/company/careers/open-positions/job?gh_jid=7955601002#app)** — Databricks (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://databricks.com/company/careers/open-positions/job?gh_jid=7955601002#app)
-- **[Sr Software Engineer - Agentic Applications (Full Stack)](https://databricks.com/company/careers/open-positions/job?gh_jid=8679982002#app)** — Databricks (GREENHOUSE) (Bengaluru, India)
+- **[Sr Software Engineer - Agentic Applications (Full Stack)](https://databricks.com/company/careers/open-positions/job?gh_jid=8679982002#app)** — Databricks (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://databricks.com/company/careers/open-positions/job?gh_jid=8679982002#app)
-- **[Sr. Recruiter, GTM – Field Engineering (Contract)](https://databricks.com/company/careers/open-positions/job?gh_jid=8587088002#app)** — Databricks (GREENHOUSE) (Bengaluru, India)
+- **[Sr. Recruiter, GTM – Field Engineering (Contract)](https://databricks.com/company/careers/open-positions/job?gh_jid=8587088002#app)** — Databricks (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://databricks.com/company/careers/open-positions/job?gh_jid=8587088002#app)
-- **[Sr. Manager, AI Forward Deployed Engineering](https://databricks.com/company/careers/open-positions/job?gh_jid=8630019002#app)** — Databricks (GREENHOUSE) (Bengaluru, India)
+- **[Sr. Manager, AI Forward Deployed Engineering](https://databricks.com/company/careers/open-positions/job?gh_jid=8630019002#app)** — Databricks (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://databricks.com/company/careers/open-positions/job?gh_jid=8630019002#app)
-- **[Specialist Solutions Architect - AI/ML](https://databricks.com/company/careers/open-positions/job?gh_jid=8593505002#app)** — Databricks (GREENHOUSE) (Mumbai, India)
+- **[Specialist Solutions Architect - AI/ML](https://databricks.com/company/careers/open-positions/job?gh_jid=8593505002#app)** — Databricks (Mumbai, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://databricks.com/company/careers/open-positions/job?gh_jid=8593505002#app)
-- **[Specialist Solutions Architect - AI/ML](https://databricks.com/company/careers/open-positions/job?gh_jid=8585164002#app)** — Databricks (GREENHOUSE) (Bengaluru, India)
+- **[Specialist Solutions Architect - AI/ML](https://databricks.com/company/careers/open-positions/job?gh_jid=8585164002#app)** — Databricks (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://databricks.com/company/careers/open-positions/job?gh_jid=8585164002#app)
-- **[Solutions Architect - Public Sector](https://databricks.com/company/careers/open-positions/job?gh_jid=8438777002#app)** — Databricks (GREENHOUSE) (Delhi, India)
+- **[Solutions Architect - Public Sector](https://databricks.com/company/careers/open-positions/job?gh_jid=8438777002#app)** — Databricks (Delhi, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://databricks.com/company/careers/open-positions/job?gh_jid=8438777002#app)
-- **[Solutions Architect (Genie)](https://databricks.com/company/careers/open-positions/job?gh_jid=8657549002#app)** — Databricks (GREENHOUSE) (Bengaluru, India; Delhi, India; India; Mumbai, India)
+- **[Solutions Architect (Genie)](https://databricks.com/company/careers/open-positions/job?gh_jid=8657549002#app)** — Databricks (Bengaluru, India; Delhi, India; India; Mumbai, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://databricks.com/company/careers/open-positions/job?gh_jid=8657549002#app)
-- **[Solutions Architect - Core FSI](https://databricks.com/company/careers/open-positions/job?gh_jid=8637781002#app)** — Databricks (GREENHOUSE) (Mumbai, India)
+- **[Solutions Architect - Core FSI](https://databricks.com/company/careers/open-positions/job?gh_jid=8637781002#app)** — Databricks (Mumbai, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://databricks.com/company/careers/open-positions/job?gh_jid=8637781002#app)
-- **[Solutions Architect](https://databricks.com/company/careers/open-positions/job?gh_jid=8795446002#app)** — Databricks (GREENHOUSE) (Bengaluru, India)
+- **[Solutions Architect](https://databricks.com/company/careers/open-positions/job?gh_jid=8795446002#app)** — Databricks (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://databricks.com/company/careers/open-positions/job?gh_jid=8795446002#app)
-- **[Solutions Architect](https://databricks.com/company/careers/open-positions/job?gh_jid=8641892002#app)** — Databricks (GREENHOUSE) (Pune, India)
+- **[Solutions Architect](https://databricks.com/company/careers/open-positions/job?gh_jid=8641892002#app)** — Databricks (Pune, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://databricks.com/company/careers/open-positions/job?gh_jid=8641892002#app)
-- **[Software Engineer, Infrastructure](https://databricks.com/company/careers/open-positions/job?gh_jid=8829029002#app)** — Databricks (GREENHOUSE) (Bengaluru, India)
+- **[Software Engineer, Infrastructure](https://databricks.com/company/careers/open-positions/job?gh_jid=8829029002#app)** — Databricks (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://databricks.com/company/careers/open-positions/job?gh_jid=8829029002#app)
-- **[Software Engineer (Backend - SDE 2)](https://databricks.com/company/careers/open-positions/job?gh_jid=7955594002#app)** — Databricks (GREENHOUSE) (Bengaluru, India)
+- **[Software Engineer (Backend - SDE 2)](https://databricks.com/company/careers/open-positions/job?gh_jid=7955594002#app)** — Databricks (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://databricks.com/company/careers/open-positions/job?gh_jid=7955594002#app)
-- **[Senior Technical Solutions Engineer (Platform)](https://databricks.com/company/careers/open-positions/job?gh_jid=7845320002#app)** — Databricks (GREENHOUSE) (Bengaluru, India)
+- **[Senior Technical Solutions Engineer (Platform)](https://databricks.com/company/careers/open-positions/job?gh_jid=7845320002#app)** — Databricks (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://databricks.com/company/careers/open-positions/job?gh_jid=7845320002#app)
-- **[Senior Staff Software Engineer- Search Quality](https://databricks.com/company/careers/open-positions/job?gh_jid=8439350002#app)** — Databricks (GREENHOUSE) (Bengaluru, India)
+- **[Senior Staff Software Engineer- Search Quality](https://databricks.com/company/careers/open-positions/job?gh_jid=8439350002#app)** — Databricks (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://databricks.com/company/careers/open-positions/job?gh_jid=8439350002#app)
-- **[Senior Staff Software Engineer- Networking](https://databricks.com/company/careers/open-positions/job?gh_jid=8433583002#app)** — Databricks (GREENHOUSE) (Bengaluru, India)
+- **[Senior Staff Software Engineer- Networking](https://databricks.com/company/careers/open-positions/job?gh_jid=8433583002#app)** — Databricks (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://databricks.com/company/careers/open-positions/job?gh_jid=8433583002#app)
-- **[Senior Staff Software Engineer (Backend)](https://databricks.com/company/careers/open-positions/job?gh_jid=7651345002#app)** — Databricks (GREENHOUSE) (Bengaluru, India)
+- **[Senior Staff Software Engineer (Backend)](https://databricks.com/company/careers/open-positions/job?gh_jid=7651345002#app)** — Databricks (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://databricks.com/company/careers/open-positions/job?gh_jid=7651345002#app)
-- **[Senior Staff Software Engineer (Backend)](https://databricks.com/company/careers/open-positions/job?gh_jid=7651326002#app)** — Databricks (GREENHOUSE) (Bengaluru, India)
+- **[Senior Staff Software Engineer (Backend)](https://databricks.com/company/careers/open-positions/job?gh_jid=7651326002#app)** — Databricks (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://databricks.com/company/careers/open-positions/job?gh_jid=7651326002#app)
-- **[Senior Staff Software Engineer - Backend](https://databricks.com/company/careers/open-positions/job?gh_jid=8421894002#app)** — Databricks (GREENHOUSE) (Bengaluru, India)
+- **[Senior Staff Software Engineer - Backend](https://databricks.com/company/careers/open-positions/job?gh_jid=8421894002#app)** — Databricks (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://databricks.com/company/careers/open-positions/job?gh_jid=8421894002#app)
-- **[Senior Solutions Engineer](https://databricks.com/company/careers/open-positions/job?gh_jid=8747434002#app)** — Databricks (GREENHOUSE) (India)
+- **[Senior Solutions Engineer](https://databricks.com/company/careers/open-positions/job?gh_jid=8747434002#app)** — Databricks (India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://databricks.com/company/careers/open-positions/job?gh_jid=8747434002#app)
-- **[Senior Solutions Architect (Lakebase)](https://databricks.com/company/careers/open-positions/job?gh_jid=8568023002#app)** — Databricks (GREENHOUSE) (Mumbai, India)
+- **[Senior Solutions Architect (Lakebase)](https://databricks.com/company/careers/open-positions/job?gh_jid=8568023002#app)** — Databricks (Mumbai, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://databricks.com/company/careers/open-positions/job?gh_jid=8568023002#app)
-- **[Senior Solutions Architect](https://databricks.com/company/careers/open-positions/job?gh_jid=8661245002#app)** — Databricks (GREENHOUSE) (Bengaluru, India)
+- **[Senior Solutions Architect](https://databricks.com/company/careers/open-positions/job?gh_jid=8661245002#app)** — Databricks (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://databricks.com/company/careers/open-positions/job?gh_jid=8661245002#app)
-- **[Senior Solutions Architect](https://databricks.com/company/careers/open-positions/job?gh_jid=8620637002#app)** — Databricks (GREENHOUSE) (Mumbai, India)
+- **[Senior Solutions Architect](https://databricks.com/company/careers/open-positions/job?gh_jid=8620637002#app)** — Databricks (Mumbai, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://databricks.com/company/careers/open-positions/job?gh_jid=8620637002#app)
-- **[Senior Solutions Architect](https://databricks.com/company/careers/open-positions/job?gh_jid=8652984002#app)** — Databricks (GREENHOUSE) (Bengaluru, India)
+- **[Senior Solutions Architect](https://databricks.com/company/careers/open-positions/job?gh_jid=8652984002#app)** — Databricks (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://databricks.com/company/careers/open-positions/job?gh_jid=8652984002#app)
-- **[Senior Software Engineer - Search](https://databricks.com/company/careers/open-positions/job?gh_jid=7841782002#app)** — Databricks (GREENHOUSE) (Bengaluru, India)
+- **[Senior Software Engineer - Search](https://databricks.com/company/careers/open-positions/job?gh_jid=7841782002#app)** — Databricks (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://databricks.com/company/careers/open-positions/job?gh_jid=7841782002#app)
-- **[Senior Software Engineer - Partner Ecosystem](https://databricks.com/company/careers/open-positions/job?gh_jid=7938410002#app)** — Databricks (GREENHOUSE) (Bengaluru, India)
+- **[Senior Software Engineer - Partner Ecosystem](https://databricks.com/company/careers/open-positions/job?gh_jid=7938410002#app)** — Databricks (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://databricks.com/company/careers/open-positions/job?gh_jid=7938410002#app)
-- **[Senior Software Engineer - Observability](https://databricks.com/company/careers/open-positions/job?gh_jid=7619811002#app)** — Databricks (GREENHOUSE) (Bengaluru, India)
+- **[Senior Software Engineer - Observability](https://databricks.com/company/careers/open-positions/job?gh_jid=7619811002#app)** — Databricks (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://databricks.com/company/careers/open-positions/job?gh_jid=7619811002#app)
-- **[Senior Software Engineer- Networking](https://databricks.com/company/careers/open-positions/job?gh_jid=7647353002#app)** — Databricks (GREENHOUSE) (Bengaluru, India)
+- **[Senior Software Engineer- Networking](https://databricks.com/company/careers/open-positions/job?gh_jid=7647353002#app)** — Databricks (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://databricks.com/company/careers/open-positions/job?gh_jid=7647353002#app)
-- **[Senior Software Engineer - Multi Cloud Efficiency](https://databricks.com/company/careers/open-positions/job?gh_jid=8602402002#app)** — Databricks (GREENHOUSE) (Bengaluru, India)
+- **[Senior Software Engineer - Multi Cloud Efficiency](https://databricks.com/company/careers/open-positions/job?gh_jid=8602402002#app)** — Databricks (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://databricks.com/company/careers/open-positions/job?gh_jid=8602402002#app)
-- **[Senior Software Engineer (Money)](https://databricks.com/company/careers/open-positions/job?gh_jid=7654347002#app)** — Databricks (GREENHOUSE) (Bengaluru, India)
+- **[Senior Software Engineer (Money)](https://databricks.com/company/careers/open-positions/job?gh_jid=7654347002#app)** — Databricks (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://databricks.com/company/careers/open-positions/job?gh_jid=7654347002#app)
-- **[Senior Software Engineer - Ingestion](https://databricks.com/company/careers/open-positions/job?gh_jid=7934782002#app)** — Databricks (GREENHOUSE) (Bengaluru, India)
+- **[Senior Software Engineer - Ingestion](https://databricks.com/company/careers/open-positions/job?gh_jid=7934782002#app)** — Databricks (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://databricks.com/company/careers/open-positions/job?gh_jid=7934782002#app)
-- **[Senior Software Engineer (Infra)](https://databricks.com/company/careers/open-positions/job?gh_jid=7619810002#app)** — Databricks (GREENHOUSE) (Bengaluru, India)
+- **[Senior Software Engineer (Infra)](https://databricks.com/company/careers/open-positions/job?gh_jid=7619810002#app)** — Databricks (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://databricks.com/company/careers/open-positions/job?gh_jid=7619810002#app)
-- **[Senior Software Engineer (Data Platform)](https://databricks.com/company/careers/open-positions/job?gh_jid=7647369002#app)** — Databricks (GREENHOUSE) (Bengaluru, India)
+- **[Senior Software Engineer (Data Platform)](https://databricks.com/company/careers/open-positions/job?gh_jid=7647369002#app)** — Databricks (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://databricks.com/company/careers/open-positions/job?gh_jid=7647369002#app)
-- **[Senior Software Engineer - Data Platform](https://databricks.com/company/careers/open-positions/job?gh_jid=7601580002#app)** — Databricks (GREENHOUSE) (Bengaluru, India)
+- **[Senior Software Engineer - Data Platform](https://databricks.com/company/careers/open-positions/job?gh_jid=7601580002#app)** — Databricks (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://databricks.com/company/careers/open-positions/job?gh_jid=7601580002#app)
-- **[Senior Software Engineer - Data + AI Observability](https://databricks.com/company/careers/open-positions/job?gh_jid=7897431002#app)** — Databricks (GREENHOUSE) (Bengaluru, India)
+- **[Senior Software Engineer - Data + AI Observability](https://databricks.com/company/careers/open-positions/job?gh_jid=7897431002#app)** — Databricks (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://databricks.com/company/careers/open-positions/job?gh_jid=7897431002#app)
-- **[Senior Software Engineer (Backend)](https://databricks.com/company/careers/open-positions/job?gh_jid=6709301002#app)** — Databricks (GREENHOUSE) (Bengaluru, India)
+- **[Senior Software Engineer (Backend)](https://databricks.com/company/careers/open-positions/job?gh_jid=6709301002#app)** — Databricks (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://databricks.com/company/careers/open-positions/job?gh_jid=6709301002#app)
-- **[Senior Software Engineer - Backend](https://databricks.com/company/careers/open-positions/job?gh_jid=8320183002#app)** — Databricks (GREENHOUSE) (Bengaluru, India)
+- **[Senior Software Engineer - Backend](https://databricks.com/company/careers/open-positions/job?gh_jid=8320183002#app)** — Databricks (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://databricks.com/company/careers/open-positions/job?gh_jid=8320183002#app)
-- **[Senior Software Engineer (App-Framework)](https://databricks.com/company/careers/open-positions/job?gh_jid=8210383002#app)** — Databricks (GREENHOUSE) (Bengaluru, India)
+- **[Senior Software Engineer (App-Framework)](https://databricks.com/company/careers/open-positions/job?gh_jid=8210383002#app)** — Databricks (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://databricks.com/company/careers/open-positions/job?gh_jid=8210383002#app)
-- **[Senior Software Engineer (App-Framework)](https://databricks.com/company/careers/open-positions/job?gh_jid=8294304002#app)** — Databricks (GREENHOUSE) (Bengaluru, India)
+- **[Senior Software Engineer (App-Framework)](https://databricks.com/company/careers/open-positions/job?gh_jid=8294304002#app)** — Databricks (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://databricks.com/company/careers/open-positions/job?gh_jid=8294304002#app)
-- **[Senior SAP Developer](https://databricks.com/company/careers/open-positions/job?gh_jid=8679980002#app)** — Databricks (GREENHOUSE) (Bengaluru, India)
+- **[Senior SAP Developer](https://databricks.com/company/careers/open-positions/job?gh_jid=8679980002#app)** — Databricks (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://databricks.com/company/careers/open-positions/job?gh_jid=8679980002#app)
-- **[Senior ML & AI Technical Solutions Engineer](https://databricks.com/company/careers/open-positions/job?gh_jid=7845325002#app)** — Databricks (GREENHOUSE) (Bengaluru, India)
+- **[Senior ML & AI Technical Solutions Engineer](https://databricks.com/company/careers/open-positions/job?gh_jid=7845325002#app)** — Databricks (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://databricks.com/company/careers/open-positions/job?gh_jid=7845325002#app)
-- **[Senior Forward Deployed Engineer](https://databricks.com/company/careers/open-positions/job?gh_jid=8629999002#app)** — Databricks (GREENHOUSE) (Bengaluru, India)
+- **[Senior Forward Deployed Engineer](https://databricks.com/company/careers/open-positions/job?gh_jid=8629999002#app)** — Databricks (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://databricks.com/company/careers/open-positions/job?gh_jid=8629999002#app)
-- **[Senior Engineering Manager - Backend](https://databricks.com/company/careers/open-positions/job?gh_jid=7495457002#app)** — Databricks (GREENHOUSE) (Bengaluru, India)
+- **[Senior Engineering Manager - Backend](https://databricks.com/company/careers/open-positions/job?gh_jid=7495457002#app)** — Databricks (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://databricks.com/company/careers/open-positions/job?gh_jid=7495457002#app)
-- **[SAP Functional SME](https://databricks.com/company/careers/open-positions/job?gh_jid=8688851002#app)** — Databricks (GREENHOUSE) (Bengaluru, India)
+- **[SAP Functional SME](https://databricks.com/company/careers/open-positions/job?gh_jid=8688851002#app)** — Databricks (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://databricks.com/company/careers/open-positions/job?gh_jid=8688851002#app)
-- **[Partner Enablement Operations Manager](https://databricks.com/company/careers/open-positions/job?gh_jid=8644000002#app)** — Databricks (GREENHOUSE) (Bengaluru, India; Mumbai, India)
+- **[Partner Enablement Operations Manager](https://databricks.com/company/careers/open-positions/job?gh_jid=8644000002#app)** — Databricks (Bengaluru, India; Mumbai, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://databricks.com/company/careers/open-positions/job?gh_jid=8644000002#app)
-- **[Manager, Forward Deployed Engineering](https://databricks.com/company/careers/open-positions/job?gh_jid=8503068002#app)** — Databricks (GREENHOUSE) (Remote - India (Remote India))
+- **[Manager, Forward Deployed Engineering](https://databricks.com/company/careers/open-positions/job?gh_jid=8503068002#app)** — Databricks (Remote - India (Remote India))
   - **Arrangement:** remote | **Remote Scope:** india_only
   - **Direct Apply:** [Official Posting](https://databricks.com/company/careers/open-positions/job?gh_jid=8503068002#app)
-- **[International Accounts Payable Manager](https://databricks.com/company/careers/open-positions/job?gh_jid=8717004002#app)** — Databricks (GREENHOUSE) (Bengaluru, India)
+- **[International Accounts Payable Manager](https://databricks.com/company/careers/open-positions/job?gh_jid=8717004002#app)** — Databricks (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://databricks.com/company/careers/open-positions/job?gh_jid=8717004002#app)
-- **[Forward Deployed Engineer](https://databricks.com/company/careers/open-positions/job?gh_jid=8771566002#app)** — Databricks (GREENHOUSE) (Remote - India (Remote India))
+- **[Forward Deployed Engineer](https://databricks.com/company/careers/open-positions/job?gh_jid=8771566002#app)** — Databricks (Remote - India (Remote India))
   - **Arrangement:** remote | **Remote Scope:** india_only
   - **Direct Apply:** [Official Posting](https://databricks.com/company/careers/open-positions/job?gh_jid=8771566002#app)
-- **[Engineering Manager (Ingestion)](https://databricks.com/company/careers/open-positions/job?gh_jid=8357216002#app)** — Databricks (GREENHOUSE) (Bengaluru, India)
+- **[Engineering Manager (Ingestion)](https://databricks.com/company/careers/open-positions/job?gh_jid=8357216002#app)** — Databricks (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://databricks.com/company/careers/open-positions/job?gh_jid=8357216002#app)
-- **[Engineering Manager - Core Experiences](https://databricks.com/company/careers/open-positions/job?gh_jid=7006090002#app)** — Databricks (GREENHOUSE) (Bengaluru, India)
+- **[Engineering Manager - Core Experiences](https://databricks.com/company/careers/open-positions/job?gh_jid=7006090002#app)** — Databricks (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://databricks.com/company/careers/open-positions/job?gh_jid=7006090002#app)
-- **[Engineering Manager - Backend](https://databricks.com/company/careers/open-positions/job?gh_jid=7439442002#app)** — Databricks (GREENHOUSE) (Bengaluru, India)
+- **[Engineering Manager - Backend](https://databricks.com/company/careers/open-positions/job?gh_jid=7439442002#app)** — Databricks (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://databricks.com/company/careers/open-positions/job?gh_jid=7439442002#app)
-- **[Director of Engineering (Data Infrastructure)](https://databricks.com/company/careers/open-positions/job?gh_jid=8290810002#app)** — Databricks (GREENHOUSE) (Bengaluru, India)
+- **[Director of Engineering (Data Infrastructure)](https://databricks.com/company/careers/open-positions/job?gh_jid=8290810002#app)** — Databricks (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://databricks.com/company/careers/open-positions/job?gh_jid=8290810002#app)
-- **[Director of Engineering](https://databricks.com/company/careers/open-positions/job?gh_jid=7896551002#app)** — Databricks (GREENHOUSE) (Bengaluru, India)
+- **[Director of Engineering](https://databricks.com/company/careers/open-positions/job?gh_jid=7896551002#app)** — Databricks (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://databricks.com/company/careers/open-positions/job?gh_jid=7896551002#app)
-- **[Mid-Market Sales Engineer](https://careers.datadoghq.com/detail/8164122/?gh_jid=8164122#app)** — Datadog (GREENHOUSE) (Bangalore, India)
+- **[Mid-Market Sales Engineer](https://careers.datadoghq.com/detail/8164122/?gh_jid=8164122#app)** — Datadog (Bangalore, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://careers.datadoghq.com/detail/8164122/?gh_jid=8164122#app)
-- **[Staff Engineer, Support Experiences](https://stripe.com/jobs/search?gh_jid=8162185#app)** — Stripe (GREENHOUSE) (Bengaluru)
+- **[Staff Engineer, Support Experiences](https://stripe.com/jobs/search?gh_jid=8162185#app)** — Stripe (Bengaluru)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://stripe.com/jobs/search?gh_jid=8162185#app)
-- **[Staff Engineer, Revenue Experiences](https://stripe.com/jobs/search?gh_jid=8222459#app)** — Stripe (GREENHOUSE) (Bengaluru)
+- **[Staff Engineer, Revenue Experiences](https://stripe.com/jobs/search?gh_jid=8222459#app)** — Stripe (Bengaluru)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://stripe.com/jobs/search?gh_jid=8222459#app)
-- **[Staff Engineer, Core Infrastructure](https://stripe.com/jobs/search?gh_jid=8070949#app)** — Stripe (GREENHOUSE) (Bengaluru, India)
+- **[Staff Engineer, Core Infrastructure](https://stripe.com/jobs/search?gh_jid=8070949#app)** — Stripe (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://stripe.com/jobs/search?gh_jid=8070949#app)
-- **[Solutions Architect (India)](https://stripe.com/jobs/search?gh_jid=8042913#app)** — Stripe (GREENHOUSE) (Bengaluru)
+- **[Solutions Architect (India)](https://stripe.com/jobs/search?gh_jid=8042913#app)** — Stripe (Bengaluru)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://stripe.com/jobs/search?gh_jid=8042913#app)
-- **[Software Engineer, Stripe Data Pipeline](https://stripe.com/jobs/search?gh_jid=8209970#app)** — Stripe (GREENHOUSE) (Bangalore)
+- **[Software Engineer, Stripe Data Pipeline](https://stripe.com/jobs/search?gh_jid=8209970#app)** — Stripe (Bangalore)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://stripe.com/jobs/search?gh_jid=8209970#app)
-- **[Software Engineer, Internal Systems](https://stripe.com/jobs/search?gh_jid=7543868#app)** — Stripe (GREENHOUSE) (Bengaluru, India)
+- **[Software Engineer, Internal Systems](https://stripe.com/jobs/search?gh_jid=7543868#app)** — Stripe (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://stripe.com/jobs/search?gh_jid=7543868#app)
-- **[Software Engineer, Intern](https://stripe.com/jobs/search?gh_jid=8031833#app)** — Stripe (GREENHOUSE) (Bengaluru)
+- **[Software Engineer, Intern](https://stripe.com/jobs/search?gh_jid=8031833#app)** — Stripe (Bengaluru)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://stripe.com/jobs/search?gh_jid=8031833#app)
-- **[Software Engineer, Core Technology](https://stripe.com/jobs/search?gh_jid=7618977#app)** — Stripe (GREENHOUSE) (Bangalore)
+- **[Software Engineer, Core Technology](https://stripe.com/jobs/search?gh_jid=7618977#app)** — Stripe (Bangalore)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://stripe.com/jobs/search?gh_jid=7618977#app)
-- **[Seller Systems Team Lead (Night Shift)](https://stripe.com/jobs/search?gh_jid=8175820#app)** — Stripe (GREENHOUSE) (Bengaluru)
+- **[Seller Systems Team Lead (Night Shift)](https://stripe.com/jobs/search?gh_jid=8175820#app)** — Stripe (Bengaluru)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://stripe.com/jobs/search?gh_jid=8175820#app)
-- **[Global People Operations - Systems Administrator](https://stripe.com/jobs/search?gh_jid=8227570#app)** — Stripe (GREENHOUSE) (Bengaluru)
+- **[Global People Operations - Systems Administrator](https://stripe.com/jobs/search?gh_jid=8227570#app)** — Stripe (Bengaluru)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://stripe.com/jobs/search?gh_jid=8227570#app)
-- **[Engineering Manager, Accounting Products](https://stripe.com/jobs/search?gh_jid=8234252#app)** — Stripe (GREENHOUSE) (Bengaluru, India)
+- **[Engineering Manager, Accounting Products](https://stripe.com/jobs/search?gh_jid=8234252#app)** — Stripe (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://stripe.com/jobs/search?gh_jid=8234252#app)
 - **[Platform Engineer - Compute](https://jobs.ashbyhq.com/supabase/6b314e83-6617-49fc-8c73-021ebae9a757/application)** — Supabase (Remote, Global)
@@ -2157,9 +1504,6 @@
 - **[Product Manager - Auth](https://jobs.ashbyhq.com/supabase/9a4c9984-07c7-4b47-982f-371de3f6ff50/application)** — Supabase (Remote, Global)
   - **Arrangement:** remote | **Remote Scope:** open_worldwide
   - **Direct Apply:** [Official Posting](https://jobs.ashbyhq.com/supabase/9a4c9984-07c7-4b47-982f-371de3f6ff50/application)
-- **[Head of AI Native Operations](https://jobs.ashbyhq.com/supabase/9c04bc60-78a1-4529-950d-4704ab475764/application)** — Supabase (Remote, Global)
-  - **Arrangement:** remote | **Remote Scope:** open_worldwide
-  - **Direct Apply:** [Official Posting](https://jobs.ashbyhq.com/supabase/9c04bc60-78a1-4529-950d-4704ab475764/application)
 - **[SDK Engineer - Python](https://jobs.ashbyhq.com/supabase/b65287c7-2071-4bc6-8717-58c090e2a372/application)** — Supabase (Remote, Global)
   - **Arrangement:** remote | **Remote Scope:** open_worldwide
   - **Direct Apply:** [Official Posting](https://jobs.ashbyhq.com/supabase/b65287c7-2071-4bc6-8717-58c090e2a372/application)
@@ -2184,9 +1528,6 @@
 - **[Product Manager - Realtime](https://jobs.ashbyhq.com/supabase/bd5ce178-84c9-469e-89f4-493c21b50622/application)** — Supabase (Remote, Global)
   - **Arrangement:** remote | **Remote Scope:** open_worldwide
   - **Direct Apply:** [Official Posting](https://jobs.ashbyhq.com/supabase/bd5ce178-84c9-469e-89f4-493c21b50622/application)
-- **[Technical Account Management (TAM) Leader](https://jobs.ashbyhq.com/supabase/f52fd120-5fbe-4e0d-949d-01e217ec77d6/application)** — Supabase (Remote, Global)
-  - **Arrangement:** remote | **Remote Scope:** open_worldwide
-  - **Direct Apply:** [Official Posting](https://jobs.ashbyhq.com/supabase/f52fd120-5fbe-4e0d-949d-01e217ec77d6/application)
 - **[Senior Data Analyst - Marketing](https://jobs.ashbyhq.com/supabase/59083a14-b2b6-4dd8-8037-739aa1ad1e22/application)** — Supabase (Remote, Global)
   - **Arrangement:** remote | **Remote Scope:** open_worldwide
   - **Direct Apply:** [Official Posting](https://jobs.ashbyhq.com/supabase/59083a14-b2b6-4dd8-8037-739aa1ad1e22/application)
@@ -2205,9 +1546,6 @@
 - **[Supalite Engineer](https://jobs.ashbyhq.com/supabase/b75ba81e-54cc-4393-a575-bc41776b0113/application)** — Supabase (Remote, Global)
   - **Arrangement:** remote | **Remote Scope:** open_worldwide
   - **Direct Apply:** [Official Posting](https://jobs.ashbyhq.com/supabase/b75ba81e-54cc-4393-a575-bc41776b0113/application)
-- **[Member of Technical Staff/ Partners](https://jobs.ashbyhq.com/supabase/cb04ae3a-3a47-4e21-928f-c2456b7b214e/application)** — Supabase (Remote, Global, Remote, San Francisco, CA, Remote, AMER)
-  - **Arrangement:** remote | **Remote Scope:** open_worldwide
-  - **Direct Apply:** [Official Posting](https://jobs.ashbyhq.com/supabase/cb04ae3a-3a47-4e21-928f-c2456b7b214e/application)
 - **[Site Reliability Engineer](https://jobs.ashbyhq.com/supabase/ed6cedb1-b9bf-4609-ac5c-c75c33b31bf3/application)** — Supabase (Remote, Global)
   - **Arrangement:** remote | **Remote Scope:** open_worldwide
   - **Direct Apply:** [Official Posting](https://jobs.ashbyhq.com/supabase/ed6cedb1-b9bf-4609-ac5c-c75c33b31bf3/application)
@@ -2247,144 +1585,120 @@
 - **[Regional Director, Forward Deployed Engineering](https://jobs.ashbyhq.com/cursor/c30b1b69-518a-4fdd-a316-667380bcd608/application)** — Cursor (Anysphere) (Remote, India)
   - **Arrangement:** remote | **Remote Scope:** india_only
   - **Direct Apply:** [Official Posting](https://jobs.ashbyhq.com/cursor/c30b1b69-518a-4fdd-a316-667380bcd608/application)
-- **[Ai Deployment Manager - India](https://jobs.ashbyhq.com/cursor/59d55195-2a9e-4b07-a9fc-b721008bc378/application)** — Cursor (Anysphere) (Bengaluru, New Delhi, Mumbai)
-  - **Arrangement:** on_site | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://jobs.ashbyhq.com/cursor/59d55195-2a9e-4b07-a9fc-b721008bc378/application)
 - **[Solutions Architect - India](https://jobs.ashbyhq.com/cursor/32350e7d-b6c8-4556-b8ba-3e58490f7cb7/application)** — Cursor (Anysphere) (Bengaluru, New Delhi, Mumbai)
   - **Arrangement:** on_site | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://jobs.ashbyhq.com/cursor/32350e7d-b6c8-4556-b8ba-3e58490f7cb7/application)
 - **[Field Engineer - India](https://jobs.ashbyhq.com/cursor/a6c00f7f-2288-4461-a64d-0f1cd9878909/application)** — Cursor (Anysphere) (Bengaluru, New Delhi, Mumbai)
   - **Arrangement:** on_site | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://jobs.ashbyhq.com/cursor/a6c00f7f-2288-4461-a64d-0f1cd9878909/application)
-- **[Strategic Enterprise Account Executive - India](https://jobs.ashbyhq.com/cursor/919b3d00-fef8-4038-8b71-165fae5d54e7/application)** — Cursor (Anysphere) (Bengaluru, New Delhi, Mumbai)
-  - **Arrangement:** on_site | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://jobs.ashbyhq.com/cursor/919b3d00-fef8-4038-8b71-165fae5d54e7/application)
-- **[Applied AI Architect, Partnerships](https://job-boards.greenhouse.io/anthropic/jobs/5447368008#app)** — Anthropic (GREENHOUSE) (Bangalore, India)
+- **[Applied AI Architect, Partnerships](https://job-boards.greenhouse.io/anthropic/jobs/5447368008#app)** — Anthropic (Bangalore, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/anthropic/jobs/5447368008#app)
-- **[Applied AI Architect](https://job-boards.greenhouse.io/anthropic/jobs/5443882008#app)** — Anthropic (GREENHOUSE) (Bangalore, India)
+- **[Applied AI Architect](https://job-boards.greenhouse.io/anthropic/jobs/5443882008#app)** — Anthropic (Bangalore, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/anthropic/jobs/5443882008#app)
-- **[Applied AI Architect](https://job-boards.greenhouse.io/anthropic/jobs/5424310008#app)** — Anthropic (GREENHOUSE) (Mumbai, India)
+- **[Applied AI Architect](https://job-boards.greenhouse.io/anthropic/jobs/5424310008#app)** — Anthropic (Mumbai, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/anthropic/jobs/5424310008#app)
-- **[Staff Cloud Security Architect](https://www.rubrik.com/company/careers/departments/job.7715043?gh_jid=7715043#app)** — Rubrik (GREENHOUSE) (Bangalore, India)
+- **[Staff Cloud Security Architect](https://www.rubrik.com/company/careers/departments/job.7715043?gh_jid=7715043#app)** — Rubrik (Bangalore, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.rubrik.com/company/careers/departments/job.7715043?gh_jid=7715043#app)
-- **[Software Engineer- SaaS O365](https://www.rubrik.com/company/careers/departments/job.8256407?gh_jid=8256407#app)** — Rubrik (GREENHOUSE) (Bangalore)
+- **[Software Engineer- SaaS O365](https://www.rubrik.com/company/careers/departments/job.8256407?gh_jid=8256407#app)** — Rubrik (Bangalore)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.rubrik.com/company/careers/departments/job.8256407?gh_jid=8256407#app)
-- **[Software Engineer - IAM](https://www.rubrik.com/company/careers/departments/job.7956918?gh_jid=7956918#app)** — Rubrik (GREENHOUSE) (Pune)
+- **[Software Engineer - IAM](https://www.rubrik.com/company/careers/departments/job.7956918?gh_jid=7956918#app)** — Rubrik (Pune)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.rubrik.com/company/careers/departments/job.7956918?gh_jid=7956918#app)
-- **[Software Engineer (CPD) - Winter Intern](https://www.rubrik.com/company/careers/departments/job.8166537?gh_jid=8166537#app)** — Rubrik (GREENHOUSE) (Bangalore)
+- **[Software Engineer (CPD) - Winter Intern](https://www.rubrik.com/company/careers/departments/job.8166537?gh_jid=8166537#app)** — Rubrik (Bangalore)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.rubrik.com/company/careers/departments/job.8166537?gh_jid=8166537#app)
-- **[Software Engineer - Cloud: Azure](https://www.rubrik.com/company/careers/departments/job.8258200?gh_jid=8258200#app)** — Rubrik (GREENHOUSE) (Bangalore)
+- **[Software Engineer - Cloud: Azure](https://www.rubrik.com/company/careers/departments/job.8258200?gh_jid=8258200#app)** — Rubrik (Bangalore)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.rubrik.com/company/careers/departments/job.8258200?gh_jid=8258200#app)
-- **[Senior Software Engineer - Enterprise AI](https://www.rubrik.com/company/careers/departments/job.8273699?gh_jid=8273699#app)** — Rubrik (GREENHOUSE) (Bangalore)
+- **[Senior Software Engineer - Enterprise AI](https://www.rubrik.com/company/careers/departments/job.8273699?gh_jid=8273699#app)** — Rubrik (Bangalore)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.rubrik.com/company/careers/departments/job.8273699?gh_jid=8273699#app)
-- **[Senior Software Engineer - CPD (IAM)](https://www.rubrik.com/company/careers/departments/job.7956920?gh_jid=7956920#app)** — Rubrik (GREENHOUSE) (Bengaluru)
+- **[Senior Software Engineer - CPD (IAM)](https://www.rubrik.com/company/careers/departments/job.7956920?gh_jid=7956920#app)** — Rubrik (Bengaluru)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.rubrik.com/company/careers/departments/job.7956920?gh_jid=7956920#app)
-- **[Senior Sales Engineer](https://www.rubrik.com/company/careers/departments/job.8108586?gh_jid=8108586#app)** — Rubrik (GREENHOUSE) (Mumbai)
+- **[Senior Sales Engineer](https://www.rubrik.com/company/careers/departments/job.8108586?gh_jid=8108586#app)** — Rubrik (Mumbai)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.rubrik.com/company/careers/departments/job.8108586?gh_jid=8108586#app)
-- **[Senior Engineering Manager - Dev Platform](https://www.rubrik.com/company/careers/departments/job.8239039?gh_jid=8239039#app)** — Rubrik (GREENHOUSE) (Bangalore)
+- **[Senior Engineering Manager - Dev Platform](https://www.rubrik.com/company/careers/departments/job.8239039?gh_jid=8239039#app)** — Rubrik (Bangalore)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.rubrik.com/company/careers/departments/job.8239039?gh_jid=8239039#app)
-- **[Senior AI Evals Engineer](https://www.rubrik.com/company/careers/departments/job.8273834?gh_jid=8273834#app)** — Rubrik (GREENHOUSE) (Bangalore)
+- **[Senior AI Evals Engineer](https://www.rubrik.com/company/careers/departments/job.8273834?gh_jid=8273834#app)** — Rubrik (Bangalore)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.rubrik.com/company/careers/departments/job.8273834?gh_jid=8273834#app)
-- **[Security Engineer - Identity and Access](https://www.rubrik.com/company/careers/departments/job.8220011?gh_jid=8220011#app)** — Rubrik (GREENHOUSE) (Bangalore, India)
+- **[Security Engineer - Identity and Access](https://www.rubrik.com/company/careers/departments/job.8220011?gh_jid=8220011#app)** — Rubrik (Bangalore, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.rubrik.com/company/careers/departments/job.8220011?gh_jid=8220011#app)
-- **[Principal Engineer](https://www.rubrik.com/company/careers/departments/job.7270376?gh_jid=7270376#app)** — Rubrik (GREENHOUSE) (Bangalore)
+- **[Principal Engineer](https://www.rubrik.com/company/careers/departments/job.7270376?gh_jid=7270376#app)** — Rubrik (Bangalore)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.rubrik.com/company/careers/departments/job.7270376?gh_jid=7270376#app)
-- **[ENG Project/ Program - Intern](https://www.rubrik.com/company/careers/departments/job.8166514?gh_jid=8166514#app)** — Rubrik (GREENHOUSE) (Bangalore)
+- **[ENG Project/ Program - Intern](https://www.rubrik.com/company/careers/departments/job.8166514?gh_jid=8166514#app)** — Rubrik (Bangalore)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.rubrik.com/company/careers/departments/job.8166514?gh_jid=8166514#app)
-- **[Engineering Manager Polaris Platform](https://www.rubrik.com/company/careers/departments/job.8161018?gh_jid=8161018#app)** — Rubrik (GREENHOUSE) (Bengaluru)
+- **[Engineering Manager Polaris Platform](https://www.rubrik.com/company/careers/departments/job.8161018?gh_jid=8161018#app)** — Rubrik (Bengaluru)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.rubrik.com/company/careers/departments/job.8161018?gh_jid=8161018#app)
-- **[Cyber Resilience Architect, APJ](https://www.rubrik.com/company/careers/departments/job.7486469?gh_jid=7486469#app)** — Rubrik (GREENHOUSE) (Bangalore, India)
+- **[Cyber Resilience Architect, APJ](https://www.rubrik.com/company/careers/departments/job.7486469?gh_jid=7486469#app)** — Rubrik (Bangalore, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.rubrik.com/company/careers/departments/job.7486469?gh_jid=7486469#app)
 - **[Manager, Applied AI Architect (India)](https://jobs.ashbyhq.com/openai/2aae72af-8c35-42bc-86f6-9d5634391245/application)** — OpenAI (Bangalore - Remote)
   - **Arrangement:** remote | **Remote Scope:** india_only
   - **Direct Apply:** [Official Posting](https://jobs.ashbyhq.com/openai/2aae72af-8c35-42bc-86f6-9d5634391245/application)
-- **[Account Director, Mid-Market](https://jobs.ashbyhq.com/openai/fa312d19-bb9e-4569-b5ed-aed8aa45cd3b/application)** — OpenAI (India - Remote, Mumbai, India, Delhi, India)
-  - **Arrangement:** remote | **Remote Scope:** india_only
-  - **Direct Apply:** [Official Posting](https://jobs.ashbyhq.com/openai/fa312d19-bb9e-4569-b5ed-aed8aa45cd3b/application)
-- **[Account Director, Large Enterprise](https://jobs.ashbyhq.com/openai/eb4e4757-94b6-4c7d-a3ba-35fad40c0859/application)** — OpenAI (Delhi, India, India - Remote)
-  - **Arrangement:** remote | **Remote Scope:** india_only
-  - **Direct Apply:** [Official Posting](https://jobs.ashbyhq.com/openai/eb4e4757-94b6-4c7d-a3ba-35fad40c0859/application)
-- **[B2B Marketing Lead, India](https://jobs.ashbyhq.com/openai/2e127590-8604-4901-ac38-8dfd8e9e255f/application)** — OpenAI (Remote, India)
-  - **Arrangement:** remote | **Remote Scope:** india_only
-  - **Direct Apply:** [Official Posting](https://jobs.ashbyhq.com/openai/2e127590-8604-4901-ac38-8dfd8e9e255f/application)
 - **[Partner AI Deployment Engineer - AWS](https://jobs.ashbyhq.com/openai/87989505-81e5-4513-bba0-5f00bb064216/application)** — OpenAI (Bangalore - Remote, Mumbai, India, Delhi, India)
   - **Arrangement:** remote | **Remote Scope:** india_only
   - **Direct Apply:** [Official Posting](https://jobs.ashbyhq.com/openai/87989505-81e5-4513-bba0-5f00bb064216/application)
 - **[Applied AI Architect](https://jobs.ashbyhq.com/openai/28cd6fe2-4096-426b-8b08-52a66458e2c6/application)** — OpenAI (Delhi, India, Mumbai, India, Bangalore - Remote)
   - **Arrangement:** remote | **Remote Scope:** india_only
   - **Direct Apply:** [Official Posting](https://jobs.ashbyhq.com/openai/28cd6fe2-4096-426b-8b08-52a66458e2c6/application)
-- **[Account Director, Digital Natives](https://jobs.ashbyhq.com/openai/d085d2ec-0256-4ecf-b493-81ea34942e51/application)** — OpenAI (Remote, India)
-  - **Arrangement:** remote | **Remote Scope:** india_only
-  - **Direct Apply:** [Official Posting](https://jobs.ashbyhq.com/openai/d085d2ec-0256-4ecf-b493-81ea34942e51/application)
-- **[Staff Engineer I](https://job-boards.greenhouse.io/inmobi/jobs/7493120#app)** — InMobi (GREENHOUSE) (Bangalore)
+- **[Staff Engineer I](https://job-boards.greenhouse.io/inmobi/jobs/7493120#app)** — InMobi (Bangalore)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/inmobi/jobs/7493120#app)
-- **[Staff Engineer 1 – Salesforce AI](https://job-boards.greenhouse.io/inmobi/jobs/8019835#app)** — InMobi (GREENHOUSE) (Bangalore)
+- **[Staff Engineer 1 – Salesforce AI](https://job-boards.greenhouse.io/inmobi/jobs/8019835#app)** — InMobi (Bangalore)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/inmobi/jobs/8019835#app)
-- **[Staff Applied Science Manager](https://job-boards.greenhouse.io/inmobi/jobs/8187837#app)** — InMobi (GREENHOUSE) (Bangalore)
+- **[Staff Applied Science Manager](https://job-boards.greenhouse.io/inmobi/jobs/8187837#app)** — InMobi (Bangalore)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/inmobi/jobs/8187837#app)
-- **[Senior Manager - Product Marketing](https://job-boards.greenhouse.io/inmobi/jobs/7179702#app)** — InMobi (GREENHOUSE) (Bangalore)
+- **[Senior Manager - Product Marketing](https://job-boards.greenhouse.io/inmobi/jobs/7179702#app)** — InMobi (Bangalore)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/inmobi/jobs/7179702#app)
-- **[SDE III - Devops](https://job-boards.greenhouse.io/inmobi/jobs/7393433#app)** — InMobi (GREENHOUSE) (Bangalore)
+- **[SDE III - Devops](https://job-boards.greenhouse.io/inmobi/jobs/7393433#app)** — InMobi (Bangalore)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/inmobi/jobs/7393433#app)
-- **[Product Manager - Programmatic Monetization](https://job-boards.greenhouse.io/inmobi/jobs/8232722#app)** — InMobi (GREENHOUSE) (Bangalore)
+- **[Product Manager - Programmatic Monetization](https://job-boards.greenhouse.io/inmobi/jobs/8232722#app)** — InMobi (Bangalore)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/inmobi/jobs/8232722#app)
-- **[Product Analyst II](https://job-boards.greenhouse.io/inmobi/jobs/8181422#app)** — InMobi (GREENHOUSE) (Bangalore)
+- **[Product Analyst II](https://job-boards.greenhouse.io/inmobi/jobs/8181422#app)** — InMobi (Bangalore)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/inmobi/jobs/8181422#app)
-- **[Manager- Application Security](https://job-boards.greenhouse.io/inmobi/jobs/7116456#app)** — InMobi (GREENHOUSE) (Bengaluru)
+- **[Manager- Application Security](https://job-boards.greenhouse.io/inmobi/jobs/7116456#app)** — InMobi (Bengaluru)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/inmobi/jobs/7116456#app)
-- **[Lead - Executive Assistant](https://job-boards.greenhouse.io/inmobi/jobs/8095849#app)** — InMobi (GREENHOUSE) (Bangalore)
+- **[Lead - Executive Assistant](https://job-boards.greenhouse.io/inmobi/jobs/8095849#app)** — InMobi (Bangalore)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/inmobi/jobs/8095849#app)
-- **[Intern - Creative & Communications, People Team](https://job-boards.greenhouse.io/inmobi/jobs/8207429#app)** — InMobi (GREENHOUSE) (Bangalore)
+- **[Intern - Creative & Communications, People Team](https://job-boards.greenhouse.io/inmobi/jobs/8207429#app)** — InMobi (Bangalore)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/inmobi/jobs/8207429#app)
-- **[Director - Programmatic Monetization](https://job-boards.greenhouse.io/inmobi/jobs/8179385#app)** — InMobi (GREENHOUSE) (Bangalore)
+- **[Director - Programmatic Monetization](https://job-boards.greenhouse.io/inmobi/jobs/8179385#app)** — InMobi (Bangalore)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/inmobi/jobs/8179385#app)
-- **[Applied Scientist III](https://job-boards.greenhouse.io/inmobi/jobs/8156285#app)** — InMobi (GREENHOUSE) (Bangalore)
+- **[Applied Scientist III](https://job-boards.greenhouse.io/inmobi/jobs/8156285#app)** — InMobi (Bangalore)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/inmobi/jobs/8156285#app)
-- **[Video Editor Intern](https://job-boards.eu.greenhouse.io/groww/jobs/4956817101#app)** — Groww (GREENHOUSE) (Bengaluru-VTP, India)
+- **[Video Editor Intern](https://job-boards.eu.greenhouse.io/groww/jobs/4956817101#app)** — Groww (Bengaluru-VTP, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://job-boards.eu.greenhouse.io/groww/jobs/4956817101#app)
-- **[Assistant Manager - Internal Audit](https://job-boards.eu.greenhouse.io/groww/jobs/4970739101#app)** — Groww (GREENHOUSE) (Bengaluru-VTP, India)
+- **[Assistant Manager - Internal Audit](https://job-boards.eu.greenhouse.io/groww/jobs/4970739101#app)** — Groww (Bengaluru-VTP, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://job-boards.eu.greenhouse.io/groww/jobs/4970739101#app)
-- **[Associate Business Development Representative](https://jobs.ashbyhq.com/atlan/107864a1-7090-4a0c-9cd5-a1c6478ff2b2/application)** — Atlan (Remote, India)
-  - **Arrangement:** remote | **Remote Scope:** india_only
-  - **Direct Apply:** [Official Posting](https://jobs.ashbyhq.com/atlan/107864a1-7090-4a0c-9cd5-a1c6478ff2b2/application)
 - **[Principal Software Engineer - Agent & App Platform](https://jobs.ashbyhq.com/atlan/9ba81415-2033-4b72-af4a-d9d2f288abaa/application)** — Atlan (Remote, India)
   - **Arrangement:** remote | **Remote Scope:** india_only
   - **Direct Apply:** [Official Posting](https://jobs.ashbyhq.com/atlan/9ba81415-2033-4b72-af4a-d9d2f288abaa/application)
-- **[Business Development Representative](https://jobs.ashbyhq.com/atlan/8e3252f6-90fc-4ec5-abb7-6363df2df55a/application)** — Atlan (Remote, India)
-  - **Arrangement:** remote | **Remote Scope:** india_only
-  - **Direct Apply:** [Official Posting](https://jobs.ashbyhq.com/atlan/8e3252f6-90fc-4ec5-abb7-6363df2df55a/application)
 - **[Senior Security Engineer - Corporate Security](https://jobs.ashbyhq.com/atlan/254c1250-953b-4323-8d18-9fe5e41d8d7d/application)** — Atlan (Remote, India)
   - **Arrangement:** remote | **Remote Scope:** india_only
   - **Direct Apply:** [Official Posting](https://jobs.ashbyhq.com/atlan/254c1250-953b-4323-8d18-9fe5e41d8d7d/application)
@@ -2695,7 +2009,7 @@
   - **Arrangement:** remote | **Remote Scope:** open_worldwide
   - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/3433732#app)
 
-## Roles with Unspecified Experience Criteria (2066)
+## Roles with Unspecified Experience Criteria (1812)
 *Note: JobRadar strictly separates roles whose postings do not state minimum or maximum years of experience.*
 - **[Web Design Engineer](https://jobs.lever.co/palantir/a3eaa0ef-3378-495f-8308-edbd9a93d26c/apply)** — Palantir (New York, NY) [Experience not specified]
 - **[Web Application Developer - Defense](https://jobs.lever.co/palantir/96e4295f-3af7-48e5-a2c8-74622eaf5587/apply)** — Palantir (Palo Alto, CA) [Experience not specified]
@@ -2707,8 +2021,698 @@
 - **[Software Engineer, New Grad - Production Infrastructure](https://jobs.lever.co/palantir/4d5a144e-87ea-45e2-a68c-3fad590629af/apply)** — Palantir (Seattle, WA) [Experience not specified]
 - **[Software Engineer, New Grad - Production Infrastructure](https://jobs.lever.co/palantir/15844944-fb69-4b57-9531-e988650b20c6/apply)** — Palantir (Washington, D.C.) [Experience not specified]
 - **[Software Engineer, New Grad - Infrastructure](https://jobs.lever.co/palantir/9265acce-12cd-4179-8c50-55d15963532b/apply)** — Palantir (London, United Kingdom) [Experience not specified]
-- *...and 2056 more unspecified experience roles.*
+- *...and 1802 more unspecified experience roles.*
 
-## Confirmed Closed Listings (2)
+## Confirmed Closed Listings (692)
+- **Head of Enterprise Sales, EMEA** (Vanta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Account Executive, Early Stage - DACH** (Vanta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Account Executive, Growth - Benelux** (Vanta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Account Executive, Growth - UK&I** (Vanta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Creative Director** (Vanta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Head of Enterprise Sales, EMEA** (Vanta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sales Manager, Early Stage** (Vanta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Account Executive, Growth - DACH** (Vanta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Account Executive, SLED Government - South** (Vanta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Account Executive, SLED Government - Mountain West** (Vanta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Revenue Enablement Manager, EMEA** (Vanta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sales Development Representative, Enterprise** (Vanta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Account Executive - Japan** (Vanta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Governance, Risk, and Compliance Expert, GTM - V4G** (Vanta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Director, Vanta for Government Partnerships** (Vanta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior GTM Strategy & Operations Manager, Mid-Late Sales Funnel** (Vanta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Product Marketing Lead - EMEA** (Vanta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Product Marketing Lead - EMEA** (Vanta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Product Builder, Organizational Intelligence** (Vanta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Account Executive, Growth - France** (Vanta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Strategic Account Executive, West** (Vanta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Account Executive, Early Stage** (Vanta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Account Executive, Upmarket - UK&I** (Vanta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **AI Agent Support Specialist** (Vanta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Account Executive, SLED Government - East** (Vanta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Business Development Representative, DACH** (Vanta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **VP, Success & Services** (Vanta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Account Executive, Growth - UK&I** (Vanta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Business Development Representative [German Fluency]** (Vanta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Account Executive, Early Stage - DACH** (Vanta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sales Development Representative, Enterprise** (Vanta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Account Executive, Early Stage - UK&I** (Vanta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Account Executive, Early Stage - UK&I** (Vanta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Account Executive | SLED** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Brand Partnerships Manager** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Analyst, Deal Operations** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **People Programs Lead** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Manager, Account Manager | Growth** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Manager, Account Executive | Enterprise** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Business Lead** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Manager, Sales Development, Public Sector** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Lead Product Marketing Manager - Verticals** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Manager, Account Manager, Enterprise** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Analyst, Global Mobility & Immigration** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Manager, Enterprise Solutions Consulting** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Corporate Paralegal** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Paid Social Manager** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Principal Brand Designer** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Compliance Innovation Senior Strategist** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Lead, Employment Counsel** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Chief Compliance Officer, Ramp Advisory LLC** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sales Development Representative, Strategic Accounts** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Associate GTM Recruiter** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Enterprise Manager, Sales Development** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Channel Partner Manager, Flex** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Manager, Sales Development | SMB** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Social Media Lead** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Channel Partner Manager, Canada** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Channel Partner Manager, Accounting** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **AI Solutions Strategist** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sales Development Representative, SMB** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sales Development Representative, Mid-Market** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Executive Assistant | Multiple Openings** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Customer Experience Associate** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Director, Partnerships** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Recruiter | GTM Expansion** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Performance Marketing Manager** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Recruiter, Emerging Talent** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Manager, Strategic Technical Consulting** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Channel Partner Manager, Canada** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Technical Consultant, Enterprise, Microsoft Dynamics F&O** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **IT Site Specialist** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Director, Customer Experience** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **BDR, Manager** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Program Lead, Global Mobility & Immigration** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Account Executive | Enterprise** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Commercial Account Manager, Canada** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Scaled Customer Activation Manager | Canada** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Manager, Account Executive | Commercial** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Technical Consultant, Workday Financials** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Technical Consultant, S/4HANA** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Credit Underwriter | UK** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Manager, Channel Partnerships | Private Equity** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Director, Brand Operations** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Engagement Manager** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Business Development** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Account Executive** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Associate, Strategic Finance** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Associate, Strategic Finance** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **HRIS Analyst (Workday)** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Manager, Procurement Product Activation** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Procurement Product Activation Manager** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **AI Partnerships Manager** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior/Lead Recruiter | GTM** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Director, Product Design** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Account Manager | Enterprise** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Customer Experience Associate - London** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Product Partnerships Manager** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Account Executive | Mid-Market** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Partner Development Representative | Reseller** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Solutions Consultant, Public Sector** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Manager, Account Manager | Mid-Market** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Head of Brand** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Director, Strategic Finance** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Manager, Head of Talent Operations** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Customer Activation Manager | Commercial** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Customer Activation Manager | Partnerships** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Enterprise Customer Activation Manager | Bill Pay & Procurement** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Business Development Representative | Ontario, Canada** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Financial Crimes Compliance Strategist** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Customer Activation Manager | Scaled** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Technical Consultant, Mid-Market** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Solutions Consultant, Mid-Market** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Partner Consultant, Accounting** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Lead Recruiter | Design** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Customer Activation Manager | Strategic Enterprise** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Channel Partner Manager, Accounting** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Account Manager | Strategic** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Manager, Scaled Customer Success Strategy & Operations** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Customer Experience Associate (Evening Shift)** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Solutions Consultant, Enterprise** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Commercial Account Executive, Canada** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Brand Designer, Growth** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Technical Consultant, Enterprise** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Customer Activation Manager | Scaled** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Channel Partner Manager, Strategic Advisory** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Channel Partner Manager, Global Advisory / GSI** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Account Executive | Commercial** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Customer Activation Manager | Mid-Market** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Customer Activation Manager | Enterprise** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Product Marketing Manager - New Products** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Account Manager | Mid-Market** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Partner Development Representative | Private Equity** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **University Grad | Customer Experience Associate** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Product Designer** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Account Manager | Commercial** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Manager, Account Executive | Mid-Market** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Partner Development Representative | Accounting** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Account Executive | Strategic** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Credit Risk Associate** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Content Lead** (Browserbase) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Business Recruiter** (Browserbase) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Technical Customer Success Manager (TCSM)** (Browserbase) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Account Executive** (Browserbase) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **FP&A Manager** (Sentry) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Director, FP&A** (Sentry) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Editorial Lead** (Sentry) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Startups Marketing Lead** (Sentry) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Technical Customer Success Manager** (Sentry) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Technical Customer Success Manager** (Sentry) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Technical Enablement Director** (Sentry) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Technical Customer Success Manager** (Sentry) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Legal Operations Lead** (Modal Labs) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Commercial Counsel** (Modal Labs) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Global Workplace Lead** (Modal Labs) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Account Manager** (Modal Labs) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **People Operations Generalist** (Modal Labs) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Talent Programs Manager** (Modal Labs) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Field Marketing Manager** (Modal Labs) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Regional Director** (Modal Labs) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **People Operations Generalist** (Modal Labs) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Revenue Operations** (Modal Labs) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Talent Partner, Technical** (Modal Labs) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Member of Design Staff - Brand** (Modal Labs) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Talent Partner, GTM** (Modal Labs) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Account Executive - Enterprise** (Modal Labs) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Business Operations Manager** (Modal Labs) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Technical Account Executive** (Resend) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Support Specialist** (Replit) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Head of Corporate Development** (Replit) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Commercial Counsel** (Replit) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Product Partnerships Manager, Consumer/SMB** (Replit) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Legal Operations Manager** (Replit) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sales Leader (New York)** (Replit) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Learning Experiences Creator** (Replit) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Strategic Finance** (Replit) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **AEO/GEO/SEO Lead** (Replit) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Head of Marketing Strategy & Operations** (Replit) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Account Executive (Japan)** (Replit) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Director of Compensation Strategy** (Replit) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Japan Growth Lead** (Replit) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Partnerships Lead, GSIs** (Replit) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Manager, Business Development** (Replit) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Director of Product Design** (Replit) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Brand Designer** (Replit) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Mid-Market Account Manager** (Replit) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Enterprise Account Executive** (Replit) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior/Product Marketing Manager** (Replit) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Brand Copy Lead** (Replit) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Head of AI Native Operations** (Supabase) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **AWS Partner Marketing Manager** (Supabase) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **AWS Gaming GTM Segment Lead** (Supabase) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **People Business Partner - GTM** (Supabase) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Technical Account Management (TAM) Leader** (Supabase) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Partnerships Lead (APAC)** (Supabase) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Member of Technical Staff/ Partners** (Supabase) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Executive Assistant to the CEO** (Supabase) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Account Executive (EMEA)** (Supabase) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Chief of Staff** (Cohere) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Account Executive** (Cohere) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Manager, Executive Communications** (Cohere) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Product & Technology Communications Manager** (Cohere) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Member of Technical Staff - Post-Training (Reinforcement Learning & Generalization)** (Cohere) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **VP of Sales - Public Sector** (Cohere) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Executive Producer, Executive Communications** (Cohere) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **IT Support Specialist** (Cohere) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Revenue Enablement Program Manager** (Cohere) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Account Executive, SLED (East)** (Cohere) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Partner Development Manager** (Cohere) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Head of Corporate Development** (Cohere) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Account Executive - Technology** (Cohere) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Account Executive, META** (Cohere) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Customer Success Manager - Public Sector & Defense, France** (Cohere) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Customer Success Manager - UAE** (Cohere) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Member of Technical Staff, North Modelling (Evals)** (Cohere) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Member of Technical Staff - RL Environments** (Cohere) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Account Executive - Montreal/Atlantic Canada** (Cohere) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Government Affairs Lead - Middle East (UAE or Saudi Arabia based)** (Cohere) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Account Executive** (Cohere) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Tax Associate / Tax Manager, Indirect Tax** (Cohere) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Head of Sales EMEA, Public Sector** (Cohere) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Business Development Representative** (Cohere) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Business Development Representative - French Speaking** (Cohere) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Business Development Representative** (Cohere) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Member of Technical Staff, Agentic Environments** (Cohere) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Sales Operations Specialist** (Cohere) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Account Executive Japan** (Cohere) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **PR Director, APAC** (Cohere) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **PR Director, EMEA** (Cohere) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Partner Development Manager - AWS** (Cohere) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Partner Development Manager - Japan** (Cohere) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Account Executive, Germany PUBSEC (Berlin, Germany)** (Cohere) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Account Executive, SLED (West)** (Cohere) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Account Executive, Federal Defense and Intelligence** (Cohere) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **VP Sales, EMEA** (Cohere) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Manager of Financial Planning & Analysis** (Cohere) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Strategic Account Executive - Energy (Oil and Gas) & Utilities** (Cohere) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Account Executive - US Public Sector (Civilian and Federal)** (Cohere) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Member of Technical Staff, Model Efficiency** (Cohere) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Member of Technical Staff - Sovereign AI** (Cohere) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Member of Technical Staff, Agent Code** (Cohere) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Member of Technical Staff, Multilingual** (Cohere) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Member of Technical Staff, Post-Training** (Cohere) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Lead - US Government Affairs & Public Policy** (Cohere) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Member of Technical Staff, Multimodal AI** (Cohere) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Revenue Enablement Manager - EMEA** (Cohere) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Member of Technical Staff, Modeling** (Cohere) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Manager - Sales Development Representatives (SDR) (London) - EMEA** (LangChain) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sales Development Manager** (LangChain) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Order Management Operations & Automation** (LangChain) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Order Management Operations & Automation** (LangChain) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Enterprise Account Executive (AZ)** (LangChain) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Account Executive (Mid Market- NYC)** (LangChain) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **People Operations Specialist** (LangChain) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Solutions Marketing Manager** (LangChain) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Commercial Account Executive (NYC)** (LangChain) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Enterprise Account Executive (Colorado)** (LangChain) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Commercial Account Executive - Benelux & Nordics** (LangChain) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sales Development Representative (NY)** (LangChain) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Commercial Account Executive - Southern EMEA** (LangChain) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Enterprise Account Executive - Benelux** (LangChain) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Regional Demand Generation Marketer** (LangChain) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Partner Alliance Lead - Federal** (LangChain) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Head of Narratives** (LangChain) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Enterprise Account Executive, South EMEA (UK)** (LangChain) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **EMEA Deal Strategy & Operations Lead** (LangChain) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Federal Account Executive** (LangChain) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sales Development Representative (London) - EMEA** (LangChain) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Regional Director, Enterprise Sales (DMV)** (LangChain) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Enterprise Account Executive (Philadelphia)** (LangChain) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Enterprise Account Executive (Boston)** (LangChain) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Commercial Account Executive (UK)** (LangChain) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Enterprise Account Executive (Stockholm)** (LangChain) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Director of Commercial Sales** (LangChain) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sales Development Representative (SF)** (LangChain) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Regional Director, Enterprise Sales** (LangChain) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Enterprise Account Executive - Munich** (LangChain) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Enterprise Account Executive (UK)** (LangChain) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Enterprise Account Executive (Houston)** (LangChain) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Enterprise Account Executive (Dallas)** (LangChain) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Enterprise Account Executive (Ohio)** (LangChain) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Enterprise Account Executive (Chicago)** (LangChain) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Commercial Account Executive (SF)** (LangChain) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Enterprise Account Executive (NYC)** (LangChain) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **People Partner** (LangChain) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Enterprise Account Executive (Atlanta)** (LangChain) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Enterprise Account Executive (Florida)** (LangChain) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Commercial Counsel** (LangChain) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Enterprise Account Executive (San Francisco Bay Area)** (LangChain) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Brand Designer** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Creator Campaign Manager** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Strategic Account Executive, Enterprise - Indonesia** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Strategic Account Executive, Enterprise - Phillippines** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Forward Deployed Strategist** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **AI Deployment Manager - Japan** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Strategic Account Executive, Enterprise - South Korea** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **AI Deployment Manager, Scale** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Field Marketing Manager, Healthcare / SLED** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Executive Assistant - Japan** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **AI Deployment Manager - Singapore** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sales Development Representative - ANZ** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Deal Desk Analyst - Americas** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **GTM Strategy & Ops Lead - APJ** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **RVP,  Strategic Sales, HiTech** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Regional Director, Geo Enterprise** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Brand Paid Media Manager** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Performance Marketing Manager** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Strategic Account Executive, Enterprise - Thailand** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Regional Director, Commercial** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Forward Deployed Strategist** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Account Executive, Commercial Expansion - New York** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sales Development Leader - APJ** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **RVP, Geo Enterprise East** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Ai Deployment Manager - India** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Manager, Channel & Partners** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Forward Deployed Strategist** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Integrated Campaigns, AMER** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Regional Vice President, Business Development** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Regional Vice President, Business Development EMEA** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Startup Events & Community** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Deal Desk Manager, APJ** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Strategic Enterprise Account Executive - India** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Technical Program Manager, Field** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Strategic Account Executive, Enterprise - Victoria** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Account Executive - Commercial** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Strategic Account Executive, Federal Sales  - Australia** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Strategic Account Executive, Federal Sales — DoW** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sales Development Leader, APJ** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Regional Director, Commercial Expansion - EMEA** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sales Development Representative** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Account Executive, Commercial** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Strategic Enterprise Account Executive - Japan** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Field Marketing Manager** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Strategic Account Executive, SLED** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Account Executive, Commercial - San Francisco** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Strategic Account Executive, Federal Sales — Civilian** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Strategic Account Executive, Healthcare** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Account Executive, Commercial - ANZ** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Recruiting Coordinator** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Head of Americas Field Marketing** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Head of APJ Field Marketing** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Product Marketing Manager** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sales Development Representative - New York** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sales Development Representative - San Francisco** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Strategic Account Executive, Life Sciences** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Account Executive, Geo Enterprise - New York** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Strategic Account Executive, Retail** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Strategic Account Executive, High Tech** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Account Executive, Commercial** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Account Executive, Commercial Expansion - San Francisco** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **HRBP, GTM** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Regional Director, AI Deployment** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **AI Deployment Manager** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Account Executive, Geo Enterprise - San Francisco** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Account Executive, Geo Enterprise** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Account Executive, Enterprise** (Linear) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Account Executive, Growth** (Linear) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Deal Desk** (Linear) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Production Designer** (Linear) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Production Designer** (Linear) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Implementation Manager** (Linear) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Customer Success Manager, Enterprise** (Linear) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Product Support Specialist, Europe** (Linear) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Customer Success Manager, Growth** (Linear) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Account Executive, Startups** (Linear) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Product Support Specialist, Pacific/Mountain Time** (Linear) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Strategic Finance Lead - GTM** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Member of Technical Staff (Search Crawler Analyst)** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Commercial Sales Manager** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Enterprise Sales Manager** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Billing Operations Lead** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Director of Events and Experiences** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Global Workplace Business Operations Lead** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Member of Technical Staff (New Grad)** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Global Mobility Lead** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Workplace Coordinator** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Payroll Analyst** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Enterprise Customer Support Specialist** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sales Leader, Sales Development, Enterprise** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Business Recruiter, Communications & Marketing** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Technical Customer Success Manager, API** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Strategic Business Operations Lead, API** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Enablement Specialist, Perplexity Computer** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Virtual Events Manager** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Strategic Finance Lead - AI** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Strategic Finance Lead - Compute** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Counsel, Product** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Director, Litigation** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Director, Public Policy** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Business Operations Manager, Marketing and Communications** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Lead Product Designer, Enterprise** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Lead Product Designer, Growth** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Principal Counsel, Corporate** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Technical Sourcer, AI** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Writer** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Technical Recruiter (London)** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Revenue Operations Analyst** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Account Executive, API** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Program Manager, Talent Acquisition** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **AI Strategist, Financial Services** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **AI Strategist, Legal** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **GTM Strategy & Operations Lead** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Business Development Manager, Enterprise** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Growth Manager, Enterprise Lifecycle** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Brand Designer, Growth** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Technical Recruiter, AI** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Editor** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Social Media Manager** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Technical Sourcer** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Recruiting Coordinator** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Product Marketing Manager, API** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Commercial Account Executive** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Web Designer** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Motion Designer** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Cinematographer, Brand Studio** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Scaled Enterprise Customer Success Manager** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Enterprise Account Executive** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Solutions Product Marketing Manager** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Field Marketing Manager** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Demand Generation Lead** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Member of Technical Staff (Search Quality Analyst)** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Business Development Representative** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Executive Communications Manager** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Product Marketing Manager** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Governance, Risk & Compliance Analyst** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Enterprise Customer Success Manager** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Commercial Counsel/Senior Counsel** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Associate Product Marketing Manager** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Product Marketing Manager, Partnerships** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Marketplace Lead** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **B2B Ecosystem Lead, Business Development** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Head of Enterprise Risk Management** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Strategic Finance Partner, OpenAI for Inference** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Global Head of Education GTM** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Enablement Lead, Knowledge Work** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Enablement Lead, Knowledge Work** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Account Director, Large Enterprise** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Account Director, Enterprise | ANZ** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Compensation Operations Analyst** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Client Partner, Ads Solutions - Financial Services** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Account Director, Mid-Market | Korea** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Accounting Manager** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Technical Recruiter, Consumer Devices - Singapore** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Education Content Marketing Lead** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Account Director, Digital Natives** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Motion Designer, Business Marketing** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Creative Delivery Director, Business Marketing** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Account Director, Large Enterprise - Tokyo** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Technical Accounting Lead, Ads Revenue** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Business Recruiter, APAC** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Strategy and Operations, OpenAI for Government** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Legal Contract Manager, Public Sector** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Account Director, Large Enterprise** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Payroll Initiatives Lead** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Ads Marketing Manager, Japan** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Total Rewards Business Partner, APAC** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Integrated Marketing Manager, Hardware** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **People Technology Analyst, Workday PATT & Benefits** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Deal Operations, EMEA** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **ITAV Event Technical Producer** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Pricing Operations Lead** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **APAC Vendor Lead, Ads - Singapore** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **North America Vendor Lead, Ads** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **US Congressional Lead** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Manager, Accounts Payable - Compute** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Strategic Sourcing Leader, Professional Services** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Content Studio Lead** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Account Director, Manufacturing- Tokyo** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Counsel, France** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Growth Lead, Japan** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Growth Lead, France** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Strategic Delivery Lead, Federal Civilian & State and Local Government** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Applied AI Delivery Lead** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Program Manager, Government Trusted Access** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Technical Program Manager, People Innovation Labs** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Integrated Marketing Manager, AI Impact** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Integrated Marketing Manager, EMEA** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **HR Business Partner, EMEA** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Web Strategist Lead** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Enterprise Field Marketer** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Cyber Enablement Lead, Gov** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Counsel, Product** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Strategic Delivery Lead, Cyber** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Client Partner, Ads Solutions (Spanish Speaking)** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Technical Recruiter** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Technical Recruiter** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Deal Lead, Special Situations** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **M&A Finance Integration Lead** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Strategic Finance, Ads** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **B2B Marketing Lead, ANZ** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Head of Sourcing Enablement & Delivery** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Manager, Revenue Accounting, Technical (Strategic Commercial Deals)** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Account Director, Digital Natives | MENA** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Head of Employee Tech & Experience (ETX)** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Pricing Strategist, GTM** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Creative Lead, Japan** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Global Head of Events** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Launch Producer** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **IT Logistics Lead** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Lead, Revenue Accounting, Technical** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Product Marketing, Messaging Lead** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Regulatory Operations Analyst, User Safety & Risk Operations** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Model Policy Manager, Multimodal Safety** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Global Transportation Programs, Senior Manager** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Strategy & Operations Lead - Japan** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Experiential Producer** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Technical Program Manager, Multimodal** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Business Development Manager, Product Partnerships** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Account Director, Large Enterprise** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Development Planner, Industrial Compute** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Product Marketing Manager, Advertising** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Creative Director, Art** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Customer Success Manager, Ads Solutions (Seattle)** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Customer Success Manager, Ads Solutions (San Francisco)** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Strategy & Operations Lead — Korea** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Integrated Marketing Manager - LATAM** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sales Development Leader - Tokyo** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **B2B Communications Manager, LATAM** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Development Lead** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Capture Manager, OpenAI for Government** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Account Director, Mid-Market** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **SMB Innovation Sales & Strategy Lead** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Partnerships Operations Lead, OAI for Government** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Consumer Marketing Manager, Japan** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Manager, EHS - Robotics** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Growth Marketing, Creative and Ad Operations** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Operations Exploratory** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Client Partner, Ads Solutions - Travel** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Support Program Manager, Support Delivery** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Technical Program Manager, Model Deployment & Capacity** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Employee Relations Partner** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Manager, Technical & Operational Accounting** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **AI Deployment Manager** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Partner Marketing Manager, Ads** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Customer Success Manager - Ads Solutions (Spanish speaking)** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Account Director, Higher Education** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Director of Events Management** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Integrated Marketing Lead, Brand & Policy** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Head of First Party Chip Finance** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Safety Response Operations Lead** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Recruiting Coordinator - Contract** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Support Specialist, Ads** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Executive Programs Lead, Americas** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **US Congressional Lead, Global Affairs** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Partner Director, PwC** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Account Director, Government** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Partner Marketing Manager, Technology Partners & ISVs** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Support Delivery Lead** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Account Director, Digital Natives - France** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Red Team - Cyber** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Model Policy Manager, Agentic Safety** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Hardware Strategic Sourcing & Manufacturing Partnerships Manager** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Content Marketing Manager, Demand Generation** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Lead, Corporate Technical Accounting and Strategic Transactions** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Operations Analyst, User Safety & Risk Operations** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Technical Program Manager, Enterprise** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Technical Program Manager, AI Safety & Safeguards** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Account Director, Startups (Mandarin-Speaking)** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Deal Operations, APAC** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Hardware Finance Manager** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Corporate Development, Deal Lead** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Support Delivery Lead - Toronto** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Program Manager, Consumer Device Safety Operations** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Support Program Manager, Partnerships** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Agency Partner, Ads Solutions** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Account Director, Large Enterprise** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Account Director, Digital Natives** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Account Director, Startups Expansion** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Partner Director - AWS Alliance Partnership, Japan** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Contract Management Lead (Procurement)** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Asset Compliance Program Lead, Hardware** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Account Director, Startups** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Consumer Device Safety & Risk Operations Specialist, User Safety & Risk Operations** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Business Development Lead, Compute Strategy** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **User Safety & Risk Operations Analyst - Global Response (Weekend Shift)** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Events Design Producer** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Account Director, Startups | Tokyo** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Lead, Ads Prospecting & Customer Intelligence** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **B2B Marketing Manager, DACH** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **GRC Program Manager, Audit & Controls** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **GTM Strategy & Operations, Professional Services** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Business Lead, Special Situations** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Electrical Commissioning Lead** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Mechanical Commissioning Lead** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Lead Revenue Accounting, Technical (Strategic Partnerships)** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Webinar & Digital Events Strategist** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Manager, Ads Revenue Accounting** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Community Engagement Lead, Ohio** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Communications Manager, Monetization** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Growth - Digital Marketing (Enterprise)** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Growth - Digital Marketing (Business)** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Growth - Digital Marketing (Consumer)** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Supply Chain Manager, Industrial Compute** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Site Operations Technician** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Cyber Operations Strategist, Critical Harm Operations** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **HRBP, Consumer Devices** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Member of Executive Operations, Seattle** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Support Delivery Lead, Ads** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Support Delivery Lead, Government** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Partner Director, HCL, Wipro & Cognizant** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Land Development & Due Diligence Lead** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Product Engagement Specialist, User Operations** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Industrial Compute** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Account Associate - SF** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **B2B Marketing Lead, India** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Strategic Finance, B2B Partnerships** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **IT Support Dublin, EMEA Regional Lead** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Growth Marketing Manager, SMB Ads** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Subject Matter Expert, Investment Banking** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Technical Program Manager, Strategic Initiatives** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Device Safety & Risk Operations Specialist, User Safety & Risk Operations** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Enablement Lead (Builder) - Tokyo** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Account Associate - Singapore (Korean-speaking)** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Account Director, Life Sciences** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Growth Marketing Manager - Web & Organic, SMB Ads** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Account Director, Financial Services** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Account Director, Large Enterprise** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Account Director, Mid-Market** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Account Director, Mid-Market** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Program Manager, Technology Capital Builds** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Account Director, Public Sector - Tokyo** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **GRC Technical Program Manager, Product Lifecycle Assurance** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Account Director, Financial Services Industry - Japan** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Technical Program Manager, Applied API & Product** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Strategic Finance, Partnerships** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Account Director, Digital Natives - Nordics** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Product Marketing Lead, ChatGPT Work** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Cyber Operations Lead, Critical Harm Operations** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Compensation Business Partner, GTM** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Regional Manager, Ads Solutions (APAC)** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **HR Business Partner** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Account Associate- EMEA (French Speaking)** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Account Associate - EMEA (German Speaking)** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Technical Program Manager, Support Delivery** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Manager, Financial Reporting** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **APAC Vendor Lead, Ads - Sydney** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Support Delivery Lead, EMEA - Dublin** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **US External Affairs Associate, Global Affairs** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Account Director, Digital Natives Growth** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **GTM Strategy & Operations, Policy** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **APAC Sales Development Leader** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Account Director, Digital Natives** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Account Associate, Japan** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Support Operations Lead** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Lifecycle Marketing Manager, SMB Ads** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **AWS Specialist Seller, Strategic Pursuits** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **CPU/Storage/PoP-WAN Program Manager** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Performance Modeling Lead** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Partner Director, McKinsey Alliance** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Account Director, Large Enterprise (FSI)** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Scaled Programs Lead, SMB Ads** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Account Director, Cyber** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Account Director, Large Enterprise** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Counsel, Corporate (M&A)** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Strategy & Operations Lead — SEA & ANZ** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Customer Success Manager, Ads Solutions (New York City)** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Counsel, Commercial** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Enablement Lead, Government** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Member of Executive Operations** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Account Director, Digital Native New Business** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Account Director, Digital Native Enterprise** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Account Director, Digital Native Large Enterprise** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Growth - Lifecycle Lead (B2B)** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Client Partner, Ads Solutions** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Support Vendor Manager** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Safety Response Operations Lead** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Account Director, Digital Native** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Account Director, Large Enterprise** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Trust & Safety Ads Operations Analyst, Programs** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Account Associate - EMEA** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Account Associate - Singapore (ANZ Market)** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sales Development Manager, Enterprise (AMER)** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Strategic Technology Negotiations Lead** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Manager, Extended Workforce Program** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Manager, Revenue Accounting** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Media Relations, Safety Communications** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Account Director, Healthcare** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Strategic Finance, Compute** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Hardware Strategic Sourcing Manager, Optics** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Account Director, Digital Natives** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Strategic Finance, Emerging B2B Products** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Strategy & Operations, Support** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **IT Support Specialist** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Manager, Occupancy Planning & Workplace Strategy** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Industry Product Marketing Manager** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Clean Energy and New Technology Lead** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Enterprise Account Executive - SF/Bay Area** (Atlan) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Associate Business Development Representative** (Atlan) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Business Development Representative** (Atlan) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Enterprise Account Executive - West** (Atlan) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Graduate Software Engineer, Open Source and Linux, Canonical Ubuntu** (Canonical) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Intermediate Backend Engineer, India** (GitLab) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
