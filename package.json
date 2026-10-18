@@ -9,7 +9,8 @@
     "test": "vitest run",
     "lint": "oxlint",
     "preview": "vite preview",
-    "scan": "tsx src/worker/scanWorker.ts"
+    "scan": "tsx src/worker/scanWorker.ts",
+    "deploy": "npm run build && wrangler pages deploy dist --project-name jobradar --branch master"
   },
   "dependencies": {
     "lucide-react": "^1.59.0",
@@ -28,6 +29,7 @@
     "tsx": "^4.23.15",
     "typescript": "~6.0.2",
     "vite": "^8.3.0",
-    "vitest": "^5.0.5"
+    "vitest": "^5.0.5",
+    "wrangler": "^4.151.1"
   }
 }
