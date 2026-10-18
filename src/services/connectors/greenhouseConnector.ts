@@ -337,15 +337,20 @@ export class GreenhouseJobBoardConnector implements IJobSourceConnector {
   readonly sourceInfo: JobSource
   private readonly boardToken: string
   private readonly fetchFn: typeof fetch
+  private readonly employerName: string
 
   constructor(
     sourceInfo: JobSource,
     boardToken: string,
-    customFetch?: typeof fetch
+    customFetch?: typeof fetch,
+    employerName?: string
   ) {
     this.sourceInfo = sourceInfo
     this.boardToken = boardToken
     this.fetchFn = customFetch || (typeof fetch !== 'undefined' ? fetch : (globalThis.fetch as typeof fetch))
+    this.employerName =
+      employerName ||
+      sourceInfo.name.replace(/ \((GREENHOUSE|LEVER|ASHBY)\)/i, '').replace(/ Greenhouse Official API| Careers.*/, '').trim()
   }
 
   async checkHealth(): Promise<{ healthy: boolean; message: string }> {
@@ -463,8 +468,8 @@ export class GreenhouseJobBoardConnector implements IJobSourceConnector {
           id: `${this.sourceInfo.id}-${raw.id}`,
           sourceJobId: String(raw.id),
           title: raw.title.trim(),
-          employer: this.sourceInfo.name.replace(/ Greenhouse Official API| Careers.*/, ''),
-          description: plainDescription.slice(0, 1200) || `${raw.title} at ${this.sourceInfo.name}`,
+          employer: this.employerName,
+          description: plainDescription.slice(0, 1200) || `${raw.title} at ${this.employerName}`,
           category,
           experienceLevel: expInfo.level,
           experienceLabel: expInfo.label,

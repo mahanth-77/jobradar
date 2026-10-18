@@ -48,14 +48,16 @@ export async function executeScheduledDailyScan(
   if (fs.existsSync(previousJobsPath)) {
     try {
       const raw = fs.readFileSync(previousJobsPath, 'utf-8')
-      previousCatalog = JSON.parse(raw) as JobListing[]
+      const parsed = JSON.parse(raw) as JobListing[]
+      previousCatalog = parsed.filter(j => !j.isSampleData)
       console.log(`[JobRadar Worker] Loaded previous catalog: ${previousCatalog.length} jobs`)
     } catch (err) {
       console.warn(`[JobRadar Worker] Could not parse existing catalog from ${previousJobsPath}:`, err)
     }
   } else {
     // Seed initial previous catalog from repository state
-    previousCatalog = await jobRepository.getJobs()
+    const rawBaseline = await jobRepository.getJobs()
+    previousCatalog = rawBaseline.filter(j => !j.isSampleData)
     console.log(`[JobRadar Worker] Initialized baseline catalog from local repository: ${previousCatalog.length} jobs`)
   }
 
@@ -73,8 +75,9 @@ export async function executeScheduledDailyScan(
   console.log(`[JobRadar Worker] Items Fetched: ${syncReport.totalItemsFetched}, Ingested: ${syncReport.validJobsIngested}`)
   console.log(`[JobRadar Worker] New: +${syncReport.newJobsAdded}, Updated: ${syncReport.existingJobsUpdated}, Closed: ${syncReport.jobsMarkedClosed}`)
 
-  // 3. Get updated full catalog
-  const currentCatalog = await jobRepository.getJobs()
+  // 3. Get updated full catalog, ensuring zero sample records
+  const allRepoJobs = await jobRepository.getJobs()
+  const currentCatalog = allRepoJobs.filter(j => !j.isSampleData)
 
   // 4. Generate daily opportunity digest
   const digest = generateDailyDigest(currentCatalog, previousCatalog, syncReport, scanId)

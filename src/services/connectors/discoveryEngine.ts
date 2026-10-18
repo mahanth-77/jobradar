@@ -1,8 +1,9 @@
 import type { ScanHistoryEntry, ScanOutcome } from '../../types/scan'
-import type { JobSource } from '../../types/source'
 import type { IJobSourceConnector } from './types'
-import { GreenhouseJobBoardConnector } from './greenhouseConnector'
-import { LeverJobBoardConnector } from './leverConnector'
+import {
+  EMPLOYER_SOURCE_REGISTRY,
+  createConnectorForSource,
+} from '../registry/sourceRegistry'
 import { jobRepository } from '../storage/jobRepository'
 
 export interface DiscoverySyncReport {
@@ -26,72 +27,16 @@ export class DiscoveryEngine {
   }
 
   private registerDefaultConnectors() {
-    // 1. Official Canonical Greenhouse Job Board
-    const canonicalSource: JobSource = {
-      id: 'src-greenhouse-canonical',
-      name: 'Canonical Greenhouse Official API',
-      type: 'official_api',
-      baseUrl: 'https://job-boards.greenhouse.io/canonical',
-      documentationUrl: 'https://developers.greenhouse.io/job-board.html',
-      status: 'healthy',
-      lastSyncAt: null,
-      syncCadenceHours: 12,
-      activeListingsCount: 0,
-      totalDiscoveredCount: 0,
-      failureCountConsecutive: 0,
-      notes: 'Monitors Canonical open-source, Linux, and cloud software engineering opportunities.',
-      isPermitted: true,
-      requiresAuth: false,
+    for (const def of EMPLOYER_SOURCE_REGISTRY) {
+      if (def.verifiedWorking) {
+        try {
+          const connector = createConnectorForSource(def)
+          this.connectors.set(def.id, connector)
+        } catch (err) {
+          console.warn(`[DiscoveryEngine] Could not initialize connector for ${def.companyName}:`, err)
+        }
+      }
     }
-
-    // 2. Official GitLab Greenhouse Job Board
-    const gitlabSource: JobSource = {
-      id: 'src-greenhouse-gitlab',
-      name: 'GitLab Greenhouse Official API',
-      type: 'official_api',
-      baseUrl: 'https://job-boards.greenhouse.io/gitlab',
-      documentationUrl: 'https://developers.greenhouse.io/job-board.html',
-      status: 'healthy',
-      lastSyncAt: null,
-      syncCadenceHours: 12,
-      activeListingsCount: 0,
-      totalDiscoveredCount: 0,
-      failureCountConsecutive: 0,
-      notes: 'Monitors GitLab worldwide remote backend, frontend, devops, and infrastructure opportunities.',
-      isPermitted: true,
-      requiresAuth: false,
-    }
-
-    // 3. Official Spotify Lever Job Board
-    const spotifySource: JobSource = {
-      id: 'src-lever-spotify',
-      name: 'Spotify Lever Official API',
-      type: 'official_api',
-      baseUrl: 'https://jobs.lever.co/spotify',
-      documentationUrl: 'https://hire.lever.co/developer/documentation',
-      status: 'healthy',
-      lastSyncAt: null,
-      syncCadenceHours: 12,
-      activeListingsCount: 0,
-      totalDiscoveredCount: 0,
-      failureCountConsecutive: 0,
-      notes: 'Monitors Spotify engineering, data platform, security, and infrastructure roles via official Lever JSON API.',
-      isPermitted: true,
-      requiresAuth: false,
-    }
-
-    this.connectors.set(
-      canonicalSource.id,
-      new GreenhouseJobBoardConnector(canonicalSource, 'canonical')
-    )
-    this.connectors.set(
-      gitlabSource.id,
-      new GreenhouseJobBoardConnector(gitlabSource, 'gitlab')
-    )
-    this.connectors.set(
-      spotifySource.id,
-      new LeverJobBoardConnector(spotifySource, 'spotify', 'Spotify')
-    )
   }
 
   /**
@@ -134,89 +79,107 @@ export class DiscoveryEngine {
     const allErrors: string[] = []
     const generatedScans: ScanHistoryEntry[] = []
 
-    for (const connector of targetConnectors) {
-      const scanStartTime = Date.now()
-      let result = {
-        sourceId: connector.sourceInfo.id,
-        itemsProcessed: 0,
-        validListings: [],
-        errors: [] as string[],
-        durationMs: 0,
-      }
+    // Process connectors in parallel batches to prevent socket/rate-limit saturation
+    const BATCH_SIZE = 5
+    for (let i = 0; i < targetConnectors.length; i += BATCH_SIZE) {
+      const batch = targetConnectors.slice(i, i + BATCH_SIZE)
+      const batchResults = await Promise.all(
+        batch.map(async (connector) => {
+          const scanStartTime = Date.now()
+          let result = {
+            sourceId: connector.sourceInfo.id,
+            itemsProcessed: 0,
+            validListings: [] as any[],
+            errors: [] as string[],
+            durationMs: 0,
+          }
 
-      try {
-        result = await connector.fetchListings() as any
-      } catch (err: unknown) {
-        const errorMsg = `Source ${connector.sourceInfo.name} failed: ${err instanceof Error ? err.message : String(err)}`
-        result.errors.push(errorMsg)
-      }
+          try {
+            result = (await connector.fetchListings()) as any
+          } catch (err: unknown) {
+            const errorMsg = `Source ${connector.sourceInfo.name} failed: ${err instanceof Error ? err.message : String(err)}`
+            result.errors.push(errorMsg)
+          }
 
-      const scanDuration = Date.now() - scanStartTime
-      totalFetched += result.itemsProcessed
-      allErrors.push(...result.errors)
+          const scanDuration = Date.now() - scanStartTime
+          const isSuccessfulFetch = result.errors.length === 0 && result.itemsProcessed > 0
 
-      let newCount = 0
-      let updatedCount = 0
-      let closedCount = 0
+          let newCount = 0
+          let updatedCount = 0
+          let closedCount = 0
 
-      // Only perform full closure sync if fetch completed successfully without errors
-      const isSuccessfulFetch = result.errors.length === 0 && result.itemsProcessed > 0
+          if (result.validListings.length > 0 || isSuccessfulFetch) {
+            const upsertResult = await jobRepository.upsertJobs(result.validListings, {
+              sourceId: connector.sourceInfo.id,
+              isFullSourceSync: isSuccessfulFetch,
+            })
+            newCount = upsertResult.inserted
+            updatedCount = upsertResult.updated
+            closedCount = upsertResult.closed
+          }
 
-      if (result.validListings.length > 0 || isSuccessfulFetch) {
-        const upsertResult = await jobRepository.upsertJobs(result.validListings as any[], {
-          sourceId: connector.sourceInfo.id,
-          isFullSourceSync: isSuccessfulFetch,
+          let outcome: ScanOutcome = 'success'
+          if (result.errors.length > 0 && result.validListings.length > 0) {
+            outcome = 'partial_failure'
+          } else if (result.errors.length > 0 && result.validListings.length === 0) {
+            outcome = 'failed'
+          }
+
+          const scanEntry: ScanHistoryEntry = {
+            id: `scan-${Date.now()}-${connector.sourceInfo.id}`,
+            sourceId: connector.sourceInfo.id,
+            sourceName: connector.sourceInfo.name,
+            startedAt: new Date(scanStartTime).toISOString(),
+            completedAt: new Date().toISOString(),
+            durationMs: scanDuration,
+            outcome,
+            totalFetched: result.itemsProcessed,
+            newJobsDiscovered: newCount,
+            existingJobsUpdated: updatedCount,
+            jobsMarkedClosed: closedCount,
+            unverifiedCount: 0,
+            errorDetails: result.errors.length > 0 ? result.errors.slice(0, 3).join('; ') : undefined,
+            isManualTrigger: isManual,
+          }
+
+          await jobRepository.recordScan(scanEntry)
+
+          try {
+            await jobRepository.updateSourceStats(connector.sourceInfo.id, {
+              activeListingsCount: result.validListings.length,
+              totalDiscoveredCount: (connector.sourceInfo.totalDiscoveredCount || 0) + newCount,
+              lastSyncAt: new Date().toISOString(),
+              status: outcome === 'failed' ? 'failing' : outcome === 'partial_failure' ? 'degraded' : 'healthy',
+            })
+          } catch {
+            // Non-critical telemetry update
+          }
+
+          return {
+            itemsProcessed: result.itemsProcessed,
+            validCount: result.validListings.length,
+            errors: result.errors,
+            newCount,
+            updatedCount,
+            closedCount,
+            scanEntry,
+          }
         })
-        newCount = upsertResult.inserted
-        updatedCount = upsertResult.updated
-        closedCount = upsertResult.closed
-        totalNew += newCount
-        totalUpdated += updatedCount
-        totalClosed += closedCount
-        totalIngested += result.validListings.length
+      )
+
+      for (const res of batchResults) {
+        totalFetched += res.itemsProcessed
+        totalIngested += res.validCount
+        totalNew += res.newCount
+        totalUpdated += res.updatedCount
+        totalClosed += res.closedCount
+        allErrors.push(...res.errors)
+        generatedScans.push(res.scanEntry)
       }
 
-      // Determine scan outcome
-      let outcome: ScanOutcome = 'success'
-      if (result.errors.length > 0 && result.validListings.length > 0) {
-        outcome = 'partial_failure'
-      } else if (result.errors.length > 0 && result.validListings.length === 0) {
-        outcome = 'failed'
-      }
-
-      const scanEntry: ScanHistoryEntry = {
-        id: `scan-${Date.now()}-${connector.sourceInfo.id}`,
-        sourceId: connector.sourceInfo.id,
-        sourceName: connector.sourceInfo.name,
-        startedAt: new Date(scanStartTime).toISOString(),
-        completedAt: nowIso,
-        durationMs: scanDuration,
-        outcome,
-        totalFetched: result.itemsProcessed,
-        newJobsDiscovered: newCount,
-        existingJobsUpdated: updatedCount,
-        jobsMarkedClosed: closedCount,
-        unverifiedCount: 0,
-        errorDetails: result.errors.length > 0 ? result.errors.slice(0, 3).join('; ') : undefined,
-        isManualTrigger: isManual,
-      }
-
-      await jobRepository.recordScan(scanEntry)
-      generatedScans.push(scanEntry)
-
-      // Update active listings count in source registry
-      try {
-        const allJobs = await jobRepository.getJobs()
-        const activeCount = allJobs.filter(
-          j => j.sourceId === connector.sourceInfo.id && j.verificationStatus === 'Verified'
-        ).length
-
-        await jobRepository.updateSourceStats(connector.sourceInfo.id, {
-          activeListingsCount: activeCount,
-          totalDiscoveredCount: (connector.sourceInfo.totalDiscoveredCount || 0) + newCount,
-        })
-      } catch {
-        // Non-critical telemetry update failure
+      // Small throttle between batches
+      if (i + BATCH_SIZE < targetConnectors.length) {
+        await new Promise(r => setTimeout(r, 100))
       }
     }
 

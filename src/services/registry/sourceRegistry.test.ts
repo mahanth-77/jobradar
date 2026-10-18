@@ -1,0 +1,91 @@
+import { describe, it, expect, vi } from 'vitest'
+import {
+  EMPLOYER_SOURCE_REGISTRY,
+  convertDefToJobSource,
+  createConnectorForSource,
+  validateCandidateSource,
+} from './sourceRegistry'
+
+describe('Employer Source Registry & Automated Discovery', () => {
+  it('contains a broad, multi-company registry covering 40+ hiring employers', () => {
+    expect(EMPLOYER_SOURCE_REGISTRY.length).toBeGreaterThanOrEqual(40)
+  })
+
+  it('validates that every employer has valid platform, tokens, and non-empty metadata', () => {
+    const validPlatforms = new Set(['greenhouse', 'lever', 'ashby'])
+    const seenIds = new Set<string>()
+
+    for (const def of EMPLOYER_SOURCE_REGISTRY) {
+      expect(def.id).toBeTruthy()
+      expect(seenIds.has(def.id)).toBe(false)
+      seenIds.add(def.id)
+
+      expect(def.companyName).toBeTruthy()
+      expect(validPlatforms.has(def.platform)).toBe(true)
+      expect(def.boardToken).toBeTruthy()
+      expect(def.careersUrl.startsWith('http')).toBe(true)
+      expect(def.headquarters).toBeTruthy()
+      expect(def.country).toBeTruthy()
+      expect(typeof def.hiringInIndia).toBe('boolean')
+      expect(typeof def.remoteFriendly).toBe('boolean')
+    }
+  })
+
+  it('covers Indian tech companies and global leaders with India engineering teams', () => {
+    const indiaHiring = EMPLOYER_SOURCE_REGISTRY.filter(r => r.hiringInIndia)
+    expect(indiaHiring.length).toBeGreaterThanOrEqual(5)
+
+    const companyNames = EMPLOYER_SOURCE_REGISTRY.map(r => r.companyName)
+    expect(companyNames).toContain('InMobi')
+    expect(companyNames).toContain('Groww')
+    expect(companyNames).toContain('CRED')
+    expect(companyNames).toContain('Canonical')
+    expect(companyNames).toContain('GitLab')
+  })
+
+  it('converts registry definition to JobSource with legitimate public endpoints', () => {
+    const inmobi = EMPLOYER_SOURCE_REGISTRY.find(r => r.companyName === 'InMobi')!
+    const jobSource = convertDefToJobSource(inmobi)
+
+    expect(jobSource.id).toBe(inmobi.id)
+    expect(jobSource.name).toContain('InMobi')
+    expect(jobSource.baseUrl).toContain('greenhouse.io')
+    expect(jobSource.isPermitted).toBe(true)
+    expect(jobSource.requiresAuth).toBe(false)
+  })
+
+  it('instantiates appropriate connector based on ATS platform', () => {
+    const ghDef = EMPLOYER_SOURCE_REGISTRY.find(r => r.platform === 'greenhouse')!
+    const leverDef = EMPLOYER_SOURCE_REGISTRY.find(r => r.platform === 'lever')!
+    const ashbyDef = EMPLOYER_SOURCE_REGISTRY.find(r => r.platform === 'ashby')!
+
+    const ghConnector = createConnectorForSource(ghDef)
+    const leverConnector = createConnectorForSource(leverDef)
+    const ashbyConnector = createConnectorForSource(ashbyDef)
+
+    expect(ghConnector.sourceInfo.id).toBe(ghDef.id)
+    expect(leverConnector.sourceInfo.id).toBe(leverDef.id)
+    expect(ashbyConnector.sourceInfo.id).toBe(ashbyDef.id)
+  })
+
+  it('validates candidate ATS board tokens live with simulated responses', async () => {
+    const mockGhFetch = vi.fn().mockResolvedValue({
+      ok: true,
+      json: async () => ({ jobs: [{ id: 101, title: 'Software Engineer' }] }),
+    })
+
+    const ghResult = await validateCandidateSource('greenhouse', 'canonical', mockGhFetch as any)
+    expect(ghResult.isValid).toBe(true)
+    expect(ghResult.jobCount).toBe(1)
+
+    const mock404Fetch = vi.fn().mockResolvedValue({
+      ok: false,
+      status: 404,
+      statusText: 'Not Found',
+    })
+
+    const invalidResult = await validateCandidateSource('lever', 'non-existent-company-xyz', mock404Fetch as any)
+    expect(invalidResult.isValid).toBe(false)
+    expect(invalidResult.error).toContain('HTTP 404')
+  })
+})

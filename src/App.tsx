@@ -241,7 +241,12 @@ export function App() {
         )}
 
         {activeTab === 'sources' && (
-          <SourcesView sources={sources} onSyncSource={handleSyncSource} />
+          <SourcesView
+            sources={sources}
+            jobs={jobs}
+            onSyncSource={handleSyncSource}
+            onTriggerFullScan={handleManualScan}
+          />
         )}
 
         {activeTab === 'scans' && <ScanHistoryView scans={scans} />}
