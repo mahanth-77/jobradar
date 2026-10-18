@@ -10,10 +10,12 @@ import {
   X,
   GraduationCap,
   MapPin,
+  Sparkles,
 } from 'lucide-react'
 
 export type ActiveTab =
   | 'discover'
+  | 'digest'
   | 'saved'
   | 'tracker'
   | 'sources'
@@ -42,6 +44,12 @@ export const Sidebar: React.FC<SidebarProps> = ({
       id: 'discover' as ActiveTab,
       label: 'Discover Jobs',
       icon: Compass,
+      badge: null,
+    },
+    {
+      id: 'digest' as ActiveTab,
+      label: 'Daily Digest',
+      icon: Sparkles,
       badge: null,
     },
     {

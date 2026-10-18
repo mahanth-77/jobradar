@@ -13,10 +13,18 @@ export interface JobSource {
   documentationUrl?: string
   status: SourceHealthStatus
   lastSyncAt: string | null
+  lastAttemptedAt?: string | null
   syncCadenceHours: number
   activeListingsCount: number
   totalDiscoveredCount: number
   failureCountConsecutive: number
+  lastOutcome?: 'success' | 'partial_failure' | 'failed'
+  lastJobsFetched?: number
+  lastJobsAccepted?: number
+  lastJobsUpdated?: number
+  lastJobsSkipped?: number
+  lastJobsMarkedClosed?: number
+  lastErrorDetails?: string
   coverageGaps?: string
   rateLimitInfo?: string
   notes: string

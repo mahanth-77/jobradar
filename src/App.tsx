@@ -8,12 +8,16 @@ import { TrackerView } from './components/Tracker/TrackerView'
 import { SourcesView } from './components/Sources/SourcesView'
 import { ScanHistoryView } from './components/ScanHistory/ScanHistoryView'
 import { SettingsView } from './components/Settings/SettingsView'
+import { DigestView } from './components/Digest/DigestView'
 import { JobDetailDrawer } from './components/Discover/JobDetailDrawer'
 import { jobRepository } from './services/storage/jobRepository'
+import { getFeedUrl } from './utils/feedUrl'
 import type { JobListing } from './types/job'
 import type { JobApplication, ApplicationStage, CandidatePreferences } from './types/application'
 import type { JobSource } from './types/source'
 import type { ScanHistoryEntry } from './types/scan'
+
+import { discoveryEngine } from './services/connectors/discoveryEngine'
 
 export function App() {
   const [activeTab, setActiveTab] = useState<ActiveTab>('discover')
@@ -69,7 +73,28 @@ export function App() {
   }
 
   useEffect(() => {
-    refreshAllData()
+    const init = async () => {
+      try {
+        if (typeof window !== 'undefined' && typeof fetch !== 'undefined') {
+          const res = await fetch(getFeedUrl('latest-jobs.json'))
+          if (res.ok) {
+            const remoteJobs = await res.json()
+            let remoteDigest: unknown
+            try {
+              const dRes = await fetch(getFeedUrl('latest-digest.json'))
+              if (dRes.ok) remoteDigest = await dRes.json()
+            } catch {
+              // Ignore digest parsing errors
+            }
+            await jobRepository.reconcileRemoteFeed(remoteJobs, remoteDigest)
+          }
+        }
+      } catch {
+        // Offline or test environment fallback
+      }
+      await refreshAllData()
+    }
+    init()
   }, [])
 
   // Action handlers
@@ -121,26 +146,19 @@ export function App() {
   }
 
   const handleManualScan = async () => {
-    // Simulate an incremental scan run
-    const newScanEntry: ScanHistoryEntry = {
-      id: `scan-${Date.now()}`,
-      sourceId: 'src-google-careers',
-      sourceName: 'Google Careers Official Portal',
-      startedAt: new Date(Date.now() - 42000).toISOString(),
-      completedAt: new Date().toISOString(),
-      durationMs: 42000,
-      outcome: 'success',
-      totalFetched: 14,
-      newJobsDiscovered: 0,
-      existingJobsUpdated: 2,
-      jobsMarkedClosed: 0,
-      unverifiedCount: 0,
-      isManualTrigger: true,
+    const report = await discoveryEngine.runSync({ isManual: true })
+    await refreshAllData()
+    return {
+      newJobsAdded: report.newJobsAdded,
+      validJobsIngested: report.validJobsIngested,
+      outcome: report.outcome,
+      errors: report.errors,
     }
+  }
 
-    await jobRepository.recordScan(newScanEntry)
-    const updatedScans = await jobRepository.getScanHistory()
-    setScans(updatedScans)
+  const handleSyncSource = async (sourceId: string) => {
+    await discoveryEngine.runSync({ isManual: true, sourceId })
+    await refreshAllData()
   }
 
   const handleResetData = async () => {
@@ -195,6 +213,14 @@ export function App() {
           />
         )}
 
+        {activeTab === 'digest' && (
+          <DigestView
+            savedJobIds={savedJobIds}
+            onToggleSaveJob={handleToggleSave}
+            onTrackApplication={handleTrackApplication}
+          />
+        )}
+
         {activeTab === 'saved' && (
           <SavedJobsView
             savedJobs={savedJobsList}
@@ -214,7 +240,9 @@ export function App() {
           />
         )}
 
-        {activeTab === 'sources' && <SourcesView sources={sources} />}
+        {activeTab === 'sources' && (
+          <SourcesView sources={sources} onSyncSource={handleSyncSource} />
+        )}
 
         {activeTab === 'scans' && <ScanHistoryView scans={scans} />}
 

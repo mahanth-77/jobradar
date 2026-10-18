@@ -42,9 +42,9 @@ export const JobCard: React.FC<JobCardProps> = ({
     switch (status) {
       case 'Verified':
         return (
-          <span className="badge-status badge-verified" title="Job confirmed open with authentic direct job URL">
+          <span className="badge-status badge-verified" title="Official source listing confirmed; direct job URL verified reachable. Application intake subject to employer capacity.">
             <CheckCircle2 size={12} />
-            <span>Verified Live</span>
+            <span>Verified Listing</span>
           </span>
         )
       case 'Needs recheck':
@@ -159,7 +159,7 @@ export const JobCard: React.FC<JobCardProps> = ({
         <div className="job-employer-title-group">
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
             <span className="job-employer-name">{job.employer}</span>
-            {job.isSampleData && (
+            {job.isSampleData ? (
               <span
                 style={{
                   fontSize: '9.5px',
@@ -173,6 +173,22 @@ export const JobCard: React.FC<JobCardProps> = ({
                 }}
               >
                 Sample Data
+              </span>
+            ) : (
+              <span
+                style={{
+                  fontSize: '9.5px',
+                  fontWeight: 600,
+                  textTransform: 'uppercase',
+                  padding: '1px 5px',
+                  borderRadius: '3px',
+                  background: 'rgba(56, 189, 248, 0.15)',
+                  color: 'var(--accent-cyan)',
+                  border: '1px solid rgba(56, 189, 248, 0.3)',
+                }}
+                title="Ingested live from official public API"
+              >
+                Live API Record
               </span>
             )}
           </div>

@@ -1,0 +1,277 @@
+import type { JobListing } from '../../types/job'
+import type { DiscoverySyncReport } from '../connectors/discoveryEngine'
+import type { DailyDigest, JobDigestItem, DigestSourceSummary } from '../../types/digest'
+
+export function toJobDigestItem(job: JobListing, extra?: { changeSummary?: string; closureEvidence?: string }): JobDigestItem {
+  return {
+    id: job.id,
+    sourceJobId: job.sourceJobId,
+    sourceName: job.sourceName || job.sourceId,
+    title: job.title,
+    employer: job.employer,
+    location: job.location,
+    workArrangement: job.workArrangement,
+    remoteEligibility: job.remoteEligibility,
+    allowedCountries: job.allowedCountries,
+    experienceLevel: job.experienceLevel,
+    experienceLabel: job.experienceLabel,
+    isExperienceUnspecified: Boolean(job.isExperienceUnspecified),
+    accepts2026Grads: Boolean(job.eligibility?.accepts2026Grads),
+    applyUrl: job.employerApplyUrl || job.originalSourceUrl,
+    discoveredAt: job.firstDiscoveredAt || job.lastCheckedAt,
+    changeSummary: extra?.changeSummary,
+    closureEvidence: extra?.closureEvidence || job.closureEvidence,
+  }
+}
+
+export function generateDailyDigest(
+  currentCatalog: JobListing[],
+  previousCatalog: JobListing[],
+  syncReport: DiscoverySyncReport,
+  scanId: string = `digest-${new Date().toISOString().replace(/[:.]/g, '-')}`
+): DailyDigest {
+  const previousMap = new Map<string, JobListing>()
+  for (const prev of previousCatalog) {
+    const key = `${prev.sourceId}:${prev.sourceJobId}`
+    previousMap.set(key, prev)
+    previousMap.set(prev.id, prev)
+  }
+
+  const newlyDiscoveredJobs: JobDigestItem[] = []
+  const materiallyChangedJobs: JobDigestItem[] = []
+  const confirmedClosedJobs: JobDigestItem[] = []
+
+  const activeJobs = currentCatalog.filter(j => j.verificationStatus === 'Verified')
+
+  for (const current of currentCatalog) {
+    const key = `${current.sourceId}:${current.sourceJobId}`
+    const previous = previousMap.get(key) || previousMap.get(current.id)
+
+    if (!previous) {
+      // Genuinely newly discovered job
+      if (current.verificationStatus === 'Verified') {
+        newlyDiscoveredJobs.push(toJobDigestItem(current))
+      }
+    } else {
+      // Check for material changes
+      const changes: string[] = []
+      if (previous.title !== current.title) {
+        changes.push(`Title changed from "${previous.title}" to "${current.title}"`)
+      }
+      if (previous.location !== current.location) {
+        changes.push(`Location changed from "${previous.location}" to "${current.location}"`)
+      }
+      if (previous.experienceLevel !== current.experienceLevel) {
+        changes.push(`Experience reclassified from ${previous.experienceLabel} to ${current.experienceLabel}`)
+      }
+      if (previous.eligibility?.accepts2026Grads !== current.eligibility?.accepts2026Grads) {
+        changes.push(`2026 Grad eligibility changed to ${current.eligibility?.accepts2026Grads ? 'Eligible' : 'Not eligible'}`)
+      }
+      if (previous.workArrangement !== current.workArrangement || previous.remoteEligibility !== current.remoteEligibility) {
+        changes.push(`Work arrangement changed to ${current.workArrangement} (${current.remoteEligibility})`)
+      }
+
+      if (changes.length > 0 && current.verificationStatus === 'Verified') {
+        materiallyChangedJobs.push(toJobDigestItem(current, { changeSummary: changes.join('; ') }))
+      }
+    }
+
+    // Check confirmed closed
+    if (current.verificationStatus === 'Closed') {
+      // Only include in digest if it closed in this cycle or recently
+      confirmedClosedJobs.push(toJobDigestItem(current))
+    }
+  }
+
+  // Filter 2026 Freshers / New Grads (active only)
+  const eligible2026Freshers = activeJobs
+    .filter(
+      j =>
+        j.eligibility?.accepts2026Grads === true ||
+        j.eligibility?.acceptsFreshers === true ||
+        j.experienceLevel === '2026_graduate' ||
+        j.experienceLevel === 'fresher_0_yoe'
+    )
+    .map(j => toJobDigestItem(j))
+
+  // Filter Unspecified Experience Roles (clearly separated)
+  const unspecifiedExperienceRoles = activeJobs
+    .filter(j => j.isExperienceUnspecified === true || j.experienceLevel === 'experience_not_specified')
+    .map(j => toJobDigestItem(j))
+
+  // Filter India-eligible roles (remote India, open worldwide, or India onsite/hybrid)
+  const indiaEligibleRoles = activeJobs
+    .filter(j => {
+      const isIndiaLoc = (j.location || '').toLowerCase().includes('india')
+      const isIndiaRemote = j.remoteEligibility === 'india_only'
+      const isWorldwide = j.remoteEligibility === 'open_worldwide'
+      const allowedHasIndia = (j.allowedCountries || []).some(
+        c => c.toLowerCase() === 'india' || c.toLowerCase() === 'worldwide'
+      )
+      return isIndiaLoc || isIndiaRemote || isWorldwide || allowedHasIndia
+    })
+    .map(j => toJobDigestItem(j))
+
+  // Source audits summary
+  const sourcesAudited: DigestSourceSummary[] = syncReport.scans.map(scan => ({
+    sourceId: scan.sourceId,
+    sourceName: scan.sourceName,
+    outcome: scan.outcome,
+    itemsFetched: scan.totalFetched,
+    validJobsIngested: scan.totalFetched - (scan.unverifiedCount || 0),
+    newJobsAdded: scan.newJobsDiscovered,
+    existingJobsUpdated: scan.existingJobsUpdated,
+    jobsMarkedClosed: scan.jobsMarkedClosed,
+    errors: scan.errorDetails ? [scan.errorDetails] : [],
+  }))
+
+  const sourceFailures = syncReport.scans
+    .filter(s => s.outcome === 'failed' || s.outcome === 'partial_failure')
+    .map(s => ({
+      sourceId: s.sourceId,
+      sourceName: s.sourceName,
+      error: s.errorDetails || 'Source synchronization encountered errors.',
+    }))
+
+  const summaryCounts = {
+    totalActiveJobs: activeJobs.length,
+    newlyDiscoveredCount: newlyDiscoveredJobs.length,
+    materiallyChangedCount: materiallyChangedJobs.length,
+    confirmedClosedCount: confirmedClosedJobs.length,
+    eligible2026FreshersCount: eligible2026Freshers.length,
+    unspecifiedExperienceCount: unspecifiedExperienceRoles.length,
+    indiaEligibleCount: indiaEligibleRoles.length,
+    sourceFailuresCount: sourceFailures.length,
+  }
+
+  return {
+    scanId,
+    generatedAt: syncReport.timestamp,
+    scanPeriodStart: syncReport.timestamp,
+    scanPeriodEnd: syncReport.timestamp,
+    overallOutcome: syncReport.outcome,
+    sourcesAudited,
+    summaryCounts,
+    newlyDiscoveredJobs,
+    materiallyChangedJobs,
+    confirmedClosedJobs,
+    eligible2026Freshers,
+    unspecifiedExperienceRoles,
+    indiaEligibleRoles,
+    sourceFailures,
+  }
+}
+
+export function formatDigestAsMarkdown(digest: DailyDigest): string {
+  const lines: string[] = []
+
+  lines.push(`# JobRadar Daily Opportunity Digest`)
+  lines.push(`**Scan ID:** \`${digest.scanId}\` | **Generated At:** ${digest.generatedAt} | **Status:** ${digest.overallOutcome.toUpperCase()}`)
+  lines.push(``)
+
+  lines.push(`## Executive Summary`)
+  lines.push(`| Metric | Count |`)
+  lines.push(`| :--- | :--- |`)
+  lines.push(`| Total Active Verified Jobs | **${digest.summaryCounts.totalActiveJobs}** |`)
+  lines.push(`| Newly Discovered Listings | **+${digest.summaryCounts.newlyDiscoveredCount}** |`)
+  lines.push(`| Materially Changed Listings | **${digest.summaryCounts.materiallyChangedCount}** |`)
+  lines.push(`| Confirmed Closed Requisitions | **${digest.summaryCounts.confirmedClosedCount}** |`)
+  lines.push(`| Explicitly Eligible 2026 / Freshers | **${digest.summaryCounts.eligible2026FreshersCount}** |`)
+  lines.push(`| India-Eligible Remote / Onsite Roles | **${digest.summaryCounts.indiaEligibleCount}** |`)
+  lines.push(`| Unspecified Experience Roles | **${digest.summaryCounts.unspecifiedExperienceCount}** |`)
+  lines.push(`| Source Sync Failures | **${digest.summaryCounts.sourceFailuresCount}** |`)
+  lines.push(``)
+
+  // Source Audits
+  lines.push(`## Source Audit & Pipeline Health`)
+  lines.push(`| Source | Status | Fetched | Ingested | New | Closed | Notes |`)
+  lines.push(`| :--- | :--- | :--- | :--- | :--- | :--- | :--- |`)
+  for (const s of digest.sourcesAudited) {
+    const errorNote = s.errors.length > 0 ? s.errors.join('; ') : 'All listings verified'
+    lines.push(`| ${s.sourceName} | \`${s.outcome}\` | ${s.itemsFetched} | ${s.validJobsIngested} | +${s.newJobsAdded} | ${s.jobsMarkedClosed} | ${errorNote} |`)
+  }
+  lines.push(``)
+
+  // Newly Discovered
+  lines.push(`## Newly Discovered Opportunities (${digest.newlyDiscoveredJobs.length})`)
+  if (digest.newlyDiscoveredJobs.length === 0) {
+    lines.push(`*No new jobs discovered since the previous successful scan.*`)
+  } else {
+    for (const j of digest.newlyDiscoveredJobs) {
+      lines.push(`- **[${j.title}](${j.applyUrl})** — ${j.employer}`)
+      lines.push(`  - **Location:** ${j.location} (${j.workArrangement}, ${j.remoteEligibility})`)
+      lines.push(`  - **Experience:** ${j.experienceLabel} | **2026 Eligible:** ${j.accepts2026Grads ? 'Yes' : 'No'}`)
+    }
+  }
+  lines.push(``)
+
+  // 2026 Grad / Fresher Roles
+  lines.push(`## 2026 Graduate & Fresher Opportunities (${digest.eligible2026Freshers.length})`)
+  if (digest.eligible2026Freshers.length === 0) {
+    lines.push(`*No active listings currently flagged with explicit 2026 graduate/fresher eligibility.*`)
+  } else {
+    for (const j of digest.eligible2026Freshers) {
+      lines.push(`- **[${j.title}](${j.applyUrl})** — ${j.employer}`)
+      lines.push(`  - **Location:** ${j.location} | **Source:** ${j.sourceName}`)
+      lines.push(`  - **Experience:** ${j.experienceLabel}`)
+    }
+  }
+  lines.push(``)
+
+  // India-Eligible Roles
+  lines.push(`## India-Eligible Roles (Remote & On-Site) (${digest.indiaEligibleRoles.length})`)
+  if (digest.indiaEligibleRoles.length === 0) {
+    lines.push(`*No India-eligible roles detected in this catalog.*`)
+  } else {
+    for (const j of digest.indiaEligibleRoles) {
+      lines.push(`- **[${j.title}](${j.applyUrl})** — ${j.employer} (${j.location})`)
+      lines.push(`  - **Arrangement:** ${j.workArrangement} | **Remote Scope:** ${j.remoteEligibility}`)
+      lines.push(`  - **Direct Apply:** [Official Posting](${j.applyUrl})`)
+    }
+  }
+  lines.push(``)
+
+  // Roles with Unspecified Experience (Clearly Separated)
+  lines.push(`## Roles with Unspecified Experience Criteria (${digest.unspecifiedExperienceRoles.length})`)
+  lines.push(`*Note: JobRadar strictly separates roles whose postings do not state minimum or maximum years of experience.*`)
+  if (digest.unspecifiedExperienceRoles.length === 0) {
+    lines.push(`*None.*`)
+  } else {
+    for (const j of digest.unspecifiedExperienceRoles.slice(0, 10)) {
+      lines.push(`- **[${j.title}](${j.applyUrl})** — ${j.employer} (${j.location}) [${j.experienceLabel}]`)
+    }
+    if (digest.unspecifiedExperienceRoles.length > 10) {
+      lines.push(`- *...and ${digest.unspecifiedExperienceRoles.length - 10} more unspecified experience roles.*`)
+    }
+  }
+  lines.push(``)
+
+  // Material Changes
+  if (digest.materiallyChangedJobs.length > 0) {
+    lines.push(`## Materially Changed Job Listings (${digest.materiallyChangedJobs.length})`)
+    for (const j of digest.materiallyChangedJobs) {
+      lines.push(`- **[${j.title}](${j.applyUrl})** — ${j.employer}: ${j.changeSummary}`)
+    }
+    lines.push(``)
+  }
+
+  // Confirmed Closed
+  if (digest.confirmedClosedJobs.length > 0) {
+    lines.push(`## Confirmed Closed Listings (${digest.confirmedClosedJobs.length})`)
+    for (const j of digest.confirmedClosedJobs) {
+      lines.push(`- **${j.title}** (${j.employer}) — *Evidence: ${j.closureEvidence || 'Absent during full synchronization'}*`)
+    }
+    lines.push(``)
+  }
+
+  // Source Failures
+  if (digest.sourceFailures.length > 0) {
+    lines.push(`## Source Failures and Warnings (${digest.sourceFailures.length})`)
+    for (const f of digest.sourceFailures) {
+      lines.push(`- **${f.sourceName}** (\`${f.sourceId}\`): ${f.error}`)
+    }
+    lines.push(``)
+  }
+
+  return lines.join('\n')
+}

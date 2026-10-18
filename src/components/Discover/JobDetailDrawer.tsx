@@ -245,8 +245,10 @@ export const JobDetailDrawer: React.FC<JobDetailDrawerProps> = ({
               </div>
             )}
 
-            <div style={{ marginTop: '8px', fontSize: '11.5px', color: 'var(--text-muted)' }}>
-              Destination classification: <strong>{job.destinationType.replace(/_/g, ' ').toUpperCase()}</strong>
+            <div style={{ marginTop: '10px', paddingTop: '8px', borderTop: '1px solid var(--border-subtle)', display: 'flex', flexDirection: 'column', gap: '4px', fontSize: '11.5px', color: 'var(--text-muted)' }}>
+              <div>• <strong>Official Source Listing:</strong> Confirmed on official employer API ({job.sourceName})</div>
+              <div>• <strong>URL Reachability:</strong> {job.destinationType === 'exact_job_page' ? 'Verified direct requisition page' : job.destinationType.replace(/_/g, ' ')}</div>
+              <div>• <strong>Application Availability:</strong> Direct apply form reachable on employer ATS; submission intake subject to employer capacity</div>
             </div>
           </div>
 

@@ -1,0 +1,152 @@
+import { describe, it, expect } from 'vitest'
+import { generateDailyDigest, formatDigestAsMarkdown } from './digestGenerator'
+import type { JobListing } from '../../types/job'
+import type { DiscoverySyncReport } from '../connectors/discoveryEngine'
+
+describe('digestGenerator', () => {
+  const baseJob: JobListing = {
+    id: 'test-canonical-101',
+    sourceId: 'src-greenhouse-canonical',
+    sourceName: 'Canonical',
+    sourceJobId: '101',
+    title: 'Graduate Software Engineer',
+    employer: 'Canonical',
+    description: 'We are hiring 2026 graduates for our distributed software engineering program.',
+    category: 'backend_developer',
+    experienceLevel: '2026_graduate',
+    experienceLabel: 'Fresher / 2026 Graduate',
+    isExperienceUnspecified: false,
+    eligibility: {
+      summary: '2026 graduate opening',
+      accepts2026Grads: true,
+      acceptsFreshers: true,
+      sourceQuote: '2026 graduates welcome',
+    },
+    employmentType: 'full_time',
+    workArrangement: 'remote',
+    remoteEligibility: 'open_worldwide',
+    allowedCountries: ['Worldwide', 'India'],
+    location: 'Remote Worldwide',
+    employerApplyUrl: 'https://boards.greenhouse.io/canonical/jobs/101',
+    originalSourceUrl: 'https://boards.greenhouse.io/canonical/jobs/101',
+    destinationType: 'exact_job_page',
+    isSampleData: false,
+    firstDiscoveredAt: '2026-10-18T10:00:00Z',
+    lastCheckedAt: '2026-10-18T10:00:00Z',
+    lastChangedAt: '2026-10-18T10:00:00Z',
+    verificationStatus: 'Verified',
+    lastVerificationResult: 'Confirmed active',
+    tags: ['Graduate', 'Remote'],
+  }
+
+  const mockSyncReport: DiscoverySyncReport = {
+    timestamp: '2026-10-18T12:00:00Z',
+    totalSourcesChecked: 2,
+    totalItemsFetched: 50,
+    validJobsIngested: 45,
+    newJobsAdded: 1,
+    existingJobsUpdated: 0,
+    jobsMarkedClosed: 1,
+    errors: [],
+    outcome: 'success',
+    scans: [
+      {
+        id: 'scan-1',
+        sourceId: 'src-greenhouse-canonical',
+        sourceName: 'Canonical Greenhouse API',
+        startedAt: '2026-10-18T11:59:00Z',
+        completedAt: '2026-10-18T12:00:00Z',
+        durationMs: 1000,
+        outcome: 'success',
+        totalFetched: 30,
+        newJobsDiscovered: 1,
+        existingJobsUpdated: 0,
+        jobsMarkedClosed: 0,
+        unverifiedCount: 0,
+        isManualTrigger: false,
+      },
+    ],
+  }
+
+  it('correctly categorizes newly discovered jobs without false duplicates', () => {
+    const previousCatalog: JobListing[] = []
+    const currentCatalog: JobListing[] = [baseJob]
+
+    const digest = generateDailyDigest(currentCatalog, previousCatalog, mockSyncReport, 'test-digest-01')
+
+    expect(digest.summaryCounts.newlyDiscoveredCount).toBe(1)
+    expect(digest.newlyDiscoveredJobs[0].id).toBe('test-canonical-101')
+    expect(digest.newlyDiscoveredJobs[0].title).toBe('Graduate Software Engineer')
+  })
+
+  it('never marks an existing job as newly discovered on repeat scan', () => {
+    const previousCatalog: JobListing[] = [{ ...baseJob }]
+    const currentCatalog: JobListing[] = [{ ...baseJob }]
+
+    const digest = generateDailyDigest(currentCatalog, previousCatalog, mockSyncReport, 'test-digest-02')
+
+    expect(digest.summaryCounts.newlyDiscoveredCount).toBe(0)
+    expect(digest.newlyDiscoveredJobs.length).toBe(0)
+  })
+
+  it('detects material changes (title, location, eligibility) accurately', () => {
+    const previousCatalog: JobListing[] = [{ ...baseJob, title: 'Junior Software Engineer' }]
+    const currentCatalog: JobListing[] = [{ ...baseJob, title: 'Associate Software Engineer' }]
+
+    const digest = generateDailyDigest(currentCatalog, previousCatalog, mockSyncReport, 'test-digest-03')
+
+    expect(digest.summaryCounts.materiallyChangedCount).toBe(1)
+    expect(digest.materiallyChangedJobs[0].changeSummary).toContain('Title changed')
+  })
+
+  it('clearly separates 2026 graduates and unspecified experience roles', () => {
+    const unspecifiedJob: JobListing = {
+      ...baseJob,
+      id: 'job-unspecified-1',
+      sourceJobId: 'unspec-1',
+      title: 'DevOps Specialist',
+      experienceLevel: 'experience_not_specified',
+      experienceLabel: 'Experience not specified',
+      isExperienceUnspecified: true,
+      eligibility: {
+        summary: 'Not specified',
+        sourceQuote: 'Experience criteria omitted',
+        accepts2026Grads: false,
+        acceptsFreshers: false,
+      },
+    }
+
+    const currentCatalog: JobListing[] = [baseJob, unspecifiedJob]
+    const digest = generateDailyDigest(currentCatalog, [], mockSyncReport, 'test-digest-04')
+
+    expect(digest.eligible2026Freshers.length).toBe(1)
+    expect(digest.eligible2026Freshers[0].id).toBe('test-canonical-101')
+
+    expect(digest.unspecifiedExperienceRoles.length).toBe(1)
+    expect(digest.unspecifiedExperienceRoles[0].id).toBe('job-unspecified-1')
+  })
+
+  it('identifies confirmed closed jobs with closure evidence', () => {
+    const closedJob: JobListing = {
+      ...baseJob,
+      id: 'closed-01',
+      verificationStatus: 'Closed',
+      closureEvidence: 'Requisition HTTP 404: job no longer listed on board.',
+    }
+
+    const digest = generateDailyDigest([closedJob], [baseJob], mockSyncReport, 'test-digest-05')
+
+    expect(digest.summaryCounts.confirmedClosedCount).toBe(1)
+    expect(digest.confirmedClosedJobs[0].closureEvidence).toContain('HTTP 404')
+  })
+
+  it('generates formatted markdown with executive summary and categorized tables', () => {
+    const digest = generateDailyDigest([baseJob], [], mockSyncReport, 'test-digest-06')
+    const md = formatDigestAsMarkdown(digest)
+
+    expect(md).toContain('# JobRadar Daily Opportunity Digest')
+    expect(md).toContain('## Executive Summary')
+    expect(md).toContain('Graduate Software Engineer')
+    expect(md).toContain('https://boards.greenhouse.io/canonical/jobs/101')
+  })
+})

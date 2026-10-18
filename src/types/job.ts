@@ -14,6 +14,7 @@ export type ExperienceLevel =
   | 'fresher_0_yoe'
   | '0_to_1_yoe'
   | '1_to_2_yoe'
+  | 'experienced_3_plus_yoe'
   | 'experience_not_specified'
 
 export type EmploymentType =

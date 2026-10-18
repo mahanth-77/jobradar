@@ -5,17 +5,24 @@ import {
   RefreshCw,
   CheckCircle,
   Database,
+  AlertTriangle,
 } from 'lucide-react'
 import type { ActiveTab } from './Sidebar'
 
 interface TopNavbarProps {
   activeTab: ActiveTab
   onOpenMobileSidebar: () => void
-  onTriggerManualScan: () => Promise<void>
+  onTriggerManualScan: () => Promise<{
+    newJobsAdded: number
+    validJobsIngested: number
+    outcome: string
+    errors?: string[]
+  }>
 }
 
 const TAB_TITLES: Record<ActiveTab, string> = {
   discover: 'Discover Jobs',
+  digest: 'Daily Opportunity Digest',
   saved: 'Saved Opportunities',
   tracker: 'Application Tracker',
   sources: 'Source Monitoring & Health',
@@ -29,15 +36,24 @@ export const TopNavbar: React.FC<TopNavbarProps> = ({
   onTriggerManualScan,
 }) => {
   const [isScanning, setIsScanning] = useState(false)
-  const [scanMessage, setScanMessage] = useState<string | null>(null)
+  const [scanMessage, setScanMessage] = useState<{ text: string; isError?: boolean } | null>(null)
 
   const handleManualScan = async () => {
     setIsScanning(true)
-    setScanMessage('Checking sources...')
+    setScanMessage({ text: 'Ingesting from Greenhouse API...' })
     try {
-      await onTriggerManualScan()
-      setScanMessage('Sync complete')
-      setTimeout(() => setScanMessage(null), 3000)
+      const res = await onTriggerManualScan()
+      if (res.outcome === 'failed') {
+        setScanMessage({ text: 'API Ingestion Failed', isError: true })
+      } else if (res.newJobsAdded > 0) {
+        setScanMessage({ text: `Ingested +${res.newJobsAdded} new jobs` })
+      } else {
+        setScanMessage({ text: `Synced ${res.validJobsIngested} verified jobs` })
+      }
+      setTimeout(() => setScanMessage(null), 4000)
+    } catch {
+      setScanMessage({ text: 'Network sync error', isError: true })
+      setTimeout(() => setScanMessage(null), 4000)
     } finally {
       setIsScanning(false)
     }
@@ -61,12 +77,12 @@ export const TopNavbar: React.FC<TopNavbarProps> = ({
       <div className="top-metrics-cluster">
         <div className="metric-pill" title="Target automated synchronization frequency">
           <Clock size={13} color="var(--accent-cyan)" />
-          <span>Cadence: <strong>~24h</strong></span>
+          <span>Cadence: <strong>~12-24h</strong></span>
         </div>
 
-        <div className="metric-pill" title="Local storage active for Milestone 1; PostgreSQL/Supabase planned for Milestone 2">
+        <div className="metric-pill" title="Local storage active for Milestone 1/2; PostgreSQL/Supabase planned for Milestone 3">
           <Database size={13} color="var(--accent-emerald)" />
-          <span>Storage: <strong>Local (M1)</strong></span>
+          <span>Storage: <strong>Local Repository</strong></span>
         </div>
 
         <button
@@ -74,22 +90,26 @@ export const TopNavbar: React.FC<TopNavbarProps> = ({
           onClick={handleManualScan}
           disabled={isScanning}
           id="trigger-scan-btn"
-          title="Manually trigger an incremental source discovery check"
+          title="Manually trigger live ingestion check against official Greenhouse public API"
         >
           {isScanning ? (
             <>
               <RefreshCw size={14} className="spin-animation" />
-              <span>Scanning...</span>
+              <span>Ingesting...</span>
             </>
           ) : scanMessage ? (
             <>
-              <CheckCircle size={14} color="white" />
-              <span>{scanMessage}</span>
+              {scanMessage.isError ? (
+                <AlertTriangle size={14} color="var(--accent-rose)" />
+              ) : (
+                <CheckCircle size={14} color="white" />
+              )}
+              <span>{scanMessage.text}</span>
             </>
           ) : (
             <>
               <RefreshCw size={14} />
-              <span>Run Discovery Check</span>
+              <span>Sync Live Sources</span>
             </>
           )}
         </button>

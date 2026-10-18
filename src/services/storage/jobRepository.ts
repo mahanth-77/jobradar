@@ -15,9 +15,25 @@ const STORAGE_KEYS = {
   PREFERENCES: 'jobradar_user_preferences_v2',
 } as const
 
+export interface UpsertJobsOptions {
+  sourceId?: string
+  isFullSourceSync?: boolean
+}
+
+export interface UpsertJobsResult {
+  inserted: number
+  updated: number
+  unchanged: number
+  closed: number
+}
+
 export interface IJobRepository {
   getJobs(filters?: Partial<JobFilterState>): Promise<JobListing[]>
   getJobById(id: string): Promise<JobListing | null>
+  upsertJobs(
+    incoming: JobListing[],
+    options?: UpsertJobsOptions
+  ): Promise<UpsertJobsResult>
   getSavedJobIds(): Promise<string[]>
   toggleSaveJob(jobId: string): Promise<boolean> // returns true if now saved, false if removed
   
@@ -28,6 +44,7 @@ export interface IJobRepository {
   updateApplicationStage(applicationId: string, stage: ApplicationStage): Promise<JobApplication>
   
   getSources(): Promise<JobSource[]>
+  updateSourceStats(sourceId: string, stats: Partial<JobSource>): Promise<void>
   getScanHistory(): Promise<ScanHistoryEntry[]>
   recordScan(entry: ScanHistoryEntry): Promise<void>
   
@@ -36,12 +53,41 @@ export interface IJobRepository {
   resetDemoData(): Promise<void>
 }
 
+class MemoryStorageShim {
+  private store = new Map<string, string>()
+  getItem(key: string): string | null {
+    return this.store.get(key) ?? null
+  }
+  setItem(key: string, value: string): void {
+    this.store.set(key, String(value))
+  }
+  removeItem(key: string): void {
+    this.store.delete(key)
+  }
+  clear(): void {
+    this.store.clear()
+  }
+}
+
+const memoryStore = new MemoryStorageShim()
+
+if (typeof localStorage === 'undefined') {
+  try {
+    Object.defineProperty(globalThis, 'localStorage', {
+      value: memoryStore,
+      writable: true,
+      configurable: true,
+    })
+  } catch {
+    // ignore
+  }
+}
+
 export class LocalJobRepository implements IJobRepository {
   private hasInitialized = false
 
   private initDefaults() {
     if (this.hasInitialized) return
-    if (typeof window === 'undefined') return
 
     // Populate demo jobs if not present
     if (!localStorage.getItem(STORAGE_KEYS.JOBS)) {
@@ -199,6 +245,108 @@ export class LocalJobRepository implements IJobRepository {
     return jobs.find(j => j.id === id) || null
   }
 
+  async upsertJobs(
+    incoming: JobListing[],
+    options?: UpsertJobsOptions
+  ): Promise<UpsertJobsResult> {
+    this.initDefaults()
+    const raw = localStorage.getItem(STORAGE_KEYS.JOBS)
+    const jobs: JobListing[] = raw ? JSON.parse(raw) : [...DEMO_JOBS]
+
+    let inserted = 0
+    let updated = 0
+    let unchanged = 0
+    let closed = 0
+
+    // Load applications to preserve tracked references
+    const rawApps = localStorage.getItem(STORAGE_KEYS.APPLICATIONS)
+    const apps: JobApplication[] = rawApps ? JSON.parse(rawApps) : []
+    let appsModified = false
+
+    const incomingSourceJobIds = new Set<string>()
+
+    for (const newJob of incoming) {
+      if (newJob.sourceJobId) {
+        incomingSourceJobIds.add(newJob.sourceJobId)
+      }
+
+      const existingIndex = jobs.findIndex(
+        j => j.id === newJob.id || (j.sourceJobId === newJob.sourceJobId && j.sourceId === newJob.sourceId)
+      )
+
+      if (existingIndex >= 0) {
+        const existing = jobs[existingIndex]
+        const hasMeaningfulChange =
+          existing.title !== newJob.title ||
+          existing.description !== newJob.description ||
+          existing.verificationStatus !== newJob.verificationStatus ||
+          existing.location !== newJob.location ||
+          existing.originalSourceUrl !== newJob.originalSourceUrl
+
+        if (hasMeaningfulChange) {
+          jobs[existingIndex] = {
+            ...existing,
+            ...newJob,
+            lastChangedAt: new Date().toISOString(),
+          }
+          updated++
+
+          // Update app reference if tracked
+          const appIndex = apps.findIndex(a => a.jobId === existing.id)
+          if (appIndex >= 0) {
+            apps[appIndex].job = jobs[existingIndex]
+            appsModified = true
+          }
+        } else {
+          // Update last checked time without marking as updated count
+          jobs[existingIndex] = {
+            ...existing,
+            lastCheckedAt: newJob.lastCheckedAt,
+          }
+          unchanged++
+        }
+      } else {
+        // Prepend new job to top
+        jobs.unshift(newJob)
+        inserted++
+      }
+    }
+
+    // Closed job detection: if fullSourceSync succeeded, mark absent jobs as Closed
+    if (options?.isFullSourceSync && options?.sourceId) {
+      for (let i = 0; i < jobs.length; i++) {
+        const j = jobs[i]
+        if (
+          j.sourceId === options.sourceId &&
+          j.verificationStatus !== 'Closed' &&
+          !incomingSourceJobIds.has(j.sourceJobId)
+        ) {
+          jobs[i] = {
+            ...j,
+            verificationStatus: 'Closed',
+            closureEvidence: 'Requisition no longer present on official source portal during full synchronization.',
+            lastCheckedAt: new Date().toISOString(),
+            lastChangedAt: new Date().toISOString(),
+          }
+          closed++
+
+          const appIndex = apps.findIndex(a => a.jobId === j.id)
+          if (appIndex >= 0) {
+            apps[appIndex].job = jobs[i]
+            appsModified = true
+          }
+        }
+      }
+    }
+
+    localStorage.setItem(STORAGE_KEYS.JOBS, JSON.stringify(jobs))
+    if (appsModified) {
+      localStorage.setItem(STORAGE_KEYS.APPLICATIONS, JSON.stringify(apps))
+    }
+
+    return { inserted, updated, unchanged, closed }
+  }
+
   async getSavedJobIds(): Promise<string[]> {
     this.initDefaults()
     const raw = localStorage.getItem(STORAGE_KEYS.SAVED_JOB_IDS)
@@ -302,6 +450,16 @@ export class LocalJobRepository implements IJobRepository {
     return raw ? JSON.parse(raw) : DEMO_SOURCES
   }
 
+  async updateSourceStats(sourceId: string, stats: Partial<JobSource>): Promise<void> {
+    this.initDefaults()
+    const sources = await this.getSources()
+    const idx = sources.findIndex(s => s.id === sourceId)
+    if (idx >= 0) {
+      sources[idx] = { ...sources[idx], ...stats }
+      localStorage.setItem(STORAGE_KEYS.SOURCES, JSON.stringify(sources))
+    }
+  }
+
   async getScanHistory(): Promise<ScanHistoryEntry[]> {
     this.initDefaults()
     const raw = localStorage.getItem(STORAGE_KEYS.SCANS)
@@ -312,6 +470,36 @@ export class LocalJobRepository implements IJobRepository {
     const scans = await this.getScanHistory()
     scans.unshift(entry)
     localStorage.setItem(STORAGE_KEYS.SCANS, JSON.stringify(scans))
+
+    // Automatically update source telemetry in registry
+    const sources = await this.getSources()
+    const sourceIdx = sources.findIndex(s => s.id === entry.sourceId)
+    if (sourceIdx >= 0) {
+      const s = sources[sourceIdx]
+      s.lastAttemptedAt = entry.completedAt
+      s.lastOutcome = entry.outcome
+      s.lastJobsFetched = entry.totalFetched
+      s.lastJobsAccepted = entry.newJobsDiscovered
+      s.lastJobsUpdated = entry.existingJobsUpdated
+      s.lastJobsMarkedClosed = entry.jobsMarkedClosed
+      if (entry.errorDetails) {
+        s.lastErrorDetails = entry.errorDetails
+      }
+
+      if (entry.outcome === 'success') {
+        s.lastSyncAt = entry.completedAt
+        s.status = 'healthy'
+        s.failureCountConsecutive = 0
+        s.lastErrorDetails = undefined
+      } else if (entry.outcome === 'partial_failure') {
+        s.lastSyncAt = entry.completedAt
+        s.status = 'degraded'
+      } else {
+        s.status = 'failing'
+        s.failureCountConsecutive = (s.failureCountConsecutive || 0) + 1
+      }
+      localStorage.setItem(STORAGE_KEYS.SOURCES, JSON.stringify(sources))
+    }
   }
 
   async getCandidatePreferences(): Promise<CandidatePreferences> {
@@ -334,6 +522,80 @@ export class LocalJobRepository implements IJobRepository {
     const updated = { ...current, ...prefs }
     localStorage.setItem(STORAGE_KEYS.PREFERENCES, JSON.stringify(updated))
     return updated
+  }
+
+  async loadRemoteCatalog(remoteJobs: JobListing[]): Promise<void> {
+    if (!remoteJobs || remoteJobs.length === 0) return
+    this.initDefaults()
+    localStorage.setItem(STORAGE_KEYS.JOBS, JSON.stringify(remoteJobs))
+  }
+
+  async reconcileRemoteFeed(
+    remoteJobs: JobListing[],
+    remoteDigest?: unknown
+  ): Promise<{ inserted: number; updated: number; closed: number }> {
+    this.initDefaults()
+    const rawLocal = localStorage.getItem(STORAGE_KEYS.JOBS)
+    const localJobs: JobListing[] = rawLocal ? JSON.parse(rawLocal) : []
+    const localJobMap = new Map(localJobs.map(j => [j.id, j]))
+
+    let inserted = 0
+    let updated = 0
+    let closed = 0
+
+    // Applications are tracked to guarantee they are never lost
+    const rawApps = localStorage.getItem(STORAGE_KEYS.APPLICATIONS)
+    const apps: JobApplication[] = rawApps ? JSON.parse(rawApps) : []
+    let appsModified = false
+
+    for (const rJob of remoteJobs) {
+      const existing = localJobMap.get(rJob.id)
+      if (existing) {
+        const hasChange =
+          existing.title !== rJob.title ||
+          existing.verificationStatus !== rJob.verificationStatus ||
+          existing.location !== rJob.location ||
+          existing.experienceLevel !== rJob.experienceLevel
+
+        if (hasChange) {
+          localJobMap.set(rJob.id, {
+            ...existing,
+            ...rJob,
+            lastChangedAt: new Date().toISOString(),
+          })
+          updated++
+          if (rJob.verificationStatus === 'Closed' && existing.verificationStatus !== 'Closed') {
+            closed++
+          }
+          const appIdx = apps.findIndex(a => a.jobId === rJob.id)
+          if (appIdx >= 0) {
+            apps[appIdx].job = localJobMap.get(rJob.id)!
+            appsModified = true
+          }
+        }
+      } else {
+        localJobMap.set(rJob.id, rJob)
+        inserted++
+      }
+    }
+
+    const merged = Array.from(localJobMap.values())
+    localStorage.setItem(STORAGE_KEYS.JOBS, JSON.stringify(merged))
+
+    if (appsModified) {
+      localStorage.setItem(STORAGE_KEYS.APPLICATIONS, JSON.stringify(apps))
+    }
+
+    if (remoteDigest) {
+      localStorage.setItem('jobradar_latest_remote_digest', JSON.stringify(remoteDigest))
+    }
+
+    return { inserted, updated, closed }
+  }
+
+  async getLatestRemoteDigest<T = unknown>(): Promise<T | null> {
+    const raw = localStorage.getItem('jobradar_latest_remote_digest')
+    return raw ? JSON.parse(raw) as T : null
   }
 
   async resetDemoData(): Promise<void> {

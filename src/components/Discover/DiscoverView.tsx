@@ -39,6 +39,7 @@ const EXPERIENCE_OPTIONS: { id: ExperienceLevel; label: string }[] = [
   { id: 'fresher_0_yoe', label: 'Fresher (0 YOE)' },
   { id: '0_to_1_yoe', label: '0–1 YOE' },
   { id: '1_to_2_yoe', label: '1–2 YOE' },
+  { id: 'experienced_3_plus_yoe', label: '3+ YOE (Senior / Mid)' },
   { id: 'experience_not_specified', label: 'Experience not specified' },
 ]
 
@@ -63,9 +64,13 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
   const [onlyIndiaEligible, setOnlyIndiaEligible] = useState(false)
   const [only2026OrFresher, setOnly2026OrFresher] = useState(false)
   const [onlyExactJobPages, setOnlyExactJobPages] = useState(false)
+  const [provenanceFilter, setProvenanceFilter] = useState<'all' | 'live' | 'sample'>('all')
   const [sortBy, setSortBy] = useState<'newest' | 'employer'>('newest')
 
   const [activeJobForDrawer, setActiveJobForDrawer] = useState<JobListing | null>(null)
+
+  const liveCount = jobs.filter(j => !j.isSampleData).length
+  const sampleCount = jobs.filter(j => j.isSampleData).length
 
   // Toggle helpers
   const toggleCategory = (cat: JobCategory) => {
@@ -96,6 +101,7 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
     setOnlyIndiaEligible(false)
     setOnly2026OrFresher(false)
     setOnlyExactJobPages(false)
+    setProvenanceFilter('all')
   }
 
   const hasActiveFilters =
@@ -107,7 +113,8 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
     selectedType !== 'all' ||
     onlyIndiaEligible ||
     only2026OrFresher ||
-    onlyExactJobPages
+    onlyExactJobPages ||
+    provenanceFilter !== 'all'
 
   // Filter pipeline
   const filteredJobs = useMemo(() => {
@@ -172,6 +179,14 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
         return false
       }
 
+      // Provenance filter (Live API vs Demo Data)
+      if (provenanceFilter === 'live' && job.isSampleData) {
+        return false
+      }
+      if (provenanceFilter === 'sample' && !job.isSampleData) {
+        return false
+      }
+
       return true
     }).sort((a, b) => {
       if (sortBy === 'newest') {
@@ -190,6 +205,7 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
     onlyIndiaEligible,
     only2026OrFresher,
     onlyExactJobPages,
+    provenanceFilter,
     sortBy,
   ])
 
@@ -200,7 +216,7 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
         <div className="demo-banner-left">
           <AlertCircle size={16} />
           <span>
-            <strong>URL Audit & Data Integrity Active:</strong> Confirmed direct job URLs link directly to official employer postings. Sample demonstration records link to verified employer career directories and are labeled accordingly.
+            <strong>Data Integrity & Provenance Active:</strong> Showing {liveCount} Live Ingested API opportunities (Greenhouse official boards) and {sampleCount} Demonstration records. Live listings feature confirmed direct employer application URLs.
           </span>
         </div>
         <span className="font-mono" style={{ fontSize: '11px', opacity: 0.8 }}>
@@ -314,6 +330,23 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
               title="Filter strictly to confirmed exact job posting pages"
             >
               🎯 Direct Job Links Only
+            </button>
+
+            <button
+              className={`filter-pill-btn ${provenanceFilter === 'live' ? 'active' : ''}`}
+              onClick={() => setProvenanceFilter(provenanceFilter === 'live' ? 'all' : 'live')}
+              title="Show only live ingested jobs from official APIs"
+              style={provenanceFilter === 'live' ? { background: 'rgba(56, 189, 248, 0.2)', borderColor: 'var(--accent-cyan)', color: 'var(--accent-cyan)' } : {}}
+            >
+              📡 Live API ({liveCount})
+            </button>
+
+            <button
+              className={`filter-pill-btn ${provenanceFilter === 'sample' ? 'active' : ''}`}
+              onClick={() => setProvenanceFilter(provenanceFilter === 'sample' ? 'all' : 'sample')}
+              title="Show only demonstration records"
+            >
+              📋 Demo Data ({sampleCount})
             </button>
           </div>
 

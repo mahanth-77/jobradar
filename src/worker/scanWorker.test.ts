@@ -1,0 +1,327 @@
+import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
+import * as fs from 'node:fs'
+import * as path from 'node:path'
+import * as os from 'node:os'
+import { executeScheduledDailyScan } from './scanWorker'
+import { jobRepository } from '../services/storage/jobRepository'
+import { discoveryEngine, DiscoveryEngine } from '../services/connectors/discoveryEngine'
+import type { IJobSourceConnector, ConnectorScanResult } from '../services/connectors/types'
+import type { JobSource } from '../types/source'
+import type { JobListing } from '../types/job'
+
+describe('scanWorker & Background Ingestion Hardening', () => {
+  let tempDir: string
+
+  beforeEach(async () => {
+    tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'jobradar-worker-test-'))
+    await jobRepository.resetDemoData()
+  })
+
+  afterEach(() => {
+    try {
+      fs.rmSync(tempDir, { recursive: true, force: true })
+    } catch {
+      // ignore
+    }
+  })
+
+  const mockSourceA: JobSource = {
+    id: 'src-test-a',
+    name: 'Provider Alpha',
+    type: 'official_api',
+    baseUrl: 'https://alpha.example.com',
+    status: 'healthy',
+    lastSyncAt: null,
+    syncCadenceHours: 24,
+    activeListingsCount: 0,
+    totalDiscoveredCount: 0,
+    failureCountConsecutive: 0,
+    isPermitted: true,
+    requiresAuth: false,
+    notes: 'Provider Alpha test source',
+  }
+
+  const mockSourceB: JobSource = {
+    id: 'src-test-b',
+    name: 'Provider Beta',
+    type: 'official_api',
+    baseUrl: 'https://beta.example.com',
+    status: 'healthy',
+    lastSyncAt: null,
+    syncCadenceHours: 24,
+    activeListingsCount: 0,
+    totalDiscoveredCount: 0,
+    failureCountConsecutive: 0,
+    isPermitted: true,
+    requiresAuth: false,
+    notes: 'Provider Beta test source',
+  }
+
+  const sampleJobA: JobListing = {
+    id: 'src-test-a-101',
+    sourceId: 'src-test-a',
+    sourceName: 'Provider Alpha',
+    sourceJobId: '101',
+    title: 'Junior Backend Engineer',
+    employer: 'Alpha Corp',
+    description: 'Entry-level Python/Java role for 2026 graduates.',
+    category: 'backend_developer',
+    experienceLevel: '2026_graduate',
+    experienceLabel: 'Fresher / 2026 Graduate',
+    isExperienceUnspecified: false,
+    eligibility: {
+      summary: '2026 grads',
+      sourceQuote: '2026 grads welcome',
+      accepts2026Grads: true,
+      acceptsFreshers: true,
+    },
+    employmentType: 'full_time',
+    workArrangement: 'remote',
+    remoteEligibility: 'india_only',
+    allowedCountries: ['India'],
+    location: 'Remote, India',
+    employerApplyUrl: 'https://alpha.example.com/jobs/101',
+    originalSourceUrl: 'https://alpha.example.com/jobs/101',
+    destinationType: 'exact_job_page',
+    isSampleData: false,
+    firstDiscoveredAt: '2026-10-18T10:00:00Z',
+    lastCheckedAt: '2026-10-18T10:00:00Z',
+    lastChangedAt: '2026-10-18T10:00:00Z',
+    verificationStatus: 'Verified',
+    lastVerificationResult: 'Confirmed active',
+    tags: ['Backend', 'Python'],
+  }
+
+  const sampleJobB: JobListing = {
+    id: 'src-test-b-201',
+    sourceId: 'src-test-b',
+    sourceName: 'Provider Beta',
+    sourceJobId: '201',
+    title: 'Staff Platform Engineer',
+    employer: 'Beta Corp',
+    description: 'Requires 6+ years experience.',
+    category: 'devops_platform',
+    experienceLevel: 'experienced_3_plus_yoe',
+    experienceLabel: '6+ YOE',
+    isExperienceUnspecified: false,
+    eligibility: {
+      summary: '6+ years',
+      sourceQuote: '6+ years required',
+      accepts2026Grads: false,
+      acceptsFreshers: false,
+    },
+    employmentType: 'full_time',
+    workArrangement: 'on_site',
+    remoteEligibility: 'not_remote',
+    allowedCountries: ['US'],
+    location: 'San Francisco, CA',
+    employerApplyUrl: 'https://beta.example.com/jobs/201',
+    originalSourceUrl: 'https://beta.example.com/jobs/201',
+    destinationType: 'exact_job_page',
+    isSampleData: false,
+    firstDiscoveredAt: '2026-10-18T10:00:00Z',
+    lastCheckedAt: '2026-10-18T10:00:00Z',
+    lastChangedAt: '2026-10-18T10:00:00Z',
+    verificationStatus: 'Verified',
+    lastVerificationResult: 'Confirmed active',
+    tags: ['DevOps', 'Platform'],
+  }
+
+  it('isolates source failures: one provider crashing does not halt other healthy providers', async () => {
+    const engine = new DiscoveryEngine()
+    engine.clearConnectors()
+
+    const failingConnector: IJobSourceConnector = {
+      sourceInfo: mockSourceA,
+      checkHealth: async () => ({ healthy: false, message: 'Provider Alpha 500 Server Error' }),
+      fetchListings: async () => {
+        throw new Error('Provider Alpha 500 Internal Server Error')
+      },
+      verifyListing: async () => ({ isOpen: false }),
+    }
+
+    const healthyConnector: IJobSourceConnector = {
+      sourceInfo: mockSourceB,
+      checkHealth: async () => ({ healthy: true, message: 'OK' }),
+      fetchListings: async (): Promise<ConnectorScanResult> => ({
+        sourceId: mockSourceB.id,
+        itemsProcessed: 1,
+        validListings: [sampleJobB],
+        errors: [],
+        durationMs: 50,
+      }),
+      verifyListing: async () => ({ isOpen: true }),
+    }
+
+    engine.registerConnector(mockSourceA.id, failingConnector)
+    engine.registerConnector(mockSourceB.id, healthyConnector)
+
+    // Execute multi-source sync with 1 failing and 1 healthy
+    const report = await engine.runSync()
+
+    expect(report.outcome).toBe('partial_failure')
+    expect(report.totalSourcesChecked).toBe(2)
+    expect(report.validJobsIngested).toBe(1)
+    expect(report.errors.length).toBeGreaterThan(0)
+    expect(report.errors[0]).toContain('Provider Alpha 500')
+
+    // Confirm Provider Beta job was successfully ingested into repository
+    const storedJob = await jobRepository.getJobById(sampleJobB.id)
+    expect(storedJob).not.toBeNull()
+    expect(storedJob?.title).toBe('Staff Platform Engineer')
+  })
+
+  it('never marks jobs closed on incomplete/partial syncs or fetch errors', async () => {
+    // 1. Initial successful ingest of sampleJobA
+    await jobRepository.upsertJobs([sampleJobA], {
+      sourceId: sampleJobA.sourceId,
+      isFullSourceSync: true,
+    })
+
+    const initial = await jobRepository.getJobById(sampleJobA.id)
+    expect(initial?.verificationStatus).toBe('Verified')
+
+    // 2. Next sync encounters an error/partial feed returning 0 items with an error
+    const engine = new DiscoveryEngine()
+    engine.clearConnectors()
+    const degradedConnector: IJobSourceConnector = {
+      sourceInfo: mockSourceA,
+      checkHealth: async () => ({ healthy: false, message: 'Degraded' }),
+      fetchListings: async (): Promise<ConnectorScanResult> => ({
+        sourceId: mockSourceA.id,
+        itemsProcessed: 0,
+        validListings: [],
+        errors: ['Network timeout during pagination batch 2'],
+        durationMs: 100,
+      }),
+      verifyListing: async () => ({ isOpen: true }),
+    }
+
+    engine.registerConnector(mockSourceA.id, degradedConnector)
+    await engine.runSync()
+
+    // 3. Confirm job was NOT closed because the sync was incomplete
+    const afterSync = await jobRepository.getJobById(sampleJobA.id)
+    expect(afterSync?.verificationStatus).toBe('Verified')
+    expect(afterSync?.verificationStatus).not.toBe('Closed')
+  })
+
+  it('marks jobs closed ONLY when a complete, error-free full synchronization omits the requisition', async () => {
+    // Initial ingest of sampleJobA
+    await jobRepository.upsertJobs([sampleJobA], {
+      sourceId: sampleJobA.sourceId,
+      isFullSourceSync: true,
+    })
+
+    // Now a new complete sync runs where Provider Alpha has 1 job, but sampleJobA (101) is no longer listed
+    const replacementJobA: JobListing = {
+      ...sampleJobA,
+      id: 'src-test-a-102',
+      sourceJobId: '102',
+      title: 'Senior Site Reliability Engineer',
+    }
+
+    const engine = new DiscoveryEngine()
+    engine.clearConnectors()
+    const completeConnector: IJobSourceConnector = {
+      sourceInfo: mockSourceA,
+      checkHealth: async () => ({ healthy: true, message: 'OK' }),
+      fetchListings: async (): Promise<ConnectorScanResult> => ({
+        sourceId: mockSourceA.id,
+        itemsProcessed: 1,
+        validListings: [replacementJobA],
+        errors: [],
+        durationMs: 50,
+      }),
+      verifyListing: async () => ({ isOpen: true }),
+    }
+
+    engine.registerConnector(mockSourceA.id, completeConnector)
+    const report = await engine.runSync()
+
+    expect(report.outcome).toBe('success')
+    expect(report.jobsMarkedClosed).toBe(1)
+
+    const closedJob = await jobRepository.getJobById(sampleJobA.id)
+    expect(closedJob?.verificationStatus).toBe('Closed')
+    expect(closedJob?.closureEvidence).toContain('no longer present on official source portal')
+  })
+
+  it('preserves user saved jobs and tracked applications across remote feed reconciliations', async () => {
+    // Seed initial job in repository
+    await jobRepository.upsertJobs([sampleJobA], { sourceId: sampleJobA.sourceId, isFullSourceSync: true })
+    await jobRepository.toggleSaveJob(sampleJobA.id)
+    await jobRepository.saveOrUpdateApplication({
+      jobId: sampleJobA.id,
+      stage: 'interviewing',
+      notes: 'Passed technical screening',
+    })
+
+    // Remote feed arrives with title update
+    const updatedRemoteJob: JobListing = {
+      ...sampleJobA,
+      title: 'Junior Backend Engineer (Python/Go)',
+    }
+
+    const result = await jobRepository.reconcileRemoteFeed([updatedRemoteJob])
+
+    expect(result.updated).toBe(1)
+
+    // Verify saved jobs list is preserved
+    const savedIds = await jobRepository.getSavedJobIds()
+    expect(savedIds).toContain(sampleJobA.id)
+
+    // Verify application stage and notes are preserved with updated job reference
+    const apps = await jobRepository.getApplications()
+    const app = apps.find(a => a.jobId === sampleJobA.id)
+    expect(app).toBeDefined()
+    expect(app?.stage).toBe('interviewing')
+    expect(app?.notes).toBe('Passed technical screening')
+    expect(app?.job.title).toBe('Junior Backend Engineer (Python/Go)')
+  })
+
+  it('persists scan artifacts to disk and generates expected file snapshot', async () => {
+    vi.spyOn(discoveryEngine, 'runSync').mockResolvedValueOnce({
+      timestamp: '2026-10-18T12:00:00Z',
+      totalSourcesChecked: 1,
+      totalItemsFetched: 1,
+      validJobsIngested: 1,
+      newJobsAdded: 1,
+      existingJobsUpdated: 0,
+      jobsMarkedClosed: 0,
+      errors: [],
+      outcome: 'success',
+      scans: [
+        {
+          id: 'test-scan-1',
+          sourceId: 'src-test-a',
+          sourceName: 'Provider Alpha',
+          startedAt: '2026-10-18T11:59:00Z',
+          completedAt: '2026-10-18T12:00:00Z',
+          durationMs: 100,
+          outcome: 'success',
+          totalFetched: 1,
+          newJobsDiscovered: 1,
+          existingJobsUpdated: 0,
+          jobsMarkedClosed: 0,
+          unverifiedCount: 0,
+          isManualTrigger: false,
+        },
+      ],
+    })
+
+    const result = await executeScheduledDailyScan({
+      outputDir: tempDir,
+    })
+
+    expect(result.scanId).toMatch(/^scan-\d{4}/)
+    expect(fs.existsSync(result.outputPaths.jobsJson!)).toBe(true)
+    expect(fs.existsSync(result.outputPaths.digestJson!)).toBe(true)
+    expect(fs.existsSync(result.outputPaths.digestMd!)).toBe(true)
+
+    const rawDigest = fs.readFileSync(result.outputPaths.digestJson!, 'utf-8')
+    const parsedDigest = JSON.parse(rawDigest)
+    expect(parsedDigest.scanId).toBe(result.scanId)
+    expect(parsedDigest.summaryCounts.totalActiveJobs).toBeGreaterThan(0)
+  })
+})

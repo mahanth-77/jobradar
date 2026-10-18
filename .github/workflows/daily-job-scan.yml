@@ -1,0 +1,77 @@
+name: Daily Scheduled Job Scan
+
+on:
+  schedule:
+    # Runs daily at 02:00 UTC (07:30 AM IST)
+    - cron: '0 2 * * *'
+  workflow_dispatch:
+    inputs:
+      reason:
+        description: 'Reason for manual scan trigger'
+        required: false
+        default: 'Manual diagnostic check'
+
+# Ensure only one scan runs at a time to prevent race conditions
+concurrency:
+  group: jobradar-daily-scan
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  scheduled-scan:
+    name: Run Live Job Ingestion & Daily Digest
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: 'npm'
+
+      - name: Install dependencies reproducibly
+        run: npm ci
+
+      - name: Run verification test suite
+        run: npm test
+
+      - name: Run scheduled scan worker
+        run: npm run scan
+        env:
+          NODE_ENV: production
+
+      - name: Upload Daily Opportunity Digest & Feeds
+        uses: actions/upload-artifact@v4
+        with:
+          name: daily-opportunity-digest
+          path: |
+            public/data/latest-jobs.json
+            public/data/latest-digest.json
+            public/data/latest-digest.md
+          retention-days: 90
+
+      - name: Commit & push updated snapshot feeds
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          git add public/data/latest-jobs.json public/data/latest-digest.json public/data/latest-digest.md
+          if git diff --staged --quiet; then
+            echo "No data changes to commit."
+          else
+            git commit -m "chore(data): automated daily job scan [skip ci]"
+            if ! git push origin HEAD; then
+              echo "::error::Failed to publish updated feeds to repository default branch. Check GITHUB_TOKEN write permissions."
+              exit 1
+            fi
+            echo "Feeds successfully committed and published to repository default branch."
+          fi
