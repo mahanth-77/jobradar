@@ -1,0 +1,396 @@
+import React, { useState, useMemo } from 'react'
+import {
+  Search,
+  SlidersHorizontal,
+  X,
+  RotateCcw,
+  AlertCircle,
+} from 'lucide-react'
+import type {
+  JobListing,
+  JobCategory,
+  ExperienceLevel,
+  RemoteEligibility,
+  VerificationStatus,
+  EmploymentType,
+} from '../../types/job'
+import { JobCard } from './JobCard'
+import { JobDetailDrawer } from './JobDetailDrawer'
+
+interface DiscoverViewProps {
+  jobs: JobListing[]
+  savedJobIds: string[]
+  onToggleSave: (jobId: string) => void
+  onTrackApplication: (jobId: string) => void
+}
+
+const CATEGORY_OPTIONS: { id: JobCategory; label: string }[] = [
+  { id: 'software_engineer', label: 'Software / SDE' },
+  { id: 'java_backend', label: 'Java Backend' },
+  { id: 'fullstack_developer', label: 'Full-Stack' },
+  { id: 'frontend_developer', label: 'Frontend' },
+  { id: 'devops_platform', label: 'DevOps / Cloud' },
+  { id: 'sdet_qa_automation', label: 'SDET / QA' },
+  { id: 'internship_graduate_program', label: 'Internships' },
+]
+
+const EXPERIENCE_OPTIONS: { id: ExperienceLevel; label: string }[] = [
+  { id: '2026_graduate', label: '2026 Batch Eligible' },
+  { id: 'fresher_0_yoe', label: 'Fresher (0 YOE)' },
+  { id: '0_to_1_yoe', label: '0–1 YOE' },
+  { id: '1_to_2_yoe', label: '1–2 YOE' },
+  { id: 'experience_not_specified', label: 'Experience not specified' },
+]
+
+const REMOTE_OPTIONS: { id: RemoteEligibility; label: string }[] = [
+  { id: 'open_worldwide', label: 'Remote (Worldwide)' },
+  { id: 'india_only', label: 'Remote (India Only)' },
+  { id: 'not_remote', label: 'On-Site / Hybrid' },
+]
+
+export const DiscoverView: React.FC<DiscoverViewProps> = ({
+  jobs,
+  savedJobIds,
+  onToggleSave,
+  onTrackApplication,
+}) => {
+  const [searchQuery, setSearchQuery] = useState('')
+  const [selectedCategories, setSelectedCategories] = useState<JobCategory[]>([])
+  const [selectedExperience, setSelectedExperience] = useState<ExperienceLevel[]>([])
+  const [selectedRemote, setSelectedRemote] = useState<RemoteEligibility[]>([])
+  const [selectedStatuses, setSelectedStatuses] = useState<VerificationStatus[]>([])
+  const [selectedType, setSelectedType] = useState<EmploymentType | 'all'>('all')
+  const [onlyIndiaEligible, setOnlyIndiaEligible] = useState(false)
+  const [only2026OrFresher, setOnly2026OrFresher] = useState(false)
+  const [sortBy, setSortBy] = useState<'newest' | 'employer'>('newest')
+
+  const [activeJobForDrawer, setActiveJobForDrawer] = useState<JobListing | null>(null)
+
+  // Toggle helpers
+  const toggleCategory = (cat: JobCategory) => {
+    setSelectedCategories(prev =>
+      prev.includes(cat) ? prev.filter(c => c !== cat) : [...prev, cat]
+    )
+  }
+
+  const toggleExperience = (exp: ExperienceLevel) => {
+    setSelectedExperience(prev =>
+      prev.includes(exp) ? prev.filter(e => e !== exp) : [...prev, exp]
+    )
+  }
+
+  const toggleRemote = (rem: RemoteEligibility) => {
+    setSelectedRemote(prev =>
+      prev.includes(rem) ? prev.filter(r => r !== rem) : [...prev, rem]
+    )
+  }
+
+  const resetAllFilters = () => {
+    setSearchQuery('')
+    setSelectedCategories([])
+    setSelectedExperience([])
+    setSelectedRemote([])
+    setSelectedStatuses([])
+    setSelectedType('all')
+    setOnlyIndiaEligible(false)
+    setOnly2026OrFresher(false)
+  }
+
+  const hasActiveFilters =
+    searchQuery.trim() !== '' ||
+    selectedCategories.length > 0 ||
+    selectedExperience.length > 0 ||
+    selectedRemote.length > 0 ||
+    selectedStatuses.length > 0 ||
+    selectedType !== 'all' ||
+    onlyIndiaEligible ||
+    only2026OrFresher
+
+  // Filter pipeline
+  const filteredJobs = useMemo(() => {
+    return jobs.filter(job => {
+      // Search text query
+      if (searchQuery.trim()) {
+        const q = searchQuery.toLowerCase()
+        const matches =
+          job.title.toLowerCase().includes(q) ||
+          job.employer.toLowerCase().includes(q) ||
+          job.location.toLowerCase().includes(q) ||
+          job.tags.some(t => t.toLowerCase().includes(q))
+        if (!matches) return false
+      }
+
+      // Category filter
+      if (selectedCategories.length > 0 && !selectedCategories.includes(job.category)) {
+        return false
+      }
+
+      // Experience level filter
+      if (selectedExperience.length > 0 && !selectedExperience.includes(job.experienceLevel)) {
+        return false
+      }
+
+      // Remote eligibility filter
+      if (selectedRemote.length > 0 && !selectedRemote.includes(job.remoteEligibility)) {
+        return false
+      }
+
+      // Verification status filter
+      if (selectedStatuses.length > 0 && !selectedStatuses.includes(job.verificationStatus)) {
+        return false
+      }
+
+      // Employment type filter
+      if (selectedType !== 'all' && job.employmentType !== selectedType) {
+        return false
+      }
+
+      // India eligible shortcut
+      if (onlyIndiaEligible) {
+        const canApplyFromIndia =
+          job.allowedCountries.includes('India') ||
+          job.remoteEligibility === 'open_worldwide' ||
+          job.remoteEligibility === 'india_only'
+        if (!canApplyFromIndia) return false
+      }
+
+      // 2026 or Fresher shortcut
+      if (only2026OrFresher) {
+        const isEntry =
+          job.experienceLevel === '2026_graduate' ||
+          job.experienceLevel === 'fresher_0_yoe' ||
+          job.eligibility.accepts2026Grads ||
+          job.eligibility.acceptsFreshers
+        if (!isEntry) return false
+      }
+
+      return true
+    }).sort((a, b) => {
+      if (sortBy === 'newest') {
+        return new Date(b.firstDiscoveredAt).getTime() - new Date(a.firstDiscoveredAt).getTime()
+      }
+      return a.employer.localeCompare(b.employer)
+    })
+  }, [
+    jobs,
+    searchQuery,
+    selectedCategories,
+    selectedExperience,
+    selectedRemote,
+    selectedStatuses,
+    selectedType,
+    onlyIndiaEligible,
+    only2026OrFresher,
+    sortBy,
+  ])
+
+  return (
+    <div className="view-content-area">
+      {/* Demo dataset disclaimer banner */}
+      <div className="demo-banner">
+        <div className="demo-banner-left">
+          <AlertCircle size={16} />
+          <span>
+            <strong>Development Demo Dataset:</strong> Displaying curated test postings to validate filters, provenance, and experience integrity rules. Real automated scraping is planned for Milestone 2.
+          </span>
+        </div>
+        <span className="font-mono" style={{ fontSize: '11px', opacity: 0.8 }}>
+          {filteredJobs.length} of {jobs.length} roles shown
+        </span>
+      </div>
+
+      {/* Filter and Search Panel */}
+      <div className="filter-panel">
+        <div className="search-input-wrapper">
+          <Search size={16} className="search-icon" />
+          <input
+            type="text"
+            className="search-input"
+            placeholder="Search roles, employers, skills (e.g. Java, Google, React, Docker)..."
+            value={searchQuery}
+            onChange={e => setSearchQuery(e.target.value)}
+            id="job-search-input"
+          />
+          {searchQuery && (
+            <button
+              className="btn-ghost"
+              style={{ position: 'absolute', right: '10px' }}
+              onClick={() => setSearchQuery('')}
+              aria-label="Clear search text"
+            >
+              <X size={14} />
+            </button>
+          )}
+        </div>
+
+        {/* Categories Row */}
+        <div>
+          <div style={{ fontSize: '11px', fontWeight: 600, color: 'var(--text-muted)', textTransform: 'uppercase', marginBottom: '6px' }}>
+            Job Category
+          </div>
+          <div className="filter-tags-row">
+            {CATEGORY_OPTIONS.map(cat => {
+              const active = selectedCategories.includes(cat.id)
+              return (
+                <button
+                  key={cat.id}
+                  className={`filter-pill-btn ${active ? 'active' : ''}`}
+                  onClick={() => toggleCategory(cat.id)}
+                >
+                  {cat.label}
+                </button>
+              )
+            })}
+          </div>
+        </div>
+
+        {/* Experience Level Row */}
+        <div>
+          <div style={{ fontSize: '11px', fontWeight: 600, color: 'var(--text-muted)', textTransform: 'uppercase', marginBottom: '6px' }}>
+            Experience & Batch Requirements
+          </div>
+          <div className="filter-tags-row">
+            {EXPERIENCE_OPTIONS.map(exp => {
+              const active = selectedExperience.includes(exp.id)
+              const isUnspecified = exp.id === 'experience_not_specified'
+              return (
+                <button
+                  key={exp.id}
+                  className={`filter-pill-btn ${active ? 'active' : ''}`}
+                  style={isUnspecified ? { borderColor: active ? '#f59e0b' : 'rgba(245, 158, 11, 0.4)', color: active ? '#f59e0b' : undefined } : undefined}
+                  onClick={() => toggleExperience(exp.id)}
+                >
+                  {exp.label}
+                </button>
+              )
+            })}
+          </div>
+        </div>
+
+        {/* Remote & Location Shortcuts Row */}
+        <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '12px', borderTop: '1px solid var(--border-subtle)', paddingTop: '10px' }}>
+          <div className="filter-tags-row">
+            {REMOTE_OPTIONS.map(rem => {
+              const active = selectedRemote.includes(rem.id)
+              return (
+                <button
+                  key={rem.id}
+                  className={`filter-pill-btn ${active ? 'active' : ''}`}
+                  onClick={() => toggleRemote(rem.id)}
+                >
+                  {rem.label}
+                </button>
+              )
+            })}
+
+            <button
+              className={`filter-pill-btn ${only2026OrFresher ? 'active' : ''}`}
+              onClick={() => setOnly2026OrFresher(!only2026OrFresher)}
+              title="Shortcut to show only 2026 Graduate or Fresher eligible listings"
+            >
+              🎓 2026 / Fresher Only
+            </button>
+
+            <button
+              className={`filter-pill-btn ${onlyIndiaEligible ? 'active' : ''}`}
+              onClick={() => setOnlyIndiaEligible(!onlyIndiaEligible)}
+              title="Filter to roles legal and available to candidates based in India"
+            >
+              🇮🇳 India Eligible
+            </button>
+          </div>
+
+          <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+            <span style={{ fontSize: '12px', color: 'var(--text-muted)' }}>Sort by:</span>
+            <select
+              className="filter-select"
+              value={sortBy}
+              onChange={e => setSortBy(e.target.value as 'newest' | 'employer')}
+            >
+              <option value="newest">Newly Discovered</option>
+              <option value="employer">Employer Name</option>
+            </select>
+
+            {hasActiveFilters && (
+              <button
+                className="btn-ghost"
+                onClick={resetAllFilters}
+                style={{ color: 'var(--accent-rose)' }}
+                title="Clear all active filters"
+              >
+                <RotateCcw size={13} />
+                <span>Reset Filters</span>
+              </button>
+            )}
+          </div>
+        </div>
+      </div>
+
+      {/* Result Count and Active Indicators */}
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+        <div style={{ fontSize: '13px', color: 'var(--text-secondary)' }}>
+          Showing <strong>{filteredJobs.length}</strong> matching software engineering opportunities
+        </div>
+        {hasActiveFilters && (
+          <div style={{ fontSize: '12px', color: 'var(--accent-cyan)' }}>
+            Filtered Results
+          </div>
+        )}
+      </div>
+
+      {/* Jobs Grid or Empty State */}
+      {filteredJobs.length === 0 ? (
+        <div
+          style={{
+            padding: '48px 24px',
+            textAlign: 'center',
+            background: 'var(--bg-surface)',
+            borderRadius: 'var(--radius-lg)',
+            border: '1px solid var(--border-subtle)',
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            gap: '12px',
+          }}
+        >
+          <SlidersHorizontal size={36} color="var(--text-muted)" />
+          <h3 style={{ fontSize: '16px', fontWeight: 600, color: 'var(--text-primary)' }}>
+            No opportunities match your selected criteria
+          </h3>
+          <p style={{ fontSize: '13px', color: 'var(--text-secondary)', maxWidth: '440px' }}>
+            Try broadening your search query, selecting additional categories, or clearing remote and experience filters.
+          </p>
+          <button className="btn-secondary" onClick={resetAllFilters} style={{ marginTop: '8px' }}>
+            <RotateCcw size={14} />
+            <span>Clear All Active Filters</span>
+          </button>
+        </div>
+      ) : (
+        <div className="job-cards-grid">
+          {filteredJobs.map(job => (
+            <JobCard
+              key={job.id}
+              job={job}
+              isSaved={savedJobIds.includes(job.id)}
+              onToggleSave={onToggleSave}
+              onSelectJob={setActiveJobForDrawer}
+            />
+          ))}
+        </div>
+      )}
+
+      {/* Drawer */}
+      <JobDetailDrawer
+        job={activeJobForDrawer}
+        isOpen={activeJobForDrawer !== null}
+        isSaved={activeJobForDrawer ? savedJobIds.includes(activeJobForDrawer.id) : false}
+        onClose={() => setActiveJobForDrawer(null)}
+        onToggleSave={onToggleSave}
+        onTrackApplication={jobId => {
+          onTrackApplication(jobId)
+          setActiveJobForDrawer(null)
+        }}
+      />
+    </div>
+  )
+}
