@@ -240,6 +240,18 @@ export const JobCard: React.FC<JobCardProps> = ({
             Internship
           </span>
         )}
+
+        {(job.category === 'java_backend' || job.tags.includes('Java / Spring') || /(?:java|spring\s*boot)/i.test(job.title)) && (
+          <span className="job-pill" style={{ color: '#fb923c', borderColor: 'rgba(251, 146, 60, 0.4)', background: 'rgba(251, 146, 60, 0.1)' }}>
+            ☕ Java / Spring
+          </span>
+        )}
+
+        {(job.allowedCountries.includes('India') || job.location.toLowerCase().includes('india') || job.location.toLowerCase().includes('bangalore') || job.location.toLowerCase().includes('bengaluru') || job.location.toLowerCase().includes('hyderabad') || job.location.toLowerCase().includes('pune')) && (
+          <span className="job-pill" style={{ color: '#34d399', borderColor: 'rgba(52, 211, 153, 0.35)', background: 'rgba(52, 211, 153, 0.08)' }}>
+            🇮🇳 India Eligible
+          </span>
+        )}
       </div>
 
       {/* Description Excerpt */}

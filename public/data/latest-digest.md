@@ -1,5 +1,5 @@
 # JobRadar Daily Opportunity Digest
-**Scan ID:** `scan-2026-10-18T16-23-27-990Z` | **Generated At:** 2026-10-18T16:23:28.089Z | **Status:** SUCCESS
+**Scan ID:** `scan-2026-10-18T16-47-37-814Z` | **Generated At:** 2026-10-18T16:47:37.919Z | **Status:** SUCCESS
 
 ## Executive Summary
 | Metric | Count |
@@ -20,23 +20,23 @@
 | Meesho (LEVER) | `success` | 59 | 59 | +0 | 0 | All listings verified |
 | CRED (LEVER) | `success` | 7 | 7 | +0 | 0 | All listings verified |
 | Groww (GREENHOUSE) | `success` | 10 | 10 | +0 | 0 | All listings verified |
-| Atlan (ASHBY) | `success` | 7 | 7 | +0 | 4 | All listings verified |
+| Atlan (ASHBY) | `success` | 7 | 7 | +0 | 0 | All listings verified |
 | Rubrik (GREENHOUSE) | `success` | 143 | 143 | +0 | 0 | All listings verified |
 | Canonical (GREENHOUSE) | `success` | 309 | 309 | +0 | 0 | All listings verified |
 | GitLab (GREENHOUSE) | `success` | 232 | 232 | +0 | 0 | All listings verified |
-| OpenAI (ASHBY) | `success` | 813 | 813 | +0 | 257 | All listings verified |
+| OpenAI (ASHBY) | `success` | 813 | 813 | +0 | 0 | All listings verified |
 | Anthropic (GREENHOUSE) | `success` | 656 | 656 | +0 | 0 | All listings verified |
-| Perplexity AI (ASHBY) | `success` | 133 | 133 | +0 | 63 | All listings verified |
-| Cursor (Anysphere) (ASHBY) | `success` | 133 | 133 | +0 | 66 | All listings verified |
-| Cohere (ASHBY) | `success` | 118 | 118 | +0 | 49 | All listings verified |
-| LangChain (ASHBY) | `success` | 102 | 102 | +0 | 42 | All listings verified |
-| Linear (ASHBY) | `success` | 29 | 29 | +0 | 11 | All listings verified |
-| Supabase (ASHBY) | `success` | 54 | 54 | +0 | 9 | All listings verified |
-| Sentry (ASHBY) | `success` | 46 | 46 | +0 | 8 | All listings verified |
-| Modal Labs (ASHBY) | `success` | 43 | 43 | +0 | 15 | All listings verified |
-| Replit (ASHBY) | `success` | 65 | 65 | +0 | 21 | All listings verified |
-| Resend (ASHBY) | `success` | 14 | 14 | +0 | 1 | All listings verified |
-| Browserbase (ASHBY) | `success` | 9 | 9 | +0 | 4 | All listings verified |
+| Perplexity AI (ASHBY) | `success` | 133 | 133 | +0 | 0 | All listings verified |
+| Cursor (Anysphere) (ASHBY) | `success` | 133 | 133 | +0 | 0 | All listings verified |
+| Cohere (ASHBY) | `success` | 118 | 118 | +0 | 0 | All listings verified |
+| LangChain (ASHBY) | `success` | 102 | 102 | +0 | 0 | All listings verified |
+| Linear (ASHBY) | `success` | 29 | 29 | +0 | 0 | All listings verified |
+| Supabase (ASHBY) | `success` | 54 | 54 | +0 | 0 | All listings verified |
+| Sentry (ASHBY) | `success` | 46 | 46 | +0 | 0 | All listings verified |
+| Modal Labs (ASHBY) | `success` | 43 | 43 | +0 | 0 | All listings verified |
+| Replit (ASHBY) | `success` | 65 | 65 | +0 | 0 | All listings verified |
+| Resend (ASHBY) | `success` | 14 | 14 | +0 | 0 | All listings verified |
+| Browserbase (ASHBY) | `success` | 9 | 9 | +0 | 0 | All listings verified |
 | Stripe (GREENHOUSE) | `success` | 731 | 731 | +0 | 0 | All listings verified |
 | Cloudflare (GREENHOUSE) | `success` | 434 | 434 | +0 | 0 | All listings verified |
 | Databricks (GREENHOUSE) | `success` | 898 | 898 | +0 | 0 | All listings verified |
@@ -49,7 +49,7 @@
 | Coinbase (GREENHOUSE) | `success` | 226 | 226 | +0 | 0 | All listings verified |
 | Samsara (GREENHOUSE) | `success` | 263 | 263 | +0 | 0 | All listings verified |
 | Airbnb (GREENHOUSE) | `success` | 174 | 174 | +0 | 0 | All listings verified |
-| Ramp (ASHBY) | `success` | 167 | 167 | +0 | 107 | All listings verified |
+| Ramp (ASHBY) | `success` | 167 | 167 | +0 | 0 | All listings verified |
 | Brex (GREENHOUSE) | `success` | 260 | 260 | +0 | 0 | All listings verified |
 | Figma (GREENHOUSE) | `success` | 139 | 139 | +0 | 0 | All listings verified |
 | Reddit (GREENHOUSE) | `success` | 146 | 146 | +0 | 0 | All listings verified |
@@ -58,7 +58,7 @@
 | Twilio (GREENHOUSE) | `success` | 133 | 133 | +0 | 0 | All listings verified |
 | Instacart (GREENHOUSE) | `success` | 126 | 126 | +0 | 0 | All listings verified |
 | Gusto (GREENHOUSE) | `success` | 103 | 103 | +0 | 0 | All listings verified |
-| Vanta (ASHBY) | `success` | 85 | 85 | +0 | 33 | All listings verified |
+| Vanta (ASHBY) | `success` | 85 | 85 | +0 | 0 | All listings verified |
 | Duolingo (GREENHOUSE) | `success` | 63 | 63 | +0 | 0 | All listings verified |
 | Coursera (GREENHOUSE) | `success` | 20 | 20 | +0 | 0 | All listings verified |
 | Dropbox (GREENHOUSE) | `success` | 18 | 18 | +0 | 0 | All listings verified |

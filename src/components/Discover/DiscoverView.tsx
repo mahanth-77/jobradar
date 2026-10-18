@@ -27,6 +27,7 @@ interface DiscoverViewProps {
 const CATEGORY_OPTIONS: { id: JobCategory; label: string }[] = [
   { id: 'software_engineer', label: 'Software / SDE' },
   { id: 'java_backend', label: 'Java Backend' },
+  { id: 'backend_developer', label: 'Backend Developer' },
   { id: 'fullstack_developer', label: 'Full-Stack' },
   { id: 'frontend_developer', label: 'Frontend' },
   { id: 'devops_platform', label: 'DevOps / Cloud' },
@@ -126,7 +127,8 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
           job.title.toLowerCase().includes(q) ||
           job.employer.toLowerCase().includes(q) ||
           job.location.toLowerCase().includes(q) ||
-          job.tags.some(t => t.toLowerCase().includes(q))
+          job.tags.some(t => t.toLowerCase().includes(q)) ||
+          (job.description && job.description.toLowerCase().includes(q))
         if (!matches) return false
       }
 
@@ -169,6 +171,7 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
         const isEntry =
           job.experienceLevel === '2026_graduate' ||
           job.experienceLevel === 'fresher_0_yoe' ||
+          job.experienceLevel === '0_to_1_yoe' ||
           job.eligibility.accepts2026Grads ||
           job.eligibility.acceptsFreshers
         if (!isEntry) return false
@@ -248,7 +251,55 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
           )}
         </div>
 
-        {/* Categories Row */}
+        {/* CSE Candidate Quick Match Filters */}
+        <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '8px', padding: '10px 14px', background: 'rgba(56, 189, 248, 0.05)', border: '1px solid rgba(56, 189, 248, 0.15)', borderRadius: '8px' }}>
+          <span style={{ fontSize: '11px', fontWeight: 700, color: 'var(--accent-cyan)', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+            Quick Match:
+          </span>
+          <button
+            type="button"
+            className={`filter-pill-btn ${(selectedCategories.includes('java_backend') || searchQuery.toLowerCase() === 'java') ? 'active' : ''}`}
+            onClick={() => {
+              if (selectedCategories.includes('java_backend') || searchQuery.toLowerCase() === 'java') {
+                setSelectedCategories(prev => prev.filter(c => c !== 'java_backend'))
+                if (searchQuery.toLowerCase() === 'java') setSearchQuery('')
+              } else {
+                setSelectedCategories(prev => [...prev.filter(c => c !== 'java_backend'), 'java_backend'])
+                setSearchQuery('java')
+              }
+            }}
+          >
+            ☕ Java & Spring Boot
+          </button>
+          <button
+            type="button"
+            className={`filter-pill-btn ${selectedCategories.includes('backend_developer') ? 'active' : ''}`}
+            onClick={() => toggleCategory('backend_developer')}
+          >
+            ⚙ Backend Developer
+          </button>
+          <button
+            type="button"
+            className={`filter-pill-btn ${onlyIndiaEligible ? 'active' : ''}`}
+            onClick={() => setOnlyIndiaEligible(!onlyIndiaEligible)}
+          >
+            🇮🇳 India & Worldwide Remote
+          </button>
+          <button
+            type="button"
+            className={`filter-pill-btn ${only2026OrFresher ? 'active' : ''}`}
+            onClick={() => setOnly2026OrFresher(!only2026OrFresher)}
+          >
+            🎓 2026 Batch & Freshers
+          </button>
+          <button
+            type="button"
+            className={`filter-pill-btn ${selectedCategories.includes('internship_graduate_program') ? 'active' : ''}`}
+            onClick={() => toggleCategory('internship_graduate_program')}
+          >
+            💼 Internships
+          </button>
+        </div>
         <div>
           <div style={{ fontSize: '11px', fontWeight: 600, color: 'var(--text-muted)', textTransform: 'uppercase', marginBottom: '6px' }}>
             Job Category

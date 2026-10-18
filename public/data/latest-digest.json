@@ -1,8 +1,8 @@
 {
-  "scanId": "scan-2026-10-18T16-23-27-990Z",
-  "generatedAt": "2026-10-18T16:23:28.089Z",
-  "scanPeriodStart": "2026-10-18T16:23:28.089Z",
-  "scanPeriodEnd": "2026-10-18T16:23:28.089Z",
+  "scanId": "scan-2026-10-18T16-47-37-814Z",
+  "generatedAt": "2026-10-18T16:47:37.919Z",
+  "scanPeriodStart": "2026-10-18T16:47:37.919Z",
+  "scanPeriodEnd": "2026-10-18T16:47:37.919Z",
   "overallOutcome": "success",
   "sourcesAudited": [
     {
@@ -57,7 +57,7 @@
       "validJobsIngested": 7,
       "newJobsAdded": 0,
       "existingJobsUpdated": 0,
-      "jobsMarkedClosed": 4,
+      "jobsMarkedClosed": 0,
       "errors": []
     },
     {
@@ -101,7 +101,7 @@
       "validJobsIngested": 813,
       "newJobsAdded": 0,
       "existingJobsUpdated": 0,
-      "jobsMarkedClosed": 257,
+      "jobsMarkedClosed": 0,
       "errors": []
     },
     {
@@ -123,7 +123,7 @@
       "validJobsIngested": 133,
       "newJobsAdded": 0,
       "existingJobsUpdated": 0,
-      "jobsMarkedClosed": 63,
+      "jobsMarkedClosed": 0,
       "errors": []
     },
     {
@@ -134,7 +134,7 @@
       "validJobsIngested": 133,
       "newJobsAdded": 0,
       "existingJobsUpdated": 0,
-      "jobsMarkedClosed": 66,
+      "jobsMarkedClosed": 0,
       "errors": []
     },
     {
@@ -145,7 +145,7 @@
       "validJobsIngested": 118,
       "newJobsAdded": 0,
       "existingJobsUpdated": 0,
-      "jobsMarkedClosed": 49,
+      "jobsMarkedClosed": 0,
       "errors": []
     },
     {
@@ -156,7 +156,7 @@
       "validJobsIngested": 102,
       "newJobsAdded": 0,
       "existingJobsUpdated": 0,
-      "jobsMarkedClosed": 42,
+      "jobsMarkedClosed": 0,
       "errors": []
     },
     {
@@ -167,7 +167,7 @@
       "validJobsIngested": 29,
       "newJobsAdded": 0,
       "existingJobsUpdated": 0,
-      "jobsMarkedClosed": 11,
+      "jobsMarkedClosed": 0,
       "errors": []
     },
     {
@@ -178,7 +178,7 @@
       "validJobsIngested": 54,
       "newJobsAdded": 0,
       "existingJobsUpdated": 0,
-      "jobsMarkedClosed": 9,
+      "jobsMarkedClosed": 0,
       "errors": []
     },
     {
@@ -189,7 +189,7 @@
       "validJobsIngested": 46,
       "newJobsAdded": 0,
       "existingJobsUpdated": 0,
-      "jobsMarkedClosed": 8,
+      "jobsMarkedClosed": 0,
       "errors": []
     },
     {
@@ -200,7 +200,7 @@
       "validJobsIngested": 43,
       "newJobsAdded": 0,
       "existingJobsUpdated": 0,
-      "jobsMarkedClosed": 15,
+      "jobsMarkedClosed": 0,
       "errors": []
     },
     {
@@ -211,7 +211,7 @@
       "validJobsIngested": 65,
       "newJobsAdded": 0,
       "existingJobsUpdated": 0,
-      "jobsMarkedClosed": 21,
+      "jobsMarkedClosed": 0,
       "errors": []
     },
     {
@@ -222,7 +222,7 @@
       "validJobsIngested": 14,
       "newJobsAdded": 0,
       "existingJobsUpdated": 0,
-      "jobsMarkedClosed": 1,
+      "jobsMarkedClosed": 0,
       "errors": []
     },
     {
@@ -233,7 +233,7 @@
       "validJobsIngested": 9,
       "newJobsAdded": 0,
       "existingJobsUpdated": 0,
-      "jobsMarkedClosed": 4,
+      "jobsMarkedClosed": 0,
       "errors": []
     },
     {
@@ -376,7 +376,7 @@
       "validJobsIngested": 167,
       "newJobsAdded": 0,
       "existingJobsUpdated": 0,
-      "jobsMarkedClosed": 107,
+      "jobsMarkedClosed": 0,
       "errors": []
     },
     {
@@ -475,7 +475,7 @@
       "validJobsIngested": 85,
       "newJobsAdded": 0,
       "existingJobsUpdated": 0,
-      "jobsMarkedClosed": 33,
+      "jobsMarkedClosed": 0,
       "errors": []
     },
     {

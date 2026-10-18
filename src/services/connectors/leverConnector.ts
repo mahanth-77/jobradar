@@ -58,7 +58,22 @@ export function parseLeverWorkplaceAndLocations(
   const locLower = (locationString + ' ' + (country || '')).toLowerCase()
 
   const allowedCountries: string[] = []
-  if (locLower.includes('india')) allowedCountries.push('India')
+  const indiaCities = [
+    'india',
+    'bengaluru',
+    'bangalore',
+    'delhi',
+    'hyderabad',
+    'pune',
+    'mumbai',
+    'gurgaon',
+    'gurugram',
+    'noida',
+    'chennai',
+    'karnataka',
+    'kolkata',
+  ]
+  if (indiaCities.some(city => locLower.includes(city))) allowedCountries.push('India')
   if (locLower.includes('united states') || locLower.includes('usa') || locLower.includes('ny') || locLower.includes('san francisco')) allowedCountries.push('United States')
   if (locLower.includes('united kingdom') || locLower.includes('london')) allowedCountries.push('United Kingdom')
   if (locLower.includes('sweden') || locLower.includes('stockholm')) allowedCountries.push('Sweden')
@@ -72,10 +87,10 @@ export function parseLeverWorkplaceAndLocations(
         workArrangement: 'remote',
         remoteEligibility: 'open_worldwide',
         locationString: locationString.includes('Remote') ? locationString : `Remote (${locationString})`,
-        allowedCountries: allowedCountries.length > 0 ? allowedCountries : ['Worldwide'],
+        allowedCountries: allowedCountries.length > 0 ? allowedCountries : ['Worldwide', 'India'],
       }
     }
-    if (locLower.includes('india')) {
+    if (allowedCountries.includes('India')) {
       return {
         workArrangement: 'remote',
         remoteEligibility: 'india_only',
@@ -287,8 +302,15 @@ export class LeverJobBoardConnector implements IJobSourceConnector {
             this.employerName,
             raw.categories?.team || 'Tech',
             workplaceInfo.workArrangement,
-            workplaceInfo.remoteEligibility === 'open_worldwide' ? 'Remote Worldwide' : workplaceInfo.locationString,
+            workplaceInfo.remoteEligibility === 'open_worldwide'
+              ? 'Remote Worldwide'
+              : workplaceInfo.allowedCountries.includes('India')
+                ? 'India'
+                : workplaceInfo.locationString,
             expInfo.label,
+            /(?:java|spring\s*boot|spring\s*framework)/i.test(`${raw.text} ${plainDesc}`)
+              ? 'Java / Spring'
+              : '',
           ].filter(Boolean),
           rawMetadata: {
             internal_job_id: raw.id,

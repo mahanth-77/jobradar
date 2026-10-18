@@ -204,7 +204,8 @@ export class LocalJobRepository implements IJobRepository {
           j.title.toLowerCase().includes(q) ||
           j.employer.toLowerCase().includes(q) ||
           j.tags.some(t => t.toLowerCase().includes(q)) ||
-          j.location.toLowerCase().includes(q)
+          j.location.toLowerCase().includes(q) ||
+          (j.description && j.description.toLowerCase().includes(q))
       )
     }
 
@@ -246,6 +247,7 @@ export class LocalJobRepository implements IJobRepository {
         j =>
           j.experienceLevel === '2026_graduate' ||
           j.experienceLevel === 'fresher_0_yoe' ||
+          j.experienceLevel === '0_to_1_yoe' ||
           j.eligibility.accepts2026Grads ||
           j.eligibility.acceptsFreshers
       )

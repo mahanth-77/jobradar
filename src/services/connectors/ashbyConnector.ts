@@ -78,7 +78,21 @@ export function parseAshbyWorkplaceAndLocations(
   const locLower = locationString.toLowerCase()
 
   const allowedCountries: string[] = []
-  const indiaKeywords = ['india', 'bengaluru', 'bangalore', 'delhi', 'hyderabad', 'pune', 'mumbai', 'gurgaon', 'gurugram', 'noida']
+  const indiaKeywords = [
+    'india',
+    'bengaluru',
+    'bangalore',
+    'delhi',
+    'hyderabad',
+    'pune',
+    'mumbai',
+    'gurgaon',
+    'gurugram',
+    'noida',
+    'chennai',
+    'karnataka',
+    'kolkata',
+  ]
   if (indiaKeywords.some(k => locLower.includes(k))) {
     allowedCountries.push('India')
   }
@@ -285,6 +299,7 @@ export class AshbyJobBoardConnector implements IJobSourceConnector {
         if (allowedCountries.includes('India')) tags.push('India Eligible')
         if (experienceCriteria.accepts2026) tags.push('2026 Batch Eligible')
         if (experienceCriteria.acceptsFreshers) tags.push('Fresher Eligible')
+        if (/(?:java|spring\s*boot|spring\s*framework)/i.test(`${item.title} ${description}`)) tags.push('Java / Spring')
 
         const uniqueJobId = `job-ashby-${this.boardToken}-${item.id}`
 

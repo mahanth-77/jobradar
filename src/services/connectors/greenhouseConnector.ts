@@ -58,7 +58,10 @@ export function classifyRoleCategory(title: string, departmentName?: string): Jo
   if (t.includes('intern') || t.includes('graduate') || t.includes('apprentice') || t.includes('student')) {
     return 'internship_graduate_program'
   }
-  if (t.includes('java') && (t.includes('backend') || t.includes('developer') || t.includes('engineer'))) {
+  if ((t.includes('java') || t.includes('spring')) && (t.includes('backend') || t.includes('developer') || t.includes('engineer') || t.includes('programmer'))) {
+    return 'java_backend'
+  }
+  if (t.includes('java developer') || t.includes('java engineer') || t.includes('spring boot')) {
     return 'java_backend'
   }
   if (t.includes('backend') || t.includes('back-end') || t.includes('server') || t.includes('distributed')) {
@@ -108,8 +111,21 @@ export function determineWorkArrangementAndEligibility(locationName?: string): {
   const lower = loc.toLowerCase()
 
   const isHomeBasedOrRemote = lower.includes('home based') || lower.includes('remote')
-  const isWorldwide = lower.includes('worldwide') || lower.includes('global') || lower.includes('all regions')
-  const isIndia = lower.includes('india') || lower.includes('bangalore') || lower.includes('bengaluru') || lower.includes('hyderabad') || lower.includes('pune') || lower.includes('mumbai')
+  const isWorldwide = lower.includes('worldwide') || lower.includes('global') || lower.includes('all regions') || lower.includes('anywhere')
+  const isIndia =
+    lower.includes('india') ||
+    lower.includes('bangalore') ||
+    lower.includes('bengaluru') ||
+    lower.includes('hyderabad') ||
+    lower.includes('pune') ||
+    lower.includes('mumbai') ||
+    lower.includes('delhi') ||
+    lower.includes('gurgaon') ||
+    lower.includes('gurugram') ||
+    lower.includes('noida') ||
+    lower.includes('chennai') ||
+    lower.includes('karnataka') ||
+    lower.includes('kolkata')
 
   if (isWorldwide) {
     return {
@@ -205,10 +221,13 @@ export function extractExperienceCriteria(
     }
   }
 
-  // 2. Explicit Graduate Program (without specific year mentioned)
-  if (titleLower.includes('graduate') || content.includes('graduate software engineer') || content.includes('university graduate')) {
+  // 2. Explicit Graduate / New Grad Program (without specific year mentioned)
+  const newGradMatch =
+    titleLower.match(/(?:new\s*grad|university\s*grad|campus\s*grad|college\s*grad|graduate\s*software|graduate\s*engineer)/i) ||
+    content.match(/(?:new\s*grad|university\s*grad|campus\s*grad|college\s*grad|graduate\s*software\s*engineer|university\s*graduate)/i)
+  if (newGradMatch || titleLower.includes('graduate') || content.includes('graduate software engineer') || content.includes('university graduate')) {
     const quoteMatch = plainTextContent.match(
-      /(?:graduate software engineer|degree in computer science|bachelor['’]s or master['’]s degree)/i
+      /(?:new\s*grad|graduate software engineer|degree in computer science|bachelor['’]s or master['’]s degree)/i
     )
     const quote = quoteMatch
       ? plainTextContent.slice(Math.max(0, (quoteMatch.index || 0) - 20), (quoteMatch.index || 0) + 120).replace(/\s+/g, ' ').trim()
@@ -216,7 +235,7 @@ export function extractExperienceCriteria(
 
     return {
       level: '2026_graduate',
-      label: 'Graduate / Early Career',
+      label: 'Graduate / New Grad',
       isUnspecified: false,
       summary: 'Targets university graduates and entry-level degree holders.',
       sourceQuote: quote,
@@ -227,7 +246,7 @@ export function extractExperienceCriteria(
   }
 
   // 3. Internship programs
-  if (titleLower.includes('intern') || content.includes('internship program')) {
+  if (titleLower.includes('intern') || content.includes('internship program') || titleLower.includes('co-op')) {
     return {
       level: '2026_graduate',
       label: 'Internship (Student)',
@@ -237,6 +256,23 @@ export function extractExperienceCriteria(
       accepts2026: true,
       acceptsFreshers: true,
       maxExperienceYears: 0,
+    }
+  }
+
+  // 3b. Junior / Entry-Level / Associate Engineering roles
+  const juniorMatch =
+    titleLower.match(/(?:junior|entry[\s-]level|associate\s+(?:software|developer|engineer|systems|qa|devops|data|platform|cloud|sre|technical\s+services))/i) ||
+    content.match(/(?:entry[\s-]level\s+(?:software|developer|engineer)|junior\s+(?:software|developer|engineer))/i)
+  if (juniorMatch) {
+    return {
+      level: '0_to_1_yoe',
+      label: 'Entry-Level / Junior',
+      isUnspecified: false,
+      summary: 'Targets entry-level, junior, and associate engineers (0–1 YOE / Freshers).',
+      sourceQuote: `Explicit entry-level title/posting: "${title}".`,
+      accepts2026: true,
+      acceptsFreshers: true,
+      maxExperienceYears: 1,
     }
   }
 
@@ -500,9 +536,16 @@ export class GreenhouseJobBoardConnector implements IJobSourceConnector {
           lastVerificationResult: `Confirmed active exact posting on official Greenhouse API (Job ID: ${raw.id}).`,
           tags: [
             this.sourceInfo.name.split(' ')[0],
-            locInfo.remoteEligibility === 'open_worldwide' ? 'Remote Worldwide' : 'Remote India',
+            locInfo.remoteEligibility === 'open_worldwide'
+              ? 'Remote Worldwide'
+              : locInfo.allowedCountries.includes('India')
+                ? 'India'
+                : '',
             expInfo.label,
             category.replace(/_/g, ' '),
+            /(?:java|spring\s*boot|spring\s*framework)/i.test(`${raw.title} ${plainDescription}`)
+              ? 'Java / Spring'
+              : '',
           ].filter(Boolean),
           rawMetadata: {
             internal_job_id: raw.id,
