@@ -1201,17 +1201,18 @@
     "careersUrl": "https://www.bosch.in/careers/",
     "companyVerificationStatus": "Company verified",
     "careersVerificationStatus": "Careers page verified",
-    "scanningStatus": "Manual careers link only",
-    "verificationEvidence": "Publicly listed engineering and technology enterprise (NSE/BSE: BOSCHLTD / Robert Bosch GmbH).",
+    "scanningStatus": "Automated scanning enabled",
+    "verificationEvidence": "Verified active SmartRecruiters board (boschgroup) covering Bosch Global Software Technologies (BGSW) in Bengaluru, Coimbatore, Pune, and global software engineering hubs.",
     "atsProvider": "smartrecruiters",
-    "integrationStatus": "CAREERS_LINK_ONLY",
+    "integrationStatus": "LIVE_API",
     "lastSuccessfulScan": null,
-    "lastSuccessfulVerification": "2026-10-19T07:32:00.000Z",
+    "lastSuccessfulVerification": "2026-10-19T14:16:26.953Z",
     "rawPostings": 0,
     "relevantSWEPostings": 0,
     "strictlyEligiblePostings": 0,
     "lastScanError": null,
-    "missingReason": "SmartRecruiters / Bosch corporate careers portal."
+    "missingReason": null,
+    "boardIdentifier": "boschgroup"
   },
   {
     "id": "comp-philips",

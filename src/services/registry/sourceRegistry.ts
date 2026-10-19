@@ -1223,6 +1223,21 @@ export const EMPLOYER_SOURCE_REGISTRY: EmployerSourceDefinition[] = [
     notes: 'Global technology services provider with engineering, DevOps, and cloud delivery operations.',
     tier: 2,
   },
+  {
+    id: 'src-sr-bosch',
+    companyName: 'Bosch',
+    platform: 'smartrecruiters',
+    boardToken: 'boschgroup',
+    careersUrl: 'https://careers.smartrecruiters.com/BoschGroup',
+    headquarters: 'Gerlingen, Germany / Bengaluru, India',
+    country: 'India',
+    category: 'global_enterprise',
+    hiringInIndia: true,
+    remoteFriendly: false,
+    verifiedWorking: true,
+    notes: 'Bosch Global Software Technologies (BGSW) software engineering, Java/Spring, and IoT development hubs across Bengaluru, Coimbatore, and Pune.',
+    tier: 1,
+  },
 ]
 
 /**
@@ -1260,6 +1275,7 @@ export function convertDefToJobSource(def: EmployerSourceDefinition): JobSource 
     notes: def.notes,
     isPermitted: true,
     requiresAuth: false,
+    hiringInIndia: def.hiringInIndia,
   }
 }
 

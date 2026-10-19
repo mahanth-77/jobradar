@@ -110,8 +110,8 @@ describe('Company Directory Comprehensive Audit & Verification', () => {
     }
 
     expect(companyVerifiedCount).toBe(452); // All confirmed real organizations
-    expect(automatedScanCount).toBe(33);   // Expanded to 33 companies with operational API connectors
-    expect(manualLinkOnlyCount).toBe(419);  // Companies displayed with direct verified careers link
+    expect(automatedScanCount).toBe(34);   // Expanded to 34 companies with operational API connectors (including Bosch)
+    expect(manualLinkOnlyCount).toBe(418);  // Companies displayed with direct verified careers link
   });
 
   it('marks unverified careers pages transparently', () => {

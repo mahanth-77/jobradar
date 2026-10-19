@@ -1,1021 +1,625 @@
 # JobRadar Daily Opportunity Digest
-**Scan ID:** `scan-2026-10-19T12-17-24-150Z` | **Generated At:** 2026-10-19T12:17:24.151Z | **Status:** SUCCESS
+**Scan ID:** `scan-2026-10-19T14-23-36-524Z` | **Generated At:** 2026-10-19T14:23:36.524Z | **Status:** SUCCESS
 
 ## Executive Summary
 | Metric | Count |
 | :--- | :--- |
-| Total Active Verified Jobs | **3831** |
-| Newly Discovered Listings | **+332** |
+| Total Active Verified Jobs | **4031** |
+| Newly Discovered Listings | **+200** |
 | Materially Changed Listings | **0** |
 | Confirmed Closed Requisitions | **2663** |
-| Explicitly Eligible 2026 / Freshers | **247** |
-| India-Eligible Remote / Onsite Roles | **438** |
-| Unspecified Experience Roles | **1108** |
+| Explicitly Eligible 2026 / Freshers | **273** |
+| India-Eligible Remote / Onsite Roles | **480** |
+| Unspecified Experience Roles | **1124** |
 | Source Sync Failures | **0** |
 
 ## Source Audit & Pipeline Health
 | Source | Status | Fetched | Ingested | New | Closed | Notes |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 
-## Newly Discovered Opportunities (332)
-- **[Technical Program Manager, Forward Deployed Engineering- Applied AI](https://jobs.smartrecruiters.com/ServiceNow/744000156297977-technical-program-manager-forward-deployed-engineering-applied-ai?oga=true)** — ServiceNow
-  - **Location:** Dublin, IE (on_site, not_remote)
-  - **Experience:** 10+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Senior Staff Machine Learning Engineer](https://jobs.smartrecruiters.com/ServiceNow/744000156267489-senior-staff-machine-learning-engineer?oga=true)** — ServiceNow
-  - **Location:** Hyderabad, India (on_site, not_remote)
-  - **Experience:** 14+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Senior Staff Platform Engineer - Kubernetes - Federal](https://jobs.smartrecruiters.com/ServiceNow/744000156132859-senior-staff-platform-engineer-kubernetes-federal?oga=true)** — ServiceNow
+## Newly Discovered Opportunities (200)
+- **[Staff Machine Learning Engineer](https://jobs.smartrecruiters.com/ServiceNow/744000149124469-staff-machine-learning-engineer?oga=true)** — ServiceNow
   - **Location:** Santa Clara, CALIFORNIA, United States (on_site, not_remote)
-  - **Experience:** 12+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Senior Staff Platform Engineer - Kubernetes - Federal](https://jobs.smartrecruiters.com/ServiceNow/744000156132709-senior-staff-platform-engineer-kubernetes-federal?oga=true)** — ServiceNow
-  - **Location:** San Diego, CALIFORNIA, United States (on_site, not_remote)
-  - **Experience:** 12+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Principal Software Engineer - Veza](https://jobs.smartrecruiters.com/ServiceNow/744000156093019-principal-software-engineer-veza?oga=true)** — ServiceNow
-  - **Location:** San Diego, CALIFORNIA, United States (on_site, not_remote)
+  - **Experience:** 6+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Senior Staff Machine Learning Engineer](https://jobs.smartrecruiters.com/ServiceNow/744000149124234-senior-staff-machine-learning-engineer?oga=true)** — ServiceNow
+  - **Location:** Santa Clara, CALIFORNIA, United States (on_site, not_remote)
+  - **Experience:** 10+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Senior Staff Machine Learning Engineer](https://jobs.smartrecruiters.com/ServiceNow/744000149124269-senior-staff-machine-learning-engineer?oga=true)** — ServiceNow
+  - **Location:** New York, NEW YORK, United States (on_site, not_remote)
+  - **Experience:** 10+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Principal Machine Learning Engineer](https://jobs.smartrecruiters.com/ServiceNow/744000149124199-principal-machine-learning-engineer?oga=true)** — ServiceNow
+  - **Location:** Santa Clara, CALIFORNIA, United States (on_site, not_remote)
   - **Experience:** 15+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Sr Software Engineer - Veza](https://jobs.smartrecruiters.com/ServiceNow/744000156092899-sr-software-engineer-veza?oga=true)** — ServiceNow
-  - **Location:** Remote (Radomlje, SLOVENIA, SI) (remote, restricted_regions)
-  - **Experience:** 5+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Sr Software Engineering Manager - Veza](https://jobs.smartrecruiters.com/ServiceNow/744000156092859-sr-software-engineering-manager-veza?oga=true)** — ServiceNow
-  - **Location:** Santa Clara, CALIFORNIA, United States (on_site, not_remote)
-  - **Experience:** 10+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[ Staff Data Platform Software Engineer - veza](https://jobs.smartrecruiters.com/ServiceNow/744000156092779--staff-data-platform-software-engineer-veza?oga=true)** — ServiceNow
-  - **Location:** Santa Clara, CALIFORNIA, United States (on_site, not_remote)
-  - **Experience:** 10+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Sr Software Engineer - Veza](https://jobs.smartrecruiters.com/ServiceNow/744000156092609-sr-software-engineer-veza?oga=true)** — ServiceNow
-  - **Location:** Remote (Radomlje, SLOVENIA, SI) (remote, restricted_regions)
-  - **Experience:** 8+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Staff Software Engineer, Platform Cryptography ](https://jobs.smartrecruiters.com/ServiceNow/744000156084129-staff-software-engineer-platform-cryptography-?oga=true)** — ServiceNow
-  - **Location:** Santa Clara, CALIFORNIA, United States (on_site, not_remote)
-  - **Experience:** 8+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Staff Machine Learning Engineer](https://jobs.smartrecruiters.com/ServiceNow/744000156078199-staff-machine-learning-engineer?oga=true)** — ServiceNow
-  - **Location:** Santa Clara, California, United States (on_site, not_remote)
-  - **Experience:** 7+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Sr. Staff, SRE Platforms ](https://jobs.smartrecruiters.com/ServiceNow/744000156074069-sr-staff-sre-platforms-?oga=true)** — ServiceNow
+- **[Staff Site Reliability Engineer](https://jobs.smartrecruiters.com/ServiceNow/744000148876099-staff-site-reliability-engineer?oga=true)** — ServiceNow
   - **Location:** Dublin, IE (on_site, not_remote)
-  - **Experience:** 12+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Senior Machine Learning Engineer](https://jobs.smartrecruiters.com/ServiceNow/744000156069368-senior-machine-learning-engineer?oga=true)** — ServiceNow
-  - **Location:** Remote (Toronto, Ontario, CA) (remote, restricted_regions)
-  - **Experience:** 5+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Sr Staff Software Engineer- Access Security - Veza](https://jobs.smartrecruiters.com/ServiceNow/744000156067819-sr-staff-software-engineer-access-security-veza?oga=true)** — ServiceNow
-  - **Location:** Remote (Minneapolis, Minnesota, United States) (remote, restricted_regions)
-  - **Experience:** 10+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Senior Reliability Engineer - Veza](https://jobs.smartrecruiters.com/ServiceNow/744000156067114-senior-reliability-engineer-veza?oga=true)** — ServiceNow
-  - **Location:** Remote (Minneapolis, Minnesota, United States) (remote, restricted_regions)
-  - **Experience:** 7+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Senior Manager, Software Engineering Management](https://jobs.smartrecruiters.com/ServiceNow/744000156052424-senior-manager-software-engineering-management?oga=true)** — ServiceNow
-  - **Location:** San Diego, California, United States (on_site, not_remote)
   - **Experience:** 8+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Staff Site Reliability Engineer ](https://jobs.smartrecruiters.com/ServiceNow/744000156040224-staff-site-reliability-engineer-?oga=true)** — ServiceNow
-  - **Location:** Toronto, Ontario, CA (on_site, not_remote)
-  - **Experience:** 5+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Senior Director of Site Reliability Engineering ](https://jobs.smartrecruiters.com/ServiceNow/744000156038494-senior-director-of-site-reliability-engineering-?oga=true)** — ServiceNow
-  - **Location:** Orlando, Florida, United States (on_site, not_remote)
-  - **Experience:** 12+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Staff Machine Learning Engineer](https://jobs.smartrecruiters.com/ServiceNow/744000156018889-staff-machine-learning-engineer?oga=true)** — ServiceNow
-  - **Location:** Santa Clara, California, United States (on_site, not_remote)
-  - **Experience:** Senior / Experienced | **2026 Eligible:** No
-- **[Senior Machine Learning Engineer_Linguistics and Speech](https://jobs.smartrecruiters.com/ServiceNow/744000155875259-senior-machine-learning-engineer-linguistics-and-speech?oga=true)** — ServiceNow
+- **[Senior ML Engineer ](https://jobs.smartrecruiters.com/ServiceNow/744000148669399-senior-ml-engineer-?oga=true)** — ServiceNow
   - **Location:** Santa Clara, CALIFORNIA, United States (on_site, not_remote)
-  - **Experience:** 4+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Staff Machine Learning Engineer](https://jobs.smartrecruiters.com/ServiceNow/744000155865961-staff-machine-learning-engineer?oga=true)** — ServiceNow
-  - **Location:** Santa Clara, California, United States (on_site, not_remote)
-  - **Experience:** Senior / Experienced | **2026 Eligible:** No
-- **[Senior Staff AI-Native DevOps Engineer](https://jobs.smartrecruiters.com/ServiceNow/744000155836759-senior-staff-ai-native-devops-engineer?oga=true)** — ServiceNow
-  - **Location:** Santa Clara, CALIFORNIA, United States (on_site, not_remote)
-  - **Experience:** 8+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Staff AI-Native DevOps Engineer](https://jobs.smartrecruiters.com/ServiceNow/744000155835909-staff-ai-native-devops-engineer?oga=true)** — ServiceNow
-  - **Location:** Santa Clara, CALIFORNIA, United States (on_site, not_remote)
-  - **Experience:** 8+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[ Staff Machine Learning Engineer - VoIP Infrastructure ](https://jobs.smartrecruiters.com/ServiceNow/744000155797685--staff-machine-learning-engineer-voip-infrastructure-?oga=true)** — ServiceNow
-  - **Location:** Remote (Dallas, Texas, United States) (remote, restricted_regions)
-  - **Experience:** 4+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Staff Machine Learning Engineer - VoIP Infrastructure ](https://jobs.smartrecruiters.com/ServiceNow/744000155800559-staff-machine-learning-engineer-voip-infrastructure-?oga=true)** — ServiceNow
-  - **Location:** Seattle, Washington, United States (on_site, not_remote)
-  - **Experience:** 4+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Forward Deployed Solution Engineer – Applied AI FDE](https://jobs.smartrecruiters.com/ServiceNow/744000155800409-forward-deployed-solution-engineer-applied-ai-fde?oga=true)** — ServiceNow
-  - **Location:** Dublin, IE (on_site, not_remote)
-  - **Experience:** 10+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Staff Machine Learning Engineer - VoIP Infrastructure ](https://jobs.smartrecruiters.com/ServiceNow/744000155800119-staff-machine-learning-engineer-voip-infrastructure-?oga=true)** — ServiceNow
-  - **Location:** Remote (Boston, Massachusetts, United States) (remote, restricted_regions)
-  - **Experience:** 4+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Staff Software Engineer](https://jobs.smartrecruiters.com/ServiceNow/744000155745445-staff-software-engineer?oga=true)** — ServiceNow
-  - **Location:** Dublin, IE (on_site, not_remote)
-  - **Experience:** 7+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Staff Software Engineer - Product Security](https://jobs.smartrecruiters.com/ServiceNow/744000155745274-staff-software-engineer-product-security?oga=true)** — ServiceNow
-  - **Location:** Petah Tikva, IL (on_site, not_remote)
-  - **Experience:** 8+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Staff Applied Security Engineer](https://jobs.smartrecruiters.com/ServiceNow/744000155745179-staff-applied-security-engineer?oga=true)** — ServiceNow
-  - **Location:** Santa Clara, CALIFORNIA, United States (on_site, not_remote)
-  - **Experience:** 5+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Staff Software Engineer](https://jobs.smartrecruiters.com/ServiceNow/744000155718559-staff-software-engineer?oga=true)** — ServiceNow
-  - **Location:** Hyderabad, Telangana, India (on_site, not_remote)
-  - **Experience:** 8+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Senior Staff Software Engineer-Voice AI Agent Prompting](https://jobs.smartrecruiters.com/ServiceNow/744000155618869-senior-staff-software-engineer-voice-ai-agent-prompting?oga=true)** — ServiceNow
-  - **Location:** Santa Clara, CALIFORNIA, United States (on_site, not_remote)
-  - **Experience:** 10+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Senior Staff Software Engineer_Voice AI Agent Prompting](https://jobs.smartrecruiters.com/ServiceNow/744000155618709-senior-staff-software-engineer-voice-ai-agent-prompting?oga=true)** — ServiceNow
-  - **Location:** Santa Clara, California, United States (on_site, not_remote)
-  - **Experience:** 10+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Staff Software Engineer-Voice Connectivity](https://jobs.smartrecruiters.com/ServiceNow/744000155615739-staff-software-engineer-voice-connectivity?oga=true)** — ServiceNow
-  - **Location:** Santa Clara, California, United States (on_site, not_remote)
-  - **Experience:** 8+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Sr. Staff Product Designer, Mobile Experience Strategy & Systems ](https://jobs.smartrecruiters.com/ServiceNow/744000155602689-sr-staff-product-designer-mobile-experience-strategy-systems-?oga=true)** — ServiceNow
-  - **Location:** Santa Clara, CALIFORNIA, United States (on_site, not_remote)
-  - **Experience:** 10+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Senior Staff Machine Learning Engineer - DevOps](https://jobs.smartrecruiters.com/ServiceNow/744000155595247-senior-staff-machine-learning-engineer-devops?oga=true)** — ServiceNow
-  - **Location:** Santa Clara, CALIFORNIA, United States (on_site, not_remote)
-  - **Experience:** 8+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Sr Software Engineer](https://jobs.smartrecruiters.com/ServiceNow/744000155594219-sr-software-engineer?oga=true)** — ServiceNow
-  - **Location:** San Diego, CALIFORNIA, United States (on_site, not_remote)
   - **Experience:** 3+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Senior Staff Software Engineer](https://jobs.smartrecruiters.com/ServiceNow/744000155584859-senior-staff-software-engineer?oga=true)** — ServiceNow
-  - **Location:** San Diego, California, United States (on_site, not_remote)
-  - **Experience:** 6+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Data Platform Software Engineer](https://jobs.smartrecruiters.com/ServiceNow/744000155582891-data-platform-software-engineer?oga=true)** — ServiceNow
-  - **Location:** Santa Clara, CALIFORNIA, United States (on_site, not_remote)
-  - **Experience:** 1–2 YOE | **2026 Eligible:** Yes
-- **[Senior Staff Software Engineer - Agentic AI](https://jobs.smartrecruiters.com/ServiceNow/744000155470795-senior-staff-software-engineer-agentic-ai?oga=true)** — ServiceNow
-  - **Location:** Santa Clara, CALIFORNIA, United States (on_site, not_remote)
-  - **Experience:** 14+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Sr Staff Product Security Engineer - Product Security Incident Response Team (PSIRT)  ](https://jobs.smartrecruiters.com/ServiceNow/744000155446656-sr-staff-product-security-engineer-product-security-incident-response-team-psirt-?oga=true)** — ServiceNow
+- **[Senior AI Engineering Enablement Lead](https://jobs.smartrecruiters.com/ServiceNow/744000148624764-senior-ai-engineering-enablement-lead?oga=true)** — ServiceNow
+  - **Location:** Remote (Santa Clara, California, United States) (remote, restricted_regions)
+  - **Experience:** 7+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Staff Security Engineer - Application/Product Security](https://jobs.smartrecruiters.com/ServiceNow/744000148421712-staff-security-engineer-application-product-security?oga=true)** — ServiceNow
   - **Location:** Petah Tikva, IL (on_site, not_remote)
-  - **Experience:** 12+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Principal AI Security Engineer ](https://jobs.smartrecruiters.com/ServiceNow/744000155444854-principal-ai-security-engineer-?oga=true)** — ServiceNow
-  - **Location:** Petah Tikva, IL (on_site, not_remote)
-  - **Experience:** 10+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Staff Software Engineer](https://jobs.smartrecruiters.com/ServiceNow/744000155374109-staff-software-engineer?oga=true)** — ServiceNow
+  - **Experience:** 8+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Senior Staff AI Security Engineer](https://jobs.smartrecruiters.com/ServiceNow/744000148359929-senior-staff-ai-security-engineer?oga=true)** — ServiceNow
   - **Location:** Santa Clara, California, United States (on_site, not_remote)
   - **Experience:** 10+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[AI Engineering - Assoc Software Engineer Internships - Summer 2027 (Bachelors)](https://jobs.smartrecruiters.com/ServiceNow/744000155345889-ai-engineering-assoc-software-engineer-internships-summer-2027-bachelors-?oga=true)** — ServiceNow
+- **[Senior Director, Mobile Platform Engineering](https://jobs.smartrecruiters.com/ServiceNow/744000148303489-senior-director-mobile-platform-engineering?oga=true)** — ServiceNow
+  - **Location:** West Palm Beach, Florida, United States (on_site, not_remote)
+  - **Experience:** 12+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Principal Software Engineer](https://jobs.smartrecruiters.com/ServiceNow/744000147613709-principal-software-engineer?oga=true)** — ServiceNow
   - **Location:** Santa Clara, CALIFORNIA, United States (on_site, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[AI Engineering - Software Engineer Internships - Summer 2027 (Masters)](https://jobs.smartrecruiters.com/ServiceNow/744000155345689-ai-engineering-software-engineer-internships-summer-2027-masters-?oga=true)** — ServiceNow
-  - **Location:** Santa Clara, CALIFORNIA, United States (on_site, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Sr Software Engineer](https://jobs.smartrecruiters.com/ServiceNow/744000155258741-sr-software-engineer?oga=true)** — ServiceNow
-  - **Location:** Dublin, IE (on_site, not_remote)
-  - **Experience:** 5+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Staff Software Engineer - Infrastructure,Kubernetes](https://jobs.smartrecruiters.com/ServiceNow/744000155189989-staff-software-engineer-infrastructure-kubernetes?oga=true)** — ServiceNow
-  - **Location:** Hyderabad, India (on_site, not_remote)
-  - **Experience:** 8+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Staff Software Engineer](https://jobs.smartrecruiters.com/ServiceNow/744000155034688-staff-software-engineer?oga=true)** — ServiceNow
-  - **Location:** Hyderabad, India (on_site, not_remote)
-  - **Experience:** 8+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Staff Software Engineer (Veza/Armis)](https://jobs.smartrecruiters.com/ServiceNow/744000155009819-staff-software-engineer-veza-armis-?oga=true)** — ServiceNow
-  - **Location:** Tel Aviv, IL (on_site, not_remote)
-  - **Experience:** 5+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Staff SRE Engineer - Voice Core Platform](https://jobs.smartrecruiters.com/ServiceNow/744000155007399-staff-sre-engineer-voice-core-platform?oga=true)** — ServiceNow
-  - **Location:** Hyderabad, Telangana, India (on_site, not_remote)
-  - **Experience:** 8+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Staff Software Engineer (Armis/Veza)](https://jobs.smartrecruiters.com/ServiceNow/744000154998859-staff-software-engineer-armis-veza-?oga=true)** — ServiceNow
-  - **Location:** Tel Aviv-Yafo, Tel Aviv District, IL (on_site, not_remote)
-  - **Experience:** 5+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Staff Database Engineer](https://jobs.smartrecruiters.com/ServiceNow/744000154789179-staff-database-engineer?oga=true)** — ServiceNow
-  - **Location:** Toronto, Ontario, CA (on_site, not_remote)
-  - **Experience:** 5+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Senior Staff Software Engineer, Agentic AI Harness & Quality - Moveworks](https://jobs.smartrecruiters.com/ServiceNow/744000154779380-senior-staff-software-engineer-agentic-ai-harness-quality-moveworks?oga=true)** — ServiceNow
+  - **Experience:** 15+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Senior Software Engineer, Agentic Systems - Moveworks](https://jobs.smartrecruiters.com/ServiceNow/744000147350414-senior-software-engineer-agentic-systems-moveworks?oga=true)** — ServiceNow
   - **Location:** Mountain View, CALIFORNIA, United States (on_site, not_remote)
+  - **Experience:** 5+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Staff Software Engineer, Agentic Systems - Moveworks](https://jobs.smartrecruiters.com/ServiceNow/744000147350239-staff-software-engineer-agentic-systems-moveworks?oga=true)** — ServiceNow
+  - **Location:** Mountain View, CALIFORNIA, United States (on_site, not_remote)
+  - **Experience:** 7+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Senior Staff Software Engineer, Agentic Systems - Moveworks](https://jobs.smartrecruiters.com/ServiceNow/744000147349629-senior-staff-software-engineer-agentic-systems-moveworks?oga=true)** — ServiceNow
+  - **Location:** Mountain View, CALIFORNIA, United States (on_site, not_remote)
+  - **Experience:** 12+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Senior Staff Machine Learning Engineer, Agentic Systems - Moveworks](https://jobs.smartrecruiters.com/ServiceNow/744000147349455-senior-staff-machine-learning-engineer-agentic-systems-moveworks?oga=true)** — ServiceNow
+  - **Location:** Mountain View, CALIFORNIA, United States (on_site, not_remote)
+  - **Experience:** 12+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Senior Software Engineer, Agentic Platform - Moveworks](https://jobs.smartrecruiters.com/ServiceNow/744000147347919-senior-software-engineer-agentic-platform-moveworks?oga=true)** — ServiceNow
+  - **Location:** Mountain View, CALIFORNIA, United States (on_site, not_remote)
+  - **Experience:** 5+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Staff Application Security Engineer (ServiceNow Instance Security)](https://jobs.smartrecruiters.com/ServiceNow/744000147091979-staff-application-security-engineer-servicenow-instance-security-?oga=true)** — ServiceNow
+  - **Location:** Remote (Santa Clara, California, United States) (remote, restricted_regions)
+  - **Experience:** 8+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Staff Research Engineer/Scientist](https://jobs.smartrecruiters.com/ServiceNow/744000147044517-staff-research-engineer-scientist?oga=true)** — ServiceNow
+  - **Location:** Santa Clara, California, United States (on_site, not_remote)
+  - **Experience:** 7+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Senior Engineering Manager](https://jobs.smartrecruiters.com/ServiceNow/744000147023364-senior-engineering-manager?oga=true)** — ServiceNow
+  - **Location:** Santa Clara, California, United States (on_site, not_remote)
   - **Experience:** 10+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Sr Software Engineer](https://jobs.smartrecruiters.com/ServiceNow/744000154766409-sr-software-engineer?oga=true)** — ServiceNow
+- **[Staff Machine Learning Engineer, GAI Search Relevance - Moveworks](https://jobs.smartrecruiters.com/ServiceNow/744000146839729-staff-machine-learning-engineer-gai-search-relevance-moveworks?oga=true)** — ServiceNow
+  - **Location:** Mountain View, CALIFORNIA, United States (on_site, not_remote)
+  - **Experience:** Senior / Experienced | **2026 Eligible:** No
+- **[Senior Staff IAM Software Engineer](https://jobs.smartrecruiters.com/ServiceNow/744000146839629-senior-staff-iam-software-engineer?oga=true)** — ServiceNow
+  - **Location:** Remote (Bangor, MAINE, United States) (remote, restricted_regions)
+  - **Experience:** 10+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Senior Staff IAM Software Engineer](https://jobs.smartrecruiters.com/ServiceNow/744000146839589-senior-staff-iam-software-engineer?oga=true)** — ServiceNow
+  - **Location:** Remote (Santa Clara, California, United States) (remote, restricted_regions)
+  - **Experience:** 10+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Senior Machine Learning Engineer, Agent Eval Platform](https://jobs.smartrecruiters.com/ServiceNow/744000146022698-senior-machine-learning-engineer-agent-eval-platform?oga=true)** — ServiceNow
   - **Location:** Santa Clara, CALIFORNIA, United States (on_site, not_remote)
   - **Experience:** 5+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Staff Software Engineer](https://jobs.smartrecruiters.com/ServiceNow/744000154756170-staff-software-engineer?oga=true)** — ServiceNow
-  - **Location:** Chicago, Illinois, United States (on_site, not_remote)
-  - **Experience:** 5+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Staff Voice AI Engineer – Core Platform](https://jobs.smartrecruiters.com/ServiceNow/744000154629109-staff-voice-ai-engineer-core-platform?oga=true)** — ServiceNow
-  - **Location:** Hyderabad, Telangana, India (on_site, not_remote)
+- **[Staff Machine Learning Engineer, Agent Eval Platform](https://jobs.smartrecruiters.com/ServiceNow/744000145845739-staff-machine-learning-engineer-agent-eval-platform?oga=true)** — ServiceNow
+  - **Location:** Mountain View, CALIFORNIA, United States (on_site, not_remote)
   - **Experience:** 8+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Senior Staff Machine Learning Engineer- Voice AI](https://jobs.smartrecruiters.com/ServiceNow/744000154608984-senior-staff-machine-learning-engineer-voice-ai?oga=true)** — ServiceNow
-  - **Location:** Hyderabad, India (on_site, not_remote)
-  - **Experience:** 12+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Staff Machine Learning Engineer- Voice AI](https://jobs.smartrecruiters.com/ServiceNow/744000154606933-staff-machine-learning-engineer-voice-ai?oga=true)** — ServiceNow
-  - **Location:** Hyderabad, India (on_site, not_remote)
+- **[Staff Software Engineer, Agent Eval Platform](https://jobs.smartrecruiters.com/ServiceNow/744000145843394-staff-software-engineer-agent-eval-platform?oga=true)** — ServiceNow
+  - **Location:** Mountain View, CALIFORNIA, United States (on_site, not_remote)
   - **Experience:** 8+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Staff Software Engineer](https://jobs.smartrecruiters.com/ServiceNow/744000154608719-staff-software-engineer?oga=true)** — ServiceNow
-  - **Location:** Hyderabad, India (on_site, not_remote)
-  - **Experience:** 8+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Staff Software Engineer](https://jobs.smartrecruiters.com/ServiceNow/744000154493219-staff-software-engineer?oga=true)** — ServiceNow
-  - **Location:** Santa Clara, California, United States (on_site, not_remote)
-  - **Experience:** 8+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Principal Software Engineer - AI Native UX](https://jobs.smartrecruiters.com/ServiceNow/744000154360190-principal-software-engineer-ai-native-ux?oga=true)** — ServiceNow
-  - **Location:** Hyderabad, India (on_site, not_remote)
-  - **Experience:** 15+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Senior in-Market Engineer](https://jobs.smartrecruiters.com/ServiceNow/744000154206310-senior-in-market-engineer?oga=true)** — ServiceNow
-  - **Location:** Tokyo, JP (on_site, not_remote)
-  - **Experience:** 6+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Staff Software Engineer](https://jobs.smartrecruiters.com/ServiceNow/744000154188579-staff-software-engineer?oga=true)** — ServiceNow
-  - **Location:** San Diego, California, United States (on_site, not_remote)
-  - **Experience:** 6+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Senior Manager, Platform Engineering](https://jobs.smartrecruiters.com/ServiceNow/744000154174169-senior-manager-platform-engineering?oga=true)** — ServiceNow
-  - **Location:** Remote (Santa Clara, CALIFORNIA, United States) (remote, restricted_regions)
-  - **Experience:** 10+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Senior Manager, Platform Engineering](https://jobs.smartrecruiters.com/ServiceNow/744000154173739-senior-manager-platform-engineering?oga=true)** — ServiceNow
-  - **Location:** Remote (San Diego, CALIFORNIA, United States) (remote, restricted_regions)
-  - **Experience:** 10+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Sr Staff Software Engineer](https://jobs.smartrecruiters.com/ServiceNow/744000154170319-sr-staff-software-engineer?oga=true)** — ServiceNow
-  - **Location:** San Diego, CALIFORNIA, United States (on_site, not_remote)
-  - **Experience:** 12+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Senior Staff Platform Engineer - Federal](https://jobs.smartrecruiters.com/ServiceNow/744000154139499-senior-staff-platform-engineer-federal?oga=true)** — ServiceNow
-  - **Location:** Santa Clara, CALIFORNIA, United States (on_site, not_remote)
-  - **Experience:** 12+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Senior Staff Platform Engineer - Federal](https://jobs.smartrecruiters.com/ServiceNow/744000154138609-senior-staff-platform-engineer-federal?oga=true)** — ServiceNow
-  - **Location:** San Diego, CALIFORNIA, United States (on_site, not_remote)
-  - **Experience:** 12+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Senior Staff Machine Learning Engineer_Voice AI Engineer](https://jobs.smartrecruiters.com/ServiceNow/744000154065930-senior-staff-machine-learning-engineer-voice-ai-engineer?oga=true)** — ServiceNow
-  - **Location:** Santa Clara, CALIFORNIA, United States (on_site, not_remote)
-  - **Experience:** 12+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Staff Machine Learning Engineer_Voice AI Engineer](https://jobs.smartrecruiters.com/ServiceNow/744000154066634-staff-machine-learning-engineer-voice-ai-engineer?oga=true)** — ServiceNow
-  - **Location:** Santa Clara, CALIFORNIA, United States (on_site, not_remote)
-  - **Experience:** 8+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Principal AI Forward Deployed Engineer](https://jobs.smartrecruiters.com/ServiceNow/744000154008689-principal-ai-forward-deployed-engineer?oga=true)** — ServiceNow
-  - **Location:** Santa Clara, California, United States (on_site, not_remote)
-  - **Experience:** 15+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Senior Staff Applications Development Engineer](https://jobs.smartrecruiters.com/ServiceNow/744000154008529-senior-staff-applications-development-engineer?oga=true)** — ServiceNow
-  - **Location:** Santa Clara, California, United States (on_site, not_remote)
-  - **Experience:** 10+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Staff Software Engineer_Voice Connectivity ](https://jobs.smartrecruiters.com/ServiceNow/744000154007140-staff-software-engineer-voice-connectivity-?oga=true)** — ServiceNow
-  - **Location:** Santa Clara, California, United States (on_site, not_remote)
-  - **Experience:** 8+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Senior Staff Software Engineer, Developer Experience — Moveworks](https://jobs.smartrecruiters.com/ServiceNow/744000153872929-senior-staff-software-engineer-developer-experience-moveworks?oga=true)** — ServiceNow
+- **[Principal Systems Design Engineer](https://jobs.smartrecruiters.com/ServiceNow/744000145375230-principal-systems-design-engineer?oga=true)** — ServiceNow
   - **Location:** Mountain View, California, United States (on_site, not_remote)
   - **Experience:** 12+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Software Engineer](https://jobs.smartrecruiters.com/ServiceNow/744000153871309-software-engineer?oga=true)** — ServiceNow
+- **[Senior Applications Development Engineer](https://jobs.smartrecruiters.com/ServiceNow/744000145357064-senior-applications-development-engineer?oga=true)** — ServiceNow
+  - **Location:** Santa Clara, California, United States (on_site, not_remote)
+  - **Experience:** 3+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Senior DevOps Engineer](https://jobs.smartrecruiters.com/ServiceNow/744000144691979-senior-devops-engineer?oga=true)** — ServiceNow
+  - **Location:** Bangalore, Karnataka, India (on_site, not_remote)
+  - **Experience:** 5+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Staff Software Engineer, Agent Eval Platform](https://jobs.smartrecruiters.com/ServiceNow/744000144602090-staff-software-engineer-agent-eval-platform?oga=true)** — ServiceNow
   - **Location:** Santa Clara, CALIFORNIA, United States (on_site, not_remote)
+  - **Experience:** 8+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Senior Machine Learning Engineer, GAI Search Platform - Moveworks](https://jobs.smartrecruiters.com/ServiceNow/744000144420159-senior-machine-learning-engineer-gai-search-platform-moveworks?oga=true)** — ServiceNow
+  - **Location:** Mountain View, CALIFORNIA, United States (on_site, not_remote)
+  - **Experience:** 4+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Staff Software Engineer, Frontend/Fullstack - Moveworks](https://jobs.smartrecruiters.com/ServiceNow/744000144418509-staff-software-engineer-frontend-fullstack-moveworks?oga=true)** — ServiceNow
+  - **Location:** Mountain View, CALIFORNIA, United States (on_site, not_remote)
+  - **Experience:** 5+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Manager, Software Engineering Omni Channel Management](https://jobs.smartrecruiters.com/ServiceNow/744000144403302-manager-software-engineering-omni-channel-management?oga=true)** — ServiceNow
+  - **Location:** Santa Clara, CALIFORNIA, United States (on_site, not_remote)
+  - **Experience:** 8+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Senior Applications Development Engineer](https://jobs.smartrecruiters.com/ServiceNow/744000143931978-senior-applications-development-engineer?oga=true)** — ServiceNow
+  - **Location:** Santa Clara, California, United States (on_site, not_remote)
+  - **Experience:** 3+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Senior Software Engineer, Agent Eval Platform](https://jobs.smartrecruiters.com/ServiceNow/744000143386961-senior-software-engineer-agent-eval-platform?oga=true)** — ServiceNow
+  - **Location:** Mountain View, CALIFORNIA, United States (on_site, not_remote)
+  - **Experience:** 5+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Senior Staff Software Engineer](https://jobs.smartrecruiters.com/ServiceNow/744000142983469-senior-staff-software-engineer?oga=true)** — ServiceNow
+  - **Location:** Remote (San Diego, California, United States) (remote, restricted_regions)
+  - **Experience:** 12+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Staff Software Engineer](https://jobs.smartrecruiters.com/ServiceNow/744000142948259-staff-software-engineer?oga=true)** — ServiceNow
+  - **Location:** Santa Clara, California, United States (on_site, not_remote)
+  - **Experience:** 8+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Senior Staff Applications Development Engineer](https://jobs.smartrecruiters.com/ServiceNow/744000142725349-senior-staff-applications-development-engineer?oga=true)** — ServiceNow
+  - **Location:** Santa Clara, California, United States (on_site, not_remote)
+  - **Experience:** 10+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Staff Software Engineer, Agentic AI Harness & Quality - Moveworks](https://jobs.smartrecruiters.com/ServiceNow/744000141814159-staff-software-engineer-agentic-ai-harness-quality-moveworks?oga=true)** — ServiceNow
+  - **Location:** Mountain View, CALIFORNIA, United States (on_site, not_remote)
+  - **Experience:** 8+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Staff Machine Learning Engineer, Agentic AI Harness & Quality - Moveworks](https://jobs.smartrecruiters.com/ServiceNow/744000141813872-staff-machine-learning-engineer-agentic-ai-harness-quality-moveworks?oga=true)** — ServiceNow
+  - **Location:** Mountain View, CALIFORNIA, United States (on_site, not_remote)
+  - **Experience:** Senior / Experienced | **2026 Eligible:** No
+- **[Senior Software Engineer, Agentic AI Harness & Quality - Moveworks](https://jobs.smartrecruiters.com/ServiceNow/744000141813769-senior-software-engineer-agentic-ai-harness-quality-moveworks?oga=true)** — ServiceNow
+  - **Location:** Mountain View, CALIFORNIA, United States (on_site, not_remote)
+  - **Experience:** 5+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Staff Systems Engineer](https://jobs.smartrecruiters.com/ServiceNow/744000141764187-staff-systems-engineer?oga=true)** — ServiceNow
+  - **Location:** Toronto, Ontario, CA (on_site, not_remote)
+  - **Experience:** 5+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Staff Security Engineer (Compliance) - Moveworks](https://jobs.smartrecruiters.com/ServiceNow/744000141573779-staff-security-engineer-compliance-moveworks?oga=true)** — ServiceNow
+  - **Location:** Remote (Mountain View, CALIFORNIA, United States) (remote, restricted_regions)
+  - **Experience:** 8+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Staff Machine Learning Engineer, Agentic App Platform](https://jobs.smartrecruiters.com/ServiceNow/744000139371520-staff-machine-learning-engineer-agentic-app-platform?oga=true)** — ServiceNow
+  - **Location:** Mountain View, CALIFORNIA, United States (on_site, not_remote)
+  - **Experience:** 7+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Senior Staff Machine Learning Engineer, Agentic Application](https://jobs.smartrecruiters.com/ServiceNow/744000139369857-senior-staff-machine-learning-engineer-agentic-application?oga=true)** — ServiceNow
+  - **Location:** Mountain View, CALIFORNIA, United States (on_site, not_remote)
+  - **Experience:** 10+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Senior Staff Cloud Security Engineer – Financial Services - Office of the CISO](https://jobs.smartrecruiters.com/ServiceNow/744000138922049-senior-staff-cloud-security-engineer-financial-services-office-of-the-ciso?oga=true)** — ServiceNow
+  - **Location:** Remote (Toronto, Ontario, CA) (remote, restricted_regions)
+  - **Experience:** 12+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Senior Staff Cloud Security Engineer | Operational Technology | Office of CISO](https://jobs.smartrecruiters.com/ServiceNow/744000138908584-senior-staff-cloud-security-engineer-operational-technology-office-of-ciso?oga=true)** — ServiceNow
+  - **Location:** Remote (Alberta, CANADA, CA) (remote, restricted_regions)
+  - **Experience:** 12+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Senior Agentic Search Infrastructure Engineer - Moveworks](https://jobs.smartrecruiters.com/ServiceNow/744000138210479-senior-agentic-search-infrastructure-engineer-moveworks?oga=true)** — ServiceNow
+  - **Location:** Mountain View, CALIFORNIA, United States (on_site, not_remote)
+  - **Experience:** Senior / Experienced | **2026 Eligible:** No
+- **[Machine Learning Engineering Manager, GAI Search Relevance - Moveworks](https://jobs.smartrecruiters.com/ServiceNow/744000138179499-machine-learning-engineering-manager-gai-search-relevance-moveworks?oga=true)** — ServiceNow
+  - **Location:** Mountain View, CALIFORNIA, United States (on_site, not_remote)
+  - **Experience:** 8+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Machine Learning Engineer, GAI Search Relevance - Moveworks](https://jobs.smartrecruiters.com/ServiceNow/744000138178124-machine-learning-engineer-gai-search-relevance-moveworks?oga=true)** — ServiceNow
+  - **Location:** Mountain View, CALIFORNIA, United States (on_site, not_remote)
   - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Staff Voice AI Engineer – SRE/DevOps](https://jobs.smartrecruiters.com/ServiceNow/744000153841988-staff-voice-ai-engineer-sre-devops?oga=true)** — ServiceNow
-  - **Location:** Santa Clara, CALIFORNIA, United States (on_site, not_remote)
-  - **Experience:** 4+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[ Staff Machine Learning Engineer - VoIP Infrastructure ](https://jobs.smartrecruiters.com/ServiceNow/744000153841619--staff-machine-learning-engineer-voip-infrastructure-?oga=true)** — ServiceNow
-  - **Location:** Santa Clara, CALIFORNIA, United States (on_site, not_remote)
-  - **Experience:** 4+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Senior Software Engineer, Agentic App Platform - Moveworks](https://jobs.smartrecruiters.com/ServiceNow/744000153831269-senior-software-engineer-agentic-app-platform-moveworks?oga=true)** — ServiceNow
+- **[Machine Learning Engineer, GAI Search Platform - Moveworks](https://jobs.smartrecruiters.com/ServiceNow/744000138174539-machine-learning-engineer-gai-search-platform-moveworks?oga=true)** — ServiceNow
   - **Location:** Mountain View, CALIFORNIA, United States (on_site, not_remote)
-  - **Experience:** 5+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Sr Staff Software Engineer](https://jobs.smartrecruiters.com/ServiceNow/744000153812717-sr-staff-software-engineer?oga=true)** — ServiceNow
-  - **Location:** Remote (New York, NEW YORK, United States) (remote, restricted_regions)
-  - **Experience:** 5+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Sr Software Engineer](https://jobs.smartrecruiters.com/ServiceNow/744000153706920-sr-software-engineer?oga=true)** — ServiceNow
-  - **Location:** Petah Tikva, IL (on_site, not_remote)
-  - **Experience:** 6+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Staff Software Engineer- Fullstack](https://jobs.smartrecruiters.com/ServiceNow/744000153679913-staff-software-engineer-fullstack?oga=true)** — ServiceNow
-  - **Location:** Hyderabad, India (on_site, not_remote)
-  - **Experience:** 10+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Principal Data Platform Software Engineer (Database Operations)](https://jobs.smartrecruiters.com/ServiceNow/744000153655299-principal-data-platform-software-engineer-database-operations-?oga=true)** — ServiceNow
-  - **Location:** Santa Clara, CALIFORNIA, United States (on_site, not_remote)
-  - **Experience:** 12+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Staff Data Platform Software Engineer - Persistence](https://jobs.smartrecruiters.com/ServiceNow/744000153624789-staff-data-platform-software-engineer-persistence?oga=true)** — ServiceNow
-  - **Location:** San Diego, CALIFORNIA, United States (on_site, not_remote)
-  - **Experience:** 8+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Staff Data Platform Software Engineer - Persistence](https://jobs.smartrecruiters.com/ServiceNow/744000153624639-staff-data-platform-software-engineer-persistence?oga=true)** — ServiceNow
-  - **Location:** Santa Clara, CALIFORNIA, United States (on_site, not_remote)
-  - **Experience:** 8+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Senior Staff Database Engineer](https://jobs.smartrecruiters.com/ServiceNow/744000153601199-senior-staff-database-engineer?oga=true)** — ServiceNow
-  - **Location:** Santa Clara, California, United States (on_site, not_remote)
-  - **Experience:** 12+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Senior Staff Software Engineer - Platform Access Control](https://jobs.smartrecruiters.com/ServiceNow/744000153599530-senior-staff-software-engineer-platform-access-control?oga=true)** — ServiceNow
-  - **Location:** Santa Clara, CALIFORNIA, United States (on_site, not_remote)
-  - **Experience:** 12+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Senior Staff Software Engineer (Kubernetes, Operators, CRD, Go) - Federal](https://jobs.smartrecruiters.com/ServiceNow/744000153590719-senior-staff-software-engineer-kubernetes-operators-crd-go-federal?oga=true)** — ServiceNow
-  - **Location:** San Diego, CALIFORNIA, United States (on_site, not_remote)
-  - **Experience:** 12+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Sr Staff Software Engineer](https://jobs.smartrecruiters.com/ServiceNow/744000153476294-sr-staff-software-engineer?oga=true)** — ServiceNow
-  - **Location:** Hyderabad, India (on_site, not_remote)
-  - **Experience:** 12+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Senior (DevOps) Machine Learning Engineer - Federal](https://jobs.smartrecruiters.com/ServiceNow/744000153415109-senior-devops-machine-learning-engineer-federal?oga=true)** — ServiceNow
-  - **Location:** Santa Clara, CALIFORNIA, United States (on_site, not_remote)
-  - **Experience:** Senior / Experienced | **2026 Eligible:** No
-- **[Sr Software Engineer](https://jobs.smartrecruiters.com/ServiceNow/744000153333219-sr-software-engineer?oga=true)** — ServiceNow
-  - **Location:** Santa Clara, CALIFORNIA, United States (on_site, not_remote)
   - **Experience:** 3+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Sr Software Engineer, Platform Cryptography](https://jobs.smartrecruiters.com/ServiceNow/744000153256860-sr-software-engineer-platform-cryptography?oga=true)** — ServiceNow
+- **[Senior Engineering Manager, Agentic & Generative AI Benchmarking and Evaluations](https://jobs.smartrecruiters.com/ServiceNow/744000137502479-senior-engineering-manager-agentic-generative-ai-benchmarking-and-evaluations?oga=true)** — ServiceNow
   - **Location:** Santa Clara, California, United States (on_site, not_remote)
-  - **Experience:** 4+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Sr Software Engineer, Platform Cryptography](https://jobs.smartrecruiters.com/ServiceNow/744000153256639-sr-software-engineer-platform-cryptography?oga=true)** — ServiceNow
-  - **Location:** San Diego, California, United States (on_site, not_remote)
-  - **Experience:** 4+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Sr. Software Engineer, Fullstack - Moveworks](https://jobs.smartrecruiters.com/ServiceNow/744000153005519-sr-software-engineer-fullstack-moveworks?oga=true)** — ServiceNow
-  - **Location:** Mountain View, CALIFORNIA, United States (on_site, not_remote)
-  - **Experience:** 5+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Sr Software Engineer - Cybersecurity Integrations (Armis)](https://jobs.smartrecruiters.com/ServiceNow/744000152833329-sr-software-engineer-cybersecurity-integrations-armis-?oga=true)** — ServiceNow
-  - **Location:** Bangalore, India (on_site, not_remote)
-  - **Experience:** 5+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Senior Staff Agentic Search Infrastructure Engineer - Moveworks](https://jobs.smartrecruiters.com/ServiceNow/744000152821499-senior-staff-agentic-search-infrastructure-engineer-moveworks?oga=true)** — ServiceNow
-  - **Location:** Mountain View, CALIFORNIA, United States (on_site, not_remote)
   - **Experience:** 8+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Senior Staff Data Platform Engineer - Data Access Team](https://jobs.smartrecruiters.com/ServiceNow/744000152749754-senior-staff-data-platform-engineer-data-access-team?oga=true)** — ServiceNow
-  - **Location:** Santa Clara, CALIFORNIA, United States (on_site, not_remote)
-  - **Experience:** 12+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Machine Learning Engineer](https://jobs.smartrecruiters.com/ServiceNow/744000152733049-machine-learning-engineer?oga=true)** — ServiceNow
-  - **Location:** Santa Clara, CALIFORNIA, United States (on_site, not_remote)
+- **[Sr Staff Software Engineer - Moveworks](https://jobs.smartrecruiters.com/ServiceNow/744000137360949-sr-staff-software-engineer-moveworks?oga=true)** — ServiceNow
+  - **Location:** Bangalore, Karnataka, India (on_site, not_remote)
+  - **Experience:** Senior / Experienced | **2026 Eligible:** No
+- **[Principal Software Engineer](https://jobs.smartrecruiters.com/ServiceNow/744000135523870-principal-software-engineer?oga=true)** — ServiceNow
+  - **Location:** Santa Clara, California, United States (on_site, not_remote)
+  - **Experience:** 15+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Staff Security Engineer, Security Operations - Moveworks ](https://jobs.smartrecruiters.com/ServiceNow/744000130893870-staff-security-engineer-security-operations-moveworks-?oga=true)** — ServiceNow
+  - **Location:** Mountain View, CALIFORNIA, United States (on_site, not_remote)
+  - **Experience:** 10+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Agentic Search Infrastructure Engineer - Moveworks](https://jobs.smartrecruiters.com/ServiceNow/744000130592199-agentic-search-infrastructure-engineer-moveworks?oga=true)** — ServiceNow
+  - **Location:** Mountain View, CALIFORNIA, United States (on_site, not_remote)
+  - **Experience:** 0–1 YOE | **2026 Eligible:** Yes
+- **[Staff Software Engineer, Agentic Systems - Moveworks](https://jobs.smartrecruiters.com/ServiceNow/744000130259399-staff-software-engineer-agentic-systems-moveworks?oga=true)** — ServiceNow
+  - **Location:** Mountain View, CALIFORNIA, United States (on_site, not_remote)
+  - **Experience:** 7+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Senior Java Developer](https://jobs.smartrecruiters.com/Endava/744000156329414-senior-java-developer?oga=true)** — Endava
+  - **Location:** Cluj-Napoca, CJ, RO (on_site, not_remote)
+  - **Experience:** 5+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Senior Full-Stack Software Engineer with OAuth](https://jobs.smartrecruiters.com/Endava/744000156314389-senior-full-stack-software-engineer-with-oauth?oga=true)** — Endava
+  - **Location:** Warsaw, Mazovia, PL (on_site, not_remote)
+  - **Experience:** 6+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Working Student in Manufacturing Engineering Support](https://jobs.smartrecruiters.com/BoschGroup/744000156335389-working-student-in-manufacturing-engineering-support?oga=true)** — Bosch
+  - **Location:** Cluj, Jucu, RO (on_site, not_remote)
   - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Software Engineer](https://jobs.smartrecruiters.com/ServiceNow/744000152723759-software-engineer?oga=true)** — ServiceNow
-  - **Location:** Santa Clara, CALIFORNIA, United States (on_site, not_remote)
-  - **Experience:** Needs Review (Ambiguous) | **2026 Eligible:** No
-- **[Senior Software Engineer](https://jobs.smartrecruiters.com/ServiceNow/744000152401952-senior-software-engineer?oga=true)** — ServiceNow
-  - **Location:** Remote (Canberra, AUSTRALIAN CAPITAL TERRITORY, AU) (remote, restricted_regions)
-  - **Experience:** 6+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Senior Software Engineer, DevOps - Moveworks (DevSecOps)](https://jobs.smartrecruiters.com/ServiceNow/744000152399499-senior-software-engineer-devops-moveworks-devsecops-?oga=true)** — ServiceNow
-  - **Location:** Bangalore, Karnataka, India (on_site, not_remote)
-  - **Experience:** 3+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Principal Software Engineer - UI](https://jobs.smartrecruiters.com/ServiceNow/744000152336395-principal-software-engineer-ui?oga=true)** — ServiceNow
-  - **Location:** Hyderabad, India (on_site, not_remote)
-  - **Experience:** 15+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Sr Staff AI Engineer - Veza](https://jobs.smartrecruiters.com/ServiceNow/744000152322404-sr-staff-ai-engineer-veza?oga=true)** — ServiceNow
-  - **Location:** Remote (Santa Clara, CALIFORNIA, United States) (remote, restricted_regions)
+- **[Sr. System Engineer - Power Electronics](https://jobs.smartrecruiters.com/BoschGroup/744000156330307-sr-system-engineer-power-electronics?oga=true)** — Bosch
+  - **Location:** Farmington Hills, MI, United States (on_site, not_remote)
   - **Experience:** 8+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Senior Software Engineer](https://jobs.smartrecruiters.com/ServiceNow/744000152228369-senior-software-engineer?oga=true)** — ServiceNow
-  - **Location:** Santa Clara, California, United States (on_site, not_remote)
-  - **Experience:** 5+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Staff Software Engineer](https://jobs.smartrecruiters.com/ServiceNow/744000152155879-staff-software-engineer?oga=true)** — ServiceNow
-  - **Location:** Hyderabad, India (on_site, not_remote)
-  - **Experience:** 8+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Staff Software Engineer  (GoLang, Kubernetes Operators, CRD)](https://jobs.smartrecruiters.com/ServiceNow/744000152129144-staff-software-engineer-golang-kubernetes-operators-crd-?oga=true)** — ServiceNow
-  - **Location:** Hyderabad, India (on_site, not_remote)
-  - **Experience:** 8+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Staff Software Engineer - Data Platform - Kubernetes - Distributed Systems - Federal](https://jobs.smartrecruiters.com/ServiceNow/744000152029319-staff-software-engineer-data-platform-kubernetes-distributed-systems-federal?oga=true)** — ServiceNow
-  - **Location:** Santa Clara, California, United States (on_site, not_remote)
-  - **Experience:** 8+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Staff Software Engineer - Data Platform - Kubernetes - Distributed Systems - Federal](https://jobs.smartrecruiters.com/ServiceNow/744000152029269-staff-software-engineer-data-platform-kubernetes-distributed-systems-federal?oga=true)** — ServiceNow
-  - **Location:** Kirkland, Washington, United States (on_site, not_remote)
-  - **Experience:** 8+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Staff Software Engineer - Data Platform - Kubernetes - Distributed Systems - Federal](https://jobs.smartrecruiters.com/ServiceNow/744000152029219-staff-software-engineer-data-platform-kubernetes-distributed-systems-federal?oga=true)** — ServiceNow
-  - **Location:** San Diego, CALIFORNIA, United States (on_site, not_remote)
-  - **Experience:** 8+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Senior Staff Software Engineer - Data Platform - Kubernetes - Distributed Systems - Federal](https://jobs.smartrecruiters.com/ServiceNow/744000152029049-senior-staff-software-engineer-data-platform-kubernetes-distributed-systems-federal?oga=true)** — ServiceNow
-  - **Location:** Kirkland, Washington, United States (on_site, not_remote)
-  - **Experience:** 12+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Senior Staff Software Engineer - Data Platform - Kubernetes - Distributed Systems - Federal](https://jobs.smartrecruiters.com/ServiceNow/744000152028949-senior-staff-software-engineer-data-platform-kubernetes-distributed-systems-federal?oga=true)** — ServiceNow
-  - **Location:** Santa Clara, CALIFORNIA, United States (on_site, not_remote)
-  - **Experience:** 12+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Software Engineer](https://jobs.smartrecruiters.com/ServiceNow/744000151949130-software-engineer?oga=true)** — ServiceNow
-  - **Location:** Santa Clara, CALIFORNIA, United States (on_site, not_remote)
-  - **Experience:** Needs Review (Ambiguous) | **2026 Eligible:** No
-- **[Forward Deployed Solution Engineer – Applied AI FDE](https://jobs.smartrecruiters.com/ServiceNow/744000151908299-forward-deployed-solution-engineer-applied-ai-fde?oga=true)** — ServiceNow
-  - **Location:** Remote (London, United Kingdom) (remote, restricted_regions)
-  - **Experience:** 10+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Staff Software Engineer](https://jobs.smartrecruiters.com/ServiceNow/744000151879639-staff-software-engineer?oga=true)** — ServiceNow
-  - **Location:** Santa Clara, California, United States (on_site, not_remote)
-  - **Experience:** 6+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Sr Software Engineer - Impact AI](https://jobs.smartrecruiters.com/ServiceNow/744000151871700-sr-software-engineer-impact-ai?oga=true)** — ServiceNow
-  - **Location:** Dublin, IE (on_site, not_remote)
-  - **Experience:** 4+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Staff Software Engineer - Federal](https://jobs.smartrecruiters.com/ServiceNow/744000151859902-staff-software-engineer-federal?oga=true)** — ServiceNow
-  - **Location:** Santa Clara, CALIFORNIA, United States (on_site, not_remote)
-  - **Experience:** 8+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Principal Software Engineer](https://jobs.smartrecruiters.com/ServiceNow/744000151698539-principal-software-engineer?oga=true)** — ServiceNow
-  - **Location:** Santa Clara, CALIFORNIA, United States (on_site, not_remote)
-  - **Experience:** 10+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Principal Software Engineer](https://jobs.smartrecruiters.com/ServiceNow/744000151698319-principal-software-engineer?oga=true)** — ServiceNow
-  - **Location:** San Diego, CALIFORNIA, United States (on_site, not_remote)
-  - **Experience:** 10+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Staff Software Engineer](https://jobs.smartrecruiters.com/ServiceNow/744000151697689-staff-software-engineer?oga=true)** — ServiceNow
-  - **Location:** San Diego, CALIFORNIA, United States (on_site, not_remote)
-  - **Experience:** 7+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Staff Software Engineer](https://jobs.smartrecruiters.com/ServiceNow/744000151697269-staff-software-engineer?oga=true)** — ServiceNow
-  - **Location:** Santa Clara, CALIFORNIA, United States (on_site, not_remote)
-  - **Experience:** 7+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Sr Staff Software Engineer](https://jobs.smartrecruiters.com/ServiceNow/744000151572189-sr-staff-software-engineer?oga=true)** — ServiceNow
-  - **Location:** Hyderabad, India (on_site, not_remote)
-  - **Experience:** 14+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Staff Software Engineer](https://jobs.smartrecruiters.com/ServiceNow/744000151429030-staff-software-engineer?oga=true)** — ServiceNow
-  - **Location:** San Diego, CALIFORNIA, United States (on_site, not_remote)
-  - **Experience:** 10+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Sr Staff Software Engineer](https://jobs.smartrecruiters.com/ServiceNow/744000151341859-sr-staff-software-engineer?oga=true)** — ServiceNow
-  - **Location:** Hyderabad, India (on_site, not_remote)
-  - **Experience:** 12+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Staff Product Security Engineer, PSIRT](https://jobs.smartrecruiters.com/ServiceNow/744000151293449-staff-product-security-engineer-psirt?oga=true)** — ServiceNow
-  - **Location:** Hyderabad, Telangana, India (on_site, not_remote)
-  - **Experience:** 8+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Senior Manager, Data & Storage Reliability Engineering](https://jobs.smartrecruiters.com/ServiceNow/744000151142719-senior-manager-data-storage-reliability-engineering?oga=true)** — ServiceNow
-  - **Location:** Dublin, IE (on_site, not_remote)
-  - **Experience:** 10+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Senior Software Engineer](https://jobs.smartrecruiters.com/ServiceNow/744000151129879-senior-software-engineer?oga=true)** — ServiceNow
-  - **Location:** San Diego, California, United States (on_site, not_remote)
-  - **Experience:** 3+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Staff Software Engineer](https://jobs.smartrecruiters.com/ServiceNow/744000151055642-staff-software-engineer?oga=true)** — ServiceNow
-  - **Location:** Santa Clara, CALIFORNIA, United States (on_site, not_remote)
-  - **Experience:** 8+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Sr Staff Software Engineer](https://jobs.smartrecruiters.com/ServiceNow/744000150988929-sr-staff-software-engineer?oga=true)** — ServiceNow
-  - **Location:** Hyderabad, India (on_site, not_remote)
-  - **Experience:** 12+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Principal Software Engineer](https://jobs.smartrecruiters.com/ServiceNow/744000150950989-principal-software-engineer?oga=true)** — ServiceNow
-  - **Location:** Hyderabad, India (on_site, not_remote)
-  - **Experience:** 14+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Senior Staff Data Platform Software Engineer (Java Distributed Systems & Kafka)](https://jobs.smartrecruiters.com/ServiceNow/744000150942129-senior-staff-data-platform-software-engineer-java-distributed-systems-kafka-?oga=true)** — ServiceNow
-  - **Location:** Hyderabad, India (on_site, not_remote)
-  - **Experience:** 20+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Sr Staff Software Engineer](https://jobs.smartrecruiters.com/ServiceNow/744000150933139-sr-staff-software-engineer?oga=true)** — ServiceNow
-  - **Location:** Hyderabad, Telangana, India (on_site, not_remote)
-  - **Experience:** 10+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Principal Software Engineer - AI Control Tower (AICT)](https://jobs.smartrecruiters.com/ServiceNow/744000150800929-principal-software-engineer-ai-control-tower-aict-?oga=true)** — ServiceNow
-  - **Location:** Santa Clara, California, United States (on_site, not_remote)
-  - **Experience:** 10+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Staff Software Engineer, DevOps - Moveworks](https://jobs.smartrecruiters.com/ServiceNow/744000150794579-staff-software-engineer-devops-moveworks?oga=true)** — ServiceNow
-  - **Location:** Mountain View, CALIFORNIA, United States (on_site, not_remote)
-  - **Experience:** 5+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Senior Software Engineer, DevOps - Moveworks](https://jobs.smartrecruiters.com/ServiceNow/744000150791674-senior-software-engineer-devops-moveworks?oga=true)** — ServiceNow
-  - **Location:** Mountain View, CALIFORNIA, United States (on_site, not_remote)
-  - **Experience:** 3+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Software Engineer - Applicant Tracking Systems](https://jobs.smartrecruiters.com/ServiceNow/744000150776289-software-engineer-applicant-tracking-systems?oga=true)** — ServiceNow
-  - **Location:** West Palm Beach, Florida, United States (on_site, not_remote)
-  - **Experience:** 3+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Senior Research Engineer/Scientist](https://jobs.smartrecruiters.com/ServiceNow/744000150755769-senior-research-engineer-scientist?oga=true)** — ServiceNow
-  - **Location:** Montreal, QUEBEC, CA (on_site, not_remote)
-  - **Experience:** 6+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Staff Site Reliability Engineer - Federal](https://jobs.smartrecruiters.com/ServiceNow/744000150737044-staff-site-reliability-engineer-federal?oga=true)** — ServiceNow
-  - **Location:** San Diego, CALIFORNIA, United States (on_site, not_remote)
-  - **Experience:** 8+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Senior Staff Machine Learning Engineer](https://jobs.smartrecruiters.com/ServiceNow/744000150736626-senior-staff-machine-learning-engineer?oga=true)** — ServiceNow
-  - **Location:** Santa Clara, CALIFORNIA, United States (on_site, not_remote)
-  - **Experience:** 6+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Staff Software Engineer - AI Search](https://jobs.smartrecruiters.com/ServiceNow/744000150494819-staff-software-engineer-ai-search?oga=true)** — ServiceNow
-  - **Location:** Santa Clara, California, United States (on_site, not_remote)
-  - **Experience:** 8+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Senior Manager - Machine Learning Engineering](https://jobs.smartrecruiters.com/ServiceNow/744000150494699-senior-manager-machine-learning-engineering?oga=true)** — ServiceNow
-  - **Location:** Santa Clara, California, United States (on_site, not_remote)
-  - **Experience:** 12+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Software Engineer](https://jobs.smartrecruiters.com/ServiceNow/744000150444020-software-engineer?oga=true)** — ServiceNow
-  - **Location:** Santa Clara, CALIFORNIA, United States (on_site, not_remote)
-  - **Experience:** Needs Review (Ambiguous) | **2026 Eligible:** No
-- **[Sr Staff Software Engineer](https://jobs.smartrecruiters.com/ServiceNow/744000150343074-sr-staff-software-engineer?oga=true)** — ServiceNow
-  - **Location:** Hyderabad, Telangana, India (on_site, not_remote)
-  - **Experience:** 12+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Senior Software AIML Engineer](https://jobs.smartrecruiters.com/ServiceNow/744000150304369-senior-software-aiml-engineer?oga=true)** — ServiceNow
-  - **Location:** Hyderabad, India (on_site, not_remote)
-  - **Experience:** 5+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Staff Software AIML Engineer](https://jobs.smartrecruiters.com/ServiceNow/744000150302770-staff-software-aiml-engineer?oga=true)** — ServiceNow
-  - **Location:** Hyderabad, India (on_site, not_remote)
-  - **Experience:** 8+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Principal Software Engineer - Moveworks](https://jobs.smartrecruiters.com/ServiceNow/744000150009950-principal-software-engineer-moveworks?oga=true)** — ServiceNow
-  - **Location:** Bangalore, Karnataka, India (on_site, not_remote)
-  - **Experience:** 15+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Staff Software Engineer, Agentic App Platform - Moveworks](https://jobs.smartrecruiters.com/ServiceNow/744000149934859-staff-software-engineer-agentic-app-platform-moveworks?oga=true)** — ServiceNow
-  - **Location:** Mountain View, CALIFORNIA, United States (on_site, not_remote)
-  - **Experience:** 7+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Sr Software Engineer - Kubernetes](https://jobs.smartrecruiters.com/ServiceNow/744000149918201-sr-software-engineer-kubernetes?oga=true)** — ServiceNow
-  - **Location:** Hyderabad, India (on_site, not_remote)
-  - **Experience:** 6+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Senior Staff Software Engineer, Moveworks](https://jobs.smartrecruiters.com/ServiceNow/744000149800849-senior-staff-software-engineer-moveworks?oga=true)** — ServiceNow
-  - **Location:** Bangalore, Karnataka, India (on_site, not_remote)
-  - **Experience:** Senior / Experienced | **2026 Eligible:** No
-- **[Staff Software Engineer (Armis)](https://jobs.smartrecruiters.com/ServiceNow/744000149777009-staff-software-engineer-armis-?oga=true)** — ServiceNow
-  - **Location:** Bangalore, India (on_site, not_remote)
-  - **Experience:** 15+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Principal Software Engineer](https://jobs.smartrecruiters.com/ServiceNow/744000149766719-principal-software-engineer?oga=true)** — ServiceNow
-  - **Location:** Santa Clara, California, United States (on_site, not_remote)
-  - **Experience:** 10+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Principal Software Engineer](https://jobs.smartrecruiters.com/ServiceNow/744000149766289-principal-software-engineer?oga=true)** — ServiceNow
-  - **Location:** Santa Clara, California, United States (on_site, not_remote)
-  - **Experience:** 12+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Principal Software Engineer - Application Lifecycle](https://jobs.smartrecruiters.com/ServiceNow/744000149493080-principal-software-engineer-application-lifecycle?oga=true)** — ServiceNow
-  - **Location:** Santa Clara, California, United States (on_site, not_remote)
-  - **Experience:** 15+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Software Engineer](https://jobs.smartrecruiters.com/ServiceNow/744000149338366-software-engineer?oga=true)** — ServiceNow
-  - **Location:** West Palm Beach, Florida, United States (on_site, not_remote)
-  - **Experience:** 0–2 YOE (Fresher Friendly) | **2026 Eligible:** Yes
-- **[Senior Engineer, Maintenance Engineering ](https://jobs.smartrecruiters.com/WesternDigital/744000156267009-senior-engineer-maintenance-engineering-?oga=true)** — Western Digital
-  - **Location:** BangPa-in, PHRA NAKHON SI AYUTTHAYA, TH (on_site, not_remote)
-  - **Experience:** Senior / Experienced | **2026 Eligible:** No
-- **[Supervisor, Manufacturing Engineering](https://jobs.smartrecruiters.com/WesternDigital/744000156253397-supervisor-manufacturing-engineering?oga=true)** — Western Digital
-  - **Location:** Biñan, Calabarzon, PH (on_site, not_remote)
-  - **Experience:** 7+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Intern - Data Analytics](https://jobs.smartrecruiters.com/WesternDigital/744000156226285-intern-data-analytics?oga=true)** — Western Digital
-  - **Location:** Biñan City, LAGUNA, PH (on_site, not_remote)
+- **[Working Student - Waste Management](https://jobs.smartrecruiters.com/BoschGroup/744000156328340-working-student-waste-management?oga=true)** — Bosch
+  - **Location:** Cluj, Jucu, RO (on_site, not_remote)
+  - **Experience:** Experience not specified | **2026 Eligible:** No
+- **[Mechanical Design Engineer (Automotive)](https://jobs.smartrecruiters.com/BoschGroup/744000156323545-mechanical-design-engineer-automotive-?oga=true)** — Bosch
+  - **Location:** Waltham, MA, United States (on_site, not_remote)
+  - **Experience:** Experience not specified | **2026 Eligible:** No
+- **[Internship in Development and Production of MEMS Sensors](https://jobs.smartrecruiters.com/BoschGroup/744000156317184-internship-in-development-and-production-of-mems-sensors?oga=true)** — Bosch
+  - **Location:** Reutlingen, BW, DE (on_site, not_remote)
   - **Experience:** Internship (Student) | **2026 Eligible:** Yes
-- **[Intern - Manufacturing Engineer](https://jobs.smartrecruiters.com/WesternDigital/744000156226349-intern-manufacturing-engineer?oga=true)** — Western Digital
-  - **Location:** Biñan City, LAGUNA, PH (on_site, not_remote)
+- **[Software Engineering Co-Op - Spring 2027](https://jobs.smartrecruiters.com/BoschGroup/744000156311682-software-engineering-co-op-spring-2027?oga=true)** — Bosch
+  - **Location:** Fountain Inn, SC, United States (on_site, not_remote)
+  - **Experience:** Internship (Student) | **2026 Eligible:** Yes
+- **[Application Engineer - Heat Pumps](https://jobs.smartrecruiters.com/BoschGroup/744000156297023-application-engineer-heat-pumps?oga=true)** — Bosch
+  - **Location:** bengaluru, India (on_site, not_remote)
+  - **Experience:** 6+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Paid Internship – IT Help Desk Support (Fleet & LAN) (f/m)](https://jobs.smartrecruiters.com/BoschGroup/744000156292194-paid-internship-it-help-desk-support-fleet-lan-f-m-?oga=true)** — Bosch
+  - **Location:** Mirków, Województwo dolnośląskie, PL (on_site, not_remote)
+  - **Experience:** Internship (Student) | **2026 Eligible:** Yes
+- **[Working Student in Embedded Software Development - High Level](https://jobs.smartrecruiters.com/BoschGroup/744000156289169-working-student-in-embedded-software-development-high-level?oga=true)** — Bosch
+  - **Location:** Cluj-Napoca, CJ, RO (on_site, not_remote)
+  - **Experience:** Experience not specified | **2026 Eligible:** No
+- **[Embedded C++ & PLC Automation Engineer-EPS1](https://jobs.smartrecruiters.com/BoschGroup/744000156280749-embedded-c-plc-automation-engineer-eps1?oga=true)** — Bosch
+  - **Location:** bangalore, India (on_site, not_remote)
+  - **Experience:** 5+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Manufacturing Engineer / Specialist (m/f/d)](https://jobs.smartrecruiters.com/BoschGroup/744000156268197-manufacturing-engineer-specialist-m-f-d-?oga=true)** — Bosch
+  - **Location:** Nonantola, Emilia-Romagna, IT (on_site, not_remote)
+  - **Experience:** Experience not specified | **2026 Eligible:** No
+- **[TW_感測器研發_Packaging Development Engineer (MEMS products)](https://jobs.smartrecruiters.com/BoschGroup/744000156248510-tw-packaging-development-engineer-mems-products-?oga=true)** — Bosch
+  - **Location:** Taipei, TW (on_site, not_remote)
+  - **Experience:** 8+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[[EHV] Embedded Software Engineer - Basic Software BSW (4+ years of experience with joining bonus)](https://jobs.smartrecruiters.com/BoschGroup/744000156236819--ehv-embedded-software-engineer-basic-software-bsw-4-years-of-experience-with-joining-bonus-?oga=true)** — Bosch
+  - **Location:** Ho Chi Minh, VN (on_site, not_remote)
+  - **Experience:** 4+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[[EHV] Embedded Software Engineer - Basic Software (BSW)](https://jobs.smartrecruiters.com/BoschGroup/744000156236004--ehv-embedded-software-engineer-basic-software-bsw-?oga=true)** — Bosch
+  - **Location:** Ho Chi Minh, VN (on_site, not_remote)
+  - **Experience:** Experience not specified | **2026 Eligible:** No
+- **[Purchasing Engineering Smart Start](https://jobs.smartrecruiters.com/BoschGroup/744000156232239-purchasing-engineering-smart-start?oga=true)** — Bosch
+  - **Location:** Yunusemre, Manisa, TR (on_site, not_remote)
+  - **Experience:** Experience not specified | **2026 Eligible:** No
+- **[Build & Artifact_Engineer_EPS1](https://jobs.smartrecruiters.com/BoschGroup/744000156230140-build-artifact-engineer-eps1?oga=true)** — Bosch
+  - **Location:** hosur road bangalore, India (on_site, not_remote)
+  - **Experience:** 4+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Application Engineer_DCCS](https://jobs.smartrecruiters.com/BoschGroup/744000156179239-application-engineer-dccs?oga=true)** — Bosch
+  - **Location:** Shanghai, CN (on_site, not_remote)
+  - **Experience:** Experience not specified | **2026 Eligible:** No
+- **[Resident Engineer](https://jobs.smartrecruiters.com/BoschGroup/744000156094099-resident-engineer?oga=true)** — Bosch
+  - **Location:** Guadalajara, Jal., MX (on_site, not_remote)
+  - **Experience:** 8+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Beszerzési Minőségbiztosítási Mérnök | Purchasing Quality Engineer](https://jobs.smartrecruiters.com/BoschGroup/744000155992101-beszerzesi-minosegbiztositasi-mernok-purchasing-quality-engineer?oga=true)** — Bosch
+  - **Location:** Miskolc, HU (on_site, not_remote)
+  - **Experience:** 1–2 YOE | **2026 Eligible:** Yes
+- **[Software Engineer - AI (f/m/div.)](https://jobs.smartrecruiters.com/BoschGroup/744000155993379-software-engineer-ai-f-m-div-?oga=true)** — Bosch
+  - **Location:** Lisboa, PT (on_site, not_remote)
+  - **Experience:** Experience not specified | **2026 Eligible:** No
+- **[Software Engineer – HVAC Configuration & Calculation Systems (m/f/d)](https://jobs.smartrecruiters.com/BoschGroup/744000155984349-software-engineer-hvac-configuration-calculation-systems-m-f-d-?oga=true)** — Bosch
+  - **Location:** Tranås, Jönköpings län, SE (on_site, not_remote)
+  - **Experience:** Experience not specified | **2026 Eligible:** No
+- **[PLC programozó géptervezési területre | PLC Programmer for Machine Design Area](https://jobs.smartrecruiters.com/BoschGroup/744000155981099-plc-programozo-geptervezesi-teruletre-plc-programmer-for-machine-design-area?oga=true)** — Bosch
+  - **Location:** Hatvan, HU (on_site, not_remote)
+  - **Experience:** Experience not specified | **2026 Eligible:** No
+- **[Internship in Modeling and Simulation of Heat Pump Systems](https://jobs.smartrecruiters.com/BoschGroup/744000155976242-internship-in-modeling-and-simulation-of-heat-pump-systems?oga=true)** — Bosch
+  - **Location:** Wernau (Neckar), BW, DE (on_site, not_remote)
+  - **Experience:** Internship (Student) | **2026 Eligible:** Yes
+- **[Senior DevOps Engineer ](https://jobs.smartrecruiters.com/BoschGroup/744000155966079-senior-devops-engineer-?oga=true)** — Bosch
+  - **Location:** Cluj-Napoca, CJ, RO (on_site, not_remote)
+  - **Experience:** 7+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Full-stack Developer with AI](https://jobs.smartrecruiters.com/BoschGroup/744000155962579-full-stack-developer-with-ai?oga=true)** — Bosch
+  - **Location:** Cluj-Napoca, CJ, RO (on_site, not_remote)
+  - **Experience:** 5+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[PLC Automation Engineer-ECF2](https://jobs.smartrecruiters.com/BoschGroup/744000155960139-plc-automation-engineer-ecf2?oga=true)** — Bosch
+  - **Location:** bengaluru, India (on_site, not_remote)
+  - **Experience:** 3+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Electronic Hardware Engineering Lead/Manager](https://jobs.smartrecruiters.com/BoschGroup/744000155956489-electronic-hardware-engineering-lead-manager?oga=true)** — Bosch
+  - **Location:** Ho Chi Minh, VN (on_site, not_remote)
+  - **Experience:** 10+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[IN_RBAI_Senior Engineer - Maintenance Shift Leader (Charcon)](https://jobs.smartrecruiters.com/BoschGroup/744000155952001-in-rbai-senior-engineer-maintenance-shift-leader-charcon-?oga=true)** — Bosch
+  - **Location:** Bengaluru, KA, India (on_site, not_remote)
+  - **Experience:** Experience not specified | **2026 Eligible:** No
+- **[Senior Equipment Engineer Lithography (w/m/div.)](https://jobs.smartrecruiters.com/BoschGroup/744000155952839-senior-equipment-engineer-lithography-w-m-div-?oga=true)** — Bosch
+  - **Location:** Dresden, SN, DE (on_site, not_remote)
+  - **Experience:** Senior / Experienced | **2026 Eligible:** No
+- **[[SX/EIT-MM] AI/Agent Engineers (1-year contract)](https://jobs.smartrecruiters.com/BoschGroup/744000155951284--sx-eit-mm-ai-agent-engineers-1-year-contract-?oga=true)** — Bosch
+  - **Location:** Ho Chi Minh, VN (on_site, not_remote)
+  - **Experience:** Needs Review (Ambiguous) | **2026 Eligible:** No
+- **[Development Engineer MEMS Process Technology (f/m/div.)](https://jobs.smartrecruiters.com/BoschGroup/744000155934559-development-engineer-mems-process-technology-f-m-div-?oga=true)** — Bosch
+  - **Location:** Reutlingen, BW, DE (on_site, not_remote)
+  - **Experience:** Experience not specified | **2026 Eligible:** No
+- **[PCB Layout Design Engineer ](https://jobs.smartrecruiters.com/BoschGroup/744000155930949-pcb-layout-design-engineer-?oga=true)** — Bosch
+  - **Location:** Budapest, HU (on_site, not_remote)
+  - **Experience:** Experience not specified | **2026 Eligible:** No
+- **[Electronics Hardware Design Engineer](https://jobs.smartrecruiters.com/BoschGroup/744000155927730-electronics-hardware-design-engineer?oga=true)** — Bosch
+  - **Location:** Jucu, Cluj, RO (on_site, not_remote)
+  - **Experience:** Experience not specified | **2026 Eligible:** No
+- **[Software Engineer at Bosch Thermotechnology AB](https://jobs.smartrecruiters.com/BoschGroup/744000155923010-software-engineer-at-bosch-thermotechnology-ab?oga=true)** — Bosch
+  - **Location:** Tranås, Jönköpings län, SE (on_site, not_remote)
+  - **Experience:** Experience not specified | **2026 Eligible:** No
+- **[[SX/EIT-MM] Embedded System Test Engineer - Home Appliances (1-year contract)](https://jobs.smartrecruiters.com/BoschGroup/744000155904234--sx-eit-mm-embedded-system-test-engineer-home-appliances-1-year-contract-?oga=true)** — Bosch
+  - **Location:** Tân Bình, Hồ Chí Minh, VN (on_site, not_remote)
+  - **Experience:** Experience not specified | **2026 Eligible:** No
+- **[Senior Data Scientist – AI, Data Engineering & Intelligent Automation](https://jobs.smartrecruiters.com/BoschGroup/744000155824479-senior-data-scientist-ai-data-engineering-intelligent-automation?oga=true)** — Bosch
+  - **Location:** bangalore, India (on_site, not_remote)
+  - **Experience:** 8+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Senior Data Scientist – AI, Data Engineering & Intelligent Automation](https://jobs.smartrecruiters.com/BoschGroup/744000155823818-senior-data-scientist-ai-data-engineering-intelligent-automation?oga=true)** — Bosch
+  - **Location:** bangalore, India (on_site, not_remote)
+  - **Experience:** 8+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[CI/CD Workflow Engineer_EBH](https://jobs.smartrecruiters.com/BoschGroup/744000155769159-ci-cd-workflow-engineer-ebh?oga=true)** — Bosch
+  - **Location:** hosur road bangalore, India (on_site, not_remote)
+  - **Experience:** 5+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Senior Cloud Engineer](https://jobs.smartrecruiters.com/BoschGroup/744000155762465-senior-cloud-engineer?oga=true)** — Bosch
+  - **Location:** Cluj-Napoca, CJ, RO (on_site, not_remote)
+  - **Experience:** 5+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Java Full Stack with Java & Angular, Pune](https://jobs.smartrecruiters.com/BoschGroup/744000155761606-java-full-stack-with-java-angular-pune?oga=true)** — Bosch
+  - **Location:** hosur road bangalore, India (on_site, not_remote)
+  - **Experience:** 7+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Application Engineer for ADAS Sensing ICs_RBCN/ME](https://jobs.smartrecruiters.com/BoschGroup/744000155750680-application-engineer-for-adas-sensing-ics-rbcn-me?oga=true)** — Bosch
+  - **Location:** Shanghai, CN (on_site, not_remote)
+  - **Experience:** 3+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[[EPM] Senior AWS Cloud DevOps Engineer (Joining Bonus)](https://jobs.smartrecruiters.com/BoschGroup/744000155748110--epm-senior-aws-cloud-devops-engineer-joining-bonus-?oga=true)** — Bosch
+  - **Location:** Hanoi, VN (on_site, not_remote)
+  - **Experience:** 4+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Senior Development Engineer](https://jobs.smartrecruiters.com/BoschGroup/744000155723739-senior-development-engineer?oga=true)** — Bosch
+  - **Location:** Manisa, TR (on_site, not_remote)
+  - **Experience:** Senior / Experienced | **2026 Eligible:** No
+- **[DevOps Engineer (Application Deployment & Configuration - K8S)](https://jobs.smartrecruiters.com/BoschGroup/744000155720139-devops-engineer-application-deployment-configuration-k8s-?oga=true)** — Bosch
+  - **Location:** bangalore, India (on_site, not_remote)
+  - **Experience:** 3+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[[EPM] Automotive Software Integration Engineer (C++/Python) – All Levels (Joining Bonus)](https://jobs.smartrecruiters.com/BoschGroup/744000155715549--epm-automotive-software-integration-engineer-c-python-all-levels-joining-bonus-?oga=true)** — Bosch
+  - **Location:** Hanoi, VN (on_site, not_remote)
+  - **Experience:** 4+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Senior Software Engineer (Python) - Automation & Developer Platforms](https://jobs.smartrecruiters.com/BoschGroup/744000155704714-senior-software-engineer-python-automation-developer-platforms?oga=true)** — Bosch
+  - **Location:** bangalore, India (on_site, not_remote)
+  - **Experience:** 8+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Extracurricular Internship: Gateway Firmware Engineer (f/m/div.)](https://jobs.smartrecruiters.com/BoschGroup/744000155702622-extracurricular-internship-gateway-firmware-engineer-f-m-div-?oga=true)** — Bosch
+  - **Location:** Aveiro, PT (on_site, not_remote)
+  - **Experience:** Internship (Student) | **2026 Eligible:** Yes
+- **[Test engineer- Electromobility high-voltage laboratories](https://jobs.smartrecruiters.com/BoschGroup/744000155691144-test-engineer-electromobility-high-voltage-laboratories?oga=true)** — Bosch
+  - **Location:** Budapest, HU (on_site, not_remote)
+  - **Experience:** Experience not specified | **2026 Eligible:** No
+- **[[FCM] Receptionist/Admin Intern](https://jobs.smartrecruiters.com/BoschGroup/744000155688019--fcm-receptionist-admin-intern?oga=true)** — Bosch
+  - **Location:** Hanoi, VN (on_site, not_remote)
+  - **Experience:** Internship (Student) | **2026 Eligible:** Yes
+- **[Lead Hardware Engineer](https://jobs.smartrecruiters.com/BoschGroup/744000155670148-lead-hardware-engineer?oga=true)** — Bosch
+  - **Location:** coimbatore, India (on_site, not_remote)
+  - **Experience:** 6+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Sr. Engineer AUTOSAR BSW developer RC5x - EDC3](https://jobs.smartrecruiters.com/BoschGroup/744000155664645-sr-engineer-autosar-bsw-developer-rc5x-edc3?oga=true)** — Bosch
+  - **Location:** bangalore, India (on_site, not_remote)
+  - **Experience:** 6+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[IT Application Operations Engineer](https://jobs.smartrecruiters.com/BoschGroup/744000155662139-it-application-operations-engineer?oga=true)** — Bosch
+  - **Location:** bengaluru, India (on_site, not_remote)
+  - **Experience:** 3+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[IN_RBAI_Engineer/Senior engineer -Production_IN](https://jobs.smartrecruiters.com/BoschGroup/744000155660589-in-rbai-engineer-senior-engineer-production-in?oga=true)** — Bosch
+  - **Location:** Bengaluru, KA, India (on_site, not_remote)
+  - **Experience:** 3+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[[EPM] 4 Automotive SiL/HiL Embedded C++ Engineer - All Levels (Joining Bonus)](https://jobs.smartrecruiters.com/BoschGroup/744000155660519--epm-4-automotive-sil-hil-embedded-c-engineer-all-levels-joining-bonus-?oga=true)** — Bosch
+  - **Location:** Ho Chi Minh city, VN (on_site, not_remote)
+  - **Experience:** 4+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Senior MATLAB/SIMULINK Software Engineer (f/m/div.)](https://jobs.smartrecruiters.com/BoschGroup/744000155515979-senior-matlab-simulink-software-engineer-f-m-div-?oga=true)** — Bosch
+  - **Location:** Cacia, Aveiro, PT (on_site, not_remote)
+  - **Experience:** Senior / Experienced | **2026 Eligible:** No
+- **[Senior Software Engineer (f/m/div.)](https://jobs.smartrecruiters.com/BoschGroup/744000155513889-senior-software-engineer-f-m-div-?oga=true)** — Bosch
+  - **Location:** Cacia, Aveiro, PT (on_site, not_remote)
+  - **Experience:** Senior / Experienced | **2026 Eligible:** No
+- **[Fejlesztőmérnök - eBike termékfejlesztés | Development engineer - eBike systems](https://jobs.smartrecruiters.com/BoschGroup/744000155483854-fejlesztomernok-ebike-termekfejlesztes-development-engineer-ebike-systems?oga=true)** — Bosch
+  - **Location:** Miskolc, HU (on_site, not_remote)
+  - **Experience:** Experience not specified | **2026 Eligible:** No
+- **[Working Student in Software Development – Python (f/m/div.)](https://jobs.smartrecruiters.com/BoschGroup/744000155476967-working-student-in-software-development-python-f-m-div-?oga=true)** — Bosch
+  - **Location:** Kusterdingen, BW, DE (on_site, not_remote)
+  - **Experience:** Experience not specified | **2026 Eligible:** No
+- **[HiL Test Engineer](https://jobs.smartrecruiters.com/BoschGroup/744000155454876-hil-test-engineer?oga=true)** — Bosch
+  - **Location:** bangalore, India (on_site, not_remote)
+  - **Experience:** Experience not specified | **2026 Eligible:** No
+- **[Full Stack Software Developer with AI expertise, Pune](https://jobs.smartrecruiters.com/BoschGroup/744000155451389-full-stack-software-developer-with-ai-expertise-pune?oga=true)** — Bosch
+  - **Location:** hosur road bangalore, India (on_site, not_remote)
+  - **Experience:** 3+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Product Development Engineer - NHA Series Support JaP](https://jobs.smartrecruiters.com/BoschGroup/744000155444296-product-development-engineer-nha-series-support-jap?oga=true)** — Bosch
+  - **Location:** Jaipur, RJ, India (on_site, not_remote)
+  - **Experience:** Needs Review (Ambiguous) | **2026 Eligible:** No
+- **[Electrical Engineer](https://jobs.smartrecruiters.com/BoschGroup/744000155439129-electrical-engineer?oga=true)** — Bosch
+  - **Location:** Blaj, Alba, RO (on_site, not_remote)
+  - **Experience:** Experience not specified | **2026 Eligible:** No
+- **[IoT Engineer Intern (Jakarta)](https://jobs.smartrecruiters.com/BoschGroup/744000155438299-iot-engineer-intern-jakarta-?oga=true)** — Bosch
+  - **Location:** South Jakarta, DKI Jakarta, ID (on_site, not_remote)
+  - **Experience:** Internship (Student) | **2026 Eligible:** Yes
+- **[IoT Engineer Intern (Batam)](https://jobs.smartrecruiters.com/BoschGroup/744000155438229-iot-engineer-intern-batam-?oga=true)** — Bosch
+  - **Location:** Batam, ID (on_site, not_remote)
+  - **Experience:** Internship (Student) | **2026 Eligible:** Yes
+- **[IT Support Intern](https://jobs.smartrecruiters.com/BoschGroup/744000155433589-it-support-intern?oga=true)** — Bosch
+  - **Location:** South Jakarta, DKI Jakarta, ID (on_site, not_remote)
+  - **Experience:** Internship (Student) | **2026 Eligible:** Yes
+- **[IT Operations and Support Intern](https://jobs.smartrecruiters.com/BoschGroup/744000155427793-it-operations-and-support-intern?oga=true)** — Bosch
+  - **Location:** Beograd, RS (on_site, not_remote)
   - **Experience:** Internship (Enrolled Students) | **2026 Eligible:** Yes
-- **[Staff Engineer, Software Development Engineering](https://jobs.smartrecruiters.com/WesternDigital/744000156223998-staff-engineer-software-development-engineering?oga=true)** — Western Digital
-  - **Location:** BangPa-in, PHRA NAKHON SI AYUTTHAYA, TH (on_site, not_remote)
+- **[Cloud Architect MS Azure - DevOps](https://jobs.smartrecruiters.com/BoschGroup/744000155427568-cloud-architect-ms-azure-devops?oga=true)** — Bosch
+  - **Location:** bangalore, India (on_site, not_remote)
   - **Experience:** 10+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Engineer, Product Design Engineering (New Graduate / 0-2 Years Experience)](https://jobs.smartrecruiters.com/WesternDigital/744000155977569-engineer-product-design-engineering-new-graduate-0-2-years-experience-?oga=true)** — Western Digital
-  - **Location:** Amphoe Si Maha Phot, TH (on_site, not_remote)
+- **[Test Engineer](https://jobs.smartrecruiters.com/BoschGroup/744000155423158-test-engineer?oga=true)** — Bosch
+  - **Location:** bengaluru, India (on_site, not_remote)
+  - **Experience:** 3+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[IN_RBIC_Data Engineer in manufacturing(Assistant Manager/Senior Engineer) _ChkP/MOE_IN](https://jobs.smartrecruiters.com/BoschGroup/744000155422299-in-rbic-data-engineer-in-manufacturing-assistant-manager-senior-engineer-chkp-moe-in?oga=true)** — Bosch
+  - **Location:** Kurli, MH, India (on_site, not_remote)
+  - **Experience:** 3+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[TW_Motorcycle Braking System Application Engineer_摩托車剎車系統調教工程師](https://jobs.smartrecruiters.com/BoschGroup/744000155421489-tw-motorcycle-braking-system-application-engineer-?oga=true)** — Bosch
+  - **Location:** Taipei, TW (on_site, not_remote)
   - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Staff Engineer, Engineering](https://jobs.smartrecruiters.com/WesternDigital/744000155922174-staff-engineer-engineering?oga=true)** — Western Digital
-  - **Location:** Bayan Lepas, Penang, MY (on_site, not_remote)
+- **[Test Engineer -MBD/MiL/SiL](https://jobs.smartrecruiters.com/BoschGroup/744000155420099-test-engineer-mbd-mil-sil?oga=true)** — Bosch
+  - **Location:** bengaluru, India (on_site, not_remote)
+  - **Experience:** Experience not specified | **2026 Eligible:** No
+- **[TW_ASIC Process Engineer (Bosch Sensortec)](https://jobs.smartrecruiters.com/BoschGroup/744000155420739-tw-asic-process-engineer-bosch-sensortec-?oga=true)** — Bosch
+  - **Location:** Taipei, TW (on_site, not_remote)
   - **Experience:** 4+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Principal RFIC Design Engineer](https://jobs.smartrecruiters.com/WesternDigital/744000155570360-principal-rfic-design-engineer?oga=true)** — Western Digital
-  - **Location:** San Jose, CA, United States (on_site, not_remote)
-  - **Experience:** 10+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Shift Engineer, Manufacturing Engineering](https://jobs.smartrecruiters.com/WesternDigital/744000155450889-shift-engineer-manufacturing-engineering?oga=true)** — Western Digital
-  - **Location:** Bayan Lepas, Penang, MY (on_site, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Staff Engineer, Manufacturing Equipment Engineering](https://jobs.smartrecruiters.com/WesternDigital/744000155441925-staff-engineer-manufacturing-equipment-engineering?oga=true)** — Western Digital
-  - **Location:** Bayan Lepas, Penang, MY (on_site, not_remote)
-  - **Experience:** 12+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Engineer, Manufacturing Engineering](https://jobs.smartrecruiters.com/WesternDigital/744000155411319-engineer-manufacturing-engineering?oga=true)** — Western Digital
-  - **Location:** Pasir Gudang, MY (on_site, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Testing Engineering, Manufacturing (AI)](https://jobs.smartrecruiters.com/WesternDigital/744000155156589-testing-engineering-manufacturing-ai-?oga=true)** — Western Digital
-  - **Location:** Shenzhen, Guangdong Province, CN (on_site, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Spring Co-op - Recording Electronics Data Analytics & Optimization](https://jobs.smartrecruiters.com/WesternDigital/744000155109379-spring-co-op-recording-electronics-data-analytics-optimization?oga=true)** — Western Digital
-  - **Location:** Rochester, MN, United States (on_site, not_remote)
-  - **Experience:** Internship (Student) | **2026 Eligible:** Yes
-- **[Staff Engineer, Hardware Development Engineering](https://jobs.smartrecruiters.com/WesternDigital/744000154961718-staff-engineer-hardware-development-engineering?oga=true)** — Western Digital
-  - **Location:** BangPa-in, PHRA NAKHON SI AYUTTHAYA, TH (on_site, not_remote)
-  - **Experience:** Senior / Experienced | **2026 Eligible:** No
-- **[Staff Mechanical Engineer (Fresh Graduates) - ATE](https://jobs.smartrecruiters.com/WesternDigital/744000154923759-staff-mechanical-engineer-fresh-graduates-ate?oga=true)** — Western Digital
-  - **Location:** Shenzhen, Guangdong Province, CN (on_site, not_remote)
-  - **Experience:** Senior / Experienced | **2026 Eligible:** No
-- **[Staff Testing Engineer (Fresh Graduates) - ATE](https://jobs.smartrecruiters.com/WesternDigital/744000154923709-staff-testing-engineer-fresh-graduates-ate?oga=true)** — Western Digital
-  - **Location:** Shenzhen, Guangdong Province, CN (on_site, not_remote)
-  - **Experience:** Senior / Experienced | **2026 Eligible:** No
-- **[Customer Failure Analysis Engineer](https://jobs.smartrecruiters.com/WesternDigital/744000154725809-customer-failure-analysis-engineer?oga=true)** — Western Digital
-  - **Location:** San Jose, CA, United States (on_site, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Senior Process Engineer ](https://jobs.smartrecruiters.com/WesternDigital/744000154402729-senior-process-engineer-?oga=true)** — Western Digital
-  - **Location:** Kuching, Sarawak, MY (on_site, not_remote)
-  - **Experience:** Senior / Experienced | **2026 Eligible:** No
-- **[Senior Equipment Engineer ](https://jobs.smartrecruiters.com/WesternDigital/744000154402519-senior-equipment-engineer-?oga=true)** — Western Digital
-  - **Location:** Kuching, Sarawak, MY (on_site, not_remote)
-  - **Experience:** Senior / Experienced | **2026 Eligible:** No
-- **[Senior Equipment Engineer ](https://jobs.smartrecruiters.com/WesternDigital/744000154400424-senior-equipment-engineer-?oga=true)** — Western Digital
-  - **Location:** Kuching, Sarawak, MY (on_site, not_remote)
-  - **Experience:** Senior / Experienced | **2026 Eligible:** No
-- **[Technician 5, Engineering (Sputter Target Management Technician)](https://jobs.smartrecruiters.com/WesternDigital/744000154210269-technician-5-engineering-sputter-target-management-technician-?oga=true)** — Western Digital
-  - **Location:** Bayan Lepas, Penang, MY (on_site, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Engineer, Analytical & Characterization Engineering](https://jobs.smartrecruiters.com/WesternDigital/744000154011119-engineer-analytical-characterization-engineering?oga=true)** — Western Digital
-  - **Location:** Petaling Jaya, Selangor, MY (on_site, not_remote)
-  - **Experience:** 1–2 YOE | **2026 Eligible:** Yes
-- **[Technologist R&D Engineer — Optical Design & Computational Photonics](https://jobs.smartrecruiters.com/WesternDigital/744000153492792-technologist-r-d-engineer-optical-design-computational-photonics?oga=true)** — Western Digital
-  - **Location:** Remote (Ulm, BW, DE) (remote, restricted_regions)
-  - **Experience:** 8+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Principal Test & Characterization Engineer — Advanced Photonic and Semiconductor Systems](https://jobs.smartrecruiters.com/WesternDigital/744000153493367-principal-test-characterization-engineer-advanced-photonic-and-semiconductor-systems?oga=true)** — Western Digital
-  - **Location:** Ulm, BW, DE (on_site, not_remote)
+- **[Senior HW engineer_ HC](https://jobs.smartrecruiters.com/BoschGroup/744000155417319-senior-hw-engineer-hc?oga=true)** — Bosch
+  - **Location:** Shanghai, CN (on_site, not_remote)
   - **Experience:** 5+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Principal Process Engineer — Advanced Semiconductor Device Development](https://jobs.smartrecruiters.com/WesternDigital/744000153496579-principal-process-engineer-advanced-semiconductor-device-development?oga=true)** — Western Digital
-  - **Location:** Ulm, BW, DE (on_site, not_remote)
-  - **Experience:** 5+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Supervisor, Manufacturing Engineering](https://jobs.smartrecruiters.com/WesternDigital/744000153394025-supervisor-manufacturing-engineering?oga=true)** — Western Digital
-  - **Location:** Bayan Lepas, Penang, MY (on_site, not_remote)
-  - **Experience:** 1–2 YOE | **2026 Eligible:** Yes
-- **[テストコードエンジニア_ Senior Engineer, Test Engineering](https://jobs.smartrecruiters.com/WesternDigital/744000153134619--senior-engineer-test-engineering?oga=true)** — Western Digital
-  - **Location:** Fujisawa, Kanagawa, JP (on_site, not_remote)
+- **[Senior Inverter Hardware Engineer_HC](https://jobs.smartrecruiters.com/BoschGroup/744000155413109-senior-inverter-hardware-engineer-hc?oga=true)** — Bosch
+  - **Location:** Shanghai, CN (on_site, not_remote)
   - **Experience:** Senior / Experienced | **2026 Eligible:** No
-- **[ Senior Engineer, Manufacturing Engineering](https://jobs.smartrecruiters.com/WesternDigital/744000153075908--senior-engineer-manufacturing-engineering?oga=true)** — Western Digital
-  - **Location:** Bayan Lepas, Penang, MY (on_site, not_remote)
-  - **Experience:** 3+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Engineer, Manufacturing Engineering](https://jobs.smartrecruiters.com/WesternDigital/744000152940080-engineer-manufacturing-engineering?oga=true)** — Western Digital
-  - **Location:** Bayan Lepas, Penang, MY (on_site, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Winter 2027 Intern/Co-op Development Engineer ](https://jobs.smartrecruiters.com/WesternDigital/744000152261929-winter-2027-intern-co-op-development-engineer-?oga=true)** — Western Digital
-  - **Location:** Rochester, MN, United States (on_site, not_remote)
+- **[[SX/BSV-VN] Embedded Test Engineer Intern](https://jobs.smartrecruiters.com/BoschGroup/744000155409889--sx-bsv-vn-embedded-test-engineer-intern?oga=true)** — Bosch
+  - **Location:** Ha Noi, VN (on_site, not_remote)
   - **Experience:** Internship (Student) | **2026 Eligible:** Yes
-- **[Senior Engineer, Manufacturing Engineering](https://jobs.smartrecruiters.com/WesternDigital/744000152080749-senior-engineer-manufacturing-engineering?oga=true)** — Western Digital
-  - **Location:** Amphoe Si Maha Phot, Prachin Buri, TH (on_site, not_remote)
-  - **Experience:** Senior / Experienced | **2026 Eligible:** No
-- **[Equipment Engineer, Manufacturing Engineering _Sarawak](https://jobs.smartrecruiters.com/WesternDigital/744000152066179-equipment-engineer-manufacturing-engineering-sarawak?oga=true)** — Western Digital
-  - **Location:** Kuching, Sarawak, MY (on_site, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Robotics Automation Engineer, Manufacturing Engineering](https://jobs.smartrecruiters.com/WesternDigital/744000152066139-robotics-automation-engineer-manufacturing-engineering?oga=true)** — Western Digital
-  - **Location:** Kuching, Sarawak, MY (on_site, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Mechanical Simulation Engineer](https://jobs.smartrecruiters.com/WesternDigital/744000151934209-mechanical-simulation-engineer?oga=true)** — Western Digital
-  - **Location:** San Jose, CA, United States (on_site, not_remote)
-  - **Experience:** 1–2 YOE | **2026 Eligible:** Yes
-- **[Electrical Supplier Quality Engineer](https://jobs.smartrecruiters.com/WesternDigital/744000151725678-electrical-supplier-quality-engineer?oga=true)** — Western Digital
-  - **Location:** Amphoe Si Maha Phot, Prachin Buri, TH (on_site, not_remote)
-  - **Experience:** 8+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Senior Engineer, Manufacturing Equipment Engineering](https://jobs.smartrecruiters.com/WesternDigital/744000151720079-senior-engineer-manufacturing-equipment-engineering?oga=true)** — Western Digital
-  - **Location:** Bayan Lepas, Penang, MY (on_site, not_remote)
-  - **Experience:** 8+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Probe Process Engineer](https://jobs.smartrecruiters.com/WesternDigital/744000151672291-probe-process-engineer?oga=true)** — Western Digital
-  - **Location:** Fremont, CA, United States (on_site, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Automation & Tooling Engineer](https://jobs.smartrecruiters.com/WesternDigital/744000151659160-automation-tooling-engineer?oga=true)** — Western Digital
-  - **Location:** BangPa-in, PHRA NAKHON SI AYUTTHAYA, TH (on_site, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Technologist, Contamination Control Engineering](https://jobs.smartrecruiters.com/WesternDigital/744000150947998-technologist-contamination-control-engineering?oga=true)** — Western Digital
-  - **Location:** Amphoe Si Maha Phot, Prachin Buri, TH (on_site, not_remote)
-  - **Experience:** 10+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Technician 3, Engineering ](https://jobs.smartrecruiters.com/WesternDigital/744000150924291-technician-3-engineering-?oga=true)** — Western Digital
-  - **Location:** Petaling Jaya, Selangor, MY (on_site, not_remote)
-  - **Experience:** Needs Review (Ambiguous) | **2026 Eligible:** No
-- **[Senior Engineer, Manufacturing Engineering](https://jobs.smartrecruiters.com/WesternDigital/744000150801979-senior-engineer-manufacturing-engineering?oga=true)** — Western Digital
-  - **Location:** Bayan Lepas, Penang, MY (on_site, not_remote)
-  - **Experience:** 3+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Technician IV, Engineering (Data Management, System Support and Troubleshooting)](https://jobs.smartrecruiters.com/WesternDigital/744000150800389-technician-iv-engineering-data-management-system-support-and-troubleshooting-?oga=true)** — Western Digital
-  - **Location:** Biñan City, LAGUNA, PH (on_site, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Senior Engineer – SIT Lab (Customer Validation)](https://jobs.smartrecruiters.com/WesternDigital/744000150783019-senior-engineer-sit-lab-customer-validation-?oga=true)** — Western Digital
-  - **Location:** Irvine, CA, United States (on_site, not_remote)
-  - **Experience:** 3+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Engineer, Software Development Engineering (Embedded)](https://jobs.smartrecruiters.com/WesternDigital/744000150594619-engineer-software-development-engineering-embedded-?oga=true)** — Western Digital
-  - **Location:** Petaling Jaya, Selangor, MY (on_site, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Engineer, Software Development Engineering (Embedded)](https://jobs.smartrecruiters.com/WesternDigital/744000150594389-engineer-software-development-engineering-embedded-?oga=true)** — Western Digital
-  - **Location:** Petaling Jaya, Selangor, MY (on_site, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Engineer, Software Development Engineering (Embedded)](https://jobs.smartrecruiters.com/WesternDigital/744000150567865-engineer-software-development-engineering-embedded-?oga=true)** — Western Digital
-  - **Location:** Petaling Jaya, Selangor, MY (on_site, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Senior Engineer, Applications Engineering (APC)](https://jobs.smartrecruiters.com/WesternDigital/744000150220789-senior-engineer-applications-engineering-apc-?oga=true)** — Western Digital
-  - **Location:** Fremont, CA, United States (on_site, not_remote)
-  - **Experience:** Senior / Experienced | **2026 Eligible:** No
-- **[Post Sputter Process Engineer, Manufacturing Engineering](https://jobs.smartrecruiters.com/WesternDigital/744000150176060-post-sputter-process-engineer-manufacturing-engineering?oga=true)** — Western Digital
-  - **Location:** Bayan Lepas, Penang, MY (on_site, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Sputter Engineer (Target Management)](https://jobs.smartrecruiters.com/WesternDigital/744000149997918-sputter-engineer-target-management-?oga=true)** — Western Digital
-  - **Location:** George Town, Penang, MY (on_site, not_remote)
-  - **Experience:** 1–2 YOE | **2026 Eligible:** Yes
-- **[Spring 2027 Co-Op - AI Systems Strategy](https://jobs.smartrecruiters.com/WesternDigital/744000149367234-spring-2027-co-op-ai-systems-strategy?oga=true)** — Western Digital
-  - **Location:** Rochester, MN, United States (on_site, not_remote)
-  - **Experience:** Internship (Student) | **2026 Eligible:** Yes
-- **[Intern - Technologist, Hardware Development Engineering (Studying Ph.D Degree)](https://jobs.smartrecruiters.com/WesternDigital/744000149229769-intern-technologist-hardware-development-engineering-studying-ph-d-degree-?oga=true)** — Western Digital
-  - **Location:** BangPa-in, PHRA NAKHON SI AYUTTHAYA, TH (on_site, not_remote)
-  - **Experience:** Internship (Student) | **2026 Eligible:** Yes
-- **[Senior Equipment Engineer ](https://jobs.smartrecruiters.com/WesternDigital/744000149227739-senior-equipment-engineer-?oga=true)** — Western Digital
-  - **Location:** Kuching, Sarawak, MY (on_site, not_remote)
-  - **Experience:** Senior / Experienced | **2026 Eligible:** No
-- **[Senior Equipment Engineer ](https://jobs.smartrecruiters.com/WesternDigital/744000149227654-senior-equipment-engineer-?oga=true)** — Western Digital
-  - **Location:** Kuching, Sarawak, MY (on_site, not_remote)
-  - **Experience:** Senior / Experienced | **2026 Eligible:** No
-- **[Senior Equipment Engineer ](https://jobs.smartrecruiters.com/WesternDigital/744000149227369-senior-equipment-engineer-?oga=true)** — Western Digital
-  - **Location:** Kuching, Sarawak, MY (on_site, not_remote)
-  - **Experience:** Senior / Experienced | **2026 Eligible:** No
-- **[Senior Equipment Engineer ](https://jobs.smartrecruiters.com/WesternDigital/744000149227269-senior-equipment-engineer-?oga=true)** — Western Digital
-  - **Location:** Kuching, Sarawak, MY (on_site, not_remote)
-  - **Experience:** Senior / Experienced | **2026 Eligible:** No
-- **[Senior Equipment Engineer](https://jobs.smartrecruiters.com/WesternDigital/744000149227120-senior-equipment-engineer?oga=true)** — Western Digital
-  - **Location:** Kuching, Sarawak, MY (on_site, not_remote)
-  - **Experience:** Senior / Experienced | **2026 Eligible:** No
-- **[Senior Equipment Engineer ](https://jobs.smartrecruiters.com/WesternDigital/744000149227039-senior-equipment-engineer-?oga=true)** — Western Digital
-  - **Location:** Kuching, Sarawak, MY (on_site, not_remote)
-  - **Experience:** Senior / Experienced | **2026 Eligible:** No
-- **[Spring 2027 Co-Op - Channel Integration](https://jobs.smartrecruiters.com/WesternDigital/744000149105974-spring-2027-co-op-channel-integration?oga=true)** — Western Digital
-  - **Location:** Rochester, MN, United States (on_site, not_remote)
-  - **Experience:** Internship (Student) | **2026 Eligible:** Yes
-- **[Summer/Fall 2027 Co-Op: Channel Integration](https://jobs.smartrecruiters.com/WesternDigital/744000149106240-summer-fall-2027-co-op-channel-integration?oga=true)** — Western Digital
-  - **Location:** Rochester, MN, United States (on_site, not_remote)
-  - **Experience:** Internship (Student) | **2026 Eligible:** Yes
-- **[Intern - Maintenance Engineer (Studying Bachelor or Master's Degree)](https://jobs.smartrecruiters.com/WesternDigital/744000148418653-intern-maintenance-engineer-studying-bachelor-or-master-s-degree-?oga=true)** — Western Digital
-  - **Location:** BangPa-in, PHRA NAKHON SI AYUTTHAYA, TH (on_site, not_remote)
-  - **Experience:** Internship (Student) | **2026 Eligible:** Yes
-- **[Intern - Maintenance Engineer (Studying Bachelor or Master's Degree)](https://jobs.smartrecruiters.com/WesternDigital/744000148418919-intern-maintenance-engineer-studying-bachelor-or-master-s-degree-?oga=true)** — Western Digital
-  - **Location:** BangPa-in, PHRA NAKHON SI AYUTTHAYA, TH (on_site, not_remote)
-  - **Experience:** Internship (Student) | **2026 Eligible:** Yes
-- **[Intern - Maintenance Engineer (Studying Bachelor or Master's Degree)](https://jobs.smartrecruiters.com/WesternDigital/744000148418712-intern-maintenance-engineer-studying-bachelor-or-master-s-degree-?oga=true)** — Western Digital
-  - **Location:** BangPa-in, PHRA NAKHON SI AYUTTHAYA, TH (on_site, not_remote)
-  - **Experience:** Internship (Student) | **2026 Eligible:** Yes
-- **[Automation Engineer, Manufacturing ](https://jobs.smartrecruiters.com/WesternDigital/744000148018831-automation-engineer-manufacturing-?oga=true)** — Western Digital
-  - **Location:** Shenzhen, Guangdong Province, CN (on_site, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Engineer, Software Development (Embedded)](https://jobs.smartrecruiters.com/WesternDigital/744000147840880-engineer-software-development-embedded-?oga=true)** — Western Digital
-  - **Location:** Petaling Jaya, Selangor, MY (on_site, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Process Engineer, Plasma (m/f/d)](https://jobs.smartrecruiters.com/WesternDigital/744000146989755-process-engineer-plasma-m-f-d-?oga=true)** — Western Digital
-  - **Location:** Ulm, BW, DE (on_site, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Staff Engineer - Vacuum Coating Equipment Design ](https://jobs.smartrecruiters.com/WesternDigital/744000146607510-staff-engineer-vacuum-coating-equipment-design-?oga=true)** — Western Digital
-  - **Location:** Shenzhen, Guangdong Province, CN (on_site, not_remote)
-  - **Experience:** 10+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Staff Engineer - Vacuum Coating Equipment Design ](https://jobs.smartrecruiters.com/WesternDigital/744000146607679-staff-engineer-vacuum-coating-equipment-design-?oga=true)** — Western Digital
-  - **Location:** Shenzhen, Guangdong Province, CN (on_site, not_remote)
-  - **Experience:** 10+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Staff Engineer -PLC / Electrical Engineer](https://jobs.smartrecruiters.com/WesternDigital/744000146388809-staff-engineer-plc-electrical-engineer?oga=true)** — Western Digital
-  - **Location:** Shenzhen, Guangdong Province, CN (on_site, not_remote)
-  - **Experience:** 5+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Staff Engineer - Vacuum Coating Equipment Design ](https://jobs.smartrecruiters.com/WesternDigital/744000146388679-staff-engineer-vacuum-coating-equipment-design-?oga=true)** — Western Digital
-  - **Location:** Shenzhen, Guangdong Province, CN (on_site, not_remote)
-  - **Experience:** 10+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Manager 5, Program Management Engineering](https://jobs.smartrecruiters.com/WesternDigital/744000146385568-manager-5-program-management-engineering?oga=true)** — Western Digital
-  - **Location:** Amphoe Si Maha Phot, Prachin Buri, TH (on_site, not_remote)
-  - **Experience:** 5+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Manager 3, Program Management Engineering](https://jobs.smartrecruiters.com/WesternDigital/744000146385348-manager-3-program-management-engineering?oga=true)** — Western Digital
-  - **Location:** Amphoe Si Maha Phot, Prachin Buri, TH (on_site, not_remote)
-  - **Experience:** 5+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Senior Engineer, Manufacturing Equipment Engineering](https://jobs.smartrecruiters.com/WesternDigital/744000145888968-senior-engineer-manufacturing-equipment-engineering?oga=true)** — Western Digital
-  - **Location:** Amphoe Si Maha Phot, Prachin Buri, TH (on_site, not_remote)
-  - **Experience:** 3+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Principal Mechanical Engineer, Advanced Test & Equipment](https://jobs.smartrecruiters.com/WesternDigital/744000145878362-principal-mechanical-engineer-advanced-test-equipment?oga=true)** — Western Digital
-  - **Location:** Shenzhen, Guangdong Province, CN (on_site, not_remote)
-  - **Experience:** Senior / Experienced | **2026 Eligible:** No
-- **[Intern - Process Engineer](https://jobs.smartrecruiters.com/WesternDigital/744000145431699-intern-process-engineer?oga=true)** — Western Digital
-  - **Location:** Pasir Gudang, MY (on_site, not_remote)
-  - **Experience:** Internship (Student) | **2026 Eligible:** Yes
-- **[Technician 2, Failure Analysis Engineering ](https://jobs.smartrecruiters.com/WesternDigital/744000145211871-technician-2-failure-analysis-engineering-?oga=true)** — Western Digital
-  - **Location:** Bayan Lepas, Penang, MY (on_site, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Intern - AI Information Technology (Studying Master's and Bachelor Degree) ](https://jobs.smartrecruiters.com/WesternDigital/744000145156358-intern-ai-information-technology-studying-master-s-and-bachelor-degree-?oga=true)** — Western Digital
-  - **Location:** BangPa-in, PHRA NAKHON SI AYUTTHAYA, TH (on_site, not_remote)
-  - **Experience:** Internship (Student) | **2026 Eligible:** Yes
-- **[Servo Control Engineer](https://jobs.smartrecruiters.com/WesternDigital/744000144103580-servo-control-engineer?oga=true)** — Western Digital
-  - **Location:** San Jose, CA, United States (on_site, not_remote)
-  - **Experience:** 1–2 YOE | **2026 Eligible:** Yes
-- **[Engineer/Chemist — Chemical Laboratory](https://jobs.smartrecruiters.com/WesternDigital/744000143429979-engineer-chemist-chemical-laboratory?oga=true)** — Western Digital
-  - **Location:** Bayan Lepas, Penang, MY (on_site, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Thin Film Processing Engineer ](https://jobs.smartrecruiters.com/WesternDigital/744000143374179-thin-film-processing-engineer-?oga=true)** — Western Digital
-  - **Location:** San Jose, CA, United States (on_site, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Senior Engineer, Systems Design Engineering ](https://jobs.smartrecruiters.com/WesternDigital/744000143229429-senior-engineer-systems-design-engineering-?oga=true)** — Western Digital
-  - **Location:** Petaling Jaya, MY (on_site, not_remote)
-  - **Experience:** Senior / Experienced | **2026 Eligible:** No
-- **[Engineer, Manufacturing Engineering](https://jobs.smartrecruiters.com/WesternDigital/744000143223919-engineer-manufacturing-engineering?oga=true)** — Western Digital
-  - **Location:** Biñan City, LAGUNA, PH (on_site, not_remote)
-  - **Experience:** 0–1 YOE | **2026 Eligible:** Yes
-- **[Summer 2027 Intern - Software Engineering](https://jobs.smartrecruiters.com/WesternDigital/744000143171017-summer-2027-intern-software-engineering?oga=true)** — Western Digital
-  - **Location:** San Jose, CA, United States (on_site, not_remote)
-  - **Experience:** Internship (Student) | **2026 Eligible:** Yes
-- **[Supervisor, Manufacturing Engineering](https://jobs.smartrecruiters.com/WesternDigital/744000143021729-supervisor-manufacturing-engineering?oga=true)** — Western Digital
-  - **Location:** Bayan Lepas, Penang, MY (on_site, not_remote)
-  - **Experience:** 1–2 YOE | **2026 Eligible:** Yes
-- **[Software Engineer (Apps) ](https://jobs.smartrecruiters.com/WesternDigital/744000142878952-software-engineer-apps-?oga=true)** — Western Digital
-  - **Location:** San Jose, CA, United States (on_site, not_remote)
-  - **Experience:** 1–2 YOE | **2026 Eligible:** Yes
-- **[Senior Mac Engineer](https://jobs.smartrecruiters.com/WesternDigital/744000142782899-senior-mac-engineer?oga=true)** — Western Digital
-  - **Location:** Irvine, CA, United States (on_site, not_remote)
-  - **Experience:** 8+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[ Senior Engineer, Manufacturing Engineering](https://jobs.smartrecruiters.com/WesternDigital/744000142780429--senior-engineer-manufacturing-engineering?oga=true)** — Western Digital
-  - **Location:** Bayan Lepas, Penang, MY (on_site, not_remote)
-  - **Experience:** 3+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Integration Engineer](https://jobs.smartrecruiters.com/WesternDigital/744000142717014-integration-engineer?oga=true)** — Western Digital
-  - **Location:** San Jose, CA, United States (on_site, not_remote)
-  - **Experience:** 1–2 YOE | **2026 Eligible:** Yes
-- **[Internship - Software Engineering](https://jobs.smartrecruiters.com/WesternDigital/744000142050119-internship-software-engineering?oga=true)** — Western Digital
-  - **Location:** Petaling Jaya, Selangor, MY (on_site, not_remote)
-  - **Experience:** Internship (Student) | **2026 Eligible:** Yes
-- **[Intern, Firmware Engineering](https://jobs.smartrecruiters.com/WesternDigital/744000141840819-intern-firmware-engineering?oga=true)** — Western Digital
-  - **Location:** Petaling Jaya, Selangor, MY (on_site, not_remote)
-  - **Experience:** Internship (Student) | **2026 Eligible:** Yes
-- **[Engineer, Firmware Engineering](https://jobs.smartrecruiters.com/WesternDigital/744000141840689-engineer-firmware-engineering?oga=true)** — Western Digital
-  - **Location:** Petaling Jaya, Selangor, MY (on_site, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Engineer, Firmware Engineering](https://jobs.smartrecruiters.com/WesternDigital/744000141840499-engineer-firmware-engineering?oga=true)** — Western Digital
-  - **Location:** Petaling Jaya, Selangor, MY (on_site, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Staff Engineer, Industrial Engineering](https://jobs.smartrecruiters.com/WesternDigital/744000141635258-staff-engineer-industrial-engineering?oga=true)** — Western Digital
-  - **Location:** BangPa-in, PHRA NAKHON SI AYUTTHAYA, TH (on_site, not_remote)
-  - **Experience:** Senior / Experienced | **2026 Eligible:** No
-- **[HDD Firmware Validation Engineer - FIT and Script Development](https://jobs.smartrecruiters.com/WesternDigital/744000141630949-hdd-firmware-validation-engineer-fit-and-script-development?oga=true)** — Western Digital
-  - **Location:** Petaling Jaya, Selangor, MY (on_site, not_remote)
-  - **Experience:** 0–2 YOE (Fresher Friendly) | **2026 Eligible:** Yes
-- **[Intern - Manufacturing Engineer](https://jobs.smartrecruiters.com/WesternDigital/744000141402859-intern-manufacturing-engineer?oga=true)** — Western Digital
-  - **Location:** Kuching, Sarawak, MY (on_site, not_remote)
-  - **Experience:** Internship (Student) | **2026 Eligible:** Yes
-- **[Intern - Data Science](https://jobs.smartrecruiters.com/WesternDigital/744000141229015-intern-data-science?oga=true)** — Western Digital
-  - **Location:** Bayan Lepas, Penang, MY (on_site, not_remote)
-  - **Experience:** Internship (Student) | **2026 Eligible:** Yes
-- **[Senior Engineer, Systems Design Engineering ](https://jobs.smartrecruiters.com/WesternDigital/744000141229809-senior-engineer-systems-design-engineering-?oga=true)** — Western Digital
-  - **Location:** Petaling Jaya, Selangor, MY (on_site, not_remote)
-  - **Experience:** Senior / Experienced | **2026 Eligible:** No
-- **[Intern Firmware Engineering](https://jobs.smartrecruiters.com/WesternDigital/744000141227773-intern-firmware-engineering?oga=true)** — Western Digital
-  - **Location:** Petaling Jaya, Selangor, MY (on_site, not_remote)
-  - **Experience:** Internship (Student) | **2026 Eligible:** Yes
-- **[Intern - Manufacturing Engineer](https://jobs.smartrecruiters.com/WesternDigital/744000141175090-intern-manufacturing-engineer?oga=true)** — Western Digital
-  - **Location:** Kuching, Sarawak, MY (on_site, not_remote)
-  - **Experience:** Internship (Student) | **2026 Eligible:** Yes
-- **[Principal / Technologist Firmware Engineer](https://jobs.smartrecruiters.com/WesternDigital/744000141166179-principal-technologist-firmware-engineer?oga=true)** — Western Digital
-  - **Location:** Shenzhen, Guangdong Province, CN (on_site, not_remote)
-  - **Experience:** 8+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Summer 2027 Intern - Hardware Engineering](https://jobs.smartrecruiters.com/WesternDigital/744000140949875-summer-2027-intern-hardware-engineering?oga=true)** — Western Digital
-  - **Location:** San Jose, CA, United States (on_site, not_remote)
-  - **Experience:** Internship (Student) | **2026 Eligible:** Yes
-- **[Hardware Engineer](https://jobs.smartrecruiters.com/WesternDigital/744000140947335-hardware-engineer?oga=true)** — Western Digital
-  - **Location:** San Jose, CA, United States (on_site, not_remote)
-  - **Experience:** 1–2 YOE | **2026 Eligible:** Yes
-- **[Internship - Manufacturing IT ](https://jobs.smartrecruiters.com/WesternDigital/744000140202450-internship-manufacturing-it-?oga=true)** — Western Digital
-  - **Location:** Petaling Jaya, Selangor, MY (on_site, not_remote)
-  - **Experience:** Internship (Student) | **2026 Eligible:** Yes
-- **[Software Engineer](https://jobs.smartrecruiters.com/WesternDigital/744000138717897-software-engineer?oga=true)** — Western Digital
-  - **Location:** San Jose, CA, United States (on_site, not_remote)
-  - **Experience:** 1–2 YOE | **2026 Eligible:** Yes
-- **[Photo Equipment Engineering](https://jobs.smartrecruiters.com/WesternDigital/744000138197979-photo-equipment-engineering?oga=true)** — Western Digital
-  - **Location:** San Jose, CA, United States (on_site, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Fall 2026 PhD Intern - Hardware Development Engineering](https://jobs.smartrecruiters.com/WesternDigital/744000138191379-fall-2026-phd-intern-hardware-development-engineering?oga=true)** — Western Digital
-  - **Location:** Fremont, CA, United States (on_site, not_remote)
-  - **Experience:** Internship (Student) | **2026 Eligible:** Yes
-- **[Senior Engineer, Firmware Engineering](https://jobs.smartrecruiters.com/WesternDigital/744000137816824-senior-engineer-firmware-engineering?oga=true)** — Western Digital
-  - **Location:** Petaling Jaya, Selangor, MY (on_site, not_remote)
-  - **Experience:** Senior / Experienced | **2026 Eligible:** No
-- **[Senior Firmware Engineer](https://jobs.smartrecruiters.com/WesternDigital/744000137816775-senior-firmware-engineer?oga=true)** — Western Digital
-  - **Location:** Petaling Jaya, Selangor, MY (on_site, not_remote)
-  - **Experience:** Senior / Experienced | **2026 Eligible:** No
-- **[Senior Engineer, Process Engineering](https://jobs.smartrecruiters.com/WesternDigital/744000137397116-senior-engineer-process-engineering?oga=true)** — Western Digital
-  - **Location:** Bayan Lepas, Penang, MY (on_site, not_remote)
-  - **Experience:** Senior / Experienced | **2026 Eligible:** No
-- **[Intern - Maintenance Engineer (Studying Master's Degree)](https://jobs.smartrecruiters.com/WesternDigital/744000137360008-intern-maintenance-engineer-studying-master-s-degree-?oga=true)** — Western Digital
-  - **Location:** BangPa-in, PHRA NAKHON SI AYUTTHAYA, TH (on_site, not_remote)
-  - **Experience:** Internship (Student) | **2026 Eligible:** Yes
-- **[Intern - Maintenance Engineer (Studying Master's Degree)](https://jobs.smartrecruiters.com/WesternDigital/744000137359058-intern-maintenance-engineer-studying-master-s-degree-?oga=true)** — Western Digital
-  - **Location:** BangPa-in, PHRA NAKHON SI AYUTTHAYA, TH (on_site, not_remote)
-  - **Experience:** Internship (Student) | **2026 Eligible:** Yes
-- **[Intern - Maintenance Engineer (Studying Master's Degree)](https://jobs.smartrecruiters.com/WesternDigital/744000137358938-intern-maintenance-engineer-studying-master-s-degree-?oga=true)** — Western Digital
-  - **Location:** BangPa-in, PHRA NAKHON SI AYUTTHAYA, TH (on_site, not_remote)
-  - **Experience:** Internship (Student) | **2026 Eligible:** Yes
-- **[Intern - Automation Development Engineer (Studying Master's Degree)](https://jobs.smartrecruiters.com/WesternDigital/744000136959345-intern-automation-development-engineer-studying-master-s-degree-?oga=true)** — Western Digital
-  - **Location:** BangPa-in, PHRA NAKHON SI AYUTTHAYA, TH (on_site, not_remote)
-  - **Experience:** Internship (Student) | **2026 Eligible:** Yes
-- **[Intern - Automation Development Engineer (Studying Master's Degree)](https://jobs.smartrecruiters.com/WesternDigital/744000136954658-intern-automation-development-engineer-studying-master-s-degree-?oga=true)** — Western Digital
-  - **Location:** BangPa-in, PHRA NAKHON SI AYUTTHAYA, TH (on_site, not_remote)
-  - **Experience:** Internship (Student) | **2026 Eligible:** Yes
-- **[Reliability Integration and Failure Analysis Engineer ](https://jobs.smartrecruiters.com/WesternDigital/744000136546820-reliability-integration-and-failure-analysis-engineer-?oga=true)** — Western Digital
-  - **Location:** San Jose, CA, United States (on_site, not_remote)
-  - **Experience:** 1–2 YOE | **2026 Eligible:** Yes
-- **[Senior Engineer, Equipment Engineering](https://jobs.smartrecruiters.com/WesternDigital/744000136376108-senior-engineer-equipment-engineering?oga=true)** — Western Digital
-  - **Location:** Bayan Lepas, Penang, MY (on_site, not_remote)
-  - **Experience:** Senior / Experienced | **2026 Eligible:** No
-- **[Intern - Maintenance Technician (นักศึกษาฝึกงาน ผู้ช่วยช่างซ่อมบำรุง) Start in January 2027](https://jobs.smartrecruiters.com/WesternDigital/744000135237229-intern-maintenance-technician-start-in-january-2027?oga=true)** — Western Digital
-  - **Location:** BangPa-in, PHRA NAKHON SI AYUTTHAYA, TH (on_site, not_remote)
-  - **Experience:** Internship (Student) | **2026 Eligible:** Yes
-- **[Engineer, Data Analytics Engineering](https://jobs.smartrecruiters.com/WesternDigital/744000135170340-engineer-data-analytics-engineering?oga=true)** — Western Digital
-  - **Location:** Biñan City, LAGUNA, PH (on_site, not_remote)
-  - **Experience:** 0–1 YOE | **2026 Eligible:** Yes
-- **[Staff Engineer, Manufacturing Engineering](https://jobs.smartrecruiters.com/WesternDigital/744000134687099-staff-engineer-manufacturing-engineering?oga=true)** — Western Digital
-  - **Location:** Bayan Lepas, Penang, MY (on_site, not_remote)
-  - **Experience:** Senior / Experienced | **2026 Eligible:** No
-- **[Intern - Maintenance Technician (นักศึกษาฝึกงาน ผู้ช่วยช่างซ่อมบำรุง) Start in January 2027](https://jobs.smartrecruiters.com/WesternDigital/744000134646509-intern-maintenance-technician-start-in-january-2027?oga=true)** — Western Digital
-  - **Location:** BangPa-in, PHRA NAKHON SI AYUTTHAYA, TH (on_site, not_remote)
-  - **Experience:** Internship (Student) | **2026 Eligible:** Yes
-- **[Internship - Software Development (Embedded)](https://jobs.smartrecruiters.com/WesternDigital/744000134410659-internship-software-development-embedded-?oga=true)** — Western Digital
-  - **Location:** Petaling Jaya, Selangor, MY (on_site, not_remote)
-  - **Experience:** Internship (Student) | **2026 Eligible:** Yes
-- **[Engineer - Quality Assurance Engineering](https://jobs.smartrecruiters.com/WesternDigital/744000134402775-engineer-quality-assurance-engineering?oga=true)** — Western Digital
-  - **Location:** Bayan Lepas, Penang, MY (on_site, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Principal Engineer, Equipment Engineering](https://jobs.smartrecruiters.com/WesternDigital/744000134402969-principal-engineer-equipment-engineering?oga=true)** — Western Digital
-  - **Location:** Bayan Lepas, Penang, MY (on_site, not_remote)
-  - **Experience:** 20+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Test & Characterization Staff Engineer](https://jobs.smartrecruiters.com/WesternDigital/744000133875967-test-characterization-staff-engineer?oga=true)** — Western Digital
-  - **Location:** Shenzhen, Guangdong, CN (on_site, not_remote)
-  - **Experience:** Senior / Experienced | **2026 Eligible:** No
-- **[Senior Engineer, Equipment Engineering](https://jobs.smartrecruiters.com/WesternDigital/744000133868249-senior-engineer-equipment-engineering?oga=true)** — Western Digital
-  - **Location:** Bayan Lepas, Penang, MY (on_site, not_remote)
-  - **Experience:** 8+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Lead Software Engineer - Systems](https://jobs.smartrecruiters.com/Freshworks/744000154405299-lead-software-engineer-systems?oga=true)** — Freshworks
-  - **Location:** Chennai, India (on_site, not_remote)
-  - **Experience:** 6+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Principal Engineer - Machine Learning](https://jobs.smartrecruiters.com/Freshworks/744000152914589-principal-engineer-machine-learning?oga=true)** — Freshworks
-  - **Location:** Hyderabad, TS, India (on_site, not_remote)
-  - **Experience:** 18+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Principal Engineer - Machine Learning](https://jobs.smartrecruiters.com/Freshworks/744000152895704-principal-engineer-machine-learning?oga=true)** — Freshworks
-  - **Location:** Chennai, TN, India (on_site, not_remote)
-  - **Experience:** 18+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Lead Software Engineer - Site Reliability](https://jobs.smartrecruiters.com/Freshworks/744000151772990-lead-software-engineer-site-reliability?oga=true)** — Freshworks
-  - **Location:** Hyderabad, TS, India (on_site, not_remote)
-  - **Experience:** 12+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Senior Staff Engineer - Systems](https://jobs.smartrecruiters.com/Freshworks/744000150937764-senior-staff-engineer-systems?oga=true)** — Freshworks
-  - **Location:** Chennai, TN, India (on_site, not_remote)
-  - **Experience:** 12+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Lead Software Engineer - Full Stack](https://jobs.smartrecruiters.com/Freshworks/744000150608630-lead-software-engineer-full-stack?oga=true)** — Freshworks
-  - **Location:** Chennai, India (on_site, not_remote)
-  - **Experience:** 5+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Senior Director, Engineering - AI Studio (CX & EX)](https://jobs.smartrecruiters.com/Freshworks/744000147296104-senior-director-engineering-ai-studio-cx-ex-?oga=true)** — Freshworks
-  - **Location:** Chennai, TN, India (on_site, not_remote)
-  - **Experience:** 15+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Lead Software Engineer - Full Stack](https://jobs.smartrecruiters.com/Freshworks/744000137424679-lead-software-engineer-full-stack?oga=true)** — Freshworks
-  - **Location:** Hyderabad, India (on_site, not_remote)
-  - **Experience:** 5+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Staff Backend AI Platform Engineer](https://jobs.smartrecruiters.com/Freshworks/744000135568933-staff-backend-ai-platform-engineer?oga=true)** — Freshworks
-  - **Location:** San Mateo, United States (on_site, not_remote)
-  - **Experience:** 6+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Senior Software Developer - Backend](https://jobs.smartrecruiters.com/ixigo/744000156277867-senior-software-developer-backend?oga=true)** — ixigo
-  - **Location:** Gurugram, India (on_site, not_remote)
-  - **Experience:** 6+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Senior Software Engineer - Android](https://jobs.smartrecruiters.com/ixigo/744000155667589-senior-software-engineer-android?oga=true)** — ixigo
-  - **Location:** Gurugram, India (on_site, not_remote)
-  - **Experience:** 3+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Principal Engineer - Backend](https://jobs.smartrecruiters.com/ixigo/744000155221159-principal-engineer-backend?oga=true)** — ixigo
-  - **Location:** Gurugram, India (on_site, not_remote)
-  - **Experience:** 5+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Senior Software Engineer - Web](https://jobs.smartrecruiters.com/ixigo/744000150592889-senior-software-engineer-web?oga=true)** — ixigo
-  - **Location:** Gurugram, India (on_site, not_remote)
-  - **Experience:** 4+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Senior Devops Engineer](https://jobs.smartrecruiters.com/ixigo/744000144746809-senior-devops-engineer?oga=true)** — ixigo
-  - **Location:** Gurugram, India (on_site, not_remote)
-  - **Experience:** Senior / Experienced | **2026 Eligible:** No
-- **[Backend Developer](https://jobs.smartrecruiters.com/Lendingkart/82097348-backend-developer?oga=true)** — Lendingkart
+- **[Group Leader, Applications Engineer - Industrial Hydraulics](https://jobs.smartrecruiters.com/BoschGroup/744000155343069-group-leader-applications-engineer-industrial-hydraulics?oga=true)** — Bosch
+  - **Location:** Welland, ON, CA (on_site, not_remote)
+  - **Experience:** 7+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[IT Operations Engineer (Junior) - Enterprise Collaboration Platforms](https://jobs.smartrecruiters.com/BoschGroup/744000155290644-it-operations-engineer-junior-enterprise-collaboration-platforms?oga=true)** — Bosch
+  - **Location:** Huarte, Pamplona, ES (on_site, not_remote)
+  - **Experience:** Entry-Level / Junior (0–2 YOE) | **2026 Eligible:** Yes
+- **[Senior Mechanical Design Engineer - Braking systems](https://jobs.smartrecruiters.com/BoschGroup/744000155285018-senior-mechanical-design-engineer-braking-systems?oga=true)** — Bosch
   - **Location:** Bengaluru, India (on_site, not_remote)
-  - **Experience:** Needs Review (Ambiguous) | **2026 Eligible:** No
-- **[Junior Cloud Native DevOps Engineer](https://jobs.smartrecruiters.com/Endava/744000156223099-junior-cloud-native-devops-engineer?oga=true)** — Endava
-  - **Location:** Ho Chi Minh City, VN (on_site, not_remote)
-  - **Experience:** Entry-Level / Junior (0–2 YOE) | **2026 Eligible:** Yes
-- **[CLOUD NATIVE DEVOPS ENGINEER](https://jobs.smartrecruiters.com/Endava/744000156222780-cloud-native-devops-engineer?oga=true)** — Endava
+  - **Experience:** 8+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Lab Engineer (f/m/div.)](https://jobs.smartrecruiters.com/BoschGroup/744000155275160-lab-engineer-f-m-div-?oga=true)** — Bosch
+  - **Location:** Aveiro, Cacia, PT (on_site, not_remote)
+  - **Experience:** Experience not specified | **2026 Eligible:** No
+- **[Senior EMC validation Engineer](https://jobs.smartrecruiters.com/BoschGroup/744000155270000-senior-emc-validation-engineer?oga=true)** — Bosch
+  - **Location:** bangalore, India (on_site, not_remote)
+  - **Experience:** Senior / Experienced | **2026 Eligible:** No
+- **[DESENVOLVEDOR(A) BACKEND PL - 021](https://jobs.smartrecruiters.com/BoschGroup/744000155246190-desenvolvedor-a-backend-pl-021?oga=true)** — Bosch
+  - **Location:** Campinas, SP, BR (on_site, not_remote)
+  - **Experience:** Experience not specified | **2026 Eligible:** No
+- **[Quality Engineer (f/m/div.)](https://jobs.smartrecruiters.com/BoschGroup/744000155232660-quality-engineer-f-m-div-?oga=true)** — Bosch
+  - **Location:** Aveiro, PT (on_site, not_remote)
+  - **Experience:** Experience not specified | **2026 Eligible:** No
+- **[Software Development Engineer - Lab Automation & Test Systems (f/m/div.](https://jobs.smartrecruiters.com/BoschGroup/744000155233919-software-development-engineer-lab-automation-test-systems-f-m-div-?oga=true)** — Bosch
+  - **Location:** Aveiro, Cacia, PT (on_site, not_remote)
+  - **Experience:** Experience not specified | **2026 Eligible:** No
+- **[Mechanical Development Engineer - Heat Pumps (f/m/div.)](https://jobs.smartrecruiters.com/BoschGroup/744000155226069-mechanical-development-engineer-heat-pumps-f-m-div-?oga=true)** — Bosch
+  - **Location:** Cacia, Aveiro, PT (on_site, not_remote)
+  - **Experience:** Experience not specified | **2026 Eligible:** No
+- **[Development Engineer – Reliability Responsible (f/m/div.)](https://jobs.smartrecruiters.com/BoschGroup/744000155223362-development-engineer-reliability-responsible-f-m-div-?oga=true)** — Bosch
+  - **Location:** Cacia - Aveiro, PT (on_site, not_remote)
+  - **Experience:** Experience not specified | **2026 Eligible:** No
+- **[Vevői minőségügyi mérnök I Customer quality engineer](https://jobs.smartrecruiters.com/BoschGroup/744000155198529-vevoi-minosegugyi-mernok-i-customer-quality-engineer?oga=true)** — Bosch
+  - **Location:** Hatvan, HU (on_site, not_remote)
+  - **Experience:** Experience not specified | **2026 Eligible:** No
+- **[Pflichtpraktikum im Bereich Softwareentwicklung (Full-Stack)](https://jobs.smartrecruiters.com/BoschGroup/744000155181159-pflichtpraktikum-im-bereich-softwareentwicklung-full-stack-?oga=true)** — Bosch
+  - **Location:** Stuttgart, BW, DE (on_site, not_remote)
+  - **Experience:** Experience not specified | **2026 Eligible:** No
+- **[[EMN] Mechanical Engineer Intern (6-month fulltime Internship)](https://jobs.smartrecruiters.com/BoschGroup/744000155170829--emn-mechanical-engineer-intern-6-month-fulltime-internship-?oga=true)** — Bosch
+  - **Location:** Thành phố Hồ Chí Minh, Hồ Chí Minh, VN (on_site, not_remote)
+  - **Experience:** Internship (Student) | **2026 Eligible:** Yes
+- **[Senior Data Scientist – AI, Data Engineering & Intelligent Automation](https://jobs.smartrecruiters.com/BoschGroup/744000155167930-senior-data-scientist-ai-data-engineering-intelligent-automation?oga=true)** — Bosch
+  - **Location:** bangalore, India (on_site, not_remote)
+  - **Experience:** 6+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Praktikum Manufacturing Engineering - Industrialisierung Humanoider Roboter](https://jobs.smartrecruiters.com/BoschGroup/744000155167552-praktikum-manufacturing-engineering-industrialisierung-humanoider-roboter?oga=true)** — Bosch
+  - **Location:** Ansbach, Mittelfranken, DE (on_site, not_remote)
+  - **Experience:** Experience not specified | **2026 Eligible:** No
+- **[Lab Operations & Administration Engineer at PS-CC/EDT-IN](https://jobs.smartrecruiters.com/BoschGroup/744000155161819-lab-operations-administration-engineer-at-ps-cc-edt-in?oga=true)** — Bosch
+  - **Location:** Bengaluru, Karnataka, India (on_site, not_remote)
+  - **Experience:** 0–1 YOE | **2026 Eligible:** Yes
+- **[Quality Engineer（济南）_VM](https://jobs.smartrecruiters.com/BoschGroup/744000155156829-quality-engineer-vm?oga=true)** — Bosch
+  - **Location:** Jinan, CN (on_site, not_remote)
+  - **Experience:** 3+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[[R&D] Development Engineer (Series Support & Platform Management)](https://jobs.smartrecruiters.com/BoschGroup/744000155154785--r-d-development-engineer-series-support-platform-management-?oga=true)** — Bosch
   - **Location:** Ho Chi Minh City, VN (on_site, not_remote)
   - **Experience:** 3+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Infrastructure Engineer- NICE CXone ](https://jobs.smartrecruiters.com/Endava/744000155551289-infrastructure-engineer-nice-cxone-?oga=true)** — Endava
-  - **Location:** Remote (Remote, United States) (remote, restricted_regions)
+- **[[EAA] Embedded Test Engineer Intern (C/C++)](https://jobs.smartrecruiters.com/BoschGroup/744000155154629--eaa-embedded-test-engineer-intern-c-c-?oga=true)** — Bosch
+  - **Location:** Ho Chi Minh, VN (on_site, not_remote)
+  - **Experience:** Internship (Student) | **2026 Eligible:** Yes
+- **[ERP/IT Intern- Summer 2027](https://jobs.smartrecruiters.com/BoschGroup/744000155101377-erp-it-intern-summer-2027?oga=true)** — Bosch
+  - **Location:** Lincolnshire, IL, United States (on_site, not_remote)
+  - **Experience:** Internship (Student) | **2026 Eligible:** Yes
+- **[Applications Engineer, Sr.](https://jobs.smartrecruiters.com/BoschGroup/744000155102579-applications-engineer-sr-?oga=true)** — Bosch
+  - **Location:** Lincolnshire, IL, United States (on_site, not_remote)
+  - **Experience:** 5+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Health, Safety, & Environment Intern - Summer 2027](https://jobs.smartrecruiters.com/BoschGroup/744000155098837-health-safety-environment-intern-summer-2027?oga=true)** — Bosch
+  - **Location:** Lincolnshire, IL, United States (on_site, not_remote)
+  - **Experience:** Internship (Student) | **2026 Eligible:** Yes
+- **[Manufacturing Engineer Intern - Summer 2027](https://jobs.smartrecruiters.com/BoschGroup/744000155100809-manufacturing-engineer-intern-summer-2027?oga=true)** — Bosch
+  - **Location:** Lincolnshire, IL, United States (on_site, not_remote)
+  - **Experience:** Internship (Student) | **2026 Eligible:** Yes
+- **[Senior System Test Engineer](https://jobs.smartrecruiters.com/BoschGroup/744000155091668-senior-system-test-engineer?oga=true)** — Bosch
+  - **Location:** bangalore, India (on_site, not_remote)
+  - **Experience:** 5+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Senior System Test Engineer](https://jobs.smartrecruiters.com/BoschGroup/744000155091588-senior-system-test-engineer?oga=true)** — Bosch
+  - **Location:** bangalore, India (on_site, not_remote)
+  - **Experience:** 5+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Software Developer (f/m/div.)](https://jobs.smartrecruiters.com/BoschGroup/744000155078749-software-developer-f-m-div-?oga=true)** — Bosch
+  - **Location:** Cacia, Aveiro, PT (on_site, not_remote)
   - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Junior Software Engineer (C/C++, Linux)](https://jobs.smartrecruiters.com/Endava/744000153660909-junior-software-engineer-c-c-linux-?oga=true)** — Endava
-  - **Location:** Ho Chi Minh City, VN (on_site, not_remote)
-  - **Experience:** Entry-Level / Junior (0–2 YOE) | **2026 Eligible:** Yes
-- **[Senior Full-Stack Software Engineer with OAuth](https://jobs.smartrecruiters.com/Endava/744000153495079-senior-full-stack-software-engineer-with-oauth?oga=true)** — Endava
-  - **Location:** Warsaw, Mazovia, PL (on_site, not_remote)
+- **[Senior Hardware Engineer](https://jobs.smartrecruiters.com/BoschGroup/744000155078145-senior-hardware-engineer?oga=true)** — Bosch
+  - **Location:** Plymouth, MI, United States (on_site, not_remote)
+  - **Experience:** 7+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Extracurricular Internship: Product Information Management (f/m/div.)](https://jobs.smartrecruiters.com/BoschGroup/744000155070999-extracurricular-internship-product-information-management-f-m-div-?oga=true)** — Bosch
+  - **Location:** Ovar, PT (on_site, not_remote)
+  - **Experience:** Internship (Enrolled Students) | **2026 Eligible:** Yes
+- **[CFD Simulation Engineer (f/m/div.)](https://jobs.smartrecruiters.com/BoschGroup/744000155054179-cfd-simulation-engineer-f-m-div-?oga=true)** — Bosch
+  - **Location:** Aveiro, PT (on_site, not_remote)
+  - **Experience:** Experience not specified | **2026 Eligible:** No
+- **[Mobile Governance, Risk, Compliance (GRC) Lead (f/m)](https://jobs.smartrecruiters.com/BoschGroup/744000155045259-mobile-governance-risk-compliance-grc-lead-f-m-?oga=true)** — Bosch
+  - **Location:** Łódź, województwo łódzkie, PL (on_site, not_remote)
+  - **Experience:** 5+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Software Engineer Python mit Schwerpunkt Knowledge Graphs & Schema-Automatisierung (w/m/div.)](https://jobs.smartrecruiters.com/BoschGroup/744000155039816-software-engineer-python-mit-schwerpunkt-knowledge-graphs-schema-automatisierung-w-m-div-?oga=true)** — Bosch
+  - **Location:** Linz, Oberösterreich, AT (on_site, not_remote)
+  - **Experience:** Experience not specified | **2026 Eligible:** No
+- **[Data Engineer mit Schwerpunkt Data Governance & Data Quality (w/m/div.)](https://jobs.smartrecruiters.com/BoschGroup/744000155035805-data-engineer-mit-schwerpunkt-data-governance-data-quality-w-m-div-?oga=true)** — Bosch
+  - **Location:** Linz, Oberösterreich, AT (on_site, not_remote)
+  - **Experience:** Experience not specified | **2026 Eligible:** No
+- **[Backend Developer Python mit Schwerpunkt Data Platform & Cloud (w/m/div.)](https://jobs.smartrecruiters.com/BoschGroup/744000155038912-backend-developer-python-mit-schwerpunkt-data-platform-cloud-w-m-div-?oga=true)** — Bosch
+  - **Location:** Linz, Oberösterreich, AT (on_site, not_remote)
+  - **Experience:** Experience not specified | **2026 Eligible:** No
+- **[Audio techstack: Automotive Android and QNX developer](https://jobs.smartrecruiters.com/BoschGroup/744000155034608-audio-techstack-automotive-android-and-qnx-developer?oga=true)** — Bosch
+  - **Location:** bangalore, India (on_site, not_remote)
+  - **Experience:** 5+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Simultaneous Engineering & Mechanical Samples Assessment (f/m/div.)](https://jobs.smartrecruiters.com/BoschGroup/744000155028353-simultaneous-engineering-mechanical-samples-assessment-f-m-div-?oga=true)** — Bosch
+  - **Location:** Braga, PT (on_site, not_remote)
+  - **Experience:** Experience not specified | **2026 Eligible:** No
+- **[Praktikum als GenAI-Wissensassistent*in für den Bereich Engineering (w/m/div.)](https://jobs.smartrecruiters.com/BoschGroup/744000155020669-praktikum-als-genai-wissensassistent-in-fur-den-bereich-engineering-w-m-div-?oga=true)** — Bosch
+  - **Location:** Wernau (Neckar), BW, DE (on_site, not_remote)
+  - **Experience:** Experience not specified | **2026 Eligible:** No
+- **[Internship in GenAI Knowledge Assistant for Engineering](https://jobs.smartrecruiters.com/BoschGroup/744000155020599-internship-in-genai-knowledge-assistant-for-engineering?oga=true)** — Bosch
+  - **Location:** Wernau (Neckar), BW, DE (on_site, not_remote)
+  - **Experience:** Internship (Student) | **2026 Eligible:** Yes
+- **[Software Function Developer Intern](https://jobs.smartrecruiters.com/BoschGroup/744000155020017-software-function-developer-intern?oga=true)** — Bosch
+  - **Location:** Budapest, HU (on_site, not_remote)
+  - **Experience:** Internship (Student) | **2026 Eligible:** Yes
+- **[IN_Bosch Rexroth India_Design Engineer/Executive_ Bangalore](https://jobs.smartrecruiters.com/BoschGroup/744000154990505-in-bosch-rexroth-india-design-engineer-executive-bangalore?oga=true)** — Bosch
+  - **Location:** Bangalore, Karnataka, India (on_site, not_remote)
+  - **Experience:** Needs Review (Ambiguous) | **2026 Eligible:** No
+- **[Undergraduate Placement Year 2027 - AI Business Solutions Intern](https://jobs.smartrecruiters.com/BoschGroup/744000154992819-undergraduate-placement-year-2027-ai-business-solutions-intern?oga=true)** — Bosch
+  - **Location:** Coventry, England, United Kingdom (on_site, not_remote)
+  - **Experience:** Internship (Student) | **2026 Eligible:** Yes
+- **[生产运营工程师Operation Engineer_EM](https://jobs.smartrecruiters.com/BoschGroup/744000154989740--operation-engineer-em?oga=true)** — Bosch
+  - **Location:** Changsha, CN (on_site, not_remote)
+  - **Experience:** 3+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Automotive Diagnostic and troubleshooting Engineer for EV & HEV Systems - BAN](https://jobs.smartrecruiters.com/BoschGroup/744000154990583-automotive-diagnostic-and-troubleshooting-engineer-for-ev-hev-systems-ban?oga=true)** — Bosch
+  - **Location:** bangalore, India (on_site, not_remote)
+  - **Experience:** 3+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Model Based Development Engineer](https://jobs.smartrecruiters.com/BoschGroup/744000154989438-model-based-development-engineer?oga=true)** — Bosch
+  - **Location:** bangalore, India (on_site, not_remote)
+  - **Experience:** Experience not specified | **2026 Eligible:** No
+- **[Embedded Engineer - Model based developer](https://jobs.smartrecruiters.com/BoschGroup/744000154989118-embedded-engineer-model-based-developer?oga=true)** — Bosch
+  - **Location:** bangalore, India (on_site, not_remote)
+  - **Experience:** 5+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Overall Integration Engineer for 300 mm - BEOL technology (f/m/div.)](https://jobs.smartrecruiters.com/BoschGroup/744000154987909-overall-integration-engineer-for-300-mm-beol-technology-f-m-div-?oga=true)** — Bosch
+  - **Location:** Dresden, SN, DE (on_site, not_remote)
+  - **Experience:** Experience not specified | **2026 Eligible:** No
+- **[Test Engineer -MBD/MiL/SiL](https://jobs.smartrecruiters.com/BoschGroup/744000154985628-test-engineer-mbd-mil-sil?oga=true)** — Bosch
+  - **Location:** bengaluru, India (on_site, not_remote)
+  - **Experience:** Experience not specified | **2026 Eligible:** No
+- **[DevOps/MLOps Specialist](https://jobs.smartrecruiters.com/BoschGroup/744000154982800-devops-mlops-specialist?oga=true)** — Bosch
+  - **Location:** bengaluru, India (on_site, not_remote)
+  - **Experience:** 5+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[HiL Test Engineer](https://jobs.smartrecruiters.com/BoschGroup/744000154983622-hil-test-engineer?oga=true)** — Bosch
+  - **Location:** bengaluru, India (on_site, not_remote)
+  - **Experience:** Experience not specified | **2026 Eligible:** No
+- **[Sample Production Electronics Engineer (f/m/div.)](https://jobs.smartrecruiters.com/BoschGroup/744000154975779-sample-production-electronics-engineer-f-m-div-?oga=true)** — Bosch
+  - **Location:** Braga, PT (on_site, not_remote)
+  - **Experience:** Experience not specified | **2026 Eligible:** No
+- **[Mobile Training Engineer (Central)](https://jobs.smartrecruiters.com/BoschGroup/744000154971259-mobile-training-engineer-central-?oga=true)** — Bosch
+  - **Location:** Worcester, England, United Kingdom (on_site, not_remote)
+  - **Experience:** 5+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Mobile Training Engineer (North East)](https://jobs.smartrecruiters.com/BoschGroup/744000154970421-mobile-training-engineer-north-east-?oga=true)** — Bosch
+  - **Location:** Worcester, England, United Kingdom (on_site, not_remote)
+  - **Experience:** 5+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[[SO] Packaging Design and Optimization Engineer (Chinese Speaking)](https://jobs.smartrecruiters.com/BoschGroup/744000154969779--so-packaging-design-and-optimization-engineer-chinese-speaking-?oga=true)** — Bosch
+  - **Location:** Thành phố Hồ Chí Minh, Hồ Chí Minh, VN (on_site, not_remote)
+  - **Experience:** Experience not specified | **2026 Eligible:** No
+- **[Senior / Staff Embedded Software Engineer - Hardware Solution Product](https://jobs.smartrecruiters.com/BoschGroup/744000154949620-senior-staff-embedded-software-engineer-hardware-solution-product?oga=true)** — Bosch
+  - **Location:** Bayan Lepas, Pulau Pinang, MY (on_site, not_remote)
+  - **Experience:** Senior / Experienced | **2026 Eligible:** No
+- **[Senior / Staff Embedded Software Engineer - Hardware Solution Product](https://jobs.smartrecruiters.com/BoschGroup/744000154953713-senior-staff-embedded-software-engineer-hardware-solution-product?oga=true)** — Bosch
+  - **Location:** Bayan Lepas, Pulau Pinang, MY (on_site, not_remote)
+  - **Experience:** Senior / Experienced | **2026 Eligible:** No
+- **[[EJV] Lead AI Security Engineer (LLM & Agentic AI) - with Joining Bonus](https://jobs.smartrecruiters.com/BoschGroup/744000154946169--ejv-lead-ai-security-engineer-llm-agentic-ai-with-joining-bonus?oga=true)** — Bosch
+  - **Location:** Ho Chi Minh city, VN (on_site, not_remote)
   - **Experience:** 6+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Full Stack Java Senior Developer / Developer](https://jobs.smartrecruiters.com/Endava/744000152855600-full-stack-java-senior-developer-developer?oga=true)** — Endava
-  - **Location:** Pune, MH, India (on_site, not_remote)
-  - **Experience:** 5+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Junior C/C++ Software Engineer](https://jobs.smartrecruiters.com/Endava/744000152826209-junior-c-c-software-engineer?oga=true)** — Endava
+- **[[Bosch HcP - Internship] Production Engineering Intern (Metal Forming & Washing)](https://jobs.smartrecruiters.com/BoschGroup/744000154933569--bosch-hcp-internship-production-engineering-intern-metal-forming-washing-?oga=true)** — Bosch
+  - **Location:** An Phuoc Commune, Dong Nai, VN (on_site, not_remote)
+  - **Experience:** Internship (Student) | **2026 Eligible:** Yes
+- **[Solution Manager - Custom Web & Mobile Solutions, Bosch Digital India](https://jobs.smartrecruiters.com/BoschGroup/744000154931829-solution-manager-custom-web-mobile-solutions-bosch-digital-india?oga=true)** — Bosch
+  - **Location:** bengaluru, India (on_site, not_remote)
+  - **Experience:** 15+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Resident Engineer](https://jobs.smartrecruiters.com/BoschGroup/744000154926418-resident-engineer?oga=true)** — Bosch
+  - **Location:** bengaluru, India (on_site, not_remote)
+  - **Experience:** 6+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[[BD] DevOps Intern](https://jobs.smartrecruiters.com/BoschGroup/744000154925330--bd-devops-intern?oga=true)** — Bosch
+  - **Location:** Ho Chi Minh, VN (on_site, not_remote)
+  - **Experience:** Internship (Student) | **2026 Eligible:** Yes
+- **[[Bosch R&D – Internship] Testing Tool Development Intern](https://jobs.smartrecruiters.com/BoschGroup/744000154924539--bosch-r-d-internship-testing-tool-development-intern?oga=true)** — Bosch
   - **Location:** Ho Chi Minh City, VN (on_site, not_remote)
-  - **Experience:** Entry-Level / Junior (0–2 YOE) | **2026 Eligible:** Yes
-- **[Senior Full-Stack Engineer with .NET and Angular](https://jobs.smartrecruiters.com/Endava/744000151854520-senior-full-stack-engineer-with-net-and-angular?oga=true)** — Endava
-  - **Location:** Warsaw, Mazovia, PL (on_site, not_remote)
-  - **Experience:** Senior / Experienced | **2026 Eligible:** No
-- **[Full-Stack Software Engineer with OAuth](https://jobs.smartrecruiters.com/Endava/744000151852344-full-stack-software-engineer-with-oauth?oga=true)** — Endava
-  - **Location:** Warsaw, Mazovia, PL (on_site, not_remote)
-  - **Experience:** 4+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[DevOps Architect with Google Cloud Platform (GCP)](https://jobs.smartrecruiters.com/Endava/744000150652123-devops-architect-with-google-cloud-platform-gcp-?oga=true)** — Endava
-  - **Location:** Bucharest, RO (on_site, not_remote)
-  - **Experience:** Senior / Experienced | **2026 Eligible:** No
-- **[Senior DevOps Consultant with Google Cloud Platform (GCP)](https://jobs.smartrecruiters.com/Endava/744000150655589-senior-devops-consultant-with-google-cloud-platform-gcp-?oga=true)** — Endava
-  - **Location:** Cluj-Napoca, CJ, RO (on_site, not_remote)
-  - **Experience:** Senior / Experienced | **2026 Eligible:** No
-- **[Senior DevOps Consultant with Google Cloud Platform (GCP)](https://jobs.smartrecruiters.com/Endava/744000150655489-senior-devops-consultant-with-google-cloud-platform-gcp-?oga=true)** — Endava
-  - **Location:** Bucharest, RO (on_site, not_remote)
-  - **Experience:** Senior / Experienced | **2026 Eligible:** No
-- **[DevOps Engineer with Google Cloud Platform (GCP)](https://jobs.smartrecruiters.com/Endava/744000150655099-devops-engineer-with-google-cloud-platform-gcp-?oga=true)** — Endava
-  - **Location:** Cluj-Napoca, CJ, RO (on_site, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[DevOps Engineer with Google Cloud Platform (GCP)](https://jobs.smartrecruiters.com/Endava/744000150652861-devops-engineer-with-google-cloud-platform-gcp-?oga=true)** — Endava
-  - **Location:** Bucharest, RO (on_site, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Senior Data Engineer (Microsoft Fabric)](https://jobs.smartrecruiters.com/Endava/744000150359745-senior-data-engineer-microsoft-fabric-?oga=true)** — Endava
-  - **Location:** Timișoara, TM, RO (on_site, not_remote)
-  - **Experience:** Senior / Experienced | **2026 Eligible:** No
-- **[Senior Data Engineer (Microsoft Fabric)](https://jobs.smartrecruiters.com/Endava/744000150364439-senior-data-engineer-microsoft-fabric-?oga=true)** — Endava
-  - **Location:** Iași, IS, RO (on_site, not_remote)
-  - **Experience:** Senior / Experienced | **2026 Eligible:** No
-- **[Senior Data Engineer (Microsoft Fabric)](https://jobs.smartrecruiters.com/Endava/744000150364359-senior-data-engineer-microsoft-fabric-?oga=true)** — Endava
-  - **Location:** Cluj-Napoca, CJ, RO (on_site, not_remote)
-  - **Experience:** Senior / Experienced | **2026 Eligible:** No
-- **[Senior Data Engineer (Microsoft Fabric)](https://jobs.smartrecruiters.com/Endava/744000150364169-senior-data-engineer-microsoft-fabric-?oga=true)** — Endava
-  - **Location:** Bucharest, RO (on_site, not_remote)
-  - **Experience:** Senior / Experienced | **2026 Eligible:** No
-- **[Senior Developer- Mobile Android](https://jobs.smartrecruiters.com/Endava/744000149875765-senior-developer-mobile-android?oga=true)** — Endava
-  - **Location:** Tennessee, United States (on_site, not_remote)
+  - **Experience:** Internship (Student) | **2026 Eligible:** Yes
+- **[Application Calibration Engineer](https://jobs.smartrecruiters.com/BoschGroup/744000154921329-application-calibration-engineer?oga=true)** — Bosch
+  - **Location:** Plymouth, MI, United States (on_site, not_remote)
+  - **Experience:** 3+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Design Engineer](https://jobs.smartrecruiters.com/BoschGroup/744000154921219-design-engineer?oga=true)** — Bosch
+  - **Location:** Manisa, TR (on_site, not_remote)
   - **Experience:** 5+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Android AOSP Developer](https://jobs.smartrecruiters.com/Endava/744000148971461-android-aosp-developer?oga=true)** — Endava
-  - **Location:** Novi Sad, Vojvodina, RS (on_site, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Android AOSP Developer](https://jobs.smartrecruiters.com/Endava/744000148972421-android-aosp-developer?oga=true)** — Endava
-  - **Location:** Belgrade, Central Serbia, RS (on_site, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Enablement Platform Engineer](https://jobs.smartrecruiters.com/Endava/744000148185410-enablement-platform-engineer?oga=true)** — Endava
-  - **Location:** Warsaw, Mazovia, PL (on_site, not_remote)
-  - **Experience:** 4+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Junior DevOps Engineer](https://jobs.smartrecruiters.com/Endava/744000145322494-junior-devops-engineer?oga=true)** — Endava
+- **[[EAF] AI Engineer (with Joining Bonus)](https://jobs.smartrecruiters.com/BoschGroup/744000154918659--eaf-ai-engineer-with-joining-bonus-?oga=true)** — Bosch
   - **Location:** Ho Chi Minh City, VN (on_site, not_remote)
-  - **Experience:** Entry-Level / Junior (0–2 YOE) | **2026 Eligible:** Yes
-- **[Senior Data Engineer (GCP)](https://jobs.smartrecruiters.com/Endava/744000144317509-senior-data-engineer-gcp-?oga=true)** — Endava
-  - **Location:** Cluj-Napoca, CJ, RO (on_site, not_remote)
-  - **Experience:** 5+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Senior Data Engineer (GCP)](https://jobs.smartrecruiters.com/Endava/744000144315765-senior-data-engineer-gcp-?oga=true)** — Endava
-  - **Location:** Iași, IS, RO (on_site, not_remote)
-  - **Experience:** 5+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Senior Data Engineer (GCP)](https://jobs.smartrecruiters.com/Endava/744000144316604-senior-data-engineer-gcp-?oga=true)** — Endava
-  - **Location:** Bucharest, RO (on_site, not_remote)
-  - **Experience:** 5+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Data Engineer](https://jobs.smartrecruiters.com/Endava/744000143228579-data-engineer?oga=true)** — Endava
-  - **Location:** Kuala Lumpur, MY (on_site, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Senior DevOps Engineer ](https://jobs.smartrecruiters.com/Endava/744000135295379-senior-devops-engineer-?oga=true)** — Endava
-  - **Location:** Bogotá, Bogota D.C., CO (on_site, not_remote)
   - **Experience:** 4+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Senior AI/ML Engineer](https://jobs.smartrecruiters.com/Endava/744000133586359-senior-ai-ml-engineer?oga=true)** — Endava
-  - **Location:** Brașov, BV, RO (on_site, not_remote)
-  - **Experience:** Senior / Experienced | **2026 Eligible:** No
-- **[Senior AI/ML Engineer](https://jobs.smartrecruiters.com/Endava/744000133586039-senior-ai-ml-engineer?oga=true)** — Endava
-  - **Location:** Timișoara, TM, RO (on_site, not_remote)
-  - **Experience:** Senior / Experienced | **2026 Eligible:** No
-- **[Senior Data Engineer with Python and Databricks](https://jobs.smartrecruiters.com/Endava/744000133531102-senior-data-engineer-with-python-and-databricks?oga=true)** — Endava
-  - **Location:** Cluj-Napoca, CJ, RO (on_site, not_remote)
-  - **Experience:** Senior / Experienced | **2026 Eligible:** No
-- **[Senior Data Engineer (Snowflake)](https://jobs.smartrecruiters.com/Endava/744000132350648-senior-data-engineer-snowflake-?oga=true)** — Endava
-  - **Location:** Brașov, BV, RO (on_site, not_remote)
+- **[[EDT] Senior System Test Engineer/Test Function Lead](https://jobs.smartrecruiters.com/BoschGroup/744000154916809--edt-senior-system-test-engineer-test-function-lead?oga=true)** — Bosch
+  - **Location:** Thành phố Hồ Chí Minh, Hồ Chí Minh, VN (on_site, not_remote)
   - **Experience:** 5+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Senior Data Engineer (Snowflake)](https://jobs.smartrecruiters.com/Endava/744000132348505-senior-data-engineer-snowflake-?oga=true)** — Endava
-  - **Location:** Cluj-Napoca, CJ, RO (on_site, not_remote)
-  - **Experience:** 5+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Senior Data Engineer (Snowflake)](https://jobs.smartrecruiters.com/Endava/744000132350239-senior-data-engineer-snowflake-?oga=true)** — Endava
-  - **Location:** Iași, IS, RO (on_site, not_remote)
-  - **Experience:** 5+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Senior Data Engineer (Snowflake)](https://jobs.smartrecruiters.com/Endava/744000125823617-senior-data-engineer-snowflake-?oga=true)** — Endava
-  - **Location:** Bucharest, RO (on_site, not_remote)
-  - **Experience:** 5+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Senior AI/ML Engineer](https://jobs.smartrecruiters.com/Endava/744000107718865-senior-ai-ml-engineer?oga=true)** — Endava
-  - **Location:** Iași, IS, RO (on_site, not_remote)
-  - **Experience:** Senior / Experienced | **2026 Eligible:** No
-- **[Senior AI/ML Engineer](https://jobs.smartrecruiters.com/Endava/744000107718675-senior-ai-ml-engineer?oga=true)** — Endava
-  - **Location:** Cluj-Napoca, CJ, RO (on_site, not_remote)
-  - **Experience:** Senior / Experienced | **2026 Eligible:** No
-- **[Senior AI/ML Engineer](https://jobs.smartrecruiters.com/Endava/744000107716381-senior-ai-ml-engineer?oga=true)** — Endava
-  - **Location:** Bucharest, RO (on_site, not_remote)
-  - **Experience:** Senior / Experienced | **2026 Eligible:** No
-- **[Senior Data Engineer (Python, AWS)](https://jobs.smartrecruiters.com/Endava/744000074254755-senior-data-engineer-python-aws-?oga=true)** — Endava
-  - **Location:** Iași, IS, RO (on_site, not_remote)
-  - **Experience:** Senior / Experienced | **2026 Eligible:** No
-- **[Senior Data Engineer (Python, AWS)](https://jobs.smartrecruiters.com/Endava/744000074254655-senior-data-engineer-python-aws-?oga=true)** — Endava
-  - **Location:** Cluj-Napoca, CJ, RO (on_site, not_remote)
-  - **Experience:** Senior / Experienced | **2026 Eligible:** No
-- **[Senior Data Engineer (Python, AWS)](https://jobs.smartrecruiters.com/Endava/744000074254256-senior-data-engineer-python-aws-?oga=true)** — Endava
-  - **Location:** Bucharest, RO (on_site, not_remote)
-  - **Experience:** Senior / Experienced | **2026 Eligible:** No
+- **[Robotics Research Intern](https://jobs.smartrecruiters.com/BoschGroup/744000154911489-robotics-research-intern?oga=true)** — Bosch
+  - **Location:** Sunnyvale, CA, United States (on_site, not_remote)
+  - **Experience:** Internship (Student) | **2026 Eligible:** Yes
+- **[Senior Software Developer – .NET / Full-Stack Applications - Braking Systems applications](https://jobs.smartrecruiters.com/BoschGroup/744000154886288-senior-software-developer-net-full-stack-applications-braking-systems-applications?oga=true)** — Bosch
+  - **Location:** coimbatore, India (on_site, not_remote)
+  - **Experience:** 10+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Senior Hardware Functional Safety Engineer – Braking Systems](https://jobs.smartrecruiters.com/BoschGroup/744000154886248-senior-hardware-functional-safety-engineer-braking-systems?oga=true)** — Bosch
+  - **Location:** coimbatore, India (on_site, not_remote)
+  - **Experience:** 10+ YOE (Senior / Mid) | **2026 Eligible:** No
 
-## 2026 Graduate & Fresher Opportunities (247)
+## 2026 Graduate & Fresher Opportunities (273)
 - **[Software Development Engineer I](https://jobs.lever.co/safe/91e23536-2a94-496c-9c74-9dbfd815923f/apply)** — Safe Security
   - **Location:** Bengaluru | **Source:** Safe Security (LEVER)
   - **Experience:** Entry-Level / Junior (0–2 YOE)
@@ -1073,9 +677,15 @@
 - **[Software Engineer Intern (Summer 2027)](https://job-boards.greenhouse.io/purestorage/jobs/8249749#app)** — Pure Storage
   - **Location:** Santa Clara, California | **Source:** Pure Storage (GREENHOUSE)
   - **Experience:** Internship (Student)
+- **[Associate Solution Engineer](https://jobs.ashbyhq.com/snowflake/ffa41b67-69ab-4086-b025-60dcb8bce489/application)** — Snowflake
+  - **Location:** GB-London | **Source:** Snowflake (ASHBY)
+  - **Experience:** Entry-Level / Junior (0–2 YOE)
 - **[Software Engineer Intern - Berlin (2027)](https://jobs.ashbyhq.com/snowflake/ab028e3c-c1cf-4455-8915-8e4e6b0cc9e8/application)** — Snowflake
   - **Location:** DE-Berlin-Trion Building | **Source:** Snowflake (ASHBY)
   - **Experience:** Internship (Student)
+- **[Associate Solution Engineer](https://jobs.ashbyhq.com/snowflake/e8eb7af1-810e-422d-8fe3-69c5e32ef92c/application)** — Snowflake
+  - **Location:** JP-Tokyo | **Source:** Snowflake (ASHBY)
+  - **Experience:** Entry-Level / Junior (0–2 YOE)
 - **[Software Engineer Intern - Zurich (2026)](https://jobs.ashbyhq.com/snowflake/26a0ae52-97a6-4a46-9216-3c382570d89b/application)** — Snowflake
   - **Location:** CH-Zurich-Observe | **Source:** Snowflake (ASHBY)
   - **Experience:** Internship (Student)
@@ -1427,21 +1037,6 @@
 - **[Software Engineering Intern, Frontend](https://jobs.ashbyhq.com/ramp/a13ae586-f4cb-4385-8822-c42b9b54ed74/application)** — Ramp
   - **Location:** Remote (New York, NY (HQ)) | **Source:** Ramp (ASHBY)
   - **Experience:** Internship (Student)
-- **[Associate Technical Services Engineer II (Tues-Sat Shift)](https://www.mongodb.com/careers/job/?gh_jid=8258710#app)** — MongoDB
-  - **Location:** Milan | **Source:** MongoDB (GREENHOUSE)
-  - **Experience:** Entry-Level / Junior (0–2 YOE)
-- **[Associate Technical Services Engineer II (Cloud)](https://www.mongodb.com/careers/job/?gh_jid=8239148#app)** — MongoDB
-  - **Location:** Dublin | **Source:** MongoDB (GREENHOUSE)
-  - **Experience:** Entry-Level / Junior (0–2 YOE)
-- **[Associate Technical Services Engineer II (Cloud)](https://www.mongodb.com/careers/job/?gh_jid=8223199#app)** — MongoDB
-  - **Location:** Dublin | **Source:** MongoDB (GREENHOUSE)
-  - **Experience:** Entry-Level / Junior (0–2 YOE)
-- **[Associate Technical Services Engineer II](https://www.mongodb.com/careers/job/?gh_jid=8234520#app)** — MongoDB
-  - **Location:** Toronto | **Source:** MongoDB (GREENHOUSE)
-  - **Experience:** Entry-Level / Junior (0–2 YOE)
-- **[Associate Technical Services Engineer II](https://www.mongodb.com/careers/job/?gh_jid=8044218#app)** — MongoDB
-  - **Location:** Austin | **Source:** MongoDB (GREENHOUSE)
-  - **Experience:** Entry-Level / Junior (0–2 YOE)
 - **[2027 - Software Engineer Intern, Dublin - 6 Month Internship](https://www.mongodb.com/careers/job/?gh_jid=8258279#app)** — MongoDB
   - **Location:** Dublin | **Source:** MongoDB (GREENHOUSE)
   - **Experience:** Internship (Student)
@@ -1616,6 +1211,9 @@
 - **[Intern - Manufacturing Engineer](https://jobs.smartrecruiters.com/WesternDigital/744000156226349-intern-manufacturing-engineer?oga=true)** — Western Digital
   - **Location:** Biñan City, LAGUNA, PH | **Source:** Western Digital (SMARTRECRUITERS)
   - **Experience:** Internship (Enrolled Students)
+- **[Engineer, Product Design Engineering (New Graduate / 0-2 Years Experience)](https://jobs.smartrecruiters.com/WesternDigital/744000155977569-engineer-product-design-engineering-new-graduate-0-2-years-experience-?oga=true)** — Western Digital
+  - **Location:** Amphoe Si Maha Phot, TH | **Source:** Western Digital (SMARTRECRUITERS)
+  - **Experience:** Graduate / New Grad
 - **[Spring Co-op - Recording Electronics Data Analytics & Optimization](https://jobs.smartrecruiters.com/WesternDigital/744000155109379-spring-co-op-recording-electronics-data-analytics-optimization?oga=true)** — Western Digital
   - **Location:** Rochester, MN, United States | **Source:** Western Digital (SMARTRECRUITERS)
   - **Experience:** Internship (Student)
@@ -1757,8 +1355,92 @@
 - **[Junior DevOps Engineer](https://jobs.smartrecruiters.com/Endava/744000145322494-junior-devops-engineer?oga=true)** — Endava
   - **Location:** Ho Chi Minh City, VN | **Source:** Endava (SMARTRECRUITERS)
   - **Experience:** Entry-Level / Junior (0–2 YOE)
+- **[Agentic Search Infrastructure Engineer - Moveworks](https://jobs.smartrecruiters.com/ServiceNow/744000130592199-agentic-search-infrastructure-engineer-moveworks?oga=true)** — ServiceNow
+  - **Location:** Mountain View, CALIFORNIA, United States | **Source:** ServiceNow (SMARTRECRUITERS)
+  - **Experience:** 0–1 YOE
+- **[Internship in Development and Production of MEMS Sensors](https://jobs.smartrecruiters.com/BoschGroup/744000156317184-internship-in-development-and-production-of-mems-sensors?oga=true)** — Bosch
+  - **Location:** Reutlingen, BW, DE | **Source:** Bosch (SMARTRECRUITERS)
+  - **Experience:** Internship (Student)
+- **[Software Engineering Co-Op - Spring 2027](https://jobs.smartrecruiters.com/BoschGroup/744000156311682-software-engineering-co-op-spring-2027?oga=true)** — Bosch
+  - **Location:** Fountain Inn, SC, United States | **Source:** Bosch (SMARTRECRUITERS)
+  - **Experience:** Internship (Student)
+- **[Paid Internship – IT Help Desk Support (Fleet & LAN) (f/m)](https://jobs.smartrecruiters.com/BoschGroup/744000156292194-paid-internship-it-help-desk-support-fleet-lan-f-m-?oga=true)** — Bosch
+  - **Location:** Mirków, Województwo dolnośląskie, PL | **Source:** Bosch (SMARTRECRUITERS)
+  - **Experience:** Internship (Student)
+- **[Beszerzési Minőségbiztosítási Mérnök | Purchasing Quality Engineer](https://jobs.smartrecruiters.com/BoschGroup/744000155992101-beszerzesi-minosegbiztositasi-mernok-purchasing-quality-engineer?oga=true)** — Bosch
+  - **Location:** Miskolc, HU | **Source:** Bosch (SMARTRECRUITERS)
+  - **Experience:** 1–2 YOE
+- **[Internship in Modeling and Simulation of Heat Pump Systems](https://jobs.smartrecruiters.com/BoschGroup/744000155976242-internship-in-modeling-and-simulation-of-heat-pump-systems?oga=true)** — Bosch
+  - **Location:** Wernau (Neckar), BW, DE | **Source:** Bosch (SMARTRECRUITERS)
+  - **Experience:** Internship (Student)
+- **[Extracurricular Internship: Gateway Firmware Engineer (f/m/div.)](https://jobs.smartrecruiters.com/BoschGroup/744000155702622-extracurricular-internship-gateway-firmware-engineer-f-m-div-?oga=true)** — Bosch
+  - **Location:** Aveiro, PT | **Source:** Bosch (SMARTRECRUITERS)
+  - **Experience:** Internship (Student)
+- **[[FCM] Receptionist/Admin Intern](https://jobs.smartrecruiters.com/BoschGroup/744000155688019--fcm-receptionist-admin-intern?oga=true)** — Bosch
+  - **Location:** Hanoi, VN | **Source:** Bosch (SMARTRECRUITERS)
+  - **Experience:** Internship (Student)
+- **[IoT Engineer Intern (Jakarta)](https://jobs.smartrecruiters.com/BoschGroup/744000155438299-iot-engineer-intern-jakarta-?oga=true)** — Bosch
+  - **Location:** South Jakarta, DKI Jakarta, ID | **Source:** Bosch (SMARTRECRUITERS)
+  - **Experience:** Internship (Student)
+- **[IoT Engineer Intern (Batam)](https://jobs.smartrecruiters.com/BoschGroup/744000155438229-iot-engineer-intern-batam-?oga=true)** — Bosch
+  - **Location:** Batam, ID | **Source:** Bosch (SMARTRECRUITERS)
+  - **Experience:** Internship (Student)
+- **[IT Support Intern](https://jobs.smartrecruiters.com/BoschGroup/744000155433589-it-support-intern?oga=true)** — Bosch
+  - **Location:** South Jakarta, DKI Jakarta, ID | **Source:** Bosch (SMARTRECRUITERS)
+  - **Experience:** Internship (Student)
+- **[IT Operations and Support Intern](https://jobs.smartrecruiters.com/BoschGroup/744000155427793-it-operations-and-support-intern?oga=true)** — Bosch
+  - **Location:** Beograd, RS | **Source:** Bosch (SMARTRECRUITERS)
+  - **Experience:** Internship (Enrolled Students)
+- **[[SX/BSV-VN] Embedded Test Engineer Intern](https://jobs.smartrecruiters.com/BoschGroup/744000155409889--sx-bsv-vn-embedded-test-engineer-intern?oga=true)** — Bosch
+  - **Location:** Ha Noi, VN | **Source:** Bosch (SMARTRECRUITERS)
+  - **Experience:** Internship (Student)
+- **[IT Operations Engineer (Junior) - Enterprise Collaboration Platforms](https://jobs.smartrecruiters.com/BoschGroup/744000155290644-it-operations-engineer-junior-enterprise-collaboration-platforms?oga=true)** — Bosch
+  - **Location:** Huarte, Pamplona, ES | **Source:** Bosch (SMARTRECRUITERS)
+  - **Experience:** Entry-Level / Junior (0–2 YOE)
+- **[[EMN] Mechanical Engineer Intern (6-month fulltime Internship)](https://jobs.smartrecruiters.com/BoschGroup/744000155170829--emn-mechanical-engineer-intern-6-month-fulltime-internship-?oga=true)** — Bosch
+  - **Location:** Thành phố Hồ Chí Minh, Hồ Chí Minh, VN | **Source:** Bosch (SMARTRECRUITERS)
+  - **Experience:** Internship (Student)
+- **[Lab Operations & Administration Engineer at PS-CC/EDT-IN](https://jobs.smartrecruiters.com/BoschGroup/744000155161819-lab-operations-administration-engineer-at-ps-cc-edt-in?oga=true)** — Bosch
+  - **Location:** Bengaluru, Karnataka, India | **Source:** Bosch (SMARTRECRUITERS)
+  - **Experience:** 0–1 YOE
+- **[[EAA] Embedded Test Engineer Intern (C/C++)](https://jobs.smartrecruiters.com/BoschGroup/744000155154629--eaa-embedded-test-engineer-intern-c-c-?oga=true)** — Bosch
+  - **Location:** Ho Chi Minh, VN | **Source:** Bosch (SMARTRECRUITERS)
+  - **Experience:** Internship (Student)
+- **[ERP/IT Intern- Summer 2027](https://jobs.smartrecruiters.com/BoschGroup/744000155101377-erp-it-intern-summer-2027?oga=true)** — Bosch
+  - **Location:** Lincolnshire, IL, United States | **Source:** Bosch (SMARTRECRUITERS)
+  - **Experience:** Internship (Student)
+- **[Health, Safety, & Environment Intern - Summer 2027](https://jobs.smartrecruiters.com/BoschGroup/744000155098837-health-safety-environment-intern-summer-2027?oga=true)** — Bosch
+  - **Location:** Lincolnshire, IL, United States | **Source:** Bosch (SMARTRECRUITERS)
+  - **Experience:** Internship (Student)
+- **[Manufacturing Engineer Intern - Summer 2027](https://jobs.smartrecruiters.com/BoschGroup/744000155100809-manufacturing-engineer-intern-summer-2027?oga=true)** — Bosch
+  - **Location:** Lincolnshire, IL, United States | **Source:** Bosch (SMARTRECRUITERS)
+  - **Experience:** Internship (Student)
+- **[Extracurricular Internship: Product Information Management (f/m/div.)](https://jobs.smartrecruiters.com/BoschGroup/744000155070999-extracurricular-internship-product-information-management-f-m-div-?oga=true)** — Bosch
+  - **Location:** Ovar, PT | **Source:** Bosch (SMARTRECRUITERS)
+  - **Experience:** Internship (Enrolled Students)
+- **[Internship in GenAI Knowledge Assistant for Engineering](https://jobs.smartrecruiters.com/BoschGroup/744000155020599-internship-in-genai-knowledge-assistant-for-engineering?oga=true)** — Bosch
+  - **Location:** Wernau (Neckar), BW, DE | **Source:** Bosch (SMARTRECRUITERS)
+  - **Experience:** Internship (Student)
+- **[Software Function Developer Intern](https://jobs.smartrecruiters.com/BoschGroup/744000155020017-software-function-developer-intern?oga=true)** — Bosch
+  - **Location:** Budapest, HU | **Source:** Bosch (SMARTRECRUITERS)
+  - **Experience:** Internship (Student)
+- **[Undergraduate Placement Year 2027 - AI Business Solutions Intern](https://jobs.smartrecruiters.com/BoschGroup/744000154992819-undergraduate-placement-year-2027-ai-business-solutions-intern?oga=true)** — Bosch
+  - **Location:** Coventry, England, United Kingdom | **Source:** Bosch (SMARTRECRUITERS)
+  - **Experience:** Internship (Student)
+- **[[Bosch HcP - Internship] Production Engineering Intern (Metal Forming & Washing)](https://jobs.smartrecruiters.com/BoschGroup/744000154933569--bosch-hcp-internship-production-engineering-intern-metal-forming-washing-?oga=true)** — Bosch
+  - **Location:** An Phuoc Commune, Dong Nai, VN | **Source:** Bosch (SMARTRECRUITERS)
+  - **Experience:** Internship (Student)
+- **[[BD] DevOps Intern](https://jobs.smartrecruiters.com/BoschGroup/744000154925330--bd-devops-intern?oga=true)** — Bosch
+  - **Location:** Ho Chi Minh, VN | **Source:** Bosch (SMARTRECRUITERS)
+  - **Experience:** Internship (Student)
+- **[[Bosch R&D – Internship] Testing Tool Development Intern](https://jobs.smartrecruiters.com/BoschGroup/744000154924539--bosch-r-d-internship-testing-tool-development-intern?oga=true)** — Bosch
+  - **Location:** Ho Chi Minh City, VN | **Source:** Bosch (SMARTRECRUITERS)
+  - **Experience:** Internship (Student)
+- **[Robotics Research Intern](https://jobs.smartrecruiters.com/BoschGroup/744000154911489-robotics-research-intern?oga=true)** — Bosch
+  - **Location:** Sunnyvale, CA, United States | **Source:** Bosch (SMARTRECRUITERS)
+  - **Experience:** Internship (Student)
 
-## India-Eligible Roles (Remote & On-Site) (438)
+## India-Eligible Roles (Remote & On-Site) (480)
 - **[Manager Site Reliability Engineer](https://jobs.lever.co/zeta/cac1b9e2-b9fd-4450-8d20-16d3c4f37a10/apply)** — Zeta (Hyderabad)
   - **Arrangement:** on_site | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://jobs.lever.co/zeta/cac1b9e2-b9fd-4450-8d20-16d3c4f37a10/apply)
@@ -3073,20 +2755,146 @@
 - **[Full Stack Java Senior Developer / Developer](https://jobs.smartrecruiters.com/Endava/744000152855600-full-stack-java-senior-developer-developer?oga=true)** — Endava (Pune, MH, India)
   - **Arrangement:** on_site | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/Endava/744000152855600-full-stack-java-senior-developer-developer?oga=true)
+- **[Senior DevOps Engineer](https://jobs.smartrecruiters.com/ServiceNow/744000144691979-senior-devops-engineer?oga=true)** — ServiceNow (Bangalore, Karnataka, India)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/ServiceNow/744000144691979-senior-devops-engineer?oga=true)
+- **[Sr Staff Software Engineer - Moveworks](https://jobs.smartrecruiters.com/ServiceNow/744000137360949-sr-staff-software-engineer-moveworks?oga=true)** — ServiceNow (Bangalore, Karnataka, India)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/ServiceNow/744000137360949-sr-staff-software-engineer-moveworks?oga=true)
+- **[Application Engineer - Heat Pumps](https://jobs.smartrecruiters.com/BoschGroup/744000156297023-application-engineer-heat-pumps?oga=true)** — Bosch (bengaluru, India)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/BoschGroup/744000156297023-application-engineer-heat-pumps?oga=true)
+- **[Embedded C++ & PLC Automation Engineer-EPS1](https://jobs.smartrecruiters.com/BoschGroup/744000156280749-embedded-c-plc-automation-engineer-eps1?oga=true)** — Bosch (bangalore, India)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/BoschGroup/744000156280749-embedded-c-plc-automation-engineer-eps1?oga=true)
+- **[Build & Artifact_Engineer_EPS1](https://jobs.smartrecruiters.com/BoschGroup/744000156230140-build-artifact-engineer-eps1?oga=true)** — Bosch (hosur road bangalore, India)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/BoschGroup/744000156230140-build-artifact-engineer-eps1?oga=true)
+- **[PLC Automation Engineer-ECF2](https://jobs.smartrecruiters.com/BoschGroup/744000155960139-plc-automation-engineer-ecf2?oga=true)** — Bosch (bengaluru, India)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/BoschGroup/744000155960139-plc-automation-engineer-ecf2?oga=true)
+- **[IN_RBAI_Senior Engineer - Maintenance Shift Leader (Charcon)](https://jobs.smartrecruiters.com/BoschGroup/744000155952001-in-rbai-senior-engineer-maintenance-shift-leader-charcon-?oga=true)** — Bosch (Bengaluru, KA, India)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/BoschGroup/744000155952001-in-rbai-senior-engineer-maintenance-shift-leader-charcon-?oga=true)
+- **[Senior Data Scientist – AI, Data Engineering & Intelligent Automation](https://jobs.smartrecruiters.com/BoschGroup/744000155824479-senior-data-scientist-ai-data-engineering-intelligent-automation?oga=true)** — Bosch (bangalore, India)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/BoschGroup/744000155824479-senior-data-scientist-ai-data-engineering-intelligent-automation?oga=true)
+- **[Senior Data Scientist – AI, Data Engineering & Intelligent Automation](https://jobs.smartrecruiters.com/BoschGroup/744000155823818-senior-data-scientist-ai-data-engineering-intelligent-automation?oga=true)** — Bosch (bangalore, India)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/BoschGroup/744000155823818-senior-data-scientist-ai-data-engineering-intelligent-automation?oga=true)
+- **[CI/CD Workflow Engineer_EBH](https://jobs.smartrecruiters.com/BoschGroup/744000155769159-ci-cd-workflow-engineer-ebh?oga=true)** — Bosch (hosur road bangalore, India)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/BoschGroup/744000155769159-ci-cd-workflow-engineer-ebh?oga=true)
+- **[Java Full Stack with Java & Angular, Pune](https://jobs.smartrecruiters.com/BoschGroup/744000155761606-java-full-stack-with-java-angular-pune?oga=true)** — Bosch (hosur road bangalore, India)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/BoschGroup/744000155761606-java-full-stack-with-java-angular-pune?oga=true)
+- **[DevOps Engineer (Application Deployment & Configuration - K8S)](https://jobs.smartrecruiters.com/BoschGroup/744000155720139-devops-engineer-application-deployment-configuration-k8s-?oga=true)** — Bosch (bangalore, India)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/BoschGroup/744000155720139-devops-engineer-application-deployment-configuration-k8s-?oga=true)
+- **[Senior Software Engineer (Python) - Automation & Developer Platforms](https://jobs.smartrecruiters.com/BoschGroup/744000155704714-senior-software-engineer-python-automation-developer-platforms?oga=true)** — Bosch (bangalore, India)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/BoschGroup/744000155704714-senior-software-engineer-python-automation-developer-platforms?oga=true)
+- **[Lead Hardware Engineer](https://jobs.smartrecruiters.com/BoschGroup/744000155670148-lead-hardware-engineer?oga=true)** — Bosch (coimbatore, India)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/BoschGroup/744000155670148-lead-hardware-engineer?oga=true)
+- **[Sr. Engineer AUTOSAR BSW developer RC5x - EDC3](https://jobs.smartrecruiters.com/BoschGroup/744000155664645-sr-engineer-autosar-bsw-developer-rc5x-edc3?oga=true)** — Bosch (bangalore, India)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/BoschGroup/744000155664645-sr-engineer-autosar-bsw-developer-rc5x-edc3?oga=true)
+- **[IT Application Operations Engineer](https://jobs.smartrecruiters.com/BoschGroup/744000155662139-it-application-operations-engineer?oga=true)** — Bosch (bengaluru, India)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/BoschGroup/744000155662139-it-application-operations-engineer?oga=true)
+- **[IN_RBAI_Engineer/Senior engineer -Production_IN](https://jobs.smartrecruiters.com/BoschGroup/744000155660589-in-rbai-engineer-senior-engineer-production-in?oga=true)** — Bosch (Bengaluru, KA, India)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/BoschGroup/744000155660589-in-rbai-engineer-senior-engineer-production-in?oga=true)
+- **[HiL Test Engineer](https://jobs.smartrecruiters.com/BoschGroup/744000155454876-hil-test-engineer?oga=true)** — Bosch (bangalore, India)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/BoschGroup/744000155454876-hil-test-engineer?oga=true)
+- **[Full Stack Software Developer with AI expertise, Pune](https://jobs.smartrecruiters.com/BoschGroup/744000155451389-full-stack-software-developer-with-ai-expertise-pune?oga=true)** — Bosch (hosur road bangalore, India)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/BoschGroup/744000155451389-full-stack-software-developer-with-ai-expertise-pune?oga=true)
+- **[Product Development Engineer - NHA Series Support JaP](https://jobs.smartrecruiters.com/BoschGroup/744000155444296-product-development-engineer-nha-series-support-jap?oga=true)** — Bosch (Jaipur, RJ, India)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/BoschGroup/744000155444296-product-development-engineer-nha-series-support-jap?oga=true)
+- **[Cloud Architect MS Azure - DevOps](https://jobs.smartrecruiters.com/BoschGroup/744000155427568-cloud-architect-ms-azure-devops?oga=true)** — Bosch (bangalore, India)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/BoschGroup/744000155427568-cloud-architect-ms-azure-devops?oga=true)
+- **[Test Engineer](https://jobs.smartrecruiters.com/BoschGroup/744000155423158-test-engineer?oga=true)** — Bosch (bengaluru, India)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/BoschGroup/744000155423158-test-engineer?oga=true)
+- **[IN_RBIC_Data Engineer in manufacturing(Assistant Manager/Senior Engineer) _ChkP/MOE_IN](https://jobs.smartrecruiters.com/BoschGroup/744000155422299-in-rbic-data-engineer-in-manufacturing-assistant-manager-senior-engineer-chkp-moe-in?oga=true)** — Bosch (Kurli, MH, India)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/BoschGroup/744000155422299-in-rbic-data-engineer-in-manufacturing-assistant-manager-senior-engineer-chkp-moe-in?oga=true)
+- **[Test Engineer -MBD/MiL/SiL](https://jobs.smartrecruiters.com/BoschGroup/744000155420099-test-engineer-mbd-mil-sil?oga=true)** — Bosch (bengaluru, India)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/BoschGroup/744000155420099-test-engineer-mbd-mil-sil?oga=true)
+- **[Senior Mechanical Design Engineer - Braking systems](https://jobs.smartrecruiters.com/BoschGroup/744000155285018-senior-mechanical-design-engineer-braking-systems?oga=true)** — Bosch (Bengaluru, India)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/BoschGroup/744000155285018-senior-mechanical-design-engineer-braking-systems?oga=true)
+- **[Senior EMC validation Engineer](https://jobs.smartrecruiters.com/BoschGroup/744000155270000-senior-emc-validation-engineer?oga=true)** — Bosch (bangalore, India)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/BoschGroup/744000155270000-senior-emc-validation-engineer?oga=true)
+- **[Senior Data Scientist – AI, Data Engineering & Intelligent Automation](https://jobs.smartrecruiters.com/BoschGroup/744000155167930-senior-data-scientist-ai-data-engineering-intelligent-automation?oga=true)** — Bosch (bangalore, India)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/BoschGroup/744000155167930-senior-data-scientist-ai-data-engineering-intelligent-automation?oga=true)
+- **[Lab Operations & Administration Engineer at PS-CC/EDT-IN](https://jobs.smartrecruiters.com/BoschGroup/744000155161819-lab-operations-administration-engineer-at-ps-cc-edt-in?oga=true)** — Bosch (Bengaluru, Karnataka, India)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/BoschGroup/744000155161819-lab-operations-administration-engineer-at-ps-cc-edt-in?oga=true)
+- **[Senior System Test Engineer](https://jobs.smartrecruiters.com/BoschGroup/744000155091668-senior-system-test-engineer?oga=true)** — Bosch (bangalore, India)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/BoschGroup/744000155091668-senior-system-test-engineer?oga=true)
+- **[Senior System Test Engineer](https://jobs.smartrecruiters.com/BoschGroup/744000155091588-senior-system-test-engineer?oga=true)** — Bosch (bangalore, India)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/BoschGroup/744000155091588-senior-system-test-engineer?oga=true)
+- **[Audio techstack: Automotive Android and QNX developer](https://jobs.smartrecruiters.com/BoschGroup/744000155034608-audio-techstack-automotive-android-and-qnx-developer?oga=true)** — Bosch (bangalore, India)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/BoschGroup/744000155034608-audio-techstack-automotive-android-and-qnx-developer?oga=true)
+- **[IN_Bosch Rexroth India_Design Engineer/Executive_ Bangalore](https://jobs.smartrecruiters.com/BoschGroup/744000154990505-in-bosch-rexroth-india-design-engineer-executive-bangalore?oga=true)** — Bosch (Bangalore, Karnataka, India)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/BoschGroup/744000154990505-in-bosch-rexroth-india-design-engineer-executive-bangalore?oga=true)
+- **[Automotive Diagnostic and troubleshooting Engineer for EV & HEV Systems - BAN](https://jobs.smartrecruiters.com/BoschGroup/744000154990583-automotive-diagnostic-and-troubleshooting-engineer-for-ev-hev-systems-ban?oga=true)** — Bosch (bangalore, India)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/BoschGroup/744000154990583-automotive-diagnostic-and-troubleshooting-engineer-for-ev-hev-systems-ban?oga=true)
+- **[Model Based Development Engineer](https://jobs.smartrecruiters.com/BoschGroup/744000154989438-model-based-development-engineer?oga=true)** — Bosch (bangalore, India)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/BoschGroup/744000154989438-model-based-development-engineer?oga=true)
+- **[Embedded Engineer - Model based developer](https://jobs.smartrecruiters.com/BoschGroup/744000154989118-embedded-engineer-model-based-developer?oga=true)** — Bosch (bangalore, India)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/BoschGroup/744000154989118-embedded-engineer-model-based-developer?oga=true)
+- **[Test Engineer -MBD/MiL/SiL](https://jobs.smartrecruiters.com/BoschGroup/744000154985628-test-engineer-mbd-mil-sil?oga=true)** — Bosch (bengaluru, India)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/BoschGroup/744000154985628-test-engineer-mbd-mil-sil?oga=true)
+- **[DevOps/MLOps Specialist](https://jobs.smartrecruiters.com/BoschGroup/744000154982800-devops-mlops-specialist?oga=true)** — Bosch (bengaluru, India)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/BoschGroup/744000154982800-devops-mlops-specialist?oga=true)
+- **[HiL Test Engineer](https://jobs.smartrecruiters.com/BoschGroup/744000154983622-hil-test-engineer?oga=true)** — Bosch (bengaluru, India)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/BoschGroup/744000154983622-hil-test-engineer?oga=true)
+- **[Solution Manager - Custom Web & Mobile Solutions, Bosch Digital India](https://jobs.smartrecruiters.com/BoschGroup/744000154931829-solution-manager-custom-web-mobile-solutions-bosch-digital-india?oga=true)** — Bosch (bengaluru, India)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/BoschGroup/744000154931829-solution-manager-custom-web-mobile-solutions-bosch-digital-india?oga=true)
+- **[Resident Engineer](https://jobs.smartrecruiters.com/BoschGroup/744000154926418-resident-engineer?oga=true)** — Bosch (bengaluru, India)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/BoschGroup/744000154926418-resident-engineer?oga=true)
+- **[Senior Software Developer – .NET / Full-Stack Applications - Braking Systems applications](https://jobs.smartrecruiters.com/BoschGroup/744000154886288-senior-software-developer-net-full-stack-applications-braking-systems-applications?oga=true)** — Bosch (coimbatore, India)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/BoschGroup/744000154886288-senior-software-developer-net-full-stack-applications-braking-systems-applications?oga=true)
+- **[Senior Hardware Functional Safety Engineer – Braking Systems](https://jobs.smartrecruiters.com/BoschGroup/744000154886248-senior-hardware-functional-safety-engineer-braking-systems?oga=true)** — Bosch (coimbatore, India)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/BoschGroup/744000154886248-senior-hardware-functional-safety-engineer-braking-systems?oga=true)
 
-## Roles with Unspecified Experience Criteria (1108)
+## Roles with Unspecified Experience Criteria (1124)
 *Note: JobRadar strictly separates roles whose postings do not state minimum or maximum years of experience.*
-- **[Software Development Engineer in Test III (SDET III)](https://jobs.lever.co/safe/5b26cd61-68e4-4e19-bda2-d47c73764ac0/apply)** — Safe Security (New Delhi) [Experience not specified]
-- **[Software Development Engineer II – Sensors / Systems & Security Engineering](https://jobs.lever.co/safe/d15de9fc-f1f9-4123-9149-d39398bd7988/apply)** — Safe Security (Bengaluru) [Experience not specified]
-- **[Software Development Engineer II - Android](https://jobs.lever.co/safe/454976f8-9c35-460c-bc24-588de8f328b3/apply)** — Safe Security (Bengaluru) [Experience not specified]
-- **[Software Development Engineer II](https://jobs.lever.co/safe/9510407e-70d3-44d6-83f3-feecf7bd729c/apply)** — Safe Security (Bengaluru) [Experience not specified]
-- **[SDE - 3 - Frontend](https://job-boards.greenhouse.io/cloudsek/jobs/6139513004#app)** — CloudSEK (Bengaluru, Karnataka, India) [Experience not specified]
 - **[Software Engineer - Model API Platform](https://jobs.ashbyhq.com/sarvam/0371342b-5cb8-487b-9310-4d0eb5b37f47/application)** — Sarvam AI (Bengaluru) [Experience not specified]
 - **[Agent Engineer](https://jobs.ashbyhq.com/sarvam/36f89b00-2010-4d23-aae3-17a2f53d9eaa/application)** — Sarvam AI (Bengaluru) [Experience not specified]
 - **[DevOps Engineer](https://jobs.ashbyhq.com/sarvam/d2d593e6-be5a-4431-b1fa-86f18d1c7edf/application)** — Sarvam AI (Bengaluru) [Experience not specified]
 - **[Platform Engineer - AI Infrastructure](https://jobs.ashbyhq.com/sarvam/fcb15601-6440-41f7-aa79-b9992057a4b2/application)** — Sarvam AI (Bengaluru, Chennai) [Experience not specified]
 - **[Infrastructure SRE - HPC](https://jobs.ashbyhq.com/sarvam/e1dd678f-6e25-48b4-82d8-a1a7d10a78d6/application)** — Sarvam AI (Bengaluru, Chennai) [Experience not specified]
-- *...and 1098 more unspecified experience roles.*
+- **[ML Engineer (Training Infra), Foundational Models](https://jobs.ashbyhq.com/sarvam/e9fb1269-fc4b-4879-aa35-0b75a8c83611/application)** — Sarvam AI (Bengaluru) [Experience not specified]
+- **[Frontend Engineer, Chanakya](https://jobs.ashbyhq.com/sarvam/10a352d0-a65b-4599-8998-e09deef34349/application)** — Sarvam AI (Bengaluru) [Experience not specified]
+- **[ML Ops Engineer, Chanakya](https://jobs.ashbyhq.com/sarvam/e7f783e8-6378-4158-97d5-48a397a91698/application)** — Sarvam AI (Delhi) [Experience not specified]
+- **[Strategic Deployment Engineer, Chanakya](https://jobs.ashbyhq.com/sarvam/87d5a5af-ea7d-4b94-a0fa-81dc64e54907/application)** — Sarvam AI (Delhi) [Experience not specified]
+- **[Embedded Infrastructure Engineer, Chanakya](https://jobs.ashbyhq.com/sarvam/b2201b5e-1e96-497a-962c-bca1768f75fd/application)** — Sarvam AI (Delhi) [Experience not specified]
+- *...and 1114 more unspecified experience roles.*
 
 ## Confirmed Closed Listings (2663)
 - **Senior Staff Engineer - SDE** (Netradyne) — *Evidence: Requisition no longer present on official source portal during full synchronization.*

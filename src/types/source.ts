@@ -30,4 +30,5 @@ export interface JobSource {
   notes: string
   isPermitted: boolean
   requiresAuth: boolean
+  hiringInIndia?: boolean
 }

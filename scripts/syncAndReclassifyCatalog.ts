@@ -99,6 +99,7 @@ async function run() {
 
   // 2. Sync newly added connectors
   const targetSourceIds = [
+    'src-sr-bosch',
     'src-sr-servicenow',
     'src-sr-westerndigital',
     'src-sr-freshworks',

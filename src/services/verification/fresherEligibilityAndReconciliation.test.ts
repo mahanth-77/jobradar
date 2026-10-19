@@ -525,4 +525,50 @@ describe('JobRadar — Production Integrity and Fresher Job Discovery', () => {
       expect(usOnlyLoc.allowedCountries).not.toContain('India')
     })
   })
+
+  describe('8. Advanced Classifier Precision & Contradiction Protection', () => {
+    it('strictly excludes mid/senior numbered roles with variations', () => {
+      const titles = [
+        'Software Development Engineer in Test III (SDET III)',
+        'Software Development Engineer II – Sensors / Systems & Security Engineering',
+        'Software Development Engineer II - Android',
+        'SDE - 3 - Frontend',
+        'Machine Learning Engineer II',
+        'Full Stack Software Development Engineer II',
+        'Systems Engineer III',
+      ]
+      for (const t of titles) {
+        const evalRes = evaluateCandidateEligibility(t, 'General software engineering responsibilities')
+        expect(evalRes.fresherCategory).toBe('not_fresher_eligible')
+        expect(evalRes.acceptsFreshers).toBe(false)
+        expect(evalRes.accepts2026).toBe(false)
+      }
+    })
+
+    it('correctly classifies genuine graduate and 0-2 YOE titles', () => {
+      const newGradRole = evaluateCandidateEligibility(
+        'Engineer, Product Design Engineering (New Graduate / 0-2 Years Experience)',
+        'Open to university graduates with 0-2 years experience.'
+      )
+      expect(newGradRole.fresherCategory).toBe('confirmed_0_to_2_yoe')
+      expect(newGradRole.acceptsFreshers).toBe(true)
+
+      const associateSolutionRole = evaluateCandidateEligibility(
+        'Associate Solution Engineer',
+        'Technical client solutions and coding.'
+      )
+      expect(associateSolutionRole.fresherCategory).toBe('confirmed_0_to_2_yoe')
+      expect(associateSolutionRole.acceptsFreshers).toBe(true)
+    })
+
+    it('strictly overrides entry title if description mandates 3+ YOE', () => {
+      const contradictoryRole = evaluateCandidateEligibility(
+        'Java Full Stack with Java & Angular',
+        '7 to 10 years of experience in development and maintenance of Angular and Java.'
+      )
+      expect(contradictoryRole.fresherCategory).toBe('not_fresher_eligible')
+      expect(contradictoryRole.acceptsFreshers).toBe(false)
+      expect(contradictoryRole.accepts2026).toBe(false)
+    })
+  })
 })

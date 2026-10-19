@@ -100,8 +100,10 @@ export function evaluateCandidateEligibility(
 
   // 3b. MID / SENIOR LEVEL NUMBERING CHECK (SDE II, SWE 2, Level 2+, Software Engineer II, etc.)
   const isMidOrSeniorLevel =
-    /\b(?:sde|swe|software\s+engineer|developer|systems\s+engineer)\s*(?:ii|iii|iv|v|2|3|4|5)\b/i.test(tLower) ||
-    /\b(?:level|lvl|l)[-\s]*(?:2|3|4|5|6)\b/i.test(tLower)
+    /\b(?:sde|swe|sdet|software\s+(?:development\s+)?engineer|developer|systems?\s+engineer|test\s+engineer|qa\s+engineer|engineer)\s*[-–—]?\s*(?:ii|iii|iv|v|2|3|4|5)\b/i.test(tLower) ||
+    /\b(?:sde|swe|sdet)\s*[-–—]\s*(?:ii|iii|iv|v|2|3|4|5)\b/i.test(tLower) ||
+    /\b(?:level|lvl|l)[-\s]*(?:2|3|4|5|6)\b/i.test(tLower) ||
+    /\bsoftware\s+development\s+engineer\s+in\s+test\s*[-–—]?\s*(?:ii|iii|iv|v|2|3|4|5)\b/i.test(tLower)
   if (isMidOrSeniorLevel && !isInternship) {
     return {
       level: 'experienced_3_plus_yoe',
@@ -230,11 +232,11 @@ export function evaluateCandidateEligibility(
 
   // 7. NEW GRAD / GRADUATE PROGRAM (General degree holders, GETs)
   const isNewGradTitle =
-    /\b(?:new\s*grad|university\s*grad|campus\s*grad|college\s*grad|campus\s*hire|graduate\s*software\s*engineer|graduate\s*(?:engineer\s*)?trainee|graduate\s*systems\s*engineer|graduate\s*developer|graduate\s*technical|university\s*graduate\s*software\s*engineer|graduate[\s-]level)\b/i.test(
+    /\b(?:new\s*grad(?:uate)?|university\s*grad(?:uate)?|campus\s*grad(?:uate)?|college\s*grad(?:uate)?|campus\s*hire|graduate\s*software\s*engineer|graduate\s*(?:engineer\s*)?trainee|graduate\s*systems\s*engineer|graduate\s*developer|graduate\s*technical|university\s*graduate\s*software\s*engineer|graduate[\s-]level|graduate\s+program(?:me)?)\b/i.test(
       tLower
     )
   const isNewGradContent =
-    /\b(?:new\s*grad|university\s*grad|campus\s*grad|college\s*grad|graduate\s*software\s*engineer|recent\s*university\s*graduate|graduate\s*engineer\s*trainee)\b/i.test(
+    /\b(?:new\s*grad(?:uate)?|university\s*grad(?:uate)?|campus\s*grad(?:uate)?|college\s*grad(?:uate)?|graduate\s*software\s*engineer|recent\s*university\s*graduate|graduate\s*engineer\s*trainee|graduate\s+program(?:me)?)\b/i.test(
       content
     )
   if (isNewGradTitle || isNewGradContent) {
@@ -254,9 +256,10 @@ export function evaluateCandidateEligibility(
 
   // 8. JUNIOR / ENTRY-LEVEL / ASSOCIATE / SDE I / EARLY CAREER ROLES
   const isJuniorRole =
-    /\b(?:junior|entry[\s-]level|associate\s+(?:software|developer|engineer|systems|qa|devops|data|platform|cloud|sre|technical\s+services)|software\s+engineer\s+[i1]\b|sde[- ]?[i1]\b|swe[- ]?[i1]\b|software\s+development\s+engineer\s+[i1]\b|early\s+career\s+software\s+engineer|software\s+engineer[,\s]+early\s+career)\b/i.test(
+    /\b(?:junior|entry[\s-]level|associate\s+(?:software|developer|engineer|systems|qa|devops|data|platform|cloud|sre|technical\s+services|support|solution|solutions)|software\s+engineer\s+[i1]\b|sde[- ]?[i1]\b|swe[- ]?[i1]\b|sdet[- ]?[i1]\b|software\s+development\s+engineer\s+[i1]\b|early\s+career\s+software\s+engineer|software\s+engineer[,\s]+early\s+career)\b/i.test(
       tLower
     ) ||
+    /\b0[-–—]2\s*years?(?:\s*of)?\s*(?:experience)?\b/i.test(tLower) ||
     /\b(?:entry[\s-]level\s+(?:software|developer|engineer)|junior\s+(?:software|developer|engineer)|early\s+career\s+(?:software|developer|engineer))\b/i.test(
       content
     )

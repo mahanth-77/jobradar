@@ -251,32 +251,46 @@ export class SmartRecruitersJobBoardConnector implements IJobSourceConnector {
     let itemsProcessed = 0
 
     try {
-      const allItems: SmartRecruitersItem[] = []
+      const allItemsMap = new Map<string, SmartRecruitersItem>()
       const limit = 100
-      let offset = 0
-      let total = Infinity
-      const MAX_PAGES = 5 // Read up to 500 postings per employer
-
-      while (offset < total && allItems.length < MAX_PAGES * limit) {
-        const url = `https://api.smartrecruiters.com/v1/companies/${this.companyIdentifier}/postings?limit=${limit}&offset=${offset}`
-        const res = await this.fetchFn(url, {
-          signal: AbortSignal.timeout(15000),
-          headers: { Accept: 'application/json' },
-        })
-        if (!res.ok) {
-          errors.push(`SmartRecruiters fetch failed at offset ${offset}: HTTP ${res.status}`)
-          break
-        }
-        const pageData: SmartRecruitersListResponse = await res.json()
-        total = pageData.totalFound || 0
-        const items = pageData.content || []
-        if (items.length === 0) break
-
-        allItems.push(...items)
-        offset += items.length
-        if (items.length < limit) break
+      const queryEndpoints: string[] = [
+        `https://api.smartrecruiters.com/v1/companies/${this.companyIdentifier}/postings?limit=${limit}`,
+      ]
+      if (this.sourceInfo.hiringInIndia) {
+        queryEndpoints.push(
+          `https://api.smartrecruiters.com/v1/companies/${this.companyIdentifier}/postings?country=in&limit=${limit}`
+        )
       }
 
+      for (const baseQuery of queryEndpoints) {
+        let offset = 0
+        let total = Infinity
+        const MAX_PAGES = 7 // Read up to 700 postings per query endpoint
+
+        while (offset < total && offset < MAX_PAGES * limit) {
+          const url = `${baseQuery}&offset=${offset}`
+          const res = await this.fetchFn(url, {
+            signal: AbortSignal.timeout(15000),
+            headers: { Accept: 'application/json' },
+          })
+          if (!res.ok) {
+            errors.push(`SmartRecruiters fetch failed for ${baseQuery} at offset ${offset}: HTTP ${res.status}`)
+            break
+          }
+          const pageData: SmartRecruitersListResponse = await res.json()
+          total = pageData.totalFound || 0
+          const items = pageData.content || []
+          if (items.length === 0) break
+
+          for (const item of items) {
+            allItemsMap.set(item.id, item)
+          }
+          offset += items.length
+          if (items.length < limit) break
+        }
+      }
+
+      const allItems = Array.from(allItemsMap.values())
       itemsProcessed = allItems.length
 
       // Filter for software engineering roles

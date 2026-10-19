@@ -168,4 +168,54 @@ describe('SmartRecruitersJobBoardConnector', () => {
     const res2 = await connectorClosed.verifyListing('123', 'https://jobs.smartrecruiters.com/freshworks/123')
     expect(res2.isOpen).toBe(false)
   })
+
+  it('queries regional India endpoint when hiringInIndia is true and deduplicates postings', async () => {
+    const urlsRequested: string[] = []
+    const mockRegionalFetch = vi.fn().mockImplementation((url: string) => {
+      urlsRequested.push(url)
+      if (url.includes('postings/')) {
+        return Promise.resolve({
+          ok: true,
+          json: async () => ({ id: 'sr-duplicate', name: 'Software Engineer', active: true })
+        })
+      }
+      return Promise.resolve({
+        ok: true,
+        json: async () => ({
+          totalFound: 1,
+          offset: 0,
+          limit: 100,
+          content: [
+            {
+              id: 'sr-duplicate',
+              name: 'Software Engineer',
+              department: { label: 'Engineering' },
+              location: { city: 'Bengaluru', country: 'in' },
+            }
+          ]
+        })
+      })
+    })
+
+    const indiaSource: JobSource = {
+      ...dummySource,
+      id: 'src-sr-bosch',
+      name: 'Bosch (SMARTRECRUITERS)',
+      notes: 'Bosch in India',
+    }
+    // Set hiringInIndia flag
+    ;(indiaSource as any).hiringInIndia = true
+
+    const connector = new SmartRecruitersJobBoardConnector(
+      indiaSource,
+      'boschgroup',
+      'Bosch',
+      mockRegionalFetch as any
+    )
+
+    const scanResult = await connector.fetchListings()
+    expect(urlsRequested.some(u => u.includes('country=in'))).toBe(true)
+    // Deduplication ensures item is processed once despite being in both feeds
+    expect(scanResult.validListings.length).toBe(1)
+  })
 })
