@@ -1,0 +1,237 @@
+[
+  {
+    "name": "LinkedIn",
+    "results": [
+      {
+        "platform": "lever",
+        "slug": "linkedin",
+        "jobsCount": 1
+      }
+    ]
+  },
+  {
+    "name": "Snowflake",
+    "results": [
+      {
+        "platform": "ashby",
+        "slug": "snowflake",
+        "jobsCount": 361
+      }
+    ]
+  },
+  {
+    "name": "Pure Storage",
+    "results": [
+      {
+        "platform": "greenhouse",
+        "slug": "purestorage",
+        "jobsCount": 369
+      }
+    ]
+  },
+  {
+    "name": "Zscaler",
+    "results": [
+      {
+        "platform": "greenhouse",
+        "slug": "zscaler",
+        "jobsCount": 366
+      }
+    ]
+  },
+  {
+    "name": "Eternal",
+    "results": [
+      {
+        "platform": "lever",
+        "slug": "eternal",
+        "jobsCount": 1
+      }
+    ]
+  },
+  {
+    "name": "Porter",
+    "results": [
+      {
+        "platform": "greenhouse",
+        "slug": "porter",
+        "jobsCount": 5
+      },
+      {
+        "platform": "lever",
+        "slug": "porter",
+        "jobsCount": 1
+      }
+    ]
+  },
+  {
+    "name": "Zeta",
+    "results": [
+      {
+        "platform": "lever",
+        "slug": "zeta",
+        "jobsCount": 1
+      }
+    ]
+  },
+  {
+    "name": "Paytm",
+    "results": [
+      {
+        "platform": "lever",
+        "slug": "paytm",
+        "jobsCount": 1
+      }
+    ]
+  },
+  {
+    "name": "Navi",
+    "results": [
+      {
+        "platform": "ashby",
+        "slug": "navi",
+        "jobsCount": 4
+      }
+    ]
+  },
+  {
+    "name": "slice",
+    "results": [
+      {
+        "platform": "greenhouse",
+        "slug": "slice",
+        "jobsCount": 26
+      }
+    ]
+  },
+  {
+    "name": "Netradyne",
+    "results": [
+      {
+        "platform": "greenhouse",
+        "slug": "netradyne",
+        "jobsCount": 29
+      }
+    ]
+  },
+  {
+    "name": "Sigmoid",
+    "results": [
+      {
+        "platform": "greenhouse",
+        "slug": "sigmoid",
+        "jobsCount": 36
+      }
+    ]
+  },
+  {
+    "name": "Glance",
+    "results": [
+      {
+        "platform": "greenhouse",
+        "slug": "glance",
+        "jobsCount": 36
+      }
+    ]
+  },
+  {
+    "name": "Elsevier",
+    "results": [
+      {
+        "platform": "greenhouse",
+        "slug": "elsevier",
+        "jobsCount": 4
+      }
+    ]
+  },
+  {
+    "name": "Disney",
+    "results": [
+      {
+        "platform": "greenhouse",
+        "slug": "disney",
+        "jobsCount": 2
+      }
+    ]
+  },
+  {
+    "name": "Rockstar Games",
+    "results": [
+      {
+        "platform": "greenhouse",
+        "slug": "rockstargames",
+        "jobsCount": 25
+      }
+    ]
+  },
+  {
+    "name": "Epic Games",
+    "results": [
+      {
+        "platform": "greenhouse",
+        "slug": "epicgames",
+        "jobsCount": 134
+      }
+    ]
+  },
+  {
+    "name": "Toyota Connected",
+    "results": [
+      {
+        "platform": "greenhouse",
+        "slug": "toyotaconnected",
+        "jobsCount": 2
+      }
+    ]
+  },
+  {
+    "name": "Oliver Wyman",
+    "results": [
+      {
+        "platform": "lever",
+        "slug": "oliverwyman",
+        "jobsCount": 1
+      }
+    ]
+  },
+  {
+    "name": "MetLife",
+    "results": [
+      {
+        "platform": "lever",
+        "slug": "metlife",
+        "jobsCount": 1
+      }
+    ]
+  },
+  {
+    "name": "Observe.AI",
+    "results": [
+      {
+        "platform": "greenhouse",
+        "slug": "observeai",
+        "jobsCount": 9
+      }
+    ]
+  },
+  {
+    "name": "CloudSEK",
+    "results": [
+      {
+        "platform": "greenhouse",
+        "slug": "cloudsek",
+        "jobsCount": 16
+      }
+    ]
+  },
+  {
+    "name": "Pocket FM",
+    "results": [
+      {
+        "platform": "lever",
+        "slug": "pocketfm",
+        "jobsCount": 1
+      }
+    ]
+  }
+]

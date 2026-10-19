@@ -1,36 +1,36 @@
 # JobRadar Daily Opportunity Digest
-**Scan ID:** `scan-2026-10-19T06-02-12-666Z` | **Generated At:** 2026-10-19T06:02:12.796Z | **Status:** PARTIAL_FAILURE
+**Scan ID:** `scan-2026-10-19T06-56-10-489Z` | **Generated At:** 2026-10-19T06:56:10.671Z | **Status:** SUCCESS
 
 ## Executive Summary
 | Metric | Count |
 | :--- | :--- |
-| Total Active Verified Jobs | **3187** |
-| Newly Discovered Listings | **+4** |
-| Materially Changed Listings | **12** |
-| Confirmed Closed Requisitions | **2670** |
-| Explicitly Eligible 2026 / Freshers | **228** |
-| India-Eligible Remote / Onsite Roles | **307** |
-| Unspecified Experience Roles | **629** |
-| Source Sync Failures | **2** |
+| Total Active Verified Jobs | **3574** |
+| Newly Discovered Listings | **+386** |
+| Materially Changed Listings | **5** |
+| Confirmed Closed Requisitions | **2671** |
+| Explicitly Eligible 2026 / Freshers | **242** |
+| India-Eligible Remote / Onsite Roles | **368** |
+| Unspecified Experience Roles | **672** |
+| Source Sync Failures | **0** |
 
 ## Source Audit & Pipeline Health
 | Source | Status | Fetched | Ingested | New | Closed | Notes |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| InMobi (GREENHOUSE) | `success` | 79 | 79 | +1 | 0 | All listings verified |
+| InMobi (GREENHOUSE) | `success` | 79 | 79 | +0 | 0 | All listings verified |
 | Meesho (LEVER) | `success` | 59 | 59 | +0 | 0 | All listings verified |
-| CRED (LEVER) | `success` | 7 | 7 | +0 | 0 | All listings verified |
+| CRED (LEVER) | `success` | 9 | 9 | +0 | 0 | All listings verified |
 | Groww (GREENHOUSE) | `success` | 10 | 10 | +0 | 0 | All listings verified |
 | Atlan (ASHBY) | `success` | 7 | 7 | +0 | 0 | All listings verified |
 | Rubrik (GREENHOUSE) | `success` | 140 | 140 | +0 | 0 | All listings verified |
 | Canonical (GREENHOUSE) | `success` | 309 | 309 | +0 | 0 | All listings verified |
-| GitLab (GREENHOUSE) | `success` | 231 | 231 | +0 | 0 | All listings verified |
-| OpenAI (ASHBY) | `success` | 814 | 814 | +1 | 0 | All listings verified |
-| Anthropic (GREENHOUSE) | `success` | 657 | 657 | +2 | 0 | All listings verified |
+| GitLab (GREENHOUSE) | `success` | 230 | 230 | +0 | 1 | All listings verified |
+| OpenAI (ASHBY) | `success` | 814 | 814 | +0 | 0 | All listings verified |
+| Anthropic (GREENHOUSE) | `success` | 657 | 657 | +0 | 0 | All listings verified |
 | Perplexity AI (ASHBY) | `success` | 134 | 134 | +0 | 0 | All listings verified |
 | Cursor (Anysphere) (ASHBY) | `success` | 133 | 133 | +0 | 0 | All listings verified |
 | Cohere (ASHBY) | `success` | 116 | 116 | +0 | 0 | All listings verified |
 | LangChain (ASHBY) | `success` | 102 | 102 | +0 | 0 | All listings verified |
-| Linear (ASHBY) | `success` | 29 | 29 | +1 | 0 | All listings verified |
+| Linear (ASHBY) | `success` | 29 | 29 | +0 | 0 | All listings verified |
 | Supabase (ASHBY) | `success` | 54 | 54 | +0 | 0 | All listings verified |
 | Sentry (ASHBY) | `success` | 46 | 46 | +0 | 0 | All listings verified |
 | Modal Labs (ASHBY) | `success` | 43 | 43 | +0 | 0 | All listings verified |
@@ -40,12 +40,12 @@
 | Stripe (GREENHOUSE) | `success` | 729 | 729 | +0 | 0 | All listings verified |
 | Cloudflare (GREENHOUSE) | `success` | 434 | 434 | +0 | 0 | All listings verified |
 | Databricks (GREENHOUSE) | `success` | 897 | 897 | +0 | 0 | All listings verified |
-| Datadog (GREENHOUSE) | `success` | 433 | 433 | +0 | 0 | All listings verified |
+| Datadog (GREENHOUSE) | `success` | 434 | 434 | +0 | 0 | All listings verified |
 | MongoDB (GREENHOUSE) | `success` | 401 | 401 | +0 | 0 | All listings verified |
 | Elastic (GREENHOUSE) | `success` | 380 | 380 | +0 | 0 | All listings verified |
 | Palantir (LEVER) | `success` | 310 | 310 | +0 | 0 | All listings verified |
 | Spotify (LEVER) | `success` | 82 | 82 | +0 | 0 | All listings verified |
-| Okta (GREENHOUSE) | `success` | 386 | 386 | +0 | 0 | All listings verified |
+| Okta (GREENHOUSE) | `success` | 385 | 385 | +0 | 0 | All listings verified |
 | Coinbase (GREENHOUSE) | `success` | 226 | 226 | +0 | 0 | All listings verified |
 | Samsara (GREENHOUSE) | `success` | 263 | 263 | +0 | 0 | All listings verified |
 | Airbnb (GREENHOUSE) | `success` | 174 | 174 | +0 | 0 | All listings verified |
@@ -53,7 +53,7 @@
 | Brex (GREENHOUSE) | `success` | 260 | 260 | +0 | 0 | All listings verified |
 | Figma (GREENHOUSE) | `success` | 139 | 139 | +0 | 0 | All listings verified |
 | Reddit (GREENHOUSE) | `success` | 147 | 147 | +0 | 0 | All listings verified |
-| Pinterest (GREENHOUSE) | `success` | 156 | 156 | +0 | 0 | All listings verified |
+| Pinterest (GREENHOUSE) | `success` | 155 | 155 | +0 | 0 | All listings verified |
 | Robinhood (GREENHOUSE) | `success` | 153 | 153 | +0 | 0 | All listings verified |
 | Twilio (GREENHOUSE) | `success` | 133 | 133 | +0 | 0 | All listings verified |
 | Instacart (GREENHOUSE) | `success` | 126 | 126 | +0 | 0 | All listings verified |
@@ -63,34 +63,1234 @@
 | Coursera (GREENHOUSE) | `success` | 20 | 20 | +0 | 0 | All listings verified |
 | Dropbox (GREENHOUSE) | `success` | 18 | 18 | +0 | 0 | All listings verified |
 | Cockroach Labs (GREENHOUSE) | `success` | 18 | 18 | +0 | 0 | All listings verified |
-| Thoughtworks (GREENHOUSE) | `failed` | 0 | 0 | +0 | 0 | Failed to fetch Greenhouse board "thoughtworks": The operation was aborted due to timeout |
+| Thoughtworks (GREENHOUSE) | `success` | 43 | 43 | +0 | 0 | All listings verified |
 | Druva (GREENHOUSE) | `success` | 34 | 34 | +0 | 0 | All listings verified |
-| Grafana Labs (GREENHOUSE) | `failed` | 0 | 0 | +0 | 0 | Failed to fetch Greenhouse board "grafanalabs": The operation was aborted due to timeout |
+| Grafana Labs (GREENHOUSE) | `success` | 121 | 121 | +0 | 0 | All listings verified |
 | Notion (ASHBY) | `success` | 129 | 129 | +0 | 0 | All listings verified |
-| ElevenLabs (ASHBY) | `success` | 152 | 152 | +0 | 0 | All listings verified |
+| ElevenLabs (ASHBY) | `success` | 151 | 151 | +0 | 0 | All listings verified |
 | Snyk (ASHBY) | `success` | 27 | 27 | +0 | 0 | All listings verified |
-| Affirm (GREENHOUSE) | `success` | 212 | 212 | +0 | 0 | All listings verified |
+| Affirm (GREENHOUSE) | `success` | 214 | 214 | +2 | 0 | All listings verified |
 | Asana (GREENHOUSE) | `success` | 103 | 103 | +0 | 0 | All listings verified |
 | PagerDuty (GREENHOUSE) | `success` | 61 | 61 | +0 | 0 | All listings verified |
-| Scale AI (GREENHOUSE) | `success` | 182 | 182 | +0 | 0 | All listings verified |
+| Scale AI (GREENHOUSE) | `success` | 182 | 182 | +2 | 0 | All listings verified |
+| Snowflake (ASHBY) | `success` | 361 | 361 | +151 | 0 | All listings verified |
+| Pure Storage (GREENHOUSE) | `success` | 369 | 369 | +88 | 0 | All listings verified |
+| Zscaler (GREENHOUSE) | `success` | 366 | 366 | +60 | 0 | All listings verified |
+| Netradyne (GREENHOUSE) | `success` | 29 | 29 | +4 | 0 | All listings verified |
+| Sigmoid (GREENHOUSE) | `success` | 36 | 36 | +3 | 0 | All listings verified |
+| Rockstar Games (GREENHOUSE) | `success` | 25 | 25 | +7 | 0 | All listings verified |
+| Epic Games (GREENHOUSE) | `success` | 134 | 134 | +65 | 0 | All listings verified |
+| Observe.AI (GREENHOUSE) | `success` | 9 | 9 | +0 | 0 | All listings verified |
+| CloudSEK (GREENHOUSE) | `success` | 16 | 16 | +2 | 0 | All listings verified |
+| Porter (GREENHOUSE) | `success` | 5 | 5 | +0 | 0 | All listings verified |
+| VerSe Innovation (Dailyhunt) (GREENHOUSE) | `success` | 7 | 7 | +4 | 0 | All listings verified |
+| Pocket FM (LEVER) | `success` | 10 | 10 | +0 | 0 | All listings verified |
 
-## Newly Discovered Opportunities (4)
-- **[Principal Engineer Capacity/Compute](https://job-boards.greenhouse.io/anthropic/jobs/5456405008#app)** — Anthropic
-  - **Location:** New York City, NY (on_site, not_remote)
-  - **Experience:** Senior / Experienced | **2026 Eligible:** No
-- **[Principal Engineer Capacity/Compute](https://job-boards.greenhouse.io/anthropic/jobs/5456406008#app)** — Anthropic
-  - **Location:** Seattle, WA (on_site, not_remote)
-  - **Experience:** Senior / Experienced | **2026 Eligible:** No
-- **[Applied AI Engineer, Startups (Mandarin-speaking)](https://jobs.ashbyhq.com/openai/502fcf97-75b2-4e54-9957-a29cee8eb1ca/application)** — OpenAI
-  - **Location:** Remote (Singapore) (remote, restricted_regions)
+## Newly Discovered Opportunities (386)
+- **[Software Engineer, Product Experience (Energy Storage)](https://job-boards.greenhouse.io/verse/jobs/5383957008#app)** — VerSe Innovation (Dailyhunt)
+  - **Location:** San Francisco, CA (on_site, not_remote)
+  - **Experience:** Experience not specified | **2026 Eligible:** No
+- **[Software Engineer, Distributed Systems](https://job-boards.greenhouse.io/verse/jobs/5383955008#app)** — VerSe Innovation (Dailyhunt)
+  - **Location:** San Francisco, CA (on_site, not_remote)
+  - **Experience:** Experience not specified | **2026 Eligible:** No
+- **[Senior Software Engineer, Fleet Telemetry & Control (Rust)](https://job-boards.greenhouse.io/verse/jobs/5383226008#app)** — VerSe Innovation (Dailyhunt)
+  - **Location:** San Francisco, CA (on_site, not_remote)
   - **Experience:** 5+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[SDE II - AI](https://job-boards.greenhouse.io/inmobi/jobs/8073988#app)** — InMobi
-  - **Location:** Bangalore (hybrid, not_remote)
+- **[Senior Optimization Engineer](https://job-boards.greenhouse.io/verse/jobs/5372926008#app)** — VerSe Innovation (Dailyhunt)
+  - **Location:** San Francisco, CA (on_site, not_remote)
+  - **Experience:** 5+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[SDE Intern - Backend](https://job-boards.greenhouse.io/cloudsek/jobs/6222340004#app)** — CloudSEK
+  - **Location:** Bengaluru, Karnataka, India (hybrid, not_remote)
+  - **Experience:** Internship (Student) | **2026 Eligible:** Yes
+- **[SDE - 3 - Frontend](https://job-boards.greenhouse.io/cloudsek/jobs/6139513004#app)** — CloudSEK
+  - **Location:** Bengaluru, Karnataka, India (hybrid, not_remote)
+  - **Experience:** Experience not specified | **2026 Eligible:** No
+- **[Software Development Engineer II](https://job-boards.greenhouse.io/sigmoid/jobs/4808098002#app)** — Sigmoid
+  - **Location:** Bengaluru, Karnataka, India (hybrid, not_remote)
+  - **Experience:** 3+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Full Stack Software Development Engineer II](https://job-boards.greenhouse.io/sigmoid/jobs/8741978002#app)** — Sigmoid
+  - **Location:** Bengaluru, Karnataka, India (hybrid, not_remote)
+  - **Experience:** 5+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Database Migration Engineer](https://job-boards.greenhouse.io/sigmoid/jobs/8829803002#app)** — Sigmoid
+  - **Location:** Bengaluru, Karnataka, India (hybrid, not_remote)
+  - **Experience:** Experience not specified | **2026 Eligible:** No
+- **[Web Engineer Intern](https://epicgames.com/careers/jobs/6174265004?gh_jid=6174265004#app)** — Epic Games
+  - **Location:** Novi Sad,Vojvodina,Serbia (on_site, not_remote)
+  - **Experience:** 30+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Web Engineer Intern](https://epicgames.com/careers/jobs/6163851004?gh_jid=6163851004#app)** — Epic Games
+  - **Location:** London,England,United Kingdom (on_site, not_remote)
+  - **Experience:** 30+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[UI Programmer Intern](https://epicgames.com/careers/jobs/6183401004?gh_jid=6183401004#app)** — Epic Games
+  - **Location:** Cary,North Carolina,United States (on_site, not_remote)
+  - **Experience:** 30+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[UI Programmer](https://epicgames.com/careers/jobs/5838212004?gh_jid=5838212004#app)** — Epic Games
+  - **Location:** Porto Alegre,Rio Grande do Sul,Brazil (on_site, not_remote)
+  - **Experience:** 30+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Tools Programmer Intern](https://epicgames.com/careers/jobs/6147167004?gh_jid=6147167004#app)** — Epic Games
+  - **Location:** Cary,North Carolina,United States (on_site, not_remote)
+  - **Experience:** 30+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Tools Programmer Intern](https://epicgames.com/careers/jobs/6200355004?gh_jid=6200355004#app)** — Epic Games
+  - **Location:** Cary,North Carolina,United States (on_site, not_remote)
+  - **Experience:** 20+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Technical Product Management Intern](https://epicgames.com/careers/jobs/6178818004?gh_jid=6178818004#app)** — Epic Games
+  - **Location:** Cary,North Carolina,United States (on_site, not_remote)
+  - **Experience:** 30+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Senior UI Programmer](https://epicgames.com/careers/jobs/5658563004?gh_jid=5658563004#app)** — Epic Games
+  - **Location:** Porto Alegre,Rio Grande do Sul,Brazil (on_site, not_remote)
+  - **Experience:** 30+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Senior Software Programmer, Audio Engine](https://epicgames.com/careers/jobs/5990901004?gh_jid=5990901004#app)** — Epic Games
+  - **Location:** Vancouver,British Columbia,Canada (on_site, not_remote)
+  - **Experience:** 20+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Senior  Software Programmer, Audio Engine](https://epicgames.com/careers/jobs/5990687004?gh_jid=5990687004#app)** — Epic Games
+  - **Location:** BLANK,BLANK,Multiple Locations (on_site, not_remote)
+  - **Experience:** 20+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Senior Software Engineer, Audio Engine](https://epicgames.com/careers/jobs/5990685004?gh_jid=5990685004#app)** — Epic Games
+  - **Location:** Cary,North Carolina,United States (on_site, not_remote)
+  - **Experience:** 20+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Senior Rendering Programmer](https://epicgames.com/careers/jobs/6208074004?gh_jid=6208074004#app)** — Epic Games
+  - **Location:** BLANK,BLANK,Multiple Locations (on_site, not_remote)
+  - **Experience:** 20+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Senior Rendering Programmer](https://epicgames.com/careers/jobs/6208110004?gh_jid=6208110004#app)** — Epic Games
+  - **Location:** Vancouver,British Columbia,Canada (on_site, not_remote)
+  - **Experience:** 20+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Senior Rendering Programmer](https://epicgames.com/careers/jobs/6208072004?gh_jid=6208072004#app)** — Epic Games
+  - **Location:** Cary,North Carolina,United States (on_site, not_remote)
+  - **Experience:** 20+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Senior Programmer, Graphics Tools](https://epicgames.com/careers/jobs/6200776004?gh_jid=6200776004#app)** — Epic Games
+  - **Location:** Cary,North Carolina,United States (on_site, not_remote)
+  - **Experience:** 20+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Senior Programmer, Graphics Tools](https://epicgames.com/careers/jobs/6217211004?gh_jid=6217211004#app)** — Epic Games
+  - **Location:** Vancouver,British Columbia,Canada (on_site, not_remote)
+  - **Experience:** 20+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Senior Programmer, Graphics Tools](https://epicgames.com/careers/jobs/6217250004?gh_jid=6217250004#app)** — Epic Games
+  - **Location:** London,England,United Kingdom (on_site, not_remote)
+  - **Experience:** 20+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Senior Programmer, Graphics Tools](https://epicgames.com/careers/jobs/6217252004?gh_jid=6217252004#app)** — Epic Games
+  - **Location:** Montreal,Quebec,Canada (on_site, not_remote)
+  - **Experience:** 20+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Senior Programmer, Graphics Tools](https://epicgames.com/careers/jobs/6217205004?gh_jid=6217205004#app)** — Epic Games
+  - **Location:** BLANK,BLANK,Multiple Locations (on_site, not_remote)
+  - **Experience:** 20+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Senior Mobile Programmer](https://epicgames.com/careers/jobs/6186139004?gh_jid=6186139004#app)** — Epic Games
+  - **Location:** BLANK,BLANK,Multiple Locations (on_site, not_remote)
+  - **Experience:** 30+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Senior Mobile Programmer](https://epicgames.com/careers/jobs/6193455004?gh_jid=6193455004#app)** — Epic Games
+  - **Location:** Montreal,Quebec,Canada (on_site, not_remote)
+  - **Experience:** 30+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Senior Mobile Programmer](https://epicgames.com/careers/jobs/6193433004?gh_jid=6193433004#app)** — Epic Games
+  - **Location:** Porto Alegre,Rio Grande do Sul,Brazil (on_site, not_remote)
+  - **Experience:** 30+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Senior Mobile Programmer](https://epicgames.com/careers/jobs/6186137004?gh_jid=6186137004#app)** — Epic Games
+  - **Location:** Cary,North Carolina,United States (on_site, not_remote)
+  - **Experience:** 7+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Senior Mobile Game Designer](https://epicgames.com/careers/jobs/6000061004?gh_jid=6000061004#app)** — Epic Games
+  - **Location:** Porto Alegre,Rio Grande do Sul,Brazil (on_site, not_remote)
+  - **Experience:** 5+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Senior Machine Learning Programmer](https://epicgames.com/careers/jobs/6222447004?gh_jid=6222447004#app)** — Epic Games
+  - **Location:** Montreal,Quebec,Canada (on_site, not_remote)
+  - **Experience:** 3+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Senior Machine Learning Programmer](https://epicgames.com/careers/jobs/6221662004?gh_jid=6221662004#app)** — Epic Games
+  - **Location:** BLANK,BLANK,Multiple Locations (on_site, not_remote)
+  - **Experience:** 3+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Senior Machine Learning Engineer](https://epicgames.com/careers/jobs/6117647004?gh_jid=6117647004#app)** — Epic Games
+  - **Location:** London,England,United Kingdom (on_site, not_remote)
+  - **Experience:** 3+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Senior Language Programmer](https://epicgames.com/careers/jobs/6210323004?gh_jid=6210323004#app)** — Epic Games
+  - **Location:** Vancouver,British Columbia,Canada (on_site, not_remote)
+  - **Experience:** 20+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Senior Language Programmer](https://epicgames.com/careers/jobs/6210210004?gh_jid=6210210004#app)** — Epic Games
+  - **Location:** Cary,North Carolina,United States (on_site, not_remote)
+  - **Experience:** 20+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Senior Language Programmer](https://epicgames.com/careers/jobs/6210212004?gh_jid=6210212004#app)** — Epic Games
+  - **Location:** BLANK,BLANK,Multiple Locations (on_site, not_remote)
+  - **Experience:** 30+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Senior Language Programmer](https://epicgames.com/careers/jobs/6210333004?gh_jid=6210333004#app)** — Epic Games
+  - **Location:** London,England,United Kingdom (on_site, not_remote)
+  - **Experience:** 20+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Senior Graphics Engineer](https://epicgames.com/careers/jobs/6208115004?gh_jid=6208115004#app)** — Epic Games
+  - **Location:** BLANK,BLANK,Multiple Locations (on_site, not_remote)
+  - **Experience:** 20+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Senior Graphics Engineer](https://epicgames.com/careers/jobs/6208114004?gh_jid=6208114004#app)** — Epic Games
+  - **Location:** Cary,North Carolina,United States (on_site, not_remote)
+  - **Experience:** 20+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Senior Gameplay Programmer](https://epicgames.com/careers/jobs/6181223004?gh_jid=6181223004#app)** — Epic Games
+  - **Location:** BLANK,BLANK,Multiple Locations (on_site, not_remote)
+  - **Experience:** 30+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Senior Gameplay Programmer](https://epicgames.com/careers/jobs/6181221004?gh_jid=6181221004#app)** — Epic Games
+  - **Location:** Cary,North Carolina,United States (on_site, not_remote)
+  - **Experience:** 7+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Senior Gameplay Programmer](https://epicgames.com/careers/jobs/6185019004?gh_jid=6185019004#app)** — Epic Games
+  - **Location:** Montreal,Quebec,Canada (on_site, not_remote)
+  - **Experience:** 30+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Senior Desktop Applications Engineer](https://epicgames.com/careers/jobs/6122983004?gh_jid=6122983004#app)** — Epic Games
+  - **Location:** Cary,North Carolina,United States (on_site, not_remote)
+  - **Experience:** 7+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Senior Desktop Applications Engineer](https://epicgames.com/careers/jobs/6122985004?gh_jid=6122985004#app)** — Epic Games
+  - **Location:** BLANK,BLANK,Multiple Locations (on_site, not_remote)
+  - **Experience:** 30+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[SDET Manager](https://epicgames.com/careers/jobs/6200687004?gh_jid=6200687004#app)** — Epic Games
+  - **Location:** Cary,North Carolina,United States (on_site, not_remote)
+  - **Experience:** 7+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[SDET Manager](https://epicgames.com/careers/jobs/6200689004?gh_jid=6200689004#app)** — Epic Games
+  - **Location:** Bellevue,Washington,United States (on_site, not_remote)
+  - **Experience:** 30+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[SDET Intern](https://epicgames.com/careers/jobs/6219626004?gh_jid=6219626004#app)** — Epic Games
+  - **Location:** Cary,North Carolina,United States (on_site, not_remote)
+  - **Experience:** 30+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Principal Research Programmer, Unreal Assistant](https://epicgames.com/careers/jobs/6209681004?gh_jid=6209681004#app)** — Epic Games
+  - **Location:** Montreal,Quebec,Canada (on_site, not_remote)
+  - **Experience:** 20+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Principal Research Programmer, Unreal Assistant](https://epicgames.com/careers/jobs/6208474004?gh_jid=6208474004#app)** — Epic Games
+  - **Location:** Vancouver,British Columbia,Canada (on_site, not_remote)
+  - **Experience:** 20+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Principal Research Engineer, Unreal Assistant](https://epicgames.com/careers/jobs/6200780004?gh_jid=6200780004#app)** — Epic Games
+  - **Location:** Cary,North Carolina,United States (on_site, not_remote)
+  - **Experience:** 20+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Principal Research Engineer, Unreal Assistant](https://epicgames.com/careers/jobs/6200782004?gh_jid=6200782004#app)** — Epic Games
+  - **Location:** BLANK,BLANK,Multiple Locations (on_site, not_remote)
+  - **Experience:** 20+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Machine Learning Programmer, Memory](https://epicgames.com/careers/jobs/6141148004?gh_jid=6141148004#app)** — Epic Games
+  - **Location:** BLANK,BLANK,Multiple Locations (on_site, not_remote)
+  - **Experience:** 3+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Machine Learning Programmer, Memory](https://epicgames.com/careers/jobs/6142411004?gh_jid=6142411004#app)** — Epic Games
+  - **Location:** Montreal,Quebec,Canada (on_site, not_remote)
+  - **Experience:** 3+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Machine Learning Intern](https://epicgames.com/careers/jobs/6138134004?gh_jid=6138134004#app)** — Epic Games
+  - **Location:** BLANK,BLANK,Multiple Locations (on_site, not_remote)
+  - **Experience:** 30+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Machine Learning Intern](https://epicgames.com/careers/jobs/5708589004?gh_jid=5708589004#app)** — Epic Games
+  - **Location:** London,England,United Kingdom (on_site, not_remote)
+  - **Experience:** 30+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Machine Learning Intern](https://epicgames.com/careers/jobs/6138140004?gh_jid=6138140004#app)** — Epic Games
+  - **Location:** Montreal,Quebec,Canada (on_site, not_remote)
+  - **Experience:** 30+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Machine Learning Engineer, Memory](https://epicgames.com/careers/jobs/6141143004?gh_jid=6141143004#app)** — Epic Games
+  - **Location:** London,England,United Kingdom (on_site, not_remote)
+  - **Experience:** 3+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Machine Learning Engineer, Memory](https://epicgames.com/careers/jobs/6142418004?gh_jid=6142418004#app)** — Epic Games
+  - **Location:** Porto Alegre,Rio Grande do Sul,Brazil (on_site, not_remote)
+  - **Experience:** 3+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Machine Learning Engineer, Memory](https://epicgames.com/careers/jobs/6134271004?gh_jid=6134271004#app)** — Epic Games
+  - **Location:** Cary,North Carolina,United States (on_site, not_remote)
+  - **Experience:** 3+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Lead UI Programmer](https://epicgames.com/careers/jobs/6001704004?gh_jid=6001704004#app)** — Epic Games
+  - **Location:** BLANK,BLANK,Multiple Locations (on_site, not_remote)
+  - **Experience:** 30+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Lead UI Programmer](https://epicgames.com/careers/jobs/6020510004?gh_jid=6020510004#app)** — Epic Games
+  - **Location:** Vancouver,British Columbia,Canada (on_site, not_remote)
+  - **Experience:** 30+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Lead UI Engineer](https://epicgames.com/careers/jobs/6001702004?gh_jid=6001702004#app)** — Epic Games
+  - **Location:** Cary,North Carolina,United States (on_site, not_remote)
+  - **Experience:** 7+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Lead Gameplay Programmer](https://epicgames.com/careers/jobs/6206043004?gh_jid=6206043004#app)** — Epic Games
+  - **Location:** Porto Alegre,Rio Grande do Sul,Brazil (on_site, not_remote)
+  - **Experience:** 30+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Lead Gameplay Programmer](https://epicgames.com/careers/jobs/6021022004?gh_jid=6021022004#app)** — Epic Games
+  - **Location:** Montreal,Quebec,Canada (on_site, not_remote)
+  - **Experience:** 30+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Lead Gameplay Programmer](https://epicgames.com/careers/jobs/6206041004?gh_jid=6206041004#app)** — Epic Games
+  - **Location:** BLANK,BLANK,Multiple Locations (on_site, not_remote)
+  - **Experience:** 30+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Lead Gameplay Programmer](https://epicgames.com/careers/jobs/6006101004?gh_jid=6006101004#app)** — Epic Games
+  - **Location:** Cary,North Carolina,United States (on_site, not_remote)
+  - **Experience:** 7+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Gameplay Programmer Intern](https://epicgames.com/careers/jobs/6152263004?gh_jid=6152263004#app)** — Epic Games
+  - **Location:** Cary,North Carolina,United States (on_site, not_remote)
+  - **Experience:** 30+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Frontend Programmer Intern](https://epicgames.com/careers/jobs/6173862004?gh_jid=6173862004#app)** — Epic Games
+  - **Location:** Cary,North Carolina,United States (on_site, not_remote)
+  - **Experience:** 30+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Engine Programmer Intern](https://epicgames.com/careers/jobs/6202659004?gh_jid=6202659004#app)** — Epic Games
+  - **Location:** Cary,North Carolina,United States (on_site, not_remote)
+  - **Experience:** 30+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Engine Programmer Intern](https://epicgames.com/careers/jobs/6147283004?gh_jid=6147283004#app)** — Epic Games
+  - **Location:** London,England,United Kingdom (on_site, not_remote)
+  - **Experience:** 20+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Backend Services Programmer Intern](https://epicgames.com/careers/jobs/6183293004?gh_jid=6183293004#app)** — Epic Games
+  - **Location:** Cary,North Carolina,United States (on_site, not_remote)
+  - **Experience:** 30+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Senior Staff Machine Learning Engineer](https://www.netradyne.com/company/careers?gh_jid=4739224005#app)** — Netradyne
+  - **Location:** Bengaluru, Karnataka, India (hybrid, not_remote)
+  - **Experience:** 8+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Senior Staff Engineer - SDE](https://www.netradyne.com/company/careers?gh_jid=4722170005#app)** — Netradyne
+  - **Location:** Bengaluru, Karnataka, India (hybrid, not_remote)
+  - **Experience:** 10+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Senior Staff Engineer - Backend & Data Engineering](https://www.netradyne.com/company/careers?gh_jid=4743105005#app)** — Netradyne
+  - **Location:** Bengaluru, Karnataka, India (hybrid, not_remote)
+  - **Experience:** 6+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Senior DevOps Engineer](https://www.netradyne.com/company/careers?gh_jid=4692391005#app)** — Netradyne
+  - **Location:** Bengaluru, Karnataka, India (hybrid, not_remote)
+  - **Experience:** 7+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Senior Software Engineer (C++)](https://job-boards.greenhouse.io/rockstargames/jobs/7791617003#app)** — Rockstar Games
+  - **Location:** Edinburgh, Scotland, United Kingdom (on_site, not_remote)
+  - **Experience:** 7+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Senior Graphics Programmer](https://job-boards.greenhouse.io/rockstargames/jobs/7617658003#app)** — Rockstar Games
+  - **Location:** Sydney, New South Wales, Australia (on_site, not_remote)
+  - **Experience:** 5+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Senior Cheat Software Engineer](https://job-boards.greenhouse.io/rockstargames/jobs/7792318003#app)** — Rockstar Games
+  - **Location:** Edinburgh, Scotland, United Kingdom (on_site, not_remote)
+  - **Experience:** 5+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Senior Cheat Software Engineer](https://job-boards.greenhouse.io/rockstargames/jobs/7804421003#app)** — Rockstar Games
+  - **Location:** Dundee, Scotland, United Kingdom (on_site, not_remote)
+  - **Experience:** 5+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Senior Application Security Platform Engineer](https://job-boards.greenhouse.io/rockstargames/jobs/7782765003#app)** — Rockstar Games
+  - **Location:** Manhattan, New York, United States (on_site, not_remote)
+  - **Experience:** 5+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Graphics Programmer](https://job-boards.greenhouse.io/rockstargames/jobs/7751501003#app)** — Rockstar Games
+  - **Location:** Sydney, New South Wales, Australia (on_site, not_remote)
+  - **Experience:** 1–2 YOE | **2026 Eligible:** Yes
+- **[Cloud Platform Engineer](https://job-boards.greenhouse.io/rockstargames/jobs/7800927003#app)** — Rockstar Games
+  - **Location:** Manhattan, New York, United States (on_site, not_remote)
+  - **Experience:** 5+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[System Software Engineer, Cloud (C++/Python)](https://job-boards.greenhouse.io/purestorage/jobs/8096230#app)** — Pure Storage
+  - **Location:** Prague, Czech Republic (on_site, not_remote)
+  - **Experience:** Experience not specified | **2026 Eligible:** No
+- **[Storage Server & Engineering, Senior Technical Program Manager](https://job-boards.greenhouse.io/purestorage/jobs/8103260#app)** — Pure Storage
+  - **Location:** Santa Clara, California (on_site, not_remote)
+  - **Experience:** Senior / Experienced | **2026 Eligible:** No
+- **[Sr. SSD Firmware Architect](https://job-boards.greenhouse.io/purestorage/jobs/7714281#app)** — Pure Storage
+  - **Location:** Santa Clara, California (on_site, not_remote)
+  - **Experience:** Senior / Experienced | **2026 Eligible:** No
+- **[Sr. Java SW Engineer, Data Management team](https://job-boards.greenhouse.io/purestorage/jobs/8170808#app)** — Pure Storage
+  - **Location:** Prague, Czech Republic (on_site, not_remote)
+  - **Experience:** Experience not specified | **2026 Eligible:** No
+- **[Sr. Java/Kotlin Software Engineer, Everpure Resilience](https://job-boards.greenhouse.io/purestorage/jobs/8170335#app)** — Pure Storage
+  - **Location:** Prague, Czech Republic (on_site, not_remote)
+  - **Experience:** 3+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Software Quality Engineer, Hyperscale Line of Business](https://job-boards.greenhouse.io/purestorage/jobs/8168627#app)** — Pure Storage
+  - **Location:** Santa Clara, California (on_site, not_remote)
+  - **Experience:** 5+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Software Engineer, (Java/Python) Backend Engineer](https://job-boards.greenhouse.io/purestorage/jobs/8162326#app)** — Pure Storage
+  - **Location:** Prague, Czech Republic (on_site, not_remote)
+  - **Experience:** 5+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Software Engineer, Janus team, DDX](https://job-boards.greenhouse.io/purestorage/jobs/8161535#app)** — Pure Storage
+  - **Location:** Prague, Czech Republic (on_site, not_remote)
+  - **Experience:** Experience not specified | **2026 Eligible:** No
+- **[Software Engineer Intern (Summer 2027)](https://job-boards.greenhouse.io/purestorage/jobs/8249749#app)** — Pure Storage
+  - **Location:** Santa Clara, California (on_site, not_remote)
+  - **Experience:** Internship (Student) | **2026 Eligible:** Yes
+- **[Software Engineering Manager, Platform](https://job-boards.greenhouse.io/purestorage/jobs/7948256#app)** — Pure Storage
+  - **Location:** Santa Clara, California (on_site, not_remote)
+  - **Experience:** Senior / Experienced | **2026 Eligible:** No
+- **[Software Engineering Manager](https://job-boards.greenhouse.io/purestorage/jobs/6862405#app)** — Pure Storage
+  - **Location:** Santa Clara, California (on_site, not_remote)
+  - **Experience:** Senior / Experienced | **2026 Eligible:** No
+- **[Software Engineer Grad 2027](https://job-boards.greenhouse.io/purestorage/jobs/8249851#app)** — Pure Storage
+  - **Location:** Santa Clara, California (on_site, not_remote)
+  - **Experience:** Experience not specified | **2026 Eligible:** No
+- **[Software Engineer, Containers](https://job-boards.greenhouse.io/purestorage/jobs/8207603#app)** — Pure Storage
+  - **Location:** Prague, Czech Republic (on_site, not_remote)
+  - **Experience:** Experience not specified | **2026 Eligible:** No
+- **[Software Engineer, Backend (Java)](https://job-boards.greenhouse.io/purestorage/jobs/8096074#app)** — Pure Storage
+  - **Location:** Prague, Czech Republic (on_site, not_remote)
+  - **Experience:** Experience not specified | **2026 Eligible:** No
+- **[Software Engineer](https://job-boards.greenhouse.io/purestorage/jobs/8102970#app)** — Pure Storage
+  - **Location:** Santa Clara, California (on_site, not_remote)
+  - **Experience:** Experience not specified | **2026 Eligible:** No
+- **[Software Engineer](https://job-boards.greenhouse.io/purestorage/jobs/8065306#app)** — Pure Storage
+  - **Location:** Santa Clara, California (on_site, not_remote)
+  - **Experience:** 6+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Signal Integrity Hardware Engineer](https://job-boards.greenhouse.io/purestorage/jobs/7528412#app)** — Pure Storage
+  - **Location:** Santa Clara, California (on_site, not_remote)
+  - **Experience:** 5+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Signal Integrity Engineer](https://job-boards.greenhouse.io/purestorage/jobs/8248646#app)** — Pure Storage
+  - **Location:** Zhubei City, Taiwan (on_site, not_remote)
+  - **Experience:** Experience not specified | **2026 Eligible:** No
+- **[Senior System Software Engineer – Golang / Java | Distributed Systems](https://job-boards.greenhouse.io/purestorage/jobs/8245580#app)** — Pure Storage
+  - **Location:** Prague, Czech Republic (on_site, not_remote)
+  - **Experience:** Senior / Experienced | **2026 Eligible:** No
+- **[Senior Software Engineer, Hyperscale Build Infrastructure](https://job-boards.greenhouse.io/purestorage/jobs/8268406#app)** — Pure Storage
+  - **Location:** Santa Clara, California (on_site, not_remote)
+  - **Experience:** 5+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Senior Software Engineer – Go / Cloud Platform](https://job-boards.greenhouse.io/purestorage/jobs/8190691#app)** — Pure Storage
+  - **Location:** Prague, Czech Republic (on_site, not_remote)
+  - **Experience:** Senior / Experienced | **2026 Eligible:** No
+- **[Senior Software Engineer - Forensics](https://job-boards.greenhouse.io/purestorage/jobs/8186627#app)** — Pure Storage
+  - **Location:** Santa Clara, California (on_site, not_remote)
+  - **Experience:** Senior / Experienced | **2026 Eligible:** No
+- **[Senior Software Engineer– Engineering Acceleration, Hyperscale Line of Business](https://job-boards.greenhouse.io/purestorage/jobs/8162565#app)** — Pure Storage
+  - **Location:** Santa Clara, California (on_site, not_remote)
+  - **Experience:** 6+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Senior Software Engineer, Datapath](https://job-boards.greenhouse.io/purestorage/jobs/7702100#app)** — Pure Storage
+  - **Location:** Santa Clara, California (on_site, not_remote)
+  - **Experience:** 8+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Senior Software Engineer, Backend (Java)](https://job-boards.greenhouse.io/purestorage/jobs/8096073#app)** — Pure Storage
+  - **Location:** Prague, Czech Republic (on_site, not_remote)
+  - **Experience:** Senior / Experienced | **2026 Eligible:** No
+- **[Senior Software Engineer](https://job-boards.greenhouse.io/purestorage/jobs/8247780#app)** — Pure Storage
+  - **Location:** Santa Clara, California (on_site, not_remote)
+  - **Experience:** Senior / Experienced | **2026 Eligible:** No
+- **[Senior Site Reliability Engineer](https://job-boards.greenhouse.io/purestorage/jobs/8258412#app)** — Pure Storage
+  - **Location:** Prague, Czech Republic (on_site, not_remote)
+  - **Experience:** Senior / Experienced | **2026 Eligible:** No
+- **[Senior Python Engineer](https://job-boards.greenhouse.io/purestorage/jobs/8052996#app)** — Pure Storage
+  - **Location:** Prague, Czech Republic (on_site, not_remote)
+  - **Experience:** Senior / Experienced | **2026 Eligible:** No
+- **[Senior PCIe Hardware System Engineer](https://job-boards.greenhouse.io/purestorage/jobs/8007293#app)** — Pure Storage
+  - **Location:** Zhubei City, Taiwan (on_site, not_remote)
+  - **Experience:** 7+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Senior Hardware Design Engineer, Systems Engineering](https://job-boards.greenhouse.io/purestorage/jobs/8241511#app)** — Pure Storage
+  - **Location:** Santa Clara, California (on_site, not_remote)
+  - **Experience:** 7+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Senior Hardware Design Engineer](https://job-boards.greenhouse.io/purestorage/jobs/8007246#app)** — Pure Storage
+  - **Location:** Zhubei City, Taiwan (on_site, not_remote)
+  - **Experience:** 7+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Senior Full Stack Software Engineer, Digital Experience](https://job-boards.greenhouse.io/purestorage/jobs/7899524#app)** — Pure Storage
+  - **Location:** Bellevue, Washington (on_site, not_remote)
+  - **Experience:** 6+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Senior Engineering Manager, SSD Firmware](https://job-boards.greenhouse.io/purestorage/jobs/8121752#app)** — Pure Storage
+  - **Location:** Zhubei City, Taiwan (on_site, not_remote)
+  - **Experience:** Senior / Experienced | **2026 Eligible:** No
+- **[Senior Engineering Manager - Exa](https://job-boards.greenhouse.io/purestorage/jobs/8131766#app)** — Pure Storage
+  - **Location:** Bangalore, India (hybrid, not_remote)
+  - **Experience:** Senior / Experienced | **2026 Eligible:** No
+- **[Senior Embedded Software Engineer](https://job-boards.greenhouse.io/purestorage/jobs/8104235#app)** — Pure Storage
+  - **Location:** Santa Clara, California (on_site, not_remote)
+  - **Experience:** 5+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Senior AI Knowledge Graph Engineer](https://job-boards.greenhouse.io/purestorage/jobs/7823868#app)** — Pure Storage
+  - **Location:** Prague, Czech Republic (on_site, not_remote)
+  - **Experience:** Senior / Experienced | **2026 Eligible:** No
+- **[Security Engineer](https://job-boards.greenhouse.io/purestorage/jobs/8191920#app)** — Pure Storage
+  - **Location:** Prague, Czech Republic (on_site, not_remote)
+  - **Experience:** Experience not specified | **2026 Eligible:** No
+- **[SDET, Portworx](https://job-boards.greenhouse.io/purestorage/jobs/8130085#app)** — Pure Storage
+  - **Location:** Bangalore, India (hybrid, not_remote)
+  - **Experience:** 8+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[SDET, Portworx](https://job-boards.greenhouse.io/purestorage/jobs/8130062#app)** — Pure Storage
+  - **Location:** Bangalore, India (hybrid, not_remote)
+  - **Experience:** 8+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Quality Systems Engineer - FlashBlade and FlashArray](https://job-boards.greenhouse.io/purestorage/jobs/8210922#app)** — Pure Storage
+  - **Location:** Santa Clara, California (on_site, not_remote)
+  - **Experience:** 10+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Quality Engineering Manager - FlashArray](https://job-boards.greenhouse.io/purestorage/jobs/8194679#app)** — Pure Storage
+  - **Location:** Bangalore, India (hybrid, not_remote)
+  - **Experience:** 15+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Professional Services Engineer (with Kubernetes)](https://job-boards.greenhouse.io/purestorage/jobs/8035152#app)** — Pure Storage
+  - **Location:** Prague, Czech Republic (on_site, not_remote)
+  - **Experience:** 5+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Principal Hardware Systems Engineer](https://job-boards.greenhouse.io/purestorage/jobs/8155369#app)** — Pure Storage
+  - **Location:** Santa Clara, California (on_site, not_remote)
+  - **Experience:** Senior / Experienced | **2026 Eligible:** No
+- **[Principal Hardware Engineer](https://job-boards.greenhouse.io/purestorage/jobs/7847107#app)** — Pure Storage
+  - **Location:** Santa Clara, California (on_site, not_remote)
+  - **Experience:** 7+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[MTS - Performance Engineering](https://job-boards.greenhouse.io/purestorage/jobs/8242551#app)** — Pure Storage
+  - **Location:** Bangalore, India (hybrid, not_remote)
+  - **Experience:** Experience not specified | **2026 Eligible:** No
+- **[MTS - Performance Engineering](https://job-boards.greenhouse.io/purestorage/jobs/8169046#app)** — Pure Storage
+  - **Location:** Bangalore, India (hybrid, not_remote)
+  - **Experience:** Experience not specified | **2026 Eligible:** No
+- **[MFG Test Development Software Engineer](https://job-boards.greenhouse.io/purestorage/jobs/8244460#app)** — Pure Storage
+  - **Location:** Santa Clara, California (on_site, not_remote)
+  - **Experience:** Experience not specified | **2026 Eligible:** No
+- **[Member of Technical Staff - SSD Firmware Development Engineer](https://job-boards.greenhouse.io/purestorage/jobs/8121047#app)** — Pure Storage
+  - **Location:** Zhubei City, Taiwan (on_site, not_remote)
+  - **Experience:** Senior / Experienced | **2026 Eligible:** No
+- **[Member of Technical Staff- Quality Engineer](https://job-boards.greenhouse.io/purestorage/jobs/8190560#app)** — Pure Storage
+  - **Location:** Bangalore, India (hybrid, not_remote)
+  - **Experience:** 10+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Member of Technical Staff - Platform Engineering](https://job-boards.greenhouse.io/purestorage/jobs/8276105#app)** — Pure Storage
+  - **Location:** Bangalore, India (hybrid, not_remote)
+  - **Experience:** 8+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Member of Technical Staff- Lead SSD Firmware Engineer](https://job-boards.greenhouse.io/purestorage/jobs/8212880#app)** — Pure Storage
+  - **Location:** Zhubei City, Taiwan (on_site, not_remote)
+  - **Experience:** Senior / Experienced | **2026 Eligible:** No
+- **[Member of Technical Staff - Lead Release Engineer (Production Engineering)](https://job-boards.greenhouse.io/purestorage/jobs/8184679#app)** — Pure Storage
+  - **Location:** Bangalore, India (hybrid, not_remote)
+  - **Experience:** 8+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Member of Technical Staff, Kernel](https://job-boards.greenhouse.io/purestorage/jobs/8049018#app)** — Pure Storage
+  - **Location:** Bangalore, India (hybrid, not_remote)
+  - **Experience:** 5+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Member of Technical Staff, Kernel](https://job-boards.greenhouse.io/purestorage/jobs/8210151#app)** — Pure Storage
+  - **Location:** Bangalore, India (hybrid, not_remote)
+  - **Experience:** Senior / Experienced | **2026 Eligible:** No
+- **[Member of Technical Staff, Kernel](https://job-boards.greenhouse.io/purestorage/jobs/8207176#app)** — Pure Storage
+  - **Location:** Bangalore, India (hybrid, not_remote)
+  - **Experience:** 3+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Member of Technical Staff, Kernel](https://job-boards.greenhouse.io/purestorage/jobs/8207184#app)** — Pure Storage
+  - **Location:** Bangalore, India (hybrid, not_remote)
+  - **Experience:** 5+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Member of Technical Staff, Kernel](https://job-boards.greenhouse.io/purestorage/jobs/8207255#app)** — Pure Storage
+  - **Location:** Bangalore, India (hybrid, not_remote)
+  - **Experience:** Senior / Experienced | **2026 Eligible:** No
+- **[Member of Technical Staff - Fullstack](https://job-boards.greenhouse.io/purestorage/jobs/8212843#app)** — Pure Storage
+  - **Location:** Bangalore, India (hybrid, not_remote)
+  - **Experience:** Senior / Experienced | **2026 Eligible:** No
+- **[Member of Technical Staff - DevOps](https://job-boards.greenhouse.io/purestorage/jobs/8210546#app)** — Pure Storage
+  - **Location:** Bangalore, India (hybrid, not_remote)
+  - **Experience:** 5+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Member of Technical Staff, Backend Engineering (Go, Kubernetes) - Portworx Enterprise](https://job-boards.greenhouse.io/purestorage/jobs/8121891#app)** — Pure Storage
+  - **Location:** Bangalore, India (hybrid, not_remote)
+  - **Experience:** 7+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Mainframe Software Engineer](https://job-boards.greenhouse.io/purestorage/jobs/7922807#app)** — Pure Storage
+  - **Location:** Prague, Czech Republic (on_site, not_remote)
+  - **Experience:** Experience not specified | **2026 Eligible:** No
+- **[Linux Kernel Software Engineer - Systems Engineering](https://job-boards.greenhouse.io/purestorage/jobs/8214712#app)** — Pure Storage
+  - **Location:** Santa Clara, California (on_site, not_remote)
+  - **Experience:** 5+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Linux Kernel Software Engineer - Systems Engineering](https://job-boards.greenhouse.io/purestorage/jobs/6676814#app)** — Pure Storage
+  - **Location:** Santa Clara, California (on_site, not_remote)
+  - **Experience:** Experience not specified | **2026 Eligible:** No
+- **[Java Software Engineer](https://job-boards.greenhouse.io/purestorage/jobs/8094262#app)** — Pure Storage
+  - **Location:** Prague, Czech Republic (on_site, not_remote)
+  - **Experience:** Experience not specified | **2026 Eligible:** No
+- **[Hardware Lead Engineer, Hyperscale Line of Business](https://job-boards.greenhouse.io/purestorage/jobs/8212246#app)** — Pure Storage
+  - **Location:** Santa Clara, California (on_site, not_remote)
+  - **Experience:** Senior / Experienced | **2026 Eligible:** No
+- **[Hardware Engineer - MTS3](https://job-boards.greenhouse.io/purestorage/jobs/8168120#app)** — Pure Storage
+  - **Location:** Santa Clara, California (on_site, not_remote)
+  - **Experience:** Experience not specified | **2026 Eligible:** No
+- **[Hardware Engineering Manager](https://job-boards.greenhouse.io/purestorage/jobs/8232431#app)** — Pure Storage
+  - **Location:** Santa Clara, California (on_site, not_remote)
+  - **Experience:** 5+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Hardware Design Engineer, Systems](https://job-boards.greenhouse.io/purestorage/jobs/8180150#app)** — Pure Storage
+  - **Location:** Santa Clara, California (on_site, not_remote)
+  - **Experience:** 8+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Hardware Debug and Validation Engineer](https://job-boards.greenhouse.io/purestorage/jobs/7985282#app)** — Pure Storage
+  - **Location:** Santa Clara, California (on_site, not_remote)
+  - **Experience:** 7+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Golang  Software Engineer](https://job-boards.greenhouse.io/purestorage/jobs/7984606#app)** — Pure Storage
+  - **Location:** Prague, Czech Republic (on_site, not_remote)
+  - **Experience:** Experience not specified | **2026 Eligible:** No
+- **[Fullstack Software Engineer, AI Infra](https://job-boards.greenhouse.io/purestorage/jobs/8166226#app)** — Pure Storage
+  - **Location:** Santa Clara, California (on_site, not_remote)
+  - **Experience:** Experience not specified | **2026 Eligible:** No
+- **[Forward Deployed Engineering, Portworx](https://job-boards.greenhouse.io/purestorage/jobs/8113513#app)** — Pure Storage
+  - **Location:** Bellevue, Washington; Chicago, Illinois; New York, New York; Santa Clara, California (on_site, not_remote)
+  - **Experience:** 5+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Engineering Operations Program Manager](https://job-boards.greenhouse.io/purestorage/jobs/8039678#app)** — Pure Storage
+  - **Location:** Santa Clara, California (on_site, not_remote)
+  - **Experience:** 5+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Engineering Manager, Self-Service Upgrades](https://job-boards.greenhouse.io/purestorage/jobs/8143735#app)** — Pure Storage
+  - **Location:** Prague, Czech Republic (on_site, not_remote)
+  - **Experience:** Senior / Experienced | **2026 Eligible:** No
+- **[Engineering Manager, Kernel](https://job-boards.greenhouse.io/purestorage/jobs/8207138#app)** — Pure Storage
+  - **Location:** Bangalore, India (hybrid, not_remote)
+  - **Experience:** Senior / Experienced | **2026 Eligible:** No
+- **[Engineering Manager || Join the PURE Talent Community](https://job-boards.greenhouse.io/purestorage/jobs/8108440#app)** — Pure Storage
+  - **Location:** Prague, Czech Republic (on_site, not_remote)
+  - **Experience:** 5+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Engineering Manager, Flash Blade](https://job-boards.greenhouse.io/purestorage/jobs/8141031#app)** — Pure Storage
+  - **Location:** Bangalore, India (hybrid, not_remote)
+  - **Experience:** 12+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Engineering Manager - Flash Array](https://job-boards.greenhouse.io/purestorage/jobs/8174566#app)** — Pure Storage
+  - **Location:** Bangalore, India (hybrid, not_remote)
+  - **Experience:** Senior / Experienced | **2026 Eligible:** No
+- **[Engineering Manager - Flash Array](https://job-boards.greenhouse.io/purestorage/jobs/8176535#app)** — Pure Storage
+  - **Location:** Bangalore, India (hybrid, not_remote)
+  - **Experience:** Senior / Experienced | **2026 Eligible:** No
+- **[Engineering Manager, File](https://job-boards.greenhouse.io/purestorage/jobs/8176314#app)** — Pure Storage
+  - **Location:** Prague, Czech Republic (on_site, not_remote)
+  - **Experience:** Senior / Experienced | **2026 Eligible:** No
+- **[DRAM Hardware Engineer, Systems](https://job-boards.greenhouse.io/purestorage/jobs/8180242#app)** — Pure Storage
+  - **Location:** Santa Clara, California (on_site, not_remote)
+  - **Experience:** 7+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Data Scientist Engineer, Digital Experience](https://job-boards.greenhouse.io/purestorage/jobs/8237850#app)** — Pure Storage
+  - **Location:** Santa Clara, California (on_site, not_remote)
+  - **Experience:** 5+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Datapath Engineer, Portworx](https://job-boards.greenhouse.io/purestorage/jobs/8186404#app)** — Pure Storage
+  - **Location:** Bangalore, India (hybrid, not_remote)
+  - **Experience:** 8+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[C++ Engineer, File](https://job-boards.greenhouse.io/purestorage/jobs/8138627#app)** — Pure Storage
+  - **Location:** Prague, Czech Republic (on_site, not_remote)
+  - **Experience:** Experience not specified | **2026 Eligible:** No
+- **[Backend Engineer, Secrets Management (C++/Java)](https://job-boards.greenhouse.io/purestorage/jobs/8096068#app)** — Pure Storage
+  - **Location:** Prague, Czech Republic (on_site, not_remote)
+  - **Experience:** Experience not specified | **2026 Eligible:** No
+- **[AI Software Engineer, Security](https://job-boards.greenhouse.io/purestorage/jobs/7681034#app)** — Pure Storage
+  - **Location:** Santa Clara, California (on_site, not_remote)
+  - **Experience:** Experience not specified | **2026 Eligible:** No
+- **[AI QA Engineer](https://job-boards.greenhouse.io/purestorage/jobs/8023373#app)** — Pure Storage
+  - **Location:** Prague, Czech Republic (on_site, not_remote)
+  - **Experience:** Experience not specified | **2026 Eligible:** No
+- **[AI Engineering Manager](https://job-boards.greenhouse.io/purestorage/jobs/8023967#app)** — Pure Storage
+  - **Location:** Prague, Czech Republic (on_site, not_remote)
+  - **Experience:** Senior / Experienced | **2026 Eligible:** No
+- **[Staff Software Engineer - React.js](https://job-boards.greenhouse.io/zscaler/jobs/5042239007#app)** — Zscaler
+  - **Location:** Santa Clara, California, USA (on_site, not_remote)
+  - **Experience:** 5+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Staff Software Engineer, Go (Service Platform & Orchestration)](https://job-boards.greenhouse.io/zscaler/jobs/5113112007#app)** — Zscaler
+  - **Location:** Santa Clara, California, USA (on_site, not_remote)
+  - **Experience:** 5+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Staff Software Engineer - AI Security (Go/Rust/Python)](https://job-boards.greenhouse.io/zscaler/jobs/5202464007#app)** — Zscaler
+  - **Location:** Santa Clara, California, USA (on_site, not_remote)
+  - **Experience:** 5+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Staff Software Development Engineer - Python Automation + Networking](https://job-boards.greenhouse.io/zscaler/jobs/5228175007#app)** — Zscaler
+  - **Location:** Bangalore, IND; Hyderabad, IND (hybrid, not_remote)
+  - **Experience:** 4+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Staff Software Development Engineer (Microservices)](https://job-boards.greenhouse.io/zscaler/jobs/5105258007#app)** — Zscaler
+  - **Location:** Santa Clara, California, USA (on_site, not_remote)
+  - **Experience:** 5+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Staff Software Development Engineer (Microservices)](https://job-boards.greenhouse.io/zscaler/jobs/5260367007#app)** — Zscaler
+  - **Location:** Santa Clara, California, USA (on_site, not_remote)
+  - **Experience:** 5+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Staff Software Development Engineer - Java/Go + Distributed Systems](https://job-boards.greenhouse.io/zscaler/jobs/5242480007#app)** — Zscaler
+  - **Location:** Bangalore, IND; Hyderabad, IND (hybrid, not_remote)
+  - **Experience:** 5+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Staff Software Development Engineer (Backend - Python/Go/Rust)](https://job-boards.greenhouse.io/zscaler/jobs/5184112007#app)** — Zscaler
+  - **Location:** Bangalore, IND (hybrid, not_remote)
+  - **Experience:** 5+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Staff Software Development Engineer - AI Engineer](https://job-boards.greenhouse.io/zscaler/jobs/5173177007#app)** — Zscaler
+  - **Location:** Mohali, IND (on_site, not_remote)
+  - **Experience:** 5+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Staff Software Development Engineer](https://job-boards.greenhouse.io/zscaler/jobs/5255850007#app)** — Zscaler
+  - **Location:** Mohali, IND (on_site, not_remote)
+  - **Experience:** 6+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Staff Software Development Engineer](https://job-boards.greenhouse.io/zscaler/jobs/5209653007#app)** — Zscaler
+  - **Location:** Bangalore, IND (hybrid, not_remote)
+  - **Experience:** 5+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Staff Software Development Engineer](https://job-boards.greenhouse.io/zscaler/jobs/5228181007#app)** — Zscaler
+  - **Location:** Bangalore, IND (hybrid, not_remote)
+  - **Experience:** 5+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Staff Software Development Engineer](https://job-boards.greenhouse.io/zscaler/jobs/5216932007#app)** — Zscaler
+  - **Location:** Santa Clara, California, USA (on_site, not_remote)
+  - **Experience:** 8+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Staff Software Development Engineer](https://job-boards.greenhouse.io/zscaler/jobs/5249661007#app)** — Zscaler
+  - **Location:** Remote - USA; Santa Clara, California, USA (remote, restricted_regions)
+  - **Experience:** 5+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Staff Software Development Engineer](https://job-boards.greenhouse.io/zscaler/jobs/5219187007#app)** — Zscaler
+  - **Location:** Singapore, SGP (on_site, not_remote)
+  - **Experience:** Senior / Experienced | **2026 Eligible:** No
+- **[Staff Software Development Engineer](https://job-boards.greenhouse.io/zscaler/jobs/5209074007#app)** — Zscaler
+  - **Location:** Bangalore, IND (hybrid, not_remote)
+  - **Experience:** Senior / Experienced | **2026 Eligible:** No
+- **[Staff Software Development Engineer](https://job-boards.greenhouse.io/zscaler/jobs/5224804007#app)** — Zscaler
+  - **Location:** Bangalore, IND (hybrid, not_remote)
+  - **Experience:** 5+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Staff Software Development Engineer](https://job-boards.greenhouse.io/zscaler/jobs/5055356007#app)** — Zscaler
+  - **Location:** Bangalore, IND (hybrid, not_remote)
+  - **Experience:** 5+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Staff Site Reliability Engineer (Production Engineer)- Federal](https://job-boards.greenhouse.io/zscaler/jobs/5029669007#app)** — Zscaler
+  - **Location:** Santa Clara, California, USA (on_site, not_remote)
+  - **Experience:** 5+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Staff Site Reliability Engineer (Linux/Network troubleshooting/Scripting)](https://job-boards.greenhouse.io/zscaler/jobs/5177389007#app)** — Zscaler
+  - **Location:** Bangalore, IND (hybrid, not_remote)
+  - **Experience:** 5+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Staff Site Reliability Engineer](https://job-boards.greenhouse.io/zscaler/jobs/5130009007#app)** — Zscaler
+  - **Location:** Santa Clara, California, USA (on_site, not_remote)
+  - **Experience:** 5+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Staff Site Reliability Engineer](https://job-boards.greenhouse.io/zscaler/jobs/5030576007#app)** — Zscaler
+  - **Location:** Remote - Netherlands (remote, restricted_regions)
+  - **Experience:** 5+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Staff Machine Learning Engineer - Data Lake, Anomaly Detection](https://job-boards.greenhouse.io/zscaler/jobs/5114450007#app)** — Zscaler
+  - **Location:** Santa Clara, California, USA (on_site, not_remote)
+  - **Experience:** 6+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Staff Information Systems Engineer](https://job-boards.greenhouse.io/zscaler/jobs/5212053007#app)** — Zscaler
+  - **Location:** Bangalore, IND (hybrid, not_remote)
+  - **Experience:** 10+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Sr. Staff SWE, Provisioning Platform](https://job-boards.greenhouse.io/zscaler/jobs/5058382007#app)** — Zscaler
+  - **Location:** Santa Clara, California, USA (on_site, not_remote)
+  - **Experience:** 8+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Sr. Staff Software Development Engineer - Java/Go + Distributed Systems](https://job-boards.greenhouse.io/zscaler/jobs/5177393007#app)** — Zscaler
+  - **Location:** Bangalore, IND; Hyderabad, IND (hybrid, not_remote)
+  - **Experience:** 7+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Sr. Staff Software Development Engineer - Golang + Control Plane](https://job-boards.greenhouse.io/zscaler/jobs/5100839007#app)** — Zscaler
+  - **Location:** Bangalore, IND (hybrid, not_remote)
+  - **Experience:** 10+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Sr. Staff Software Development Engineer - Go Dataplane (SD-WAN)](https://job-boards.greenhouse.io/zscaler/jobs/5239536007#app)** — Zscaler
+  - **Location:** Santa Clara, California, USA (on_site, not_remote)
+  - **Experience:** 10+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Sr. Staff Software Development Engineer (Backend Dev - C/C++)](https://job-boards.greenhouse.io/zscaler/jobs/5215314007#app)** — Zscaler
+  - **Location:** Bangalore, IND (hybrid, not_remote)
+  - **Experience:** 7+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Sr. Staff Software Development Engineer](https://job-boards.greenhouse.io/zscaler/jobs/5253927007#app)** — Zscaler
+  - **Location:** Bangalore, IND (hybrid, not_remote)
+  - **Experience:** 8+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Sr. Staff Software Development Engineer](https://job-boards.greenhouse.io/zscaler/jobs/5212682007#app)** — Zscaler
+  - **Location:** Santa Clara, California, USA (on_site, not_remote)
+  - **Experience:** 8+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Sr. Staff Software Development Engineer](https://job-boards.greenhouse.io/zscaler/jobs/5253929007#app)** — Zscaler
+  - **Location:** Bangalore, IND (hybrid, not_remote)
+  - **Experience:** 8+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Sr. Staff Site Reliability Engineer-Federal, Security Clearance](https://job-boards.greenhouse.io/zscaler/jobs/5128580007#app)** — Zscaler
+  - **Location:** Crystal City, Virginia, USA (on_site, not_remote)
+  - **Experience:** 7+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Sr. Staff Site Reliability Engineer-Federal, Security Clearance](https://job-boards.greenhouse.io/zscaler/jobs/5252248007#app)** — Zscaler
+  - **Location:** Crystal City, Virginia, USA (on_site, not_remote)
+  - **Experience:** 7+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Sr. Staff Backend Engineer](https://job-boards.greenhouse.io/zscaler/jobs/5177377007#app)** — Zscaler
+  - **Location:** Tel Aviv-Yafo Municipality, ISR (on_site, not_remote)
+  - **Experience:** 5+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Sr. Software Development Engineer](https://job-boards.greenhouse.io/zscaler/jobs/5184114007#app)** — Zscaler
+  - **Location:** Hyderabad, IND (hybrid, not_remote)
+  - **Experience:** 3+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Sr. Software Development Engineer](https://job-boards.greenhouse.io/zscaler/jobs/5233062007#app)** — Zscaler
+  - **Location:** Bangalore, IND (hybrid, not_remote)
+  - **Experience:** 3+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Sr. Site Reliability Engineer- Federal](https://job-boards.greenhouse.io/zscaler/jobs/5256468007#app)** — Zscaler
+  - **Location:** Santa Clara, California, USA (on_site, not_remote)
+  - **Experience:** 3+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Software Development Engineer - Java + Distributed Systems](https://job-boards.greenhouse.io/zscaler/jobs/5261571007#app)** — Zscaler
+  - **Location:** Hyderabad, IND (hybrid, not_remote)
+  - **Experience:** 1–2 YOE | **2026 Eligible:** Yes
+- **[Senior Staff Software Engineer – Test Automation Infrastructure (ZIA Core)](https://job-boards.greenhouse.io/zscaler/jobs/5227024007#app)** — Zscaler
+  - **Location:** Santa Clara, California, USA (on_site, not_remote)
+  - **Experience:** 12+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Senior Staff Software Development Engineer, ZIA Core Datapath](https://job-boards.greenhouse.io/zscaler/jobs/5212224007#app)** — Zscaler
+  - **Location:** Santa Clara, California, USA (on_site, not_remote)
+  - **Experience:** 12+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Senior Staff Software Development Engineer - Rust + Windows/ Networking + (C/C++)](https://job-boards.greenhouse.io/zscaler/jobs/5210725007#app)** — Zscaler
+  - **Location:** Bangalore, IND (hybrid, not_remote)
+  - **Experience:** 8+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Senior Staff Software Development Engineer (C / Networking / Dataplane)](https://job-boards.greenhouse.io/zscaler/jobs/5216928007#app)** — Zscaler
+  - **Location:** Santa Clara, California, USA (on_site, not_remote)
+  - **Experience:** 8+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Senior Staff Site Reliability Engineer- Golang](https://job-boards.greenhouse.io/zscaler/jobs/5174334007#app)** — Zscaler
+  - **Location:** Bangalore, IND (hybrid, not_remote)
+  - **Experience:** 7+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Senior Staff Machine Learning Engineer](https://job-boards.greenhouse.io/zscaler/jobs/5246774007#app)** — Zscaler
+  - **Location:** Remote - USA; Santa Clara, California, USA (remote, restricted_regions)
+  - **Experience:** 8+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Senior Manager, Software Development Engineering (Backend - Java)](https://job-boards.greenhouse.io/zscaler/jobs/5189381007#app)** — Zscaler
+  - **Location:** Bangalore, IND (hybrid, not_remote)
+  - **Experience:** 12+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Senior Machine Learning Engineer](https://job-boards.greenhouse.io/zscaler/jobs/5246776007#app)** — Zscaler
+  - **Location:** Remote - USA; Santa Clara, California, USA (remote, restricted_regions)
+  - **Experience:** 3+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Senior Enterprise Platforms & AI Systems Engineer](https://job-boards.greenhouse.io/zscaler/jobs/5167475007#app)** — Zscaler
+  - **Location:** Denver, Colorado, USA; Santa Clara, California, USA (on_site, not_remote)
+  - **Experience:** 5+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Principal Software Engineer (C / Networking / Dataplane)](https://job-boards.greenhouse.io/zscaler/jobs/5216930007#app)** — Zscaler
+  - **Location:** Santa Clara, California, USA (on_site, not_remote)
+  - **Experience:** 12+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Principal Software Development Engineer - Rust](https://job-boards.greenhouse.io/zscaler/jobs/5043560007#app)** — Zscaler
+  - **Location:** Bangalore, IND (hybrid, not_remote)
+  - **Experience:** 14+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Principal Software Development Engineer (Microservices)](https://job-boards.greenhouse.io/zscaler/jobs/5260359007#app)** — Zscaler
+  - **Location:** Santa Clara, California, USA (on_site, not_remote)
+  - **Experience:** 12+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Principal Software Development Engineer - Golang/Python + Networking](https://job-boards.greenhouse.io/zscaler/jobs/5208411007#app)** — Zscaler
+  - **Location:** Bangalore, IND (hybrid, not_remote)
+  - **Experience:** 10+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Principal Software Development Engineer (Control-Plane)](https://job-boards.greenhouse.io/zscaler/jobs/5238481007#app)** — Zscaler
+  - **Location:** Santa Clara, California, USA (on_site, not_remote)
+  - **Experience:** 12+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Principal Software Development Engineer - Agentic Systems](https://job-boards.greenhouse.io/zscaler/jobs/5233066007#app)** — Zscaler
+  - **Location:** Bangalore, IND (hybrid, not_remote)
+  - **Experience:** Senior / Experienced | **2026 Eligible:** No
+- **[Principal Software Development Engineer](https://job-boards.greenhouse.io/zscaler/jobs/5208419007#app)** — Zscaler
+  - **Location:** Santa Clara, California, USA (on_site, not_remote)
+  - **Experience:** 10+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Principal Backend Engineer (Analytics)](https://job-boards.greenhouse.io/zscaler/jobs/5220291007#app)** — Zscaler
+  - **Location:** Tel Aviv-Yafo Municipality, ISR (on_site, not_remote)
+  - **Experience:** 8+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Engineering Manager - Control Plane + Distributed Systems](https://job-boards.greenhouse.io/zscaler/jobs/5242477007#app)** — Zscaler
+  - **Location:** Hyderabad, IND (hybrid, not_remote)
+  - **Experience:** 10+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Director, Site Reliability Engineering (Production Engineering)](https://job-boards.greenhouse.io/zscaler/jobs/5237915007#app)** — Zscaler
+  - **Location:** Bangalore, IND (hybrid, not_remote)
+  - **Experience:** 12+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Deputy Manager, AI & Platform Engineer](https://job-boards.greenhouse.io/zscaler/jobs/5081527007#app)** — Zscaler
+  - **Location:** Mohali, IND (on_site, not_remote)
+  - **Experience:** 8+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Architect / Senior Principal Software Development Engineer (Layer 7 Security & Proxy)](https://job-boards.greenhouse.io/zscaler/jobs/5239093007#app)** — Zscaler
+  - **Location:** Santa Clara, California, USA (on_site, not_remote)
+  - **Experience:** 15+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Principal Software Engineer, Anti-Abuse](https://jobs.ashbyhq.com/snowflake/797cadbe-fad8-4f1d-a656-d14ca76d29b9/application)** — Snowflake
+  - **Location:** Remote (US-WA-Bellevue) (remote, restricted_regions)
+  - **Experience:** 12+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Incident Response Engineer](https://jobs.ashbyhq.com/snowflake/88a70f56-834d-44d4-add8-e36b739e5495/application)** — Snowflake
+  - **Location:** US-CA-Bay Area-Remote (remote, restricted_regions)
+  - **Experience:** 1–2 YOE | **2026 Eligible:** Yes
+- **[Senior Solution Engineer, Public Sector](https://jobs.ashbyhq.com/snowflake/a14ea6ec-9be5-4de1-8494-1a044a319c4e/application)** — Snowflake
+  - **Location:** SG-Singapore (on_site, not_remote)
+  - **Experience:** Senior / Experienced | **2026 Eligible:** No
+- **[Staff Software Engineer - Ingestion](https://jobs.ashbyhq.com/snowflake/35dfd8bf-a458-4c9c-a5d2-0b5d487b9640/application)** — Snowflake
+  - **Location:** Remote (US-WA-Bellevue) (remote, restricted_regions)
+  - **Experience:** 10+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Software Engineer Observe Team](https://jobs.ashbyhq.com/snowflake/a3a54f6d-2fb6-4962-8001-0732b890a859/application)** — Snowflake
+  - **Location:** Remote (CH-Zurich-Observe) (remote, restricted_regions)
+  - **Experience:** Needs Review (Ambiguous) | **2026 Eligible:** No
+- **[Engineering Manager - Snowpark](https://jobs.ashbyhq.com/snowflake/793c235b-1ec5-49af-9b63-0e39340f693f/application)** — Snowflake
+  - **Location:** Remote (US-WA-Bellevue) (remote, restricted_regions)
+  - **Experience:** 8+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Senior Software Engineer, Enterprise](https://jobs.ashbyhq.com/snowflake/1a751b80-26d5-4305-81ff-04ed9136f195/application)** — Snowflake
+  - **Location:** Remote (CH-Zurich-Observe) (remote, restricted_regions)
+  - **Experience:** 5+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Account Engineer](https://jobs.ashbyhq.com/snowflake/4d33c57c-655c-4784-b0f0-d37a07ad68a0/application)** — Snowflake
+  - **Location:** US-IL-Chicago-MSO, US-NY-New York, US-GA-Atlanta, US, Remote (remote, restricted_regions)
+  - **Experience:** Experience not specified | **2026 Eligible:** No
+- **[Director of Engineering - Traffic & Networking](https://jobs.ashbyhq.com/snowflake/07aead0b-3d2a-4162-b578-5eb323230c1f/application)** — Snowflake
+  - **Location:** US-CA-Menlo Park (on_site, not_remote)
+  - **Experience:** 15+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Solution Engineer](https://jobs.ashbyhq.com/snowflake/fe3e8a19-39e7-44c5-8bf9-75d09a038d1b/application)** — Snowflake
+  - **Location:** JP-Tokyo (on_site, not_remote)
+  - **Experience:** Experience not specified | **2026 Eligible:** No
+- **[Principal Software Engineer 2 - OLTP](https://jobs.ashbyhq.com/snowflake/b81e83f8-ad8e-420a-b8dd-2c4c919d8777/application)** — Snowflake
+  - **Location:** Remote (US-CA-Menlo Park, US-WA-Bellevue) (remote, restricted_regions)
+  - **Experience:** 15+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Engineering Manager, Release Validation](https://jobs.ashbyhq.com/snowflake/adcd1339-0d66-4d54-8af5-1e0ca6389835/application)** — Snowflake
+  - **Location:** US-WA-Bellevue, US-CA-Menlo Park (on_site, not_remote)
+  - **Experience:** 3+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Senior Solution Engineer (Expansion)](https://jobs.ashbyhq.com/snowflake/53062740-a42c-4fd2-8c33-c4d5dbee27bf/application)** — Snowflake
+  - **Location:** SG-Singapore (on_site, not_remote)
+  - **Experience:** 10+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Solution Engineer, Commercial Acquisition](https://jobs.ashbyhq.com/snowflake/49da4943-fc89-4ed2-a866-b9fd92e7496e/application)** — Snowflake
+  - **Location:** US-GA-Atlanta (on_site, not_remote)
+  - **Experience:** Experience not specified | **2026 Eligible:** No
+- **[Software Engineer — Engineering Systems, Continuous Integration](https://jobs.ashbyhq.com/snowflake/37ad5524-1716-4b54-8c3a-a81429592a91/application)** — Snowflake
+  - **Location:** Remote (US-WA-Bellevue) (remote, restricted_regions)
+  - **Experience:** 3+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Software Engineer AI Team](https://jobs.ashbyhq.com/snowflake/9003f845-850a-4786-a422-ec9632fe0141/application)** — Snowflake
+  - **Location:** Remote (PL-Warsaw-Lixa C) (remote, restricted_regions)
+  - **Experience:** 4+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Software Engineer – Mobile Team](https://jobs.ashbyhq.com/snowflake/16d130a1-4014-4458-829f-ea2ba48d366d/application)** — Snowflake
+  - **Location:** US-CA-Menlo Park (on_site, not_remote)
+  - **Experience:** 1–2 YOE | **2026 Eligible:** Yes
+- **[Commercial Solution Engineer - Expansion](https://jobs.ashbyhq.com/snowflake/f8fda7c9-e3b0-43f4-9e56-bf6e35447d87/application)** — Snowflake
+  - **Location:** GB-London (on_site, not_remote)
+  - **Experience:** Experience not specified | **2026 Eligible:** No
+- **[Senior Solution Engineer](https://jobs.ashbyhq.com/snowflake/51308f0f-853d-490b-9abf-72c764a0a31d/application)** — Snowflake
+  - **Location:** BR-Brazil-Remote (remote, restricted_regions)
+  - **Experience:** Senior / Experienced | **2026 Eligible:** No
+- **[Principal Software Engineer - Elastic Global Services](https://jobs.ashbyhq.com/snowflake/778634b7-b2db-418e-a7b1-922f8a775ff6/application)** — Snowflake
+  - **Location:** US-CA-Menlo Park (on_site, not_remote)
+  - **Experience:** 15+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Frontend Software Engineer– Cortex AI Apps](https://jobs.ashbyhq.com/snowflake/b3fab313-f31f-44b6-8c32-222084f93259/application)** — Snowflake
+  - **Location:** US-CA-Menlo Park (on_site, not_remote)
+  - **Experience:** 3+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Solution Engineer](https://jobs.ashbyhq.com/snowflake/efd6dbf9-fc71-4b8a-a328-c7c83cf79515/application)** — Snowflake
+  - **Location:** AU-Sydney (on_site, not_remote)
+  - **Experience:** 6+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Staff Software Engineer - Postgres Control Plane](https://jobs.ashbyhq.com/snowflake/b99ba76c-0938-4a41-931b-d1fb2543126c/application)** — Snowflake
+  - **Location:** US-WA-Bellevue, US-CA-Menlo Park (on_site, not_remote)
+  - **Experience:** 7+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Senior Software Engineer](https://jobs.ashbyhq.com/snowflake/07d2ac99-43b0-42c0-849f-9eab3f437b4d/application)** — Snowflake
+  - **Location:** Remote (US-CA-Menlo Park) (remote, restricted_regions)
+  - **Experience:** 6+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Software Engineer - Postgres](https://jobs.ashbyhq.com/snowflake/6e96b818-2350-4601-8bdd-7ddd6c4a5f6d/application)** — Snowflake
+  - **Location:** US-CA-Menlo Park, US-WA-Bellevue (on_site, not_remote)
+  - **Experience:** 1–2 YOE | **2026 Eligible:** Yes
+- **[SENIOR SOFTWARE ENGINEER](https://jobs.ashbyhq.com/snowflake/c03acc32-f60b-40de-9838-e954d3f419b9/application)** — Snowflake
+  - **Location:** US-CA-Menlo Park (on_site, not_remote)
+  - **Experience:** Senior / Experienced | **2026 Eligible:** No
+- **[Staff Software Engineer, Frontier Security Team](https://jobs.ashbyhq.com/snowflake/3e9ea665-ca48-4c87-9d1b-27ea8e2f7daf/application)** — Snowflake
+  - **Location:** Remote, India (remote, india_only)
+  - **Experience:** 9+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Senior Software Engineer - Foundation DB](https://jobs.ashbyhq.com/snowflake/5a4a6ea7-fcfb-4639-83ce-90266cad1548/application)** — Snowflake
+  - **Location:** US-CA-Menlo Park (on_site, not_remote)
+  - **Experience:** 6+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Associate Solution Engineer](https://jobs.ashbyhq.com/snowflake/ffa41b67-69ab-4086-b025-60dcb8bce489/application)** — Snowflake
+  - **Location:** GB-London (on_site, not_remote)
+  - **Experience:** Experience not specified | **2026 Eligible:** No
+- **[Software Engineer Intern - Berlin (2027)](https://jobs.ashbyhq.com/snowflake/ab028e3c-c1cf-4455-8915-8e4e6b0cc9e8/application)** — Snowflake
+  - **Location:** DE-Berlin-Trion Building (on_site, not_remote)
+  - **Experience:** Internship (Enrolled Students) | **2026 Eligible:** Yes
+- **[Staff Software Engineer — Engineering Systems, Continuous Integration](https://jobs.ashbyhq.com/snowflake/7a085d1a-9732-4322-a997-fb14dbce5a9c/application)** — Snowflake
+  - **Location:** Remote (US-WA-Bellevue) (remote, restricted_regions)
+  - **Experience:** 7+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Senior Principal Forward Deployed Engineer, Frontier Engineering](https://jobs.ashbyhq.com/snowflake/320f140f-bd7b-4df6-a2a8-f561bf83f7bf/application)** — Snowflake
+  - **Location:** Remote (US-CA-Menlo Park) (remote, restricted_regions)
+  - **Experience:** 15+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Senior Software Engineer - Cloud Provisioning Service](https://jobs.ashbyhq.com/snowflake/b421f848-3529-4123-b833-5566c0aa9017/application)** — Snowflake
+  - **Location:** US-WA-Bellevue (on_site, not_remote)
+  - **Experience:** 7+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Principal Forward Deployed Engineer I, Frontier Engineering](https://jobs.ashbyhq.com/snowflake/2c4475a5-c88a-48fc-878a-8b324679745a/application)** — Snowflake
+  - **Location:** Remote (US-CA-Menlo Park) (remote, restricted_regions)
+  - **Experience:** 15+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Senior Solution Engineer, Financial Services](https://jobs.ashbyhq.com/snowflake/bf597618-4c3f-42dc-ba19-b214b754e93f/application)** — Snowflake
+  - **Location:** Remote (US-NY-New York) (remote, restricted_regions)
+  - **Experience:** 5+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Senior Software Engineer - Billing Platform](https://jobs.ashbyhq.com/snowflake/e47d5736-b86b-4c10-a487-4cc3a012096e/application)** — Snowflake
+  - **Location:** Remote (US-CA-Menlo Park, US-WA-Bellevue) (remote, restricted_regions)
+  - **Experience:** 7+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Engineering Manager - Cloud Efficiency](https://jobs.ashbyhq.com/snowflake/22344641-a2c9-4b19-8068-c6e0e80ac4e1/application)** — Snowflake
+  - **Location:** Remote (US-WA-Bellevue) (remote, restricted_regions)
+  - **Experience:** 9+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Staff Software Engineer, Frontier Security Team](https://jobs.ashbyhq.com/snowflake/aeb3fed3-b66c-475f-809c-06a456be6fb7/application)** — Snowflake
+  - **Location:** US-CA-Menlo Park (on_site, not_remote)
+  - **Experience:** 9+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Intermediate/ Senior Software Engineer - Cortex LLM Training Platform](https://jobs.ashbyhq.com/snowflake/55e9aa63-e7b6-43b7-9ca7-8cc398dbbb00/application)** — Snowflake
+  - **Location:** Remote (US-WA-Bellevue) (remote, restricted_regions)
+  - **Experience:** 3+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Senior Solution Engineer, Financial Services](https://jobs.ashbyhq.com/snowflake/0e1ea0b0-bf78-46e6-94d4-673d586271a1/application)** — Snowflake
+  - **Location:** Remote (US-NY-New York) (remote, restricted_regions)
+  - **Experience:** 5+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Partner Solutions Engineer - VAR](https://jobs.ashbyhq.com/snowflake/a90e05b3-6f6a-42af-aa3b-32269b176b00/application)** — Snowflake
+  - **Location:** FR-Paris (on_site, not_remote)
+  - **Experience:** 5+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Senior Software Engineer - Security Foundations](https://jobs.ashbyhq.com/snowflake/1c90dd70-ffa8-4a50-844d-00a3e8726bd3/application)** — Snowflake
+  - **Location:** Remote (US-WA-Bellevue, US-CA-Menlo Park) (remote, restricted_regions)
+  - **Experience:** 5+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Software Engineer](https://jobs.ashbyhq.com/snowflake/d576a5a4-1409-45fa-b710-db8d52041551/application)** — Snowflake
+  - **Location:** Remote (PL-Warsaw-Lixa C) (remote, restricted_regions)
+  - **Experience:** 3+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Manager, Solution Engineering](https://jobs.ashbyhq.com/snowflake/e596a7db-1eea-4fc9-afc8-e495add1a116/application)** — Snowflake
+  - **Location:** BR-Brazil-Remote (remote, restricted_regions)
+  - **Experience:** 5+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Engineering Manager](https://jobs.ashbyhq.com/snowflake/906a4bc8-b5f6-4a35-bf97-fa6d9e694893/application)** — Snowflake
+  - **Location:** US-CA-Menlo Park (on_site, not_remote)
+  - **Experience:** 10+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Senior Solution Engineer, Retail & Consumer Goods](https://jobs.ashbyhq.com/snowflake/23e604d6-991a-49f8-8ab3-44966a5e131a/application)** — Snowflake
+  - **Location:** Remote (US-IL-Chicago-MSO) (remote, restricted_regions)
+  - **Experience:** 5+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Solution Engineer](https://jobs.ashbyhq.com/snowflake/737e26ff-7ac1-493e-8385-868093ec4b78/application)** — Snowflake
+  - **Location:** CO-Colombia-Remote (remote, restricted_regions)
+  - **Experience:** Experience not specified | **2026 Eligible:** No
+- **[Senior/Staff System Research Engineer – LLM Inference Optimization](https://jobs.ashbyhq.com/snowflake/9e0ae021-f264-4efb-bc80-26c04bd06df6/application)** — Snowflake
+  - **Location:** Remote (US-WA-Bellevue, US-CA-Menlo Park) (remote, restricted_regions)
+  - **Experience:** 5+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[RVP, SOLUTION ENGINEERING, FINANCIAL SERVICES](https://jobs.ashbyhq.com/snowflake/edbc6f39-b5db-496e-8b01-debd7893d174/application)** — Snowflake
+  - **Location:** US-GA-Atlanta (on_site, not_remote)
+  - **Experience:** 15+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Senior Software Engineer - Cloud Security](https://jobs.ashbyhq.com/snowflake/f4754cf9-8e07-46b9-8874-528e810892f0/application)** — Snowflake
+  - **Location:** Remote (US-CA-Menlo Park, US-WA-Bellevue) (remote, restricted_regions)
+  - **Experience:** 5+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Senior Software Engineer - Cloud Efficiency](https://jobs.ashbyhq.com/snowflake/30c880da-d4ec-4d66-ad2b-1d7a52c6c6b7/application)** — Snowflake
+  - **Location:** US-WA-Bellevue (on_site, not_remote)
+  - **Experience:** 7+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[AI Software Engineer](https://jobs.ashbyhq.com/snowflake/628f36e0-8554-4d5f-8d5e-a017a761ca54/application)** — Snowflake
+  - **Location:** Remote (CA-Ontario-Toronto) (remote, restricted_regions)
+  - **Experience:** 3+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Staff Software Engineer - Query Processing (Snowtrail)](https://jobs.ashbyhq.com/snowflake/eb080f61-42f2-4bec-91d3-9c0466ea5918/application)** — Snowflake
+  - **Location:** US-CA-Menlo Park (on_site, not_remote)
+  - **Experience:** Senior / Experienced | **2026 Eligible:** No
+- **[Senior Solution Engineer, Observe](https://jobs.ashbyhq.com/snowflake/6aaf487e-e930-4914-81c6-9e94eaf39c69/application)** — Snowflake
+  - **Location:** US-NY-New York, US-NJ Metro-Remote, US-NY-Remote (remote, restricted_regions)
+  - **Experience:** 5+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Staff Software Engineer - Snowflake Feature Store](https://jobs.ashbyhq.com/snowflake/3744bda5-c74a-4fa0-abb2-73da7fcfef09/application)** — Snowflake
+  - **Location:** Remote (US-WA-Bellevue) (remote, restricted_regions)
+  - **Experience:** 10+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Software Engineer - Dynamic Tables](https://jobs.ashbyhq.com/snowflake/99dfc810-9487-4ac1-91a8-50acefd05bae/application)** — Snowflake
+  - **Location:** DE-Berlin-Trion Building (on_site, not_remote)
+  - **Experience:** 1–2 YOE | **2026 Eligible:** Yes
+- **[Fullstack Engineer - Marketplace](https://jobs.ashbyhq.com/snowflake/a51a1e30-94ec-4550-b39f-90ef328dfa87/application)** — Snowflake
+  - **Location:** Remote (US-CA-Menlo Park) (remote, restricted_regions)
+  - **Experience:** 4+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Staff Frontend Software Engineer, AI Product: Observe by Snowflake](https://jobs.ashbyhq.com/snowflake/4acd9663-eeba-41d1-8bd9-6ee6a94e1bf4/application)** — Snowflake
+  - **Location:** US-CA-Menlo Park (on_site, not_remote)
+  - **Experience:** 10+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Solution Engineering](https://jobs.ashbyhq.com/snowflake/4353dcb9-2de7-4396-9ff3-24514b8c9590/application)** — Snowflake
+  - **Location:** GB-London (on_site, not_remote)
+  - **Experience:** Experience not specified | **2026 Eligible:** No
+- **[Solution Engineer - Emerging Enterprise FS](https://jobs.ashbyhq.com/snowflake/73e98b62-975a-4e3c-be44-daf4e832af25/application)** — Snowflake
+  - **Location:** GB-London (on_site, not_remote)
+  - **Experience:** Experience not specified | **2026 Eligible:** No
+- **[Solution Engineer - FS](https://jobs.ashbyhq.com/snowflake/96cb8446-dc3b-44e7-ac7c-99c94eeae8da/application)** — Snowflake
+  - **Location:** GB-London (on_site, not_remote)
+  - **Experience:** Experience not specified | **2026 Eligible:** No
+- **[Platform Infrastructure Engineer](https://jobs.ashbyhq.com/snowflake/cbc2087c-f5fc-48b7-8d23-114836a42e3e/application)** — Snowflake
+  - **Location:** PL-Warsaw-Lixa C (on_site, not_remote)
+  - **Experience:** 1–2 YOE | **2026 Eligible:** Yes
+- **[Senior Manager - AI for Engineering Systems](https://jobs.ashbyhq.com/snowflake/60dbe8f9-4b0f-4edf-818d-f069d9323171/application)** — Snowflake
+  - **Location:** Remote (US-WA-Bellevue, US-CA-Menlo Park) (remote, restricted_regions)
+  - **Experience:** 15+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Staff Software Engineer - Snowhouse](https://jobs.ashbyhq.com/snowflake/68b45abb-f1d6-46b2-a30e-c551076e7e7e/application)** — Snowflake
+  - **Location:** US-CA-Menlo Park (on_site, not_remote)
+  - **Experience:** 12+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Staff Software Engineer, Snowpark Container Service](https://jobs.ashbyhq.com/snowflake/b470bf43-46b4-4a31-a164-7181e7372d29/application)** — Snowflake
+  - **Location:** Remote (US-CA-Menlo Park, US-WA-Bellevue) (remote, restricted_regions)
+  - **Experience:** 10+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Engineering Manager - Cost Intelligence](https://jobs.ashbyhq.com/snowflake/21ed6b75-331d-472d-a36c-48520377d3d3/application)** — Snowflake
+  - **Location:** Remote (US-WA-Bellevue) (remote, restricted_regions)
+  - **Experience:** 8+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Senior Software Engineer - Capacity](https://jobs.ashbyhq.com/snowflake/bcd7eea8-1f1e-437b-b7d1-52361493d55e/application)** — Snowflake
+  - **Location:** Remote (US-WA-Bellevue) (remote, restricted_regions)
+  - **Experience:** 7+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Senior Solution Engineer](https://jobs.ashbyhq.com/snowflake/dcc149d0-abe1-4dd8-858e-01cad43e61d5/application)** — Snowflake
+  - **Location:** US-GA-Remote, Memphis, TN, US-FL-Remote, US-SC-Remote, Nashville, TN, US-NC-Remote (remote, restricted_regions)
+  - **Experience:** 7+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Staff Network Engineer](https://jobs.ashbyhq.com/snowflake/3df779c8-48f9-4fa0-90e5-b95db80a560d/application)** — Snowflake
+  - **Location:** Remote (US-CA-Menlo Park, US-WA-Bellevue) (remote, restricted_regions)
+  - **Experience:** 10+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Senior Solution Engineer, Financial Services](https://jobs.ashbyhq.com/snowflake/3e456510-bf29-4dbf-9a27-33a8ace8a44a/application)** — Snowflake
+  - **Location:** US-VA-Remote (remote, restricted_regions)
+  - **Experience:** 5+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Sr Manager, Applied Field Engineering - AI/ML](https://jobs.ashbyhq.com/snowflake/639bb38f-0c50-462d-bd86-bb673252180c/application)** — Snowflake
+  - **Location:** US-CA-Menlo Park, US-NY-New York, US-MA-Boston (on_site, not_remote)
+  - **Experience:** 8+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Staff/Principal AI Software Engineer - Snowflake CoWork](https://jobs.ashbyhq.com/snowflake/92b3b8b0-b60d-43c5-a15b-7fcd7aeeeb3e/application)** — Snowflake
+  - **Location:** US-CA-Menlo Park (on_site, not_remote)
+  - **Experience:** 7+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Senior Engineering Manager - OLTP](https://jobs.ashbyhq.com/snowflake/e4bb8aa6-a4b5-48c6-8a29-bfbbd5b7fe83/application)** — Snowflake
+  - **Location:** Remote (US-CA-Menlo Park) (remote, restricted_regions)
+  - **Experience:** 10+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Senior Solution Engineer - Global Accounts](https://jobs.ashbyhq.com/snowflake/2a7c6522-6029-4b2a-ab35-271ff0dcbc77/application)** — Snowflake
+  - **Location:** Remote (GB-London) (remote, restricted_regions)
+  - **Experience:** 8+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Solution Engineer](https://jobs.ashbyhq.com/snowflake/ef881134-59a9-42f4-ba77-f5e7a9ddaf89/application)** — Snowflake
+  - **Location:** US-NY-New York City-Remote (remote, restricted_regions)
+  - **Experience:** 7+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Senior Software Engineer - NatSec](https://jobs.ashbyhq.com/snowflake/5db01aa4-92eb-4796-bd7e-446ea98402f2/application)** — Snowflake
+  - **Location:** Remote (US-VA-McLean) (remote, restricted_regions)
+  - **Experience:** 7+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Solution Engineer, Enterprise Acquisition](https://jobs.ashbyhq.com/snowflake/b93dd7ef-bb2b-4cc5-aef6-19576a7157fb/application)** — Snowflake
+  - **Location:** US-PA-Remote, US-FL-Remote, US-TN-Remote (remote, restricted_regions)
+  - **Experience:** Experience not specified | **2026 Eligible:** No
+- **[Principal Frontend AI Engineer - Cortex Code](https://jobs.ashbyhq.com/snowflake/577b516f-af2c-40fb-80c2-9371015b6908/application)** — Snowflake
+  - **Location:** Remote (US-CA-Menlo Park) (remote, restricted_regions)
+  - **Experience:** 10+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Software Engineer - AIM Virtualization](https://jobs.ashbyhq.com/snowflake/08ba6a41-fb63-4b51-aee7-be5501668909/application)** — Snowflake
+  - **Location:** Remote (US-CA-Menlo Park) (remote, restricted_regions)
+  - **Experience:** Needs Review (Ambiguous) | **2026 Eligible:** No
+- **[Senior Software Engineer, Cortex Quality](https://jobs.ashbyhq.com/snowflake/c0b3a0bb-f3bd-4df2-863e-5abe846ba1c0/application)** — Snowflake
+  - **Location:** Remote (US-CA-Menlo Park) (remote, restricted_regions)
+  - **Experience:** 6+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Senior Software Engineer - Cortex AI Infrastructure](https://jobs.ashbyhq.com/snowflake/79e0f681-fed6-42cc-9754-9e150e056c5a/application)** — Snowflake
+  - **Location:** Remote (US-CA-Menlo Park) (remote, restricted_regions)
+  - **Experience:** 7+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Senior Solution Engineer](https://jobs.ashbyhq.com/snowflake/e4078469-b527-4886-8fdc-7727efc90d8d/application)** — Snowflake
+  - **Location:** MY-Malaysia-Remote (remote, restricted_regions)
+  - **Experience:** 7+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Sr. Software Engineer, Customer Experience Engineering](https://jobs.ashbyhq.com/snowflake/6796fd48-b377-4943-9149-1dcc0b3b2562/application)** — Snowflake
+  - **Location:** Remote (US-CA-Menlo Park, Seattle, WA, US-CA-Dublin) (remote, restricted_regions)
+  - **Experience:** 6+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Senior Solution Engineer](https://jobs.ashbyhq.com/snowflake/12157257-dc3e-490b-8c7f-614a681c3e0c/application)** — Snowflake
+  - **Location:** Remote (US-CA-Menlo Park, US-CA-Dublin) (remote, restricted_regions)
+  - **Experience:** 7+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Principal Software Engineer](https://jobs.ashbyhq.com/snowflake/ef4a5f8b-76c5-4b98-a52a-6e65aef426ba/application)** — Snowflake
+  - **Location:** Remote (US-CA-Menlo Park, US-WA-Bellevue) (remote, restricted_regions)
+  - **Experience:** 12+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Senior Director of Engineering – Horizon Catalog, Collaboration & Marketplace](https://jobs.ashbyhq.com/snowflake/35026637-d96b-47b3-a154-96e31765a7aa/application)** — Snowflake
+  - **Location:** Remote (US-CA-Menlo Park) (remote, restricted_regions)
+  - **Experience:** 15+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Senior Fullstack Engineer - Marketplace](https://jobs.ashbyhq.com/snowflake/6aa02c13-d9db-4624-b4ce-cc467562e2ed/application)** — Snowflake
+  - **Location:** Remote (US-CA-Menlo Park) (remote, restricted_regions)
+  - **Experience:** 5+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Software Engineer - SnowCommand](https://jobs.ashbyhq.com/snowflake/49aa16eb-c429-4e80-9b80-bd5c6cd12721/application)** — Snowflake
+  - **Location:** PL-Warsaw-Lixa C (on_site, not_remote)
+  - **Experience:** 1–2 YOE | **2026 Eligible:** Yes
+- **[Senior Solution Engineer](https://jobs.ashbyhq.com/snowflake/59b0a754-fecd-4156-9f28-1caa9cd99509/application)** — Snowflake
+  - **Location:** CA-British Columbia-Remote, CA-Alberta-Remote (remote, restricted_regions)
+  - **Experience:** 7+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Senior Solution Engineer - Expansion](https://jobs.ashbyhq.com/snowflake/7d56d42e-4157-47df-81b3-d5e2f5abacde/application)** — Snowflake
+  - **Location:** Remote (NL-Amsterdam) (remote, restricted_regions)
+  - **Experience:** Senior / Experienced | **2026 Eligible:** No
+- **[Senior Solution Engineer - Acquisition](https://jobs.ashbyhq.com/snowflake/d136f868-6f3a-4e22-9cad-a6e95348e407/application)** — Snowflake
+  - **Location:** Remote (NL-Amsterdam) (remote, restricted_regions)
+  - **Experience:** Senior / Experienced | **2026 Eligible:** No
+- **[Senior Security Architect, Applied Field Engineering Office](https://jobs.ashbyhq.com/snowflake/4e227052-187e-4273-93ee-437337fc6b06/application)** — Snowflake
+  - **Location:** KR-Seoul (on_site, not_remote)
+  - **Experience:** 7+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Principal Software Engineer - Performance Engineering (Cloud Infrastructure)](https://jobs.ashbyhq.com/snowflake/351f89c9-7502-4c5c-b600-b3a1192c45eb/application)** — Snowflake
+  - **Location:** US-CA-Menlo Park (on_site, not_remote)
+  - **Experience:** 12+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Senior Software Engineer, Snowpark Container Service](https://jobs.ashbyhq.com/snowflake/9792736b-382f-4c2d-90eb-f53134ea5d37/application)** — Snowflake
+  - **Location:** Remote (US-WA-Bellevue, US-CA-Menlo Park) (remote, restricted_regions)
+  - **Experience:** 7+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Senior Full Stack Engineer, App Runtime](https://jobs.ashbyhq.com/snowflake/6159ff6c-30b3-44c2-9128-934c72318e0b/application)** — Snowflake
+  - **Location:** CA-Ontario-Toronto (on_site, not_remote)
+  - **Experience:** 5+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Senior Software Engineer - Identity, Data Security and Trust](https://jobs.ashbyhq.com/snowflake/5f731aa9-26a6-4760-8941-9f4aff96864d/application)** — Snowflake
+  - **Location:** Remote (US-WA-Bellevue, US-CA-Menlo Park) (remote, restricted_regions)
+  - **Experience:** 5+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Senior AI Engineer, Enterprise](https://jobs.ashbyhq.com/snowflake/c055c3da-4924-4e63-bcd2-bef2b2710db8/application)** — Snowflake
+  - **Location:** US-CA-Menlo Park (on_site, not_remote)
+  - **Experience:** 5+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Solution Engineer - GCC (FSI)](https://jobs.ashbyhq.com/snowflake/dd74b9e7-ebed-4d23-94d0-1fbb4d90b180/application)** — Snowflake
+  - **Location:** IN-Bangalore-MSO (on_site, not_remote)
+  - **Experience:** 8+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Associate Solution Engineer](https://jobs.ashbyhq.com/snowflake/e8eb7af1-810e-422d-8fe3-69c5e32ef92c/application)** — Snowflake
+  - **Location:** JP-Tokyo (on_site, not_remote)
+  - **Experience:** Experience not specified | **2026 Eligible:** No
+- **[Senior AI/ML Architect, Applied Field Engineering/Field CTO](https://jobs.ashbyhq.com/snowflake/30e6db17-33e6-4c5e-b2d0-8d0a7d5ab60e/application)** — Snowflake
+  - **Location:** Remote (SG-Singapore) (remote, restricted_regions)
+  - **Experience:** 10+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Senior Software Engineer - Identity & Access Management](https://jobs.ashbyhq.com/snowflake/ed704306-6585-4a76-ba8c-d23565ae6b9c/application)** — Snowflake
+  - **Location:** US-WA-Bellevue (on_site, not_remote)
+  - **Experience:** 7+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Staff Software Engineer - FDB Platform](https://jobs.ashbyhq.com/snowflake/3b88b373-39b0-472c-99ec-410efdf37a15/application)** — Snowflake
+  - **Location:** US-CA-Menlo Park (on_site, not_remote)
+  - **Experience:** 8+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Software Engineer, AI Native Authoring](https://jobs.ashbyhq.com/snowflake/ea0df7ad-11c5-41e6-8789-1af6068fc8f6/application)** — Snowflake
+  - **Location:** CA-Ontario-Toronto (on_site, not_remote)
+  - **Experience:** 4+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Senior Solutions Engineer - FSI](https://jobs.ashbyhq.com/snowflake/b222e765-7459-4646-89af-e9b11b4a8311/application)** — Snowflake
+  - **Location:** FR-Paris (on_site, not_remote)
+  - **Experience:** 8+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Staff  Software Engineer - Database Engineering](https://jobs.ashbyhq.com/snowflake/30e214f2-5853-4014-8def-c4284c0e99f8/application)** — Snowflake
+  - **Location:** US-CA-Menlo Park, US-WA-Bellevue (on_site, not_remote)
+  - **Experience:** 6+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Principal Software Engineer - Agentic Pipelines](https://jobs.ashbyhq.com/snowflake/dd0b29a3-6bc8-4d6c-8fa6-79da445c70bd/application)** — Snowflake
+  - **Location:** US-WA-Bellevue (on_site, not_remote)
+  - **Experience:** 15+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Senior Software Engineer - ManagedDB](https://jobs.ashbyhq.com/snowflake/9df37703-8086-48e7-93cc-3df4978c382d/application)** — Snowflake
+  - **Location:** Remote (US-CA-Menlo Park) (remote, restricted_regions)
+  - **Experience:** 12+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Senior Software Engineer - Product Security - Poland](https://jobs.ashbyhq.com/snowflake/d37ea59f-e077-427a-9839-44cee182f1f7/application)** — Snowflake
+  - **Location:** PL-Warsaw-Lixa C (on_site, not_remote)
+  - **Experience:** 6+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Principal Engineer](https://jobs.ashbyhq.com/snowflake/a265dbe7-bf24-4443-b54e-8da34ab5adad/application)** — Snowflake
+  - **Location:** Remote (US-WA-Bellevue) (remote, restricted_regions)
+  - **Experience:** 15+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Senior Software Engineer, Data Transformation](https://jobs.ashbyhq.com/snowflake/f5a18952-6f69-4251-9b70-06dea70f2308/application)** — Snowflake
+  - **Location:** DE-Berlin-Trion Building (on_site, not_remote)
+  - **Experience:** 5+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Senior AI/ML Architect, Applied Field Engineering](https://jobs.ashbyhq.com/snowflake/95cf7159-efd2-400c-b29e-bdd86c9c9eb2/application)** — Snowflake
+  - **Location:** US-NJ-Remote, US-CA-Menlo Park (remote, restricted_regions)
+  - **Experience:** 5+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Senior Solution Engineer](https://jobs.ashbyhq.com/snowflake/7f732265-8e66-4e31-8034-7aa62d60efa8/application)** — Snowflake
+  - **Location:** KR-Seoul (on_site, not_remote)
+  - **Experience:** Senior / Experienced | **2026 Eligible:** No
+- **[Staff Software Engineer](https://jobs.ashbyhq.com/snowflake/b59a856f-2132-4c4e-957b-d51304bc4631/application)** — Snowflake
+  - **Location:** Remote (US-CA-Menlo Park, US-WA-Bellevue) (remote, restricted_regions)
+  - **Experience:** 8+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Senior Solution Engineer](https://jobs.ashbyhq.com/snowflake/435f1357-2f89-4b5f-bc33-b79b0a8355f2/application)** — Snowflake
+  - **Location:** JP-Tokyo (on_site, not_remote)
+  - **Experience:** Senior / Experienced | **2026 Eligible:** No
+- **[Senior Support Engineer](https://jobs.ashbyhq.com/snowflake/b17534b1-5109-46f8-99d3-f19104598827/application)** — Snowflake
+  - **Location:** PL-Warsaw-Lixa C (on_site, not_remote)
+  - **Experience:** 5+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Software Engineer (AI-Native), Database Engineering](https://jobs.ashbyhq.com/snowflake/073c91f2-0758-4544-9297-3f48a81fb04d/application)** — Snowflake
+  - **Location:** US-CA-Menlo Park (on_site, not_remote)
+  - **Experience:** 1–2 YOE | **2026 Eligible:** Yes
+- **[Staff Software Engineer - Unistore](https://jobs.ashbyhq.com/snowflake/768bc008-b6a6-4b1d-a8ac-3d44d052d6ba/application)** — Snowflake
+  - **Location:** Remote (US-CA-Menlo Park) (remote, restricted_regions)
+  - **Experience:** 8+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Senior Solutions Engineer](https://jobs.ashbyhq.com/snowflake/f458b4f8-d57b-4fb7-bc7d-1933b2881679/application)** — Snowflake
+  - **Location:** Remote (AU-Perth-WW) (remote, restricted_regions)
+  - **Experience:** 10+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Principal Solution Engineer - FSI](https://jobs.ashbyhq.com/snowflake/c7726fbb-9557-4d6d-b7d2-e1d0ed9509c2/application)** — Snowflake
+  - **Location:** GB-London (on_site, not_remote)
+  - **Experience:** Senior / Experienced | **2026 Eligible:** No
+- **[Lead Forward Deployed Engineer - Migration](https://jobs.ashbyhq.com/snowflake/9f769838-7ae5-4ffe-8412-3e7e7309ce89/application)** — Snowflake
+  - **Location:** Remote (US-CA-Menlo Park) (remote, restricted_regions)
+  - **Experience:** Senior / Experienced | **2026 Eligible:** No
+- **[Forward Deployed Engineer, Applied AI](https://jobs.ashbyhq.com/snowflake/467250b0-43bc-47aa-91d5-6312687e4097/application)** — Snowflake
+  - **Location:** PL-Warsaw-Lixa C (on_site, not_remote)
+  - **Experience:** 3+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Staff Applied AI Engineer (FDE)](https://jobs.ashbyhq.com/snowflake/12455179-f3ff-4739-b8c0-c21f3c116b87/application)** — Snowflake
+  - **Location:** Remote (US-CA-Menlo Park, US-WA-Bellevue) (remote, restricted_regions)
+  - **Experience:** 7+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Senior Software Engineer - Observe by Snowflake, OpenTelemetry](https://jobs.ashbyhq.com/snowflake/47d4f4eb-00bf-4395-971c-52b3d23e6ae0/application)** — Snowflake
+  - **Location:** US-CA-Menlo Park (on_site, not_remote)
+  - **Experience:** 5+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Senior Frontend Engineer, AI Product -  Observe by Snowflake](https://jobs.ashbyhq.com/snowflake/76e65492-9ff5-4ca1-950a-3565f075f6cb/application)** — Snowflake
+  - **Location:** US-CA-Menlo Park (on_site, not_remote)
+  - **Experience:** Senior / Experienced | **2026 Eligible:** No
+- **[Staff Software Engineer, Cortex AI Search Infrastructure](https://jobs.ashbyhq.com/snowflake/a1f1779b-464c-48f6-a664-56314825c8ac/application)** — Snowflake
+  - **Location:** Remote (US-CA-Menlo Park) (remote, restricted_regions)
+  - **Experience:** 9+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Solution Engineer - Insurance & Asset Management](https://jobs.ashbyhq.com/snowflake/da9101c0-c661-4238-b9df-426fb1998bb4/application)** — Snowflake
+  - **Location:** GB-London (on_site, not_remote)
+  - **Experience:** Experience not specified | **2026 Eligible:** No
+- **[Senior Solution Engineer](https://jobs.ashbyhq.com/snowflake/dbd86262-4606-4fe0-a776-fdd2e7aa1b39/application)** — Snowflake
+  - **Location:** GB-London (on_site, not_remote)
+  - **Experience:** Senior / Experienced | **2026 Eligible:** No
+- **[Software Engineer Intern - Zurich (2026)](https://jobs.ashbyhq.com/snowflake/26a0ae52-97a6-4a46-9216-3c382570d89b/application)** — Snowflake
+  - **Location:** CH-Zurich-Observe (on_site, not_remote)
+  - **Experience:** Internship (Enrolled Students) | **2026 Eligible:** Yes
+- **[Senior Solutions Engineer, Observe](https://jobs.ashbyhq.com/snowflake/afaaccae-b713-4432-9c04-cc8b1be52d59/application)** — Snowflake
+  - **Location:** US-IL-Remote, Dallas, TX, US-CO-Denver (remote, restricted_regions)
+  - **Experience:** 5+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Engineering Manager, Data Engineering Experience](https://jobs.ashbyhq.com/snowflake/3272836f-807d-4306-af07-83a848803e01/application)** — Snowflake
+  - **Location:** Remote (US-WA-Bellevue) (remote, restricted_regions)
+  - **Experience:** 3+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Senior Solution Engineer](https://jobs.ashbyhq.com/snowflake/a040adc3-9592-49cb-84db-27fcc8ede438/application)** — Snowflake
+  - **Location:** US-NY-New York (on_site, not_remote)
+  - **Experience:** 8+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Principal Software Engineer - AI Poland](https://jobs.ashbyhq.com/snowflake/b6e0f4a7-7e69-4c92-b3cc-13d018bbabe9/application)** — Snowflake
+  - **Location:** PL-Poland-Remote, CH-Zurich-MSO (remote, restricted_regions)
+  - **Experience:** 14+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Senior Solution Engineer - Global Accounts](https://jobs.ashbyhq.com/snowflake/e32988e0-4e39-42a0-a9d3-e3e98248668e/application)** — Snowflake
+  - **Location:** Remote (GB-London) (remote, restricted_regions)
+  - **Experience:** 8+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Principal Software Engineer II - Product Security](https://jobs.ashbyhq.com/snowflake/a20eb88b-5307-406f-b2ed-e9d5c5001a82/application)** — Snowflake
+  - **Location:** Remote (US-CA-Menlo Park, US-WA-Bellevue) (remote, restricted_regions)
+  - **Experience:** 15+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Senior Software Engineer - Dynamic Tables](https://jobs.ashbyhq.com/snowflake/0ddbb960-df61-4d19-82f1-e6cd5ab8dd64/application)** — Snowflake
+  - **Location:** DE-Berlin-Trion Building (on_site, not_remote)
+  - **Experience:** 5+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Principal Software Engineer II - Next-Gen Data Transformations](https://jobs.ashbyhq.com/snowflake/f991db58-6bc1-40b2-a1b9-97d4d2b20a83/application)** — Snowflake
+  - **Location:** US-WA-Bellevue, US-CA-Menlo Park (on_site, not_remote)
+  - **Experience:** 14+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Staff Software Engineer, App Runtime](https://jobs.ashbyhq.com/snowflake/708992c7-67da-4f99-99f0-39ed70e360d4/application)** — Snowflake
+  - **Location:** CA-Ontario-Toronto (on_site, not_remote)
+  - **Experience:** 10+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Engineering Manager, Bedrock](https://jobs.ashbyhq.com/snowflake/02528b0d-4935-43c3-87da-bc28a28a4c1e/application)** — Snowflake
+  - **Location:** Remote (US-CA-Menlo Park, US-WA-Bellevue) (remote, restricted_regions)
+  - **Experience:** 9+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Software Engineer - SnowConvert AI](https://jobs.ashbyhq.com/snowflake/2a928b93-a5d4-4285-a92c-032fb389faa2/application)** — Snowflake
+  - **Location:** US-CA-Menlo Park, Sydney, Australia (on_site, not_remote)
+  - **Experience:** Experience not specified | **2026 Eligible:** No
+- **[Software Engineer, Applied AI](https://jobs.ashbyhq.com/snowflake/6e31e0cb-7821-4dcf-9d69-0afce918bcc4/application)** — Snowflake
+  - **Location:** PL-Warsaw-Lixa C (on_site, not_remote)
+  - **Experience:** 3+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Director of Engineering, AI Functions](https://jobs.ashbyhq.com/snowflake/70fa0e09-f834-42e3-8e77-7133360b417a/application)** — Snowflake
+  - **Location:** Remote (US-CA-Menlo Park, US-WA-Bellevue) (remote, restricted_regions)
+  - **Experience:** 10+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Staff Software Engineer - AI Products](https://jobs.ashbyhq.com/snowflake/8fab4433-4a3f-4a14-8dfe-d497702c4be4/application)** — Snowflake
+  - **Location:** Remote (US-CA-Menlo Park) (remote, restricted_regions)
+  - **Experience:** 9+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Principal Software Engineer I - Snowhouse Foundation](https://jobs.ashbyhq.com/snowflake/7657edf1-2646-4a37-b178-2807cd7dd5e5/application)** — Snowflake
+  - **Location:** US-CA-Menlo Park (on_site, not_remote)
+  - **Experience:** 15+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Principal Software Engineer II - Interoperable Foundations](https://jobs.ashbyhq.com/snowflake/d297d07c-eaa7-4896-946d-df2879c8cde3/application)** — Snowflake
+  - **Location:** Remote (US-WA-Bellevue, US-CA-Menlo Park) (remote, restricted_regions)
+  - **Experience:** 15+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Software Engineer Intern - Berlin (2026)](https://jobs.ashbyhq.com/snowflake/41e65c6c-a01e-4f40-af14-ae75d3b95e27/application)** — Snowflake
+  - **Location:** DE-Berlin-Trion Building (on_site, not_remote)
+  - **Experience:** Internship (Enrolled Students) | **2026 Eligible:** Yes
+- **[Senior Solution Engineer](https://jobs.ashbyhq.com/snowflake/a04d9a72-3a76-4446-9241-afc721db39c3/application)** — Snowflake
+  - **Location:** Remote, India (remote, india_only)
+  - **Experience:** 12+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Solutions Engineer](https://jobs.ashbyhq.com/snowflake/da8298e6-c9e1-4d12-8af2-2405ba766602/application)** — Snowflake
+  - **Location:** MX-Mexico-Remote (remote, restricted_regions)
+  - **Experience:** Experience not specified | **2026 Eligible:** No
+- **[Software Engineer - Java Platform](https://jobs.ashbyhq.com/snowflake/23c94498-23c8-4d6e-a1d8-4355bf605663/application)** — Snowflake
+  - **Location:** Remote (DE-Berlin-Trion Building) (remote, restricted_regions)
+  - **Experience:** Experience not specified | **2026 Eligible:** No
+- **[Senior Forward Deployed Engineer -Spark](https://jobs.ashbyhq.com/snowflake/97813cac-e55c-4631-94fe-5eda15c7eaed/application)** — Snowflake
+  - **Location:** US-CA-Menlo Park, US-WA-Bellevue (on_site, not_remote)
+  - **Experience:** Senior / Experienced | **2026 Eligible:** No
+- **[Software Engineer - Backend](https://jobs.ashbyhq.com/snowflake/3eb872af-0ab1-4986-8f72-e7321fcd1538/application)** — Snowflake
+  - **Location:** Remote (US-CA-Menlo Park, US-WA-Bellevue) (remote, restricted_regions)
+  - **Experience:** Needs Review (Ambiguous) | **2026 Eligible:** No
+- **[Software Engineer - Database Engineering](https://jobs.ashbyhq.com/snowflake/db1375f0-ea5d-404a-b640-259f94dbc995/application)** — Snowflake
+  - **Location:** US-CA-Menlo Park, US-WA-Bellevue (on_site, not_remote)
+  - **Experience:** 1–2 YOE | **2026 Eligible:** Yes
+- **[Senior Software Engineer (Comms Core)](https://job-boards.greenhouse.io/affirm/jobs/8034649003#app)** — Affirm
+  - **Location:** Remote Spain (remote, restricted_regions)
+  - **Experience:** 5+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[Senior Software Engineer (Comms Core)](https://job-boards.greenhouse.io/affirm/jobs/8034651003#app)** — Affirm
+  - **Location:** Remote Poland (remote, restricted_regions)
   - **Experience:** 5+ YOE (Senior / Mid) | **2026 Eligible:** No
 
-## 2026 Graduate & Fresher Opportunities (228)
-- **[AI/ML Engineer](https://job-boards.greenhouse.io/pagerduty/jobs/6147470004#app)** — PagerDuty
-  - **Location:** Lisbon | **Source:** PagerDuty (GREENHOUSE)
+## 2026 Graduate & Fresher Opportunities (242)
+- **[SDE Intern - Backend](https://job-boards.greenhouse.io/cloudsek/jobs/6222340004#app)** — CloudSEK
+  - **Location:** Bengaluru, Karnataka, India | **Source:** CloudSEK (GREENHOUSE)
+  - **Experience:** Internship (Student)
+- **[Graphics Programmer](https://job-boards.greenhouse.io/rockstargames/jobs/7751501003#app)** — Rockstar Games
+  - **Location:** Sydney, New South Wales, Australia | **Source:** Rockstar Games (GREENHOUSE)
+  - **Experience:** 1–2 YOE
+- **[Software Engineer Intern (Summer 2027)](https://job-boards.greenhouse.io/purestorage/jobs/8249749#app)** — Pure Storage
+  - **Location:** Santa Clara, California | **Source:** Pure Storage (GREENHOUSE)
+  - **Experience:** Internship (Student)
+- **[Software Development Engineer - Java + Distributed Systems](https://job-boards.greenhouse.io/zscaler/jobs/5261571007#app)** — Zscaler
+  - **Location:** Hyderabad, IND | **Source:** Zscaler (GREENHOUSE)
+  - **Experience:** 1–2 YOE
+- **[Incident Response Engineer](https://jobs.ashbyhq.com/snowflake/88a70f56-834d-44d4-add8-e36b739e5495/application)** — Snowflake
+  - **Location:** US-CA-Bay Area-Remote | **Source:** Snowflake (ASHBY)
+  - **Experience:** 1–2 YOE
+- **[Software Engineer – Mobile Team](https://jobs.ashbyhq.com/snowflake/16d130a1-4014-4458-829f-ea2ba48d366d/application)** — Snowflake
+  - **Location:** US-CA-Menlo Park | **Source:** Snowflake (ASHBY)
+  - **Experience:** 1–2 YOE
+- **[Software Engineer - Postgres](https://jobs.ashbyhq.com/snowflake/6e96b818-2350-4601-8bdd-7ddd6c4a5f6d/application)** — Snowflake
+  - **Location:** US-CA-Menlo Park, US-WA-Bellevue | **Source:** Snowflake (ASHBY)
+  - **Experience:** 1–2 YOE
+- **[Software Engineer Intern - Berlin (2027)](https://jobs.ashbyhq.com/snowflake/ab028e3c-c1cf-4455-8915-8e4e6b0cc9e8/application)** — Snowflake
+  - **Location:** DE-Berlin-Trion Building | **Source:** Snowflake (ASHBY)
+  - **Experience:** Internship (Enrolled Students)
+- **[Software Engineer - Dynamic Tables](https://jobs.ashbyhq.com/snowflake/99dfc810-9487-4ac1-91a8-50acefd05bae/application)** — Snowflake
+  - **Location:** DE-Berlin-Trion Building | **Source:** Snowflake (ASHBY)
+  - **Experience:** 1–2 YOE
+- **[Platform Infrastructure Engineer](https://jobs.ashbyhq.com/snowflake/cbc2087c-f5fc-48b7-8d23-114836a42e3e/application)** — Snowflake
+  - **Location:** PL-Warsaw-Lixa C | **Source:** Snowflake (ASHBY)
+  - **Experience:** 1–2 YOE
+- **[Software Engineer - SnowCommand](https://jobs.ashbyhq.com/snowflake/49aa16eb-c429-4e80-9b80-bd5c6cd12721/application)** — Snowflake
+  - **Location:** PL-Warsaw-Lixa C | **Source:** Snowflake (ASHBY)
+  - **Experience:** 1–2 YOE
+- **[Software Engineer (AI-Native), Database Engineering](https://jobs.ashbyhq.com/snowflake/073c91f2-0758-4544-9297-3f48a81fb04d/application)** — Snowflake
+  - **Location:** US-CA-Menlo Park | **Source:** Snowflake (ASHBY)
+  - **Experience:** 1–2 YOE
+- **[Software Engineer Intern - Zurich (2026)](https://jobs.ashbyhq.com/snowflake/26a0ae52-97a6-4a46-9216-3c382570d89b/application)** — Snowflake
+  - **Location:** CH-Zurich-Observe | **Source:** Snowflake (ASHBY)
+  - **Experience:** Internship (Enrolled Students)
+- **[Software Engineer Intern - Berlin (2026)](https://jobs.ashbyhq.com/snowflake/41e65c6c-a01e-4f40-af14-ae75d3b95e27/application)** — Snowflake
+  - **Location:** DE-Berlin-Trion Building | **Source:** Snowflake (ASHBY)
+  - **Experience:** Internship (Enrolled Students)
+- **[Software Engineer - Database Engineering](https://jobs.ashbyhq.com/snowflake/db1375f0-ea5d-404a-b640-259f94dbc995/application)** — Snowflake
+  - **Location:** US-CA-Menlo Park, US-WA-Bellevue | **Source:** Snowflake (ASHBY)
   - **Experience:** 1–2 YOE
 - **[Machine Learning Engineer, Public Sector](https://job-boards.greenhouse.io/scaleai/jobs/4631848005#app)** — Scale AI
   - **Location:** Denver, CO; Honolulu, HI; Washington, DC | **Source:** Scale AI (GREENHOUSE)
@@ -774,7 +1974,187 @@
   - **Location:** Home Based - APAC; Home based - EMEA | **Source:** Canonical (GREENHOUSE)
   - **Experience:** 1–2 YOE
 
-## India-Eligible Roles (Remote & On-Site) (307)
+## India-Eligible Roles (Remote & On-Site) (368)
+- **[SDE Intern - Backend](https://job-boards.greenhouse.io/cloudsek/jobs/6222340004#app)** — CloudSEK (Bengaluru, Karnataka, India)
+  - **Arrangement:** hybrid | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/cloudsek/jobs/6222340004#app)
+- **[SDE - 3 - Frontend](https://job-boards.greenhouse.io/cloudsek/jobs/6139513004#app)** — CloudSEK (Bengaluru, Karnataka, India)
+  - **Arrangement:** hybrid | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/cloudsek/jobs/6139513004#app)
+- **[Software Development Engineer II](https://job-boards.greenhouse.io/sigmoid/jobs/4808098002#app)** — Sigmoid (Bengaluru, Karnataka, India)
+  - **Arrangement:** hybrid | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/sigmoid/jobs/4808098002#app)
+- **[Full Stack Software Development Engineer II](https://job-boards.greenhouse.io/sigmoid/jobs/8741978002#app)** — Sigmoid (Bengaluru, Karnataka, India)
+  - **Arrangement:** hybrid | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/sigmoid/jobs/8741978002#app)
+- **[Database Migration Engineer](https://job-boards.greenhouse.io/sigmoid/jobs/8829803002#app)** — Sigmoid (Bengaluru, Karnataka, India)
+  - **Arrangement:** hybrid | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/sigmoid/jobs/8829803002#app)
+- **[Senior Staff Machine Learning Engineer](https://www.netradyne.com/company/careers?gh_jid=4739224005#app)** — Netradyne (Bengaluru, Karnataka, India)
+  - **Arrangement:** hybrid | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://www.netradyne.com/company/careers?gh_jid=4739224005#app)
+- **[Senior Staff Engineer - SDE](https://www.netradyne.com/company/careers?gh_jid=4722170005#app)** — Netradyne (Bengaluru, Karnataka, India)
+  - **Arrangement:** hybrid | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://www.netradyne.com/company/careers?gh_jid=4722170005#app)
+- **[Senior Staff Engineer - Backend & Data Engineering](https://www.netradyne.com/company/careers?gh_jid=4743105005#app)** — Netradyne (Bengaluru, Karnataka, India)
+  - **Arrangement:** hybrid | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://www.netradyne.com/company/careers?gh_jid=4743105005#app)
+- **[Senior DevOps Engineer](https://www.netradyne.com/company/careers?gh_jid=4692391005#app)** — Netradyne (Bengaluru, Karnataka, India)
+  - **Arrangement:** hybrid | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://www.netradyne.com/company/careers?gh_jid=4692391005#app)
+- **[Senior Engineering Manager - Exa](https://job-boards.greenhouse.io/purestorage/jobs/8131766#app)** — Pure Storage (Bangalore, India)
+  - **Arrangement:** hybrid | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/purestorage/jobs/8131766#app)
+- **[SDET, Portworx](https://job-boards.greenhouse.io/purestorage/jobs/8130085#app)** — Pure Storage (Bangalore, India)
+  - **Arrangement:** hybrid | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/purestorage/jobs/8130085#app)
+- **[SDET, Portworx](https://job-boards.greenhouse.io/purestorage/jobs/8130062#app)** — Pure Storage (Bangalore, India)
+  - **Arrangement:** hybrid | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/purestorage/jobs/8130062#app)
+- **[Quality Engineering Manager - FlashArray](https://job-boards.greenhouse.io/purestorage/jobs/8194679#app)** — Pure Storage (Bangalore, India)
+  - **Arrangement:** hybrid | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/purestorage/jobs/8194679#app)
+- **[MTS - Performance Engineering](https://job-boards.greenhouse.io/purestorage/jobs/8242551#app)** — Pure Storage (Bangalore, India)
+  - **Arrangement:** hybrid | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/purestorage/jobs/8242551#app)
+- **[MTS - Performance Engineering](https://job-boards.greenhouse.io/purestorage/jobs/8169046#app)** — Pure Storage (Bangalore, India)
+  - **Arrangement:** hybrid | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/purestorage/jobs/8169046#app)
+- **[Member of Technical Staff- Quality Engineer](https://job-boards.greenhouse.io/purestorage/jobs/8190560#app)** — Pure Storage (Bangalore, India)
+  - **Arrangement:** hybrid | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/purestorage/jobs/8190560#app)
+- **[Member of Technical Staff - Platform Engineering](https://job-boards.greenhouse.io/purestorage/jobs/8276105#app)** — Pure Storage (Bangalore, India)
+  - **Arrangement:** hybrid | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/purestorage/jobs/8276105#app)
+- **[Member of Technical Staff - Lead Release Engineer (Production Engineering)](https://job-boards.greenhouse.io/purestorage/jobs/8184679#app)** — Pure Storage (Bangalore, India)
+  - **Arrangement:** hybrid | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/purestorage/jobs/8184679#app)
+- **[Member of Technical Staff, Kernel](https://job-boards.greenhouse.io/purestorage/jobs/8049018#app)** — Pure Storage (Bangalore, India)
+  - **Arrangement:** hybrid | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/purestorage/jobs/8049018#app)
+- **[Member of Technical Staff, Kernel](https://job-boards.greenhouse.io/purestorage/jobs/8210151#app)** — Pure Storage (Bangalore, India)
+  - **Arrangement:** hybrid | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/purestorage/jobs/8210151#app)
+- **[Member of Technical Staff, Kernel](https://job-boards.greenhouse.io/purestorage/jobs/8207176#app)** — Pure Storage (Bangalore, India)
+  - **Arrangement:** hybrid | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/purestorage/jobs/8207176#app)
+- **[Member of Technical Staff, Kernel](https://job-boards.greenhouse.io/purestorage/jobs/8207184#app)** — Pure Storage (Bangalore, India)
+  - **Arrangement:** hybrid | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/purestorage/jobs/8207184#app)
+- **[Member of Technical Staff, Kernel](https://job-boards.greenhouse.io/purestorage/jobs/8207255#app)** — Pure Storage (Bangalore, India)
+  - **Arrangement:** hybrid | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/purestorage/jobs/8207255#app)
+- **[Member of Technical Staff - Fullstack](https://job-boards.greenhouse.io/purestorage/jobs/8212843#app)** — Pure Storage (Bangalore, India)
+  - **Arrangement:** hybrid | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/purestorage/jobs/8212843#app)
+- **[Member of Technical Staff - DevOps](https://job-boards.greenhouse.io/purestorage/jobs/8210546#app)** — Pure Storage (Bangalore, India)
+  - **Arrangement:** hybrid | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/purestorage/jobs/8210546#app)
+- **[Member of Technical Staff, Backend Engineering (Go, Kubernetes) - Portworx Enterprise](https://job-boards.greenhouse.io/purestorage/jobs/8121891#app)** — Pure Storage (Bangalore, India)
+  - **Arrangement:** hybrid | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/purestorage/jobs/8121891#app)
+- **[Engineering Manager, Kernel](https://job-boards.greenhouse.io/purestorage/jobs/8207138#app)** — Pure Storage (Bangalore, India)
+  - **Arrangement:** hybrid | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/purestorage/jobs/8207138#app)
+- **[Engineering Manager, Flash Blade](https://job-boards.greenhouse.io/purestorage/jobs/8141031#app)** — Pure Storage (Bangalore, India)
+  - **Arrangement:** hybrid | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/purestorage/jobs/8141031#app)
+- **[Engineering Manager - Flash Array](https://job-boards.greenhouse.io/purestorage/jobs/8174566#app)** — Pure Storage (Bangalore, India)
+  - **Arrangement:** hybrid | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/purestorage/jobs/8174566#app)
+- **[Engineering Manager - Flash Array](https://job-boards.greenhouse.io/purestorage/jobs/8176535#app)** — Pure Storage (Bangalore, India)
+  - **Arrangement:** hybrid | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/purestorage/jobs/8176535#app)
+- **[Datapath Engineer, Portworx](https://job-boards.greenhouse.io/purestorage/jobs/8186404#app)** — Pure Storage (Bangalore, India)
+  - **Arrangement:** hybrid | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/purestorage/jobs/8186404#app)
+- **[Staff Software Development Engineer - Python Automation + Networking](https://job-boards.greenhouse.io/zscaler/jobs/5228175007#app)** — Zscaler (Bangalore, IND; Hyderabad, IND)
+  - **Arrangement:** hybrid | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/zscaler/jobs/5228175007#app)
+- **[Staff Software Development Engineer - Java/Go + Distributed Systems](https://job-boards.greenhouse.io/zscaler/jobs/5242480007#app)** — Zscaler (Bangalore, IND; Hyderabad, IND)
+  - **Arrangement:** hybrid | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/zscaler/jobs/5242480007#app)
+- **[Staff Software Development Engineer (Backend - Python/Go/Rust)](https://job-boards.greenhouse.io/zscaler/jobs/5184112007#app)** — Zscaler (Bangalore, IND)
+  - **Arrangement:** hybrid | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/zscaler/jobs/5184112007#app)
+- **[Staff Software Development Engineer](https://job-boards.greenhouse.io/zscaler/jobs/5209653007#app)** — Zscaler (Bangalore, IND)
+  - **Arrangement:** hybrid | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/zscaler/jobs/5209653007#app)
+- **[Staff Software Development Engineer](https://job-boards.greenhouse.io/zscaler/jobs/5228181007#app)** — Zscaler (Bangalore, IND)
+  - **Arrangement:** hybrid | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/zscaler/jobs/5228181007#app)
+- **[Staff Software Development Engineer](https://job-boards.greenhouse.io/zscaler/jobs/5209074007#app)** — Zscaler (Bangalore, IND)
+  - **Arrangement:** hybrid | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/zscaler/jobs/5209074007#app)
+- **[Staff Software Development Engineer](https://job-boards.greenhouse.io/zscaler/jobs/5224804007#app)** — Zscaler (Bangalore, IND)
+  - **Arrangement:** hybrid | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/zscaler/jobs/5224804007#app)
+- **[Staff Software Development Engineer](https://job-boards.greenhouse.io/zscaler/jobs/5055356007#app)** — Zscaler (Bangalore, IND)
+  - **Arrangement:** hybrid | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/zscaler/jobs/5055356007#app)
+- **[Staff Site Reliability Engineer (Linux/Network troubleshooting/Scripting)](https://job-boards.greenhouse.io/zscaler/jobs/5177389007#app)** — Zscaler (Bangalore, IND)
+  - **Arrangement:** hybrid | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/zscaler/jobs/5177389007#app)
+- **[Staff Information Systems Engineer](https://job-boards.greenhouse.io/zscaler/jobs/5212053007#app)** — Zscaler (Bangalore, IND)
+  - **Arrangement:** hybrid | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/zscaler/jobs/5212053007#app)
+- **[Sr. Staff Software Development Engineer - Java/Go + Distributed Systems](https://job-boards.greenhouse.io/zscaler/jobs/5177393007#app)** — Zscaler (Bangalore, IND; Hyderabad, IND)
+  - **Arrangement:** hybrid | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/zscaler/jobs/5177393007#app)
+- **[Sr. Staff Software Development Engineer - Golang + Control Plane](https://job-boards.greenhouse.io/zscaler/jobs/5100839007#app)** — Zscaler (Bangalore, IND)
+  - **Arrangement:** hybrid | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/zscaler/jobs/5100839007#app)
+- **[Sr. Staff Software Development Engineer (Backend Dev - C/C++)](https://job-boards.greenhouse.io/zscaler/jobs/5215314007#app)** — Zscaler (Bangalore, IND)
+  - **Arrangement:** hybrid | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/zscaler/jobs/5215314007#app)
+- **[Sr. Staff Software Development Engineer](https://job-boards.greenhouse.io/zscaler/jobs/5253927007#app)** — Zscaler (Bangalore, IND)
+  - **Arrangement:** hybrid | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/zscaler/jobs/5253927007#app)
+- **[Sr. Staff Software Development Engineer](https://job-boards.greenhouse.io/zscaler/jobs/5253929007#app)** — Zscaler (Bangalore, IND)
+  - **Arrangement:** hybrid | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/zscaler/jobs/5253929007#app)
+- **[Sr. Software Development Engineer](https://job-boards.greenhouse.io/zscaler/jobs/5184114007#app)** — Zscaler (Hyderabad, IND)
+  - **Arrangement:** hybrid | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/zscaler/jobs/5184114007#app)
+- **[Sr. Software Development Engineer](https://job-boards.greenhouse.io/zscaler/jobs/5233062007#app)** — Zscaler (Bangalore, IND)
+  - **Arrangement:** hybrid | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/zscaler/jobs/5233062007#app)
+- **[Software Development Engineer - Java + Distributed Systems](https://job-boards.greenhouse.io/zscaler/jobs/5261571007#app)** — Zscaler (Hyderabad, IND)
+  - **Arrangement:** hybrid | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/zscaler/jobs/5261571007#app)
+- **[Senior Staff Software Development Engineer - Rust + Windows/ Networking + (C/C++)](https://job-boards.greenhouse.io/zscaler/jobs/5210725007#app)** — Zscaler (Bangalore, IND)
+  - **Arrangement:** hybrid | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/zscaler/jobs/5210725007#app)
+- **[Senior Staff Site Reliability Engineer- Golang](https://job-boards.greenhouse.io/zscaler/jobs/5174334007#app)** — Zscaler (Bangalore, IND)
+  - **Arrangement:** hybrid | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/zscaler/jobs/5174334007#app)
+- **[Senior Manager, Software Development Engineering (Backend - Java)](https://job-boards.greenhouse.io/zscaler/jobs/5189381007#app)** — Zscaler (Bangalore, IND)
+  - **Arrangement:** hybrid | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/zscaler/jobs/5189381007#app)
+- **[Principal Software Development Engineer - Rust](https://job-boards.greenhouse.io/zscaler/jobs/5043560007#app)** — Zscaler (Bangalore, IND)
+  - **Arrangement:** hybrid | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/zscaler/jobs/5043560007#app)
+- **[Principal Software Development Engineer - Golang/Python + Networking](https://job-boards.greenhouse.io/zscaler/jobs/5208411007#app)** — Zscaler (Bangalore, IND)
+  - **Arrangement:** hybrid | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/zscaler/jobs/5208411007#app)
+- **[Principal Software Development Engineer - Agentic Systems](https://job-boards.greenhouse.io/zscaler/jobs/5233066007#app)** — Zscaler (Bangalore, IND)
+  - **Arrangement:** hybrid | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/zscaler/jobs/5233066007#app)
+- **[Engineering Manager - Control Plane + Distributed Systems](https://job-boards.greenhouse.io/zscaler/jobs/5242477007#app)** — Zscaler (Hyderabad, IND)
+  - **Arrangement:** hybrid | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/zscaler/jobs/5242477007#app)
+- **[Director, Site Reliability Engineering (Production Engineering)](https://job-boards.greenhouse.io/zscaler/jobs/5237915007#app)** — Zscaler (Bangalore, IND)
+  - **Arrangement:** hybrid | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/zscaler/jobs/5237915007#app)
+- **[Staff Software Engineer, Frontier Security Team](https://jobs.ashbyhq.com/snowflake/3e9ea665-ca48-4c87-9d1b-27ea8e2f7daf/application)** — Snowflake (Remote, India)
+  - **Arrangement:** remote | **Remote Scope:** india_only
+  - **Direct Apply:** [Official Posting](https://jobs.ashbyhq.com/snowflake/3e9ea665-ca48-4c87-9d1b-27ea8e2f7daf/application)
+- **[Solution Engineer - GCC (FSI)](https://jobs.ashbyhq.com/snowflake/dd74b9e7-ebed-4d23-94d0-1fbb4d90b180/application)** — Snowflake (IN-Bangalore-MSO)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.ashbyhq.com/snowflake/dd74b9e7-ebed-4d23-94d0-1fbb4d90b180/application)
+- **[Senior Solution Engineer](https://jobs.ashbyhq.com/snowflake/a04d9a72-3a76-4446-9241-afc721db39c3/application)** — Snowflake (Remote, India)
+  - **Arrangement:** remote | **Remote Scope:** india_only
+  - **Direct Apply:** [Official Posting](https://jobs.ashbyhq.com/snowflake/a04d9a72-3a76-4446-9241-afc721db39c3/application)
 - **[SDE II - AI](https://job-boards.greenhouse.io/inmobi/jobs/8073988#app)** — InMobi (Bangalore)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/inmobi/jobs/8073988#app)
@@ -823,6 +2203,12 @@
 - **[Senior Staff Engineer, Product Security](https://www.druva.com/why-druva/explore/careers/jobs/8814777002/?gh_jid=8814777002#app)** — Druva (Pune, Maharashtra, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.druva.com/why-druva/explore/careers/jobs/8814777002/?gh_jid=8814777002#app)
+- **[Software Development Engineer III DevOps](https://jobs.lever.co/meesho/60e0d986-abe8-42ee-b172-0d9aecb307b7/apply)** — Meesho (Bangalore, Karnataka)
+  - **Arrangement:** hybrid | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.lever.co/meesho/60e0d986-abe8-42ee-b172-0d9aecb307b7/apply)
+- **[Engineering Manager- Platform](https://jobs.lever.co/meesho/c428c9f1-d06c-47a3-aa61-7bd445401816/apply)** — Meesho (Bangalore, Karnataka)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.lever.co/meesho/c428c9f1-d06c-47a3-aa61-7bd445401816/apply)
 - **[Senior Software Engineer, Backend & Infrastructure](https://job-boards.greenhouse.io/coursera/jobs/6126490004#app)** — Coursera (India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/coursera/jobs/6126490004#app)
@@ -1486,9 +2872,6 @@
 - **[Intermediate Backend Engineer, India](https://job-boards.greenhouse.io/gitlab/jobs/8775507002#app)** — GitLab (Bangalore, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/gitlab/jobs/8775507002#app)
-- **[Intermediate Backend Engineer - Code Security](https://job-boards.greenhouse.io/gitlab/jobs/8894531002#app)** — GitLab (Bangalore, India)
-  - **Arrangement:** hybrid | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/gitlab/jobs/8894531002#app)
 - **[Engineering Manager, SSCS: Supply Chain](https://job-boards.greenhouse.io/gitlab/jobs/8478405002#app)** — GitLab (Bangalore, India; Remote, Australia; Remote, Canada; Remote, Israel; Remote, United States (Remote India))
   - **Arrangement:** remote | **Remote Scope:** india_only
   - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/gitlab/jobs/8478405002#app)
@@ -1697,35 +3080,28 @@
   - **Arrangement:** remote | **Remote Scope:** open_worldwide
   - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/3433732#app)
 
-## Roles with Unspecified Experience Criteria (629)
+## Roles with Unspecified Experience Criteria (672)
 *Note: JobRadar strictly separates roles whose postings do not state minimum or maximum years of experience.*
-- **[Software Engineer, Public Sector](https://job-boards.greenhouse.io/scaleai/jobs/4302243005#app)** — Scale AI (San Francisco, CA; St. Louis, MO; New York, NY; Washington, DC) [Experience not specified]
-- **[Software Engineer, Frontier AI Infrastructure](https://job-boards.greenhouse.io/scaleai/jobs/4363623005#app)** — Scale AI (San Francisco, CA; St. Louis, MO; New York, NY; Washington, DC) [Experience not specified]
-- **[Software Engineer, ARC Team](https://job-boards.greenhouse.io/scaleai/jobs/4673771005#app)** — Scale AI (San Francisco, CA; St. Louis, MO; New York, NY; Washington, DC) [Experience not specified]
-- **[Security Engineer, Product Security](https://job-boards.greenhouse.io/scaleai/jobs/4643029005#app)** — Scale AI (New York, NY; San Francisco, CA; Seattle, WA; Washington, DC) [Experience not specified]
-- **[Product Security Engineer, Public Sector](https://job-boards.greenhouse.io/scaleai/jobs/4651559005#app)** — Scale AI (New York, NY; St. Louis, MO; Washington, DC) [Experience not specified]
-- **[Infrastructure Security Engineer, Public Sector](https://job-boards.greenhouse.io/scaleai/jobs/4718258005#app)** — Scale AI (New York, NY; St. Louis, MO; Washington, DC) [Experience not specified]
-- **[Field Engineer, Public Sector](https://job-boards.greenhouse.io/scaleai/jobs/4717648005#app)** — Scale AI (Austin, TX; Colorado Springs, CO; Omaha, NE; St. Louis, MO; Washington, DC) [Experience not specified]
-- **[Field Engineer, Data Engine](https://job-boards.greenhouse.io/scaleai/jobs/4518690005#app)** — Scale AI (Colorado Springs, CO; Omaha, NE; St. Louis, MO; Washington, DC) [Experience not specified]
-- **[DevOps Engineer, Infrastructure & Security](https://job-boards.greenhouse.io/scaleai/jobs/4674863005#app)** — Scale AI (Washington, DC) [Experience not specified]
-- **[Software Engineer II, Backend (Decisions Orchestration)](https://job-boards.greenhouse.io/affirm/jobs/8003018003#app)** — Affirm (Remote Canada) [Experience not specified]
-- *...and 619 more unspecified experience roles.*
+- **[Software Engineer, Product Experience (Energy Storage)](https://job-boards.greenhouse.io/verse/jobs/5383957008#app)** — VerSe Innovation (Dailyhunt) (San Francisco, CA) [Experience not specified]
+- **[Software Engineer, Distributed Systems](https://job-boards.greenhouse.io/verse/jobs/5383955008#app)** — VerSe Innovation (Dailyhunt) (San Francisco, CA) [Experience not specified]
+- **[SDE - 3 - Frontend](https://job-boards.greenhouse.io/cloudsek/jobs/6139513004#app)** — CloudSEK (Bengaluru, Karnataka, India) [Experience not specified]
+- **[Database Migration Engineer](https://job-boards.greenhouse.io/sigmoid/jobs/8829803002#app)** — Sigmoid (Bengaluru, Karnataka, India) [Experience not specified]
+- **[System Software Engineer, Cloud (C++/Python)](https://job-boards.greenhouse.io/purestorage/jobs/8096230#app)** — Pure Storage (Prague, Czech Republic) [Experience not specified]
+- **[Sr. Java SW Engineer, Data Management team](https://job-boards.greenhouse.io/purestorage/jobs/8170808#app)** — Pure Storage (Prague, Czech Republic) [Experience not specified]
+- **[Software Engineer, Janus team, DDX](https://job-boards.greenhouse.io/purestorage/jobs/8161535#app)** — Pure Storage (Prague, Czech Republic) [Experience not specified]
+- **[Software Engineer Grad 2027](https://job-boards.greenhouse.io/purestorage/jobs/8249851#app)** — Pure Storage (Santa Clara, California) [Experience not specified]
+- **[Software Engineer, Containers](https://job-boards.greenhouse.io/purestorage/jobs/8207603#app)** — Pure Storage (Prague, Czech Republic) [Experience not specified]
+- **[Software Engineer, Backend (Java)](https://job-boards.greenhouse.io/purestorage/jobs/8096074#app)** — Pure Storage (Prague, Czech Republic) [Experience not specified]
+- *...and 662 more unspecified experience roles.*
 
-## Materially Changed Job Listings (12)
-- **[Software Engineer, Content Platform](https://job-boards.greenhouse.io/reddit/jobs/8139781#app)** — Reddit: Experience reclassified from Experience not specified to 1–2 YOE; 2026 Grad eligibility changed to Eligible
-- **[Software Engineer, Content Platform](https://job-boards.greenhouse.io/reddit/jobs/8139781#app)** — Reddit: Experience reclassified from Experience not specified to 1–2 YOE; 2026 Grad eligibility changed to Eligible
-- **[Technical Solutions Engineer](https://stripe.com/jobs/search?gh_jid=7377101#app)** — Stripe: Experience reclassified from Experience not specified to 4+ YOE (Senior / Mid)
-- **[Technical Solutions Engineer](https://stripe.com/jobs/search?gh_jid=7377101#app)** — Stripe: Experience reclassified from Experience not specified to 4+ YOE (Senior / Mid)
-- **[Product Manager, Mobile Apps](https://jobs.ashbyhq.com/perplexity/3c9c051f-e6ca-4a70-9abf-1f640e154ee1/application)** — Perplexity AI: Experience reclassified from Experience not specified to 4+ YOE (Senior / Mid)
-- **[Product Manager, Mobile Apps](https://jobs.ashbyhq.com/perplexity/3c9c051f-e6ca-4a70-9abf-1f640e154ee1/application)** — Perplexity AI: Experience reclassified from Experience not specified to 4+ YOE (Senior / Mid)
-- **[Software Engineer, Research Tools](https://job-boards.greenhouse.io/anthropic/jobs/4981828008#app)** — Anthropic: Experience reclassified from Experience not specified to 5+ YOE (Senior / Mid)
-- **[Software Engineer, Research Tools](https://job-boards.greenhouse.io/anthropic/jobs/4981828008#app)** — Anthropic: Experience reclassified from Experience not specified to 5+ YOE (Senior / Mid)
-- **[Software Engineer, Observability & Profiling](https://job-boards.greenhouse.io/anthropic/jobs/5412272008#app)** — Anthropic: Experience reclassified from Experience not specified to 10+ YOE (Senior / Mid)
+## Materially Changed Job Listings (5)
+- **[Security Engineer, Corporate Security](https://jobs.ashbyhq.com/notion/866dc41d-3a50-4957-9a14-df27eae847e8/application)** — Notion: Location changed from "Remote (Dublin Ireland)" to "Remote (Dublin, Ireland)"
+- **[Engineering Manager- Platform](https://jobs.lever.co/meesho/c428c9f1-d06c-47a3-aa61-7bd445401816/apply)** — Meesho: Experience reclassified from Experience not specified to Senior / Experienced
 - **[Partner Applied AI Engineer - LATAM](https://jobs.ashbyhq.com/openai/e808f3eb-f1bc-42ed-bf0c-12e339cabc92/application)** — OpenAI: Experience reclassified from Experience not specified to 8+ YOE (Senior / Mid)
 - **[Forward Deployed Engineer - London](https://jobs.ashbyhq.com/openai/cf83e70e-6949-480f-ad97-df0f22cd0283/application)** — OpenAI: Experience reclassified from Experience not specified to 5+ YOE (Senior / Mid)
 - **[Software Engineer, OpenAI Presence](https://jobs.ashbyhq.com/openai/b94099f6-8418-48b0-82b5-5953a27d636f/application)** — OpenAI: Experience reclassified from Experience not specified to 9+ YOE (Senior / Mid)
 
-## Confirmed Closed Listings (2670)
+## Confirmed Closed Listings (2671)
 - **Senior Identity Security Engineer** (Palantir) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Identity Security Engineer** (Palantir) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Identity Security Engineer** (Palantir) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
@@ -4336,6 +5712,7 @@
 - **Intermediate Support Engineer (SHIFT)** (GitLab) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Intermediate Security Engineer, Security Incident Response Team (SIRT)** (GitLab) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Intermediate Security Analyst, Vulnerability Operations  (North America)** (GitLab) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Intermediate Backend Engineer - Code Security** (GitLab) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Forward Deployed Engineer - EMEA** (GitLab) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Director of Recruiting, Engineering & IT, Bangalore India** (GitLab) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Director, Analytics Engineering** (GitLab) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
@@ -4396,7 +5773,3 @@
 - **Cloud Alliances Business Development Lead** (Canonical) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Graduate Software Engineer, Open Source and Linux, Canonical Ubuntu** (Canonical) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Intermediate Backend Engineer, India** (GitLab) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-
-## Source Failures and Warnings (2)
-- **Thoughtworks (GREENHOUSE)** (`src-gh-thoughtworks`): Failed to fetch Greenhouse board "thoughtworks": The operation was aborted due to timeout
-- **Grafana Labs (GREENHOUSE)** (`src-gh-grafanalabs`): Failed to fetch Greenhouse board "grafanalabs": The operation was aborted due to timeout
