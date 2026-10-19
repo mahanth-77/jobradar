@@ -97,7 +97,7 @@ export class LocalJobRepository implements IJobRepository {
     // In production, live jobs arrive from latest-jobs.json feed or real API sync.
     // In test environment, seed test fixture jobs for test assertions.
     if (!localStorage.getItem(STORAGE_KEYS.JOBS)) {
-      const defaultJobs = isTestEnv ? DEMO_JOBS : []
+      const defaultJobs = this.inMemoryJobs || (isTestEnv ? DEMO_JOBS : [])
       try {
         localStorage.setItem(STORAGE_KEYS.JOBS, JSON.stringify(defaultJobs))
       } catch {
