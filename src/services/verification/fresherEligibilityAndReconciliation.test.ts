@@ -395,4 +395,134 @@ describe('JobRadar — Production Integrity and Fresher Job Discovery', () => {
       }
     })
   })
+
+  describe('8. Fresher Job Discovery Expansion & 5 Distinct Honest Categories', () => {
+    it('accurately classifies the expanded set of entry-level and fresher titles into 5 honest categories', () => {
+      // 1. Confirmed fresher / new graduate
+      const newGradTitles = [
+        'Graduate Software Engineer',
+        'University Graduate Software Engineer',
+        'New Grad Software Engineer',
+        'Graduate Engineer Trainee',
+        'Software Engineer, Campus Hire',
+      ]
+      for (const title of newGradTitles) {
+        const evalRes = evaluateCandidateEligibility(title, 'Exciting opportunity for recent graduates.')
+        expect(evalRes.fresherCategory, `Expected "${title}" to be confirmed_fresher_new_grad`).toBe('confirmed_fresher_new_grad')
+        expect(evalRes.acceptsFreshers).toBe(true)
+      }
+
+      // 2. Confirmed 0–2 years' experience
+      const juniorTitles = [
+        'Software Engineer I',
+        'Software Engineer 1',
+        'Software Development Engineer I',
+        'SDE 1',
+        'SDE-1',
+        'Junior Software Engineer',
+        'Associate Software Engineer',
+        'Software Engineer, Early Career',
+        'Early Career Software Engineer',
+      ]
+      for (const title of juniorTitles) {
+        const evalRes = evaluateCandidateEligibility(title, 'Join our backend infrastructure team as an entry-level engineer.')
+        expect(evalRes.fresherCategory, `Expected "${title}" to be confirmed_0_to_2_yoe`).toBe('confirmed_0_to_2_yoe')
+        expect(evalRes.acceptsFreshers).toBe(true)
+      }
+
+      // 3. Eligible software engineering internships
+      const internTitles = [
+        'Software Engineering Intern',
+        'Backend Developer Intern',
+        'Platform Engineering Co-op',
+        'Java Developer Intern',
+        'Summer 2026 Software Intern',
+      ]
+      for (const title of internTitles) {
+        const evalRes = evaluateCandidateEligibility(title, 'Internship program for university students.')
+        expect(evalRes.fresherCategory, `Expected "${title}" to be eligible_internship`).toBe('eligible_internship')
+        expect(evalRes.acceptsFreshers).toBe(true)
+      }
+
+      // 4. Experience not specified — needs review
+      const ambiguousRoles = [
+        { title: 'Software Engineer', desc: 'Build scalable distributed systems with Java and Go.' },
+        { title: 'Backend Developer', desc: 'Design microservices and database schemas.' },
+        { title: 'Fullstack Engineer', desc: 'Work across frontend React and backend Node. 1 to 5 years experience preferred.' },
+      ]
+      for (const role of ambiguousRoles) {
+        const evalRes = evaluateCandidateEligibility(role.title, role.desc)
+        expect(evalRes.fresherCategory, `Expected "${role.title}" to be experience_not_specified`).toBe('experience_not_specified')
+      }
+
+      // 5. Not fresher-eligible
+      const seniorRoles = [
+        { title: 'Senior Software Engineer', desc: 'Minimum 5 years of backend engineering experience.' },
+        { title: 'Staff Software Engineer', desc: 'Lead architecture for our cloud platform.' },
+        { title: 'Principal Software Engineer', desc: 'Drive long-term technical vision.' },
+        { title: 'Software Engineer', desc: 'Minimum 4 years of experience building scalable systems.' },
+        { title: 'Software Engineer I', desc: 'Requires minimum 3+ years of professional experience.' }, // Contradiction test
+      ]
+      for (const role of seniorRoles) {
+        const evalRes = evaluateCandidateEligibility(role.title, role.desc)
+        expect(evalRes.fresherCategory, `Expected "${role.title}" to be not_fresher_eligible`).toBe('not_fresher_eligible')
+        expect(evalRes.acceptsFreshers).toBe(false)
+      }
+    })
+
+    it('enforces non-overlapping, mutually exclusive 5-category accounting', () => {
+      const sampleTitles = [
+        { title: 'Graduate Software Engineer', desc: 'New grad program' },
+        { title: 'Software Engineer I', desc: 'Entry-level position' },
+        { title: 'Software Engineering Intern', desc: 'Summer co-op' },
+        { title: 'Software Engineer', desc: 'Engineering team' },
+        { title: 'Senior Software Engineer', desc: '5+ years experience' },
+      ]
+
+      const categoriesAssigned = sampleTitles.map(t => evaluateCandidateEligibility(t.title, t.desc).fresherCategory)
+      const uniqueAssigned = new Set(categoriesAssigned)
+
+      expect(uniqueAssigned.size).toBe(5)
+      expect(uniqueAssigned.has('confirmed_fresher_new_grad')).toBe(true)
+      expect(uniqueAssigned.has('confirmed_0_to_2_yoe')).toBe(true)
+      expect(uniqueAssigned.has('eligible_internship')).toBe(true)
+      expect(uniqueAssigned.has('experience_not_specified')).toBe(true)
+      expect(uniqueAssigned.has('not_fresher_eligible')).toBe(true)
+    })
+
+    it('accurately parses India eligibility across primary and secondary tech hubs and country codes', () => {
+      const locations = [
+        'Bangalore, India',
+        'Bengaluru, Karnataka',
+        'Hyderabad, Telangana',
+        'Pune, Maharashtra',
+        'Gurugram, Haryana',
+        'Noida, Uttar Pradesh',
+        'Chennai, Tamil Nadu',
+        'Mumbai, Maharashtra',
+        'Mohali, IND',
+        'Chandigarh, India',
+        'Ahmedabad, India',
+        'Kochi, Kerala',
+        'Coimbatore, Tamil Nadu',
+        'Trivandrum, Kerala',
+        'Bangalore, IND',
+      ]
+
+      for (const loc of locations) {
+        const greenhouseLoc = determineWorkArrangementAndEligibility(loc)
+        expect(greenhouseLoc.allowedCountries, `Expected "${loc}" to include India in allowedCountries`).toContain('India')
+      }
+    })
+
+    it('accurately distinguishes Worldwide Remote open to India from regional restrictions', () => {
+      const globalLoc = determineWorkArrangementAndEligibility('Remote - Worldwide')
+      expect(globalLoc.remoteEligibility).toBe('open_worldwide')
+      expect(globalLoc.allowedCountries).toContain('India')
+
+      const usOnlyLoc = determineWorkArrangementAndEligibility('Remote - US Only')
+      expect(usOnlyLoc.remoteEligibility).toBe('restricted_regions')
+      expect(usOnlyLoc.allowedCountries).not.toContain('India')
+    })
+  })
 })

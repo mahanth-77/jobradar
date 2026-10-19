@@ -10,10 +10,12 @@ import type {
   JobListing,
   JobCategory,
   ExperienceLevel,
+  FresherCategory,
   RemoteEligibility,
   VerificationStatus,
   EmploymentType,
 } from '../../types/job'
+import { classifyJobFresherCategory } from '../../services/verification/eligibilityClassifier'
 import { JobCard } from './JobCard'
 import { JobDetailDrawer } from './JobDetailDrawer'
 
@@ -50,6 +52,14 @@ const REMOTE_OPTIONS: { id: RemoteEligibility; label: string }[] = [
   { id: 'not_remote', label: 'On-Site / Hybrid' },
 ]
 
+const FRESHER_CATEGORY_OPTIONS: { id: FresherCategory; label: string }[] = [
+  { id: 'confirmed_fresher_new_grad', label: '🎓 Confirmed Fresher / New Grad' },
+  { id: 'confirmed_0_to_2_yoe', label: '⚡ 0–2 YOE Roles' },
+  { id: 'eligible_internship', label: '💼 Eligible Internships' },
+  { id: 'experience_not_specified', label: '❓ Unspecified (Needs Review)' },
+  { id: 'not_fresher_eligible', label: '🚫 Not Fresher-Eligible' },
+]
+
 export const DiscoverView: React.FC<DiscoverViewProps> = ({
   jobs,
   savedJobIds,
@@ -59,16 +69,63 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
   const [searchQuery, setSearchQuery] = useState('')
   const [selectedCategories, setSelectedCategories] = useState<JobCategory[]>([])
   const [selectedExperience, setSelectedExperience] = useState<ExperienceLevel[]>([])
+  const [selectedFresherCategories, setSelectedFresherCategories] = useState<FresherCategory[]>([])
   const [selectedRemote, setSelectedRemote] = useState<RemoteEligibility[]>([])
   const [selectedStatuses, setSelectedStatuses] = useState<VerificationStatus[]>([])
   const [selectedType, setSelectedType] = useState<EmploymentType | 'all'>('all')
   const [onlyIndiaEligible, setOnlyIndiaEligible] = useState(false)
+  const [onlyWorldwideRemote, setOnlyWorldwideRemote] = useState(false)
   const [only2026OrFresher, setOnly2026OrFresher] = useState(false)
   const [onlyExactJobPages, setOnlyExactJobPages] = useState(false)
   const [provenanceFilter, setProvenanceFilter] = useState<'all' | 'live' | 'sample'>('all')
   const [sortBy, setSortBy] = useState<'newest' | 'employer'>('newest')
   const [currentPage, setCurrentPage] = useState(1)
   const PAGE_SIZE = 40
+
+  const metrics = useMemo(() => {
+    const activeSWE = jobs.filter(j => j.verificationStatus !== 'Closed')
+    let confirmedFresher = 0
+    let confirmed0to2 = 0
+    let eligibleInternships = 0
+    let unspecifiedExp = 0
+    let notFresher = 0
+    let indiaExplicit = 0
+    let worldwideRemoteIndia = 0
+
+    for (const job of activeSWE) {
+      const cat = job.fresherCategory || classifyJobFresherCategory(job)
+      if (cat === 'confirmed_fresher_new_grad') confirmedFresher++
+      else if (cat === 'confirmed_0_to_2_yoe') confirmed0to2++
+      else if (cat === 'eligible_internship') eligibleInternships++
+      else if (cat === 'experience_not_specified') unspecifiedExp++
+      else if (cat === 'not_fresher_eligible') notFresher++
+
+      const locLower = (job.location || '').toLowerCase()
+      const isIndiaLoc =
+        job.allowedCountries.includes('India') ||
+        job.remoteEligibility === 'india_only' ||
+        /\b(?:india|bangalore|bengaluru|hyderabad|pune|gurgaon|gurugram|noida|chennai|mumbai|delhi|mohali|chandigarh|ahmedabad|kochi|kolkata)\b/i.test(locLower)
+
+      if (isIndiaLoc) {
+        indiaExplicit++
+      }
+
+      if (job.remoteEligibility === 'open_worldwide') {
+        worldwideRemoteIndia++
+      }
+    }
+
+    return {
+      totalActiveSWE: activeSWE.length,
+      confirmedFresher,
+      confirmed0to2,
+      eligibleInternships,
+      unspecifiedExp,
+      notFresher,
+      indiaExplicit,
+      worldwideRemoteIndia,
+    }
+  }, [jobs])
 
   const [activeJobForDrawer, setActiveJobForDrawer] = useState<JobListing | null>(null)
 
@@ -90,6 +147,13 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
     setCurrentPage(1)
   }
 
+  const toggleFresherCategory = (cat: FresherCategory) => {
+    setSelectedFresherCategories(prev =>
+      prev.includes(cat) ? prev.filter(c => c !== cat) : [...prev, cat]
+    )
+    setCurrentPage(1)
+  }
+
   const toggleRemote = (rem: RemoteEligibility) => {
     setSelectedRemote(prev =>
       prev.includes(rem) ? prev.filter(r => r !== rem) : [...prev, rem]
@@ -101,10 +165,12 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
     setSearchQuery('')
     setSelectedCategories([])
     setSelectedExperience([])
+    setSelectedFresherCategories([])
     setSelectedRemote([])
     setSelectedStatuses([])
     setSelectedType('all')
     setOnlyIndiaEligible(false)
+    setOnlyWorldwideRemote(false)
     setOnly2026OrFresher(false)
     setOnlyExactJobPages(false)
     setProvenanceFilter('all')
@@ -115,10 +181,12 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
     searchQuery.trim() !== '' ||
     selectedCategories.length > 0 ||
     selectedExperience.length > 0 ||
+    selectedFresherCategories.length > 0 ||
     selectedRemote.length > 0 ||
     selectedStatuses.length > 0 ||
     selectedType !== 'all' ||
     onlyIndiaEligible ||
+    onlyWorldwideRemote ||
     only2026OrFresher ||
     onlyExactJobPages ||
     provenanceFilter !== 'all'
@@ -148,6 +216,14 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
         return false
       }
 
+      // Fresher category filter
+      if (selectedFresherCategories.length > 0) {
+        const cat = job.fresherCategory || classifyJobFresherCategory(job)
+        if (!selectedFresherCategories.includes(cat)) {
+          return false
+        }
+      }
+
       // Remote eligibility filter
       if (selectedRemote.length > 0 && !selectedRemote.includes(job.remoteEligibility)) {
         return false
@@ -165,11 +241,18 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
 
       // India eligible shortcut
       if (onlyIndiaEligible) {
+        const locLower = (job.location || '').toLowerCase()
         const canApplyFromIndia =
           job.allowedCountries.includes('India') ||
           job.remoteEligibility === 'open_worldwide' ||
-          job.remoteEligibility === 'india_only'
+          job.remoteEligibility === 'india_only' ||
+          /\b(?:india|bangalore|bengaluru|hyderabad|pune|gurgaon|gurugram|noida|chennai|mumbai|delhi|mohali|chandigarh|ahmedabad|kochi|kolkata)\b/i.test(locLower)
         if (!canApplyFromIndia) return false
+      }
+
+      // Worldwide remote confirmed open to India
+      if (onlyWorldwideRemote && job.remoteEligibility !== 'open_worldwide') {
+        return false
       }
 
       // 2026 or Fresher shortcut
@@ -182,6 +265,9 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
           job.experienceLevel === 'fresher_0_yoe' ||
           job.experienceLevel === '0_to_1_yoe' ||
           job.experienceLevel === '1_to_2_yoe' ||
+          job.fresherCategory === 'confirmed_fresher_new_grad' ||
+          job.fresherCategory === 'confirmed_0_to_2_yoe' ||
+          job.fresherCategory === 'eligible_internship' ||
           job.eligibility.accepts2026Grads ||
           job.eligibility.acceptsFreshers
         if (!isEntry) return false
@@ -212,10 +298,12 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
     searchQuery,
     selectedCategories,
     selectedExperience,
+    selectedFresherCategories,
     selectedRemote,
     selectedStatuses,
     selectedType,
     onlyIndiaEligible,
+    onlyWorldwideRemote,
     only2026OrFresher,
     onlyExactJobPages,
     provenanceFilter,
@@ -241,6 +329,161 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
         <span className="font-mono" style={{ fontSize: '11px', opacity: 0.8 }}>
           {filteredJobs.length} of {jobs.length} roles shown
         </span>
+      </div>
+
+      {/* 7 Core Pipeline & Eligibility Metrics Bar */}
+      <div
+        className="discovery-metrics-bar"
+        style={{
+          display: 'grid',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(130px, 1fr))',
+          gap: '8px',
+          marginBottom: '16px',
+        }}
+      >
+        {/* 1. All Active SWE */}
+        <button
+          type="button"
+          className={`stat-card ${selectedFresherCategories.length === 0 && !onlyIndiaEligible && !onlyWorldwideRemote ? 'stat-card-active' : ''}`}
+          onClick={() => {
+            setSelectedFresherCategories([])
+            setOnlyIndiaEligible(false)
+            setOnlyWorldwideRemote(false)
+            setCurrentPage(1)
+          }}
+          style={{
+            cursor: 'pointer',
+            padding: '10px 12px',
+            background: 'var(--bg-card)',
+            border: selectedFresherCategories.length === 0 && !onlyIndiaEligible && !onlyWorldwideRemote ? '1px solid var(--accent-cyan)' : '1px solid var(--border-subtle)',
+            borderRadius: '8px',
+            textAlign: 'left',
+          }}
+        >
+          <div style={{ fontSize: '10.5px', color: 'var(--text-muted)', textTransform: 'uppercase', fontWeight: 600 }}>All Active SWE</div>
+          <div style={{ fontSize: '18px', fontWeight: 700, color: 'var(--text-primary)', marginTop: '2px' }}>{metrics.totalActiveSWE}</div>
+          <div style={{ fontSize: '10px', color: 'var(--text-muted)' }}>Verified open roles</div>
+        </button>
+
+        {/* 2. Confirmed Fresher / New Grad */}
+        <button
+          type="button"
+          className={`stat-card ${selectedFresherCategories.includes('confirmed_fresher_new_grad') ? 'stat-card-active' : ''}`}
+          onClick={() => toggleFresherCategory('confirmed_fresher_new_grad')}
+          style={{
+            cursor: 'pointer',
+            padding: '10px 12px',
+            background: selectedFresherCategories.includes('confirmed_fresher_new_grad') ? 'rgba(56, 189, 248, 0.12)' : 'var(--bg-card)',
+            border: selectedFresherCategories.includes('confirmed_fresher_new_grad') ? '1px solid var(--accent-cyan)' : '1px solid var(--border-subtle)',
+            borderRadius: '8px',
+            textAlign: 'left',
+          }}
+        >
+          <div style={{ fontSize: '10.5px', color: 'var(--accent-cyan)', textTransform: 'uppercase', fontWeight: 600 }}>Confirmed Fresher</div>
+          <div style={{ fontSize: '18px', fontWeight: 700, color: 'var(--accent-cyan)', marginTop: '2px' }}>{metrics.confirmedFresher}</div>
+          <div style={{ fontSize: '10px', color: 'var(--text-muted)' }}>2026 Batch / GET / 0 YOE</div>
+        </button>
+
+        {/* 3. 0-2 YOE Roles */}
+        <button
+          type="button"
+          className={`stat-card ${selectedFresherCategories.includes('confirmed_0_to_2_yoe') ? 'stat-card-active' : ''}`}
+          onClick={() => toggleFresherCategory('confirmed_0_to_2_yoe')}
+          style={{
+            cursor: 'pointer',
+            padding: '10px 12px',
+            background: selectedFresherCategories.includes('confirmed_0_to_2_yoe') ? 'rgba(16, 185, 129, 0.12)' : 'var(--bg-card)',
+            border: selectedFresherCategories.includes('confirmed_0_to_2_yoe') ? '1px solid var(--accent-emerald)' : '1px solid var(--border-subtle)',
+            borderRadius: '8px',
+            textAlign: 'left',
+          }}
+        >
+          <div style={{ fontSize: '10.5px', color: 'var(--accent-emerald)', textTransform: 'uppercase', fontWeight: 600 }}>0–2 YOE Roles</div>
+          <div style={{ fontSize: '18px', fontWeight: 700, color: 'var(--accent-emerald)', marginTop: '2px' }}>{metrics.confirmed0to2}</div>
+          <div style={{ fontSize: '10px', color: 'var(--text-muted)' }}>SDE I / Junior / Associate</div>
+        </button>
+
+        {/* 4. Eligible Internships */}
+        <button
+          type="button"
+          className={`stat-card ${selectedFresherCategories.includes('eligible_internship') ? 'stat-card-active' : ''}`}
+          onClick={() => toggleFresherCategory('eligible_internship')}
+          style={{
+            cursor: 'pointer',
+            padding: '10px 12px',
+            background: selectedFresherCategories.includes('eligible_internship') ? 'rgba(192, 132, 252, 0.12)' : 'var(--bg-card)',
+            border: selectedFresherCategories.includes('eligible_internship') ? '1px solid #c084fc' : '1px solid var(--border-subtle)',
+            borderRadius: '8px',
+            textAlign: 'left',
+          }}
+        >
+          <div style={{ fontSize: '10.5px', color: '#c084fc', textTransform: 'uppercase', fontWeight: 600 }}>Internships</div>
+          <div style={{ fontSize: '18px', fontWeight: 700, color: '#c084fc', marginTop: '2px' }}>{metrics.eligibleInternships}</div>
+          <div style={{ fontSize: '10px', color: 'var(--text-muted)' }}>Student software co-op</div>
+        </button>
+
+        {/* 5. Experience Not Specified */}
+        <button
+          type="button"
+          className={`stat-card ${selectedFresherCategories.includes('experience_not_specified') ? 'stat-card-active' : ''}`}
+          onClick={() => toggleFresherCategory('experience_not_specified')}
+          style={{
+            cursor: 'pointer',
+            padding: '10px 12px',
+            background: selectedFresherCategories.includes('experience_not_specified') ? 'rgba(245, 158, 11, 0.12)' : 'var(--bg-card)',
+            border: selectedFresherCategories.includes('experience_not_specified') ? '1px solid var(--accent-amber)' : '1px solid var(--border-subtle)',
+            borderRadius: '8px',
+            textAlign: 'left',
+          }}
+        >
+          <div style={{ fontSize: '10.5px', color: 'var(--accent-amber)', textTransform: 'uppercase', fontWeight: 600 }}>Unspecified (Review)</div>
+          <div style={{ fontSize: '18px', fontWeight: 700, color: 'var(--accent-amber)', marginTop: '2px' }}>{metrics.unspecifiedExp}</div>
+          <div style={{ fontSize: '10px', color: 'var(--text-muted)' }}>Omitted / ambiguous</div>
+        </button>
+
+        {/* 6. Jobs Open in India */}
+        <button
+          type="button"
+          className={`stat-card ${onlyIndiaEligible ? 'stat-card-active' : ''}`}
+          onClick={() => {
+            setOnlyIndiaEligible(!onlyIndiaEligible)
+            setCurrentPage(1)
+          }}
+          style={{
+            cursor: 'pointer',
+            padding: '10px 12px',
+            background: onlyIndiaEligible ? 'rgba(52, 211, 153, 0.12)' : 'var(--bg-card)',
+            border: onlyIndiaEligible ? '1px solid #34d399' : '1px solid var(--border-subtle)',
+            borderRadius: '8px',
+            textAlign: 'left',
+          }}
+        >
+          <div style={{ fontSize: '10.5px', color: '#34d399', textTransform: 'uppercase', fontWeight: 600 }}>🇮🇳 Open in India</div>
+          <div style={{ fontSize: '18px', fontWeight: 700, color: '#34d399', marginTop: '2px' }}>{metrics.indiaExplicit}</div>
+          <div style={{ fontSize: '10px', color: 'var(--text-muted)' }}>On-Site, Hybrid, Remote</div>
+        </button>
+
+        {/* 7. Worldwide Remote Open to India */}
+        <button
+          type="button"
+          className={`stat-card ${onlyWorldwideRemote ? 'stat-card-active' : ''}`}
+          onClick={() => {
+            setOnlyWorldwideRemote(!onlyWorldwideRemote)
+            setCurrentPage(1)
+          }}
+          style={{
+            cursor: 'pointer',
+            padding: '10px 12px',
+            background: onlyWorldwideRemote ? 'rgba(56, 189, 248, 0.12)' : 'var(--bg-card)',
+            border: onlyWorldwideRemote ? '1px solid var(--accent-cyan)' : '1px solid var(--border-subtle)',
+            borderRadius: '8px',
+            textAlign: 'left',
+          }}
+        >
+          <div style={{ fontSize: '10.5px', color: 'var(--accent-cyan)', textTransform: 'uppercase', fontWeight: 600 }}>🌐 Worldwide Remote</div>
+          <div style={{ fontSize: '18px', fontWeight: 700, color: 'var(--accent-cyan)', marginTop: '2px' }}>{metrics.worldwideRemoteIndia}</div>
+          <div style={{ fontSize: '10px', color: 'var(--text-muted)' }}>Confirmed open to India</div>
+        </button>
       </div>
 
       {/* Filter and Search Panel */}
@@ -328,6 +571,28 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
                   key={cat.id}
                   className={`filter-pill-btn ${active ? 'active' : ''}`}
                   onClick={() => toggleCategory(cat.id)}
+                >
+                  {cat.label}
+                </button>
+              )
+            })}
+          </div>
+        </div>
+
+        {/* Fresher Eligibility Classification (5 Non-Overlapping Categories) */}
+        <div>
+          <div style={{ fontSize: '11px', fontWeight: 600, color: 'var(--text-muted)', textTransform: 'uppercase', marginBottom: '6px' }}>
+            Fresher Eligibility Classification (5 Non-Overlapping Categories)
+          </div>
+          <div className="filter-tags-row">
+            {FRESHER_CATEGORY_OPTIONS.map(cat => {
+              const active = selectedFresherCategories.includes(cat.id)
+              return (
+                <button
+                  key={cat.id}
+                  type="button"
+                  className={`filter-pill-btn ${active ? 'active' : ''}`}
+                  onClick={() => toggleFresherCategory(cat.id)}
                 >
                   {cat.label}
                 </button>

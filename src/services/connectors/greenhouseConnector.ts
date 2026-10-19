@@ -127,7 +127,19 @@ export function determineWorkArrangementAndEligibility(locationName?: string): {
     lower.includes('noida') ||
     lower.includes('chennai') ||
     lower.includes('karnataka') ||
-    lower.includes('kolkata')
+    lower.includes('kolkata') ||
+    lower.includes('mohali') ||
+    lower.includes('chandigarh') ||
+    lower.includes('ahmedabad') ||
+    lower.includes('kochi') ||
+    lower.includes('cochin') ||
+    lower.includes('kerala') ||
+    lower.includes('coimbatore') ||
+    lower.includes('trivandrum') ||
+    lower.includes('thiruvananthapuram') ||
+    lower.includes('jaipur') ||
+    lower.includes('indore') ||
+    /\b(?:ind)\b/i.test(loc)
 
   if (isWorldwide) {
     return {
@@ -225,8 +237,8 @@ export function extractExperienceCriteria(
 
   // 2. Explicit Graduate / New Grad Program (without specific year mentioned)
   const newGradMatch =
-    titleLower.match(/(?:new\s*grad|university\s*grad|campus\s*grad|college\s*grad|graduate\s*software|graduate\s*engineer)/i) ||
-    content.match(/(?:new\s*grad|university\s*grad|campus\s*grad|college\s*grad|graduate\s*software\s*engineer|university\s*graduate)/i)
+    titleLower.match(/(?:new\s*grad|university\s*grad|campus\s*grad|college\s*grad|graduate\s*software|graduate\s*engineer|graduate\s*(?:engineer\s*)?trainee)/i) ||
+    content.match(/(?:new\s*grad|university\s*grad|campus\s*grad|college\s*grad|graduate\s*software\s*engineer|university\s*graduate|graduate\s*engineer\s*trainee)/i)
   if (newGradMatch || titleLower.includes('graduate') || content.includes('graduate software engineer') || content.includes('university graduate')) {
     const quoteMatch = plainTextContent.match(
       /(?:new\s*grad|graduate software engineer|degree in computer science|bachelor['’]s or master['’]s degree)/i
@@ -263,14 +275,14 @@ export function extractExperienceCriteria(
 
   // 3b. Junior / Entry-Level / Associate Engineering roles
   const juniorMatch =
-    titleLower.match(/(?:junior|entry[\s-]level|associate\s+(?:software|developer|engineer|systems|qa|devops|data|platform|cloud|sre|technical\s+services))/i) ||
-    content.match(/(?:entry[\s-]level\s+(?:software|developer|engineer)|junior\s+(?:software|developer|engineer))/i)
+    titleLower.match(/(?:junior|entry[\s-]level|associate\s+(?:software|developer|engineer|systems|qa|devops|data|platform|cloud|sre|technical\s+services)|software\s+engineer\s+[i1]\b|sde[- ]?[i1]\b|swe[- ]?[i1]\b|software\s+development\s+engineer\s+[i1]\b|early\s+career\s+software\s+engineer|software\s+engineer[,\s]+early\s+career)/i) ||
+    content.match(/(?:entry[\s-]level\s+(?:software|developer|engineer)|junior\s+(?:software|developer|engineer)|early\s+career\s+(?:software|developer|engineer))/i)
   if (juniorMatch) {
     return {
       level: '0_to_1_yoe',
       label: 'Entry-Level / Junior',
       isUnspecified: false,
-      summary: 'Targets entry-level, junior, and associate engineers (0–1 YOE / Freshers).',
+      summary: 'Targets entry-level, junior, SDE I, and associate engineers (0–1 YOE / Freshers).',
       sourceQuote: `Explicit entry-level title/posting: "${title}".`,
       accepts2026: true,
       acceptsFreshers: true,
@@ -505,6 +517,7 @@ export class GreenhouseJobBoardConnector implements IJobSourceConnector {
           experienceLevel: expInfo.level,
           experienceLabel: expInfo.label,
           isExperienceUnspecified: expInfo.isUnspecified,
+          fresherCategory: expInfo.fresherCategory,
           eligibility: {
             summary: expInfo.summary,
             sourceQuote: expInfo.sourceQuote,
@@ -512,7 +525,7 @@ export class GreenhouseJobBoardConnector implements IJobSourceConnector {
             acceptsFreshers: expInfo.acceptsFreshers,
             maxExperienceYearsRequired: expInfo.maxExperienceYears,
           },
-          employmentType: expInfo.accepts2026 && expInfo.maxExperienceYears === 0 ? 'graduate_program' : 'full_time',
+          employmentType: expInfo.fresherCategory === 'eligible_internship' ? 'internship' : (expInfo.accepts2026 && expInfo.maxExperienceYears === 0 ? 'graduate_program' : 'full_time'),
           workArrangement: locInfo.workArrangement,
           location: locInfo.locationDisplay,
           remoteEligibility: locInfo.remoteEligibility,

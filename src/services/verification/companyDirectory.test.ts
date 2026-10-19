@@ -110,8 +110,8 @@ describe('Company Directory Comprehensive Audit & Verification', () => {
     }
 
     expect(companyVerifiedCount).toBe(452); // All confirmed real organizations
-    expect(automatedScanCount).toBe(22);   // Only companies with operational API connectors
-    expect(manualLinkOnlyCount).toBe(430);  // Companies displayed with direct verified careers link
+    expect(automatedScanCount).toBe(25);   // Expanded to 25 companies with operational API connectors
+    expect(manualLinkOnlyCount).toBe(427);  // Companies displayed with direct verified careers link
   });
 
   it('marks unverified careers pages transparently', () => {

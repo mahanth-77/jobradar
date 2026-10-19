@@ -1,31 +1,31 @@
 # JobRadar Daily Opportunity Digest
-**Scan ID:** `scan-2026-10-19T07-31-49-206Z` | **Generated At:** 2026-10-19T07:31:49.285Z | **Status:** SUCCESS
+**Scan ID:** `scan-1792405067274` | **Generated At:** 2026-10-19T10:15:51.032Z | **Status:** PARTIAL_FAILURE
 
 ## Executive Summary
 | Metric | Count |
 | :--- | :--- |
-| Total Active Verified Jobs | **3579** |
-| Newly Discovered Listings | **+3** |
-| Materially Changed Listings | **4** |
-| Confirmed Closed Requisitions | **2672** |
-| Explicitly Eligible 2026 / Freshers | **244** |
-| India-Eligible Remote / Onsite Roles | **368** |
-| Unspecified Experience Roles | **670** |
-| Source Sync Failures | **0** |
+| Total Active Verified Jobs | **3622** |
+| Newly Discovered Listings | **+36** |
+| Materially Changed Listings | **645** |
+| Confirmed Closed Requisitions | **2664** |
+| Explicitly Eligible 2026 / Freshers | **201** |
+| India-Eligible Remote / Onsite Roles | **405** |
+| Unspecified Experience Roles | **1242** |
+| Source Sync Failures | **5** |
 
 ## Source Audit & Pipeline Health
 | Source | Status | Fetched | Ingested | New | Closed | Notes |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| InMobi (GREENHOUSE) | `success` | 79 | 79 | +0 | 0 | All listings verified |
-| Meesho (LEVER) | `success` | 59 | 59 | +0 | 0 | All listings verified |
+| InMobi (GREENHOUSE) | `success` | 80 | 80 | +0 | 0 | All listings verified |
+| Meesho (LEVER) | `success` | 58 | 58 | +0 | 0 | All listings verified |
 | CRED (LEVER) | `success` | 9 | 9 | +0 | 0 | All listings verified |
 | Groww (GREENHOUSE) | `success` | 10 | 10 | +0 | 0 | All listings verified |
 | Atlan (ASHBY) | `success` | 7 | 7 | +0 | 0 | All listings verified |
 | Rubrik (GREENHOUSE) | `success` | 140 | 140 | +0 | 0 | All listings verified |
 | Canonical (GREENHOUSE) | `success` | 309 | 309 | +0 | 0 | All listings verified |
-| GitLab (GREENHOUSE) | `success` | 229 | 229 | +0 | 1 | All listings verified |
-| OpenAI (ASHBY) | `success` | 814 | 814 | +0 | 0 | All listings verified |
-| Anthropic (GREENHOUSE) | `success` | 657 | 657 | +0 | 0 | All listings verified |
+| GitLab (GREENHOUSE) | `success` | 230 | 230 | +1 | 0 | All listings verified |
+| OpenAI (ASHBY) | `success` | 814 | 814 | +1 | 0 | All listings verified |
+| Anthropic (GREENHOUSE) | `success` | 659 | 659 | +0 | 0 | All listings verified |
 | Perplexity AI (ASHBY) | `success` | 134 | 134 | +0 | 0 | All listings verified |
 | Cursor (Anysphere) (ASHBY) | `success` | 133 | 133 | +0 | 0 | All listings verified |
 | Cohere (ASHBY) | `success` | 116 | 116 | +0 | 0 | All listings verified |
@@ -37,154 +37,266 @@
 | Replit (ASHBY) | `success` | 65 | 65 | +0 | 0 | All listings verified |
 | Resend (ASHBY) | `success` | 14 | 14 | +0 | 0 | All listings verified |
 | Browserbase (ASHBY) | `success` | 9 | 9 | +0 | 0 | All listings verified |
-| Stripe (GREENHOUSE) | `success` | 729 | 729 | +0 | 0 | All listings verified |
-| Cloudflare (GREENHOUSE) | `success` | 434 | 434 | +0 | 0 | All listings verified |
-| Databricks (GREENHOUSE) | `success` | 897 | 897 | +0 | 0 | All listings verified |
-| Datadog (GREENHOUSE) | `success` | 435 | 435 | +0 | 0 | All listings verified |
-| MongoDB (GREENHOUSE) | `success` | 401 | 401 | +0 | 0 | All listings verified |
+| Stripe (GREENHOUSE) | `failed` | 0 | 0 | +0 | 0 | Failed to fetch Greenhouse board "stripe": The operation was aborted due to timeout |
+| Cloudflare (GREENHOUSE) | `failed` | 0 | 0 | +0 | 0 | Failed to fetch Greenhouse board "cloudflare": The operation was aborted due to timeout |
+| Databricks (GREENHOUSE) | `failed` | 0 | 0 | +0 | 0 | Failed to fetch Greenhouse board "databricks": The operation was aborted due to timeout |
+| Datadog (GREENHOUSE) | `failed` | 0 | 0 | +0 | 0 | Failed to fetch Greenhouse board "datadog": The operation was aborted due to timeout |
+| MongoDB (GREENHOUSE) | `success` | 400 | 400 | +0 | 0 | All listings verified |
 | Elastic (GREENHOUSE) | `success` | 380 | 380 | +0 | 0 | All listings verified |
-| Palantir (LEVER) | `success` | 310 | 310 | +0 | 0 | All listings verified |
-| Spotify (LEVER) | `success` | 82 | 82 | +0 | 0 | All listings verified |
-| Okta (GREENHOUSE) | `success` | 385 | 385 | +0 | 0 | All listings verified |
+| Palantir (LEVER) | `failed` | 0 | 0 | +0 | 0 | Failed to fetch Lever company "palantir": The operation was aborted due to timeout |
+| Spotify (LEVER) | `success` | 80 | 80 | +0 | 0 | All listings verified |
+| Okta (GREENHOUSE) | `success` | 384 | 384 | +0 | 2 | All listings verified |
 | Coinbase (GREENHOUSE) | `success` | 226 | 226 | +0 | 0 | All listings verified |
 | Samsara (GREENHOUSE) | `success` | 263 | 263 | +0 | 0 | All listings verified |
-| Airbnb (GREENHOUSE) | `success` | 174 | 174 | +0 | 0 | All listings verified |
+| Airbnb (GREENHOUSE) | `success` | 172 | 172 | +0 | 0 | All listings verified |
 | Ramp (ASHBY) | `success` | 167 | 167 | +0 | 0 | All listings verified |
 | Brex (GREENHOUSE) | `success` | 260 | 260 | +0 | 0 | All listings verified |
-| Figma (GREENHOUSE) | `success` | 139 | 139 | +0 | 0 | All listings verified |
+| Figma (GREENHOUSE) | `success` | 140 | 140 | +0 | 0 | All listings verified |
 | Reddit (GREENHOUSE) | `success` | 147 | 147 | +0 | 0 | All listings verified |
-| Pinterest (GREENHOUSE) | `success` | 156 | 156 | +0 | 0 | All listings verified |
+| Pinterest (GREENHOUSE) | `success` | 157 | 157 | +0 | 0 | All listings verified |
 | Robinhood (GREENHOUSE) | `success` | 153 | 153 | +0 | 0 | All listings verified |
 | Twilio (GREENHOUSE) | `success` | 133 | 133 | +0 | 0 | All listings verified |
 | Instacart (GREENHOUSE) | `success` | 126 | 126 | +0 | 0 | All listings verified |
 | Gusto (GREENHOUSE) | `success` | 104 | 104 | +0 | 0 | All listings verified |
 | Vanta (ASHBY) | `success` | 85 | 85 | +0 | 0 | All listings verified |
 | Duolingo (GREENHOUSE) | `success` | 63 | 63 | +0 | 0 | All listings verified |
-| Coursera (GREENHOUSE) | `success` | 20 | 20 | +0 | 0 | All listings verified |
+| Coursera (GREENHOUSE) | `success` | 21 | 21 | +0 | 0 | All listings verified |
 | Dropbox (GREENHOUSE) | `success` | 18 | 18 | +0 | 0 | All listings verified |
 | Cockroach Labs (GREENHOUSE) | `success` | 18 | 18 | +0 | 0 | All listings verified |
 | Thoughtworks (GREENHOUSE) | `success` | 43 | 43 | +0 | 0 | All listings verified |
 | Druva (GREENHOUSE) | `success` | 34 | 34 | +0 | 0 | All listings verified |
-| Grafana Labs (GREENHOUSE) | `success` | 121 | 121 | +0 | 0 | All listings verified |
+| Grafana Labs (GREENHOUSE) | `success` | 120 | 120 | +0 | 0 | All listings verified |
 | Notion (ASHBY) | `success` | 129 | 129 | +0 | 0 | All listings verified |
-| ElevenLabs (ASHBY) | `success` | 151 | 151 | +0 | 0 | All listings verified |
+| ElevenLabs (ASHBY) | `success` | 155 | 155 | +4 | 0 | All listings verified |
 | Snyk (ASHBY) | `success` | 27 | 27 | +0 | 0 | All listings verified |
-| Affirm (GREENHOUSE) | `success` | 214 | 214 | +0 | 0 | All listings verified |
-| Asana (GREENHOUSE) | `success` | 103 | 103 | +0 | 0 | All listings verified |
-| PagerDuty (GREENHOUSE) | `success` | 61 | 61 | +2 | 0 | All listings verified |
-| Scale AI (GREENHOUSE) | `success` | 182 | 182 | +0 | 0 | All listings verified |
-| Snowflake (ASHBY) | `success` | 361 | 361 | +0 | 0 | All listings verified |
-| Pure Storage (GREENHOUSE) | `success` | 370 | 370 | +1 | 0 | All listings verified |
-| Zscaler (GREENHOUSE) | `success` | 366 | 366 | +0 | 0 | All listings verified |
-| Netradyne (GREENHOUSE) | `success` | 29 | 29 | +1 | 0 | All listings verified |
-| Sigmoid (GREENHOUSE) | `success` | 36 | 36 | +0 | 0 | All listings verified |
-| Rockstar Games (GREENHOUSE) | `success` | 25 | 25 | +1 | 0 | All listings verified |
-| Epic Games (GREENHOUSE) | `success` | 134 | 134 | +1 | 0 | All listings verified |
+| Affirm (GREENHOUSE) | `success` | 214 | 214 | +1 | 0 | All listings verified |
+| Asana (GREENHOUSE) | `success` | 105 | 105 | +1 | 0 | All listings verified |
+| PagerDuty (GREENHOUSE) | `success` | 60 | 60 | +0 | 2 | All listings verified |
+| Scale AI (GREENHOUSE) | `success` | 182 | 182 | +0 | 3 | All listings verified |
+| Snowflake (ASHBY) | `success` | 358 | 358 | +1 | 0 | All listings verified |
+| Pure Storage (GREENHOUSE) | `success` | 370 | 370 | +0 | 1 | All listings verified |
+| Zscaler (GREENHOUSE) | `success` | 365 | 365 | +0 | 2 | All listings verified |
+| Netradyne (GREENHOUSE) | `success` | 29 | 29 | +0 | 1 | All listings verified |
+| Sigmoid (GREENHOUSE) | `success` | 36 | 36 | +1 | 0 | All listings verified |
+| Rockstar Games (GREENHOUSE) | `success` | 25 | 25 | +0 | 0 | All listings verified |
+| Epic Games (GREENHOUSE) | `success` | 134 | 134 | +0 | 0 | All listings verified |
 | Observe.AI (GREENHOUSE) | `success` | 9 | 9 | +0 | 0 | All listings verified |
-| CloudSEK (GREENHOUSE) | `success` | 16 | 16 | +0 | 0 | All listings verified |
-| Porter (GREENHOUSE) | `success` | 5 | 5 | +0 | 0 | All listings verified |
-| VerSe Innovation (Dailyhunt) (GREENHOUSE) | `success` | 7 | 7 | +0 | 0 | All listings verified |
+| CloudSEK (GREENHOUSE) | `success` | 16 | 16 | +1 | 0 | All listings verified |
 | Pocket FM (LEVER) | `success` | 10 | 10 | +0 | 0 | All listings verified |
+| Sarvam AI (ASHBY) | `success` | 42 | 42 | +15 | 0 | All listings verified |
+| Zeta (LEVER) | `success` | 24 | 24 | +2 | 0 | All listings verified |
+| Safe Security (LEVER) | `success` | 20 | 20 | +11 | 0 | All listings verified |
 
-## Newly Discovered Opportunities (3)
-- **[Member of Technical Staff, Backend Engineering (Go, Kubernetes) - Portworx Enterprise](https://job-boards.greenhouse.io/purestorage/jobs/8300135#app)** — Pure Storage
-  - **Location:** Bangalore, India (hybrid, not_remote)
-  - **Experience:** 8+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[Senior AI/ML Engineer](https://job-boards.greenhouse.io/pagerduty/jobs/6144823004#app)** — PagerDuty
-  - **Location:** Lisbon (on_site, not_remote)
-  - **Experience:** 5+ YOE (Senior / Mid) | **2026 Eligible:** No
-- **[AI/ML Engineer](https://job-boards.greenhouse.io/pagerduty/jobs/6147470004#app)** — PagerDuty
-  - **Location:** Lisbon (on_site, not_remote)
-  - **Experience:** 1–2 YOE | **2026 Eligible:** Yes
+## Newly Discovered Opportunities (36)
+- **[Manager Site Reliability Engineer](https://jobs.lever.co/zeta/cac1b9e2-b9fd-4450-8d20-16d3c4f37a10/apply)** — Zeta
+  - **Location:** Hyderabad (on_site, not_remote)
+  - **Experience:** Senior / Experienced | **2026 Eligible:** No
+- **[Lead Site Reliability Engineer](https://jobs.lever.co/zeta/803792f5-0e9c-45bc-82ce-c0a552ce0cf8/apply)** — Zeta
+  - **Location:** Hyderabad/Bangalore (on_site, not_remote)
+  - **Experience:** Senior / Experienced | **2026 Eligible:** No
+- **[Tech Lead / Software Development Engineer III](https://jobs.lever.co/safe/7d447182-98e0-4758-9fa8-bdc10a1415b9/apply)** — Safe Security
+  - **Location:** Bengaluru (on_site, not_remote)
+  - **Experience:** Senior / Experienced | **2026 Eligible:** No
+- **[Staff Engineer](https://jobs.lever.co/safe/7a1fef98-15ab-49cb-bf96-0b612470331a/apply)** — Safe Security
+  - **Location:** Bengaluru (on_site, not_remote)
+  - **Experience:** Senior / Experienced | **2026 Eligible:** No
+- **[Software Development Engineer in Test III (SDET III)](https://jobs.lever.co/safe/5b26cd61-68e4-4e19-bda2-d47c73764ac0/apply)** — Safe Security
+  - **Location:** New Delhi (on_site, not_remote)
+  - **Experience:** Experience not specified | **2026 Eligible:** No
+- **[Software Development Engineer II – Sensors / Systems & Security Engineering](https://jobs.lever.co/safe/d15de9fc-f1f9-4123-9149-d39398bd7988/apply)** — Safe Security
+  - **Location:** Bengaluru (on_site, not_remote)
+  - **Experience:** Experience not specified | **2026 Eligible:** No
+- **[Software Development Engineer II - Android](https://jobs.lever.co/safe/454976f8-9c35-460c-bc24-588de8f328b3/apply)** — Safe Security
+  - **Location:** Bengaluru (on_site, not_remote)
+  - **Experience:** Experience not specified | **2026 Eligible:** No
+- **[Software Development Engineer II](https://jobs.lever.co/safe/9510407e-70d3-44d6-83f3-feecf7bd729c/apply)** — Safe Security
+  - **Location:** Bengaluru (on_site, not_remote)
+  - **Experience:** Experience not specified | **2026 Eligible:** No
+- **[Software Development Engineer I](https://jobs.lever.co/safe/91e23536-2a94-496c-9c74-9dbfd815923f/apply)** — Safe Security
+  - **Location:** Bengaluru (on_site, not_remote)
+  - **Experience:** Entry-Level / Junior (0–2 YOE) | **2026 Eligible:** Yes
+- **[Software Development Engineer I](https://jobs.lever.co/safe/6c2f5678-38a5-40ac-a0d7-f5274a1fd620/apply)** — Safe Security
+  - **Location:** New Delhi (on_site, not_remote)
+  - **Experience:** Entry-Level / Junior (0–2 YOE) | **2026 Eligible:** Yes
+- **[SDE III - Engineering Productivity (AI)](https://jobs.lever.co/safe/d27c2846-c34b-461a-bcce-b8889014102e/apply)** — Safe Security
+  - **Location:** Bengaluru (on_site, not_remote)
+  - **Experience:** Experience not specified | **2026 Eligible:** No
+- **[Principal Engineer - AI](https://jobs.lever.co/safe/47ce9d2d-a8de-44d9-aa96-241987c67211/apply)** — Safe Security
+  - **Location:** Bengaluru (on_site, not_remote)
+  - **Experience:** Senior / Experienced | **2026 Eligible:** No
+- **[Engineering Manager](https://jobs.lever.co/safe/89fb68f8-df2c-4a33-90a6-4fd5ef71ad18/apply)** — Safe Security
+  - **Location:** Bengaluru (on_site, not_remote)
+  - **Experience:** Senior / Experienced | **2026 Eligible:** No
+- **[Software Engineer - Model API Platform](https://jobs.ashbyhq.com/sarvam/0371342b-5cb8-487b-9310-4d0eb5b37f47/application)** — Sarvam AI
+  - **Location:** Bengaluru (on_site, not_remote)
+  - **Experience:** Experience not specified | **2026 Eligible:** No
+- **[Staff Engineer - Telephony](https://jobs.ashbyhq.com/sarvam/ae7aa8a8-1f60-45f2-ac9d-09b48d4adbef/application)** — Sarvam AI
+  - **Location:** Bengaluru (on_site, not_remote)
+  - **Experience:** Senior / Experienced | **2026 Eligible:** No
+- **[Staff Engineer - Systems Engineering](https://jobs.ashbyhq.com/sarvam/d71ec2a3-3de6-4380-95f6-41cfc2bbdbf2/application)** — Sarvam AI
+  - **Location:** Bengaluru (on_site, not_remote)
+  - **Experience:** Senior / Experienced | **2026 Eligible:** No
+- **[Staff Software Engineer - Frontend](https://jobs.ashbyhq.com/sarvam/b60ac66f-a2d7-4354-b67a-aa0de5ad7e3e/application)** — Sarvam AI
+  - **Location:** Bengaluru (on_site, not_remote)
+  - **Experience:** Senior / Experienced | **2026 Eligible:** No
+- **[Agent Engineer](https://jobs.ashbyhq.com/sarvam/36f89b00-2010-4d23-aae3-17a2f53d9eaa/application)** — Sarvam AI
+  - **Location:** Bengaluru (on_site, not_remote)
+  - **Experience:** Experience not specified | **2026 Eligible:** No
+- **[DevOps Engineer](https://jobs.ashbyhq.com/sarvam/d2d593e6-be5a-4431-b1fa-86f18d1c7edf/application)** — Sarvam AI
+  - **Location:** Bengaluru (on_site, not_remote)
+  - **Experience:** Experience not specified | **2026 Eligible:** No
+- **[Platform Engineer - AI Infrastructure](https://jobs.ashbyhq.com/sarvam/fcb15601-6440-41f7-aa79-b9992057a4b2/application)** — Sarvam AI
+  - **Location:** Bengaluru, Chennai (on_site, not_remote)
+  - **Experience:** Experience not specified | **2026 Eligible:** No
+- **[Infrastructure SRE - HPC](https://jobs.ashbyhq.com/sarvam/e1dd678f-6e25-48b4-82d8-a1a7d10a78d6/application)** — Sarvam AI
+  - **Location:** Bengaluru, Chennai (on_site, not_remote)
+  - **Experience:** Experience not specified | **2026 Eligible:** No
+- **[Staff Engineer, API Platform](https://jobs.ashbyhq.com/sarvam/48b2c236-a7e7-475d-b98b-4eb942e85dc7/application)** — Sarvam AI
+  - **Location:** Bengaluru (on_site, not_remote)
+  - **Experience:** Senior / Experienced | **2026 Eligible:** No
+- **[ML Engineer (Training Infra), Foundational Models](https://jobs.ashbyhq.com/sarvam/e9fb1269-fc4b-4879-aa35-0b75a8c83611/application)** — Sarvam AI
+  - **Location:** Bengaluru (on_site, not_remote)
+  - **Experience:** Experience not specified | **2026 Eligible:** No
+- **[Staff Engineer, Product Infrastructure](https://jobs.ashbyhq.com/sarvam/10f11bb2-fe15-4743-9b3f-81da6743ea6a/application)** — Sarvam AI
+  - **Location:** Bengaluru (on_site, not_remote)
+  - **Experience:** Senior / Experienced | **2026 Eligible:** No
+- **[Frontend Engineer, Chanakya](https://jobs.ashbyhq.com/sarvam/10a352d0-a65b-4599-8998-e09deef34349/application)** — Sarvam AI
+  - **Location:** Bengaluru (on_site, not_remote)
+  - **Experience:** Experience not specified | **2026 Eligible:** No
+- **[ML Ops Engineer, Chanakya](https://jobs.ashbyhq.com/sarvam/e7f783e8-6378-4158-97d5-48a397a91698/application)** — Sarvam AI
+  - **Location:** Delhi (on_site, not_remote)
+  - **Experience:** Experience not specified | **2026 Eligible:** No
+- **[Strategic Deployment Engineer, Chanakya](https://jobs.ashbyhq.com/sarvam/87d5a5af-ea7d-4b94-a0fa-81dc64e54907/application)** — Sarvam AI
+  - **Location:** Delhi (on_site, not_remote)
+  - **Experience:** Experience not specified | **2026 Eligible:** No
+- **[Embedded Infrastructure Engineer, Chanakya](https://jobs.ashbyhq.com/sarvam/b2201b5e-1e96-497a-962c-bca1768f75fd/application)** — Sarvam AI
+  - **Location:** Delhi (on_site, not_remote)
+  - **Experience:** Experience not specified | **2026 Eligible:** No
+- **[Database Migration Engineer](https://job-boards.greenhouse.io/sigmoid/jobs/8829803002#app)** — Sigmoid
+  - **Location:** Bengaluru, Karnataka, India (hybrid, not_remote)
+  - **Experience:** Experience not specified | **2026 Eligible:** No
+- **[Full-Stack Engineer - ElevenMusic](https://jobs.ashbyhq.com/elevenlabs/0547cf3a-856f-4db2-8307-73db634c4096/application)** — ElevenLabs
+  - **Location:** Remote, Europe, New York, United Kingdom (remote, restricted_regions)
+  - **Experience:** Experience not specified | **2026 Eligible:** No
+- **[Mobile Engineer - ElevenMusic](https://jobs.ashbyhq.com/elevenlabs/1b90a2b2-1352-458d-b2b7-3900f6e02df5/application)** — ElevenLabs
+  - **Location:** Remote, New York, Brazil, Denmark, Poland, United Kingdom, Netherlands, Canada (remote, restricted_regions)
+  - **Experience:** Experience not specified | **2026 Eligible:** No
+- **[Full-Stack Engineer (Backend Leaning) - CoreMusic](https://jobs.ashbyhq.com/elevenlabs/a03536c8-8728-4007-aef2-460def03173e/application)** — ElevenLabs
+  - **Location:** Remote, New York, Brazil, Paris, Poland, London, Amsterdam, Canada (remote, restricted_regions)
+  - **Experience:** Experience not specified | **2026 Eligible:** No
+- **[Full-Stack Engineer (Frontend-Leaning) - CreativeMusic](https://jobs.ashbyhq.com/elevenlabs/38bac641-02de-414d-96f3-d0adb603cb89/application)** — ElevenLabs
+  - **Location:** Remote, New York, Poland, Sweden, United Kingdom, Netherlands, France (remote, restricted_regions)
+  - **Experience:** Experience not specified | **2026 Eligible:** No
+- **[Staff Software Engineer, Query and Access Control](https://www.asana.com/jobs/apply/7964420?gh_jid=7964420#app)** — Asana
+  - **Location:** Reykjavík (on_site, not_remote)
+  - **Experience:** Senior / Experienced | **2026 Eligible:** No
+- **[Applied AI Engineer, Startups (Mandarin-speaking)](https://jobs.ashbyhq.com/openai/502fcf97-75b2-4e54-9957-a29cee8eb1ca/application)** — OpenAI
+  - **Location:** Remote (Singapore) (remote, restricted_regions)
+  - **Experience:** Experience not specified | **2026 Eligible:** No
+- **[Backend Engineer (Ruby), Create: Change Record](https://job-boards.greenhouse.io/gitlab/jobs/8891301002#app)** — GitLab
+  - **Location:** Remote, Poland; Remote, United Kingdom (remote, restricted_regions)
+  - **Experience:** Experience not specified | **2026 Eligible:** No
 
-## 2026 Graduate & Fresher Opportunities (244)
-- **[AI/ML Engineer](https://job-boards.greenhouse.io/pagerduty/jobs/6147470004#app)** — PagerDuty
-  - **Location:** Lisbon | **Source:** PagerDuty (GREENHOUSE)
-  - **Experience:** 1–2 YOE
+## 2026 Graduate & Fresher Opportunities (201)
+- **[Software Development Engineer I](https://jobs.lever.co/safe/91e23536-2a94-496c-9c74-9dbfd815923f/apply)** — Safe Security
+  - **Location:** Bengaluru | **Source:** Safe Security (LEVER)
+  - **Experience:** Entry-Level / Junior (0–2 YOE)
+- **[Software Development Engineer I](https://jobs.lever.co/safe/6c2f5678-38a5-40ac-a0d7-f5274a1fd620/apply)** — Safe Security
+  - **Location:** New Delhi | **Source:** Safe Security (LEVER)
+  - **Experience:** Entry-Level / Junior (0–2 YOE)
+- **[Backend Services Programmer Intern](https://epicgames.com/careers/jobs/6183293004?gh_jid=6183293004#app)** — Epic Games
+  - **Location:** Cary,North Carolina,United States | **Source:** Epic Games (GREENHOUSE)
+  - **Experience:** Internship (Student)
 - **[SDE Intern - Backend](https://job-boards.greenhouse.io/cloudsek/jobs/6222340004#app)** — CloudSEK
   - **Location:** Bengaluru, Karnataka, India | **Source:** CloudSEK (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Graphics Programmer](https://job-boards.greenhouse.io/rockstargames/jobs/7751501003#app)** — Rockstar Games
-  - **Location:** Sydney, New South Wales, Australia | **Source:** Rockstar Games (GREENHOUSE)
-  - **Experience:** 1–2 YOE
-- **[Graphics Programmer](https://job-boards.greenhouse.io/rockstargames/jobs/7751501003#app)** — Rockstar Games
-  - **Location:** Sydney, New South Wales, Australia | **Source:** Rockstar Games (GREENHOUSE)
-  - **Experience:** 1–2 YOE
+- **[SDE Intern - Backend](https://job-boards.greenhouse.io/cloudsek/jobs/6222340004#app)** — CloudSEK
+  - **Location:** Bengaluru, Karnataka, India | **Source:** CloudSEK (GREENHOUSE)
+  - **Experience:** Internship (Student)
+- **[Web Engineer Intern](https://epicgames.com/careers/jobs/6174265004?gh_jid=6174265004#app)** — Epic Games
+  - **Location:** Novi Sad,Vojvodina,Serbia | **Source:** Epic Games (GREENHOUSE)
+  - **Experience:** Internship (Student)
+- **[Web Engineer Intern](https://epicgames.com/careers/jobs/6163851004?gh_jid=6163851004#app)** — Epic Games
+  - **Location:** London,England,United Kingdom | **Source:** Epic Games (GREENHOUSE)
+  - **Experience:** Internship (Student)
+- **[UI Programmer Intern](https://epicgames.com/careers/jobs/6183401004?gh_jid=6183401004#app)** — Epic Games
+  - **Location:** Cary,North Carolina,United States | **Source:** Epic Games (GREENHOUSE)
+  - **Experience:** Internship (Student)
+- **[Tools Programmer Intern](https://epicgames.com/careers/jobs/6147167004?gh_jid=6147167004#app)** — Epic Games
+  - **Location:** Cary,North Carolina,United States | **Source:** Epic Games (GREENHOUSE)
+  - **Experience:** Internship (Student)
+- **[Tools Programmer Intern](https://epicgames.com/careers/jobs/6200355004?gh_jid=6200355004#app)** — Epic Games
+  - **Location:** Cary,North Carolina,United States | **Source:** Epic Games (GREENHOUSE)
+  - **Experience:** Internship (Student)
+- **[Technical Product Management Intern](https://epicgames.com/careers/jobs/6178818004?gh_jid=6178818004#app)** — Epic Games
+  - **Location:** Cary,North Carolina,United States | **Source:** Epic Games (GREENHOUSE)
+  - **Experience:** Internship (Student)
+- **[SDET Intern](https://epicgames.com/careers/jobs/6219626004?gh_jid=6219626004#app)** — Epic Games
+  - **Location:** Cary,North Carolina,United States | **Source:** Epic Games (GREENHOUSE)
+  - **Experience:** Internship (Student)
+- **[Machine Learning Intern](https://epicgames.com/careers/jobs/6138134004?gh_jid=6138134004#app)** — Epic Games
+  - **Location:** BLANK,BLANK,Multiple Locations | **Source:** Epic Games (GREENHOUSE)
+  - **Experience:** Internship (Student)
+- **[Machine Learning Intern](https://epicgames.com/careers/jobs/5708589004?gh_jid=5708589004#app)** — Epic Games
+  - **Location:** London,England,United Kingdom | **Source:** Epic Games (GREENHOUSE)
+  - **Experience:** Internship (Student)
+- **[Machine Learning Intern](https://epicgames.com/careers/jobs/6138140004?gh_jid=6138140004#app)** — Epic Games
+  - **Location:** Montreal,Quebec,Canada | **Source:** Epic Games (GREENHOUSE)
+  - **Experience:** Internship (Student)
+- **[Gameplay Programmer Intern](https://epicgames.com/careers/jobs/6152263004?gh_jid=6152263004#app)** — Epic Games
+  - **Location:** Cary,North Carolina,United States | **Source:** Epic Games (GREENHOUSE)
+  - **Experience:** Internship (Student)
+- **[Frontend Programmer Intern](https://epicgames.com/careers/jobs/6173862004?gh_jid=6173862004#app)** — Epic Games
+  - **Location:** Cary,North Carolina,United States | **Source:** Epic Games (GREENHOUSE)
+  - **Experience:** Internship (Student)
+- **[Engine Programmer Intern](https://epicgames.com/careers/jobs/6202659004?gh_jid=6202659004#app)** — Epic Games
+  - **Location:** Cary,North Carolina,United States | **Source:** Epic Games (GREENHOUSE)
+  - **Experience:** Internship (Student)
+- **[Engine Programmer Intern](https://epicgames.com/careers/jobs/6147283004?gh_jid=6147283004#app)** — Epic Games
+  - **Location:** London,England,United Kingdom | **Source:** Epic Games (GREENHOUSE)
+  - **Experience:** Internship (Student)
+- **[Engine Programmer Intern](https://epicgames.com/careers/jobs/6147283004?gh_jid=6147283004#app)** — Epic Games
+  - **Location:** London,England,United Kingdom | **Source:** Epic Games (GREENHOUSE)
+  - **Experience:** Internship (Student)
 - **[Software Engineer Intern (Summer 2027)](https://job-boards.greenhouse.io/purestorage/jobs/8249749#app)** — Pure Storage
   - **Location:** Santa Clara, California | **Source:** Pure Storage (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Software Development Engineer - Java + Distributed Systems](https://job-boards.greenhouse.io/zscaler/jobs/5261571007#app)** — Zscaler
-  - **Location:** Hyderabad, IND | **Source:** Zscaler (GREENHOUSE)
-  - **Experience:** 1–2 YOE
-- **[Incident Response Engineer](https://jobs.ashbyhq.com/snowflake/88a70f56-834d-44d4-add8-e36b739e5495/application)** — Snowflake
-  - **Location:** US-CA-Bay Area-Remote | **Source:** Snowflake (ASHBY)
-  - **Experience:** 1–2 YOE
-- **[Software Engineer – Mobile Team](https://jobs.ashbyhq.com/snowflake/16d130a1-4014-4458-829f-ea2ba48d366d/application)** — Snowflake
-  - **Location:** US-CA-Menlo Park | **Source:** Snowflake (ASHBY)
-  - **Experience:** 1–2 YOE
-- **[Software Engineer - Postgres](https://jobs.ashbyhq.com/snowflake/6e96b818-2350-4601-8bdd-7ddd6c4a5f6d/application)** — Snowflake
-  - **Location:** US-CA-Menlo Park, US-WA-Bellevue | **Source:** Snowflake (ASHBY)
-  - **Experience:** 1–2 YOE
 - **[Software Engineer Intern - Berlin (2027)](https://jobs.ashbyhq.com/snowflake/ab028e3c-c1cf-4455-8915-8e4e6b0cc9e8/application)** — Snowflake
   - **Location:** DE-Berlin-Trion Building | **Source:** Snowflake (ASHBY)
-  - **Experience:** Internship (Enrolled Students)
-- **[Software Engineer - Dynamic Tables](https://jobs.ashbyhq.com/snowflake/99dfc810-9487-4ac1-91a8-50acefd05bae/application)** — Snowflake
-  - **Location:** DE-Berlin-Trion Building | **Source:** Snowflake (ASHBY)
-  - **Experience:** 1–2 YOE
-- **[Platform Infrastructure Engineer](https://jobs.ashbyhq.com/snowflake/cbc2087c-f5fc-48b7-8d23-114836a42e3e/application)** — Snowflake
-  - **Location:** PL-Warsaw-Lixa C | **Source:** Snowflake (ASHBY)
-  - **Experience:** 1–2 YOE
-- **[Software Engineer - SnowCommand](https://jobs.ashbyhq.com/snowflake/49aa16eb-c429-4e80-9b80-bd5c6cd12721/application)** — Snowflake
-  - **Location:** PL-Warsaw-Lixa C | **Source:** Snowflake (ASHBY)
-  - **Experience:** 1–2 YOE
-- **[Software Engineer (AI-Native), Database Engineering](https://jobs.ashbyhq.com/snowflake/073c91f2-0758-4544-9297-3f48a81fb04d/application)** — Snowflake
-  - **Location:** US-CA-Menlo Park | **Source:** Snowflake (ASHBY)
-  - **Experience:** 1–2 YOE
+  - **Experience:** Internship (Student)
 - **[Software Engineer Intern - Zurich (2026)](https://jobs.ashbyhq.com/snowflake/26a0ae52-97a6-4a46-9216-3c382570d89b/application)** — Snowflake
   - **Location:** CH-Zurich-Observe | **Source:** Snowflake (ASHBY)
-  - **Experience:** Internship (Enrolled Students)
+  - **Experience:** Internship (Student)
 - **[Software Engineer Intern - Berlin (2026)](https://jobs.ashbyhq.com/snowflake/41e65c6c-a01e-4f40-af14-ae75d3b95e27/application)** — Snowflake
   - **Location:** DE-Berlin-Trion Building | **Source:** Snowflake (ASHBY)
-  - **Experience:** Internship (Enrolled Students)
-- **[Software Engineer - Database Engineering](https://jobs.ashbyhq.com/snowflake/db1375f0-ea5d-404a-b640-259f94dbc995/application)** — Snowflake
-  - **Location:** US-CA-Menlo Park, US-WA-Bellevue | **Source:** Snowflake (ASHBY)
-  - **Experience:** 1–2 YOE
-- **[Machine Learning Engineer, Public Sector](https://job-boards.greenhouse.io/scaleai/jobs/4631848005#app)** — Scale AI
-  - **Location:** Denver, CO; Honolulu, HI; Washington, DC | **Source:** Scale AI (GREENHOUSE)
-  - **Experience:** 1–2 YOE
+  - **Experience:** Internship (Student)
 - **[Software Engineer (Machine Learning) Intern (Summer 2027)](https://job-boards.greenhouse.io/affirm/jobs/8008645003#app)** — Affirm
   - **Location:** San Francisco, California, United States | **Source:** Affirm (GREENHOUSE)
   - **Experience:** Internship (Student)
 - **[Software Engineer Intern (Summer 2027)](https://job-boards.greenhouse.io/affirm/jobs/8011590003#app)** — Affirm
   - **Location:** San Francisco, California, United States | **Source:** Affirm (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Software Engineer II, Backend (Online Storage)](https://job-boards.greenhouse.io/affirm/jobs/8012043003#app)** — Affirm
+- **[Software Engineer I, Fullstack (Search)](https://job-boards.greenhouse.io/affirm/jobs/8017342003#app)** — Affirm
   - **Location:** Remote Canada | **Source:** Affirm (GREENHOUSE)
-  - **Experience:** 1–2 YOE
-- **[Software Engineer II, Backend (Card)](https://job-boards.greenhouse.io/affirm/jobs/8006329003#app)** — Affirm
-  - **Location:** Remote Spain | **Source:** Affirm (GREENHOUSE)
-  - **Experience:** 1–2 YOE
-- **[Software Engineer II, Backend (Card)](https://job-boards.greenhouse.io/affirm/jobs/8006331003#app)** — Affirm
-  - **Location:** Remote Poland | **Source:** Affirm (GREENHOUSE)
-  - **Experience:** 1–2 YOE
-- **[Machine Learning Engineer II (Underwriting ML)](https://job-boards.greenhouse.io/affirm/jobs/7822389003#app)** — Affirm
-  - **Location:** Remote Canada | **Source:** Affirm (GREENHOUSE)
-  - **Experience:** 1–2 YOE
-- **[Machine Learning Engineer II (Underwriting ML)](https://job-boards.greenhouse.io/affirm/jobs/7822387003#app)** — Affirm
+  - **Experience:** Entry-Level / Junior (0–2 YOE)
+- **[Software Engineer I, Fullstack (Search)](https://job-boards.greenhouse.io/affirm/jobs/8017340003#app)** — Affirm
   - **Location:** Remote US | **Source:** Affirm (GREENHOUSE)
-  - **Experience:** 1–2 YOE
-- **[Machine Learning Engineer II (ROA + LTV ML)](https://job-boards.greenhouse.io/affirm/jobs/8033261003#app)** — Affirm
+  - **Experience:** Entry-Level / Junior (0–2 YOE)
+- **[Software Engineer I, Frontend (Upfunnel)](https://job-boards.greenhouse.io/affirm/jobs/7985907003#app)** — Affirm
   - **Location:** Remote Canada | **Source:** Affirm (GREENHOUSE)
-  - **Experience:** 1–2 YOE
-- **[Software Engineer, Development Infrastructure](https://www.asana.com/jobs/apply/8140029?gh_jid=8140029#app)** — Asana
-  - **Location:** Reykjavík | **Source:** Asana (GREENHOUSE)
-  - **Experience:** 1–2 YOE
-- **[Software Engineer, Data Loading Infrastructure](https://www.asana.com/jobs/apply/7962412?gh_jid=7962412#app)** — Asana
-  - **Location:** San Francisco | **Source:** Asana (GREENHOUSE)
-  - **Experience:** 1–2 YOE
-- **[Software Engineer](https://www.asana.com/jobs/apply/8194522?gh_jid=8194522#app)** — Asana
-  - **Location:** San Francisco | **Source:** Asana (GREENHOUSE)
-  - **Experience:** 1–2 YOE
+  - **Experience:** Entry-Level / Junior (0–2 YOE)
+- **[Software Engineer I, Backend (Collections)](https://job-boards.greenhouse.io/affirm/jobs/7807506003#app)** — Affirm
+  - **Location:** Remote Spain | **Source:** Affirm (GREENHOUSE)
+  - **Experience:** Entry-Level / Junior (0–2 YOE)
+- **[Software Engineer I, Backend (Collections)](https://job-boards.greenhouse.io/affirm/jobs/7807508003#app)** — Affirm
+  - **Location:** Remote Poland | **Source:** Affirm (GREENHOUSE)
+  - **Experience:** Entry-Level / Junior (0–2 YOE)
+- **[Software Engineer, Early Career (SF)](https://job-boards.greenhouse.io/affirm/jobs/8010617003#app)** — Affirm
+  - **Location:** San Francisco, California, United States | **Source:** Affirm (GREENHOUSE)
+  - **Experience:** Entry-Level / Junior (0–2 YOE)
+- **[Software Engineer, Early Career (NYC)](https://job-boards.greenhouse.io/affirm/jobs/8008649003#app)** — Affirm
+  - **Location:** New York, New York, United States | **Source:** Affirm (GREENHOUSE)
+  - **Experience:** Entry-Level / Junior (0–2 YOE)
 - **[Software Engineer Intern, Mobile (Winter 2027)](https://jobs.ashbyhq.com/notion/2b587e66-deac-421a-a824-9415ba78b5a7/application)** — Notion
   - **Location:** Remote (San Francisco, California, New York, New York) | **Source:** Notion (ASHBY)
   - **Experience:** Internship (Student)
@@ -199,10 +311,10 @@
   - **Experience:** Internship (Student)
 - **[Software Engineer, Early Career](https://jobs.ashbyhq.com/notion/297b4ece-765f-4eea-b1b8-46057cb6501f/application)** — Notion
   - **Location:** San Francisco, California | **Source:** Notion (ASHBY)
-  - **Experience:** Graduate / New Grad
+  - **Experience:** Entry-Level / Junior (0–2 YOE)
 - **[Software Engineer, Early Career (AI)](https://jobs.ashbyhq.com/notion/85947779-6b87-466a-98bc-30a640448c28/application)** — Notion
   - **Location:** Remote (San Francisco, California) | **Source:** Notion (ASHBY)
-  - **Experience:** Graduate / New Grad
+  - **Experience:** Entry-Level / Junior (0–2 YOE)
 - **[Software Procurement Intern](https://www.thoughtworks.com/careers/jobs/8236673?gh_jid=8236673#app)** — Thoughtworks
   - **Location:** Gurgaon, India; Pune, India | **Source:** Thoughtworks (GREENHOUSE)
   - **Experience:** Internship (Student)
@@ -335,9 +447,36 @@
 - **[Privacy and Civil Liberties Software Engineer, Internship](https://jobs.lever.co/palantir/09846827-b931-4a9f-bd64-c3bb8860187b/apply)** — Palantir
   - **Location:** New York, NY | **Source:** Palantir (LEVER)
   - **Experience:** Internship (Student)
+- **[Privacy & Civil Liberties Engineer - New Grad](https://jobs.lever.co/palantir/95e0d2b0-437a-4096-a5c6-0f247f426c90/apply)** — Palantir
+  - **Location:** New York, NY | **Source:** Palantir (LEVER)
+  - **Experience:** Graduate / New Grad
 - **[Information Security Engineer, Internship](https://jobs.lever.co/palantir/ef725594-42dd-4f0d-ba8e-df8179dbc6cb/apply)** — Palantir
   - **Location:** New York, NY | **Source:** Palantir (LEVER)
   - **Experience:** Internship (Student)
+- **[Forward Deployed Software Engineer, New Grad - US Government](https://jobs.lever.co/palantir/d1ac83d0-e923-42a5-8e6d-58dd0cab25ca/apply)** — Palantir
+  - **Location:** New York, NY | **Source:** Palantir (LEVER)
+  - **Experience:** Graduate / New Grad
+- **[Forward Deployed Software Engineer, New Grad - US Government](https://jobs.lever.co/palantir/cbe90327-3e6e-451c-a54c-1d3cbcef5aeb/apply)** — Palantir
+  - **Location:** Washington, D.C. | **Source:** Palantir (LEVER)
+  - **Experience:** Graduate / New Grad
+- **[Forward Deployed Software Engineer, New Grad - UK Government](https://jobs.lever.co/palantir/b4aa51a2-bc43-4d67-bf55-12db7feefb3a/apply)** — Palantir
+  - **Location:** London, United Kingdom | **Source:** Palantir (LEVER)
+  - **Experience:** Graduate / New Grad
+- **[Forward Deployed Software Engineer, New Grad - Intel, US Government](https://jobs.lever.co/palantir/fbca0358-083a-4222-bdbb-3bd729b48382/apply)** — Palantir
+  - **Location:** Washington, D.C. | **Source:** Palantir (LEVER)
+  - **Experience:** Graduate / New Grad
+- **[Forward Deployed Software Engineer, New Grad - Commercial](https://jobs.lever.co/palantir/e500bcf3-19d8-4d3c-b340-4d76e4a55b40/apply)** — Palantir
+  - **Location:** Chicago, IL | **Source:** Palantir (LEVER)
+  - **Experience:** Graduate / New Grad
+- **[Forward Deployed Software Engineer, New Grad - Commercial](https://jobs.lever.co/palantir/341d5cae-a473-4813-9a6c-0f67fcc1b253/apply)** — Palantir
+  - **Location:** Seoul, South Korea | **Source:** Palantir (LEVER)
+  - **Experience:** Graduate / New Grad
+- **[Forward Deployed Software Engineer, New Grad - Commercial](https://jobs.lever.co/palantir/2e6b0ac8-83e9-4be5-a3aa-cf319f751728/apply)** — Palantir
+  - **Location:** New York, NY | **Source:** Palantir (LEVER)
+  - **Experience:** Graduate / New Grad
+- **[Forward Deployed Software Engineer, New Grad - Commercial](https://jobs.lever.co/palantir/2aa14e4f-d406-486e-9aa8-6ff3358d70a0/apply)** — Palantir
+  - **Location:** London, United Kingdom | **Source:** Palantir (LEVER)
+  - **Experience:** Graduate / New Grad
 - **[Forward Deployed Software Engineer, Internship - US Government](https://jobs.lever.co/palantir/e6ff8bf2-135e-474d-ad37-24f490ae1dd2/apply)** — Palantir
   - **Location:** Washington, D.C. | **Source:** Palantir (LEVER)
   - **Experience:** Internship (Student)
@@ -377,6 +516,21 @@
 - **[Forward Deployed Software Engineer, Internship](https://jobs.lever.co/palantir/1b6f1d82-d459-4dea-8bc2-8d2ffe6f881a/apply)** — Palantir
   - **Location:** Paris, France | **Source:** Palantir (LEVER)
   - **Experience:** Internship (Student)
+- **[Forward Deployed Infrastructure Engineer, New Grad - US Government](https://jobs.lever.co/palantir/91117724-9389-48dc-912f-98e48d4d45d8/apply)** — Palantir
+  - **Location:** New York, NY | **Source:** Palantir (LEVER)
+  - **Experience:** Graduate / New Grad
+- **[Forward Deployed Infrastructure Engineer, New Grad - US Government](https://jobs.lever.co/palantir/701a9307-0619-45d3-b077-cabe9897cd12/apply)** — Palantir
+  - **Location:** Honolulu, HI | **Source:** Palantir (LEVER)
+  - **Experience:** Graduate / New Grad
+- **[Forward Deployed Infrastructure Engineer, New Grad - US Government](https://jobs.lever.co/palantir/5a28f3a5-8655-47f2-ab19-a79b8a319da8/apply)** — Palantir
+  - **Location:** Washington, D.C. | **Source:** Palantir (LEVER)
+  - **Experience:** Graduate / New Grad
+- **[Forward Deployed Infrastructure Engineer, New Grad - US Government](https://jobs.lever.co/palantir/33243fb5-6907-40c7-930c-968b25d825d0/apply)** — Palantir
+  - **Location:** Palo Alto, CA | **Source:** Palantir (LEVER)
+  - **Experience:** Graduate / New Grad
+- **[Forward Deployed Infrastructure Engineer, New Grad - UK Government](https://jobs.lever.co/palantir/cadc0eb2-2703-43e4-8e4f-41edf5b071c6/apply)** — Palantir
+  - **Location:** London, United Kingdom | **Source:** Palantir (LEVER)
+  - **Experience:** Graduate / New Grad
 - **[Forward Deployed Infrastructure Engineer, Internship - US Government](https://jobs.lever.co/palantir/8f362a1f-1eff-4327-94c1-ff46e2101c69/apply)** — Palantir
   - **Location:** Palo Alto, CA | **Source:** Palantir (LEVER)
   - **Experience:** Internship (Student)
@@ -389,24 +543,6 @@
 - **[Deployment Strategist, Internship](https://jobs.lever.co/palantir/774cf5c9-bf6a-4d77-bf60-d50ef1beb1a0/apply)** — Palantir
   - **Location:** Paris, France | **Source:** Palantir (LEVER)
   - **Experience:** Internship (Student)
-- **[Software Engineer, Platform Engineering (L2)](https://job-boards.greenhouse.io/twilio/jobs/8026207#app)** — Twilio
-  - **Location:** Remote - US | **Source:** Twilio (GREENHOUSE)
-  - **Experience:** 0–2 YOE (Fresher Friendly)
-- **[Software Engineer, Platform Access (L2)](https://job-boards.greenhouse.io/twilio/jobs/8026211#app)** — Twilio
-  - **Location:** Remote - US | **Source:** Twilio (GREENHOUSE)
-  - **Experience:** 1–2 YOE
-- **[Software Engineer L2 - Cloud Infrastructure](https://job-boards.greenhouse.io/twilio/jobs/7434770#app)** — Twilio
-  - **Location:** Remote - US | **Source:** Twilio (GREENHOUSE)
-  - **Experience:** 1–2 YOE
-- **[Machine Learning Engineer](https://job-boards.greenhouse.io/twilio/jobs/8007455#app)** — Twilio
-  - **Location:** Remote - Spain | **Source:** Twilio (GREENHOUSE)
-  - **Experience:** 1–2 YOE
-- **[Machine Learning Engineer](https://job-boards.greenhouse.io/twilio/jobs/7996774#app)** — Twilio
-  - **Location:** Remote - Ireland | **Source:** Twilio (GREENHOUSE)
-  - **Experience:** 1–2 YOE
-- **[Developer Success Engineer](https://job-boards.greenhouse.io/twilio/jobs/8266975#app)** — Twilio
-  - **Location:** Remote - US | **Source:** Twilio (GREENHOUSE)
-  - **Experience:** 1–2 YOE
 - **[UX Quantitative Research Intern (USA)](https://www.pinterestcareers.com/jobs/?gh_jid=8140217#app)** — Pinterest
   - **Location:** Remote, US | **Source:** Pinterest (GREENHOUSE)
   - **Experience:** Internship (Student)
@@ -416,15 +552,9 @@
 - **[University Grad Machine Learning Engineer 2027 (Zurich)](https://www.pinterestcareers.com/jobs/?gh_jid=8267930#app)** — Pinterest
   - **Location:** Zurich, CH | **Source:** Pinterest (GREENHOUSE)
   - **Experience:** Graduate / New Grad
-- **[Sr. Machine Learning Engineer, EPD Ads](https://www.pinterestcareers.com/jobs/?gh_jid=6121551#app)** — Pinterest
-  - **Location:** San Francisco, CA, US; Palo Alto, CA, US; Seattle, WA, US | **Source:** Pinterest (GREENHOUSE)
-  - **Experience:** 1–2 YOE
-- **[Software Engineer, iOS](https://www.pinterestcareers.com/jobs/?gh_jid=6922682#app)** — Pinterest
-  - **Location:** Toronto, ON, CA | **Source:** Pinterest (GREENHOUSE)
-  - **Experience:** 1–2 YOE
 - **[Software Engineer Intern 2027 (USA)](https://www.pinterestcareers.com/jobs/?gh_jid=7838577#app)** — Pinterest
   - **Location:** San Francisco, CA, US; Remote, US | **Source:** Pinterest (GREENHOUSE)
-  - **Experience:** Internship (Enrolled Students)
+  - **Experience:** Internship (Student)
 - **[Software Engineering Intern 2027 (Zurich)](https://www.pinterestcareers.com/jobs/?gh_jid=8214745#app)** — Pinterest
   - **Location:** Zurich, CH | **Source:** Pinterest (GREENHOUSE)
   - **Experience:** Internship (Student)
@@ -434,15 +564,6 @@
 - **[Software Engineering Intern 2027 (Dublin)](https://www.pinterestcareers.com/jobs/?gh_jid=8138034#app)** — Pinterest
   - **Location:** Dublin, IE | **Source:** Pinterest (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Software Engineer II, Full Stack](https://www.pinterestcareers.com/jobs/?gh_jid=5459622#app)** — Pinterest
-  - **Location:** Toronto, ON, CA | **Source:** Pinterest (GREENHOUSE)
-  - **Experience:** 1–2 YOE
-- **[Software Engineer II, EPD Ads](https://www.pinterestcareers.com/jobs/?gh_jid=8227344#app)** — Pinterest
-  - **Location:** San Francisco, CA; Palo Alto, CA; Seattle, WA; New York, NY; Remote, US | **Source:** Pinterest (GREENHOUSE)
-  - **Experience:** 1–2 YOE
-- **[Software Engineer II, Data Analytics & Engineering](https://www.pinterestcareers.com/jobs/?gh_jid=8213988#app)** — Pinterest
-  - **Location:** San Francisco, CA, US; Remote, US | **Source:** Pinterest (GREENHOUSE)
-  - **Experience:** 1–2 YOE
 - **[PhD University Grad Machine Learning Engineer (USA)](https://www.pinterestcareers.com/jobs/?gh_jid=8140363#app)** — Pinterest
   - **Location:** San Francisco, CA, US; Palo Alto, CA, US; Seattle, WA, US | **Source:** Pinterest (GREENHOUSE)
   - **Experience:** Graduate / New Grad
@@ -464,36 +585,9 @@
 - **[Machine Learning Intern 2027 (Dublin)](https://www.pinterestcareers.com/jobs/?gh_jid=8244922#app)** — Pinterest
   - **Location:** Dublin, IE | **Source:** Pinterest (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Machine Learning Engineer II, Visual AI](https://www.pinterestcareers.com/jobs/?gh_jid=7697137#app)** — Pinterest
-  - **Location:** San Francisco, CA, US; Remote, US | **Source:** Pinterest (GREENHOUSE)
-  - **Experience:** 1–2 YOE
-- **[Machine Learning Engineer II, Responsible AI](https://www.pinterestcareers.com/jobs/?gh_jid=8162046#app)** — Pinterest
-  - **Location:** San Francisco, CA, US; Remote, US | **Source:** Pinterest (GREENHOUSE)
-  - **Experience:** 1–2 YOE
-- **[Machine Learning Engineer II, Core Engineering](https://www.pinterestcareers.com/jobs/?gh_jid=7473497#app)** — Pinterest
-  - **Location:** Toronto, ON, CA | **Source:** Pinterest (GREENHOUSE)
-  - **Experience:** 1–2 YOE
-- **[Machine Learning Engineer, EPD Ads](https://www.pinterestcareers.com/jobs/?gh_jid=6121543#app)** — Pinterest
-  - **Location:** San Francisco, CA, US; Palo Alto, CA, US; Seattle, WA, US | **Source:** Pinterest (GREENHOUSE)
-  - **Experience:** 1–2 YOE
-- **[Machine Learning Engineer, Core Engineering](https://www.pinterestcareers.com/jobs/?gh_jid=6121450#app)** — Pinterest
-  - **Location:** San Francisco, CA, US; Palo Alto, CA, US; Seattle, WA, US; Remote, US | **Source:** Pinterest (GREENHOUSE)
-  - **Experience:** 1–2 YOE
-- **[Web Engineer](https://boards.greenhouse.io/robinhood/jobs/7543003?t=gh_src=&gh_jid=7543003#app)** — Robinhood
-  - **Location:** Menlo Park, CA | **Source:** Robinhood (GREENHOUSE)
-  - **Experience:** 1–2 YOE
-- **[Software Engineer, Web3 Backend](https://boards.greenhouse.io/robinhood/jobs/8258305?t=gh_src=&gh_jid=8258305#app)** — Robinhood
-  - **Location:** Menlo Park, CA; New York, NY | **Source:** Robinhood (GREENHOUSE)
-  - **Experience:** 1–2 YOE
-- **[Software Engineer, Web3 Backend](https://boards.greenhouse.io/robinhood/jobs/8258307?t=gh_src=&gh_jid=8258307#app)** — Robinhood
-  - **Location:** Toronto, Canada | **Source:** Robinhood (GREENHOUSE)
-  - **Experience:** 1–2 YOE
-- **[Software Engineer 2, Backend](https://boards.greenhouse.io/robinhood/jobs/7263592?t=gh_src=&gh_jid=7263592#app)** — Robinhood
-  - **Location:** Menlo Park, CA; New York, NY | **Source:** Robinhood (GREENHOUSE)
-  - **Experience:** 1–2 YOE
 - **[Software Engineer 1, Backend](https://boards.greenhouse.io/robinhood/jobs/7263578?t=gh_src=&gh_jid=7263578#app)** — Robinhood
   - **Location:** Menlo Park, CA; New York, NY | **Source:** Robinhood (GREENHOUSE)
-  - **Experience:** 1–2 YOE
+  - **Experience:** Entry-Level / Junior (0–2 YOE)
 - **[Software Engineer Intern (Summer 2027)](https://boards.greenhouse.io/figma/jobs/6143238004?gh_jid=6143238004#app)** — Figma
   - **Location:** San Francisco, CA • New York, NY | **Source:** Figma (GREENHOUSE)
   - **Experience:** Internship (Student)
@@ -506,45 +600,15 @@
 - **[Data Engineer Intern (2027)](https://boards.greenhouse.io/figma/jobs/6178851004?gh_jid=6178851004#app)** — Figma
   - **Location:** San Francisco, CA • New York, NY | **Source:** Figma (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Software Engineer, Content Platform](https://job-boards.greenhouse.io/reddit/jobs/8139781#app)** — Reddit
-  - **Location:** Remote - United States | **Source:** Reddit (GREENHOUSE)
-  - **Experience:** 1–2 YOE
-- **[Software Engineer, Content Platform](https://job-boards.greenhouse.io/reddit/jobs/8139781#app)** — Reddit
-  - **Location:** Remote - United States | **Source:** Reddit (GREENHOUSE)
-  - **Experience:** 1–2 YOE
 - **[Firmware Engineer Co-Op](https://www.samsara.com/company/careers/roles/8226602?gh_jid=8226602#app)** — Samsara
   - **Location:** San Francisco - SF9 | **Source:** Samsara (GREENHOUSE)
-  - **Experience:** Internship (Enrolled Students)
-- **[Software Engineer, Tech Foundations](https://careers.airbnb.com/positions/8154749?gh_jid=8154749#app)** — Airbnb
-  - **Location:** Sao Paulo - Brazil | **Source:** Airbnb (GREENHOUSE)
-  - **Experience:** 1–2 YOE
-- **[Threat Intelligence Platform Engineer](https://www.coinbase.com/careers/positions/8177619?gh_jid=8177619#app)** — Coinbase
-  - **Location:** Remote - USA | **Source:** Coinbase (GREENHOUSE)
-  - **Experience:** 1–2 YOE
-- **[Software Engineer- Money Movement](https://www.coinbase.com/careers/positions/8177946?gh_jid=8177946#app)** — Coinbase
-  - **Location:** Remote - USA | **Source:** Coinbase (GREENHOUSE)
-  - **Experience:** 1–2 YOE
+  - **Experience:** Internship (Student)
 - **[Software Engineer Intern](https://www.coinbase.com/careers/positions/8168315?gh_jid=8168315#app)** — Coinbase
   - **Location:** Hybrid - San Francisco, CA | **Source:** Coinbase (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Software Engineer, CDP - Stablecoin](https://www.coinbase.com/careers/positions/8234278?gh_jid=8234278#app)** — Coinbase
-  - **Location:** Remote - USA | **Source:** Coinbase (GREENHOUSE)
-  - **Experience:** 1–2 YOE
-- **[Software Engineer, CDP - Foundations](https://www.coinbase.com/careers/positions/8241522?gh_jid=8241522#app)** — Coinbase
-  - **Location:** Remote - USA | **Source:** Coinbase (GREENHOUSE)
-  - **Experience:** 1–2 YOE
-- **[Software Engineer, Blockchain Platform Nodes](https://www.coinbase.com/careers/positions/8105437?gh_jid=8105437#app)** — Coinbase
-  - **Location:** Remote - USA | **Source:** Coinbase (GREENHOUSE)
-  - **Experience:** 1–2 YOE
-- **[Software Engineer](https://www.coinbase.com/careers/positions/8003605?gh_jid=8003605#app)** — Coinbase
-  - **Location:** Remote - USA | **Source:** Coinbase (GREENHOUSE)
-  - **Experience:** 1–2 YOE
 - **[Machine Learning Engineer Intern](https://www.coinbase.com/careers/positions/8175441?gh_jid=8175441#app)** — Coinbase
   - **Location:** Hybrid - San Francisco, CA | **Source:** Coinbase (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Machine Learning Engineer](https://www.coinbase.com/careers/positions/7985187?gh_jid=7985187#app)** — Coinbase
-  - **Location:** Remote - India (Remote India) | **Source:** Coinbase (GREENHOUSE)
-  - **Experience:** 1–2 YOE
 - **[Data Engineer Intern](https://www.coinbase.com/careers/positions/8175459?gh_jid=8175459#app)** — Coinbase
   - **Location:** Hybrid - San Francisco, CA | **Source:** Coinbase (GREENHOUSE)
   - **Experience:** Internship (Student)
@@ -563,102 +627,66 @@
 - **[Software Engineering Intern, Frontend](https://jobs.ashbyhq.com/ramp/a13ae586-f4cb-4385-8822-c42b9b54ed74/application)** — Ramp
   - **Location:** Remote (New York, NY (HQ)) | **Source:** Ramp (ASHBY)
   - **Experience:** Internship (Student)
-- **[Software Engineer, Onboarding](https://jobs.ashbyhq.com/ramp/f1b3ca8d-d55f-4159-9a3b-f69ad0d981bc/application)** — Ramp
-  - **Location:** Remote (New York, NY (HQ)) | **Source:** Ramp (ASHBY)
-  - **Experience:** 1–2 YOE
-- **[Software Engineer, Production Engineering](https://jobs.ashbyhq.com/ramp/be496b52-cfbf-494e-b862-61fb4a188b24/application)** — Ramp
-  - **Location:** New York, NY (HQ), Remote (Canada), San Francisco, CA, Remote (US) | **Source:** Ramp (ASHBY)
-  - **Experience:** 1–2 YOE
-- **[Software Engineer, Credit](https://jobs.ashbyhq.com/ramp/5598f7b8-4ae2-4105-a2b4-2d0f55c54c40/application)** — Ramp
-  - **Location:** Remote (New York, NY (HQ)) | **Source:** Ramp (ASHBY)
-  - **Experience:** 1–2 YOE
-- **[Software Engineer, Core Product](https://jobs.ashbyhq.com/ramp/5fe4c64e-9336-4384-9e6f-ff32eeb3fdae/application)** — Ramp
-  - **Location:** Remote (New York, NY (HQ)) | **Source:** Ramp (ASHBY)
-  - **Experience:** 1–2 YOE
-- **[Mobile Engineer, iOS](https://jobs.ashbyhq.com/ramp/4859cd5e-f2a9-44d7-81f7-8bfc0e62369f/application)** — Ramp
-  - **Location:** New York, NY (HQ), Remote (Canada), San Francisco, CA, Remote (US) | **Source:** Ramp (ASHBY)
-  - **Experience:** 0–1 YOE
-- **[Software Engineer, Frontend](https://jobs.ashbyhq.com/ramp/4e64ab86-4e30-403b-b1b9-41dc052570ce/application)** — Ramp
-  - **Location:** New York, NY (HQ), Remote (Canada), San Francisco, CA, Remote (US), Miami, FL | **Source:** Ramp (ASHBY)
-  - **Experience:** 1–2 YOE
-- **[Mobile Engineer, Android](https://jobs.ashbyhq.com/ramp/f564dcf9-9390-4a3f-896f-8047a5086040/application)** — Ramp
-  - **Location:** New York, NY (HQ), Remote (Canada), San Francisco, CA, Remote (US) | **Source:** Ramp (ASHBY)
-  - **Experience:** 0–1 YOE
+- **[Associate Technical Services Engineer II (Tues-Sat Shift)](https://www.mongodb.com/careers/job/?gh_jid=8258710#app)** — MongoDB
+  - **Location:** Milan | **Source:** MongoDB (GREENHOUSE)
+  - **Experience:** Entry-Level / Junior (0–2 YOE)
 - **[Associate Technical Services Engineer II (Cloud)](https://www.mongodb.com/careers/job/?gh_jid=8239148#app)** — MongoDB
   - **Location:** Dublin | **Source:** MongoDB (GREENHOUSE)
-  - **Experience:** Entry-Level / Junior
+  - **Experience:** Entry-Level / Junior (0–2 YOE)
 - **[Associate Technical Services Engineer II (Cloud)](https://www.mongodb.com/careers/job/?gh_jid=8223199#app)** — MongoDB
   - **Location:** Dublin | **Source:** MongoDB (GREENHOUSE)
-  - **Experience:** Entry-Level / Junior
+  - **Experience:** Entry-Level / Junior (0–2 YOE)
 - **[Associate Technical Services Engineer II](https://www.mongodb.com/careers/job/?gh_jid=8234520#app)** — MongoDB
   - **Location:** Toronto | **Source:** MongoDB (GREENHOUSE)
-  - **Experience:** Entry-Level / Junior
+  - **Experience:** Entry-Level / Junior (0–2 YOE)
 - **[Associate Technical Services Engineer II](https://www.mongodb.com/careers/job/?gh_jid=8044218#app)** — MongoDB
   - **Location:** Austin | **Source:** MongoDB (GREENHOUSE)
-  - **Experience:** Entry-Level / Junior
+  - **Experience:** Entry-Level / Junior (0–2 YOE)
 - **[2027 - Software Engineer Intern, Dublin - 6 Month Internship](https://www.mongodb.com/careers/job/?gh_jid=8258279#app)** — MongoDB
   - **Location:** Dublin | **Source:** MongoDB (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Solutions Engineer](https://databricks.com/company/careers/open-positions/job?gh_jid=8886944002#app)** — Databricks
-  - **Location:** Chicago, Illinois | **Source:** Databricks (GREENHOUSE)
-  - **Experience:** 1–2 YOE
-- **[Solutions Engineer](https://databricks.com/company/careers/open-positions/job?gh_jid=8886384002#app)** — Databricks
-  - **Location:** New York City, New York | **Source:** Databricks (GREENHOUSE)
-  - **Experience:** 1–2 YOE
+- **[Software Engineer I - AI Observability](https://jobs.elastic.co/jobs?gh_jid=8260767&gh_jid=8260767#app)** — Elastic
+  - **Location:** Portugal | **Source:** Elastic (GREENHOUSE)
+  - **Experience:** Entry-Level / Junior (0–2 YOE)
+- **[Software Engineer I - AI Observability](https://jobs.elastic.co/jobs?gh_jid=8245844&gh_jid=8245844#app)** — Elastic
+  - **Location:** Spain | **Source:** Elastic (GREENHOUSE)
+  - **Experience:** Entry-Level / Junior (0–2 YOE)
+- **[Software Engineer I - AI Observability](https://jobs.elastic.co/jobs?gh_jid=8260766&gh_jid=8260766#app)** — Elastic
+  - **Location:** Greece | **Source:** Elastic (GREENHOUSE)
+  - **Experience:** Entry-Level / Junior (0–2 YOE)
 - **[Software Engineering Intern (2027 Start) - Winter](https://databricks.com/company/careers/open-positions/job?gh_jid=8732364002#app)** — Databricks
   - **Location:** Bellevue, Washington; Mountain View, California; San Francisco, California | **Source:** Databricks (GREENHOUSE)
   - **Experience:** Internship (Student)
 - **[Software Engineering Intern (2027 Start) - London](https://databricks.com/company/careers/open-positions/job?gh_jid=8847738002#app)** — Databricks
   - **Location:** London, United Kingdom | **Source:** Databricks (GREENHOUSE)
-  - **Experience:** Internship (Enrolled Students)
+  - **Experience:** Internship (Student)
 - **[Software Engineering Intern (2027 Start) - Berlin](https://databricks.com/company/careers/open-positions/job?gh_jid=6866531002#app)** — Databricks
   - **Location:** Berlin, Germany | **Source:** Databricks (GREENHOUSE)
-  - **Experience:** Internship (Enrolled Students)
+  - **Experience:** Internship (Student)
 - **[Software Engineering Intern (2027 Start) - Belgrade](https://databricks.com/company/careers/open-positions/job?gh_jid=7640764002#app)** — Databricks
   - **Location:** Belgrade, Serbia | **Source:** Databricks (GREENHOUSE)
   - **Experience:** Internship (Student)
 - **[Software Engineering Intern (2027 Start) - Amsterdam](https://databricks.com/company/careers/open-positions/job?gh_jid=6866534002#app)** — Databricks
   - **Location:** Amsterdam, Netherlands | **Source:** Databricks (GREENHOUSE)
-  - **Experience:** Internship (Enrolled Students)
+  - **Experience:** Internship (Student)
 - **[Software Engineering Intern (2027 Start) - Aarhus](https://databricks.com/company/careers/open-positions/job?gh_jid=8133710002#app)** — Databricks
   - **Location:** Aarhus, Denmark | **Source:** Databricks (GREENHOUSE)
   - **Experience:** Internship (Student)
 - **[Software Engineering Intern (2027)](https://databricks.com/company/careers/open-positions/job?gh_jid=6865687002#app)** — Databricks
   - **Location:** Bellevue, Washington; Mountain View, California; San Francisco, California; Vancouver, Canada | **Source:** Databricks (GREENHOUSE)
-  - **Experience:** Internship (Enrolled Students)
-- **[Software Engineer - Backend](https://databricks.com/company/careers/open-positions/job?gh_jid=7737233002#app)** — Databricks
-  - **Location:** Aarhus, Denmark | **Source:** Databricks (GREENHOUSE)
-  - **Experience:** 1–2 YOE
-- **[Software Engineer - Backend](https://databricks.com/company/careers/open-positions/job?gh_jid=8029666002#app)** — Databricks
-  - **Location:** Amsterdam, Netherlands | **Source:** Databricks (GREENHOUSE)
-  - **Experience:** 1–2 YOE
+  - **Experience:** Internship (Student)
 - **[PhD GenAI Research Scientist Intern](https://databricks.com/company/careers/open-positions/job?gh_jid=7011263002#app)** — Databricks
   - **Location:** San Francisco, California | **Source:** Databricks (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Manager, Field Engineering (Specialist) - HCLS](https://databricks.com/company/careers/open-positions/job?gh_jid=8614656002#app)** — Databricks
-  - **Location:** Northeast - United States | **Source:** Databricks (GREENHOUSE)
-  - **Experience:** 1–2 YOE
-- **[Manager, Engineering - AI/BI](https://databricks.com/company/careers/open-positions/job?gh_jid=8176503002#app)** — Databricks
-  - **Location:** Vancouver, Canada | **Source:** Databricks (GREENHOUSE)
-  - **Experience:** 1–2 YOE
 - **[Software Engineer Intern (2027) - Austin, TX](https://boards.greenhouse.io/cloudflare/jobs/8199958?gh_jid=8199958#app)** — Cloudflare
   - **Location:** In-Office | **Source:** Cloudflare (GREENHOUSE)
-  - **Experience:** Internship (Enrolled Students)
+  - **Experience:** Internship (Student)
 - **[Software Engineer Intern (2027)](https://boards.greenhouse.io/cloudflare/jobs/8245211?gh_jid=8245211#app)** — Cloudflare
   - **Location:** In-Office | **Source:** Cloudflare (GREENHOUSE)
-  - **Experience:** Internship (Enrolled Students)
+  - **Experience:** Internship (Student)
 - **[Software Engineer Intern (2027)](https://boards.greenhouse.io/cloudflare/jobs/8245197?gh_jid=8245197#app)** — Cloudflare
   - **Location:** In-Office | **Source:** Cloudflare (GREENHOUSE)
-  - **Experience:** Internship (Enrolled Students)
-- **[Technical Support Engineer II](https://careers.datadoghq.com/detail/6759702/?gh_jid=6759702#app)** — Datadog
-  - **Location:** Tokyo, Japan | **Source:** Datadog (GREENHOUSE)
-  - **Experience:** 1–2 YOE
-- **[Technical Support Engineer 2, Premier - Sao Paulo](https://careers.datadoghq.com/detail/8096181/?gh_jid=8096181#app)** — Datadog
-  - **Location:** Sao Paulo, Brazil | **Source:** Datadog (GREENHOUSE)
-  - **Experience:** 1–2 YOE
-- **[Technical Support Engineer 2, Premier - NYC (Japanese Speaking)](https://careers.datadoghq.com/detail/8109441/?gh_jid=8109441#app)** — Datadog
-  - **Location:** New York, New York, USA | **Source:** Datadog (GREENHOUSE)
-  - **Experience:** 1–2 YOE
+  - **Experience:** Internship (Student)
 - **[Software Engineering Intern (Summer)](https://careers.datadoghq.com/detail/8052118/?gh_jid=8052118#app)** — Datadog
   - **Location:** Boston, Massachusetts, USA; New York, New York, USA | **Source:** Datadog (GREENHOUSE)
   - **Experience:** Internship (Student)
@@ -670,7 +698,7 @@
   - **Experience:** Internship (Student)
 - **[Research Science Intern (PhD)](https://careers.datadoghq.com/detail/8203657/?gh_jid=8203657#app)** — Datadog
   - **Location:** New York, New York, USA; Pittsburgh, Pennsylvania, USA | **Source:** Datadog (GREENHOUSE)
-  - **Experience:** Internship (Enrolled Students)
+  - **Experience:** Internship (Student)
 - **[Product Management Intern](https://careers.datadoghq.com/detail/8143729/?gh_jid=8143729#app)** — Datadog
   - **Location:** Paris, France | **Source:** Datadog (GREENHOUSE)
   - **Experience:** Internship (Student)
@@ -683,18 +711,6 @@
 - **[Applied Science Intern](https://careers.datadoghq.com/detail/8181440/?gh_jid=8181440#app)** — Datadog
   - **Location:** Paris, France | **Source:** Datadog (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Software Engineer, Vulnerability Management](https://stripe.com/jobs/search?gh_jid=8089353#app)** — Stripe
-  - **Location:** US - Remote | **Source:** Stripe (GREENHOUSE)
-  - **Experience:** 1–2 YOE
-- **[Software Engineer, Stripe Tax](https://stripe.com/jobs/search?gh_jid=8076626#app)** — Stripe
-  - **Location:** Dublin, Ireland | **Source:** Stripe (GREENHOUSE)
-  - **Experience:** 1–2 YOE
-- **[Software Engineer, Stripe Tax](https://stripe.com/jobs/search?gh_jid=8232358#app)** — Stripe
-  - **Location:** Barcelona | **Source:** Stripe (GREENHOUSE)
-  - **Experience:** 1–2 YOE
-- **[Software Engineer, Security Business Enablement](https://stripe.com/jobs/search?gh_jid=8175656#app)** — Stripe
-  - **Location:** Dublin | **Source:** Stripe (GREENHOUSE)
-  - **Experience:** 1–2 YOE
 - **[Software Engineer, New Grad - Frontend](https://stripe.com/jobs/search?gh_jid=8130927#app)** — Stripe
   - **Location:** Barcelona | **Source:** Stripe (GREENHOUSE)
   - **Experience:** Graduate / New Grad
@@ -716,9 +732,6 @@
 - **[Software Engineer, New Grad](https://stripe.com/jobs/search?gh_jid=8130930#app)** — Stripe
   - **Location:** London | **Source:** Stripe (GREENHOUSE)
   - **Experience:** Graduate / New Grad
-- **[Software Engineer, Metronome Infrastructure](https://stripe.com/jobs/search?gh_jid=8231439#app)** — Stripe
-  - **Location:** Toronto, Vancouver, Canada-Remote | **Source:** Stripe (GREENHOUSE)
-  - **Experience:** 1–2 YOE
 - **[Software Engineer, Intern (Summer or Winter)](https://stripe.com/jobs/search?gh_jid=8130805#app)** — Stripe
   - **Location:** Toronto | **Source:** Stripe (GREENHOUSE)
   - **Experience:** Internship (Student)
@@ -742,52 +755,28 @@
   - **Experience:** Internship (Student)
 - **[Software Engineer, Early Career — Immediate Start](https://stripe.com/jobs/search?gh_jid=8212508#app)** — Stripe
   - **Location:** San Francisco, Seattle, New York | **Source:** Stripe (GREENHOUSE)
-  - **Experience:** Graduate / New Grad
+  - **Experience:** Entry-Level / Junior (0–2 YOE)
 - **[Software Engineer, Early Career — Immediate Start](https://stripe.com/jobs/search?gh_jid=8212517#app)** — Stripe
   - **Location:** Toronto | **Source:** Stripe (GREENHOUSE)
+  - **Experience:** Entry-Level / Junior (0–2 YOE)
+- **[Backend/API Engineer, Money as a Service](https://stripe.com/jobs/search?gh_jid=6176758#app)** — Stripe
+  - **Location:** US | **Source:** Stripe (GREENHOUSE)
   - **Experience:** Graduate / New Grad
-- **[Software Engineer](https://stripe.com/jobs/search?gh_jid=8267736#app)** — Stripe
-  - **Location:** Seattle, WA | **Source:** Stripe (GREENHOUSE)
-  - **Experience:** 1–2 YOE
-- **[Machine Learning Engineer, Radar](https://stripe.com/jobs/search?gh_jid=8243617#app)** — Stripe
-  - **Location:** Seattle | **Source:** Stripe (GREENHOUSE)
-  - **Experience:** 1–2 YOE
-- **[IT Support Engineer](https://stripe.com/jobs/search?gh_jid=8265151#app)** — Stripe
-  - **Location:** New York | **Source:** Stripe (GREENHOUSE)
-  - **Experience:** 1–2 YOE
-- **[Firmware Engineer](https://stripe.com/jobs/search?gh_jid=8040825#app)** — Stripe
-  - **Location:** Taipei City | **Source:** Stripe (GREENHOUSE)
-  - **Experience:** 1–2 YOE
-- **[Android Engineer, Terminal - CA](https://stripe.com/jobs/search?gh_jid=8274893#app)** — Stripe
-  - **Location:** Toronto, CA | **Source:** Stripe (GREENHOUSE)
-  - **Experience:** 1–2 YOE
-- **[Android BSP Engineer](https://stripe.com/jobs/search?gh_jid=8239006#app)** — Stripe
-  - **Location:** Taipei, Taiwan | **Source:** Stripe (GREENHOUSE)
-  - **Experience:** 1–2 YOE
 - **[Software Engineer, New Grad (2027)](https://jobs.ashbyhq.com/sentry/f345b525-b2e9-4dc1-bec1-85fb4c3b3cf2/application)** — Sentry
   - **Location:** Remote (Vienna, Austria) | **Source:** Sentry (ASHBY)
   - **Experience:** Graduate / New Grad
 - **[Software Engineer, Intern (Summer 2027)](https://jobs.ashbyhq.com/sentry/fa522ac5-fc9f-4ce1-a191-842496a235a2/application)** — Sentry
   - **Location:** Remote (Vienna, Austria) | **Source:** Sentry (ASHBY)
-  - **Experience:** Internship (Enrolled Students)
+  - **Experience:** Internship (Student)
 - **[ML Research Intern](https://jobs.ashbyhq.com/modal/38888294-6bc7-4dab-b072-6d0f0c2ed79a/application)** — Modal Labs
   - **Location:** New York, San Francisco | **Source:** Modal Labs (ASHBY)
   - **Experience:** Internship (Student)
-- **[Forward Deployed Engineer - ML](https://jobs.ashbyhq.com/modal/9fadb51f-ce11-41b1-84d5-470e66cc8ee9/application)** — Modal Labs
-  - **Location:** New York, San Francisco | **Source:** Modal Labs (ASHBY)
-  - **Experience:** 1–2 YOE
 - **[Software Engineering Intern – Winter 2027](https://jobs.ashbyhq.com/replit/7c3c9d29-cec2-4367-8564-eadaed165aea/application)** — Replit
   - **Location:** Remote (Foster City, CA) | **Source:** Replit (ASHBY)
   - **Experience:** Internship (Student)
 - **[Software Engineer Intern (Winter 2027)](https://jobs.ashbyhq.com/cohere/8c035d3d-081d-4c8a-914a-72f4efaad254/application)** — Cohere
   - **Location:** Remote (Canada, Dubai, London, United States, United Kingdom) | **Source:** Cohere (ASHBY)
-  - **Experience:** Internship (Enrolled Students)
-- **[Frontend Engineer, AI Observability & Evals Platform](https://jobs.ashbyhq.com/langchain/f7de4819-e7aa-4dfb-9acd-8b81ad8caf2c/application)** — LangChain
-  - **Location:** San Francisco, CA, Boston, MA, New York, NY | **Source:** LangChain (ASHBY)
-  - **Experience:** 1–2 YOE
-- **[FullStack Engineer,  AI Observability & Evals Platform (LangSmith)](https://jobs.ashbyhq.com/langchain/ddf92275-1cc3-49c0-9f25-e8ded43b07f6/application)** — LangChain
-  - **Location:** San Francisco, CA, Boston, MA, New York, NY | **Source:** LangChain (ASHBY)
-  - **Experience:** 1–2 YOE
+  - **Experience:** Internship (Student)
 - **[Software Engineer, New Grad 2027](https://jobs.ashbyhq.com/cursor/d0e5b41d-84ab-4887-bd3a-55589b11dd7b/application)** — Cursor (Anysphere)
   - **Location:** San Francisco, New York, Palo Alto, CA | **Source:** Cursor (Anysphere) (ASHBY)
   - **Experience:** Graduate / New Grad
@@ -796,42 +785,114 @@
   - **Experience:** Internship (Student)
 - **[Internship - Search Backend Infra Engineer](https://jobs.ashbyhq.com/perplexity/be94e89b-89d5-4f2a-a58b-7929c8d97f92/application)** — Perplexity AI
   - **Location:** Remote (Belgrade) | **Source:** Perplexity AI (ASHBY)
-  - **Experience:** Internship (Enrolled Students)
+  - **Experience:** Internship (Student)
 - **[Internship - Search Machine Learning Engineer](https://jobs.ashbyhq.com/perplexity/9246cf02-26fd-4ae8-90c5-639c6e85e9e2/application)** — Perplexity AI
   - **Location:** Belgrade | **Source:** Perplexity AI (ASHBY)
-  - **Experience:** Internship (Enrolled Students)
-- **[Software Engineer- SaaS O365](https://www.rubrik.com/company/careers/departments/job.8256407?gh_jid=8256407#app)** — Rubrik
+  - **Experience:** Internship (Student)
+- **[ENG Project/ Program - Intern](https://www.rubrik.com/company/careers/departments/job.8166514?gh_jid=8166514#app)** — Rubrik
   - **Location:** Bangalore | **Source:** Rubrik (GREENHOUSE)
-  - **Experience:** 0–2 YOE (Fresher Friendly)
-- **[Software Engineer - Reliability (US Citizen)](https://www.rubrik.com/company/careers/departments/job.8177762?gh_jid=8177762#app)** — Rubrik
-  - **Location:** Palo Alto, CA | **Source:** Rubrik (GREENHOUSE)
-  - **Experience:** 1–2 YOE
-- **[Software Engineer - Product Platform Security](https://www.rubrik.com/company/careers/departments/job.8243737?gh_jid=8243737#app)** — Rubrik
-  - **Location:** Palo Alto, CA | **Source:** Rubrik (GREENHOUSE)
-  - **Experience:** 0–2 YOE (Fresher Friendly)
-- **[Software Engineer - Cloud: Azure](https://www.rubrik.com/company/careers/departments/job.8258200?gh_jid=8258200#app)** — Rubrik
-  - **Location:** Bangalore | **Source:** Rubrik (GREENHOUSE)
-  - **Experience:** 0–2 YOE (Fresher Friendly)
-- **[Software Engineer, Applied Emerging Talent (2027)](https://jobs.ashbyhq.com/openai/55150071-fce8-48f5-aea4-14ed78b83511/application)** — OpenAI
-  - **Location:** Remote (San Francisco) | **Source:** OpenAI (ASHBY)
-  - **Experience:** Fresher (0 YOE)
-- **[Software Developer in Observability](https://job-boards.greenhouse.io/canonical/jobs/2166631#app)** — Canonical
-  - **Location:** Home based - EMEA | **Source:** Canonical (GREENHOUSE)
-  - **Experience:** Entry-Level / Junior
+  - **Experience:** Internship (Student)
 - **[Junior Ubuntu Software Engineer](https://job-boards.greenhouse.io/canonical/jobs/6707669#app)** — Canonical
   - **Location:** Home based - Worldwide | **Source:** Canonical (GREENHOUSE)
-  - **Experience:** Entry-Level / Junior
+  - **Experience:** Entry-Level / Junior (0–2 YOE)
 - **[Junior Linux Kernel Engineer - Ubuntu](https://job-boards.greenhouse.io/canonical/jobs/5370815#app)** — Canonical
   - **Location:** Home based - Worldwide | **Source:** Canonical (GREENHOUSE)
-  - **Experience:** Entry-Level / Junior
+  - **Experience:** Entry-Level / Junior (0–2 YOE)
 - **[Graduate Software Engineer, Open Source and Linux, Canonical Ubuntu](https://job-boards.greenhouse.io/canonical/jobs/8249005#app)** — Canonical
   - **Location:** Home based - Worldwide | **Source:** Canonical (GREENHOUSE)
-  - **Experience:** 2026 Batch Eligible
-- **[C++/Rust Graphics and Windowing System Software Engineer - Mir](https://job-boards.greenhouse.io/canonical/jobs/4439935#app)** — Canonical
-  - **Location:** Home Based - APAC; Home based - EMEA | **Source:** Canonical (GREENHOUSE)
-  - **Experience:** 1–2 YOE
+  - **Experience:** Graduate / New Grad
 
-## India-Eligible Roles (Remote & On-Site) (368)
+## India-Eligible Roles (Remote & On-Site) (405)
+- **[Manager Site Reliability Engineer](https://jobs.lever.co/zeta/cac1b9e2-b9fd-4450-8d20-16d3c4f37a10/apply)** — Zeta (Hyderabad)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.lever.co/zeta/cac1b9e2-b9fd-4450-8d20-16d3c4f37a10/apply)
+- **[Lead Site Reliability Engineer](https://jobs.lever.co/zeta/803792f5-0e9c-45bc-82ce-c0a552ce0cf8/apply)** — Zeta (Hyderabad/Bangalore)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.lever.co/zeta/803792f5-0e9c-45bc-82ce-c0a552ce0cf8/apply)
+- **[Tech Lead / Software Development Engineer III](https://jobs.lever.co/safe/7d447182-98e0-4758-9fa8-bdc10a1415b9/apply)** — Safe Security (Bengaluru)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.lever.co/safe/7d447182-98e0-4758-9fa8-bdc10a1415b9/apply)
+- **[Staff Engineer](https://jobs.lever.co/safe/7a1fef98-15ab-49cb-bf96-0b612470331a/apply)** — Safe Security (Bengaluru)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.lever.co/safe/7a1fef98-15ab-49cb-bf96-0b612470331a/apply)
+- **[Software Development Engineer in Test III (SDET III)](https://jobs.lever.co/safe/5b26cd61-68e4-4e19-bda2-d47c73764ac0/apply)** — Safe Security (New Delhi)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.lever.co/safe/5b26cd61-68e4-4e19-bda2-d47c73764ac0/apply)
+- **[Software Development Engineer II – Sensors / Systems & Security Engineering](https://jobs.lever.co/safe/d15de9fc-f1f9-4123-9149-d39398bd7988/apply)** — Safe Security (Bengaluru)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.lever.co/safe/d15de9fc-f1f9-4123-9149-d39398bd7988/apply)
+- **[Software Development Engineer II - Android](https://jobs.lever.co/safe/454976f8-9c35-460c-bc24-588de8f328b3/apply)** — Safe Security (Bengaluru)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.lever.co/safe/454976f8-9c35-460c-bc24-588de8f328b3/apply)
+- **[Software Development Engineer II](https://jobs.lever.co/safe/9510407e-70d3-44d6-83f3-feecf7bd729c/apply)** — Safe Security (Bengaluru)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.lever.co/safe/9510407e-70d3-44d6-83f3-feecf7bd729c/apply)
+- **[Software Development Engineer I](https://jobs.lever.co/safe/91e23536-2a94-496c-9c74-9dbfd815923f/apply)** — Safe Security (Bengaluru)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.lever.co/safe/91e23536-2a94-496c-9c74-9dbfd815923f/apply)
+- **[Software Development Engineer I](https://jobs.lever.co/safe/6c2f5678-38a5-40ac-a0d7-f5274a1fd620/apply)** — Safe Security (New Delhi)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.lever.co/safe/6c2f5678-38a5-40ac-a0d7-f5274a1fd620/apply)
+- **[SDE III - Engineering Productivity (AI)](https://jobs.lever.co/safe/d27c2846-c34b-461a-bcce-b8889014102e/apply)** — Safe Security (Bengaluru)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.lever.co/safe/d27c2846-c34b-461a-bcce-b8889014102e/apply)
+- **[Principal Engineer - AI](https://jobs.lever.co/safe/47ce9d2d-a8de-44d9-aa96-241987c67211/apply)** — Safe Security (Bengaluru)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.lever.co/safe/47ce9d2d-a8de-44d9-aa96-241987c67211/apply)
+- **[Engineering Manager](https://jobs.lever.co/safe/89fb68f8-df2c-4a33-90a6-4fd5ef71ad18/apply)** — Safe Security (Bengaluru)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.lever.co/safe/89fb68f8-df2c-4a33-90a6-4fd5ef71ad18/apply)
+- **[SDE - 3 - Frontend](https://job-boards.greenhouse.io/cloudsek/jobs/6139513004#app)** — CloudSEK (Bengaluru, Karnataka, India)
+  - **Arrangement:** hybrid | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/cloudsek/jobs/6139513004#app)
+- **[Software Engineer - Model API Platform](https://jobs.ashbyhq.com/sarvam/0371342b-5cb8-487b-9310-4d0eb5b37f47/application)** — Sarvam AI (Bengaluru)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.ashbyhq.com/sarvam/0371342b-5cb8-487b-9310-4d0eb5b37f47/application)
+- **[Staff Engineer - Telephony](https://jobs.ashbyhq.com/sarvam/ae7aa8a8-1f60-45f2-ac9d-09b48d4adbef/application)** — Sarvam AI (Bengaluru)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.ashbyhq.com/sarvam/ae7aa8a8-1f60-45f2-ac9d-09b48d4adbef/application)
+- **[Staff Engineer - Systems Engineering](https://jobs.ashbyhq.com/sarvam/d71ec2a3-3de6-4380-95f6-41cfc2bbdbf2/application)** — Sarvam AI (Bengaluru)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.ashbyhq.com/sarvam/d71ec2a3-3de6-4380-95f6-41cfc2bbdbf2/application)
+- **[Staff Software Engineer - Frontend](https://jobs.ashbyhq.com/sarvam/b60ac66f-a2d7-4354-b67a-aa0de5ad7e3e/application)** — Sarvam AI (Bengaluru)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.ashbyhq.com/sarvam/b60ac66f-a2d7-4354-b67a-aa0de5ad7e3e/application)
+- **[Agent Engineer](https://jobs.ashbyhq.com/sarvam/36f89b00-2010-4d23-aae3-17a2f53d9eaa/application)** — Sarvam AI (Bengaluru)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.ashbyhq.com/sarvam/36f89b00-2010-4d23-aae3-17a2f53d9eaa/application)
+- **[DevOps Engineer](https://jobs.ashbyhq.com/sarvam/d2d593e6-be5a-4431-b1fa-86f18d1c7edf/application)** — Sarvam AI (Bengaluru)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.ashbyhq.com/sarvam/d2d593e6-be5a-4431-b1fa-86f18d1c7edf/application)
+- **[Platform Engineer - AI Infrastructure](https://jobs.ashbyhq.com/sarvam/fcb15601-6440-41f7-aa79-b9992057a4b2/application)** — Sarvam AI (Bengaluru, Chennai)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.ashbyhq.com/sarvam/fcb15601-6440-41f7-aa79-b9992057a4b2/application)
+- **[Infrastructure SRE - HPC](https://jobs.ashbyhq.com/sarvam/e1dd678f-6e25-48b4-82d8-a1a7d10a78d6/application)** — Sarvam AI (Bengaluru, Chennai)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.ashbyhq.com/sarvam/e1dd678f-6e25-48b4-82d8-a1a7d10a78d6/application)
+- **[Staff Engineer, API Platform](https://jobs.ashbyhq.com/sarvam/48b2c236-a7e7-475d-b98b-4eb942e85dc7/application)** — Sarvam AI (Bengaluru)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.ashbyhq.com/sarvam/48b2c236-a7e7-475d-b98b-4eb942e85dc7/application)
+- **[ML Engineer (Training Infra), Foundational Models](https://jobs.ashbyhq.com/sarvam/e9fb1269-fc4b-4879-aa35-0b75a8c83611/application)** — Sarvam AI (Bengaluru)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.ashbyhq.com/sarvam/e9fb1269-fc4b-4879-aa35-0b75a8c83611/application)
+- **[Staff Engineer, Product Infrastructure](https://jobs.ashbyhq.com/sarvam/10f11bb2-fe15-4743-9b3f-81da6743ea6a/application)** — Sarvam AI (Bengaluru)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.ashbyhq.com/sarvam/10f11bb2-fe15-4743-9b3f-81da6743ea6a/application)
+- **[Frontend Engineer, Chanakya](https://jobs.ashbyhq.com/sarvam/10a352d0-a65b-4599-8998-e09deef34349/application)** — Sarvam AI (Bengaluru)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.ashbyhq.com/sarvam/10a352d0-a65b-4599-8998-e09deef34349/application)
+- **[ML Ops Engineer, Chanakya](https://jobs.ashbyhq.com/sarvam/e7f783e8-6378-4158-97d5-48a397a91698/application)** — Sarvam AI (Delhi)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.ashbyhq.com/sarvam/e7f783e8-6378-4158-97d5-48a397a91698/application)
+- **[Strategic Deployment Engineer, Chanakya](https://jobs.ashbyhq.com/sarvam/87d5a5af-ea7d-4b94-a0fa-81dc64e54907/application)** — Sarvam AI (Delhi)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.ashbyhq.com/sarvam/87d5a5af-ea7d-4b94-a0fa-81dc64e54907/application)
+- **[Embedded Infrastructure Engineer, Chanakya](https://jobs.ashbyhq.com/sarvam/b2201b5e-1e96-497a-962c-bca1768f75fd/application)** — Sarvam AI (Delhi)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.ashbyhq.com/sarvam/b2201b5e-1e96-497a-962c-bca1768f75fd/application)
+- **[Database Migration Engineer](https://job-boards.greenhouse.io/sigmoid/jobs/8829803002#app)** — Sigmoid (Bengaluru, Karnataka, India)
+  - **Arrangement:** hybrid | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/sigmoid/jobs/8829803002#app)
 - **[Senior DevOps Engineer](https://www.netradyne.com/company/careers?gh_jid=4692391005#app)** — Netradyne (Bengaluru, Karnataka, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.netradyne.com/company/careers?gh_jid=4692391005#app)
@@ -841,21 +902,21 @@
 - **[SDE Intern - Backend](https://job-boards.greenhouse.io/cloudsek/jobs/6222340004#app)** — CloudSEK (Bengaluru, Karnataka, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/cloudsek/jobs/6222340004#app)
-- **[SDE - 3 - Frontend](https://job-boards.greenhouse.io/cloudsek/jobs/6139513004#app)** — CloudSEK (Bengaluru, Karnataka, India)
+- **[SDE Intern - Backend](https://job-boards.greenhouse.io/cloudsek/jobs/6222340004#app)** — CloudSEK (Bengaluru, Karnataka, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/cloudsek/jobs/6139513004#app)
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/cloudsek/jobs/6222340004#app)
 - **[Software Development Engineer II](https://job-boards.greenhouse.io/sigmoid/jobs/4808098002#app)** — Sigmoid (Bengaluru, Karnataka, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/sigmoid/jobs/4808098002#app)
 - **[Full Stack Software Development Engineer II](https://job-boards.greenhouse.io/sigmoid/jobs/8741978002#app)** — Sigmoid (Bengaluru, Karnataka, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/sigmoid/jobs/8741978002#app)
+- **[Full Stack Software Development Engineer II](https://job-boards.greenhouse.io/sigmoid/jobs/8741978002#app)** — Sigmoid (Bengaluru, Karnataka, India)
+  - **Arrangement:** hybrid | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/sigmoid/jobs/8741978002#app)
 - **[Senior Staff Machine Learning Engineer](https://www.netradyne.com/company/careers?gh_jid=4739224005#app)** — Netradyne (Bengaluru, Karnataka, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.netradyne.com/company/careers?gh_jid=4739224005#app)
-- **[Senior Staff Engineer - SDE](https://www.netradyne.com/company/careers?gh_jid=4722170005#app)** — Netradyne (Bengaluru, Karnataka, India)
-  - **Arrangement:** hybrid | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://www.netradyne.com/company/careers?gh_jid=4722170005#app)
 - **[Senior Staff Engineer - Backend & Data Engineering](https://www.netradyne.com/company/careers?gh_jid=4743105005#app)** — Netradyne (Bengaluru, Karnataka, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.netradyne.com/company/careers?gh_jid=4743105005#app)
@@ -1696,6 +1757,12 @@
 - **[Staff Site Reliability Engineer - Monitoring and Anomaly Detection (Monetization)](https://job-boards.greenhouse.io/gitlab/jobs/8615268002#app)** — GitLab (Bangalore, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/gitlab/jobs/8615268002#app)
+- **[Staff Site Reliability Engineer - Monitoring and Anomaly Detection (Monetization)](https://job-boards.greenhouse.io/gitlab/jobs/8615268002#app)** — GitLab (Bangalore, India)
+  - **Arrangement:** hybrid | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/gitlab/jobs/8615268002#app)
+- **[Staff Frontend Engineer](https://job-boards.greenhouse.io/gitlab/jobs/8826965002#app)** — GitLab (Bangalore, India)
+  - **Arrangement:** hybrid | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/gitlab/jobs/8826965002#app)
 - **[Staff Frontend Engineer](https://job-boards.greenhouse.io/gitlab/jobs/8826965002#app)** — GitLab (Bangalore, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/gitlab/jobs/8826965002#app)
@@ -1708,9 +1775,15 @@
 - **[Site Reliability Engineer, Cells Infrastructure](https://job-boards.greenhouse.io/gitlab/jobs/8867756002#app)** — GitLab (Bangalore, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/gitlab/jobs/8867756002#app)
+- **[Site Reliability Engineer, Cells Infrastructure](https://job-boards.greenhouse.io/gitlab/jobs/8867756002#app)** — GitLab (Bangalore, India)
+  - **Arrangement:** hybrid | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/gitlab/jobs/8867756002#app)
 - **[Senior Software Engineer, SSCS : Authentication](https://job-boards.greenhouse.io/gitlab/jobs/8878486002#app)** — GitLab (Bangalore, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/gitlab/jobs/8878486002#app)
+- **[Senior Site Reliability Engineer - Monitoring and Anomaly Detection (Monetization)](https://job-boards.greenhouse.io/gitlab/jobs/8615319002#app)** — GitLab (Bangalore, India)
+  - **Arrangement:** hybrid | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/gitlab/jobs/8615319002#app)
 - **[Senior Site Reliability Engineer - Monitoring and Anomaly Detection (Monetization)](https://job-boards.greenhouse.io/gitlab/jobs/8615319002#app)** — GitLab (Bangalore, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/gitlab/jobs/8615319002#app)
@@ -1726,6 +1799,12 @@
 - **[People Systems Engineer](https://job-boards.greenhouse.io/gitlab/jobs/8861748002#app)** — GitLab (Bangalore, India; Remote, Poland (Remote India))
   - **Arrangement:** remote | **Remote Scope:** india_only
   - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/gitlab/jobs/8861748002#app)
+- **[People Systems Engineer](https://job-boards.greenhouse.io/gitlab/jobs/8861748002#app)** — GitLab (Bangalore, India; Remote, Poland (Remote India))
+  - **Arrangement:** remote | **Remote Scope:** india_only
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/gitlab/jobs/8861748002#app)
+- **[Intermediate Backend Engineer, India](https://job-boards.greenhouse.io/gitlab/jobs/8775507002#app)** — GitLab (Bangalore, India)
+  - **Arrangement:** hybrid | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/gitlab/jobs/8775507002#app)
 - **[Intermediate Backend Engineer, India](https://job-boards.greenhouse.io/gitlab/jobs/8775507002#app)** — GitLab (Bangalore, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/gitlab/jobs/8775507002#app)
@@ -1744,6 +1823,9 @@
 - **[Engineering Manager](https://job-boards.greenhouse.io/gitlab/jobs/8799044002#app)** — GitLab (Bangalore, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/gitlab/jobs/8799044002#app)
+- **[Director, Engineering, Platform Operations & Productivity](https://job-boards.greenhouse.io/gitlab/jobs/8626772002#app)** — GitLab (Bangalore, India)
+  - **Arrangement:** hybrid | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/gitlab/jobs/8626772002#app)
 - **[Director, Engineering, Platform Operations & Productivity](https://job-boards.greenhouse.io/gitlab/jobs/8626772002#app)** — GitLab (Bangalore, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/gitlab/jobs/8626772002#app)
@@ -1937,27 +2019,677 @@
   - **Arrangement:** remote | **Remote Scope:** open_worldwide
   - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/3433732#app)
 
-## Roles with Unspecified Experience Criteria (670)
+## Roles with Unspecified Experience Criteria (1242)
 *Note: JobRadar strictly separates roles whose postings do not state minimum or maximum years of experience.*
-- **[Software Engineer, Product Experience (Energy Storage)](https://job-boards.greenhouse.io/verse/jobs/5383957008#app)** — VerSe Innovation (Dailyhunt) (San Francisco, CA) [Experience not specified]
-- **[Software Engineer, Distributed Systems](https://job-boards.greenhouse.io/verse/jobs/5383955008#app)** — VerSe Innovation (Dailyhunt) (San Francisco, CA) [Experience not specified]
+- **[Software Development Engineer in Test III (SDET III)](https://jobs.lever.co/safe/5b26cd61-68e4-4e19-bda2-d47c73764ac0/apply)** — Safe Security (New Delhi) [Experience not specified]
+- **[Software Development Engineer II – Sensors / Systems & Security Engineering](https://jobs.lever.co/safe/d15de9fc-f1f9-4123-9149-d39398bd7988/apply)** — Safe Security (Bengaluru) [Experience not specified]
+- **[Software Development Engineer II - Android](https://jobs.lever.co/safe/454976f8-9c35-460c-bc24-588de8f328b3/apply)** — Safe Security (Bengaluru) [Experience not specified]
+- **[Software Development Engineer II](https://jobs.lever.co/safe/9510407e-70d3-44d6-83f3-feecf7bd729c/apply)** — Safe Security (Bengaluru) [Experience not specified]
+- **[SDE III - Engineering Productivity (AI)](https://jobs.lever.co/safe/d27c2846-c34b-461a-bcce-b8889014102e/apply)** — Safe Security (Bengaluru) [Experience not specified]
 - **[SDE - 3 - Frontend](https://job-boards.greenhouse.io/cloudsek/jobs/6139513004#app)** — CloudSEK (Bengaluru, Karnataka, India) [Experience not specified]
-- **[System Software Engineer, Cloud (C++/Python)](https://job-boards.greenhouse.io/purestorage/jobs/8096230#app)** — Pure Storage (Prague, Czech Republic) [Experience not specified]
-- **[Sr. Java SW Engineer, Data Management team](https://job-boards.greenhouse.io/purestorage/jobs/8170808#app)** — Pure Storage (Prague, Czech Republic) [Experience not specified]
-- **[Software Engineer, Janus team, DDX](https://job-boards.greenhouse.io/purestorage/jobs/8161535#app)** — Pure Storage (Prague, Czech Republic) [Experience not specified]
-- **[Software Engineer Grad 2027](https://job-boards.greenhouse.io/purestorage/jobs/8249851#app)** — Pure Storage (Santa Clara, California) [Experience not specified]
-- **[Software Engineer, Containers](https://job-boards.greenhouse.io/purestorage/jobs/8207603#app)** — Pure Storage (Prague, Czech Republic) [Experience not specified]
-- **[Software Engineer, Backend (Java)](https://job-boards.greenhouse.io/purestorage/jobs/8096074#app)** — Pure Storage (Prague, Czech Republic) [Experience not specified]
-- **[Software Engineer](https://job-boards.greenhouse.io/purestorage/jobs/8102970#app)** — Pure Storage (Santa Clara, California) [Experience not specified]
-- *...and 660 more unspecified experience roles.*
+- **[Software Engineer - Model API Platform](https://jobs.ashbyhq.com/sarvam/0371342b-5cb8-487b-9310-4d0eb5b37f47/application)** — Sarvam AI (Bengaluru) [Experience not specified]
+- **[Agent Engineer](https://jobs.ashbyhq.com/sarvam/36f89b00-2010-4d23-aae3-17a2f53d9eaa/application)** — Sarvam AI (Bengaluru) [Experience not specified]
+- **[DevOps Engineer](https://jobs.ashbyhq.com/sarvam/d2d593e6-be5a-4431-b1fa-86f18d1c7edf/application)** — Sarvam AI (Bengaluru) [Experience not specified]
+- **[Platform Engineer - AI Infrastructure](https://jobs.ashbyhq.com/sarvam/fcb15601-6440-41f7-aa79-b9992057a4b2/application)** — Sarvam AI (Bengaluru, Chennai) [Experience not specified]
+- *...and 1232 more unspecified experience roles.*
 
-## Materially Changed Job Listings (4)
-- **[Partner Applied AI Engineer - LATAM](https://jobs.ashbyhq.com/openai/e808f3eb-f1bc-42ed-bf0c-12e339cabc92/application)** — OpenAI: Experience reclassified from Experience not specified to 8+ YOE (Senior / Mid)
-- **[Forward Deployed Engineer - London](https://jobs.ashbyhq.com/openai/cf83e70e-6949-480f-ad97-df0f22cd0283/application)** — OpenAI: Experience reclassified from Experience not specified to 5+ YOE (Senior / Mid)
-- **[Software Engineer, OpenAI Presence](https://jobs.ashbyhq.com/openai/b94099f6-8418-48b0-82b5-5953a27d636f/application)** — OpenAI: Experience reclassified from Experience not specified to 9+ YOE (Senior / Mid)
-- **[Software Engineer, OpenAI Presence](https://jobs.ashbyhq.com/openai/b94099f6-8418-48b0-82b5-5953a27d636f/application)** — OpenAI: Experience reclassified from Experience not specified to 9+ YOE (Senior / Mid)
+## Materially Changed Job Listings (645)
+- **[Software Engineer - Database Engineering](https://jobs.ashbyhq.com/snowflake/db1375f0-ea5d-404a-b640-259f94dbc995/application)** — Snowflake: Experience reclassified from 1–2 YOE to Experience not specified; 2026 Grad eligibility changed to Not eligible
+- **[Machine Learning Engineer II (Underwriting ML)](https://job-boards.greenhouse.io/affirm/jobs/7822387003#app)** — Affirm: Experience reclassified from 1–2 YOE to Experience not specified; 2026 Grad eligibility changed to Not eligible
+- **[Cloud Platform Engineer](https://job-boards.greenhouse.io/rockstargames/jobs/7800927003#app)** — Rockstar Games: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Software Development Engineer II](https://job-boards.greenhouse.io/sigmoid/jobs/4808098002#app)** — Sigmoid: Experience reclassified from 3+ YOE (Senior / Mid) to Experience not specified
+- **[Full Stack Software Development Engineer II](https://job-boards.greenhouse.io/sigmoid/jobs/8741978002#app)** — Sigmoid: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Full Stack Software Development Engineer II](https://job-boards.greenhouse.io/sigmoid/jobs/8741978002#app)** — Sigmoid: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[UI Programmer](https://epicgames.com/careers/jobs/5838212004?gh_jid=5838212004#app)** — Epic Games: Experience reclassified from 30+ YOE (Senior / Mid) to Experience not specified
+- **[Machine Learning Programmer, Memory](https://epicgames.com/careers/jobs/6141148004?gh_jid=6141148004#app)** — Epic Games: Experience reclassified from 3+ YOE (Senior / Mid) to Experience not specified
+- **[Machine Learning Programmer, Memory](https://epicgames.com/careers/jobs/6142411004?gh_jid=6142411004#app)** — Epic Games: Experience reclassified from 3+ YOE (Senior / Mid) to Experience not specified
+- **[Machine Learning Engineer, Memory](https://epicgames.com/careers/jobs/6141143004?gh_jid=6141143004#app)** — Epic Games: Experience reclassified from 3+ YOE (Senior / Mid) to Experience not specified
+- **[Machine Learning Engineer, Memory](https://epicgames.com/careers/jobs/6142418004?gh_jid=6142418004#app)** — Epic Games: Experience reclassified from 3+ YOE (Senior / Mid) to Experience not specified
+- **[Machine Learning Engineer, Memory](https://epicgames.com/careers/jobs/6134271004?gh_jid=6134271004#app)** — Epic Games: Experience reclassified from 3+ YOE (Senior / Mid) to Experience not specified
+- **[Graphics Programmer](https://job-boards.greenhouse.io/rockstargames/jobs/7751501003#app)** — Rockstar Games: Experience reclassified from 1–2 YOE to Experience not specified; 2026 Grad eligibility changed to Not eligible
+- **[Graphics Programmer](https://job-boards.greenhouse.io/rockstargames/jobs/7751501003#app)** — Rockstar Games: Experience reclassified from 1–2 YOE to Experience not specified; 2026 Grad eligibility changed to Not eligible
+- **[Sr. Java/Kotlin Software Engineer, Everpure Resilience](https://job-boards.greenhouse.io/purestorage/jobs/8170335#app)** — Pure Storage: Experience reclassified from 3+ YOE (Senior / Mid) to Experience not specified
+- **[Software Quality Engineer, Hyperscale Line of Business](https://job-boards.greenhouse.io/purestorage/jobs/8168627#app)** — Pure Storage: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer, (Java/Python) Backend Engineer](https://job-boards.greenhouse.io/purestorage/jobs/8162326#app)** — Pure Storage: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer](https://job-boards.greenhouse.io/purestorage/jobs/8065306#app)** — Pure Storage: Experience reclassified from 6+ YOE (Senior / Mid) to Experience not specified
+- **[Signal Integrity Hardware Engineer](https://job-boards.greenhouse.io/purestorage/jobs/7528412#app)** — Pure Storage: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[SDET, Portworx](https://job-boards.greenhouse.io/purestorage/jobs/8130085#app)** — Pure Storage: Experience reclassified from 8+ YOE (Senior / Mid) to Experience not specified
+- **[SDET, Portworx](https://job-boards.greenhouse.io/purestorage/jobs/8130062#app)** — Pure Storage: Experience reclassified from 8+ YOE (Senior / Mid) to Experience not specified
+- **[Quality Systems Engineer - FlashBlade and FlashArray](https://job-boards.greenhouse.io/purestorage/jobs/8210922#app)** — Pure Storage: Experience reclassified from 10+ YOE (Senior / Mid) to Experience not specified
+- **[Professional Services Engineer (with Kubernetes)](https://job-boards.greenhouse.io/purestorage/jobs/8035152#app)** — Pure Storage: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Linux Kernel Software Engineer - Systems Engineering](https://job-boards.greenhouse.io/purestorage/jobs/8214712#app)** — Pure Storage: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Hardware Design Engineer, Systems](https://job-boards.greenhouse.io/purestorage/jobs/8180150#app)** — Pure Storage: Experience reclassified from 8+ YOE (Senior / Mid) to Experience not specified
+- **[Hardware Debug and Validation Engineer](https://job-boards.greenhouse.io/purestorage/jobs/7985282#app)** — Pure Storage: Experience reclassified from 7+ YOE (Senior / Mid) to Experience not specified
+- **[Forward Deployed Engineering, Portworx](https://job-boards.greenhouse.io/purestorage/jobs/8113513#app)** — Pure Storage: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[DRAM Hardware Engineer, Systems](https://job-boards.greenhouse.io/purestorage/jobs/8180242#app)** — Pure Storage: Experience reclassified from 7+ YOE (Senior / Mid) to Experience not specified
+- **[Data Scientist Engineer, Digital Experience](https://job-boards.greenhouse.io/purestorage/jobs/8237850#app)** — Pure Storage: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Datapath Engineer, Portworx](https://job-boards.greenhouse.io/purestorage/jobs/8186404#app)** — Pure Storage: Experience reclassified from 8+ YOE (Senior / Mid) to Experience not specified
+- **[Sr. Software Development Engineer](https://job-boards.greenhouse.io/zscaler/jobs/5184114007#app)** — Zscaler: Experience reclassified from 3+ YOE (Senior / Mid) to Experience not specified
+- **[Sr. Software Development Engineer](https://job-boards.greenhouse.io/zscaler/jobs/5233062007#app)** — Zscaler: Experience reclassified from 3+ YOE (Senior / Mid) to Experience not specified
+- **[Sr. Site Reliability Engineer- Federal](https://job-boards.greenhouse.io/zscaler/jobs/5256468007#app)** — Zscaler: Experience reclassified from 3+ YOE (Senior / Mid) to Experience not specified
+- **[Software Development Engineer - Java + Distributed Systems](https://job-boards.greenhouse.io/zscaler/jobs/5261571007#app)** — Zscaler: Experience reclassified from 1–2 YOE to Experience not specified; 2026 Grad eligibility changed to Not eligible
+- **[Incident Response Engineer](https://jobs.ashbyhq.com/snowflake/88a70f56-834d-44d4-add8-e36b739e5495/application)** — Snowflake: Experience reclassified from 1–2 YOE to Experience not specified; 2026 Grad eligibility changed to Not eligible
+- **[Software Engineer — Engineering Systems, Continuous Integration](https://jobs.ashbyhq.com/snowflake/37ad5524-1716-4b54-8c3a-a81429592a91/application)** — Snowflake: Experience reclassified from 3+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer AI Team](https://jobs.ashbyhq.com/snowflake/9003f845-850a-4786-a422-ec9632fe0141/application)** — Snowflake: Experience reclassified from 4+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer – Mobile Team](https://jobs.ashbyhq.com/snowflake/16d130a1-4014-4458-829f-ea2ba48d366d/application)** — Snowflake: Experience reclassified from 1–2 YOE to Experience not specified; 2026 Grad eligibility changed to Not eligible
+- **[Frontend Software Engineer– Cortex AI Apps](https://jobs.ashbyhq.com/snowflake/b3fab313-f31f-44b6-8c32-222084f93259/application)** — Snowflake: Experience reclassified from 3+ YOE (Senior / Mid) to Experience not specified
+- **[Solution Engineer](https://jobs.ashbyhq.com/snowflake/efd6dbf9-fc71-4b8a-a328-c7c83cf79515/application)** — Snowflake: Experience reclassified from 6+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer - Postgres](https://jobs.ashbyhq.com/snowflake/6e96b818-2350-4601-8bdd-7ddd6c4a5f6d/application)** — Snowflake: Experience reclassified from 1–2 YOE to Experience not specified; 2026 Grad eligibility changed to Not eligible
+- **[Partner Solutions Engineer - VAR](https://jobs.ashbyhq.com/snowflake/a90e05b3-6f6a-42af-aa3b-32269b176b00/application)** — Snowflake: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer](https://jobs.ashbyhq.com/snowflake/d576a5a4-1409-45fa-b710-db8d52041551/application)** — Snowflake: Experience reclassified from 3+ YOE (Senior / Mid) to Experience not specified
+- **[RVP, SOLUTION ENGINEERING, FINANCIAL SERVICES](https://jobs.ashbyhq.com/snowflake/edbc6f39-b5db-496e-8b01-debd7893d174/application)** — Snowflake: Experience reclassified from 15+ YOE (Senior / Mid) to Experience not specified
+- **[AI Software Engineer](https://jobs.ashbyhq.com/snowflake/628f36e0-8554-4d5f-8d5e-a017a761ca54/application)** — Snowflake: Experience reclassified from 3+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer - Dynamic Tables](https://jobs.ashbyhq.com/snowflake/99dfc810-9487-4ac1-91a8-50acefd05bae/application)** — Snowflake: Experience reclassified from 1–2 YOE to Experience not specified; 2026 Grad eligibility changed to Not eligible
+- **[Fullstack Engineer - Marketplace](https://jobs.ashbyhq.com/snowflake/a51a1e30-94ec-4550-b39f-90ef328dfa87/application)** — Snowflake: Experience reclassified from 4+ YOE (Senior / Mid) to Experience not specified
+- **[Platform Infrastructure Engineer](https://jobs.ashbyhq.com/snowflake/cbc2087c-f5fc-48b7-8d23-114836a42e3e/application)** — Snowflake: Experience reclassified from 1–2 YOE to Experience not specified; 2026 Grad eligibility changed to Not eligible
+- **[Solution Engineer](https://jobs.ashbyhq.com/snowflake/ef881134-59a9-42f4-ba77-f5e7a9ddaf89/application)** — Snowflake: Experience reclassified from 7+ YOE (Senior / Mid) to Experience not specified
+- **[Sr. Software Engineer, Customer Experience Engineering](https://jobs.ashbyhq.com/snowflake/6796fd48-b377-4943-9149-1dcc0b3b2562/application)** — Snowflake: Experience reclassified from 6+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer - SnowCommand](https://jobs.ashbyhq.com/snowflake/49aa16eb-c429-4e80-9b80-bd5c6cd12721/application)** — Snowflake: Experience reclassified from 1–2 YOE to Experience not specified; 2026 Grad eligibility changed to Not eligible
+- **[Solution Engineer - GCC (FSI)](https://jobs.ashbyhq.com/snowflake/dd74b9e7-ebed-4d23-94d0-1fbb4d90b180/application)** — Snowflake: Experience reclassified from 8+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer, AI Native Authoring](https://jobs.ashbyhq.com/snowflake/ea0df7ad-11c5-41e6-8789-1af6068fc8f6/application)** — Snowflake: Experience reclassified from 4+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer (AI-Native), Database Engineering](https://jobs.ashbyhq.com/snowflake/073c91f2-0758-4544-9297-3f48a81fb04d/application)** — Snowflake: Experience reclassified from 1–2 YOE to Experience not specified; 2026 Grad eligibility changed to Not eligible
+- **[Forward Deployed Engineer, Applied AI](https://jobs.ashbyhq.com/snowflake/467250b0-43bc-47aa-91d5-6312687e4097/application)** — Snowflake: Experience reclassified from 3+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer, Applied AI](https://jobs.ashbyhq.com/snowflake/6e31e0cb-7821-4dcf-9d69-0afce918bcc4/application)** — Snowflake: Experience reclassified from 3+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer, Robotics](https://job-boards.greenhouse.io/scaleai/jobs/4612282005#app)** — Scale AI: Experience reclassified from 6+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer, Enterprise AI](https://job-boards.greenhouse.io/scaleai/jobs/4513943005#app)** — Scale AI: Experience reclassified from 4+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer - AI Enablement](https://job-boards.greenhouse.io/scaleai/jobs/4722512005#app)** — Scale AI: Experience reclassified from 3+ YOE (Senior / Mid) to Experience not specified
+- **[Machine Learning Engineer, Public Sector](https://job-boards.greenhouse.io/scaleai/jobs/4631848005#app)** — Scale AI: Experience reclassified from 1–2 YOE to Experience not specified; 2026 Grad eligibility changed to Not eligible
+- **[IT Systems Engineer](https://job-boards.greenhouse.io/scaleai/jobs/4704551005#app)** — Scale AI: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Infrastructure Software Engineer, Enterprise GenAI](https://job-boards.greenhouse.io/scaleai/jobs/4665557005#app)** — Scale AI: Experience reclassified from 4+ YOE (Senior / Mid) to Experience not specified
+- **[Frontier Agents Engineer (Forward Deployed Engineering)](https://job-boards.greenhouse.io/scaleai/jobs/4694861005#app)** — Scale AI: Experience reclassified from 4+ YOE (Senior / Mid) to Experience not specified
+- **[Frontier Agents Engineer (Applied AI)](https://job-boards.greenhouse.io/scaleai/jobs/4720573005#app)** — Scale AI: Experience reclassified from 4+ YOE (Senior / Mid) to Experience not specified
+- **[Forward Deployed Software Engineer, Public Sector](https://job-boards.greenhouse.io/scaleai/jobs/4481921005#app)** — Scale AI: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer II, Fullstack (International)](https://job-boards.greenhouse.io/affirm/jobs/7854835003#app)** — Affirm: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer II, Full Stack (Card Acquisition)](https://job-boards.greenhouse.io/affirm/jobs/8032173003#app)** — Affirm: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer II, Full Stack (Card Acquisition)](https://job-boards.greenhouse.io/affirm/jobs/8032175003#app)** — Affirm: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer II, Fullstack (App Experience)](https://job-boards.greenhouse.io/affirm/jobs/7819447003#app)** — Affirm: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer II, Fullstack (App Experience)](https://job-boards.greenhouse.io/affirm/jobs/7819445003#app)** — Affirm: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer II, Fullstack (Ads Platform)](https://job-boards.greenhouse.io/affirm/jobs/8016868003#app)** — Affirm: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer II, Fullstack (Ads Platform)](https://job-boards.greenhouse.io/affirm/jobs/8016866003#app)** — Affirm: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer II, Backend (Test Infra)](https://job-boards.greenhouse.io/affirm/jobs/7727320003#app)** — Affirm: Experience reclassified from 3+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer II, Backend (Test Infra)](https://job-boards.greenhouse.io/affirm/jobs/7727322003#app)** — Affirm: Experience reclassified from 3+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer II, Backend (Streaming)](https://job-boards.greenhouse.io/affirm/jobs/8003020003#app)** — Affirm: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer II, Backend (Streaming)](https://job-boards.greenhouse.io/affirm/jobs/8003022003#app)** — Affirm: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer II, Backend (Partner Merchant Interface)](https://job-boards.greenhouse.io/affirm/jobs/7590373003#app)** — Affirm: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer II, Backend (Online Storage)](https://job-boards.greenhouse.io/affirm/jobs/8012043003#app)** — Affirm: Experience reclassified from 1–2 YOE to Experience not specified; 2026 Grad eligibility changed to Not eligible
+- **[Software Engineer II, Backend (Identity Decisioning)](https://job-boards.greenhouse.io/affirm/jobs/7985862003#app)** — Affirm: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer II, Backend (Identity Decisioning)](https://job-boards.greenhouse.io/affirm/jobs/7985860003#app)** — Affirm: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer II, Backend (Furnishing Platform)](https://job-boards.greenhouse.io/affirm/jobs/7799348003#app)** — Affirm: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer II , Backend, (Furnishing Platform)](https://job-boards.greenhouse.io/affirm/jobs/7799346003#app)** — Affirm: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer II, Backend (Card)](https://job-boards.greenhouse.io/affirm/jobs/8006329003#app)** — Affirm: Experience reclassified from 1–2 YOE to Experience not specified; 2026 Grad eligibility changed to Not eligible
+- **[Software Engineer II, Backend (Card)](https://job-boards.greenhouse.io/affirm/jobs/8006331003#app)** — Affirm: Experience reclassified from 1–2 YOE to Experience not specified; 2026 Grad eligibility changed to Not eligible
+- **[Software Engineer II, Backend (Batch Developer Experience)](https://job-boards.greenhouse.io/affirm/jobs/8003028003#app)** — Affirm: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer II, Backend (Batch Developer Experience)](https://job-boards.greenhouse.io/affirm/jobs/8003030003#app)** — Affirm: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer I, Fullstack (Search)](https://job-boards.greenhouse.io/affirm/jobs/8017342003#app)** — Affirm: Experience reclassified from Experience not specified to Entry-Level / Junior (0–2 YOE); 2026 Grad eligibility changed to Eligible
+- **[Software Engineer I, Fullstack (Search)](https://job-boards.greenhouse.io/affirm/jobs/8017340003#app)** — Affirm: Experience reclassified from Experience not specified to Entry-Level / Junior (0–2 YOE); 2026 Grad eligibility changed to Eligible
+- **[Software Engineer I, Frontend (Upfunnel)](https://job-boards.greenhouse.io/affirm/jobs/7985907003#app)** — Affirm: Experience reclassified from Experience not specified to Entry-Level / Junior (0–2 YOE); 2026 Grad eligibility changed to Eligible
+- **[Software Engineer I, Backend (Collections)](https://job-boards.greenhouse.io/affirm/jobs/7807506003#app)** — Affirm: Experience reclassified from Experience not specified to Entry-Level / Junior (0–2 YOE); 2026 Grad eligibility changed to Eligible
+- **[Software Engineer I, Backend (Collections)](https://job-boards.greenhouse.io/affirm/jobs/7807508003#app)** — Affirm: Experience reclassified from Experience not specified to Entry-Level / Junior (0–2 YOE); 2026 Grad eligibility changed to Eligible
+- **[Software Engineer, Early Career (SF)](https://job-boards.greenhouse.io/affirm/jobs/8010617003#app)** — Affirm: Experience reclassified from Experience not specified to Entry-Level / Junior (0–2 YOE); 2026 Grad eligibility changed to Eligible
+- **[Software Engineer, Early Career (NYC)](https://job-boards.greenhouse.io/affirm/jobs/8008649003#app)** — Affirm: Experience reclassified from Experience not specified to Entry-Level / Junior (0–2 YOE); 2026 Grad eligibility changed to Eligible
+- **[Machine Learning Engineer II (Underwriting ML)](https://job-boards.greenhouse.io/affirm/jobs/7822389003#app)** — Affirm: Experience reclassified from 1–2 YOE to Experience not specified; 2026 Grad eligibility changed to Not eligible
+- **[Safety Engineer (Backnd Leaning)](https://jobs.ashbyhq.com/elevenlabs/a787e8ee-f1c4-422d-95f8-61ffd4eefb95/application)** — ElevenLabs: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Machine Learning Engineer II (ROA + LTV ML)](https://job-boards.greenhouse.io/affirm/jobs/8033261003#app)** — Affirm: Experience reclassified from 1–2 YOE to Experience not specified; 2026 Grad eligibility changed to Not eligible
+- **[Creative Strategist,  Mobile](https://jobs.ashbyhq.com/elevenlabs/5da4bb46-0bac-4e35-8731-9e182ad02bee/application)** — ElevenLabs: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Audio Engineering (Freelance)](https://jobs.ashbyhq.com/elevenlabs/4389da7f-b5c9-4660-aaf2-d097f4caba07/application)** — ElevenLabs: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Safety Engineer - Free Tier Abuse](https://jobs.ashbyhq.com/elevenlabs/3b57cc5c-f019-4a0b-a5ff-e1046e4f1fa1/application)** — ElevenLabs: Experience reclassified from 6+ YOE (Senior / Mid) to Experience not specified
+- **[Research Engineer](https://jobs.ashbyhq.com/elevenlabs/3d650946-5ac2-4729-9ae4-129c43fcd0b5/application)** — ElevenLabs: Experience reclassified from 3+ YOE (Senior / Mid) to Experience not specified
+- **[GTM Automation Engineer](https://jobs.ashbyhq.com/snyk/a18c222f-daac-44a2-929d-506532594d03/application)** — Snyk: Experience reclassified from 3+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer, Product](https://www.asana.com/jobs/apply/7961454?gh_jid=7961454#app)** — Asana: Experience reclassified from 3+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer, Development Infrastructure](https://www.asana.com/jobs/apply/8140029?gh_jid=8140029#app)** — Asana: Experience reclassified from 1–2 YOE to Experience not specified; 2026 Grad eligibility changed to Not eligible
+- **[Software Engineer, Data Loading Infrastructure](https://www.asana.com/jobs/apply/7962412?gh_jid=7962412#app)** — Asana: Experience reclassified from 1–2 YOE to Experience not specified; 2026 Grad eligibility changed to Not eligible
+- **[Software Engineer, AI Teammates Experience](https://www.asana.com/jobs/apply/8227390?gh_jid=8227390#app)** — Asana: Experience reclassified from 3+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer](https://www.asana.com/jobs/apply/8194522?gh_jid=8194522#app)** — Asana: Experience reclassified from 1–2 YOE to Experience not specified; 2026 Grad eligibility changed to Not eligible
+- **[Product Security Engineer](https://www.asana.com/jobs/apply/8137817?gh_jid=8137817#app)** — Asana: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[IT Systems Engineer - Identity](https://www.asana.com/jobs/apply/7839280?gh_jid=7839280#app)** — Asana: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Fullstack Engineer](https://www.asana.com/jobs/apply/8264089?gh_jid=8264089#app)** — Asana: Experience reclassified from 7+ YOE (Senior / Mid) to Experience not specified
+- **[Data Engineer](https://www.asana.com/jobs/apply/8131896?gh_jid=8131896#app)** — Asana: Experience reclassified from 3+ YOE (Senior / Mid) to Experience not specified
+- **[Backend Software Engineer](https://www.asana.com/jobs/apply/7964297?gh_jid=7964297#app)** — Asana: Experience reclassified from 3+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer, User Database Infrastructure](https://jobs.ashbyhq.com/notion/ead663e3-3eb2-4e0e-97e5-86820062dd68/application)** — Notion: Experience reclassified from 10+ YOE (Senior / Mid) to Experience not specified
+- **[Security Engineer, Corporate Security](https://jobs.ashbyhq.com/notion/866dc41d-3a50-4957-9a14-df27eae847e8/application)** — Notion: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Forward Deployed Engineer, India](https://jobs.ashbyhq.com/notion/79c18580-c927-456c-9d5f-72efbc6c43cb/application)** — Notion: Experience reclassified from 3+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer, Early Career](https://jobs.ashbyhq.com/notion/297b4ece-765f-4eea-b1b8-46057cb6501f/application)** — Notion: Experience reclassified from Graduate / New Grad to Entry-Level / Junior (0–2 YOE)
+- **[Software Engineer, AI Product Security](https://jobs.ashbyhq.com/notion/def3f337-5593-491c-b34d-e0b53f2a5cac/application)** — Notion: Experience reclassified from 8+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer, Early Career (AI)](https://jobs.ashbyhq.com/notion/85947779-6b87-466a-98bc-30a640448c28/application)** — Notion: Experience reclassified from Graduate / New Grad to Entry-Level / Junior (0–2 YOE)
+- **[Software Engineer, Collections Experience](https://jobs.ashbyhq.com/notion/5d8c1ec6-e9ea-416b-9715-880bf5037abc/application)** — Notion: Experience reclassified from 10+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer, Developer Experience](https://jobs.ashbyhq.com/notion/49bdf081-6e20-4323-8c73-6d6b19544ff5/application)** — Notion: Experience reclassified from 10+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer, AI Connections (Developer Platform)](https://jobs.ashbyhq.com/notion/1fc309c8-da20-4ff2-84c7-8b863ece2b0a/application)** — Notion: Experience reclassified from 10+ YOE (Senior / Mid) to Experience not specified
+- **[Solutions Engineer | Central US | Remote](https://job-boards.greenhouse.io/grafanalabs/jobs/6127968004#app)** — Grafana Labs: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Infrastructure Engineer Consultant](https://www.thoughtworks.com/careers/jobs/8200473?gh_jid=8200473#app)** — Thoughtworks: Experience reclassified from 30+ YOE (Senior / Mid) to Experience not specified
+- **[Infrastructure Engineer](https://www.thoughtworks.com/careers/jobs/8255609?gh_jid=8255609#app)** — Thoughtworks: Experience reclassified from 4+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer, Agent Optimization & Evaluation](https://job-boards.greenhouse.io/reddit/jobs/8275745#app)** — Reddit: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Machine Learning Engineer, Answers Relevance](https://job-boards.greenhouse.io/reddit/jobs/8299781#app)** — Reddit: Experience reclassified from 12+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer - Mission Manager](https://jobs.lever.co/palantir/e168a922-a2f0-45d0-912c-678d66e15118/apply)** — Palantir: Experience reclassified from Experience not specified to Senior / Experienced
+- **[Software Engineer - Mission Manager](https://jobs.lever.co/palantir/c0b60d64-1244-4270-9d55-14115c97c24b/apply)** — Palantir: Experience reclassified from Experience not specified to Senior / Experienced
+- **[Software Engineer - Mission Manager](https://jobs.lever.co/palantir/8aec0fba-0ac9-48a5-8f54-f2d8465d6698/apply)** — Palantir: Experience reclassified from Experience not specified to Senior / Experienced
+- **[Privacy & Civil Liberties Engineer - New Grad](https://jobs.lever.co/palantir/95e0d2b0-437a-4096-a5c6-0f247f426c90/apply)** — Palantir: Experience reclassified from Experience not specified to Graduate / New Grad; 2026 Grad eligibility changed to Eligible
+- **[Forward Deployed Software Engineer, New Grad - US Government](https://jobs.lever.co/palantir/d1ac83d0-e923-42a5-8e6d-58dd0cab25ca/apply)** — Palantir: Experience reclassified from Experience not specified to Graduate / New Grad; 2026 Grad eligibility changed to Eligible
+- **[Forward Deployed Software Engineer, New Grad - US Government](https://jobs.lever.co/palantir/cbe90327-3e6e-451c-a54c-1d3cbcef5aeb/apply)** — Palantir: Experience reclassified from Experience not specified to Graduate / New Grad; 2026 Grad eligibility changed to Eligible
+- **[Forward Deployed Software Engineer, New Grad - UK Government](https://jobs.lever.co/palantir/b4aa51a2-bc43-4d67-bf55-12db7feefb3a/apply)** — Palantir: Experience reclassified from Experience not specified to Graduate / New Grad; 2026 Grad eligibility changed to Eligible
+- **[Forward Deployed Software Engineer, New Grad - Intel, US Government](https://jobs.lever.co/palantir/fbca0358-083a-4222-bdbb-3bd729b48382/apply)** — Palantir: Experience reclassified from Experience not specified to Graduate / New Grad; 2026 Grad eligibility changed to Eligible
+- **[Forward Deployed Software Engineer, New Grad - Commercial](https://jobs.lever.co/palantir/e500bcf3-19d8-4d3c-b340-4d76e4a55b40/apply)** — Palantir: Experience reclassified from Experience not specified to Graduate / New Grad; 2026 Grad eligibility changed to Eligible
+- **[Forward Deployed Software Engineer, New Grad - Commercial](https://jobs.lever.co/palantir/341d5cae-a473-4813-9a6c-0f67fcc1b253/apply)** — Palantir: Experience reclassified from Experience not specified to Graduate / New Grad; 2026 Grad eligibility changed to Eligible
+- **[Forward Deployed Software Engineer, New Grad - Commercial](https://jobs.lever.co/palantir/2e6b0ac8-83e9-4be5-a3aa-cf319f751728/apply)** — Palantir: Experience reclassified from Experience not specified to Graduate / New Grad; 2026 Grad eligibility changed to Eligible
+- **[Forward Deployed Software Engineer, New Grad - Commercial](https://jobs.lever.co/palantir/2aa14e4f-d406-486e-9aa8-6ff3358d70a0/apply)** — Palantir: Experience reclassified from Experience not specified to Graduate / New Grad; 2026 Grad eligibility changed to Eligible
+- **[Forward Deployed Infrastructure Engineer, New Grad - US Government](https://jobs.lever.co/palantir/91117724-9389-48dc-912f-98e48d4d45d8/apply)** — Palantir: Experience reclassified from Experience not specified to Graduate / New Grad; 2026 Grad eligibility changed to Eligible
+- **[Forward Deployed Infrastructure Engineer, New Grad - US Government](https://jobs.lever.co/palantir/701a9307-0619-45d3-b077-cabe9897cd12/apply)** — Palantir: Experience reclassified from Experience not specified to Graduate / New Grad; 2026 Grad eligibility changed to Eligible
+- **[Forward Deployed Infrastructure Engineer, New Grad - US Government](https://jobs.lever.co/palantir/5a28f3a5-8655-47f2-ab19-a79b8a319da8/apply)** — Palantir: Experience reclassified from Experience not specified to Graduate / New Grad; 2026 Grad eligibility changed to Eligible
+- **[Forward Deployed Infrastructure Engineer, New Grad - US Government](https://jobs.lever.co/palantir/33243fb5-6907-40c7-930c-968b25d825d0/apply)** — Palantir: Experience reclassified from Experience not specified to Graduate / New Grad; 2026 Grad eligibility changed to Eligible
+- **[Forward Deployed Infrastructure Engineer, New Grad - UK Government](https://jobs.lever.co/palantir/cadc0eb2-2703-43e4-8e4f-41edf5b071c6/apply)** — Palantir: Experience reclassified from Experience not specified to Graduate / New Grad; 2026 Grad eligibility changed to Eligible
+- **[Edge Infrastructure Engineer](https://jobs.lever.co/palantir/3d06b4bc-6a7b-4f73-b5c5-4544354e3d0f/apply)** — Palantir: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Security Architect - AI-Powered Security Engineering](https://jobs.lever.co/meesho/f2de8c5f-1636-428d-aaea-af1400142975/apply)** — Meesho: Experience reclassified from Experience not specified to Senior / Experienced
+- **[Engineering Manager – AI Engineering](https://jobs.lever.co/meesho/a1cc7ad9-a233-4ba6-b53b-e56116f6ac27/apply)** — Meesho: Experience reclassified from Experience not specified to Senior / Experienced
+- **[Engineering Manager -Backend](https://jobs.lever.co/meesho/cb16706c-296f-4567-a41f-86206a54ee29/apply)** — Meesho: Experience reclassified from Experience not specified to Senior / Experienced
+- **[Sr. Corporate Security Engineer](https://www.cockroachlabs.com/careers/job/?gh_jid=8156737#app)** — Cockroach Labs: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Infrastructure Software Engineer](https://jobs.dropbox.com/listing/6330377?gh_jid=6330377#app)** — Dropbox: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer, Payments](https://job-boards.greenhouse.io/gusto/jobs/8104213#app)** — Gusto: Experience reclassified from 7+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer, ML Platform](https://job-boards.greenhouse.io/gusto/jobs/8073232#app)** — Gusto: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Enterprise Application AI Engineer](https://job-boards.greenhouse.io/gusto/jobs/7369003#app)** — Gusto: Experience reclassified from 8+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer II, CRM & SEO](https://instacart.careers/job/?gh_jid=8244914#app)** — Instacart: Experience reclassified from 3+ YOE (Senior / Mid) to Experience not specified
+- **[iOS Developer](https://instacart.careers/job/?gh_jid=8154479#app)** — Instacart: Experience reclassified from 3+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer II, iOS, Growth](https://careers.duolingo.com/jobs/8612120002?gh_jid=8612120002#app)** — Duolingo: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer, Integrations Platform, Vanta For Government (V4G)](https://jobs.ashbyhq.com/vanta/0ccbb65f-f675-410a-ae54-1d34575f228a/application)** — Vanta: Experience reclassified from 6+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer, AI Product (Canada)](https://jobs.ashbyhq.com/vanta/581791d7-c63d-45fe-b6a7-f2d8f6532af7/application)** — Vanta: Experience reclassified from 7+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer, Platform Engineering (L2)](https://job-boards.greenhouse.io/twilio/jobs/8026207#app)** — Twilio: Experience reclassified from 0–2 YOE (Fresher Friendly) to Experience not specified; 2026 Grad eligibility changed to Not eligible
+- **[Software Engineer, Platform Access (L2)](https://job-boards.greenhouse.io/twilio/jobs/8026211#app)** — Twilio: Experience reclassified from 1–2 YOE to Experience not specified; 2026 Grad eligibility changed to Not eligible
+- **[Software Engineer (Observability)](https://job-boards.greenhouse.io/twilio/jobs/8108771#app)** — Twilio: Experience reclassified from 3+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer L3](https://job-boards.greenhouse.io/twilio/jobs/8009057#app)** — Twilio: Experience reclassified from 4+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer L2 - Cloud Infrastructure](https://job-boards.greenhouse.io/twilio/jobs/7434770#app)** — Twilio: Experience reclassified from 1–2 YOE to Experience not specified; 2026 Grad eligibility changed to Not eligible
+- **[Machine Learning Engineer (L3)](https://job-boards.greenhouse.io/twilio/jobs/8258587#app)** — Twilio: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Machine Learning Engineer](https://job-boards.greenhouse.io/twilio/jobs/8007455#app)** — Twilio: Experience reclassified from 1–2 YOE to Experience not specified; 2026 Grad eligibility changed to Not eligible
+- **[Machine Learning Engineer](https://job-boards.greenhouse.io/twilio/jobs/7996774#app)** — Twilio: Experience reclassified from 1–2 YOE to Experience not specified; 2026 Grad eligibility changed to Not eligible
+- **[Developer Success Engineer](https://job-boards.greenhouse.io/twilio/jobs/8266975#app)** — Twilio: Experience reclassified from 1–2 YOE to Experience not specified; 2026 Grad eligibility changed to Not eligible
+- **[Sr. Software Engineer - Full Stack](https://www.pinterestcareers.com/jobs/?gh_jid=6510646#app)** — Pinterest: Experience reclassified from 4+ YOE (Senior / Mid) to Experience not specified
+- **[Sr Software Engineer, EPD Ads](https://www.pinterestcareers.com/jobs/?gh_jid=8231071#app)** — Pinterest: Experience reclassified from 4+ YOE (Senior / Mid) to Experience not specified
+- **[Sr. Site Reliability Engineer, tvScientific](https://www.pinterestcareers.com/jobs/?gh_jid=7782550#app)** — Pinterest: Experience reclassified from 4+ YOE (Senior / Mid) to Experience not specified
+- **[Sr. Manager, Capacity Engineering](https://www.pinterestcareers.com/jobs/?gh_jid=8046842#app)** — Pinterest: Experience reclassified from Experience not specified to Senior / Experienced
+- **[Sr. Machine Learning Engineer, Growth Science](https://www.pinterestcareers.com/jobs/?gh_jid=5691478#app)** — Pinterest: Experience reclassified from 4+ YOE (Senior / Mid) to Experience not specified
+- **[Sr. Machine Learning Engineer, EPD Ads](https://www.pinterestcareers.com/jobs/?gh_jid=6121551#app)** — Pinterest: Experience reclassified from 1–2 YOE to Experience not specified; 2026 Grad eligibility changed to Not eligible
+- **[Sr. Machine Learning Engineer, Core Engineering](https://www.pinterestcareers.com/jobs/?gh_jid=6121464#app)** — Pinterest: Experience reclassified from 4+ YOE (Senior / Mid) to Experience not specified
+- **[Sr. Machine Learning Engineer, Applied Science](https://www.pinterestcareers.com/jobs/?gh_jid=6894747#app)** — Pinterest: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer, iOS](https://www.pinterestcareers.com/jobs/?gh_jid=6922682#app)** — Pinterest: Experience reclassified from 1–2 YOE to Experience not specified; 2026 Grad eligibility changed to Not eligible
+- **[Software Engineer II, Full Stack](https://www.pinterestcareers.com/jobs/?gh_jid=5459622#app)** — Pinterest: Experience reclassified from 1–2 YOE to Experience not specified; 2026 Grad eligibility changed to Not eligible
+- **[Software Engineer II, EPD Ads](https://www.pinterestcareers.com/jobs/?gh_jid=8227344#app)** — Pinterest: Experience reclassified from 1–2 YOE to Experience not specified; 2026 Grad eligibility changed to Not eligible
+- **[Software Engineer II, Data Analytics & Engineering](https://www.pinterestcareers.com/jobs/?gh_jid=8213988#app)** — Pinterest: Experience reclassified from 1–2 YOE to Experience not specified; 2026 Grad eligibility changed to Not eligible
+- **[Manager II, Engineering, Ads Serving Infrastructure](https://www.pinterestcareers.com/jobs/?gh_jid=7957635#app)** — Pinterest: Experience reclassified from Experience not specified to Senior / Experienced
+- **[Machine Learning Engineer II, Visual AI](https://www.pinterestcareers.com/jobs/?gh_jid=7697137#app)** — Pinterest: Experience reclassified from 1–2 YOE to Experience not specified; 2026 Grad eligibility changed to Not eligible
+- **[Machine Learning Engineer II, Responsible AI](https://www.pinterestcareers.com/jobs/?gh_jid=8162046#app)** — Pinterest: Experience reclassified from 1–2 YOE to Experience not specified; 2026 Grad eligibility changed to Not eligible
+- **[Machine Learning Engineer II, Core Engineering](https://www.pinterestcareers.com/jobs/?gh_jid=7473497#app)** — Pinterest: Experience reclassified from 1–2 YOE to Experience not specified; 2026 Grad eligibility changed to Not eligible
+- **[Machine Learning Engineer, EPD Ads](https://www.pinterestcareers.com/jobs/?gh_jid=6121543#app)** — Pinterest: Experience reclassified from 1–2 YOE to Experience not specified; 2026 Grad eligibility changed to Not eligible
+- **[Machine Learning Engineer, Core Engineering](https://www.pinterestcareers.com/jobs/?gh_jid=6121450#app)** — Pinterest: Experience reclassified from 1–2 YOE to Experience not specified; 2026 Grad eligibility changed to Not eligible
+- **[Web Engineer](https://boards.greenhouse.io/robinhood/jobs/7543003?t=gh_src=&gh_jid=7543003#app)** — Robinhood: Experience reclassified from 1–2 YOE to Experience not specified; 2026 Grad eligibility changed to Not eligible
+- **[Software Engineer, Web3 Backend](https://boards.greenhouse.io/robinhood/jobs/8258305?t=gh_src=&gh_jid=8258305#app)** — Robinhood: Experience reclassified from 1–2 YOE to Experience not specified; 2026 Grad eligibility changed to Not eligible
+- **[Software Engineer, Web3 Backend](https://boards.greenhouse.io/robinhood/jobs/8258307?t=gh_src=&gh_jid=8258307#app)** — Robinhood: Experience reclassified from 1–2 YOE to Experience not specified; 2026 Grad eligibility changed to Not eligible
+- **[Software Engineer 2, Backend](https://boards.greenhouse.io/robinhood/jobs/7263592?t=gh_src=&gh_jid=7263592#app)** — Robinhood: Experience reclassified from 1–2 YOE to Experience not specified; 2026 Grad eligibility changed to Not eligible
+- **[Software Engineer 1, Backend](https://boards.greenhouse.io/robinhood/jobs/7263578?t=gh_src=&gh_jid=7263578#app)** — Robinhood: Experience reclassified from 1–2 YOE to Entry-Level / Junior (0–2 YOE)
+- **[iOS Engineer, Money Experience](https://boards.greenhouse.io/robinhood/jobs/7794027?t=gh_src=&gh_jid=7794027#app)** — Robinhood: Experience reclassified from 3+ YOE (Senior / Mid) to Experience not specified
+- **[iOS Engineer, Government Products](https://boards.greenhouse.io/robinhood/jobs/6674980?t=gh_src=&gh_jid=6674980#app)** — Robinhood: Experience reclassified from 3+ YOE (Senior / Mid) to Experience not specified
+- **[iOS Developer, International](https://boards.greenhouse.io/robinhood/jobs/8246088?t=gh_src=&gh_jid=8246088#app)** — Robinhood: Experience reclassified from 3+ YOE (Senior / Mid) to Experience not specified
+- **[Full Stack Software Engineer, Credit Cards & Banking](https://boards.greenhouse.io/robinhood/jobs/8008723?t=gh_src=&gh_jid=8008723#app)** — Robinhood: Experience reclassified from 3+ YOE (Senior / Mid) to Experience not specified
+- **[Android Engineer, Social](https://boards.greenhouse.io/robinhood/jobs/8202874?t=gh_src=&gh_jid=8202874#app)** — Robinhood: Experience reclassified from 3+ YOE (Senior / Mid) to Experience not specified
+- **[Android Engineer, Money Experience](https://boards.greenhouse.io/robinhood/jobs/7350823?t=gh_src=&gh_jid=7350823#app)** — Robinhood: Experience reclassified from 3+ YOE (Senior / Mid) to Experience not specified
+- **[Android Engineer, Government Products](https://boards.greenhouse.io/robinhood/jobs/6669758?t=gh_src=&gh_jid=6669758#app)** — Robinhood: Experience reclassified from 3+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer - Machine Learning (London, United Kingdom)](https://boards.greenhouse.io/figma/jobs/6166497004?gh_jid=6166497004#app)** — Figma: Experience reclassified from 3+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer - Machine Learning](https://boards.greenhouse.io/figma/jobs/5551532004?gh_jid=5551532004#app)** — Figma: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer - Growth & Monetization](https://boards.greenhouse.io/figma/jobs/5552560004?gh_jid=5552560004#app)** — Figma: Experience reclassified from 4+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer - Figma Weave (Tel Aviv, Israel)](https://boards.greenhouse.io/figma/jobs/6073106004?gh_jid=6073106004#app)** — Figma: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer - Distributed Systems](https://boards.greenhouse.io/figma/jobs/5552549004?gh_jid=5552549004#app)** — Figma: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer - Developer Experience](https://boards.greenhouse.io/figma/jobs/5790627004?gh_jid=5790627004#app)** — Figma: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer - Data Infrastructure](https://boards.greenhouse.io/figma/jobs/5551686004?gh_jid=5551686004#app)** — Figma: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer - C++](https://boards.greenhouse.io/figma/jobs/5552530004?gh_jid=5552530004#app)** — Figma: Experience reclassified from 4+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer - Application Platform](https://boards.greenhouse.io/figma/jobs/6142506004?gh_jid=6142506004#app)** — Figma: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer - AI Product (London, United Kingdom)](https://boards.greenhouse.io/figma/jobs/5551697004?gh_jid=5551697004#app)** — Figma: Experience reclassified from 3+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer - AI Product](https://boards.greenhouse.io/figma/jobs/5551730004?gh_jid=5551730004#app)** — Figma: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer - AI Platforms](https://boards.greenhouse.io/figma/jobs/5691886004?gh_jid=5691886004#app)** — Figma: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Security Engineer](https://boards.greenhouse.io/figma/jobs/5829751004?gh_jid=5829751004#app)** — Figma: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Forward Deployed Engineer](https://boards.greenhouse.io/figma/jobs/6158162004?gh_jid=6158162004#app)** — Figma: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Data Platform Engineer](https://boards.greenhouse.io/figma/jobs/6201407004?gh_jid=6201407004#app)** — Figma: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer, Content Platform](https://job-boards.greenhouse.io/reddit/jobs/8139781#app)** — Reddit: Experience reclassified from 1–2 YOE to Experience not specified; 2026 Grad eligibility changed to Not eligible
+- **[Software Engineer, Consumer Engineering](https://job-boards.greenhouse.io/reddit/jobs/8172457#app)** — Reddit: Experience reclassified from 3+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer, Content Platform](https://job-boards.greenhouse.io/reddit/jobs/8139781#app)** — Reddit: Experience reclassified from 1–2 YOE to Experience not specified; 2026 Grad eligibility changed to Not eligible
+- **[Software Engineer, Ads](https://job-boards.greenhouse.io/reddit/jobs/6469397#app)** — Reddit: Experience reclassified from 3+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer, Ads](https://job-boards.greenhouse.io/reddit/jobs/6512458#app)** — Reddit: Experience reclassified from 3+ YOE (Senior / Mid) to Experience not specified
+- **[Machine Learning Engineer](https://job-boards.greenhouse.io/reddit/jobs/7131932#app)** — Reddit: Experience reclassified from 3+ YOE (Senior / Mid) to Experience not specified
+- **[Machine Learning Engineer](https://job-boards.greenhouse.io/reddit/jobs/7131934#app)** — Reddit: Experience reclassified from 3+ YOE (Senior / Mid) to Experience not specified
+- **[Front End Software Engineer, Media Player](https://job-boards.greenhouse.io/reddit/jobs/8198102#app)** — Reddit: Experience reclassified from 3+ YOE (Senior / Mid) to Experience not specified
+- **[Frontend Engineer, Ads](https://job-boards.greenhouse.io/reddit/jobs/8194576#app)** — Reddit: Experience reclassified from 3+ YOE (Senior / Mid) to Experience not specified
+- **[Analytics Engineer](https://job-boards.greenhouse.io/reddit/jobs/8282760#app)** — Reddit: Experience reclassified from 3+ YOE (Senior / Mid) to Experience not specified
+- **[Sr. Software Engineer II, DevEx](https://www.samsara.com/company/careers/roles/8237131?gh_jid=8237131#app)** — Samsara: Experience reclassified from 8+ YOE (Senior / Mid) to Experience not specified
+- **[Sr. Software Engineer II, AI Platform](https://www.samsara.com/company/careers/roles/8050373?gh_jid=8050373#app)** — Samsara: Experience reclassified from 6+ YOE (Senior / Mid) to Experience not specified
+- **[Sr. Software Engineer, Cloud Platform](https://www.samsara.com/company/careers/roles/8042387?gh_jid=8042387#app)** — Samsara: Experience reclassified from 6+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer II](https://www.samsara.com/company/careers/roles/8036387?gh_jid=8036387#app)** — Samsara: Experience reclassified from 3+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer - Data Platform](https://www.samsara.com/company/careers/roles/7992889?gh_jid=7992889#app)** — Samsara: Experience reclassified from 4+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer - Data Platform](https://www.samsara.com/company/careers/roles/7922530?gh_jid=7922530#app)** — Samsara: Experience reclassified from 4+ YOE (Senior / Mid) to Experience not specified
+- **[Product Support Engineer III](https://www.samsara.com/company/careers/roles/7960367?gh_jid=7960367#app)** — Samsara: Experience reclassified from 8+ YOE (Senior / Mid) to Experience not specified
+- **[People Analytics AI Engineer](https://www.samsara.com/company/careers/roles/7858719?gh_jid=7858719#app)** — Samsara: Experience reclassified from 8+ YOE (Senior / Mid) to Experience not specified
+- **[Data Engineer](https://www.samsara.com/company/careers/roles/8250423?gh_jid=8250423#app)** — Samsara: Experience reclassified from 4+ YOE (Senior / Mid) to Experience not specified
+- **[Data Engineer](https://www.samsara.com/company/careers/roles/8141959?gh_jid=8141959#app)** — Samsara: Experience reclassified from 4+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer, Tech Foundations](https://careers.airbnb.com/positions/8154749?gh_jid=8154749#app)** — Airbnb: Experience reclassified from 1–2 YOE to Experience not specified; 2026 Grad eligibility changed to Not eligible
+- **[Software Engineer, Analytics Infrastructure](https://careers.airbnb.com/positions/8263303?gh_jid=8263303#app)** — Airbnb: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Operations Engineer, BizTech](https://careers.airbnb.com/positions/8074955?gh_jid=8074955#app)** — Airbnb: Experience reclassified from 3+ YOE (Senior / Mid) to Experience not specified
+- **[Mobile Software Engineer, Tech Foundations](https://careers.airbnb.com/positions/8189374?gh_jid=8189374#app)** — Airbnb: Experience reclassified from 4+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer II, Product](https://www.brex.com/careers/8815246002?gh_jid=8815246002#app)** — Brex: Experience reclassified from 3+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer II, Backend](https://www.brex.com/careers/8815438002?gh_jid=8815438002#app)** — Brex: Experience reclassified from 4+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer II, Backend](https://www.brex.com/careers/8815443002?gh_jid=8815443002#app)** — Brex: Experience reclassified from 4+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer II, Backend](https://www.brex.com/careers/8815512002?gh_jid=8815512002#app)** — Brex: Experience reclassified from 4+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer, Forward Deployed Agent Builder](https://www.brex.com/careers/8523203002?gh_jid=8523203002#app)** — Brex: Experience reclassified from 4+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer, Forward Deployed Agent Builder](https://www.brex.com/careers/8523177002?gh_jid=8523177002#app)** — Brex: Experience reclassified from 4+ YOE (Senior / Mid) to Experience not specified
+- **[AI Engineer, Workbench](https://www.brex.com/careers/8606845002?gh_jid=8606845002#app)** — Brex: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Threat Intelligence Platform Engineer](https://www.coinbase.com/careers/positions/8177619?gh_jid=8177619#app)** — Coinbase: Experience reclassified from 1–2 YOE to Experience not specified; 2026 Grad eligibility changed to Not eligible
+- **[Software Engineer, Security Platform](https://www.coinbase.com/careers/positions/8165441?gh_jid=8165441#app)** — Coinbase: Experience reclassified from 3+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer- Money Movement](https://www.coinbase.com/careers/positions/8177946?gh_jid=8177946#app)** — Coinbase: Experience reclassified from 1–2 YOE to Experience not specified; 2026 Grad eligibility changed to Not eligible
+- **[Software Engineer, Enterprise Apps](https://www.coinbase.com/careers/positions/8279479?gh_jid=8279479#app)** — Coinbase: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer, EAA](https://www.coinbase.com/careers/positions/8100066?gh_jid=8100066#app)** — Coinbase: Experience reclassified from 4+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer, CDP - Stablecoin](https://www.coinbase.com/careers/positions/8234278?gh_jid=8234278#app)** — Coinbase: Experience reclassified from 1–2 YOE to Experience not specified; 2026 Grad eligibility changed to Not eligible
+- **[Software Engineer, CDP - Payment Acceptance](https://www.coinbase.com/careers/positions/8164730?gh_jid=8164730#app)** — Coinbase: Experience reclassified from 3+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer, CDP - Foundations](https://www.coinbase.com/careers/positions/8241522?gh_jid=8241522#app)** — Coinbase: Experience reclassified from 1–2 YOE to Experience not specified; 2026 Grad eligibility changed to Not eligible
+- **[Software Engineer, Blockchain Platform Nodes](https://www.coinbase.com/careers/positions/8105437?gh_jid=8105437#app)** — Coinbase: Experience reclassified from 1–2 YOE to Experience not specified; 2026 Grad eligibility changed to Not eligible
+- **[Software Engineer](https://www.coinbase.com/careers/positions/8003605?gh_jid=8003605#app)** — Coinbase: Experience reclassified from 1–2 YOE to Experience not specified; 2026 Grad eligibility changed to Not eligible
+- **[Machine Learning Engineer, CX Intelligence](https://www.coinbase.com/careers/positions/8031260?gh_jid=8031260#app)** — Coinbase: Experience reclassified from 3+ YOE (Senior / Mid) to Experience not specified
+- **[Machine Learning Engineer](https://www.coinbase.com/careers/positions/7985187?gh_jid=7985187#app)** — Coinbase: Experience reclassified from 1–2 YOE to Experience not specified; 2026 Grad eligibility changed to Not eligible
+- **[Forward Deployed Engineer, Compliance [Office of the CTO]](https://www.coinbase.com/careers/positions/8099099?gh_jid=8099099#app)** — Coinbase: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer, Frontend, Growth](https://jobs.ashbyhq.com/ramp/7cd46077-05fe-4cd7-816f-5528638342f1/application)** — Ramp: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer, International](https://jobs.ashbyhq.com/ramp/009dc18b-26a3-4fac-a773-c60d742cf840/application)** — Ramp: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer, Forward Deployed](https://jobs.ashbyhq.com/ramp/9916e9da-7491-4c99-afd1-e4b8158fa58b/application)** — Ramp: Experience reclassified from 3+ YOE (Senior / Mid) to Experience not specified
+- **[GTM Business Systems Engineer, Quote-to-Cash](https://jobs.ashbyhq.com/ramp/6310f1b3-1ae2-476c-b4ce-affe530ede26/application)** — Ramp: Experience reclassified from 7+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer, Onboarding](https://jobs.ashbyhq.com/ramp/f1b3ca8d-d55f-4159-9a3b-f69ad0d981bc/application)** — Ramp: Experience reclassified from 1–2 YOE to Experience not specified; 2026 Grad eligibility changed to Not eligible
+- **[Systems Engineer, Corporate Security](https://jobs.ashbyhq.com/ramp/b3b0875d-cbf2-41ed-bda3-2714c82c4b57/application)** — Ramp: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer, Backend, Growth](https://jobs.ashbyhq.com/ramp/428f41e2-48e8-409d-b5e3-8053f7fc7a27/application)** — Ramp: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Machine Learning Engineer](https://jobs.ashbyhq.com/ramp/2888b101-b1da-4e53-a02e-1bb9b1b5a951/application)** — Ramp: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer, Production Engineering](https://jobs.ashbyhq.com/ramp/be496b52-cfbf-494e-b862-61fb4a188b24/application)** — Ramp: Experience reclassified from 1–2 YOE to Experience not specified; 2026 Grad eligibility changed to Not eligible
+- **[Backend Engineer, Ops Engineering](https://jobs.ashbyhq.com/ramp/7bfa613e-151c-469b-9973-c89ee3d14838/application)** — Ramp: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer, Developer API](https://jobs.ashbyhq.com/ramp/42527ca9-03b9-499e-a5c4-18e4245af138/application)** — Ramp: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer, Bill Pay & Procurement](https://jobs.ashbyhq.com/ramp/2a4968ae-220c-471b-b890-a011de570bbb/application)** — Ramp: Experience reclassified from 3+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer, Credit](https://jobs.ashbyhq.com/ramp/5598f7b8-4ae2-4105-a2b4-2d0f55c54c40/application)** — Ramp: Experience reclassified from 1–2 YOE to Experience not specified; 2026 Grad eligibility changed to Not eligible
+- **[Software Engineer, Fraud & Identity](https://jobs.ashbyhq.com/ramp/8fa367de-71ba-409e-befd-175a163acb1b/application)** — Ramp: Experience reclassified from 3+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer, Core Product](https://jobs.ashbyhq.com/ramp/5fe4c64e-9336-4384-9e6f-ff32eeb3fdae/application)** — Ramp: Experience reclassified from 1–2 YOE to Experience not specified; 2026 Grad eligibility changed to Not eligible
+- **[Security Engineer, Privacy](https://jobs.ashbyhq.com/ramp/95f450a1-0d38-4d58-9aac-9d7e655adc36/application)** — Ramp: Experience reclassified from 4+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer, Enterprise Product](https://jobs.ashbyhq.com/ramp/deca582c-a1d0-4705-9975-60aed81ba89f/application)** — Ramp: Experience reclassified from 3+ YOE (Senior / Mid) to Experience not specified
+- **[Security Engineer, Product](https://jobs.ashbyhq.com/ramp/7c26780b-7923-42d5-8111-9825ff996966/application)** — Ramp: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer, Growth Platform](https://jobs.ashbyhq.com/ramp/f5b60cf1-c0ec-42c1-89db-ece853e998ab/application)** — Ramp: Experience reclassified from 3+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer, Security, Stablecoin](https://jobs.ashbyhq.com/ramp/d1183b00-6590-4fe4-a585-28d84e578fe3/application)** — Ramp: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Mobile Engineer, iOS](https://jobs.ashbyhq.com/ramp/4859cd5e-f2a9-44d7-81f7-8bfc0e62369f/application)** — Ramp: Experience reclassified from 0–1 YOE to Experience not specified; 2026 Grad eligibility changed to Not eligible
+- **[Software Engineer, Frontend](https://jobs.ashbyhq.com/ramp/4e64ab86-4e30-403b-b1b9-41dc052570ce/application)** — Ramp: Experience reclassified from 1–2 YOE to Experience not specified; 2026 Grad eligibility changed to Not eligible
+- **[Mobile Engineer, Android](https://jobs.ashbyhq.com/ramp/f564dcf9-9390-4a3f-896f-8047a5086040/application)** — Ramp: Experience reclassified from 0–1 YOE to Experience not specified; 2026 Grad eligibility changed to Not eligible
+- **[Security Engineer, Cloud](https://jobs.ashbyhq.com/ramp/34413f8d-26bf-4bbc-8ade-eb309a0e2245/application)** — Ramp: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Technical Services Engineer - Partners](https://www.mongodb.com/careers/job/?gh_jid=8053152#app)** — MongoDB: Experience reclassified from 20+ YOE (Senior / Mid) to Experience not specified
+- **[Technical Services Engineer, Infrastructure](https://www.mongodb.com/careers/job/?gh_jid=8194603#app)** — MongoDB: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Technical Services Engineer](https://www.mongodb.com/careers/job/?gh_jid=8114235#app)** — MongoDB: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Technical Services Engineer](https://www.mongodb.com/careers/job/?gh_jid=8043909#app)** — MongoDB: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Technical Services Engineer](https://www.mongodb.com/careers/job/?gh_jid=8170628#app)** — MongoDB: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer 3, Server Programmability](https://www.mongodb.com/careers/job/?gh_jid=8249278#app)** — MongoDB: Experience reclassified from 3+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer 3, Networking & Observability](https://www.mongodb.com/careers/job/?gh_jid=8119841#app)** — MongoDB: Experience reclassified from 3+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer 3, Networking & Observability](https://www.mongodb.com/careers/job/?gh_jid=8119843#app)** — MongoDB: Experience reclassified from 3+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer 3, Atlas Growth 2](https://www.mongodb.com/careers/job/?gh_jid=8064448#app)** — MongoDB: Experience reclassified from 3+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer 3, Atlas Agent Engine](https://www.mongodb.com/careers/job/?gh_jid=7597723#app)** — MongoDB: Experience reclassified from 3+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer 3, AI Framework Integrations](https://www.mongodb.com/careers/job/?gh_jid=8127772#app)** — MongoDB: Experience reclassified from 3+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer 3, AI Builder Experience](https://www.mongodb.com/careers/job/?gh_jid=8111979#app)** — MongoDB: Experience reclassified from 3+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer 3](https://www.mongodb.com/careers/job/?gh_jid=8208074#app)** — MongoDB: Experience reclassified from 4+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer 3](https://www.mongodb.com/careers/job/?gh_jid=8239047#app)** — MongoDB: Experience reclassified from 3+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer 3](https://www.mongodb.com/careers/job/?gh_jid=8092317#app)** — MongoDB: Experience reclassified from 4+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer 3](https://www.mongodb.com/careers/job/?gh_jid=8083366#app)** — MongoDB: Experience reclassified from 3+ YOE (Senior / Mid) to Experience not specified
+- **[Site Reliability Engineer 3](https://www.mongodb.com/careers/job/?gh_jid=7821316#app)** — MongoDB: Experience reclassified from 3+ YOE (Senior / Mid) to Experience not specified
+- **[Salesforce Engineer III, FedRAMP](https://www.mongodb.com/careers/job/?gh_jid=7948530#app)** — MongoDB: Experience reclassified from 6+ YOE (Senior / Mid) to Experience not specified
+- **[Salesforce CPQ engineer 3](https://www.mongodb.com/careers/job/?gh_jid=7779016#app)** — MongoDB: Experience reclassified from 6+ YOE (Senior / Mid) to Experience not specified
+- **[Manager, Technical Services Engineering (Support)](https://www.mongodb.com/careers/job/?gh_jid=8100224#app)** — MongoDB: Experience reclassified from Experience not specified to Senior / Experienced
+- **[Manager, Technical Services Engineering](https://www.mongodb.com/careers/job/?gh_jid=8160506#app)** — MongoDB: Experience reclassified from Experience not specified to Senior / Experienced
+- **[Engineer 3 - Business Systems](https://www.mongodb.com/careers/job/?gh_jid=8122751#app)** — MongoDB: Experience reclassified from 6+ YOE (Senior / Mid) to Experience not specified
+- **[Associate Technical Services Engineer II (Tues-Sat Shift)](https://www.mongodb.com/careers/job/?gh_jid=8258710#app)** — MongoDB: Experience reclassified from 4+ YOE (Senior / Mid) to Entry-Level / Junior (0–2 YOE); 2026 Grad eligibility changed to Eligible
+- **[Sr. Salesforce DevOps Engineer](https://jobs.elastic.co/jobs?gh_jid=8207939&gh_jid=8207939#app)** — Elastic: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer I - AI Observability](https://jobs.elastic.co/jobs?gh_jid=8260767&gh_jid=8260767#app)** — Elastic: Experience reclassified from Experience not specified to Entry-Level / Junior (0–2 YOE); 2026 Grad eligibility changed to Eligible
+- **[Software Engineer I - AI Observability](https://jobs.elastic.co/jobs?gh_jid=8245844&gh_jid=8245844#app)** — Elastic: Experience reclassified from Experience not specified to Entry-Level / Junior (0–2 YOE); 2026 Grad eligibility changed to Eligible
+- **[Software Engineer I - AI Observability](https://jobs.elastic.co/jobs?gh_jid=8260766&gh_jid=8260766#app)** — Elastic: Experience reclassified from Experience not specified to Entry-Level / Junior (0–2 YOE); 2026 Grad eligibility changed to Eligible
+- **[Software Engineer, Professional Services R&D](https://www.okta.com/company/careers/opportunity/8056119?gh_jid=8056119#app)** — Okta: Experience reclassified from 3+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer II, Frontend Agentic AI](https://www.okta.com/company/careers/opportunity/8139374?gh_jid=8139374#app)** — Okta: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Globalization Software Engineer](https://www.okta.com/company/careers/opportunity/8093199?gh_jid=8093199#app)** — Okta: Experience reclassified from 6+ YOE (Senior / Mid) to Experience not specified
+- **[Sr Technical Solutions Engineering](https://databricks.com/company/careers/open-positions/job?gh_jid=8589172002#app)** — Databricks: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Sr. Solutions Engineer - Public Sector (DoW - 4th Estate)](https://databricks.com/company/careers/open-positions/job?gh_jid=8415025002#app)** — Databricks: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Sr. Solutions Engineer - Public Sector (Defense Industrial Base)](https://databricks.com/company/careers/open-positions/job?gh_jid=8584983002#app)** — Databricks: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Sr. Solutions Engineer - Digital Native Business (Strategic Accounts)](https://databricks.com/company/careers/open-positions/job?gh_jid=8756686002#app)** — Databricks: Experience reclassified from 4+ YOE (Senior / Mid) to Experience not specified
+- **[Sr. Solutions Engineer](https://databricks.com/company/careers/open-positions/job?gh_jid=8783420002#app)** — Databricks: Experience reclassified from 4+ YOE (Senior / Mid) to Experience not specified
+- **[Sr. Software Engineer - Storage I/O](https://databricks.com/company/careers/open-positions/job?gh_jid=7477627002#app)** — Databricks: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Sr Software Engineer -Public Sector](https://databricks.com/company/careers/open-positions/job?gh_jid=8512856002#app)** — Databricks: Experience reclassified from 6+ YOE (Senior / Mid) to Experience not specified
+- **[Sr. Software Engineer - Observability](https://databricks.com/company/careers/open-positions/job?gh_jid=7925560002#app)** — Databricks: Experience reclassified from 7+ YOE (Senior / Mid) to Experience not specified
+- **[Sr Software Engineer-Networking](https://databricks.com/company/careers/open-positions/job?gh_jid=8211450002#app)** — Databricks: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Sr Software Engineer-Networking](https://databricks.com/company/careers/open-positions/job?gh_jid=8211452002#app)** — Databricks: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Sr. Software Engineer - Ingestion Core team](https://databricks.com/company/careers/open-positions/job?gh_jid=8815669002#app)** — Databricks: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Sr Software Engineer, Infrastructure](https://databricks.com/company/careers/open-positions/job?gh_jid=8493170002#app)** — Databricks: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Sr. Software Engineer- Backend](https://databricks.com/company/careers/open-positions/job?gh_jid=8379331002#app)** — Databricks: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Sr. Software Engineer - Backend](https://databricks.com/company/careers/open-positions/job?gh_jid=7643201002#app)** — Databricks: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Sr Software Engineer - Backend](https://databricks.com/company/careers/open-positions/job?gh_jid=7955601002#app)** — Databricks: Experience reclassified from 6+ YOE (Senior / Mid) to Experience not specified
+- **[Sr Software Engineer - Agentic Applications (Full Stack)](https://databricks.com/company/careers/open-positions/job?gh_jid=8679982002#app)** — Databricks: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Sr Software Engineer, Agentic Applications](https://databricks.com/company/careers/open-positions/job?gh_jid=8220814002#app)** — Databricks: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Sr Production Engineer- Public Sector](https://databricks.com/company/careers/open-positions/job?gh_jid=8517577002#app)** — Databricks: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Sr. Manager, Field Engineering - Sports](https://databricks.com/company/careers/open-positions/job?gh_jid=8716314002#app)** — Databricks: Experience reclassified from Experience not specified to Senior / Experienced
+- **[Sr. Manager, Field Engineering Qatar&Africa](https://databricks.com/company/careers/open-positions/job?gh_jid=8535812002#app)** — Databricks: Experience reclassified from Experience not specified to Senior / Experienced
+- **[Sr. Manager, Field Engineering](https://databricks.com/company/careers/open-positions/job?gh_jid=8682223002#app)** — Databricks: Experience reclassified from Experience not specified to Senior / Experienced
+- **[Sr. Manager, Field Engineering](https://databricks.com/company/careers/open-positions/job?gh_jid=8438767002#app)** — Databricks: Experience reclassified from Experience not specified to Senior / Experienced
+- **[Sr. Manager, Field Engineering](https://databricks.com/company/careers/open-positions/job?gh_jid=8736179002#app)** — Databricks: Experience reclassified from Experience not specified to Senior / Experienced
+- **[Sr. IT Site Reliability Software Engineer](https://databricks.com/company/careers/open-positions/job?gh_jid=8493168002#app)** — Databricks: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Sr. Forward Deployed Engineer - FDE (Fullstack)](https://databricks.com/company/careers/open-positions/job?gh_jid=8645052002#app)** — Databricks: Experience reclassified from 6+ YOE (Senior / Mid) to Experience not specified
+- **[Sr. Forward Deployed Engineer - FDE (Fullstack)](https://databricks.com/company/careers/open-positions/job?gh_jid=8782216002#app)** — Databricks: Experience reclassified from 6+ YOE (Senior / Mid) to Experience not specified
+- **[Sr Designated Support Engineer](https://databricks.com/company/careers/open-positions/job?gh_jid=7839474002#app)** — Databricks: Experience reclassified from 12+ YOE (Senior / Mid) to Experience not specified
+- **[Sr. Automation Engineer - IT Asset Management](https://databricks.com/company/careers/open-positions/job?gh_jid=8829047002#app)** — Databricks: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Solutions Engineer](https://databricks.com/company/careers/open-positions/job?gh_jid=8886944002#app)** — Databricks: Experience reclassified from 1–2 YOE to Experience not specified; 2026 Grad eligibility changed to Not eligible
+- **[Solutions Engineer](https://databricks.com/company/careers/open-positions/job?gh_jid=8886384002#app)** — Databricks: Experience reclassified from 1–2 YOE to Experience not specified; 2026 Grad eligibility changed to Not eligible
+- **[Software Engineer, Web Products](https://databricks.com/company/careers/open-positions/job?gh_jid=8560779002#app)** — Databricks: Experience reclassified from 4+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer, Web Products](https://databricks.com/company/careers/open-positions/job?gh_jid=8635225002#app)** — Databricks: Experience reclassified from 4+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer, Infrastructure](https://databricks.com/company/careers/open-positions/job?gh_jid=8829029002#app)** — Databricks: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer - Distributed Data Systems](https://databricks.com/company/careers/open-positions/job?gh_jid=8012691002#app)** — Databricks: Experience reclassified from 3+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer - Database Engine Internals](https://databricks.com/company/careers/open-positions/job?gh_jid=8012658002#app)** — Databricks: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer (Backend - SDE 2)](https://databricks.com/company/careers/open-positions/job?gh_jid=7955594002#app)** — Databricks: Experience reclassified from 3+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer - Backend](https://databricks.com/company/careers/open-positions/job?gh_jid=8012650002#app)** — Databricks: Experience reclassified from 3+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer - Backend](https://databricks.com/company/careers/open-positions/job?gh_jid=7737233002#app)** — Databricks: Experience reclassified from 1–2 YOE to Experience not specified; 2026 Grad eligibility changed to Not eligible
+- **[Software Engineer - Backend](https://databricks.com/company/careers/open-positions/job?gh_jid=8029666002#app)** — Databricks: Experience reclassified from 1–2 YOE to Experience not specified; 2026 Grad eligibility changed to Not eligible
+- **[Field Engineering Enablement Leader](https://databricks.com/company/careers/open-positions/job?gh_jid=8701065002#app)** — Databricks: Experience reclassified from 8+ YOE (Senior / Mid) to Experience not specified
+- **[Applied AI Engineer](https://databricks.com/company/careers/open-positions/job?gh_jid=8091041002#app)** — Databricks: Experience reclassified from 30+ YOE (Senior / Mid) to Experience not specified
+- **[AI Engineer - FDE (Forward Deployed Engineer)](https://databricks.com/company/careers/open-positions/job?gh_jid=8574655002#app)** — Databricks: Experience reclassified from 7+ YOE (Senior / Mid) to Experience not specified
+- **[Vulnerability Defense Software Engineer, Cloudforce One](https://boards.greenhouse.io/cloudflare/jobs/8245503?gh_jid=8245503#app)** — Cloudflare: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[VoidZero Developer Relations Engineer](https://boards.greenhouse.io/cloudflare/jobs/8190563?gh_jid=8190563#app)** — Cloudflare: Experience reclassified from 3+ YOE (Senior / Mid) to Experience not specified
+- **[Threat Intelligence Software Engineer, Cloudforce One](https://boards.greenhouse.io/cloudflare/jobs/7309174?gh_jid=7309174#app)** — Cloudflare: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Systems Engineer, SSL/TLS Team](https://boards.greenhouse.io/cloudflare/jobs/8130936?gh_jid=8130936#app)** — Cloudflare: Experience reclassified from 3+ YOE (Senior / Mid) to Experience not specified
+- **[Systems Engineer, Network Automation](https://boards.greenhouse.io/cloudflare/jobs/8142261?gh_jid=8142261#app)** — Cloudflare: Experience reclassified from 3+ YOE (Senior / Mid) to Experience not specified
+- **[Systems Engineer, MCP Portals](https://boards.greenhouse.io/cloudflare/jobs/8207326?gh_jid=8207326#app)** — Cloudflare: Experience reclassified from 4+ YOE (Senior / Mid) to Experience not specified
+- **[Systems Engineer - Data Security](https://boards.greenhouse.io/cloudflare/jobs/8257140?gh_jid=8257140#app)** — Cloudflare: Experience reclassified from 3+ YOE (Senior / Mid) to Experience not specified
+- **[System Engineer - Network Systems](https://boards.greenhouse.io/cloudflare/jobs/8207864?gh_jid=8207864#app)** — Cloudflare: Experience reclassified from 3+ YOE (Senior / Mid) to Experience not specified
+- **[System Engineer, Behavioral Analysis](https://boards.greenhouse.io/cloudflare/jobs/8241822?gh_jid=8241822#app)** — Cloudflare: Experience reclassified from 3+ YOE (Senior / Mid) to Experience not specified
+- **[Sr. Customer Engineer, Central & Eastern Europe - Hebrew Speaking](https://boards.greenhouse.io/cloudflare/jobs/7978788?gh_jid=7978788#app)** — Cloudflare: Experience reclassified from 8+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer, Security Rules](https://boards.greenhouse.io/cloudflare/jobs/8160660?gh_jid=8160660#app)** — Cloudflare: Experience reclassified from 3+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer, R2 Gateway](https://boards.greenhouse.io/cloudflare/jobs/8155463?gh_jid=8155463#app)** — Cloudflare: Experience reclassified from 3+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer - Egress (Go/Rust)](https://boards.greenhouse.io/cloudflare/jobs/8195746?gh_jid=8195746#app)** — Cloudflare: Experience reclassified from 3+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer, Deploy at Scale](https://boards.greenhouse.io/cloudflare/jobs/7302931?gh_jid=7302931#app)** — Cloudflare: Experience reclassified from 4+ YOE (Senior / Mid) to Experience not specified
+- **[Digital Customer Engineer - Swedish or Russian Speaker](https://boards.greenhouse.io/cloudflare/jobs/8232806?gh_jid=8232806#app)** — Cloudflare: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Customer Engineering Specialist - Network Services](https://boards.greenhouse.io/cloudflare/jobs/7525971?gh_jid=7525971#app)** — Cloudflare: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Technical Support Engineer II](https://careers.datadoghq.com/detail/6759702/?gh_jid=6759702#app)** — Datadog: Experience reclassified from 1–2 YOE to Experience not specified; 2026 Grad eligibility changed to Not eligible
+- **[Technical Support Engineer 3, Premier - Sao Paulo](https://careers.datadoghq.com/detail/8097533/?gh_jid=8097533#app)** — Datadog: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Technical Support Engineer 2, Premier - Sao Paulo](https://careers.datadoghq.com/detail/8096181/?gh_jid=8096181#app)** — Datadog: Experience reclassified from 1–2 YOE to Experience not specified; 2026 Grad eligibility changed to Not eligible
+- **[Technical Support Engineer 2, Premier - NYC (Japanese Speaking)](https://careers.datadoghq.com/detail/8109441/?gh_jid=8109441#app)** — Datadog: Experience reclassified from 1–2 YOE to Experience not specified; 2026 Grad eligibility changed to Not eligible
+- **[Technical Solutions Engineer](https://stripe.com/jobs/search?gh_jid=8039948#app)** — Stripe: Experience reclassified from 4+ YOE (Senior / Mid) to Experience not specified
+- **[Technical Solutions Engineer](https://stripe.com/jobs/search?gh_jid=7377101#app)** — Stripe: Experience reclassified from 4+ YOE (Senior / Mid) to Experience not specified
+- **[Technical Solutions Engineer](https://stripe.com/jobs/search?gh_jid=7377101#app)** — Stripe: Experience reclassified from 4+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer, Vulnerability Management](https://stripe.com/jobs/search?gh_jid=8089353#app)** — Stripe: Experience reclassified from 1–2 YOE to Experience not specified; 2026 Grad eligibility changed to Not eligible
+- **[Software Engineer, Stripe Tax](https://stripe.com/jobs/search?gh_jid=8076626#app)** — Stripe: Experience reclassified from 1–2 YOE to Experience not specified; 2026 Grad eligibility changed to Not eligible
+- **[Software Engineer, Stripe Tax](https://stripe.com/jobs/search?gh_jid=8232358#app)** — Stripe: Experience reclassified from 1–2 YOE to Experience not specified; 2026 Grad eligibility changed to Not eligible
+- **[Software Engineer, Stripe Data Pipeline](https://stripe.com/jobs/search?gh_jid=8209970#app)** — Stripe: Experience reclassified from 7+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer, Storage Integrations](https://stripe.com/jobs/search?gh_jid=8231178#app)** — Stripe: Experience reclassified from 4+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer, Security Business Enablement](https://stripe.com/jobs/search?gh_jid=8175656#app)** — Stripe: Experience reclassified from 1–2 YOE to Experience not specified; 2026 Grad eligibility changed to Not eligible
+- **[Software Engineer, Secrets Infrastructure](https://stripe.com/jobs/search?gh_jid=7396679#app)** — Stripe: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer, Payments and Risk](https://stripe.com/jobs/search?gh_jid=6717520#app)** — Stripe: Experience reclassified from 12+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer, Operator Tooling](https://stripe.com/jobs/search?gh_jid=8178879#app)** — Stripe: Experience reclassified from 3+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer, Online Database Infrastructure](https://stripe.com/jobs/search?gh_jid=8197891#app)** — Stripe: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer, Metronome Infrastructure](https://stripe.com/jobs/search?gh_jid=8231439#app)** — Stripe: Experience reclassified from 1–2 YOE to Experience not specified; 2026 Grad eligibility changed to Not eligible
+- **[Software Engineer, Internal Systems](https://stripe.com/jobs/search?gh_jid=7543868#app)** — Stripe: Experience reclassified from 8+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer, Early Career — Immediate Start](https://stripe.com/jobs/search?gh_jid=8212508#app)** — Stripe: Experience reclassified from Graduate / New Grad to Entry-Level / Junior (0–2 YOE)
+- **[Software Engineer, Early Career — Immediate Start](https://stripe.com/jobs/search?gh_jid=8212517#app)** — Stripe: Experience reclassified from Graduate / New Grad to Entry-Level / Junior (0–2 YOE)
+- **[Software Engineer, Data Orchestration](https://stripe.com/jobs/search?gh_jid=7230670#app)** — Stripe: Experience reclassified from 8+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer, Core Technology](https://stripe.com/jobs/search?gh_jid=7618977#app)** — Stripe: Experience reclassified from 7+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer, Core Infrastructure](https://stripe.com/jobs/search?gh_jid=7975725#app)** — Stripe: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer, Connect Tax Reporting](https://stripe.com/jobs/search?gh_jid=8078337#app)** — Stripe: Experience reclassified from 4+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer, Bridge](https://stripe.com/jobs/search?gh_jid=7277110#app)** — Stripe: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer](https://stripe.com/jobs/search?gh_jid=8137972#app)** — Stripe: Experience reclassified from 4+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer](https://stripe.com/jobs/search?gh_jid=8267736#app)** — Stripe: Experience reclassified from 1–2 YOE to Experience not specified; 2026 Grad eligibility changed to Not eligible
+- **[Mobile Engineer, Treasury](https://stripe.com/jobs/search?gh_jid=7978915#app)** — Stripe: Experience reclassified from 3+ YOE (Senior / Mid) to Experience not specified
+- **[Machine Learning Engineer, Radar](https://stripe.com/jobs/search?gh_jid=8243617#app)** — Stripe: Experience reclassified from 1–2 YOE to Experience not specified; 2026 Grad eligibility changed to Not eligible
+- **[Machine Learning Engineer, Link](https://stripe.com/jobs/search?gh_jid=8197886#app)** — Stripe: Experience reclassified from 6+ YOE (Senior / Mid) to Experience not specified
+- **[Machine Learning Engineer, Growth Platform](https://stripe.com/jobs/search?gh_jid=8224915#app)** — Stripe: Experience reclassified from 3+ YOE (Senior / Mid) to Experience not specified
+- **[Machine Learning Engineer](https://stripe.com/jobs/search?gh_jid=8014859#app)** — Stripe: Experience reclassified from 3+ YOE (Senior / Mid) to Experience not specified
+- **[IT Support Engineer](https://stripe.com/jobs/search?gh_jid=8265151#app)** — Stripe: Experience reclassified from 1–2 YOE to Experience not specified; 2026 Grad eligibility changed to Not eligible
+- **[Infrastructure Engineer, Privy](https://stripe.com/jobs/search?gh_jid=7462961#app)** — Stripe: Experience reclassified from 8+ YOE (Senior / Mid) to Experience not specified
+- **[Frontend Engineer, Expansion](https://stripe.com/jobs/search?gh_jid=7644950#app)** — Stripe: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Firmware Engineer](https://stripe.com/jobs/search?gh_jid=8040825#app)** — Stripe: Experience reclassified from 1–2 YOE to Experience not specified; 2026 Grad eligibility changed to Not eligible
+- **[Backend Engineer, Link](https://stripe.com/jobs/search?gh_jid=8131144#app)** — Stripe: Experience reclassified from 10+ YOE (Senior / Mid) to Experience not specified
+- **[Backend Engineer, Developer SDKs](https://stripe.com/jobs/search?gh_jid=7557899#app)** — Stripe: Experience reclassified from 6+ YOE (Senior / Mid) to Experience not specified
+- **[Backend Engineer, Developer & End-user Experience Platform](https://stripe.com/jobs/search?gh_jid=7476555#app)** — Stripe: Experience reclassified from 12+ YOE (Senior / Mid) to Experience not specified
+- **[Backend Engineer, Developer & End-user Experience Platform](https://stripe.com/jobs/search?gh_jid=7292520#app)** — Stripe: Experience reclassified from 12+ YOE (Senior / Mid) to Experience not specified
+- **[Backend Engineer, Core Technology](https://stripe.com/jobs/search?gh_jid=6042172#app)** — Stripe: Experience reclassified from 12+ YOE (Senior / Mid) to Experience not specified
+- **[Backend/API Engineer, Money as a Service](https://stripe.com/jobs/search?gh_jid=6176758#app)** — Stripe: Experience reclassified from 12+ YOE (Senior / Mid) to Graduate / New Grad; 2026 Grad eligibility changed to Eligible
+- **[Android Engineer, Terminal OS Platform](https://stripe.com/jobs/search?gh_jid=7557403#app)** — Stripe: Experience reclassified from 6+ YOE (Senior / Mid) to Experience not specified
+- **[Android Engineer, Terminal - CA](https://stripe.com/jobs/search?gh_jid=8274893#app)** — Stripe: Experience reclassified from 1–2 YOE to Experience not specified; 2026 Grad eligibility changed to Not eligible
+- **[Android BSP Engineer](https://stripe.com/jobs/search?gh_jid=8239006#app)** — Stripe: Experience reclassified from 1–2 YOE to Experience not specified; 2026 Grad eligibility changed to Not eligible
+- **[AI Engineer](https://stripe.com/jobs/search?gh_jid=8144196#app)** — Stripe: Experience reclassified from 4+ YOE (Senior / Mid) to Experience not specified
+- **[Documentation Engineer](https://jobs.ashbyhq.com/modal/f3b0e8e8-d7f5-441c-9a83-d7711543f541/application)** — Modal Labs: Experience reclassified from 3+ YOE (Senior / Mid) to Experience not specified
+- **[Forward Deployed Engineer - Systems](https://jobs.ashbyhq.com/modal/cbbbee50-3d3b-4873-8ae8-ff4b885b8e54/application)** — Modal Labs: Experience reclassified from 3+ YOE (Senior / Mid) to Experience not specified
+- **[Forward Deployed Engineer - ML](https://jobs.ashbyhq.com/modal/9fadb51f-ce11-41b1-84d5-470e66cc8ee9/application)** — Modal Labs: Experience reclassified from 1–2 YOE to Experience not specified; 2026 Grad eligibility changed to Not eligible
+- **[Platform Engineer](https://jobs.ashbyhq.com/resend/76dcf582-cf8b-49dd-899b-d453d6af430e/application)** — Resend: Experience reclassified from 8+ YOE (Senior / Mid) to Experience not specified
+- **[Platform Engineer](https://jobs.ashbyhq.com/resend/a9fc1d02-cace-4be9-8d3d-16f4fb137b39/application)** — Resend: Experience reclassified from 8+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer, Trust & Safety](https://jobs.ashbyhq.com/resend/729ad3fa-10a2-4a07-ba9c-13b6eec6adb1/application)** — Resend: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer, Trust & Safety](https://jobs.ashbyhq.com/resend/73a37f4c-02d9-40e4-a116-70507ed413b9/application)** — Resend: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Backend Engineer](https://jobs.ashbyhq.com/resend/6589bee8-3ec9-4620-90b6-890b23464c4d/application)** — Resend: Experience reclassified from 8+ YOE (Senior / Mid) to Experience not specified
+- **[Backend Engineer](https://jobs.ashbyhq.com/resend/df2fe05d-87ca-4e87-a66d-50bb2c9c4859/application)** — Resend: Experience reclassified from 8+ YOE (Senior / Mid) to Experience not specified
+- **[Forward Deployed Engineer](https://jobs.ashbyhq.com/replit/9a56d0ac-db44-4dc1-b960-2364557bf4c8/application)** — Replit: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Security Engineer - Vuln Management (Infra)](https://jobs.ashbyhq.com/replit/4b290489-9ce6-45f9-bbc8-e1baa4bd8b6f/application)** — Replit: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer, Enterprise Platform](https://jobs.ashbyhq.com/replit/7b4bc2fe-5860-4f56-8746-aabb852cf0e1/application)** — Replit: Experience reclassified from 4+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer, Growth Infrastructure](https://jobs.ashbyhq.com/replit/37f81c18-c742-4f7d-bf81-34c3f5142973/application)** — Replit: Experience reclassified from 3+ YOE (Senior / Mid) to Experience not specified
+- **[Product Engineer, New Products](https://jobs.ashbyhq.com/replit/2fa2d079-96a5-4d51-8718-04134ed39032/application)** — Replit: Experience reclassified from 4+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer, Growth](https://jobs.ashbyhq.com/replit/447a6e11-b06b-4cc5-9203-cd55883f2af4/application)** — Replit: Experience reclassified from 3+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer, Mobile](https://jobs.ashbyhq.com/replit/8fbbe594-596a-4a4f-844b-dc00111e717f/application)** — Replit: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Design Engineer](https://jobs.ashbyhq.com/replit/2f1de5f1-48c2-4104-a697-a51fe1620508/application)** — Replit: Experience reclassified from 8+ YOE (Senior / Mid) to Experience not specified
+- **[Platform Engineer - Compute](https://jobs.ashbyhq.com/supabase/6b314e83-6617-49fc-8c73-021ebae9a757/application)** — Supabase: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[OrioleDB Deployment Engineer (AMER)](https://jobs.ashbyhq.com/supabase/c9f78e74-fb9d-4cd0-af0b-b1cec4632331/application)** — Supabase: Experience reclassified from 3+ YOE (Senior / Mid) to Experience not specified
+- **[Platform Engineer, Edge & Networking](https://jobs.ashbyhq.com/supabase/6c9de03c-e289-4612-9045-492985d0274b/application)** — Supabase: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer - Branching](https://jobs.ashbyhq.com/supabase/06752423-eebb-472c-95b5-c7ff2559fd60/application)** — Supabase: Experience reclassified from 3+ YOE (Senior / Mid) to Experience not specified
+- **[Platform Engineer - Compute Capacity](https://jobs.ashbyhq.com/supabase/4eb14408-51e6-4c58-812a-3782d5c0b045/application)** — Supabase: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Cloud Platform Engineer](https://jobs.ashbyhq.com/supabase/5d09daeb-2d7e-42de-9151-81a1341195c4/application)** — Supabase: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Release Engineer](https://jobs.ashbyhq.com/supabase/f6035bf8-4f44-4425-9944-d5509a3c8652/application)** — Supabase: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Site Reliability Engineer](https://jobs.ashbyhq.com/supabase/ed6cedb1-b9bf-4609-ac5c-c75c33b31bf3/application)** — Supabase: Experience reclassified from 7+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer - Functions (Compute)](https://jobs.ashbyhq.com/supabase/3ab0b926-c9b5-4197-aff2-88d5bf009e13/application)** — Supabase: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer - Auth](https://jobs.ashbyhq.com/supabase/e569b7f7-fa8f-4139-86f6-4f52b456882d/application)** — Supabase: Experience reclassified from 4+ YOE (Senior / Mid) to Experience not specified
+- **[Postgres Deployment Engineer](https://jobs.ashbyhq.com/supabase/48950725-e0d9-4025-92d9-f75e1b60ce45/application)** — Supabase: Experience reclassified from 3+ YOE (Senior / Mid) to Experience not specified
+- **[Platform Engineer, Managed Postgres](https://jobs.ashbyhq.com/supabase/9073c0cd-2545-473a-b2ac-63e4615c69b5/application)** — Supabase: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer, Security](https://jobs.ashbyhq.com/cohere/a10a96b5-f772-466d-9297-f021f78ca9c0/application)** — Cohere: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer, Security Agents](https://jobs.ashbyhq.com/cohere/1b909aeb-1221-476f-88fe-8300a2065975/application)** — Cohere: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Data Engineer, Data Foundations](https://jobs.ashbyhq.com/cohere/9baccd88-c051-474f-bfe8-6867fca54cee/application)** — Cohere: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Site Reliability Engineer, Inference Infrastructure](https://jobs.ashbyhq.com/cohere/8b6696e1-f1c4-4010-bde9-3cec1340a2a6/application)** — Cohere: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Deployed Engineer, Professional Services (APAC)](https://jobs.ashbyhq.com/langchain/0ee73994-b8a3-4a75-9675-da536abd3e10/application)** — LangChain: Experience reclassified from 4+ YOE (Senior / Mid) to Experience not specified
+- **[Deployed Engineer, Professional Services](https://jobs.ashbyhq.com/langchain/d1dc8b4d-5f7f-46b3-bfd9-dfcb375a614b/application)** — LangChain: Experience reclassified from 4+ YOE (Senior / Mid) to Experience not specified
+- **[Deployed Engineer, Professional Services (NYC)](https://jobs.ashbyhq.com/langchain/329c0b62-0ca0-4311-a827-50a5a3333861/application)** — LangChain: Experience reclassified from 4+ YOE (Senior / Mid) to Experience not specified
+- **[Deployed Engineer, Professional Services (San Francisco)](https://jobs.ashbyhq.com/langchain/c450c07a-196e-4ad4-9938-f368eb0ba65d/application)** — LangChain: Experience reclassified from 4+ YOE (Senior / Mid) to Experience not specified
+- **[Solutions Engineer (Chicago)](https://jobs.ashbyhq.com/langchain/98fcaa18-d323-49cd-b231-b2d4b905419d/application)** — LangChain: Experience reclassified from 6+ YOE (Senior / Mid) to Experience not specified
+- **[IT Systems Engineer](https://jobs.ashbyhq.com/langchain/6f50988c-8e95-4a68-aeea-a94872651ff7/application)** — LangChain: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Deployed Engineer (Seattle)](https://jobs.ashbyhq.com/langchain/60d3bd4f-e80f-45fb-9801-725d8b681d54/application)** — LangChain: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Deployed Engineer (Singapore) - APAC](https://jobs.ashbyhq.com/langchain/c02afa2f-5544-411d-a4e2-8bdc199b0c53/application)** — LangChain: Experience reclassified from 3+ YOE (Senior / Mid) to Experience not specified
+- **[Research Engineer, LangSmith Engine](https://jobs.ashbyhq.com/langchain/bdc96ffd-2a95-4d63-bf8f-193574961e00/application)** — LangChain: Experience reclassified from 4+ YOE (Senior / Mid) to Experience not specified
+- **[GTM Engineer](https://jobs.ashbyhq.com/langchain/825b6d91-bc5e-4165-8a7c-2022a2248f7e/application)** — LangChain: Experience reclassified from 3+ YOE (Senior / Mid) to Experience not specified
+- **[Deployed Engineer (Raleigh)](https://jobs.ashbyhq.com/langchain/733417d6-7b74-4260-95d9-3cabf85ce0b8/application)** — LangChain: Experience reclassified from 3+ YOE (Senior / Mid) to Experience not specified
+- **[Deployed Engineer (Charlotte)](https://jobs.ashbyhq.com/langchain/d7454c6d-7025-4e46-befc-e23bedd8f452/application)** — LangChain: Experience reclassified from 3+ YOE (Senior / Mid) to Experience not specified
+- **[Deployed Engineer (Chicago)](https://jobs.ashbyhq.com/langchain/38947013-3d0c-4257-aa58-ab8fe247ea3e/application)** — LangChain: Experience reclassified from 6+ YOE (Senior / Mid) to Experience not specified
+- **[Deployed Engineer (Atlanta)](https://jobs.ashbyhq.com/langchain/3e31c750-67f2-4d3d-ac29-48a2b57cf4bd/application)** — LangChain: Experience reclassified from 3+ YOE (Senior / Mid) to Experience not specified
+- **[Deployed Engineer (Boston)](https://jobs.ashbyhq.com/langchain/34083fce-1e80-4595-9ce9-76387b735c70/application)** — LangChain: Experience reclassified from 3+ YOE (Senior / Mid) to Experience not specified
+- **[Deployed Engineer (Federal)](https://jobs.ashbyhq.com/langchain/6eecbcda-d94f-4700-b8c7-ce54cb212290/application)** — LangChain: Experience reclassified from 3+ YOE (Senior / Mid) to Experience not specified
+- **[GTM Engineer](https://jobs.ashbyhq.com/langchain/32c6fe13-76e0-49a2-849d-991014416987/application)** — LangChain: Experience reclassified from 3+ YOE (Senior / Mid) to Experience not specified
+- **[Security Engineer - Detection & Response](https://jobs.ashbyhq.com/langchain/7b1e5ff7-4531-4d4a-8379-52a21b6d386d/application)** — LangChain: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Deployed Engineer (NYC)](https://jobs.ashbyhq.com/langchain/25d40647-c821-46ff-bf25-bacf21fa38b5/application)** — LangChain: Experience reclassified from 3+ YOE (Senior / Mid) to Experience not specified
+- **[Deployed Engineer (Bay Area)](https://jobs.ashbyhq.com/langchain/e773649c-4ea7-47c2-9987-74d525474e82/application)** — LangChain: Experience reclassified from 3+ YOE (Senior / Mid) to Experience not specified
+- **[Deployed Engineer (UK)](https://jobs.ashbyhq.com/langchain/5f5f8239-603c-47ca-a1ee-5a7ed34b502d/application)** — LangChain: Experience reclassified from 3+ YOE (Senior / Mid) to Experience not specified
+- **[Frontend Engineer, AI Observability & Evals Platform](https://jobs.ashbyhq.com/langchain/f7de4819-e7aa-4dfb-9acd-8b81ad8caf2c/application)** — LangChain: Experience reclassified from 1–2 YOE to Experience not specified; 2026 Grad eligibility changed to Not eligible
+- **[FullStack Engineer,  AI Observability & Evals Platform (LangSmith)](https://jobs.ashbyhq.com/langchain/ddf92275-1cc3-49c0-9f25-e8ded43b07f6/application)** — LangChain: Experience reclassified from 1–2 YOE to Experience not specified; 2026 Grad eligibility changed to Not eligible
+- **[Analytics Engineer](https://jobs.ashbyhq.com/langchain/e10513d4-1b8d-492f-a6af-94bdae366a1a/application)** — LangChain: Experience reclassified from 3+ YOE (Senior / Mid) to Experience not specified
+- **[Python OSS Engineer](https://jobs.ashbyhq.com/langchain/74e5f9f4-e44a-4594-ba26-abdf71bf287d/application)** — LangChain: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Mobile Product Designer](https://jobs.ashbyhq.com/linear/eac7f181-d658-4943-9430-51bae2bcd110/application)** — Linear: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Mobile Product Designer](https://jobs.ashbyhq.com/linear/eac7f181-d658-4943-9430-51bae2bcd110/application)** — Linear: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer, Tokens and Prompt Structures](https://job-boards.greenhouse.io/anthropic/jobs/5421263008#app)** — Anthropic: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer, Research Tools](https://job-boards.greenhouse.io/anthropic/jobs/4981828008#app)** — Anthropic: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer, Research Tools](https://job-boards.greenhouse.io/anthropic/jobs/4981828008#app)** — Anthropic: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer, Labs](https://job-boards.greenhouse.io/anthropic/jobs/5017202008#app)** — Anthropic: Experience reclassified from 8+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer, Observability & Profiling](https://job-boards.greenhouse.io/anthropic/jobs/5412272008#app)** — Anthropic: Experience reclassified from 10+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer, Education](https://job-boards.greenhouse.io/anthropic/jobs/5389305008#app)** — Anthropic: Experience reclassified from 7+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer, Business Technology](https://job-boards.greenhouse.io/anthropic/jobs/5400160008#app)** — Anthropic: Experience reclassified from 6+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer, Education](https://job-boards.greenhouse.io/anthropic/jobs/5389305008#app)** — Anthropic: Experience reclassified from 7+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer, Beneficial Deployments](https://job-boards.greenhouse.io/anthropic/jobs/4942024008#app)** — Anthropic: Experience reclassified from 6+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer, Business Technology](https://job-boards.greenhouse.io/anthropic/jobs/5400153008#app)** — Anthropic: Experience reclassified from 6+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer, Beneficial Deployments](https://job-boards.greenhouse.io/anthropic/jobs/4942024008#app)** — Anthropic: Experience reclassified from 6+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer, Business Technology](https://job-boards.greenhouse.io/anthropic/jobs/5400153008#app)** — Anthropic: Experience reclassified from 6+ YOE (Senior / Mid) to Experience not specified
+- **[Security Software Engineer, Detection & Response Platform](https://job-boards.greenhouse.io/anthropic/jobs/4595463008#app)** — Anthropic: Experience reclassified from 7+ YOE (Senior / Mid) to Experience not specified
+- **[Security Software Engineer, Detection & Response Platform](https://job-boards.greenhouse.io/anthropic/jobs/4595463008#app)** — Anthropic: Experience reclassified from 7+ YOE (Senior / Mid) to Experience not specified
+- **[Research Engineer, Visual Knowledge Work](https://job-boards.greenhouse.io/anthropic/jobs/5074217008#app)** — Anthropic: Experience reclassified from 7+ YOE (Senior / Mid) to Experience not specified
+- **[Research Engineer, Life Sciences](https://job-boards.greenhouse.io/anthropic/jobs/5265365008#app)** — Anthropic: Experience reclassified from 8+ YOE (Senior / Mid) to Experience not specified
+- **[Research Engineer, Life Sciences](https://job-boards.greenhouse.io/anthropic/jobs/5265365008#app)** — Anthropic: Experience reclassified from 8+ YOE (Senior / Mid) to Experience not specified
+- **[Research Engineer, Discovery](https://job-boards.greenhouse.io/anthropic/jobs/4669581008#app)** — Anthropic: Experience reclassified from 6+ YOE (Senior / Mid) to Experience not specified
+- **[Research Engineer, Interpretability](https://job-boards.greenhouse.io/anthropic/jobs/4980430008#app)** — Anthropic: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Model Performance Software Engineer, Claude Code](https://job-boards.greenhouse.io/anthropic/jobs/5098025008#app)** — Anthropic: Experience reclassified from 10+ YOE (Senior / Mid) to Experience not specified
+- **[ML/Research Engineer, Safeguards](https://job-boards.greenhouse.io/anthropic/jobs/4949336008#app)** — Anthropic: Experience reclassified from 4+ YOE (Senior / Mid) to Experience not specified
+- **[Manufacturing Quality Engineer, Data Center Power & Cooling](https://job-boards.greenhouse.io/anthropic/jobs/5397596008#app)** — Anthropic: Experience reclassified from 10+ YOE (Senior / Mid) to Experience not specified
+- **[IT Systems Engineer, Mobile Client Platform Engineer](https://job-boards.greenhouse.io/anthropic/jobs/5396384008#app)** — Anthropic: Experience reclassified from 8+ YOE (Senior / Mid) to Experience not specified
+- **[IT Systems Engineer, M&A](https://job-boards.greenhouse.io/anthropic/jobs/5450479008#app)** — Anthropic: Experience reclassified from 8+ YOE (Senior / Mid) to Experience not specified
+- **[IT Systems Engineer, Client Platform Engineer, macOS](https://job-boards.greenhouse.io/anthropic/jobs/5445625008#app)** — Anthropic: Experience reclassified from 8+ YOE (Senior / Mid) to Experience not specified
+- **[Full Stack Engineer, Education Labs](https://job-boards.greenhouse.io/anthropic/jobs/5097186008#app)** — Anthropic: Experience reclassified from 6+ YOE (Senior / Mid) to Experience not specified
+- **[Data Engineer, GTM](https://job-boards.greenhouse.io/anthropic/jobs/5418610008#app)** — Anthropic: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Data Engineer, Billing & Payments](https://job-boards.greenhouse.io/anthropic/jobs/5450099008#app)** — Anthropic: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Applied AI Engineer, Startups (Physical AI)](https://job-boards.greenhouse.io/anthropic/jobs/5454673008#app)** — Anthropic: Experience reclassified from 4+ YOE (Senior / Mid) to Experience not specified
+- **[Applied AI Engineer, Startups (Life Sciences)](https://job-boards.greenhouse.io/anthropic/jobs/5454650008#app)** — Anthropic: Experience reclassified from 4+ YOE (Senior / Mid) to Experience not specified
+- **[Applied AI Engineer, Startups](https://job-boards.greenhouse.io/anthropic/jobs/5432575008#app)** — Anthropic: Experience reclassified from 4+ YOE (Senior / Mid) to Experience not specified
+- **[Applied AI Engineer, Public Sector](https://job-boards.greenhouse.io/anthropic/jobs/5445410008#app)** — Anthropic: Experience reclassified from 4+ YOE (Senior / Mid) to Experience not specified
+- **[Applied AI Engineer, Enterprise Tech](https://job-boards.greenhouse.io/anthropic/jobs/5057647008#app)** — Anthropic: Experience reclassified from 4+ YOE (Senior / Mid) to Experience not specified
+- **[Applied AI Engineer, Enterprise](https://job-boards.greenhouse.io/anthropic/jobs/5354765008#app)** — Anthropic: Experience reclassified from 6+ YOE (Senior / Mid) to Experience not specified
+- **[Applied AI Engineer, Enterprise](https://job-boards.greenhouse.io/anthropic/jobs/5390795008#app)** — Anthropic: Experience reclassified from 6+ YOE (Senior / Mid) to Experience not specified
+- **[Applied AI Engineer, Enterprise](https://job-boards.greenhouse.io/anthropic/jobs/5390754008#app)** — Anthropic: Experience reclassified from 6+ YOE (Senior / Mid) to Experience not specified
+- **[Applied AI Engineer, Beneficial Deployments (Life Sciences)](https://job-boards.greenhouse.io/anthropic/jobs/5437172008#app)** — Anthropic: Experience reclassified from 4+ YOE (Senior / Mid) to Experience not specified
+- **[Applied AI Engineer](https://job-boards.greenhouse.io/anthropic/jobs/5390799008#app)** — Anthropic: Experience reclassified from 4+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer- SaaS O365](https://www.rubrik.com/company/careers/departments/job.8256407?gh_jid=8256407#app)** — Rubrik: Experience reclassified from 0–2 YOE (Fresher Friendly) to Experience not specified; 2026 Grad eligibility changed to Not eligible
+- **[Software Engineer - SaaS Data Protection](https://www.rubrik.com/company/careers/departments/job.8157246?gh_jid=8157246#app)** — Rubrik: Experience reclassified from 3+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer - Reliability (US Citizen)](https://www.rubrik.com/company/careers/departments/job.8177762?gh_jid=8177762#app)** — Rubrik: Experience reclassified from 1–2 YOE to Experience not specified; 2026 Grad eligibility changed to Not eligible
+- **[Software Engineer - Product Platform Security](https://www.rubrik.com/company/careers/departments/job.8243737?gh_jid=8243737#app)** — Rubrik: Experience reclassified from 0–2 YOE (Fresher Friendly) to Experience not specified; 2026 Grad eligibility changed to Not eligible
+- **[Software Engineer - Cloud: Azure](https://www.rubrik.com/company/careers/departments/job.8258200?gh_jid=8258200#app)** — Rubrik: Experience reclassified from 0–2 YOE (Fresher Friendly) to Experience not specified; 2026 Grad eligibility changed to Not eligible
+- **[Software Engineer, Atlas Distributed Systems](https://www.rubrik.com/company/careers/departments/job.8122613?gh_jid=8122613#app)** — Rubrik: Experience reclassified from 3+ YOE (Senior / Mid) to Experience not specified
+- **[ENG Project/ Program - Intern](https://www.rubrik.com/company/careers/departments/job.8166514?gh_jid=8166514#app)** — Rubrik: Experience reclassified from 2027 Batch Only (Not 2026) to Internship (Student); 2026 Grad eligibility changed to Eligible
+- **[Full-Stack Software Engineer, Child Safety Tools & Systems (London)](https://jobs.ashbyhq.com/openai/5ad8c21c-dbfe-4e04-9826-7f52aaf0ddc3/application)** — OpenAI: Experience reclassified from 7+ YOE (Senior / Mid) to Experience not specified
+- **[Full-Stack Software Engineer, Child Safety Tools & Systems (London)](https://jobs.ashbyhq.com/openai/5ad8c21c-dbfe-4e04-9826-7f52aaf0ddc3/application)** — OpenAI: Experience reclassified from 7+ YOE (Senior / Mid) to Experience not specified
+- **[Applied AI Engineer, Startups](https://jobs.ashbyhq.com/openai/8cad7bcc-3720-4534-822d-d9722599e8a6/application)** — OpenAI: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Applied AI Engineer, Startups](https://jobs.ashbyhq.com/openai/8cad7bcc-3720-4534-822d-d9722599e8a6/application)** — OpenAI: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer, HSM Infrastructure Security, Consumer Devices](https://jobs.ashbyhq.com/openai/96475a30-5aa1-4c56-802d-fe8a54c9cbd9/application)** — OpenAI: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer, HSM Infrastructure Security, Consumer Devices](https://jobs.ashbyhq.com/openai/96475a30-5aa1-4c56-802d-fe8a54c9cbd9/application)** — OpenAI: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Machine Learning Engineer, Growth](https://jobs.ashbyhq.com/openai/70042d81-4db6-4c5c-bdb2-76c133ee2917/application)** — OpenAI: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Machine Learning Engineer, Growth](https://jobs.ashbyhq.com/openai/70042d81-4db6-4c5c-bdb2-76c133ee2917/application)** — OpenAI: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer, Enterprise Controls](https://jobs.ashbyhq.com/openai/88164d12-c8ed-4b62-ae26-dcb6f1cc8482/application)** — OpenAI: Experience reclassified from 9+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer, Enterprise Controls](https://jobs.ashbyhq.com/openai/88164d12-c8ed-4b62-ae26-dcb6f1cc8482/application)** — OpenAI: Experience reclassified from 9+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer, OpenAI Presence](https://jobs.ashbyhq.com/openai/b94099f6-8418-48b0-82b5-5953a27d636f/application)** — OpenAI: Experience reclassified from 9+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer, OpenAI Presence](https://jobs.ashbyhq.com/openai/b94099f6-8418-48b0-82b5-5953a27d636f/application)** — OpenAI: Experience reclassified from 9+ YOE (Senior / Mid) to Experience not specified
+- **[Full-Stack Software Engineer, Child Safety Tools & Systems](https://jobs.ashbyhq.com/openai/ac442f1f-c0d2-4608-a155-bfc89190e01c/application)** — OpenAI: Experience reclassified from 7+ YOE (Senior / Mid) to Experience not specified
+- **[Full-Stack Software Engineer, Child Safety Tools & Systems](https://jobs.ashbyhq.com/openai/ac442f1f-c0d2-4608-a155-bfc89190e01c/application)** — OpenAI: Experience reclassified from 7+ YOE (Senior / Mid) to Experience not specified
+- **[Forward Deployed Engineer (FDE), Financial Services- NYC](https://jobs.ashbyhq.com/openai/7f76be3a-38d0-4ff4-b997-9f1672e78bc0/application)** — OpenAI: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer, API Frontiers](https://jobs.ashbyhq.com/openai/b6a86e39-8059-4ccf-8d33-1bf5bd92fa86/application)** — OpenAI: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer, Healthcare](https://jobs.ashbyhq.com/openai/4923fd3e-acf2-4551-91ad-5a92ca81455b/application)** — OpenAI: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Forward Deployed Engineer - Madrid (Spanish-speaking)](https://jobs.ashbyhq.com/openai/14c5d693-7e85-4c26-8ca7-0b6f68fe6ace/application)** — OpenAI: Experience reclassified from 6+ YOE (Senior / Mid) to Experience not specified
+- **[Forward Deployed Engineer - London (Spanish-speaking)](https://jobs.ashbyhq.com/openai/7ce64627-b273-48e1-b3bc-ef4be0444706/application)** — OpenAI: Experience reclassified from 6+ YOE (Senior / Mid) to Experience not specified
+- **[Forward Deployed Engineer (FDE) - SF](https://jobs.ashbyhq.com/openai/967f94aa-1706-4dba-ac89-bfbc2c38b688/application)** — OpenAI: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer, Applied Emerging Talent (2027)](https://jobs.ashbyhq.com/openai/55150071-fce8-48f5-aea4-14ed78b83511/application)** — OpenAI: Experience reclassified from Fresher (0 YOE) to Experience not specified; 2026 Grad eligibility changed to Not eligible
+- **[Software Engineer, Manufacturing Infrastructure](https://jobs.ashbyhq.com/openai/3b08148d-085e-4835-9934-1b7f60e0fdce/application)** — OpenAI: Experience reclassified from 7+ YOE (Senior / Mid) to Experience not specified
+- **[Forward Deployed Engineer (FDE) - Seattle](https://jobs.ashbyhq.com/openai/7f4c5eef-37f9-4454-a1fb-ef1e66b075d9/application)** — OpenAI: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer, HSM Infrastructure Security, Consumer Devices](https://jobs.ashbyhq.com/openai/a14780e7-0316-478c-8e6a-d7629c31c49d/application)** — OpenAI: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Applied AI Engineer, Government](https://jobs.ashbyhq.com/openai/485cda77-5d8f-4aaa-bca5-916b011477e6/application)** — OpenAI: Experience reclassified from 7+ YOE (Senior / Mid) to Experience not specified
+- **[Applied AI Engineer, Codex](https://jobs.ashbyhq.com/openai/c8d3feee-2b6a-4ef7-b8c0-90bbd1381c1f/application)** — OpenAI: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer, Safety Engineering](https://jobs.ashbyhq.com/openai/9371f837-70ef-4387-a4b7-70f252b04aa5/application)** — OpenAI: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer, Native Learning Experiences](https://jobs.ashbyhq.com/openai/1098311d-3a07-40ad-8107-6245a492a0b3/application)** — OpenAI: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Applied AI Engineer, Codex](https://jobs.ashbyhq.com/openai/02ec1893-17df-420c-8d19-48eca8edd884/application)** — OpenAI: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Forward Deployed Engineer (FDE), Healthcare - SF](https://jobs.ashbyhq.com/openai/d8b894e3-c399-4303-a708-3cef8ff5c1a2/application)** — OpenAI: Experience reclassified from 6+ YOE (Senior / Mid) to Experience not specified
+- **[Forward Deployed Engineer (FDE), Healthcare - NYC](https://jobs.ashbyhq.com/openai/2a931dd1-5002-47d1-a367-ec1a19ef7e9e/application)** — OpenAI: Experience reclassified from 6+ YOE (Senior / Mid) to Experience not specified
+- **[Forward Deployed Engineer (FDE), Healthcare - Seattle](https://jobs.ashbyhq.com/openai/a4332746-163e-4506-b62a-90758fb7a950/application)** — OpenAI: Experience reclassified from 6+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer, API Enterprise Controls](https://jobs.ashbyhq.com/openai/4c0a6cb6-d365-4e5b-bdff-c093d951026d/application)** — OpenAI: Experience reclassified from 9+ YOE (Senior / Mid) to Experience not specified
+- **[Applied AI Engineer, Codex](https://jobs.ashbyhq.com/openai/e1d8b590-8a91-42bb-ba2e-64b99c87e4ac/application)** — OpenAI: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer, API Agents](https://jobs.ashbyhq.com/openai/a6ab3111-7092-4da2-a7a6-71e01351bfda/application)** — OpenAI: Experience reclassified from 7+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer, API Multimodal](https://jobs.ashbyhq.com/openai/96de8acb-556e-451b-bc84-7124bb4b0a20/application)** — OpenAI: Experience reclassified from 7+ YOE (Senior / Mid) to Experience not specified
+- **[Applied AI Software Engineer, GTM Growth Engineering](https://jobs.ashbyhq.com/openai/38e3c4bf-a632-405e-9619-b87382ca2472/application)** — OpenAI: Experience reclassified from 4+ YOE (Senior / Mid) to Experience not specified
+- **[Forward Deployed Engineer - Zurich](https://jobs.ashbyhq.com/openai/067788c8-505b-4296-bc05-d5699cb87a1f/application)** — OpenAI: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Applied AI Engineer, Sign in with ChatGPT](https://jobs.ashbyhq.com/openai/c1a28411-266b-487b-8ef3-03efb254fc36/application)** — OpenAI: Experience reclassified from 6+ YOE (Senior / Mid) to Experience not specified
+- **[Applied AI Engineer, Plugins](https://jobs.ashbyhq.com/openai/ca9e0aeb-6df1-4b73-8ec0-2e9e124712f1/application)** — OpenAI: Experience reclassified from 4+ YOE (Senior / Mid) to Experience not specified
+- **[Applied AI Engineer, Cyber | Tokyo](https://jobs.ashbyhq.com/openai/1328e781-c66c-4f71-8eb0-6c684273833b/application)** — OpenAI: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Applied AI Engineer, Cyber](https://jobs.ashbyhq.com/openai/29f15e50-1611-4256-afad-03b7df0b7aa7/application)** — OpenAI: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Applied AI Engineer, Cyber](https://jobs.ashbyhq.com/openai/b46ffd99-f9f2-440c-ac13-448eb7911ad6/application)** — OpenAI: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Forward Deployed Engineer - Seoul](https://jobs.ashbyhq.com/openai/b43339a1-e830-4761-a193-3438f34f9ebb/application)** — OpenAI: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Forward Deployed Engineer - UAE](https://jobs.ashbyhq.com/openai/e9d435e1-1b9e-4715-84ce-75f372e5559c/application)** — OpenAI: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer, Private Computing](https://jobs.ashbyhq.com/openai/0f887fe6-39f4-44f6-8ee5-230c3002f0d7/application)** — OpenAI: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Systems Software Engineer, Security, First Party Hardware](https://jobs.ashbyhq.com/openai/1c48f39f-60ea-4636-87ed-8b4b4f5243e5/application)** — OpenAI: Experience reclassified from 7+ YOE (Senior / Mid) to Experience not specified
+- **[Applied AI Engineer, Startups](https://jobs.ashbyhq.com/openai/eacbd123-83fb-42c6-a5d5-e914b8e135b8/application)** — OpenAI: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Full Stack Software Engineer, API Experience](https://jobs.ashbyhq.com/openai/66288824-8b77-4774-bc57-6825d3e6221e/application)** — OpenAI: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer, API Multicloud](https://jobs.ashbyhq.com/openai/4070d52e-0263-4cd5-9107-052b4ecc1209/application)** — OpenAI: Experience reclassified from 7+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer, Cloud Agents](https://jobs.ashbyhq.com/openai/f6278b60-dd42-4aa8-a3cd-c105f75ae8ae/application)** — OpenAI: Experience reclassified from 9+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer, Monetization ML Infrastructure](https://jobs.ashbyhq.com/openai/348ac6bf-a5c3-43d1-a14a-5f1a3c8d90fa/application)** — OpenAI: Experience reclassified from 7+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer, Ad Formats](https://jobs.ashbyhq.com/openai/0b212a4a-6709-4da8-b59d-283a9bbf812e/application)** — OpenAI: Experience reclassified from 7+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer, API Safety](https://jobs.ashbyhq.com/openai/990397de-c00c-4577-b093-d8c82b4e9145/application)** — OpenAI: Experience reclassified from 7+ YOE (Senior / Mid) to Experience not specified
+- **[Data Engineer, Core Experimentation](https://jobs.ashbyhq.com/openai/2796d32a-9f7c-4008-a2c5-50dd53b0f2fe/application)** — OpenAI: Experience reclassified from 3+ YOE (Senior / Mid) to Experience not specified
+- **[Systems Software Engineer, Management Plane](https://jobs.ashbyhq.com/openai/21229750-8bd1-4134-a20e-2a8922b88806/application)** — OpenAI: Experience reclassified from 7+ YOE (Senior / Mid) to Experience not specified
+- **[Capacity Systems Software Engineer](https://jobs.ashbyhq.com/openai/11c51b12-3ba0-4a7a-a0d2-ed0661324dc3/application)** — OpenAI: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Forward Deployed Engineer - Singapore](https://jobs.ashbyhq.com/openai/4c078f82-93b9-427c-8fd8-95de198884b4/application)** — OpenAI: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Machine Learning Engineer, API Multicloud](https://jobs.ashbyhq.com/openai/5acf4854-1d42-40ca-bff8-4f6f04cdce68/application)** — OpenAI: Experience reclassified from 3+ YOE (Senior / Mid) to Experience not specified
+- **[Full Stack Software Engineer, Education](https://jobs.ashbyhq.com/openai/9b1b62f5-1400-4672-910a-fda6f975f642/application)** — OpenAI: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Forward Deployed Engineer - Sydney](https://jobs.ashbyhq.com/openai/9e39d642-6c78-4c21-bc86-49b1773c933c/application)** — OpenAI: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Applied AI Engineer, API Platform, Digital Natives](https://jobs.ashbyhq.com/openai/5c3a17db-62f1-4145-93b0-2f207d4d4af8/application)** — OpenAI: Experience reclassified from 8+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer, Workload Enablement](https://jobs.ashbyhq.com/openai/9efcef02-0515-4672-bace-81329944b38b/application)** — OpenAI: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Quality Engineer, Rack Infrastructure & Site Operations](https://jobs.ashbyhq.com/openai/b71906c2-51a9-4ad7-a744-2390ccdc1ad8/application)** — OpenAI: Experience reclassified from 10+ YOE (Senior / Mid) to Experience not specified
+- **[Applied AI Engineer, API Platform, Digital Natives](https://jobs.ashbyhq.com/openai/3254f6a7-6353-4a77-beec-f37b832c99ae/application)** — OpenAI: Experience reclassified from 8+ YOE (Senior / Mid) to Experience not specified
+- **[Forward Deployed Software Engineer - Seattle](https://jobs.ashbyhq.com/openai/7b90b83c-ec28-4e65-a235-6675e37b91c3/application)** — OpenAI: Experience reclassified from 7+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer, GTM Growth Engineering](https://jobs.ashbyhq.com/openai/1bb1f351-41a2-43a5-bac1-259859886cb3/application)** — OpenAI: Experience reclassified from 4+ YOE (Senior / Mid) to Experience not specified
+- **[Component and Product Quality Engineer, Interconnects](https://jobs.ashbyhq.com/openai/2c9d0566-69b1-435e-bd8f-4eefc04dd076/application)** — OpenAI: Experience reclassified from 7+ YOE (Senior / Mid) to Experience not specified
+- **[Android Engineer, Ad Formats](https://jobs.ashbyhq.com/openai/7daff2af-1686-43fe-85c0-ca912c8747ac/application)** — OpenAI: Experience reclassified from 4+ YOE (Senior / Mid) to Experience not specified
+- **[Android Engineer, Applied Foundations](https://jobs.ashbyhq.com/openai/6202038a-323b-43ce-ae10-534acba4145c/application)** — OpenAI: Experience reclassified from 4+ YOE (Senior / Mid) to Experience not specified
+- **[iOS Engineer, Applied Foundations](https://jobs.ashbyhq.com/openai/775240dd-6d36-401a-acca-128df0459610/application)** — OpenAI: Experience reclassified from 4+ YOE (Senior / Mid) to Experience not specified
+- **[Backend Engineer, Consumer Devices](https://jobs.ashbyhq.com/openai/8e301350-62fb-4251-bc34-c7036498f08c/application)** — OpenAI: Experience reclassified from 7+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer, Build Systems / CI](https://jobs.ashbyhq.com/openai/202eb061-23d7-4a58-80c8-bc3b41e56d39/application)** — OpenAI: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer, Consumer Health](https://jobs.ashbyhq.com/openai/c2aeb70d-3eca-4c4f-a414-6394b30fea80/application)** — OpenAI: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[ASIC Firmware Engineer, Modeling](https://jobs.ashbyhq.com/openai/e4ef18a1-f2f7-4920-a53c-aeadd184d124/application)** — OpenAI: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer, Monetization Product & Platform](https://jobs.ashbyhq.com/openai/c51e48ce-31ad-4176-a6d5-4a785b44ab73/application)** — OpenAI: Experience reclassified from 7+ YOE (Senior / Mid) to Experience not specified
+- **[Firmware Engineer, RTOS, Consumer Devices](https://jobs.ashbyhq.com/openai/2710d0c7-8f1c-4e1a-bf7a-4000fc5a8d68/application)** — OpenAI: Experience reclassified from 10+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer, Monetization Delivery](https://jobs.ashbyhq.com/openai/a4ea79c8-e79f-4126-8c1f-032289024961/application)** — OpenAI: Experience reclassified from 10+ YOE (Senior / Mid) to Experience not specified
+- **[Applied AI Engineer, Codex](https://jobs.ashbyhq.com/openai/ca7e4019-bf93-42fd-8f15-fac59c6e237c/application)** — OpenAI: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Forward Deployed Software Engineer - NYC](https://jobs.ashbyhq.com/openai/533c0fc9-b773-476d-9f96-a0528efbab0e/application)** — OpenAI: Experience reclassified from 7+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer - Privacy & Compliance](https://jobs.ashbyhq.com/openai/23b158fe-709e-4bf5-856c-d10953d32f60/application)** — OpenAI: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Forward Deployed Software Engineer, Gov](https://jobs.ashbyhq.com/openai/db5a708d-1d7a-4aa3-8dd3-0d0423b6b69f/application)** — OpenAI: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer, Cloud Infrastructure](https://jobs.ashbyhq.com/openai/29c2c171-fb63-4985-9ac5-229b2ff5ced6/application)** — OpenAI: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer, ChatGPT Infrastructure](https://jobs.ashbyhq.com/openai/621bb104-9daa-4c9e-949a-03d5730334e8/application)** — OpenAI: Experience reclassified from 4+ YOE (Senior / Mid) to Experience not specified
+- **[Partner Applied AI Engineer](https://jobs.ashbyhq.com/openai/552396f4-dc83-43de-9230-6301e5f461bd/application)** — OpenAI: Experience reclassified from 8+ YOE (Senior / Mid) to Experience not specified
+- **[Full-Stack Software Engineer, Intelligence & Investigations](https://jobs.ashbyhq.com/openai/52c72cb9-7c44-4cba-b440-e05262a38491/application)** — OpenAI: Experience reclassified from 7+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer, Cloud Infrastructure](https://jobs.ashbyhq.com/openai/12342ebb-dcd4-45e2-b875-fc5447fdb7d8/application)** — OpenAI: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer, Caching Infrastructure](https://jobs.ashbyhq.com/openai/a20b7fc6-6f01-4618-ba35-37b40083f93e/application)** — OpenAI: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer, Database Systems](https://jobs.ashbyhq.com/openai/2b5e8e15-7952-4170-a927-2ad68e318ed6/application)** — OpenAI: Experience reclassified from 4+ YOE (Senior / Mid) to Experience not specified
+- **[Analytics Engineer, GTM](https://jobs.ashbyhq.com/openai/bc0d4a9f-235f-4a4b-a854-c6cb0322ccaa/application)** — OpenAI: Experience reclassified from 10+ YOE (Senior / Mid) to Experience not specified
+- **[Applied AI Engineer, Cyber, Government](https://jobs.ashbyhq.com/openai/be7b1bf5-37ab-40f7-9ec1-e9732244f12a/application)** — OpenAI: Experience reclassified from 7+ YOE (Senior / Mid) to Experience not specified
+- **[Robotics Software Engineer](https://jobs.ashbyhq.com/openai/fabfc6c5-57b5-49ba-aae9-e7dd5d7030ca/application)** — OpenAI: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer, Accelerators](https://jobs.ashbyhq.com/openai/f386b209-1259-4b79-bf5a-aa97fc7ce77b/application)** — OpenAI: Experience reclassified from 3+ YOE (Senior / Mid) to Experience not specified
+- **[Backend Software Engineer, GTM Innovation](https://jobs.ashbyhq.com/openai/43174eb6-0ffe-4744-9323-c7969e7ea2e1/application)** — OpenAI: Experience reclassified from 6+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer, Habitat (Online Data)](https://jobs.ashbyhq.com/openai/460b4295-3803-4dda-983d-3b0fea0b0fc4/application)** — OpenAI: Experience reclassified from 8+ YOE (Senior / Mid) to Experience not specified
+- **[Applied AI Engineer, Startups](https://jobs.ashbyhq.com/openai/71e7252f-abb1-4b74-8e69-318413042357/application)** — OpenAI: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Forward Deployed Engineer - Tokyo](https://jobs.ashbyhq.com/openai/51b17595-3a70-43be-a333-3a3952303284/application)** — OpenAI: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Forward Deployed Engineer - Munich](https://jobs.ashbyhq.com/openai/05223b5a-5ff1-4fe7-9f97-4ef7fc68b8ef/application)** — OpenAI: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Forward Deployed Engineer - Paris](https://jobs.ashbyhq.com/openai/9ddb1bd1-3ee0-4350-88f7-3710057b8c93/application)** — OpenAI: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer, Hardware Health](https://jobs.ashbyhq.com/openai/d7efc55b-2fde-4d3f-ae34-2e467f02a57c/application)** — OpenAI: Experience reclassified from 7+ YOE (Senior / Mid) to Experience not specified
+- **[Backend Software Engineer, Gov](https://jobs.ashbyhq.com/openai/a90cdb7c-1c33-4fca-9a96-26c236006f14/application)** — OpenAI: Experience reclassified from 9+ YOE (Senior / Mid) to Experience not specified
+- **[Forward Deployed Software Engineer - SF](https://jobs.ashbyhq.com/openai/00207abc-49b7-465c-a219-f7c1140f8047/application)** — OpenAI: Experience reclassified from 7+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer, Model Inference](https://jobs.ashbyhq.com/openai/83b6755d-7785-4186-9050-5ef3ad127941/application)** — OpenAI: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer, Frontier Systems - Power Management](https://jobs.ashbyhq.com/openai/633d5574-92e4-4327-9783-7ea831223dea/application)** — OpenAI: Experience reclassified from 7+ YOE (Senior / Mid) to Experience not specified
+- **[Full-Stack SWE, Data Acquisition (Foundations)](https://jobs.ashbyhq.com/openai/a886ff48-b8a1-4e28-b468-296713a5ad78/application)** — OpenAI: Experience reclassified from 4+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer, Full Stack (People Innovation)](https://jobs.ashbyhq.com/openai/d4780eac-03ad-4dae-861f-99af22b4287e/application)** — OpenAI: Experience reclassified from 4+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer, Integrity Foundations](https://jobs.ashbyhq.com/openai/991948b7-0305-4125-bb9a-625f5bc24189/application)** — OpenAI: Experience reclassified from 3+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer, Financial Engineering](https://jobs.ashbyhq.com/openai/4ef5bf23-cf0e-4b97-a639-11f963c99b88/application)** — OpenAI: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Data Engineer](https://jobs.ashbyhq.com/openai/fc5bbc77-a30c-4e7a-9acc-8a2e748545b4/application)** — OpenAI: Experience reclassified from 3+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer, Data Acquisition](https://jobs.ashbyhq.com/openai/41d9d129-2e58-4ad3-be81-2e5096f4da4d/application)** — OpenAI: Experience reclassified from 4+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer, Developer Productivity](https://jobs.ashbyhq.com/openai/2cba0d45-7a4f-4f38-ac73-3f8633bf0349/application)** — OpenAI: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer, Data Infrastructure](https://jobs.ashbyhq.com/openai/f763c6b3-5167-4a67-b691-4c3fa2c44156/application)** — OpenAI: Experience reclassified from 4+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer, Scaled Abuse](https://jobs.ashbyhq.com/openai/3c67f712-697d-48d8-b05c-01be896e61da/application)** — OpenAI: Experience reclassified from 5+ YOE (Senior / Mid) to Experience not specified
+- **[SDE III - Engineering](https://job-boards.greenhouse.io/inmobi/jobs/8159407#app)** — InMobi: Experience reclassified from 8+ YOE (Senior / Mid) to Experience not specified
+- **[SDE III - Engineering](https://job-boards.greenhouse.io/inmobi/jobs/8159407#app)** — InMobi: Experience reclassified from 8+ YOE (Senior / Mid) to Experience not specified
+- **[SDE III - Devops](https://job-boards.greenhouse.io/inmobi/jobs/7393433#app)** — InMobi: Experience reclassified from 7+ YOE (Senior / Mid) to Experience not specified
+- **[SDE III - Devops](https://job-boards.greenhouse.io/inmobi/jobs/7393433#app)** — InMobi: Experience reclassified from 7+ YOE (Senior / Mid) to Experience not specified
+- **[Machine Learning Engineer – Ad Sciences](https://job-boards.greenhouse.io/inmobi/jobs/8114927#app)** — InMobi: Experience reclassified from 3+ YOE (Senior / Mid) to Experience not specified
+- **[Engineering Manager - Experimentation](https://jobs.lever.co/spotify/9d0ac2f3-1bef-4e8d-a3cb-a3c855d2b2bd/apply)** — Spotify: Experience reclassified from Experience not specified to Senior / Experienced
+- **[Engineering Manager - Experimentation](https://jobs.lever.co/spotify/64ef2493-3b1e-407a-ac07-9e95a57f6d7c/apply)** — Spotify: Experience reclassified from Experience not specified to Senior / Experienced
+- **[Engineering Manager - Data Platform](https://jobs.lever.co/spotify/abcc8b41-7553-4054-b5eb-8d3e49e00e25/apply)** — Spotify: Experience reclassified from Experience not specified to Senior / Experienced
+- **[Distinguished Engineer, Core DevOps](https://job-boards.greenhouse.io/gitlab/jobs/8831350002#app)** — GitLab: Experience reclassified from 10+ YOE (Senior / Mid) to Experience not specified
+- **[Distinguished Engineer, Core DevOps](https://job-boards.greenhouse.io/gitlab/jobs/8831350002#app)** — GitLab: Experience reclassified from 10+ YOE (Senior / Mid) to Experience not specified
+- **[Software Engineer - Edge AI](https://job-boards.greenhouse.io/canonical/jobs/2614095#app)** — Canonical: Experience reclassified from 3+ YOE (Senior / Mid) to Experience not specified
+- **[Software Developer in Observability](https://job-boards.greenhouse.io/canonical/jobs/2166631#app)** — Canonical: Experience reclassified from Entry-Level / Junior to Experience not specified; 2026 Grad eligibility changed to Not eligible
+- **[Linux Kernel Engineer](https://job-boards.greenhouse.io/canonical/jobs/5151903#app)** — Canonical: Experience reclassified from 10+ YOE (Senior / Mid) to Experience not specified
+- **[C++/Rust Graphics and Windowing System Software Engineer - Mir](https://job-boards.greenhouse.io/canonical/jobs/4439935#app)** — Canonical: Experience reclassified from 1–2 YOE to Experience not specified; 2026 Grad eligibility changed to Not eligible
 
-## Confirmed Closed Listings (2672)
+## Confirmed Closed Listings (2664)
+- **Senior Staff Engineer - SDE** (Netradyne) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Engineering Manager, Self-Service Upgrades** (Pure Storage) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Staff SWE, Provisioning Platform** (Zscaler) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Staff Backend Engineer** (Zscaler) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Software Engineer II** (PagerDuty) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Software Engineer II** (PagerDuty) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **SWE Fellow - Human Frontier Collective (US)** (Scale AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **SWE Fellow - Human Frontier Collective (UK)** (Scale AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **SWE Fellow - Human Frontier Collective (Canada)** (Scale AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Identity Security Engineer** (Palantir) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Identity Security Engineer** (Palantir) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Identity Security Engineer** (Palantir) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
@@ -2560,6 +3292,7 @@
 - **Technical Support Engineer** (Okta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Technical Architect, Auth0** (Okta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Technical Architect** (Okta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Staff Site Reliability Engineer** (Okta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Staff Product Security Engineer, Reviews** (Okta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Staff Product Security Engineer, PSIRT** (Okta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Staff Product Marketing Manager, Security** (Okta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
@@ -2582,6 +3315,7 @@
 - **Senior Solutions Engineer, Okta** (Okta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Software Reliability Engineer - Data Platform** (Okta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Software Engineer in Test** (Okta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Site Reliability Engineer** (Okta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Product Manager - Cloud Infrastructure** (Okta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Manager, Technical Architecture** (Okta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Manager, Solutions Engineering, SLED** (Okta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
@@ -4017,7 +4751,6 @@
 - **Product Manager, Technology Vertical** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Head of Sourcing Enablement & Delivery** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Account Director, Digital Natives | MENA** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Head of Employee Tech & Experience (ETX)** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Research Program Manager, Frontier Assurance** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Partner Solutions Engineer, Ads Solutions - San Francisco** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Pricing Strategist, GTM** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
@@ -4515,25 +5248,18 @@
 - **Support Engineer, U.S. Government Support** (GitLab) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Support Engineer (AMER)** (GitLab) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Staff Solutions Architect, AI Subject Matter Expert** (GitLab) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Staff Solutions Architect, AI Subject Matter Expert** (GitLab) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Staff Software Engineer - NLP** (GitLab) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Staff Security Researcher** (GitLab) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Staff Security Governance Engineer, Policies & Standards** (GitLab) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Staff Product Security Architect** (GitLab) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Staff Product Manager,  RevOps & Finance Systems** (GitLab) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Staff Forward Deployed Engineer** (GitLab) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Staff Enterprise Architect** (GitLab) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Staff Corporate Security Engineer** (GitLab) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Sr. Manager, Solutions Architect SME** (GitLab) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Solutions Architect, Public Sector - West** (GitLab) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Solutions Architect, Public Sector - East** (GitLab) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Solutions Architect, New Business, EMEA** (GitLab) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Support Engineer** (GitLab) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Support Engineer** (GitLab) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Solutions Architect- Sydney** (GitLab) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Solutions Architect (Singapore)** (GitLab) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Solutions Architect Operations Manager** (GitLab) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Senior Solutions Architect** (GitLab) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Solutions Architect** (GitLab) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Security Risk Engineer** (GitLab) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Security Engineer, Security Incident Response Team (SIRT) - EMEA** (GitLab) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
@@ -4548,30 +5274,19 @@
 - **Senior People Business Partner, Engineering** (GitLab) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Partner Solutions Architect, Strategic Partnerships** (GitLab) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Manager of Success Architects** (GitLab) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Senior Fullstack Engineer, Marketing** (GitLab) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Director, Global SME Solutions Architecture** (GitLab) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Senior Developer Advocate** (GitLab) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Customer Success Engineer, Japan** (GitLab) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Customer Success Architect - Singapore** (GitLab) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Senior Customer Success Architect, CEUR** (GitLab) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Assigned Support Engineer (EMEA)** (GitLab) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Senior Assigned Support Engineer (AMER)** (GitLab) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Regional Sales Director, National Security Group** (GitLab) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Professional Services Technical Architect - West** (GitLab) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Professional Services - Technical Architect** (GitLab) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Principal Security Researcher** (GitLab) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Migration Engineer - GitLab Dedicated** (GitLab) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Manager, Support Engineering (AMER)** (GitLab) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Manager, Solutions Architects - San Francisco** (GitLab) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Manager, Customer Success Engineering** (GitLab) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Manager, Assigned Support Engineering (EMEA)** (GitLab) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Lead Internal Events & Production Strategist** (GitLab) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Intermediate Support Engineer (SHIFT)** (GitLab) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Intermediate Security Engineer, Security Incident Response Team (SIRT)** (GitLab) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Intermediate Security Analyst, Vulnerability Operations  (North America)** (GitLab) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Intermediate Backend Engineer - Code Security** (GitLab) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Forward Deployed Engineer - EMEA** (GitLab) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Director of Recruiting, Engineering & IT, Bangalore India** (GitLab) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Director, Analytics Engineering** (GitLab) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Demo Architect, EMEA** (GitLab) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Customer Success Engineer, LATAM (Spanish, Portugese)** (GitLab) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
@@ -4630,3 +5345,10 @@
 - **Cloud Alliances Business Development Lead** (Canonical) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Graduate Software Engineer, Open Source and Linux, Canonical Ubuntu** (Canonical) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Intermediate Backend Engineer, India** (GitLab) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+
+## Source Failures and Warnings (5)
+- **Stripe (GREENHOUSE)** (`src-gh-stripe`): Failed to fetch Greenhouse board "stripe": The operation was aborted due to timeout
+- **Cloudflare (GREENHOUSE)** (`src-gh-cloudflare`): Failed to fetch Greenhouse board "cloudflare": The operation was aborted due to timeout
+- **Databricks (GREENHOUSE)** (`src-gh-databricks`): Failed to fetch Greenhouse board "databricks": The operation was aborted due to timeout
+- **Datadog (GREENHOUSE)** (`src-gh-datadog`): Failed to fetch Greenhouse board "datadog": The operation was aborted due to timeout
+- **Palantir (LEVER)** (`src-lever-palantir`): Failed to fetch Lever company "palantir": The operation was aborted due to timeout

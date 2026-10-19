@@ -17,6 +17,13 @@ export type ExperienceLevel =
   | 'experienced_3_plus_yoe'
   | 'experience_not_specified'
 
+export type FresherCategory =
+  | 'confirmed_fresher_new_grad'
+  | 'confirmed_0_to_2_yoe'
+  | 'eligible_internship'
+  | 'experience_not_specified'
+  | 'not_fresher_eligible'
+
 export type EmploymentType =
   | 'full_time'
   | 'internship'
@@ -103,6 +110,7 @@ export interface JobListing {
   experienceLabel: string // e.g. "2026 Batch Eligible", "0-1 YOE", "Experience not specified"
   isExperienceUnspecified: boolean
   eligibility: EligibilityEvidence
+  fresherCategory?: FresherCategory
   
   // Employment & Arrangement
   employmentType: EmploymentType
@@ -146,6 +154,7 @@ export interface JobFilterState {
   searchQuery: string
   categories: JobCategory[]
   experienceLevels: ExperienceLevel[]
+  fresherCategories?: FresherCategory[]
   employmentTypes: EmploymentType[]
   workArrangements: WorkArrangement[]
   remoteEligibilities: RemoteEligibility[]

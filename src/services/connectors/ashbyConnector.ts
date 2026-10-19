@@ -90,8 +90,19 @@ export function parseAshbyWorkplaceAndLocations(
     'chennai',
     'karnataka',
     'kolkata',
+    'mohali',
+    'chandigarh',
+    'ahmedabad',
+    'kochi',
+    'cochin',
+    'kerala',
+    'coimbatore',
+    'trivandrum',
+    'thiruvananthapuram',
+    'jaipur',
+    'indore',
   ]
-  if (indiaKeywords.some(k => locLower.includes(k))) {
+  if (indiaKeywords.some(k => locLower.includes(k)) || /\b(?:ind)\b/i.test(locationString)) {
     allowedCountries.push('India')
   }
   if (locLower.includes('united states') || locLower.includes('usa') || locLower.includes('san francisco') || locLower.includes('new york')) {
@@ -260,7 +271,7 @@ export class AshbyJobBoardConnector implements IJobSourceConnector {
 
         const experienceCriteria = evaluateCandidateEligibility(item.title, description)
         const employmentType =
-          normalizeAshbyEmploymentType(item.employmentType) === 'internship'
+          normalizeAshbyEmploymentType(item.employmentType) === 'internship' || experienceCriteria.fresherCategory === 'eligible_internship'
             ? 'internship'
             : experienceCriteria.accepts2026 && experienceCriteria.maxExperienceYears === 0
             ? 'graduate_program'
@@ -292,6 +303,7 @@ export class AshbyJobBoardConnector implements IJobSourceConnector {
           experienceLevel: experienceCriteria.level,
           experienceLabel: experienceCriteria.label,
           isExperienceUnspecified: experienceCriteria.isUnspecified,
+          fresherCategory: experienceCriteria.fresherCategory,
           eligibility: {
             summary: experienceCriteria.summary,
             sourceQuote: experienceCriteria.sourceQuote,

@@ -70,8 +70,19 @@ export function parseLeverWorkplaceAndLocations(
     'chennai',
     'karnataka',
     'kolkata',
+    'mohali',
+    'chandigarh',
+    'ahmedabad',
+    'kochi',
+    'cochin',
+    'kerala',
+    'coimbatore',
+    'trivandrum',
+    'thiruvananthapuram',
+    'jaipur',
+    'indore',
   ]
-  if (indiaCities.some(city => locLower.includes(city))) allowedCountries.push('India')
+  if (indiaCities.some(city => locLower.includes(city)) || /\b(?:ind)\b/i.test(locationString)) allowedCountries.push('India')
   if (locLower.includes('united states') || locLower.includes('usa') || locLower.includes('ny') || locLower.includes('san francisco')) allowedCountries.push('United States')
   if (locLower.includes('united kingdom') || locLower.includes('london')) allowedCountries.push('United Kingdom')
   if (locLower.includes('sweden') || locLower.includes('stockholm')) allowedCountries.push('Sweden')
@@ -249,6 +260,7 @@ export class LeverJobBoardConnector implements IJobSourceConnector {
           experienceLevel: expInfo.level,
           experienceLabel: expInfo.label,
           isExperienceUnspecified: expInfo.isUnspecified,
+          fresherCategory: expInfo.fresherCategory,
           eligibility: {
             summary: expInfo.summary,
             sourceQuote: expInfo.sourceQuote,
@@ -257,7 +269,7 @@ export class LeverJobBoardConnector implements IJobSourceConnector {
             maxExperienceYearsRequired: expInfo.maxExperienceYears,
           },
           employmentType:
-            raw.categories?.commitment?.toLowerCase().includes('intern')
+            raw.categories?.commitment?.toLowerCase().includes('intern') || expInfo.fresherCategory === 'eligible_internship'
               ? 'internship'
               : expInfo.accepts2026 && expInfo.maxExperienceYears === 0
               ? 'graduate_program'

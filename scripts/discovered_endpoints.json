@@ -1,0 +1,92 @@
+[
+  {
+    "company": "Porter",
+    "section": "B",
+    "careersUrl": "https://porter.in/careers",
+    "platform": "greenhouse",
+    "token": "porter",
+    "jobCount": 5,
+    "sampleJob": "Event Coordinator",
+    "location": "Seattle, WA"
+  },
+  {
+    "company": "Zeta",
+    "section": "C",
+    "careersUrl": "https://www.zeta.tech/careers/",
+    "platform": "lever",
+    "token": "zeta",
+    "jobCount": 24,
+    "sampleJob": "Associate / Sr. Associate- People Experience",
+    "location": "Bangalore - WF"
+  },
+  {
+    "company": "Pine Labs",
+    "section": "C",
+    "careersUrl": "https://www.pinelabs.com/careers",
+    "platform": "greenhouse",
+    "token": "pine",
+    "jobCount": 4,
+    "sampleJob": "BizOps Analyst - Winter 2027",
+    "location": "Toronto - ON - Canada"
+  },
+  {
+    "company": "Navi",
+    "section": "C",
+    "careersUrl": "https://navi.com/careers",
+    "platform": "ashby",
+    "token": "navi",
+    "jobCount": 4,
+    "sampleJob": "Founding Software Engineer",
+    "location": "San Francisco"
+  },
+  {
+    "company": "slice",
+    "section": "C",
+    "careersUrl": "https://sliceit.com/careers",
+    "platform": "greenhouse",
+    "token": "slice",
+    "jobCount": 26,
+    "sampleJob": "Account Management Team Lead",
+    "location": "Pristina"
+  },
+  {
+    "company": "Sarvam AI",
+    "section": "D",
+    "careersUrl": "https://www.sarvam.ai/careers",
+    "platform": "ashby",
+    "token": "sarvam",
+    "jobCount": 42,
+    "sampleJob": "Engagement Manager, Chanakya",
+    "location": "Delhi"
+  },
+  {
+    "company": "VerSe Innovation (Dailyhunt)",
+    "section": "D",
+    "careersUrl": "https://verse.in/careers/",
+    "platform": "greenhouse",
+    "token": "verse",
+    "jobCount": 7,
+    "sampleJob": "Fleet Operations Specialist, Energy Storage",
+    "location": "San Francisco"
+  },
+  {
+    "company": "Stable Money",
+    "section": "J",
+    "careersUrl": "https://stablemoney.in/careers",
+    "platform": "ashby",
+    "token": "stable",
+    "jobCount": 7,
+    "sampleJob": "Growth Lead",
+    "location": "New York City"
+  },
+  {
+    "company": "Safe Security",
+    "section": "L",
+    "careersUrl": "https://safe.security/careers/",
+    "platform": "lever",
+    "token": "safe",
+    "jobCount": 20,
+    "sampleJob": "Customer Success Advisor",
+    "location": "Remote, Americas"
+  }
+]

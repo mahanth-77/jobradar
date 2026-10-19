@@ -82,7 +82,7 @@ export function isSoftwareEngineeringRole(
 
   // 2. Identify Internships & Graduate Engineering Programs
   const isIntern = /\b(?:intern|internship|co-op|apprentice|student)\b/i.test(tLower)
-  const isGraduateProgram = /\b(?:graduate program|campus hire|university graduate)\b/i.test(tLower)
+  const isGraduateProgram = /\b(?:graduate program|campus hire|university graduate|graduate engineer trainee|graduate trainee|graduate engineer)\b/i.test(tLower)
 
   // 3. Specialized Role Classifications
   // Java Backend / Spring Boot
@@ -162,7 +162,7 @@ export function isSoftwareEngineeringRole(
 
   // General Software Engineering / SDE
   const isGeneralSWE =
-    /\b(?:software engineer|software development engineer|sde|swe|software developer|programmer|developer tools|compiler|firmware)\b/i.test(
+    /\b(?:software engineer(?: [i1])?|software development engineer(?: [i1])?|sde[- ]?[i1]|swe[- ]?[i1]|associate software engineer|graduate software engineer|graduate engineer trainee|software developer|programmer|developer tools|compiler|firmware)\b/i.test(
       tLower
     ) ||
     (tLower.includes('engineer') && (dLower.includes('engineering') || dLower.includes('software') || dLower.includes('tech'))) ||

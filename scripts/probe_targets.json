@@ -1,0 +1,4976 @@
+[
+  {
+    "canonicalName": "Google",
+    "section": "A",
+    "category": "Big Tech and global product companies",
+    "careersUrl": "https://careers.google.com/jobs/results/",
+    "tokens": [
+      "google",
+      "googletech",
+      "googleindia"
+    ]
+  },
+  {
+    "canonicalName": "Microsoft",
+    "section": "A",
+    "category": "Big Tech and global product companies",
+    "careersUrl": "https://careers.microsoft.com/v2/global/en/home.html",
+    "tokens": [
+      "microsoft",
+      "microsofttech",
+      "microsoftindia"
+    ]
+  },
+  {
+    "canonicalName": "Amazon",
+    "section": "A",
+    "category": "Big Tech and global product companies",
+    "careersUrl": "https://www.amazon.jobs/en/",
+    "tokens": [
+      "amazon",
+      "amazontech",
+      "amazonindia"
+    ]
+  },
+  {
+    "canonicalName": "Apple",
+    "section": "A",
+    "category": "Big Tech and global product companies",
+    "careersUrl": "https://jobs.apple.com/en-in/search",
+    "tokens": [
+      "apple",
+      "appletech",
+      "appleindia"
+    ]
+  },
+  {
+    "canonicalName": "Meta",
+    "section": "A",
+    "category": "Big Tech and global product companies",
+    "careersUrl": "https://www.metacareers.com/jobs",
+    "tokens": [
+      "meta",
+      "metatech",
+      "metaindia"
+    ]
+  },
+  {
+    "canonicalName": "Netflix",
+    "section": "A",
+    "category": "Big Tech and global product companies",
+    "careersUrl": "https://jobs.netflix.com/",
+    "tokens": [
+      "netflix",
+      "netflixtech",
+      "netflixindia"
+    ]
+  },
+  {
+    "canonicalName": "NVIDIA",
+    "section": "A",
+    "category": "Big Tech and global product companies",
+    "careersUrl": "https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite",
+    "tokens": [
+      "nvidia",
+      "nvidiatech",
+      "nvidiaindia"
+    ]
+  },
+  {
+    "canonicalName": "Qualcomm",
+    "section": "A",
+    "category": "Big Tech and global product companies",
+    "careersUrl": "https://qualcomm.wd5.myworkdayjobs.com/External",
+    "tokens": [
+      "qualcomm",
+      "qualcommtech",
+      "qualcommindia"
+    ]
+  },
+  {
+    "canonicalName": "Intel",
+    "section": "A",
+    "category": "Big Tech and global product companies",
+    "careersUrl": "https://jobs.intel.com/en",
+    "tokens": [
+      "intel",
+      "inteltech",
+      "intelindia"
+    ]
+  },
+  {
+    "canonicalName": "AMD",
+    "section": "A",
+    "category": "Big Tech and global product companies",
+    "careersUrl": "https://careers.amd.com/careers-home",
+    "tokens": [
+      "amd",
+      "amdtech",
+      "amdindia"
+    ]
+  },
+  {
+    "canonicalName": "Broadcom",
+    "section": "A",
+    "category": "Big Tech and global product companies",
+    "careersUrl": "https://broadcom.wd1.myworkdayjobs.com/External_Career",
+    "tokens": [
+      "broadcom",
+      "broadcomtech",
+      "broadcomindia"
+    ]
+  },
+  {
+    "canonicalName": "Cisco",
+    "section": "A",
+    "category": "Big Tech and global product companies",
+    "careersUrl": "https://jobs.cisco.com/jobs/SearchJobs",
+    "tokens": [
+      "cisco",
+      "ciscotech",
+      "ciscoindia"
+    ]
+  },
+  {
+    "canonicalName": "IBM",
+    "section": "A",
+    "category": "Big Tech and global product companies",
+    "careersUrl": "https://www.ibm.com/careers/search",
+    "tokens": [
+      "ibm",
+      "ibmtech",
+      "ibmindia"
+    ]
+  },
+  {
+    "canonicalName": "Oracle",
+    "section": "A",
+    "category": "Big Tech and global product companies",
+    "careersUrl": "https://www.oracle.com/corporate/careers/",
+    "tokens": [
+      "oracle",
+      "oracletech",
+      "oracleindia"
+    ]
+  },
+  {
+    "canonicalName": "Adobe",
+    "section": "A",
+    "category": "Big Tech and global product companies",
+    "careersUrl": "https://adobe.wd5.myworkdayjobs.com/external_experienced",
+    "tokens": [
+      "adobe",
+      "adobetech",
+      "adobeindia"
+    ]
+  },
+  {
+    "canonicalName": "Salesforce",
+    "section": "A",
+    "category": "Big Tech and global product companies",
+    "careersUrl": "https://careers.salesforce.com/en/jobs/",
+    "tokens": [
+      "salesforce",
+      "salesforcetech",
+      "salesforceindia"
+    ]
+  },
+  {
+    "canonicalName": "ServiceNow",
+    "section": "A",
+    "category": "Big Tech and global product companies",
+    "careersUrl": "https://careers.servicenow.com/",
+    "tokens": [
+      "servicenow",
+      "servicenowtech",
+      "servicenowindia"
+    ]
+  },
+  {
+    "canonicalName": "SAP",
+    "section": "A",
+    "category": "Big Tech and global product companies",
+    "careersUrl": "https://jobs.sap.com/",
+    "tokens": [
+      "sap",
+      "saptech",
+      "sapindia"
+    ]
+  },
+  {
+    "canonicalName": "Workday",
+    "section": "A",
+    "category": "Big Tech and global product companies",
+    "careersUrl": "https://workday.wd5.myworkdayjobs.com/Workday",
+    "tokens": [
+      "workday",
+      "workdaytech",
+      "workdayindia"
+    ]
+  },
+  {
+    "canonicalName": "Intuit",
+    "section": "A",
+    "category": "Big Tech and global product companies",
+    "careersUrl": "https://jobs.intuit.com/",
+    "tokens": [
+      "intuit",
+      "intuittech",
+      "intuitindia"
+    ]
+  },
+  {
+    "canonicalName": "PayPal",
+    "section": "A",
+    "category": "Big Tech and global product companies",
+    "careersUrl": "https://paypal.wd1.myworkdayjobs.com/jobs",
+    "tokens": [
+      "paypal",
+      "paypaltech",
+      "paypalindia"
+    ]
+  },
+  {
+    "canonicalName": "LinkedIn",
+    "section": "A",
+    "category": "Big Tech and global product companies",
+    "careersUrl": "https://careers.linkedin.com/",
+    "tokens": [
+      "linkedin",
+      "linkedintech",
+      "linkedinindia"
+    ]
+  },
+  {
+    "canonicalName": "Uber",
+    "section": "A",
+    "category": "Big Tech and global product companies",
+    "careersUrl": "https://www.uber.com/us/en/careers/list/",
+    "tokens": [
+      "uber",
+      "ubertech",
+      "uberindia"
+    ]
+  },
+  {
+    "canonicalName": "Atlassian",
+    "section": "A",
+    "category": "Big Tech and global product companies",
+    "careersUrl": "https://www.atlassian.com/company/careers/all-jobs",
+    "tokens": [
+      "atlassian",
+      "atlassiantech",
+      "atlassianindia"
+    ]
+  },
+  {
+    "canonicalName": "Booking.com",
+    "section": "A",
+    "category": "Big Tech and global product companies",
+    "careersUrl": "https://jobs.booking.com/",
+    "tokens": [
+      "bookingcom",
+      "bookingcomtech",
+      "bookingcomindia"
+    ]
+  },
+  {
+    "canonicalName": "Expedia Group",
+    "section": "A",
+    "category": "Big Tech and global product companies",
+    "careersUrl": "https://careers.expediagroup.com/jobs/",
+    "tokens": [
+      "expediagroup",
+      "expedia-group",
+      "expedia",
+      "expediatech",
+      "expediaindia"
+    ]
+  },
+  {
+    "canonicalName": "Walmart Global Tech",
+    "section": "A",
+    "category": "Big Tech and global product companies",
+    "careersUrl": "https://careers.walmart.com/technology",
+    "tokens": [
+      "walmartglobaltech",
+      "walmart-global-tech",
+      "walmart",
+      "walmarttech",
+      "walmartindia"
+    ]
+  },
+  {
+    "canonicalName": "Target",
+    "section": "A",
+    "category": "Big Tech and global product companies",
+    "careersUrl": "https://target.wd5.myworkdayjobs.com/targetcareers",
+    "tokens": [
+      "target",
+      "targettech",
+      "targetindia"
+    ]
+  },
+  {
+    "canonicalName": "eBay",
+    "section": "A",
+    "category": "Big Tech and global product companies",
+    "careersUrl": "https://jobs.ebayinc.com/",
+    "tokens": [
+      "ebay",
+      "ebaytech",
+      "ebayindia"
+    ]
+  },
+  {
+    "canonicalName": "Dell Technologies",
+    "section": "A",
+    "category": "Big Tech and global product companies",
+    "careersUrl": "https://jobs.dell.com/",
+    "tokens": [
+      "delltechnologies",
+      "dell-technologies",
+      "dell",
+      "delltech",
+      "dellindia"
+    ]
+  },
+  {
+    "canonicalName": "Hewlett Packard Enterprise (HPE)",
+    "section": "A",
+    "category": "Big Tech and global product companies",
+    "careersUrl": "https://careers.hpe.com/",
+    "tokens": [
+      "hewlett",
+      "hewletttech",
+      "hewlettindia"
+    ]
+  },
+  {
+    "canonicalName": "HP Inc.",
+    "section": "A",
+    "category": "Big Tech and global product companies",
+    "careersUrl": "https://jobs.hp.com/",
+    "tokens": [
+      "hpinc",
+      "hp-inc",
+      "hptech",
+      "hpindia"
+    ]
+  },
+  {
+    "canonicalName": "Motorola Solutions",
+    "section": "A",
+    "category": "Big Tech and global product companies",
+    "careersUrl": "https://www.motorolasolutions.com/en_us/about/careers.html",
+    "tokens": [
+      "motorolasolutions",
+      "motorola-solutions",
+      "motorola",
+      "motorolatech",
+      "motorolaindia"
+    ]
+  },
+  {
+    "canonicalName": "Ericsson",
+    "section": "A",
+    "category": "Big Tech and global product companies",
+    "careersUrl": "https://jobs.ericsson.com/",
+    "tokens": [
+      "ericsson",
+      "ericssontech",
+      "ericssonindia"
+    ]
+  },
+  {
+    "canonicalName": "Nokia",
+    "section": "A",
+    "category": "Big Tech and global product companies",
+    "careersUrl": "https://www.nokia.com/about-us/careers/",
+    "tokens": [
+      "nokia",
+      "nokiatech",
+      "nokiaindia"
+    ]
+  },
+  {
+    "canonicalName": "Samsung R&D",
+    "section": "A",
+    "category": "Big Tech and global product companies",
+    "careersUrl": "https://www.samsung.com/in/aboutsamsung/careers/",
+    "tokens": [
+      "samsungrd",
+      "samsung-rd",
+      "samsung",
+      "samsungtech",
+      "samsungindia"
+    ]
+  },
+  {
+    "canonicalName": "Sony",
+    "section": "A",
+    "category": "Big Tech and global product companies",
+    "careersUrl": "https://www.sony.com/en/SonyInfo/Careers/",
+    "tokens": [
+      "sony",
+      "sonytech",
+      "sonyindia"
+    ]
+  },
+  {
+    "canonicalName": "Siemens",
+    "section": "A",
+    "category": "Big Tech and global product companies",
+    "careersUrl": "https://www.siemens.com/global/en/company/jobs.html",
+    "tokens": [
+      "siemens",
+      "siemenstech",
+      "siemensindia"
+    ]
+  },
+  {
+    "canonicalName": "Bosch",
+    "section": "A",
+    "category": "Big Tech and global product companies",
+    "careersUrl": "https://www.bosch.in/careers/",
+    "tokens": [
+      "bosch",
+      "boschtech",
+      "boschindia"
+    ]
+  },
+  {
+    "canonicalName": "Philips",
+    "section": "A",
+    "category": "Big Tech and global product companies",
+    "careersUrl": "https://www.careers.philips.com/",
+    "tokens": [
+      "philips",
+      "philipstech",
+      "philipsindia"
+    ]
+  },
+  {
+    "canonicalName": "GE HealthCare",
+    "section": "A",
+    "category": "Big Tech and global product companies",
+    "careersUrl": "https://careers.gehealthcare.com/",
+    "tokens": [
+      "gehealthcare",
+      "ge-healthcare",
+      "getech",
+      "geindia"
+    ]
+  },
+  {
+    "canonicalName": "Schneider Electric",
+    "section": "A",
+    "category": "Big Tech and global product companies",
+    "careersUrl": "https://www.se.com/in/en/about-us/careers/",
+    "tokens": [
+      "schneiderelectric",
+      "schneider-electric",
+      "schneider",
+      "schneidertech",
+      "schneiderindia"
+    ]
+  },
+  {
+    "canonicalName": "Red Hat",
+    "section": "A",
+    "category": "Big Tech and global product companies",
+    "careersUrl": "https://redhat.wd5.myworkdayjobs.com/jobs",
+    "tokens": [
+      "redhat",
+      "red-hat",
+      "red",
+      "redtech",
+      "redindia"
+    ]
+  },
+  {
+    "canonicalName": "Akamai",
+    "section": "A",
+    "category": "Big Tech and global product companies",
+    "careersUrl": "https://www.akamai.com/careers",
+    "tokens": [
+      "akamai",
+      "akamaitech",
+      "akamaiindia"
+    ]
+  },
+  {
+    "canonicalName": "Confluent",
+    "section": "A",
+    "category": "Big Tech and global product companies",
+    "careersUrl": "https://www.confluent.io/careers/",
+    "tokens": [
+      "confluent",
+      "confluenttech",
+      "confluentindia"
+    ]
+  },
+  {
+    "canonicalName": "Nutanix",
+    "section": "A",
+    "category": "Big Tech and global product companies",
+    "careersUrl": "https://www.nutanix.com/company/careers",
+    "tokens": [
+      "nutanix",
+      "nutanixtech",
+      "nutanixindia"
+    ]
+  },
+  {
+    "canonicalName": "Cohesity",
+    "section": "A",
+    "category": "Big Tech and global product companies",
+    "careersUrl": "https://www.cohesity.com/company/careers/",
+    "tokens": [
+      "cohesity",
+      "cohesitytech",
+      "cohesityindia"
+    ]
+  },
+  {
+    "canonicalName": "Palo Alto Networks",
+    "section": "A",
+    "category": "Big Tech and global product companies",
+    "careersUrl": "https://jobs.paloaltonetworks.com/en/",
+    "tokens": [
+      "paloaltonetworks",
+      "palo-alto-networks",
+      "palo",
+      "palotech",
+      "paloindia"
+    ]
+  },
+  {
+    "canonicalName": "Fortinet",
+    "section": "A",
+    "category": "Big Tech and global product companies",
+    "careersUrl": "https://www.fortinet.com/corporate/careers",
+    "tokens": [
+      "fortinet",
+      "fortinettech",
+      "fortinetindia"
+    ]
+  },
+  {
+    "canonicalName": "CrowdStrike",
+    "section": "A",
+    "category": "Big Tech and global product companies",
+    "careersUrl": "https://crowdstrike.wd5.myworkdayjobs.com/crowdstrikecareers",
+    "tokens": [
+      "crowdstrike",
+      "crowdstriketech",
+      "crowdstrikeindia"
+    ]
+  },
+  {
+    "canonicalName": "F5",
+    "section": "A",
+    "category": "Big Tech and global product companies",
+    "careersUrl": "https://f5.wd5.myworkdayjobs.com/f5jobs",
+    "tokens": [
+      "f5tech",
+      "f5india"
+    ]
+  },
+  {
+    "canonicalName": "Juniper Networks",
+    "section": "A",
+    "category": "Big Tech and global product companies",
+    "careersUrl": "https://www.juniper.net/us/en/company/careers.html",
+    "tokens": [
+      "junipernetworks",
+      "juniper-networks",
+      "juniper",
+      "junipertech",
+      "juniperindia"
+    ]
+  },
+  {
+    "canonicalName": "Autodesk",
+    "section": "A",
+    "category": "Big Tech and global product companies",
+    "careersUrl": "https://www.autodesk.com/careers",
+    "tokens": [
+      "autodesk",
+      "autodesktech",
+      "autodeskindia"
+    ]
+  },
+  {
+    "canonicalName": "Synopsys",
+    "section": "A",
+    "category": "Big Tech and global product companies",
+    "careersUrl": "https://synopsys.wd1.myworkdayjobs.com/SynopsysExternalCareersSite",
+    "tokens": [
+      "synopsys",
+      "synopsystech",
+      "synopsysindia"
+    ]
+  },
+  {
+    "canonicalName": "Cadence Design Systems",
+    "section": "A",
+    "category": "Big Tech and global product companies",
+    "careersUrl": "https://cadence.wd1.myworkdayjobs.com/External_Careers",
+    "tokens": [
+      "cadencedesignsystems",
+      "cadence-design-systems",
+      "cadence",
+      "cadencetech",
+      "cadenceindia"
+    ]
+  },
+  {
+    "canonicalName": "Arm",
+    "section": "A",
+    "category": "Big Tech and global product companies",
+    "careersUrl": "https://careers.arm.com/",
+    "tokens": [
+      "arm",
+      "armtech",
+      "armindia"
+    ]
+  },
+  {
+    "canonicalName": "Micron Technology",
+    "section": "A",
+    "category": "Big Tech and global product companies",
+    "careersUrl": "https://jobs.micron.com/",
+    "tokens": [
+      "microntechnology",
+      "micron-technology",
+      "micron",
+      "microntech",
+      "micronindia"
+    ]
+  },
+  {
+    "canonicalName": "Western Digital",
+    "section": "A",
+    "category": "Big Tech and global product companies",
+    "careersUrl": "https://careers.westerndigital.com/",
+    "tokens": [
+      "westerndigital",
+      "western-digital",
+      "western",
+      "westerntech",
+      "westernindia"
+    ]
+  },
+  {
+    "canonicalName": "Seagate",
+    "section": "A",
+    "category": "Big Tech and global product companies",
+    "careersUrl": "https://www.seagate.com/jobs/",
+    "tokens": [
+      "seagate",
+      "seagatetech",
+      "seagateindia"
+    ]
+  },
+  {
+    "canonicalName": "Texas Instruments",
+    "section": "A",
+    "category": "Big Tech and global product companies",
+    "careersUrl": "https://careers.ti.com/",
+    "tokens": [
+      "texasinstruments",
+      "texas-instruments",
+      "texas",
+      "texastech",
+      "texasindia"
+    ]
+  },
+  {
+    "canonicalName": "Applied Materials",
+    "section": "A",
+    "category": "Big Tech and global product companies",
+    "careersUrl": "https://appliedmaterials.wd1.myworkdayjobs.com/Applied_Materials_Careers",
+    "tokens": [
+      "appliedmaterials",
+      "applied-materials",
+      "applied",
+      "appliedtech",
+      "appliedindia"
+    ]
+  },
+  {
+    "canonicalName": "Lam Research",
+    "section": "A",
+    "category": "Big Tech and global product companies",
+    "careersUrl": "https://careers.lamresearch.com/",
+    "tokens": [
+      "lamresearch",
+      "lam-research",
+      "lam",
+      "lamtech",
+      "lamindia"
+    ]
+  },
+  {
+    "canonicalName": "KLA",
+    "section": "A",
+    "category": "Big Tech and global product companies",
+    "careersUrl": "https://careers.kla.com/",
+    "tokens": [
+      "kla",
+      "klatech",
+      "klaindia"
+    ]
+  },
+  {
+    "canonicalName": "Teradyne",
+    "section": "A",
+    "category": "Big Tech and global product companies",
+    "careersUrl": "https://jobs.teradyne.com/",
+    "tokens": [
+      "teradyne",
+      "teradynetech",
+      "teradyneindia"
+    ]
+  },
+  {
+    "canonicalName": "Flipkart",
+    "section": "B",
+    "category": "Indian product companies — e-commerce, consumer internet and marketplaces",
+    "careersUrl": "https://www.flipkartcareers.com/",
+    "tokens": [
+      "flipkart",
+      "flipkarttech",
+      "flipkartindia"
+    ]
+  },
+  {
+    "canonicalName": "Myntra",
+    "section": "B",
+    "category": "Indian product companies — e-commerce, consumer internet and marketplaces",
+    "careersUrl": "https://careers.myntra.com/",
+    "tokens": [
+      "myntra",
+      "myntratech",
+      "myntraindia"
+    ]
+  },
+  {
+    "canonicalName": "Snapdeal",
+    "section": "B",
+    "category": "Indian product companies — e-commerce, consumer internet and marketplaces",
+    "careersUrl": "https://careers.snapdeal.com/",
+    "tokens": [
+      "snapdeal",
+      "snapdealtech",
+      "snapdealindia"
+    ]
+  },
+  {
+    "canonicalName": "IndiaMART",
+    "section": "B",
+    "category": "Indian product companies — e-commerce, consumer internet and marketplaces",
+    "careersUrl": "https://corporate.indiamart.com/careers/",
+    "tokens": [
+      "indiamart",
+      "indiamarttech",
+      "indiamartindia"
+    ]
+  },
+  {
+    "canonicalName": "Info Edge",
+    "section": "B",
+    "category": "Indian product companies — e-commerce, consumer internet and marketplaces",
+    "careersUrl": "https://www.infoedge.in/careers.html",
+    "tokens": [
+      "infoedge",
+      "info-edge",
+      "info",
+      "infotech",
+      "infoindia"
+    ]
+  },
+  {
+    "canonicalName": "OLX India",
+    "section": "B",
+    "category": "Indian product companies — e-commerce, consumer internet and marketplaces",
+    "careersUrl": "https://careers.olxgroup.com/",
+    "tokens": [
+      "olxindia",
+      "olx-india",
+      "olx",
+      "olxtech"
+    ]
+  },
+  {
+    "canonicalName": "Quikr",
+    "section": "B",
+    "category": "Indian product companies — e-commerce, consumer internet and marketplaces",
+    "careersUrl": "https://www.quikr.com/jobs",
+    "tokens": [
+      "quikr",
+      "quikrtech",
+      "quikrindia"
+    ]
+  },
+  {
+    "canonicalName": "Nykaa",
+    "section": "B",
+    "category": "Indian product companies — e-commerce, consumer internet and marketplaces",
+    "careersUrl": "https://www.nykaa.com/careers",
+    "tokens": [
+      "nykaa",
+      "nykaatech",
+      "nykaaindia"
+    ]
+  },
+  {
+    "canonicalName": "FirstCry",
+    "section": "B",
+    "category": "Indian product companies — e-commerce, consumer internet and marketplaces",
+    "careersUrl": "https://www.firstcry.com/careers",
+    "tokens": [
+      "firstcry",
+      "firstcrytech",
+      "firstcryindia"
+    ]
+  },
+  {
+    "canonicalName": "Lenskart",
+    "section": "B",
+    "category": "Indian product companies — e-commerce, consumer internet and marketplaces",
+    "careersUrl": "https://hiring.lenskart.com/",
+    "tokens": [
+      "lenskart",
+      "lenskarttech",
+      "lenskartindia"
+    ]
+  },
+  {
+    "canonicalName": "BigBasket",
+    "section": "B",
+    "category": "Indian product companies — e-commerce, consumer internet and marketplaces",
+    "careersUrl": "https://www.bigbasket.com/careers/",
+    "tokens": [
+      "bigbasket",
+      "bigbaskettech",
+      "bigbasketindia"
+    ]
+  },
+  {
+    "canonicalName": "Reliance Retail",
+    "section": "B",
+    "category": "Indian product companies — e-commerce, consumer internet and marketplaces",
+    "careersUrl": "https://careers.relianceretail.com/",
+    "tokens": [
+      "relianceretail",
+      "reliance-retail",
+      "reliance",
+      "reliancetech",
+      "relianceindia"
+    ]
+  },
+  {
+    "canonicalName": "Blinkit",
+    "section": "B",
+    "category": "Indian product companies — e-commerce, consumer internet and marketplaces",
+    "careersUrl": "https://blinkit.com/careers",
+    "tokens": [
+      "blinkit",
+      "blinkittech",
+      "blinkitindia"
+    ]
+  },
+  {
+    "canonicalName": "Zepto",
+    "section": "B",
+    "category": "Indian product companies — e-commerce, consumer internet and marketplaces",
+    "careersUrl": "https://boards.greenhouse.io/zepto",
+    "tokens": [
+      "zepto",
+      "zeptotech",
+      "zeptoindia"
+    ]
+  },
+  {
+    "canonicalName": "Swiggy",
+    "section": "B",
+    "category": "Indian product companies — e-commerce, consumer internet and marketplaces",
+    "careersUrl": "https://careers.swiggy.com/",
+    "tokens": [
+      "swiggy",
+      "swiggytech",
+      "swiggyindia"
+    ]
+  },
+  {
+    "canonicalName": "Zomato",
+    "section": "B",
+    "category": "Indian product companies — e-commerce, consumer internet and marketplaces",
+    "careersUrl": "https://www.zomato.com/careers",
+    "tokens": [
+      "zomato",
+      "zomatotech",
+      "zomatoindia"
+    ]
+  },
+  {
+    "canonicalName": "Dream11",
+    "section": "B",
+    "category": "Indian product companies — e-commerce, consumer internet and marketplaces",
+    "careersUrl": "https://www.dreamsports.group/careers/",
+    "tokens": [
+      "dream11",
+      "dream11tech",
+      "dream11india"
+    ]
+  },
+  {
+    "canonicalName": "Games24x7",
+    "section": "B",
+    "category": "Indian product companies — e-commerce, consumer internet and marketplaces",
+    "careersUrl": "https://www.games24x7.com/careers",
+    "tokens": [
+      "games24x7",
+      "games24x7tech",
+      "games24x7india"
+    ]
+  },
+  {
+    "canonicalName": "MPL",
+    "section": "B",
+    "category": "Indian product companies — e-commerce, consumer internet and marketplaces",
+    "careersUrl": "https://about.mpl.live/careers/",
+    "tokens": [
+      "mpl",
+      "mpltech",
+      "mplindia"
+    ]
+  },
+  {
+    "canonicalName": "Acko",
+    "section": "B",
+    "category": "Indian product companies — e-commerce, consumer internet and marketplaces",
+    "careersUrl": "https://www.acko.com/careers/",
+    "tokens": [
+      "acko",
+      "ackotech",
+      "ackoindia"
+    ]
+  },
+  {
+    "canonicalName": "Policybazaar",
+    "section": "B",
+    "category": "Indian product companies — e-commerce, consumer internet and marketplaces",
+    "careersUrl": "https://www.policybazaar.com/careers/",
+    "tokens": [
+      "policybazaar",
+      "policybazaartech",
+      "policybazaarindia"
+    ]
+  },
+  {
+    "canonicalName": "Paisabazaar",
+    "section": "B",
+    "category": "Indian product companies — e-commerce, consumer internet and marketplaces",
+    "careersUrl": "https://www.paisabazaar.com/careers/",
+    "tokens": [
+      "paisabazaar",
+      "paisabazaartech",
+      "paisabazaarindia"
+    ]
+  },
+  {
+    "canonicalName": "NoBroker",
+    "section": "B",
+    "category": "Indian product companies — e-commerce, consumer internet and marketplaces",
+    "careersUrl": "https://www.nobroker.in/careers",
+    "tokens": [
+      "nobroker",
+      "nobrokertech",
+      "nobrokerindia"
+    ]
+  },
+  {
+    "canonicalName": "Urban Company",
+    "section": "B",
+    "category": "Indian product companies — e-commerce, consumer internet and marketplaces",
+    "careersUrl": "https://www.urbancompany.com/careers",
+    "tokens": [
+      "urbancompany",
+      "urban-company",
+      "urban",
+      "urbantech",
+      "urbanindia"
+    ]
+  },
+  {
+    "canonicalName": "Cars24",
+    "section": "B",
+    "category": "Indian product companies — e-commerce, consumer internet and marketplaces",
+    "careersUrl": "https://careers.cars24.com/",
+    "tokens": [
+      "cars24",
+      "cars24tech",
+      "cars24india"
+    ]
+  },
+  {
+    "canonicalName": "Spinny",
+    "section": "B",
+    "category": "Indian product companies — e-commerce, consumer internet and marketplaces",
+    "careersUrl": "https://www.spinny.com/careers/",
+    "tokens": [
+      "spinny",
+      "spinnytech",
+      "spinnyindia"
+    ]
+  },
+  {
+    "canonicalName": "CarDekho",
+    "section": "B",
+    "category": "Indian product companies — e-commerce, consumer internet and marketplaces",
+    "careersUrl": "https://www.girnarsoft.com/careers.html",
+    "tokens": [
+      "cardekho",
+      "cardekhotech",
+      "cardekhoindia"
+    ]
+  },
+  {
+    "canonicalName": "Porter",
+    "section": "B",
+    "category": "Indian product companies — e-commerce, consumer internet and marketplaces",
+    "careersUrl": "https://porter.in/careers",
+    "tokens": [
+      "porter",
+      "portertech",
+      "porterindia"
+    ]
+  },
+  {
+    "canonicalName": "Delhivery",
+    "section": "B",
+    "category": "Indian product companies — e-commerce, consumer internet and marketplaces",
+    "careersUrl": "https://www.delhivery.com/careers",
+    "tokens": [
+      "delhivery",
+      "delhiverytech",
+      "delhiveryindia"
+    ]
+  },
+  {
+    "canonicalName": "BlackBuck",
+    "section": "B",
+    "category": "Indian product companies — e-commerce, consumer internet and marketplaces",
+    "careersUrl": "https://www.blackbuck.com/careers",
+    "tokens": [
+      "blackbuck",
+      "blackbucktech",
+      "blackbuckindia"
+    ]
+  },
+  {
+    "canonicalName": "Shiprocket",
+    "section": "B",
+    "category": "Indian product companies — e-commerce, consumer internet and marketplaces",
+    "careersUrl": "https://www.shiprocket.in/careers/",
+    "tokens": [
+      "shiprocket",
+      "shiprockettech",
+      "shiprocketindia"
+    ]
+  },
+  {
+    "canonicalName": "OfBusiness",
+    "section": "B",
+    "category": "Indian product companies — e-commerce, consumer internet and marketplaces",
+    "careersUrl": "https://www.ofbusiness.com/careers",
+    "tokens": [
+      "ofbusiness",
+      "ofbusinesstech",
+      "ofbusinessindia"
+    ]
+  },
+  {
+    "canonicalName": "Moglix",
+    "section": "B",
+    "category": "Indian product companies — e-commerce, consumer internet and marketplaces",
+    "careersUrl": "https://careers.moglix.com/",
+    "tokens": [
+      "moglix",
+      "moglixtech",
+      "moglixindia"
+    ]
+  },
+  {
+    "canonicalName": "Udaan",
+    "section": "B",
+    "category": "Indian product companies — e-commerce, consumer internet and marketplaces",
+    "careersUrl": "https://udaan.com/careers",
+    "tokens": [
+      "udaan",
+      "udaantech",
+      "udaanindia"
+    ]
+  },
+  {
+    "canonicalName": "Infra.Market",
+    "section": "B",
+    "category": "Indian product companies — e-commerce, consumer internet and marketplaces",
+    "careersUrl": "https://infra.market/careers",
+    "tokens": [
+      "inframarket",
+      "inframarkettech",
+      "inframarketindia"
+    ]
+  },
+  {
+    "canonicalName": "Zetwerk",
+    "section": "B",
+    "category": "Indian product companies — e-commerce, consumer internet and marketplaces",
+    "careersUrl": "https://www.zetwerk.com/careers/",
+    "tokens": [
+      "zetwerk",
+      "zetwerktech",
+      "zetwerkindia"
+    ]
+  },
+  {
+    "canonicalName": "Zoho",
+    "section": "C",
+    "category": "Indian SaaS, enterprise software, developer tools and fintech",
+    "careersUrl": "https://www.zoho.com/careers/",
+    "tokens": [
+      "zoho",
+      "zohotech",
+      "zohoindia"
+    ]
+  },
+  {
+    "canonicalName": "Freshworks",
+    "section": "C",
+    "category": "Indian SaaS, enterprise software, developer tools and fintech",
+    "careersUrl": "https://www.freshworks.com/company/careers/",
+    "tokens": [
+      "freshworks",
+      "freshworkstech",
+      "freshworksindia"
+    ]
+  },
+  {
+    "canonicalName": "Chargebee",
+    "section": "C",
+    "category": "Indian SaaS, enterprise software, developer tools and fintech",
+    "careersUrl": "https://www.chargebee.com/careers/",
+    "tokens": [
+      "chargebee",
+      "chargebeetech",
+      "chargebeeindia"
+    ]
+  },
+  {
+    "canonicalName": "Postman",
+    "section": "C",
+    "category": "Indian SaaS, enterprise software, developer tools and fintech",
+    "careersUrl": "https://boards.greenhouse.io/postman",
+    "tokens": [
+      "postman",
+      "postmantech",
+      "postmanindia"
+    ]
+  },
+  {
+    "canonicalName": "BrowserStack",
+    "section": "C",
+    "category": "Indian SaaS, enterprise software, developer tools and fintech",
+    "careersUrl": "https://boards.greenhouse.io/browserstack",
+    "tokens": [
+      "browserstack",
+      "browserstacktech",
+      "browserstackindia"
+    ]
+  },
+  {
+    "canonicalName": "Hasura",
+    "section": "C",
+    "category": "Indian SaaS, enterprise software, developer tools and fintech",
+    "careersUrl": "https://hasura.io/careers/",
+    "tokens": [
+      "hasura",
+      "hasuratech",
+      "hasuraindia"
+    ]
+  },
+  {
+    "canonicalName": "Whatfix",
+    "section": "C",
+    "category": "Indian SaaS, enterprise software, developer tools and fintech",
+    "careersUrl": "https://whatfix.com/careers/",
+    "tokens": [
+      "whatfix",
+      "whatfixtech",
+      "whatfixindia"
+    ]
+  },
+  {
+    "canonicalName": "Icertis",
+    "section": "C",
+    "category": "Indian SaaS, enterprise software, developer tools and fintech",
+    "careersUrl": "https://www.icertis.com/careers/",
+    "tokens": [
+      "icertis",
+      "icertistech",
+      "icertisindia"
+    ]
+  },
+  {
+    "canonicalName": "Innovaccer",
+    "section": "C",
+    "category": "Indian SaaS, enterprise software, developer tools and fintech",
+    "careersUrl": "https://innovaccer.com/careers",
+    "tokens": [
+      "innovaccer",
+      "innovaccertech",
+      "innovaccerindia"
+    ]
+  },
+  {
+    "canonicalName": "LeadSquared",
+    "section": "C",
+    "category": "Indian SaaS, enterprise software, developer tools and fintech",
+    "careersUrl": "https://www.leadsquared.com/careers/",
+    "tokens": [
+      "leadsquared",
+      "leadsquaredtech",
+      "leadsquaredindia"
+    ]
+  },
+  {
+    "canonicalName": "MoEngage",
+    "section": "C",
+    "category": "Indian SaaS, enterprise software, developer tools and fintech",
+    "careersUrl": "https://www.moengage.com/careers/",
+    "tokens": [
+      "moengage",
+      "moengagetech",
+      "moengageindia"
+    ]
+  },
+  {
+    "canonicalName": "CleverTap",
+    "section": "C",
+    "category": "Indian SaaS, enterprise software, developer tools and fintech",
+    "careersUrl": "https://jobs.lever.co/clevertap",
+    "tokens": [
+      "clevertap",
+      "clevertaptech",
+      "clevertapindia"
+    ]
+  },
+  {
+    "canonicalName": "Amagi",
+    "section": "C",
+    "category": "Indian SaaS, enterprise software, developer tools and fintech",
+    "careersUrl": "https://www.amagi.com/careers",
+    "tokens": [
+      "amagi",
+      "amagitech",
+      "amagiindia"
+    ]
+  },
+  {
+    "canonicalName": "Uniphore",
+    "section": "C",
+    "category": "Indian SaaS, enterprise software, developer tools and fintech",
+    "careersUrl": "https://www.uniphore.com/careers/",
+    "tokens": [
+      "uniphore",
+      "uniphoretech",
+      "uniphoreindia"
+    ]
+  },
+  {
+    "canonicalName": "Gupshup",
+    "section": "C",
+    "category": "Indian SaaS, enterprise software, developer tools and fintech",
+    "careersUrl": "https://www.gupshup.io/careers",
+    "tokens": [
+      "gupshup",
+      "gupshuptech",
+      "gupshupindia"
+    ]
+  },
+  {
+    "canonicalName": "Yellow.ai",
+    "section": "C",
+    "category": "Indian SaaS, enterprise software, developer tools and fintech",
+    "careersUrl": "https://yellow.ai/careers/",
+    "tokens": [
+      "yellowai",
+      "yellowaitech",
+      "yellowaiindia"
+    ]
+  },
+  {
+    "canonicalName": "Exotel",
+    "section": "C",
+    "category": "Indian SaaS, enterprise software, developer tools and fintech",
+    "careersUrl": "https://exotel.com/careers/",
+    "tokens": [
+      "exotel",
+      "exoteltech",
+      "exotelindia"
+    ]
+  },
+  {
+    "canonicalName": "Keka",
+    "section": "C",
+    "category": "Indian SaaS, enterprise software, developer tools and fintech",
+    "careersUrl": "https://www.keka.com/careers",
+    "tokens": [
+      "keka",
+      "kekatech",
+      "kekaindia"
+    ]
+  },
+  {
+    "canonicalName": "Darwinbox",
+    "section": "C",
+    "category": "Indian SaaS, enterprise software, developer tools and fintech",
+    "careersUrl": "https://darwinbox.com/careers",
+    "tokens": [
+      "darwinbox",
+      "darwinboxtech",
+      "darwinboxindia"
+    ]
+  },
+  {
+    "canonicalName": "PeopleStrong",
+    "section": "C",
+    "category": "Indian SaaS, enterprise software, developer tools and fintech",
+    "careersUrl": "https://www.peoplestrong.com/careers/",
+    "tokens": [
+      "peoplestrong",
+      "peoplestrongtech",
+      "peoplestrongindia"
+    ]
+  },
+  {
+    "canonicalName": "greytHR",
+    "section": "C",
+    "category": "Indian SaaS, enterprise software, developer tools and fintech",
+    "careersUrl": "https://www.greythr.com/careers/",
+    "tokens": [
+      "greythr",
+      "greythrtech",
+      "greythrindia"
+    ]
+  },
+  {
+    "canonicalName": "Kissflow",
+    "section": "C",
+    "category": "Indian SaaS, enterprise software, developer tools and fintech",
+    "careersUrl": "https://kissflow.com/careers/",
+    "tokens": [
+      "kissflow",
+      "kissflowtech",
+      "kissflowindia"
+    ]
+  },
+  {
+    "canonicalName": "Wingify",
+    "section": "C",
+    "category": "Indian SaaS, enterprise software, developer tools and fintech",
+    "careersUrl": "https://wingify.com/careers/",
+    "tokens": [
+      "wingify",
+      "wingifytech",
+      "wingifyindia"
+    ]
+  },
+  {
+    "canonicalName": "Appsmith",
+    "section": "C",
+    "category": "Indian SaaS, enterprise software, developer tools and fintech",
+    "careersUrl": "https://www.appsmith.com/careers",
+    "tokens": [
+      "appsmith",
+      "appsmithtech",
+      "appsmithindia"
+    ]
+  },
+  {
+    "canonicalName": "Facets.cloud",
+    "section": "C",
+    "category": "Indian SaaS, enterprise software, developer tools and fintech",
+    "careersUrl": "https://facets.cloud/careers",
+    "tokens": [
+      "facetscloud",
+      "facetscloudtech",
+      "facetscloudindia"
+    ]
+  },
+  {
+    "canonicalName": "Newgen Software",
+    "section": "C",
+    "category": "Indian SaaS, enterprise software, developer tools and fintech",
+    "careersUrl": "https://newgensoft.com/company/careers/",
+    "tokens": [
+      "newgensoftware",
+      "newgen-software",
+      "newgen",
+      "newgentech",
+      "newgenindia"
+    ]
+  },
+  {
+    "canonicalName": "Ramco Systems",
+    "section": "C",
+    "category": "Indian SaaS, enterprise software, developer tools and fintech",
+    "careersUrl": "https://www.ramco.com/careers",
+    "tokens": [
+      "ramcosystems",
+      "ramco-systems",
+      "ramco",
+      "ramcotech",
+      "ramcoindia"
+    ]
+  },
+  {
+    "canonicalName": "Tally Solutions",
+    "section": "C",
+    "category": "Indian SaaS, enterprise software, developer tools and fintech",
+    "careersUrl": "https://tallysolutions.com/careers/",
+    "tokens": [
+      "tallysolutions",
+      "tally-solutions",
+      "tally",
+      "tallytech",
+      "tallyindia"
+    ]
+  },
+  {
+    "canonicalName": "Perfios",
+    "section": "C",
+    "category": "Indian SaaS, enterprise software, developer tools and fintech",
+    "careersUrl": "https://www.perfios.com/careers",
+    "tokens": [
+      "perfios",
+      "perfiostech",
+      "perfiosindia"
+    ]
+  },
+  {
+    "canonicalName": "Signzy",
+    "section": "C",
+    "category": "Indian SaaS, enterprise software, developer tools and fintech",
+    "careersUrl": "https://signzy.com/careers/",
+    "tokens": [
+      "signzy",
+      "signzytech",
+      "signzyindia"
+    ]
+  },
+  {
+    "canonicalName": "Juspay",
+    "section": "C",
+    "category": "Indian SaaS, enterprise software, developer tools and fintech",
+    "careersUrl": "https://juspay.in/careers",
+    "tokens": [
+      "juspay",
+      "juspaytech",
+      "juspayindia"
+    ]
+  },
+  {
+    "canonicalName": "Zeta",
+    "section": "C",
+    "category": "Indian SaaS, enterprise software, developer tools and fintech",
+    "careersUrl": "https://www.zeta.tech/careers/",
+    "tokens": [
+      "zeta",
+      "zetatech",
+      "zetaindia"
+    ]
+  },
+  {
+    "canonicalName": "Razorpay",
+    "section": "C",
+    "category": "Indian SaaS, enterprise software, developer tools and fintech",
+    "careersUrl": "https://boards.greenhouse.io/razorpay",
+    "tokens": [
+      "razorpay",
+      "razorpaytech",
+      "razorpayindia"
+    ]
+  },
+  {
+    "canonicalName": "Cashfree Payments",
+    "section": "C",
+    "category": "Indian SaaS, enterprise software, developer tools and fintech",
+    "careersUrl": "https://www.cashfree.com/careers/",
+    "tokens": [
+      "cashfreepayments",
+      "cashfree-payments",
+      "cashfree",
+      "cashfreetech",
+      "cashfreeindia"
+    ]
+  },
+  {
+    "canonicalName": "Pine Labs",
+    "section": "C",
+    "category": "Indian SaaS, enterprise software, developer tools and fintech",
+    "careersUrl": "https://www.pinelabs.com/careers",
+    "tokens": [
+      "pinelabs",
+      "pine-labs",
+      "pine",
+      "pinetech",
+      "pineindia"
+    ]
+  },
+  {
+    "canonicalName": "PayU",
+    "section": "C",
+    "category": "Indian SaaS, enterprise software, developer tools and fintech",
+    "careersUrl": "https://corporate.payu.com/careers/",
+    "tokens": [
+      "payu",
+      "payutech",
+      "payuindia"
+    ]
+  },
+  {
+    "canonicalName": "CCAvenue",
+    "section": "C",
+    "category": "Indian SaaS, enterprise software, developer tools and fintech",
+    "careersUrl": "https://www.infibeam.ooo/careers",
+    "tokens": [
+      "ccavenue",
+      "ccavenuetech",
+      "ccavenueindia"
+    ]
+  },
+  {
+    "canonicalName": "BillDesk",
+    "section": "C",
+    "category": "Indian SaaS, enterprise software, developer tools and fintech",
+    "careersUrl": "https://www.billdesk.com/careers",
+    "tokens": [
+      "billdesk",
+      "billdesktech",
+      "billdeskindia"
+    ]
+  },
+  {
+    "canonicalName": "PhonePe",
+    "section": "C",
+    "category": "Indian SaaS, enterprise software, developer tools and fintech",
+    "careersUrl": "https://www.phonepe.com/careers/",
+    "tokens": [
+      "phonepe",
+      "phonepetech",
+      "phonepeindia"
+    ]
+  },
+  {
+    "canonicalName": "Paytm",
+    "section": "C",
+    "category": "Indian SaaS, enterprise software, developer tools and fintech",
+    "careersUrl": "https://paytm.com/careers/",
+    "tokens": [
+      "paytm",
+      "paytmtech",
+      "paytmindia"
+    ]
+  },
+  {
+    "canonicalName": "BharatPe",
+    "section": "C",
+    "category": "Indian SaaS, enterprise software, developer tools and fintech",
+    "careersUrl": "https://bharatpe.com/careers",
+    "tokens": [
+      "bharatpe",
+      "bharatpetech",
+      "bharatpeindia"
+    ]
+  },
+  {
+    "canonicalName": "Zerodha",
+    "section": "C",
+    "category": "Indian SaaS, enterprise software, developer tools and fintech",
+    "careersUrl": "https://zerodha.com/careers",
+    "tokens": [
+      "zerodha",
+      "zerodhatech",
+      "zerodhaindia"
+    ]
+  },
+  {
+    "canonicalName": "Upstox",
+    "section": "C",
+    "category": "Indian SaaS, enterprise software, developer tools and fintech",
+    "careersUrl": "https://upstox.com/careers/",
+    "tokens": [
+      "upstox",
+      "upstoxtech",
+      "upstoxindia"
+    ]
+  },
+  {
+    "canonicalName": "Angel One",
+    "section": "C",
+    "category": "Indian SaaS, enterprise software, developer tools and fintech",
+    "careersUrl": "https://www.angelone.in/careers",
+    "tokens": [
+      "angelone",
+      "angel-one",
+      "angel",
+      "angeltech",
+      "angelindia"
+    ]
+  },
+  {
+    "canonicalName": "Navi",
+    "section": "C",
+    "category": "Indian SaaS, enterprise software, developer tools and fintech",
+    "careersUrl": "https://navi.com/careers",
+    "tokens": [
+      "navi",
+      "navitech",
+      "naviindia"
+    ]
+  },
+  {
+    "canonicalName": "slice",
+    "section": "C",
+    "category": "Indian SaaS, enterprise software, developer tools and fintech",
+    "careersUrl": "https://sliceit.com/careers",
+    "tokens": [
+      "slice",
+      "slicetech",
+      "sliceindia"
+    ]
+  },
+  {
+    "canonicalName": "Jupiter",
+    "section": "C",
+    "category": "Indian SaaS, enterprise software, developer tools and fintech",
+    "careersUrl": "https://jupiter.money/careers/",
+    "tokens": [
+      "jupiter",
+      "jupitertech",
+      "jupiterindia"
+    ]
+  },
+  {
+    "canonicalName": "Fi",
+    "section": "C",
+    "category": "Indian SaaS, enterprise software, developer tools and fintech",
+    "careersUrl": "https://fi.money/careers",
+    "tokens": [
+      "fitech",
+      "fiindia"
+    ]
+  },
+  {
+    "canonicalName": "INDmoney",
+    "section": "C",
+    "category": "Indian SaaS, enterprise software, developer tools and fintech",
+    "careersUrl": "https://www.indmoney.com/careers",
+    "tokens": [
+      "indmoney",
+      "indmoneytech",
+      "indmoneyindia"
+    ]
+  },
+  {
+    "canonicalName": "CoinSwitch",
+    "section": "C",
+    "category": "Indian SaaS, enterprise software, developer tools and fintech",
+    "careersUrl": "https://coinswitch.co/careers",
+    "tokens": [
+      "coinswitch",
+      "coinswitchtech",
+      "coinswitchindia"
+    ]
+  },
+  {
+    "canonicalName": "CoinDCX",
+    "section": "C",
+    "category": "Indian SaaS, enterprise software, developer tools and fintech",
+    "careersUrl": "https://coindcx.com/careers",
+    "tokens": [
+      "coindcx",
+      "coindcxtech",
+      "coindcxindia"
+    ]
+  },
+  {
+    "canonicalName": "Jio Platforms",
+    "section": "D",
+    "category": "Indian technology, telecom, digital platforms and other product businesses",
+    "careersUrl": "https://careers.jio.com/",
+    "tokens": [
+      "jioplatforms",
+      "jio-platforms",
+      "jio",
+      "jiotech",
+      "jioindia"
+    ]
+  },
+  {
+    "canonicalName": "Tata Digital",
+    "section": "D",
+    "category": "Indian technology, telecom, digital platforms and other product businesses",
+    "careersUrl": "https://www.tatadigital.com/careers",
+    "tokens": [
+      "tatadigital",
+      "tata-digital",
+      "tata",
+      "tatatech",
+      "tataindia"
+    ]
+  },
+  {
+    "canonicalName": "Tata Elxsi",
+    "section": "D",
+    "category": "Indian technology, telecom, digital platforms and other product businesses",
+    "careersUrl": "https://www.tataelxsi.com/careers",
+    "tokens": [
+      "tataelxsi",
+      "tata-elxsi",
+      "tata",
+      "tatatech",
+      "tataindia"
+    ]
+  },
+  {
+    "canonicalName": "Tejas Networks",
+    "section": "D",
+    "category": "Indian technology, telecom, digital platforms and other product businesses",
+    "careersUrl": "https://www.tejasnetworks.com/careers.php",
+    "tokens": [
+      "tejasnetworks",
+      "tejas-networks",
+      "tejas",
+      "tejastech",
+      "tejasindia"
+    ]
+  },
+  {
+    "canonicalName": "C-DOT",
+    "section": "D",
+    "category": "Indian technology, telecom, digital platforms and other product businesses",
+    "careersUrl": "https://www.cdot.in/cdotweb/web/careers.php",
+    "tokens": [
+      "cdot",
+      "cdottech",
+      "cdotindia"
+    ]
+  },
+  {
+    "canonicalName": "MapmyIndia",
+    "section": "D",
+    "category": "Indian technology, telecom, digital platforms and other product businesses",
+    "careersUrl": "https://www.mapmyindia.com/careers/",
+    "tokens": [
+      "mapmyindia",
+      "mapmyindiatech",
+      "mapmyindiaindia"
+    ]
+  },
+  {
+    "canonicalName": "ideaForge",
+    "section": "D",
+    "category": "Indian technology, telecom, digital platforms and other product businesses",
+    "careersUrl": "https://ideaforgetech.com/careers",
+    "tokens": [
+      "ideaforge",
+      "ideaforgetech",
+      "ideaforgeindia"
+    ]
+  },
+  {
+    "canonicalName": "Ather Energy",
+    "section": "D",
+    "category": "Indian technology, telecom, digital platforms and other product businesses",
+    "careersUrl": "https://www.atherenergy.com/careers",
+    "tokens": [
+      "atherenergy",
+      "ather-energy",
+      "ather",
+      "athertech",
+      "atherindia"
+    ]
+  },
+  {
+    "canonicalName": "Ola Electric",
+    "section": "D",
+    "category": "Indian technology, telecom, digital platforms and other product businesses",
+    "careersUrl": "https://www.olaelectric.com/careers",
+    "tokens": [
+      "olaelectric",
+      "ola-electric",
+      "ola",
+      "olatech",
+      "olaindia"
+    ]
+  },
+  {
+    "canonicalName": "Ola",
+    "section": "D",
+    "category": "Indian technology, telecom, digital platforms and other product businesses",
+    "careersUrl": "https://www.olacabs.com/careers",
+    "tokens": [
+      "ola",
+      "olatech",
+      "olaindia"
+    ]
+  },
+  {
+    "canonicalName": "Rapido",
+    "section": "D",
+    "category": "Indian technology, telecom, digital platforms and other product businesses",
+    "careersUrl": "https://www.rapido.bike/Careers",
+    "tokens": [
+      "rapido",
+      "rapidotech",
+      "rapidoindia"
+    ]
+  },
+  {
+    "canonicalName": "Exponent Energy",
+    "section": "D",
+    "category": "Indian technology, telecom, digital platforms and other product businesses",
+    "careersUrl": "https://www.exponent.energy/careers",
+    "tokens": [
+      "exponentenergy",
+      "exponent-energy",
+      "exponent",
+      "exponenttech",
+      "exponentindia"
+    ]
+  },
+  {
+    "canonicalName": "Ample",
+    "section": "D",
+    "category": "Indian technology, telecom, digital platforms and other product businesses",
+    "careersUrl": "https://ample.com/careers/",
+    "tokens": [
+      "ample",
+      "ampletech",
+      "ampleindia"
+    ]
+  },
+  {
+    "canonicalName": "Skyroot Aerospace",
+    "section": "D",
+    "category": "Indian technology, telecom, digital platforms and other product businesses",
+    "careersUrl": "https://skyroot.in/careers/",
+    "tokens": [
+      "skyrootaerospace",
+      "skyroot-aerospace",
+      "skyroot",
+      "skyroottech",
+      "skyrootindia"
+    ]
+  },
+  {
+    "canonicalName": "Agnikul Cosmos",
+    "section": "D",
+    "category": "Indian technology, telecom, digital platforms and other product businesses",
+    "careersUrl": "https://agnikul.in/careers",
+    "tokens": [
+      "agnikulcosmos",
+      "agnikul-cosmos",
+      "agnikul",
+      "agnikultech",
+      "agnikulindia"
+    ]
+  },
+  {
+    "canonicalName": "Pixxel",
+    "section": "D",
+    "category": "Indian technology, telecom, digital platforms and other product businesses",
+    "careersUrl": "https://www.pixxel.space/careers",
+    "tokens": [
+      "pixxel",
+      "pixxeltech",
+      "pixxelindia"
+    ]
+  },
+  {
+    "canonicalName": "Digantara",
+    "section": "D",
+    "category": "Indian technology, telecom, digital platforms and other product businesses",
+    "careersUrl": "https://digantara.com/careers",
+    "tokens": [
+      "digantara",
+      "digantaratech",
+      "digantaraindia"
+    ]
+  },
+  {
+    "canonicalName": "Sarvam AI",
+    "section": "D",
+    "category": "Indian technology, telecom, digital platforms and other product businesses",
+    "careersUrl": "https://www.sarvam.ai/careers",
+    "tokens": [
+      "sarvamai",
+      "sarvam-ai",
+      "sarvam",
+      "sarvamtech",
+      "sarvamindia"
+    ]
+  },
+  {
+    "canonicalName": "Krutrim",
+    "section": "D",
+    "category": "Indian technology, telecom, digital platforms and other product businesses",
+    "careersUrl": "https://www.olakrutrim.com/careers",
+    "tokens": [
+      "krutrim",
+      "krutrimtech",
+      "krutrimindia"
+    ]
+  },
+  {
+    "canonicalName": "Qure.ai",
+    "section": "D",
+    "category": "Indian technology, telecom, digital platforms and other product businesses",
+    "careersUrl": "https://www.qure.ai/careers",
+    "tokens": [
+      "qureai",
+      "qureaitech",
+      "qureaiindia"
+    ]
+  },
+  {
+    "canonicalName": "Fractal Analytics",
+    "section": "D",
+    "category": "Indian technology, telecom, digital platforms and other product businesses",
+    "careersUrl": "https://fractal.ai/careers/",
+    "tokens": [
+      "fractalanalytics",
+      "fractal-analytics",
+      "fractal",
+      "fractaltech",
+      "fractalindia"
+    ]
+  },
+  {
+    "canonicalName": "Tredence",
+    "section": "D",
+    "category": "Indian technology, telecom, digital platforms and other product businesses",
+    "careersUrl": "https://www.tredence.com/careers",
+    "tokens": [
+      "tredence",
+      "tredencetech",
+      "tredenceindia"
+    ]
+  },
+  {
+    "canonicalName": "Mu Sigma",
+    "section": "D",
+    "category": "Indian technology, telecom, digital platforms and other product businesses",
+    "careersUrl": "https://www.mu-sigma.com/careers",
+    "tokens": [
+      "musigma",
+      "mu-sigma",
+      "mutech",
+      "muindia"
+    ]
+  },
+  {
+    "canonicalName": "LatentView Analytics",
+    "section": "D",
+    "category": "Indian technology, telecom, digital platforms and other product businesses",
+    "careersUrl": "https://www.latentview.com/careers/",
+    "tokens": [
+      "latentviewanalytics",
+      "latentview-analytics",
+      "latentview",
+      "latentviewtech",
+      "latentviewindia"
+    ]
+  },
+  {
+    "canonicalName": "Tiger Analytics",
+    "section": "D",
+    "category": "Indian technology, telecom, digital platforms and other product businesses",
+    "careersUrl": "https://www.tigeranalytics.com/careers/",
+    "tokens": [
+      "tigeranalytics",
+      "tiger-analytics",
+      "tiger",
+      "tigertech",
+      "tigerindia"
+    ]
+  },
+  {
+    "canonicalName": "Quantiphi",
+    "section": "D",
+    "category": "Indian technology, telecom, digital platforms and other product businesses",
+    "careersUrl": "https://quantiphi.com/careers/",
+    "tokens": [
+      "quantiphi",
+      "quantiphitech",
+      "quantiphiindia"
+    ]
+  },
+  {
+    "canonicalName": "BookMyShow",
+    "section": "D",
+    "category": "Indian technology, telecom, digital platforms and other product businesses",
+    "careersUrl": "https://in.bookmyshow.com/careers",
+    "tokens": [
+      "bookmyshow",
+      "bookmyshowtech",
+      "bookmyshowindia"
+    ]
+  },
+  {
+    "canonicalName": "ShareChat",
+    "section": "D",
+    "category": "Indian technology, telecom, digital platforms and other product businesses",
+    "careersUrl": "https://careers.sharechat.com/",
+    "tokens": [
+      "sharechat",
+      "sharechattech",
+      "sharechatindia"
+    ]
+  },
+  {
+    "canonicalName": "VerSe Innovation (Dailyhunt)",
+    "section": "D",
+    "category": "Indian technology, telecom, digital platforms and other product businesses",
+    "careersUrl": "https://verse.in/careers/",
+    "tokens": [
+      "verseinnovationdailyhunt",
+      "verse",
+      "versetech",
+      "verseindia"
+    ]
+  },
+  {
+    "canonicalName": "Gameskraft",
+    "section": "D",
+    "category": "Indian technology, telecom, digital platforms and other product businesses",
+    "careersUrl": "https://www.gameskraft.com/careers",
+    "tokens": [
+      "gameskraft",
+      "gameskrafttech",
+      "gameskraftindia"
+    ]
+  },
+  {
+    "canonicalName": "Nazara Technologies",
+    "section": "D",
+    "category": "Indian technology, telecom, digital platforms and other product businesses",
+    "careersUrl": "https://nazara.com/careers/",
+    "tokens": [
+      "nazaratechnologies",
+      "nazara-technologies",
+      "nazara",
+      "nazaratech",
+      "nazaraindia"
+    ]
+  },
+  {
+    "canonicalName": "MakeMyTrip",
+    "section": "D",
+    "category": "Indian technology, telecom, digital platforms and other product businesses",
+    "careersUrl": "https://careers.makemytrip.com/",
+    "tokens": [
+      "makemytrip",
+      "makemytriptech",
+      "makemytripindia"
+    ]
+  },
+  {
+    "canonicalName": "ixigo",
+    "section": "D",
+    "category": "Indian technology, telecom, digital platforms and other product businesses",
+    "careersUrl": "https://www.ixigo.com/about/careers",
+    "tokens": [
+      "ixigo",
+      "ixigotech",
+      "ixigoindia"
+    ]
+  },
+  {
+    "canonicalName": "redBus",
+    "section": "D",
+    "category": "Indian technology, telecom, digital platforms and other product businesses",
+    "careersUrl": "https://www.redbus.in/careers",
+    "tokens": [
+      "redbus",
+      "redbustech",
+      "redbusindia"
+    ]
+  },
+  {
+    "canonicalName": "Yatra",
+    "section": "D",
+    "category": "Indian technology, telecom, digital platforms and other product businesses",
+    "careersUrl": "https://www.yatra.com/careers",
+    "tokens": [
+      "yatra",
+      "yatratech",
+      "yatraindia"
+    ]
+  },
+  {
+    "canonicalName": "OYO",
+    "section": "D",
+    "category": "Indian technology, telecom, digital platforms and other product businesses",
+    "careersUrl": "https://careers.oyorooms.com/",
+    "tokens": [
+      "oyo",
+      "oyotech",
+      "oyoindia"
+    ]
+  },
+  {
+    "canonicalName": "Practo",
+    "section": "D",
+    "category": "Indian technology, telecom, digital platforms and other product businesses",
+    "careersUrl": "https://www.practo.com/company/careers",
+    "tokens": [
+      "practo",
+      "practotech",
+      "practoindia"
+    ]
+  },
+  {
+    "canonicalName": "PharmEasy",
+    "section": "D",
+    "category": "Indian technology, telecom, digital platforms and other product businesses",
+    "careersUrl": "https://pharmeasy.in/careers",
+    "tokens": [
+      "pharmeasy",
+      "pharmeasytech",
+      "pharmeasyindia"
+    ]
+  },
+  {
+    "canonicalName": "Tata 1mg",
+    "section": "D",
+    "category": "Indian technology, telecom, digital platforms and other product businesses",
+    "careersUrl": "https://www.1mg.com/jobs",
+    "tokens": [
+      "tata1mg",
+      "tata-1mg",
+      "tata",
+      "tatatech",
+      "tataindia"
+    ]
+  },
+  {
+    "canonicalName": "Healthify",
+    "section": "D",
+    "category": "Indian technology, telecom, digital platforms and other product businesses",
+    "careersUrl": "https://www.healthifyme.com/careers/",
+    "tokens": [
+      "healthify",
+      "healthifytech",
+      "healthifyindia"
+    ]
+  },
+  {
+    "canonicalName": "Cult.fit",
+    "section": "D",
+    "category": "Indian technology, telecom, digital platforms and other product businesses",
+    "careersUrl": "https://cult.fit/careers",
+    "tokens": [
+      "cultfit",
+      "cultfittech",
+      "cultfitindia"
+    ]
+  },
+  {
+    "canonicalName": "Licious",
+    "section": "D",
+    "category": "Indian technology, telecom, digital platforms and other product businesses",
+    "careersUrl": "https://www.licious.in/careers",
+    "tokens": [
+      "licious",
+      "licioustech",
+      "liciousindia"
+    ]
+  },
+  {
+    "canonicalName": "Country Delight",
+    "section": "D",
+    "category": "Indian technology, telecom, digital platforms and other product businesses",
+    "careersUrl": "https://countrydelight.in/careers/",
+    "tokens": [
+      "countrydelight",
+      "country-delight",
+      "country",
+      "countrytech",
+      "countryindia"
+    ]
+  },
+  {
+    "canonicalName": "Fynd",
+    "section": "D",
+    "category": "Indian technology, telecom, digital platforms and other product businesses",
+    "careersUrl": "https://www.fynd.com/careers",
+    "tokens": [
+      "fynd",
+      "fyndtech",
+      "fyndindia"
+    ]
+  },
+  {
+    "canonicalName": "Pepperfry",
+    "section": "D",
+    "category": "Indian technology, telecom, digital platforms and other product businesses",
+    "careersUrl": "https://www.pepperfry.com/careers.html",
+    "tokens": [
+      "pepperfry",
+      "pepperfrytech",
+      "pepperfryindia"
+    ]
+  },
+  {
+    "canonicalName": "Wakefit",
+    "section": "D",
+    "category": "Indian technology, telecom, digital platforms and other product businesses",
+    "careersUrl": "https://www.wakefit.co/careers",
+    "tokens": [
+      "wakefit",
+      "wakefittech",
+      "wakefitindia"
+    ]
+  },
+  {
+    "canonicalName": "Goldman Sachs Engineering",
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "careersUrl": "https://www.goldmansachs.com/careers/",
+    "tokens": [
+      "goldmansachsengineering",
+      "goldman-sachs-engineering",
+      "goldman",
+      "goldmantech",
+      "goldmanindia"
+    ]
+  },
+  {
+    "canonicalName": "JPMorgan Chase",
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "careersUrl": "https://careers.jpmorgan.com/global/en/home",
+    "tokens": [
+      "jpmorganchase",
+      "jpmorgan-chase",
+      "jpmorgan",
+      "jpmorgantech",
+      "jpmorganindia"
+    ]
+  },
+  {
+    "canonicalName": "Morgan Stanley",
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "careersUrl": "https://www.morganstanley.com/people-opportunities/careers",
+    "tokens": [
+      "morganstanley",
+      "morgan-stanley",
+      "morgan",
+      "morgantech",
+      "morganindia"
+    ]
+  },
+  {
+    "canonicalName": "American Express",
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "careersUrl": "https://aexp.phenompeople.com/",
+    "tokens": [
+      "americanexpress",
+      "american-express",
+      "american",
+      "americantech",
+      "americanindia"
+    ]
+  },
+  {
+    "canonicalName": "Visa",
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "careersUrl": "https://www.visa.co.in/careers.html",
+    "tokens": [
+      "visa",
+      "visatech",
+      "visaindia"
+    ]
+  },
+  {
+    "canonicalName": "Mastercard",
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "careersUrl": "https://mastercard.wd1.myworkdayjobs.com/CorporateCareers",
+    "tokens": [
+      "mastercard",
+      "mastercardtech",
+      "mastercardindia"
+    ]
+  },
+  {
+    "canonicalName": "Bloomberg",
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "careersUrl": "https://www.bloomberg.com/careers/",
+    "tokens": [
+      "bloomberg",
+      "bloombergtech",
+      "bloombergindia"
+    ]
+  },
+  {
+    "canonicalName": "Fidelity Investments",
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "careersUrl": "https://jobs.fidelity.com/",
+    "tokens": [
+      "fidelityinvestments",
+      "fidelity-investments",
+      "fidelity",
+      "fidelitytech",
+      "fidelityindia"
+    ]
+  },
+  {
+    "canonicalName": "Nasdaq",
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "careersUrl": "https://www.nasdaq.com/about/careers",
+    "tokens": [
+      "nasdaq",
+      "nasdaqtech",
+      "nasdaqindia"
+    ]
+  },
+  {
+    "canonicalName": "S&P Global",
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "careersUrl": "https://www.spglobal.com/en/careers/",
+    "tokens": [
+      "spglobal",
+      "sp-global",
+      "sptech",
+      "spindia"
+    ]
+  },
+  {
+    "canonicalName": "Moody's",
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "careersUrl": "https://careers.moodys.com/",
+    "tokens": [
+      "moodys",
+      "moodystech",
+      "moodysindia"
+    ]
+  },
+  {
+    "canonicalName": "MSCI",
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "careersUrl": "https://careers.msci.com/",
+    "tokens": [
+      "msci",
+      "mscitech",
+      "msciindia"
+    ]
+  },
+  {
+    "canonicalName": "BlackRock",
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "careersUrl": "https://careers.blackrock.com/",
+    "tokens": [
+      "blackrock",
+      "blackrocktech",
+      "blackrockindia"
+    ]
+  },
+  {
+    "canonicalName": "UBS",
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "careersUrl": "https://jobs.ubs.com/",
+    "tokens": [
+      "ubs",
+      "ubstech",
+      "ubsindia"
+    ]
+  },
+  {
+    "canonicalName": "Deutsche Bank",
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "careersUrl": "https://careers.db.com/",
+    "tokens": [
+      "deutschebank",
+      "deutsche-bank",
+      "deutsche",
+      "deutschetech",
+      "deutscheindia"
+    ]
+  },
+  {
+    "canonicalName": "Barclays",
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "careersUrl": "https://search.jobs.barclays/",
+    "tokens": [
+      "barclays",
+      "barclaystech",
+      "barclaysindia"
+    ]
+  },
+  {
+    "canonicalName": "HSBC",
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "careersUrl": "https://www.hsbc.com/careers",
+    "tokens": [
+      "hsbc",
+      "hsbctech",
+      "hsbcindia"
+    ]
+  },
+  {
+    "canonicalName": "Wells Fargo",
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "careersUrl": "https://www.wellsfargojobs.com/",
+    "tokens": [
+      "wellsfargo",
+      "wells-fargo",
+      "wells",
+      "wellstech",
+      "wellsindia"
+    ]
+  },
+  {
+    "canonicalName": "Bank of America",
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "careersUrl": "https://careers.bankofamerica.com/",
+    "tokens": [
+      "bankofamerica",
+      "bank-of-america",
+      "bank",
+      "banktech",
+      "bankindia"
+    ]
+  },
+  {
+    "canonicalName": "Societe Generale",
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "careersUrl": "https://careers.societegenerale.com/",
+    "tokens": [
+      "societegenerale",
+      "societe-generale",
+      "societe",
+      "societetech",
+      "societeindia"
+    ]
+  },
+  {
+    "canonicalName": "BNP Paribas",
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "careersUrl": "https://group.bnpparibas/en/careers",
+    "tokens": [
+      "bnpparibas",
+      "bnp-paribas",
+      "bnp",
+      "bnptech",
+      "bnpindia"
+    ]
+  },
+  {
+    "canonicalName": "Citi",
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "careersUrl": "https://jobs.citi.com/",
+    "tokens": [
+      "citi",
+      "cititech",
+      "citiindia"
+    ]
+  },
+  {
+    "canonicalName": "State Street",
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "careersUrl": "https://www.statestreet.com/careers",
+    "tokens": [
+      "statestreet",
+      "state-street",
+      "state",
+      "statetech",
+      "stateindia"
+    ]
+  },
+  {
+    "canonicalName": "Northern Trust",
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "careersUrl": "https://www.northerntrust.com/united-states/about-us/careers",
+    "tokens": [
+      "northerntrust",
+      "northern-trust",
+      "northern",
+      "northerntech",
+      "northernindia"
+    ]
+  },
+  {
+    "canonicalName": "Broadridge",
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "careersUrl": "https://www.broadridge.com/about/careers",
+    "tokens": [
+      "broadridge",
+      "broadridgetech",
+      "broadridgeindia"
+    ]
+  },
+  {
+    "canonicalName": "Fiserv",
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "careersUrl": "https://www.careers.fiserv.com/",
+    "tokens": [
+      "fiserv",
+      "fiservtech",
+      "fiservindia"
+    ]
+  },
+  {
+    "canonicalName": "FIS",
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "careersUrl": "https://careers.fisglobal.com/",
+    "tokens": [
+      "fis",
+      "fistech",
+      "fisindia"
+    ]
+  },
+  {
+    "canonicalName": "Temenos",
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "careersUrl": "https://www.temenos.com/about-us/careers/",
+    "tokens": [
+      "temenos",
+      "temenostech",
+      "temenosindia"
+    ]
+  },
+  {
+    "canonicalName": "Guidewire",
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "careersUrl": "https://careers.guidewire.com/",
+    "tokens": [
+      "guidewire",
+      "guidewiretech",
+      "guidewireindia"
+    ]
+  },
+  {
+    "canonicalName": "Verisk",
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "careersUrl": "https://careers.verisk.com/",
+    "tokens": [
+      "verisk",
+      "verisktech",
+      "veriskindia"
+    ]
+  },
+  {
+    "canonicalName": "Wolters Kluwer",
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "careersUrl": "https://careers.wolterskluwer.com/",
+    "tokens": [
+      "wolterskluwer",
+      "wolters-kluwer",
+      "wolters",
+      "wolterstech",
+      "woltersindia"
+    ]
+  },
+  {
+    "canonicalName": "Thomson Reuters",
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "careersUrl": "https://www.thomsonreuters.com/en/careers.html",
+    "tokens": [
+      "thomsonreuters",
+      "thomson-reuters",
+      "thomson",
+      "thomsontech",
+      "thomsonindia"
+    ]
+  },
+  {
+    "canonicalName": "RELX",
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "careersUrl": "https://www.relx.com/careers",
+    "tokens": [
+      "relx",
+      "relxtech",
+      "relxindia"
+    ]
+  },
+  {
+    "canonicalName": "Elsevier",
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "careersUrl": "https://www.elsevier.com/careers",
+    "tokens": [
+      "elsevier",
+      "elseviertech",
+      "elsevierindia"
+    ]
+  },
+  {
+    "canonicalName": "Gartner",
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "careersUrl": "https://jobs.gartner.com/",
+    "tokens": [
+      "gartner",
+      "gartnertech",
+      "gartnerindia"
+    ]
+  },
+  {
+    "canonicalName": "Morningstar",
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "careersUrl": "https://www.morningstar.com/careers",
+    "tokens": [
+      "morningstar",
+      "morningstartech",
+      "morningstarindia"
+    ]
+  },
+  {
+    "canonicalName": "Nielsen",
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "careersUrl": "https://www.nielsen.com/careers/",
+    "tokens": [
+      "nielsen",
+      "nielsentech",
+      "nielsenindia"
+    ]
+  },
+  {
+    "canonicalName": "Warner Bros. Discovery",
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "careersUrl": "https://careers.wbd.com/",
+    "tokens": [
+      "warnerbrosdiscovery",
+      "warner-bros-discovery",
+      "warner",
+      "warnertech",
+      "warnerindia"
+    ]
+  },
+  {
+    "canonicalName": "Disney",
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "careersUrl": "https://jobs.disneycareers.com/",
+    "tokens": [
+      "disney",
+      "disneytech",
+      "disneyindia"
+    ]
+  },
+  {
+    "canonicalName": "Sony Interactive Entertainment",
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "careersUrl": "https://www.playstation.com/en-us/corporate/playstation-careers/",
+    "tokens": [
+      "sony",
+      "sonytech",
+      "sonyindia"
+    ]
+  },
+  {
+    "canonicalName": "Electronic Arts (EA)",
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "careersUrl": "https://www.ea.com/careers",
+    "tokens": [
+      "electronicartsea",
+      "electronic-arts-ea",
+      "electronic",
+      "electronictech",
+      "electronicindia"
+    ]
+  },
+  {
+    "canonicalName": "Ubisoft",
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "careersUrl": "https://www.ubisoft.com/en-us/company/careers",
+    "tokens": [
+      "ubisoft",
+      "ubisofttech",
+      "ubisoftindia"
+    ]
+  },
+  {
+    "canonicalName": "Zynga",
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "careersUrl": "https://www.zynga.com/careers/",
+    "tokens": [
+      "zynga",
+      "zyngatech",
+      "zyngaindia"
+    ]
+  },
+  {
+    "canonicalName": "Unity",
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "careersUrl": "https://boards.greenhouse.io/unity",
+    "tokens": [
+      "unity",
+      "unitytech",
+      "unityindia"
+    ]
+  },
+  {
+    "canonicalName": "Take-Two Interactive",
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "careersUrl": "https://www.take2games.com/careers",
+    "tokens": [
+      "taketwointeractive",
+      "taketwo-interactive",
+      "taketwo",
+      "taketwotech",
+      "taketwoindia"
+    ]
+  },
+  {
+    "canonicalName": "Dolby",
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "careersUrl": "https://careers.dolby.com/",
+    "tokens": [
+      "dolby",
+      "dolbytech",
+      "dolbyindia"
+    ]
+  },
+  {
+    "canonicalName": "Harman",
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "careersUrl": "https://jobs.harman.com/",
+    "tokens": [
+      "harman",
+      "harmantech",
+      "harmanindia"
+    ]
+  },
+  {
+    "canonicalName": "Mercedes-Benz Research and Development India",
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "careersUrl": "https://www.mbrdi.co.in/careers",
+    "tokens": [
+      "mercedesbenz",
+      "mercedesbenztech",
+      "mercedesbenzindia"
+    ]
+  },
+  {
+    "canonicalName": "BMW Group Technology Office India",
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "careersUrl": "https://www.bmwgroup.jobs/in/en.html",
+    "tokens": [
+      "bmw",
+      "bmwtech",
+      "bmwindia"
+    ]
+  },
+  {
+    "canonicalName": "Volkswagen Group Technology Solutions",
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "careersUrl": "https://www.vwits.in/careers/",
+    "tokens": [
+      "volkswagen",
+      "volkswagentech",
+      "volkswagenindia"
+    ]
+  },
+  {
+    "canonicalName": "Volvo Group",
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "careersUrl": "https://www.volvogroup.com/en/careers.html",
+    "tokens": [
+      "volvogroup",
+      "volvo-group",
+      "volvo",
+      "volvotech",
+      "volvoindia"
+    ]
+  },
+  {
+    "canonicalName": "Toyota Connected",
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "careersUrl": "https://toyotaconnected.co.in/careers",
+    "tokens": [
+      "toyotaconnected",
+      "toyota-connected",
+      "toyota",
+      "toyotatech",
+      "toyotaindia"
+    ]
+  },
+  {
+    "canonicalName": "Ford",
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "careersUrl": "https://careers.ford.com/",
+    "tokens": [
+      "ford",
+      "fordtech",
+      "fordindia"
+    ]
+  },
+  {
+    "canonicalName": "General Motors",
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "careersUrl": "https://search-careers.gm.com/",
+    "tokens": [
+      "generalmotors",
+      "general-motors",
+      "general",
+      "generaltech",
+      "generalindia"
+    ]
+  },
+  {
+    "canonicalName": "John Deere",
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "careersUrl": "https://www.deere.co.in/en/our-company/careers/",
+    "tokens": [
+      "johndeere",
+      "john-deere",
+      "john",
+      "johntech",
+      "johnindia"
+    ]
+  },
+  {
+    "canonicalName": "Caterpillar",
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "careersUrl": "https://www.caterpillar.com/en/careers.html",
+    "tokens": [
+      "caterpillar",
+      "caterpillartech",
+      "caterpillarindia"
+    ]
+  },
+  {
+    "canonicalName": "Honeywell",
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "careersUrl": "https://careers.honeywell.com/",
+    "tokens": [
+      "honeywell",
+      "honeywelltech",
+      "honeywellindia"
+    ]
+  },
+  {
+    "canonicalName": "ABB",
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "careersUrl": "https://global.abb/group/en/careers",
+    "tokens": [
+      "abb",
+      "abbtech",
+      "abbindia"
+    ]
+  },
+  {
+    "canonicalName": "Emerson",
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "careersUrl": "https://www.emerson.com/en-in/careers",
+    "tokens": [
+      "emerson",
+      "emersontech",
+      "emersonindia"
+    ]
+  },
+  {
+    "canonicalName": "Rockwell Automation",
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "careersUrl": "https://www.rockwellautomation.com/en-us/company/careers.html",
+    "tokens": [
+      "rockwellautomation",
+      "rockwell-automation",
+      "rockwell",
+      "rockwelltech",
+      "rockwellindia"
+    ]
+  },
+  {
+    "canonicalName": "Airbus",
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "careersUrl": "https://www.airbus.com/en/careers",
+    "tokens": [
+      "airbus",
+      "airbustech",
+      "airbusindia"
+    ]
+  },
+  {
+    "canonicalName": "Boeing",
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "careersUrl": "https://jobs.boeing.com/",
+    "tokens": [
+      "boeing",
+      "boeingtech",
+      "boeingindia"
+    ]
+  },
+  {
+    "canonicalName": "RTX",
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "careersUrl": "https://careers.rtx.com/",
+    "tokens": [
+      "rtx",
+      "rtxtech",
+      "rtxindia"
+    ]
+  },
+  {
+    "canonicalName": "Thales",
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "careersUrl": "https://www.thalesgroup.com/en/career",
+    "tokens": [
+      "thales",
+      "thalestech",
+      "thalesindia"
+    ]
+  },
+  {
+    "canonicalName": "Lockheed Martin",
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "careersUrl": "https://www.lockheedmartinjobs.com/",
+    "tokens": [
+      "lockheedmartin",
+      "lockheed-martin",
+      "lockheed",
+      "lockheedtech",
+      "lockheedindia"
+    ]
+  },
+  {
+    "canonicalName": "Medtronic",
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "careersUrl": "https://www.medtronic.com/in-en/about/careers.html",
+    "tokens": [
+      "medtronic",
+      "medtronictech",
+      "medtronicindia"
+    ]
+  },
+  {
+    "canonicalName": "Siemens Healthineers",
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "careersUrl": "https://www.siemens-healthineers.com/careers",
+    "tokens": [
+      "siemenshealthineers",
+      "siemens-healthineers",
+      "siemens",
+      "siemenstech",
+      "siemensindia"
+    ]
+  },
+  {
+    "canonicalName": "Roche",
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "careersUrl": "https://careers.roche.com/",
+    "tokens": [
+      "roche",
+      "rochetech",
+      "rocheindia"
+    ]
+  },
+  {
+    "canonicalName": "AstraZeneca",
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "careersUrl": "https://careers.astrazeneca.com/",
+    "tokens": [
+      "astrazeneca",
+      "astrazenecatech",
+      "astrazenecaindia"
+    ]
+  },
+  {
+    "canonicalName": "Eli Lilly",
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "careersUrl": "https://careers.lilly.com/",
+    "tokens": [
+      "elililly",
+      "eli-lilly",
+      "eli",
+      "elitech",
+      "eliindia"
+    ]
+  },
+  {
+    "canonicalName": "Novo Nordisk",
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "careersUrl": "https://www.novonordisk.com/careers.html",
+    "tokens": [
+      "novonordisk",
+      "novo-nordisk",
+      "novo",
+      "novotech",
+      "novoindia"
+    ]
+  },
+  {
+    "canonicalName": "IQVIA",
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "careersUrl": "https://jobs.iqvia.com/",
+    "tokens": [
+      "iqvia",
+      "iqviatech",
+      "iqviaindia"
+    ]
+  },
+  {
+    "canonicalName": "Optum",
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "careersUrl": "https://careers.unitedhealthgroup.com/job-search-results/?brand=Optum",
+    "tokens": [
+      "optum",
+      "optumtech",
+      "optumindia"
+    ]
+  },
+  {
+    "canonicalName": "UnitedHealth Group",
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "careersUrl": "https://careers.unitedhealthgroup.com/",
+    "tokens": [
+      "unitedhealthgroup",
+      "unitedhealth-group",
+      "unitedhealth",
+      "unitedhealthtech",
+      "unitedhealthindia"
+    ]
+  },
+  {
+    "canonicalName": "Thermo Fisher Scientific",
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "careersUrl": "https://jobs.thermofisher.com/",
+    "tokens": [
+      "thermofisherscientific",
+      "thermo-fisher-scientific",
+      "thermo",
+      "thermotech",
+      "thermoindia"
+    ]
+  },
+  {
+    "canonicalName": "Tata Consultancy Services (TCS)",
+    "section": "F",
+    "category": "Major IT service companies",
+    "careersUrl": "https://www.tcs.com/careers",
+    "tokens": [
+      "tata",
+      "tatatech",
+      "tataindia"
+    ]
+  },
+  {
+    "canonicalName": "Infosys",
+    "section": "F",
+    "category": "Major IT service companies",
+    "careersUrl": "https://www.infosys.com/careers.html",
+    "tokens": [
+      "infosys",
+      "infosystech",
+      "infosysindia"
+    ]
+  },
+  {
+    "canonicalName": "Wipro",
+    "section": "F",
+    "category": "Major IT service companies",
+    "careersUrl": "https://careers.wipro.com/",
+    "tokens": [
+      "wipro",
+      "wiprotech",
+      "wiproindia"
+    ]
+  },
+  {
+    "canonicalName": "HCLTech",
+    "section": "F",
+    "category": "Major IT service companies",
+    "careersUrl": "https://www.hcltech.com/careers",
+    "tokens": [
+      "hcltech",
+      "hcltechtech",
+      "hcltechindia"
+    ]
+  },
+  {
+    "canonicalName": "Tech Mahindra",
+    "section": "F",
+    "category": "Major IT service companies",
+    "careersUrl": "https://careers.techmahindra.com/",
+    "tokens": [
+      "techmahindra",
+      "tech-mahindra",
+      "tech",
+      "techtech",
+      "techindia"
+    ]
+  },
+  {
+    "canonicalName": "Cognizant",
+    "section": "F",
+    "category": "Major IT service companies",
+    "careersUrl": "https://careers.cognizant.com/global-en/",
+    "tokens": [
+      "cognizant",
+      "cognizanttech",
+      "cognizantindia"
+    ]
+  },
+  {
+    "canonicalName": "Accenture",
+    "section": "F",
+    "category": "Major IT service companies",
+    "careersUrl": "https://www.accenture.com/in-en/careers",
+    "tokens": [
+      "accenture",
+      "accenturetech",
+      "accentureindia"
+    ]
+  },
+  {
+    "canonicalName": "Capgemini",
+    "section": "F",
+    "category": "Major IT service companies",
+    "careersUrl": "https://www.capgemini.com/in-en/careers/",
+    "tokens": [
+      "capgemini",
+      "capgeminitech",
+      "capgeminiindia"
+    ]
+  },
+  {
+    "canonicalName": "IBM Consulting",
+    "section": "F",
+    "category": "Major IT service companies",
+    "careersUrl": "https://www.ibm.com/careers/search?field_keyword_08[0]=Consulting",
+    "tokens": [
+      "ibmconsulting",
+      "ibm-consulting",
+      "ibm",
+      "ibmtech",
+      "ibmindia"
+    ]
+  },
+  {
+    "canonicalName": "NTT DATA",
+    "section": "F",
+    "category": "Major IT service companies",
+    "careersUrl": "https://careers.services.global.ntt/",
+    "tokens": [
+      "nttdata",
+      "ntt-data",
+      "ntt",
+      "ntttech",
+      "nttindia"
+    ]
+  },
+  {
+    "canonicalName": "DXC Technology",
+    "section": "F",
+    "category": "Major IT service companies",
+    "careersUrl": "https://careers.dxc.com/",
+    "tokens": [
+      "dxctechnology",
+      "dxc-technology",
+      "dxc",
+      "dxctech",
+      "dxcindia"
+    ]
+  },
+  {
+    "canonicalName": "CGI",
+    "section": "F",
+    "category": "Major IT service companies",
+    "careersUrl": "https://www.cgi.com/en/careers",
+    "tokens": [
+      "cgi",
+      "cgitech",
+      "cgiindia"
+    ]
+  },
+  {
+    "canonicalName": "LTIMindtree",
+    "section": "F",
+    "category": "Major IT service companies",
+    "careersUrl": "https://www.ltimindtree.com/careers/",
+    "tokens": [
+      "ltimindtree",
+      "ltimindtreetech",
+      "ltimindtreeindia"
+    ]
+  },
+  {
+    "canonicalName": "Persistent Systems",
+    "section": "F",
+    "category": "Major IT service companies",
+    "careersUrl": "https://www.persistent.com/careers/",
+    "tokens": [
+      "persistentsystems",
+      "persistent-systems",
+      "persistent",
+      "persistenttech",
+      "persistentindia"
+    ]
+  },
+  {
+    "canonicalName": "Mphasis",
+    "section": "F",
+    "category": "Major IT service companies",
+    "careersUrl": "https://careers.mphasis.com/",
+    "tokens": [
+      "mphasis",
+      "mphasistech",
+      "mphasisindia"
+    ]
+  },
+  {
+    "canonicalName": "Hexaware Technologies",
+    "section": "F",
+    "category": "Major IT service companies",
+    "careersUrl": "https://jobs.hexaware.com/",
+    "tokens": [
+      "hexawaretechnologies",
+      "hexaware-technologies",
+      "hexaware",
+      "hexawaretech",
+      "hexawareindia"
+    ]
+  },
+  {
+    "canonicalName": "Coforge",
+    "section": "F",
+    "category": "Major IT service companies",
+    "careersUrl": "https://www.coforge.com/careers",
+    "tokens": [
+      "coforge",
+      "coforgetech",
+      "coforgeindia"
+    ]
+  },
+  {
+    "canonicalName": "Birlasoft",
+    "section": "F",
+    "category": "Major IT service companies",
+    "careersUrl": "https://www.birlasoft.com/careers",
+    "tokens": [
+      "birlasoft",
+      "birlasofttech",
+      "birlasoftindia"
+    ]
+  },
+  {
+    "canonicalName": "L&T Technology Services (LTTS)",
+    "section": "F",
+    "category": "Major IT service companies",
+    "careersUrl": "https://careers.ltts.com/",
+    "tokens": [
+      "lttechnologyservicesltts",
+      "lttech",
+      "ltindia"
+    ]
+  },
+  {
+    "canonicalName": "KPIT Technologies",
+    "section": "F",
+    "category": "Major IT service companies",
+    "careersUrl": "https://www.kpit.com/careers/",
+    "tokens": [
+      "kpittechnologies",
+      "kpit-technologies",
+      "kpit",
+      "kpittech",
+      "kpitindia"
+    ]
+  },
+  {
+    "canonicalName": "Cyient",
+    "section": "F",
+    "category": "Major IT service companies",
+    "careersUrl": "https://careers.cyient.com/",
+    "tokens": [
+      "cyient",
+      "cyienttech",
+      "cyientindia"
+    ]
+  },
+  {
+    "canonicalName": "Sonata Software",
+    "section": "F",
+    "category": "Major IT service companies",
+    "careersUrl": "https://www.sonata-software.com/careers",
+    "tokens": [
+      "sonatasoftware",
+      "sonata-software",
+      "sonata",
+      "sonatatech",
+      "sonataindia"
+    ]
+  },
+  {
+    "canonicalName": "Zensar Technologies",
+    "section": "F",
+    "category": "Major IT service companies",
+    "careersUrl": "https://www.zensar.com/careers/",
+    "tokens": [
+      "zensartechnologies",
+      "zensar-technologies",
+      "zensar",
+      "zensartech",
+      "zensarindia"
+    ]
+  },
+  {
+    "canonicalName": "eClerx",
+    "section": "F",
+    "category": "Major IT service companies",
+    "careersUrl": "https://eclerx.com/careers/",
+    "tokens": [
+      "eclerx",
+      "eclerxtech",
+      "eclerxindia"
+    ]
+  },
+  {
+    "canonicalName": "Happiest Minds",
+    "section": "F",
+    "category": "Major IT service companies",
+    "careersUrl": "https://www.happiestminds.com/careers/",
+    "tokens": [
+      "happiestminds",
+      "happiest-minds",
+      "happiest",
+      "happiesttech",
+      "happiestindia"
+    ]
+  },
+  {
+    "canonicalName": "Tata Technologies",
+    "section": "F",
+    "category": "Major IT service companies",
+    "careersUrl": "https://www.tatatechnologies.com/careers/",
+    "tokens": [
+      "tatatechnologies",
+      "tata-technologies",
+      "tata",
+      "tatatech",
+      "tataindia"
+    ]
+  },
+  {
+    "canonicalName": "UST",
+    "section": "F",
+    "category": "Major IT service companies",
+    "careersUrl": "https://www.ust.com/en/careers",
+    "tokens": [
+      "ust",
+      "usttech",
+      "ustindia"
+    ]
+  },
+  {
+    "canonicalName": "Virtusa",
+    "section": "F",
+    "category": "Major IT service companies",
+    "careersUrl": "https://www.virtusa.com/careers",
+    "tokens": [
+      "virtusa",
+      "virtusatech",
+      "virtusaindia"
+    ]
+  },
+  {
+    "canonicalName": "EPAM Systems",
+    "section": "F",
+    "category": "Major IT service companies",
+    "careersUrl": "https://www.epam.com/careers",
+    "tokens": [
+      "epamsystems",
+      "epam-systems",
+      "epam",
+      "epamtech",
+      "epamindia"
+    ]
+  },
+  {
+    "canonicalName": "Globant",
+    "section": "F",
+    "category": "Major IT service companies",
+    "careersUrl": "https://career.globant.com/",
+    "tokens": [
+      "globant",
+      "globanttech",
+      "globantindia"
+    ]
+  },
+  {
+    "canonicalName": "Publicis Sapient",
+    "section": "F",
+    "category": "Major IT service companies",
+    "careersUrl": "https://careers.publicissapient.com/",
+    "tokens": [
+      "publicissapient",
+      "publicis-sapient",
+      "publicis",
+      "publicistech",
+      "publicisindia"
+    ]
+  },
+  {
+    "canonicalName": "Nagarro",
+    "section": "F",
+    "category": "Major IT service companies",
+    "careersUrl": "https://www.nagarro.com/en/careers",
+    "tokens": [
+      "nagarro",
+      "nagarrotech",
+      "nagarroindia"
+    ]
+  },
+  {
+    "canonicalName": "Endava",
+    "section": "F",
+    "category": "Major IT service companies",
+    "careersUrl": "https://www.endava.com/careers",
+    "tokens": [
+      "endava",
+      "endavatech",
+      "endavaindia"
+    ]
+  },
+  {
+    "canonicalName": "Sopra Steria",
+    "section": "F",
+    "category": "Major IT service companies",
+    "careersUrl": "https://www.soprasteria.com/careers",
+    "tokens": [
+      "soprasteria",
+      "sopra-steria",
+      "sopra",
+      "sopratech",
+      "sopraindia"
+    ]
+  },
+  {
+    "canonicalName": "Atos",
+    "section": "F",
+    "category": "Major IT service companies",
+    "careersUrl": "https://atos.net/en/careers",
+    "tokens": [
+      "atos",
+      "atostech",
+      "atosindia"
+    ]
+  },
+  {
+    "canonicalName": "Eviden",
+    "section": "F",
+    "category": "Major IT service companies",
+    "careersUrl": "https://eviden.com/careers/",
+    "tokens": [
+      "eviden",
+      "evidentech",
+      "evidenindia"
+    ]
+  },
+  {
+    "canonicalName": "Kyndryl",
+    "section": "F",
+    "category": "Major IT service companies",
+    "careersUrl": "https://www.kyndryl.com/careers",
+    "tokens": [
+      "kyndryl",
+      "kyndryltech",
+      "kyndrylindia"
+    ]
+  },
+  {
+    "canonicalName": "Perficient",
+    "section": "F",
+    "category": "Major IT service companies",
+    "careersUrl": "https://www.perficient.com/careers",
+    "tokens": [
+      "perficient",
+      "perficienttech",
+      "perficientindia"
+    ]
+  },
+  {
+    "canonicalName": "Slalom",
+    "section": "F",
+    "category": "Major IT service companies",
+    "careersUrl": "https://www.slalom.com/us/en/careers",
+    "tokens": [
+      "slalom",
+      "slalomtech",
+      "slalomindia"
+    ]
+  },
+  {
+    "canonicalName": "Avanade",
+    "section": "F",
+    "category": "Major IT service companies",
+    "careersUrl": "https://www.avanade.com/careers",
+    "tokens": [
+      "avanade",
+      "avanadetech",
+      "avanadeindia"
+    ]
+  },
+  {
+    "canonicalName": "Alight Solutions",
+    "section": "F",
+    "category": "Major IT service companies",
+    "careersUrl": "https://careers.alight.com/",
+    "tokens": [
+      "alightsolutions",
+      "alight-solutions",
+      "alight",
+      "alighttech",
+      "alightindia"
+    ]
+  },
+  {
+    "canonicalName": "Genpact",
+    "section": "F",
+    "category": "Major IT service companies",
+    "careersUrl": "https://www.genpact.com/careers",
+    "tokens": [
+      "genpact",
+      "genpacttech",
+      "genpactindia"
+    ]
+  },
+  {
+    "canonicalName": "EXL",
+    "section": "F",
+    "category": "Major IT service companies",
+    "careersUrl": "https://www.exlservice.com/careers",
+    "tokens": [
+      "exl",
+      "exltech",
+      "exlindia"
+    ]
+  },
+  {
+    "canonicalName": "WNS",
+    "section": "F",
+    "category": "Major IT service companies",
+    "careersUrl": "https://www.wns.com/careers",
+    "tokens": [
+      "wns",
+      "wnstech",
+      "wnsindia"
+    ]
+  },
+  {
+    "canonicalName": "Concentrix",
+    "section": "F",
+    "category": "Major IT service companies",
+    "careersUrl": "https://jobs.concentrix.com/",
+    "tokens": [
+      "concentrix",
+      "concentrixtech",
+      "concentrixindia"
+    ]
+  },
+  {
+    "canonicalName": "Foundever",
+    "section": "F",
+    "category": "Major IT service companies",
+    "careersUrl": "https://jobs.foundever.com/",
+    "tokens": [
+      "foundever",
+      "foundevertech",
+      "foundeverindia"
+    ]
+  },
+  {
+    "canonicalName": "Sutherland",
+    "section": "F",
+    "category": "Major IT service companies",
+    "careersUrl": "https://jobs.sutherlandglobal.com/",
+    "tokens": [
+      "sutherland",
+      "sutherlandtech",
+      "sutherlandindia"
+    ]
+  },
+  {
+    "canonicalName": "Teleperformance",
+    "section": "F",
+    "category": "Major IT service companies",
+    "careersUrl": "https://www.teleperformance.com/en-us/careers/",
+    "tokens": [
+      "teleperformance",
+      "teleperformancetech",
+      "teleperformanceindia"
+    ]
+  },
+  {
+    "canonicalName": "Firstsource",
+    "section": "F",
+    "category": "Major IT service companies",
+    "careersUrl": "https://www.firstsource.com/careers/",
+    "tokens": [
+      "firstsource",
+      "firstsourcetech",
+      "firstsourceindia"
+    ]
+  },
+  {
+    "canonicalName": "Hinduja Global Solutions (HGS)",
+    "section": "F",
+    "category": "Major IT service companies",
+    "careersUrl": "https://hgs.cx/careers/",
+    "tokens": [
+      "hindujaglobalsolutionshgs",
+      "hinduja",
+      "hindujatech",
+      "hindujaindia"
+    ]
+  },
+  {
+    "canonicalName": "Mastek",
+    "section": "F",
+    "category": "Major IT service companies",
+    "careersUrl": "https://www.mastek.com/careers/",
+    "tokens": [
+      "mastek",
+      "mastektech",
+      "mastekindia"
+    ]
+  },
+  {
+    "canonicalName": "R Systems",
+    "section": "F",
+    "category": "Major IT service companies",
+    "careersUrl": "https://www.rsystems.com/careers/",
+    "tokens": [
+      "rsystems",
+      "r-systems",
+      "rtech",
+      "rindia"
+    ]
+  },
+  {
+    "canonicalName": "3i Infotech",
+    "section": "F",
+    "category": "Major IT service companies",
+    "careersUrl": "https://www.3i-infotech.com/careers/",
+    "tokens": [
+      "3iinfotech",
+      "3i-infotech",
+      "3itech",
+      "3iindia"
+    ]
+  },
+  {
+    "canonicalName": "Intellect Design Arena",
+    "section": "F",
+    "category": "Major IT service companies",
+    "careersUrl": "https://www.intellectdesign.com/careers/",
+    "tokens": [
+      "intellectdesignarena",
+      "intellect-design-arena",
+      "intellect",
+      "intellecttech",
+      "intellectindia"
+    ]
+  },
+  {
+    "canonicalName": "Datamatics",
+    "section": "F",
+    "category": "Major IT service companies",
+    "careersUrl": "https://www.datamatics.com/careers",
+    "tokens": [
+      "datamatics",
+      "datamaticstech",
+      "datamaticsindia"
+    ]
+  },
+  {
+    "canonicalName": "Cigniti Technologies",
+    "section": "F",
+    "category": "Major IT service companies",
+    "careersUrl": "https://www.cigniti.com/careers/",
+    "tokens": [
+      "cignititechnologies",
+      "cigniti-technologies",
+      "cigniti",
+      "cignititech",
+      "cignitiindia"
+    ]
+  },
+  {
+    "canonicalName": "Qualitest",
+    "section": "F",
+    "category": "Major IT service companies",
+    "careersUrl": "https://qualitestgroup.com/careers/",
+    "tokens": [
+      "qualitest",
+      "qualitesttech",
+      "qualitestindia"
+    ]
+  },
+  {
+    "canonicalName": "GlobalLogic",
+    "section": "F",
+    "category": "Major IT service companies",
+    "careersUrl": "https://www.globallogic.com/careers/",
+    "tokens": [
+      "globallogic",
+      "globallogictech",
+      "globallogicindia"
+    ]
+  },
+  {
+    "canonicalName": "HARMAN Digital Transformation Solutions",
+    "section": "F",
+    "category": "Major IT service companies",
+    "careersUrl": "https://services.harman.com/about-us/careers",
+    "tokens": [
+      "harman",
+      "harmantech",
+      "harmanindia"
+    ]
+  },
+  {
+    "canonicalName": "Quest Global",
+    "section": "F",
+    "category": "Major IT service companies",
+    "careersUrl": "https://www.quest-global.com/careers/",
+    "tokens": [
+      "questglobal",
+      "quest-global",
+      "quest",
+      "questtech",
+      "questindia"
+    ]
+  },
+  {
+    "canonicalName": "Akkodis",
+    "section": "F",
+    "category": "Major IT service companies",
+    "careersUrl": "https://www.akkodis.com/careers",
+    "tokens": [
+      "akkodis",
+      "akkodistech",
+      "akkodisindia"
+    ]
+  },
+  {
+    "canonicalName": "Alten",
+    "section": "F",
+    "category": "Major IT service companies",
+    "careersUrl": "https://www.alten.com/careers/",
+    "tokens": [
+      "alten",
+      "altentech",
+      "altenindia"
+    ]
+  },
+  {
+    "canonicalName": "Bertrandt",
+    "section": "F",
+    "category": "Major IT service companies",
+    "careersUrl": "https://www.bertrandt.com/en/careers",
+    "tokens": [
+      "bertrandt",
+      "bertrandttech",
+      "bertrandtindia"
+    ]
+  },
+  {
+    "canonicalName": "Deloitte",
+    "section": "G",
+    "category": "IT consulting and professional services",
+    "careersUrl": "https://jobsindia.deloitte.com/",
+    "tokens": [
+      "deloitte",
+      "deloittetech",
+      "deloitteindia"
+    ]
+  },
+  {
+    "canonicalName": "PwC",
+    "section": "G",
+    "category": "IT consulting and professional services",
+    "careersUrl": "https://www.pwc.in/careers.html",
+    "tokens": [
+      "pwc",
+      "pwctech",
+      "pwcindia"
+    ]
+  },
+  {
+    "canonicalName": "EY",
+    "section": "G",
+    "category": "IT consulting and professional services",
+    "careersUrl": "https://www.ey.com/en_in/careers",
+    "tokens": [
+      "eytech",
+      "eyindia"
+    ]
+  },
+  {
+    "canonicalName": "KPMG",
+    "section": "G",
+    "category": "IT consulting and professional services",
+    "careersUrl": "https://kpmg.com/in/en/home/careers.html",
+    "tokens": [
+      "kpmg",
+      "kpmgtech",
+      "kpmgindia"
+    ]
+  },
+  {
+    "canonicalName": "McKinsey & Company",
+    "section": "G",
+    "category": "IT consulting and professional services",
+    "careersUrl": "https://www.mckinsey.com/careers/home",
+    "tokens": [
+      "mckinseycompany",
+      "mckinsey-company",
+      "mckinsey",
+      "mckinseytech",
+      "mckinseyindia"
+    ]
+  },
+  {
+    "canonicalName": "Boston Consulting Group (BCG)",
+    "section": "G",
+    "category": "IT consulting and professional services",
+    "careersUrl": "https://careers.bcg.com/",
+    "tokens": [
+      "bostonconsultinggroupbcg",
+      "boston",
+      "bostontech",
+      "bostonindia"
+    ]
+  },
+  {
+    "canonicalName": "Bain & Company",
+    "section": "G",
+    "category": "IT consulting and professional services",
+    "careersUrl": "https://www.bain.com/careers/",
+    "tokens": [
+      "baincompany",
+      "bain-company",
+      "bain",
+      "baintech",
+      "bainindia"
+    ]
+  },
+  {
+    "canonicalName": "Kearney",
+    "section": "G",
+    "category": "IT consulting and professional services",
+    "careersUrl": "https://www.kearney.com/careers",
+    "tokens": [
+      "kearney",
+      "kearneytech",
+      "kearneyindia"
+    ]
+  },
+  {
+    "canonicalName": "Oliver Wyman",
+    "section": "G",
+    "category": "IT consulting and professional services",
+    "careersUrl": "https://www.oliverwyman.com/careers.html",
+    "tokens": [
+      "oliverwyman",
+      "oliver-wyman",
+      "oliver",
+      "olivertech",
+      "oliverindia"
+    ]
+  },
+  {
+    "canonicalName": "Roland Berger",
+    "section": "G",
+    "category": "IT consulting and professional services",
+    "careersUrl": "https://www.rolandberger.com/en/Join.html",
+    "tokens": [
+      "rolandberger",
+      "roland-berger",
+      "roland",
+      "rolandtech",
+      "rolandindia"
+    ]
+  },
+  {
+    "canonicalName": "ZS",
+    "section": "G",
+    "category": "IT consulting and professional services",
+    "careersUrl": "https://www.zs.com/careers",
+    "tokens": [
+      "zstech",
+      "zsindia"
+    ]
+  },
+  {
+    "canonicalName": "Protiviti",
+    "section": "G",
+    "category": "IT consulting and professional services",
+    "careersUrl": "https://www.protiviti.com/in-en/careers",
+    "tokens": [
+      "protiviti",
+      "protivititech",
+      "protivitiindia"
+    ]
+  },
+  {
+    "canonicalName": "Grant Thornton",
+    "section": "G",
+    "category": "IT consulting and professional services",
+    "careersUrl": "https://www.grantthornton.in/careers/",
+    "tokens": [
+      "grantthornton",
+      "grant-thornton",
+      "grant",
+      "granttech",
+      "grantindia"
+    ]
+  },
+  {
+    "canonicalName": "Alvarez & Marsal",
+    "section": "G",
+    "category": "IT consulting and professional services",
+    "careersUrl": "https://www.alvarezandmarsal.com/careers",
+    "tokens": [
+      "alvarezmarsal",
+      "alvarez-marsal",
+      "alvarez",
+      "alvareztech",
+      "alvarezindia"
+    ]
+  },
+  {
+    "canonicalName": "Mercer",
+    "section": "G",
+    "category": "IT consulting and professional services",
+    "careersUrl": "https://careers.marshmclennan.com/global/en/mercer",
+    "tokens": [
+      "mercer",
+      "mercertech",
+      "mercerindia"
+    ]
+  },
+  {
+    "canonicalName": "Aon",
+    "section": "G",
+    "category": "IT consulting and professional services",
+    "careersUrl": "https://www.aon.com/careers",
+    "tokens": [
+      "aon",
+      "aontech",
+      "aonindia"
+    ]
+  },
+  {
+    "canonicalName": "Willis Towers Watson",
+    "section": "G",
+    "category": "IT consulting and professional services",
+    "careersUrl": "https://careers.wtwco.com/",
+    "tokens": [
+      "willistowerswatson",
+      "willis-towers-watson",
+      "willis",
+      "willistech",
+      "willisindia"
+    ]
+  },
+  {
+    "canonicalName": "FTI Consulting",
+    "section": "G",
+    "category": "IT consulting and professional services",
+    "careersUrl": "https://www.fticonsulting.com/careers",
+    "tokens": [
+      "fticonsulting",
+      "fti-consulting",
+      "fti",
+      "ftitech",
+      "ftiindia"
+    ]
+  },
+  {
+    "canonicalName": "Tietoevry",
+    "section": "H",
+    "category": "Engineering and R&D service companies",
+    "careersUrl": "https://www.tietoevry.com/en/careers/",
+    "tokens": [
+      "tietoevry",
+      "tietoevrytech",
+      "tietoevryindia"
+    ]
+  },
+  {
+    "canonicalName": "Sasken Technologies",
+    "section": "H",
+    "category": "Engineering and R&D service companies",
+    "careersUrl": "https://www.sasken.com/careers/",
+    "tokens": [
+      "saskentechnologies",
+      "sasken-technologies",
+      "sasken",
+      "saskentech",
+      "saskenindia"
+    ]
+  },
+  {
+    "canonicalName": "eInfochips",
+    "section": "H",
+    "category": "Engineering and R&D service companies",
+    "careersUrl": "https://www.einfochips.com/careers/",
+    "tokens": [
+      "einfochips",
+      "einfochipstech",
+      "einfochipsindia"
+    ]
+  },
+  {
+    "canonicalName": "VVDN Technologies",
+    "section": "H",
+    "category": "Engineering and R&D service companies",
+    "careersUrl": "https://www.vvdntech.com/careers",
+    "tokens": [
+      "vvdntechnologies",
+      "vvdn-technologies",
+      "vvdn",
+      "vvdntech",
+      "vvdnindia"
+    ]
+  },
+  {
+    "canonicalName": "MosChip Technologies",
+    "section": "H",
+    "category": "Engineering and R&D service companies",
+    "careersUrl": "https://moschip.com/careers/",
+    "tokens": [
+      "moschiptechnologies",
+      "moschip-technologies",
+      "moschip",
+      "moschiptech",
+      "moschipindia"
+    ]
+  },
+  {
+    "canonicalName": "Tata Advanced Systems",
+    "section": "H",
+    "category": "Engineering and R&D service companies",
+    "careersUrl": "https://www.tataadvancedsystems.com/careers/",
+    "tokens": [
+      "tataadvancedsystems",
+      "tata-advanced-systems",
+      "tata",
+      "tatatech",
+      "tataindia"
+    ]
+  },
+  {
+    "canonicalName": "Expleo",
+    "section": "H",
+    "category": "Engineering and R&D service companies",
+    "careersUrl": "https://expleo.com/global/en/careers/",
+    "tokens": [
+      "expleo",
+      "expleotech",
+      "expleoindia"
+    ]
+  },
+  {
+    "canonicalName": "Segula Technologies",
+    "section": "H",
+    "category": "Engineering and R&D service companies",
+    "careersUrl": "https://www.segulatechnologies.com/en/careers/",
+    "tokens": [
+      "segulatechnologies",
+      "segula-technologies",
+      "segula",
+      "segulatech",
+      "segulaindia"
+    ]
+  },
+  {
+    "canonicalName": "Aumovio",
+    "section": "H",
+    "category": "Engineering and R&D service companies",
+    "careersUrl": "https://aumovio.com/careers/",
+    "tokens": [
+      "aumovio",
+      "aumoviotech",
+      "aumovioindia"
+    ]
+  },
+  {
+    "canonicalName": "Encora",
+    "section": "H",
+    "category": "Engineering and R&D service companies",
+    "careersUrl": "https://www.encora.com/careers",
+    "tokens": [
+      "encora",
+      "encoratech",
+      "encoraindia"
+    ]
+  },
+  {
+    "canonicalName": "Tesco Bengaluru",
+    "section": "I",
+    "category": "Additional GCC employers and global engineering centres",
+    "careersUrl": "https://www.tescocareers.com/",
+    "tokens": [
+      "tescobengaluru",
+      "tesco-bengaluru",
+      "tesco",
+      "tescotech",
+      "tescoindia"
+    ]
+  },
+  {
+    "canonicalName": "Lowe's India",
+    "section": "I",
+    "category": "Additional GCC employers and global engineering centres",
+    "careersUrl": "https://lowes.co.in/careers",
+    "tokens": [
+      "lowesindia",
+      "lowes-india",
+      "lowes",
+      "lowestech"
+    ]
+  },
+  {
+    "canonicalName": "Home Depot",
+    "section": "I",
+    "category": "Additional GCC employers and global engineering centres",
+    "careersUrl": "https://careers.homedepot.com/",
+    "tokens": [
+      "homedepot",
+      "home-depot",
+      "home",
+      "hometech",
+      "homeindia"
+    ]
+  },
+  {
+    "canonicalName": "Charles Schwab",
+    "section": "I",
+    "category": "Additional GCC employers and global engineering centres",
+    "careersUrl": "https://jobs.schwabjobs.com/",
+    "tokens": [
+      "charlesschwab",
+      "charles-schwab",
+      "charles",
+      "charlestech",
+      "charlesindia"
+    ]
+  },
+  {
+    "canonicalName": "BNY",
+    "section": "I",
+    "category": "Additional GCC employers and global engineering centres",
+    "careersUrl": "https://www.bny.com/corporate/global/en/careers.html",
+    "tokens": [
+      "bny",
+      "bnytech",
+      "bnyindia"
+    ]
+  },
+  {
+    "canonicalName": "Swiss Re",
+    "section": "I",
+    "category": "Additional GCC employers and global engineering centres",
+    "careersUrl": "https://careers.swissre.com/",
+    "tokens": [
+      "swissre",
+      "swiss-re",
+      "swiss",
+      "swisstech",
+      "swissindia"
+    ]
+  },
+  {
+    "canonicalName": "Munich Re",
+    "section": "I",
+    "category": "Additional GCC employers and global engineering centres",
+    "careersUrl": "https://www.munichre.com/en/company/careers.html",
+    "tokens": [
+      "munichre",
+      "munich-re",
+      "munich",
+      "munichtech",
+      "munichindia"
+    ]
+  },
+  {
+    "canonicalName": "Allianz",
+    "section": "I",
+    "category": "Additional GCC employers and global engineering centres",
+    "careersUrl": "https://careers.allianz.com/",
+    "tokens": [
+      "allianz",
+      "allianztech",
+      "allianzindia"
+    ]
+  },
+  {
+    "canonicalName": "AXA",
+    "section": "I",
+    "category": "Additional GCC employers and global engineering centres",
+    "careersUrl": "https://www.axa.com/en/careers",
+    "tokens": [
+      "axa",
+      "axatech",
+      "axaindia"
+    ]
+  },
+  {
+    "canonicalName": "MetLife",
+    "section": "I",
+    "category": "Additional GCC employers and global engineering centres",
+    "careersUrl": "https://jobs.metlife.com/",
+    "tokens": [
+      "metlife",
+      "metlifetech",
+      "metlifeindia"
+    ]
+  },
+  {
+    "canonicalName": "Prudential",
+    "section": "I",
+    "category": "Additional GCC employers and global engineering centres",
+    "careersUrl": "https://www.prudentialplc.com/en/careers",
+    "tokens": [
+      "prudential",
+      "prudentialtech",
+      "prudentialindia"
+    ]
+  },
+  {
+    "canonicalName": "AIG",
+    "section": "I",
+    "category": "Additional GCC employers and global engineering centres",
+    "careersUrl": "https://www.aig.com/careers",
+    "tokens": [
+      "aig",
+      "aigtech",
+      "aigindia"
+    ]
+  },
+  {
+    "canonicalName": "Continental",
+    "section": "I",
+    "category": "Additional GCC employers and global engineering centres",
+    "careersUrl": "https://www.continental.com/en/career/",
+    "tokens": [
+      "continental",
+      "continentaltech",
+      "continentalindia"
+    ]
+  },
+  {
+    "canonicalName": "ZF",
+    "section": "I",
+    "category": "Additional GCC employers and global engineering centres",
+    "careersUrl": "https://www.zf.com/mobile/en/careers/careers.html",
+    "tokens": [
+      "zftech",
+      "zfindia"
+    ]
+  },
+  {
+    "canonicalName": "Aptiv",
+    "section": "I",
+    "category": "Additional GCC employers and global engineering centres",
+    "careersUrl": "https://www.aptiv.com/careers",
+    "tokens": [
+      "aptiv",
+      "aptivtech",
+      "aptivindia"
+    ]
+  },
+  {
+    "canonicalName": "Visteon",
+    "section": "I",
+    "category": "Additional GCC employers and global engineering centres",
+    "careersUrl": "https://www.visteon.com/careers/",
+    "tokens": [
+      "visteon",
+      "visteontech",
+      "visteonindia"
+    ]
+  },
+  {
+    "canonicalName": "GE Aerospace",
+    "section": "I",
+    "category": "Additional GCC employers and global engineering centres",
+    "careersUrl": "https://jobs.gecareers.com/aviation/global/en",
+    "tokens": [
+      "geaerospace",
+      "ge-aerospace",
+      "getech",
+      "geindia"
+    ]
+  },
+  {
+    "canonicalName": "LG",
+    "section": "I",
+    "category": "Additional GCC employers and global engineering centres",
+    "careersUrl": "https://www.lg.com/in/about-lg/our-brand/careers/",
+    "tokens": [
+      "lgtech",
+      "lgindia"
+    ]
+  },
+  {
+    "canonicalName": "Panasonic",
+    "section": "I",
+    "category": "Additional GCC employers and global engineering centres",
+    "careersUrl": "https://holdings.panasonic/global/corporate/careers.html",
+    "tokens": [
+      "panasonic",
+      "panasonictech",
+      "panasonicindia"
+    ]
+  },
+  {
+    "canonicalName": "Novartis",
+    "section": "I",
+    "category": "Additional GCC employers and global engineering centres",
+    "careersUrl": "https://www.novartis.com/careers",
+    "tokens": [
+      "novartis",
+      "novartistech",
+      "novartisindia"
+    ]
+  },
+  {
+    "canonicalName": "Pfizer",
+    "section": "I",
+    "category": "Additional GCC employers and global engineering centres",
+    "careersUrl": "https://www.pfizer.com/about/careers",
+    "tokens": [
+      "pfizer",
+      "pfizertech",
+      "pfizerindia"
+    ]
+  },
+  {
+    "canonicalName": "Sanofi",
+    "section": "I",
+    "category": "Additional GCC employers and global engineering centres",
+    "careersUrl": "https://www.sanofi.com/en/careers",
+    "tokens": [
+      "sanofi",
+      "sanofitech",
+      "sanofiindia"
+    ]
+  },
+  {
+    "canonicalName": "Johnson & Johnson",
+    "section": "I",
+    "category": "Additional GCC employers and global engineering centres",
+    "careersUrl": "https://www.careers.jnj.com/",
+    "tokens": [
+      "johnsonjohnson",
+      "johnson-johnson",
+      "johnson",
+      "johnsontech",
+      "johnsonindia"
+    ]
+  },
+  {
+    "canonicalName": "Setu",
+    "section": "J",
+    "category": "Indian fintech startups and financial technology companies",
+    "careersUrl": "https://setu.co/careers",
+    "tokens": [
+      "setu",
+      "setutech",
+      "setuindia"
+    ]
+  },
+  {
+    "canonicalName": "M2P Fintech",
+    "section": "J",
+    "category": "Indian fintech startups and financial technology companies",
+    "careersUrl": "https://m2pfintech.com/careers/",
+    "tokens": [
+      "m2pfintech",
+      "m2p-fintech",
+      "m2p",
+      "m2ptech",
+      "m2pindia"
+    ]
+  },
+  {
+    "canonicalName": "Decentro",
+    "section": "J",
+    "category": "Indian fintech startups and financial technology companies",
+    "careersUrl": "https://decentro.tech/careers",
+    "tokens": [
+      "decentro",
+      "decentrotech",
+      "decentroindia"
+    ]
+  },
+  {
+    "canonicalName": "KreditBee",
+    "section": "J",
+    "category": "Indian fintech startups and financial technology companies",
+    "careersUrl": "https://www.kreditbee.in/careers",
+    "tokens": [
+      "kreditbee",
+      "kreditbeetech",
+      "kreditbeeindia"
+    ]
+  },
+  {
+    "canonicalName": "Moneyview",
+    "section": "J",
+    "category": "Indian fintech startups and financial technology companies",
+    "careersUrl": "https://moneyview.in/careers",
+    "tokens": [
+      "moneyview",
+      "moneyviewtech",
+      "moneyviewindia"
+    ]
+  },
+  {
+    "canonicalName": "Lendingkart",
+    "section": "J",
+    "category": "Indian fintech startups and financial technology companies",
+    "careersUrl": "https://www.lendingkart.com/careers/",
+    "tokens": [
+      "lendingkart",
+      "lendingkarttech",
+      "lendingkartindia"
+    ]
+  },
+  {
+    "canonicalName": "InsuranceDekho",
+    "section": "J",
+    "category": "Indian fintech startups and financial technology companies",
+    "careersUrl": "https://www.insurancedekho.com/careers",
+    "tokens": [
+      "insurancedekho",
+      "insurancedekhotech",
+      "insurancedekhoindia"
+    ]
+  },
+  {
+    "canonicalName": "Fibe",
+    "section": "J",
+    "category": "Indian fintech startups and financial technology companies",
+    "careersUrl": "https://www.fibe.in/careers/",
+    "tokens": [
+      "fibe",
+      "fibetech",
+      "fibeindia"
+    ]
+  },
+  {
+    "canonicalName": "InCred",
+    "section": "J",
+    "category": "Indian fintech startups and financial technology companies",
+    "careersUrl": "https://www.incred.com/careers.html",
+    "tokens": [
+      "incred",
+      "incredtech",
+      "incredindia"
+    ]
+  },
+  {
+    "canonicalName": "Yubi",
+    "section": "J",
+    "category": "Indian fintech startups and financial technology companies",
+    "careersUrl": "https://www.go-yubi.com/careers/",
+    "tokens": [
+      "yubi",
+      "yubitech",
+      "yubiindia"
+    ]
+  },
+  {
+    "canonicalName": "Fam",
+    "section": "J",
+    "category": "Indian fintech startups and financial technology companies",
+    "careersUrl": "https://famapp.in/careers",
+    "tokens": [
+      "fam",
+      "famtech",
+      "famindia"
+    ]
+  },
+  {
+    "canonicalName": "Stable Money",
+    "section": "J",
+    "category": "Indian fintech startups and financial technology companies",
+    "careersUrl": "https://stablemoney.in/careers",
+    "tokens": [
+      "stablemoney",
+      "stable-money",
+      "stable",
+      "stabletech",
+      "stableindia"
+    ]
+  },
+  {
+    "canonicalName": "Shadowfax",
+    "section": "K",
+    "category": "Additional e-commerce, logistics and commerce startups",
+    "careersUrl": "https://www.shadowfax.in/careers",
+    "tokens": [
+      "shadowfax",
+      "shadowfaxtech",
+      "shadowfaxindia"
+    ]
+  },
+  {
+    "canonicalName": "ElasticRun",
+    "section": "K",
+    "category": "Additional e-commerce, logistics and commerce startups",
+    "careersUrl": "https://elastic.run/careers.html",
+    "tokens": [
+      "elasticrun",
+      "elasticruntech",
+      "elasticrunindia"
+    ]
+  },
+  {
+    "canonicalName": "Mad Street Den",
+    "section": "L",
+    "category": "Additional AI, data, cloud, cybersecurity and SaaS companies",
+    "careersUrl": "https://www.madstreetden.com/careers/",
+    "tokens": [
+      "madstreetden",
+      "mad-street-den",
+      "mad",
+      "madtech",
+      "madindia"
+    ]
+  },
+  {
+    "canonicalName": "Sequretek",
+    "section": "L",
+    "category": "Additional AI, data, cloud, cybersecurity and SaaS companies",
+    "careersUrl": "https://sequretek.com/careers/",
+    "tokens": [
+      "sequretek",
+      "sequretektech",
+      "sequretekindia"
+    ]
+  },
+  {
+    "canonicalName": "Safe Security",
+    "section": "L",
+    "category": "Additional AI, data, cloud, cybersecurity and SaaS companies",
+    "careersUrl": "https://safe.security/careers/",
+    "tokens": [
+      "safesecurity",
+      "safe-security",
+      "safe",
+      "safetech",
+      "safeindia"
+    ]
+  },
+  {
+    "canonicalName": "Securonix",
+    "section": "L",
+    "category": "Additional AI, data, cloud, cybersecurity and SaaS companies",
+    "careersUrl": "https://www.securonix.com/careers/",
+    "tokens": [
+      "securonix",
+      "securonixtech",
+      "securonixindia"
+    ]
+  },
+  {
+    "canonicalName": "WinZO",
+    "section": "M",
+    "category": "Additional gaming, media and consumer technology companies",
+    "careersUrl": "https://www.winzogames.com/careers",
+    "tokens": [
+      "winzo",
+      "winzotech",
+      "winzoindia"
+    ]
+  },
+  {
+    "canonicalName": "JetSynthesys",
+    "section": "M",
+    "category": "Additional gaming, media and consumer technology companies",
+    "careersUrl": "https://www.jetsynthesys.com/careers/",
+    "tokens": [
+      "jetsynthesys",
+      "jetsynthesystech",
+      "jetsynthesysindia"
+    ]
+  },
+  {
+    "canonicalName": "Games2win",
+    "section": "M",
+    "category": "Additional gaming, media and consumer technology companies",
+    "careersUrl": "https://www.games2win.com/careers/",
+    "tokens": [
+      "games2win",
+      "games2wintech",
+      "games2winindia"
+    ]
+  },
+  {
+    "canonicalName": "IKEA",
+    "section": "N",
+    "category": "Healthcare, retail, automotive, telecom, manufacturing and other employers",
+    "careersUrl": "https://www.ikea.com/in/en/this-is-ikea/work-with-us/",
+    "tokens": [
+      "ikea",
+      "ikeatech",
+      "ikeaindia"
+    ]
+  },
+  {
+    "canonicalName": "HDFC Bank",
+    "section": "N",
+    "category": "Healthcare, retail, automotive, telecom, manufacturing and other employers",
+    "careersUrl": "https://www.hdfcbank.com/personal/about-us/careers",
+    "tokens": [
+      "hdfcbank",
+      "hdfc-bank",
+      "hdfc",
+      "hdfctech",
+      "hdfcindia"
+    ]
+  },
+  {
+    "canonicalName": "ICICI Bank",
+    "section": "N",
+    "category": "Healthcare, retail, automotive, telecom, manufacturing and other employers",
+    "careersUrl": "https://www.icicicareers.com/",
+    "tokens": [
+      "icicibank",
+      "icici-bank",
+      "icici",
+      "icicitech",
+      "iciciindia"
+    ]
+  },
+  {
+    "canonicalName": "Axis Bank",
+    "section": "N",
+    "category": "Healthcare, retail, automotive, telecom, manufacturing and other employers",
+    "careersUrl": "https://www.axisbank.com/careers",
+    "tokens": [
+      "axisbank",
+      "axis-bank",
+      "axis",
+      "axistech",
+      "axisindia"
+    ]
+  },
+  {
+    "canonicalName": "Kotak Mahindra Bank",
+    "section": "N",
+    "category": "Healthcare, retail, automotive, telecom, manufacturing and other employers",
+    "careersUrl": "https://www.kotak.com/en/careers.html",
+    "tokens": [
+      "kotakmahindrabank",
+      "kotak-mahindra-bank",
+      "kotak",
+      "kotaktech",
+      "kotakindia"
+    ]
+  },
+  {
+    "canonicalName": "State Bank of India (SBI)",
+    "section": "N",
+    "category": "Healthcare, retail, automotive, telecom, manufacturing and other employers",
+    "careersUrl": "https://sbi.co.in/web/careers",
+    "tokens": [
+      "statebankofindiasbi",
+      "state-bank-of-india-sbi",
+      "state",
+      "statetech",
+      "stateindia"
+    ]
+  },
+  {
+    "canonicalName": "IDFC FIRST Bank",
+    "section": "N",
+    "category": "Healthcare, retail, automotive, telecom, manufacturing and other employers",
+    "careersUrl": "https://www.idfcfirstbank.com/careers",
+    "tokens": [
+      "idfcfirstbank",
+      "idfc-first-bank",
+      "idfc",
+      "idfctech",
+      "idfcindia"
+    ]
+  },
+  {
+    "canonicalName": "ICICI Lombard",
+    "section": "N",
+    "category": "Healthcare, retail, automotive, telecom, manufacturing and other employers",
+    "careersUrl": "https://www.icicilombard.com/careers",
+    "tokens": [
+      "icicilombard",
+      "icici-lombard",
+      "icici",
+      "icicitech",
+      "iciciindia"
+    ]
+  },
+  {
+    "canonicalName": "HDFC ERGO",
+    "section": "N",
+    "category": "Healthcare, retail, automotive, telecom, manufacturing and other employers",
+    "careersUrl": "https://www.hdfcergo.com/careers",
+    "tokens": [
+      "hdfcergo",
+      "hdfc-ergo",
+      "hdfc",
+      "hdfctech",
+      "hdfcindia"
+    ]
+  },
+  {
+    "canonicalName": "Physics Wallah",
+    "section": "N",
+    "category": "Healthcare, retail, automotive, telecom, manufacturing and other employers",
+    "careersUrl": "https://www.pw.live/careers",
+    "tokens": [
+      "physicswallah",
+      "physics-wallah",
+      "physics",
+      "physicstech",
+      "physicsindia"
+    ]
+  },
+  {
+    "canonicalName": "Unacademy",
+    "section": "N",
+    "category": "Healthcare, retail, automotive, telecom, manufacturing and other employers",
+    "careersUrl": "https://unacademy.com/careers",
+    "tokens": [
+      "unacademy",
+      "unacademytech",
+      "unacademyindia"
+    ]
+  },
+  {
+    "canonicalName": "upGrad",
+    "section": "N",
+    "category": "Healthcare, retail, automotive, telecom, manufacturing and other employers",
+    "careersUrl": "https://www.upgrad.com/careers/",
+    "tokens": [
+      "upgrad",
+      "upgradtech",
+      "upgradindia"
+    ]
+  },
+  {
+    "canonicalName": "Vedantu",
+    "section": "N",
+    "category": "Healthcare, retail, automotive, telecom, manufacturing and other employers",
+    "careersUrl": "https://www.vedantu.com/careers",
+    "tokens": [
+      "vedantu",
+      "vedantutech",
+      "vedantuindia"
+    ]
+  },
+  {
+    "canonicalName": "LEAD",
+    "section": "N",
+    "category": "Healthcare, retail, automotive, telecom, manufacturing and other employers",
+    "careersUrl": "https://leadschool.in/careers/",
+    "tokens": [
+      "lead",
+      "leadtech",
+      "leadindia"
+    ]
+  },
+  {
+    "canonicalName": "Testbook",
+    "section": "N",
+    "category": "Healthcare, retail, automotive, telecom, manufacturing and other employers",
+    "careersUrl": "https://testbook.com/careers",
+    "tokens": [
+      "testbook",
+      "testbooktech",
+      "testbookindia"
+    ]
+  },
+  {
+    "canonicalName": "Airtel",
+    "section": "N",
+    "category": "Healthcare, retail, automotive, telecom, manufacturing and other employers",
+    "careersUrl": "https://www.airtel.in/careers/",
+    "tokens": [
+      "airtel",
+      "airteltech",
+      "airtelindia"
+    ]
+  },
+  {
+    "canonicalName": "ReNew",
+    "section": "N",
+    "category": "Healthcare, retail, automotive, telecom, manufacturing and other employers",
+    "careersUrl": "https://renew.com/careers",
+    "tokens": [
+      "renew",
+      "renewtech",
+      "renewindia"
+    ]
+  },
+  {
+    "canonicalName": "Tata Power",
+    "section": "N",
+    "category": "Healthcare, retail, automotive, telecom, manufacturing and other employers",
+    "careersUrl": "https://www.tatapower.com/careers/",
+    "tokens": [
+      "tatapower",
+      "tata-power",
+      "tata",
+      "tatatech",
+      "tataindia"
+    ]
+  },
+  {
+    "canonicalName": "BEL",
+    "section": "N",
+    "category": "Healthcare, retail, automotive, telecom, manufacturing and other employers",
+    "careersUrl": "https://bel-india.in/careers/",
+    "tokens": [
+      "bel",
+      "beltech",
+      "belindia"
+    ]
+  },
+  {
+    "canonicalName": "ECIL",
+    "section": "N",
+    "category": "Healthcare, retail, automotive, telecom, manufacturing and other employers",
+    "careersUrl": "https://www.ecil.co.in/careers.html",
+    "tokens": [
+      "ecil",
+      "eciltech",
+      "ecilindia"
+    ]
+  },
+  {
+    "canonicalName": "RailTel",
+    "section": "N",
+    "category": "Healthcare, retail, automotive, telecom, manufacturing and other employers",
+    "careersUrl": "https://www.railtelindia.com/careers.html",
+    "tokens": [
+      "railtel",
+      "railteltech",
+      "railtelindia"
+    ]
+  },
+  {
+    "canonicalName": "NIC",
+    "section": "N",
+    "category": "Healthcare, retail, automotive, telecom, manufacturing and other employers",
+    "careersUrl": "https://www.nic.in/recruitment/",
+    "tokens": [
+      "nic",
+      "nictech",
+      "nicindia"
+    ]
+  },
+  {
+    "canonicalName": "C-DAC",
+    "section": "N",
+    "category": "Healthcare, retail, automotive, telecom, manufacturing and other employers",
+    "careersUrl": "https://www.cdac.in/index.aspx?id=careers",
+    "tokens": [
+      "cdac",
+      "cdactech",
+      "cdacindia"
+    ]
+  }
+]
