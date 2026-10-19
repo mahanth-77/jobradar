@@ -15,7 +15,10 @@ import type {
   VerificationStatus,
   EmploymentType,
 } from '../../types/job'
-import { classifyJobFresherCategory } from '../../services/verification/eligibilityClassifier'
+import {
+  classifyJobFresherCategory,
+  isIndiaEligible,
+} from '../../services/verification/eligibilityClassifier'
 import { JobCard } from './JobCard'
 import { JobDetailDrawer } from './JobDetailDrawer'
 
@@ -53,10 +56,10 @@ const REMOTE_OPTIONS: { id: RemoteEligibility; label: string }[] = [
 ]
 
 const FRESHER_CATEGORY_OPTIONS: { id: FresherCategory; label: string }[] = [
-  { id: 'confirmed_fresher_new_grad', label: '🎓 Confirmed Fresher / New Grad' },
-  { id: 'confirmed_0_to_2_yoe', label: '⚡ 0–2 YOE Roles' },
-  { id: 'eligible_internship', label: '💼 Eligible Internships' },
-  { id: 'experience_not_specified', label: '❓ Unspecified (Needs Review)' },
+  { id: 'confirmed_fresher_new_grad', label: '🎓 Confirmed fresher/new-grad' },
+  { id: 'confirmed_0_to_2_yoe', label: '💼 Early-career — experience required' },
+  { id: 'eligible_internship', label: '🎒 Internship — enrollment required' },
+  { id: 'experience_not_specified', label: '❓ Experience not specified' },
   { id: 'not_fresher_eligible', label: '🚫 Not Fresher-Eligible' },
 ]
 
@@ -100,17 +103,11 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
       else if (cat === 'experience_not_specified') unspecifiedExp++
       else if (cat === 'not_fresher_eligible') notFresher++
 
-      const locLower = (job.location || '').toLowerCase()
-      const isIndiaLoc =
-        job.allowedCountries.includes('India') ||
-        job.remoteEligibility === 'india_only' ||
-        /\b(?:india|bangalore|bengaluru|hyderabad|pune|gurgaon|gurugram|noida|chennai|mumbai|delhi|mohali|chandigarh|ahmedabad|kochi|kolkata)\b/i.test(locLower)
-
-      if (isIndiaLoc) {
+      if (isIndiaEligible(job)) {
         indiaExplicit++
       }
 
-      if (job.remoteEligibility === 'open_worldwide') {
+      if (job.remoteEligibility === 'open_worldwide' && isIndiaEligible(job)) {
         worldwideRemoteIndia++
       }
     }
@@ -249,37 +246,28 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
 
       // India eligible shortcut
       if (onlyIndiaEligible) {
-        const locLower = (job.location || '').toLowerCase()
-        const canApplyFromIndia =
-          job.allowedCountries.includes('India') ||
-          job.remoteEligibility === 'open_worldwide' ||
-          job.remoteEligibility === 'india_only' ||
-          /\b(?:india|bangalore|bengaluru|hyderabad|pune|gurgaon|gurugram|noida|chennai|mumbai|delhi|mohali|chandigarh|ahmedabad|kochi|kolkata)\b/i.test(locLower)
-        if (!canApplyFromIndia) return false
+        if (!isIndiaEligible(job)) return false
       }
 
       // Worldwide remote confirmed open to India
-      if (onlyWorldwideRemote && job.remoteEligibility !== 'open_worldwide') {
+      if (onlyWorldwideRemote && (job.remoteEligibility !== 'open_worldwide' || !isIndiaEligible(job))) {
         return false
       }
 
-      // 2026 or Fresher shortcut
+      // 2026 or Fresher shortcut: Strictly Confirmed fresher/new-grad
       if (only2026OrFresher) {
         if (job.verificationStatus === 'Closed') return false
         if (job.isExperienceUnspecified) return false
+        if (job.fresherCategory === 'experience_not_specified') return false
+        if (job.fresherCategory === 'not_fresher_eligible') return false
+        if (job.fresherCategory === 'confirmed_0_to_2_yoe') return false
         if (job.experienceLevel === 'experienced_3_plus_yoe') return false
-        if (job.eligibility.maxExperienceYearsRequired !== undefined && job.eligibility.maxExperienceYearsRequired > 2) return false
-        const isEntry =
-          job.experienceLevel === '2026_graduate' ||
-          job.experienceLevel === 'fresher_0_yoe' ||
-          job.experienceLevel === '0_to_1_yoe' ||
-          job.experienceLevel === '1_to_2_yoe' ||
+        if (job.eligibility?.maxExperienceYearsRequired !== undefined && job.eligibility.maxExperienceYearsRequired > 0 && !job.eligibility.acceptsFreshers) return false
+        const isConfirmedFresher =
           job.fresherCategory === 'confirmed_fresher_new_grad' ||
-          job.fresherCategory === 'confirmed_0_to_2_yoe' ||
-          job.fresherCategory === 'eligible_internship' ||
-          job.eligibility.accepts2026Grads ||
-          job.eligibility.acceptsFreshers
-        if (!isEntry) return false
+          job.experienceLevel === '2026_graduate' ||
+          job.experienceLevel === 'fresher_0_yoe'
+        if (!isConfirmedFresher) return false
       }
 
       // Exact direct job page filter shortcut
@@ -388,12 +376,12 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
             textAlign: 'left',
           }}
         >
-          <div style={{ fontSize: '10.5px', color: 'var(--accent-cyan)', textTransform: 'uppercase', fontWeight: 600 }}>Confirmed Fresher</div>
+          <div style={{ fontSize: '10.5px', color: 'var(--accent-cyan)', textTransform: 'uppercase', fontWeight: 600 }}>Confirmed fresher/new-grad</div>
           <div style={{ fontSize: '18px', fontWeight: 700, color: 'var(--accent-cyan)', marginTop: '2px' }}>{metrics.confirmedFresher}</div>
           <div style={{ fontSize: '10px', color: 'var(--text-muted)' }}>2026 Batch / GET / 0 YOE</div>
         </button>
 
-        {/* 3. 0-2 YOE Roles */}
+        {/* 3. Early-career — experience required */}
         <button
           type="button"
           className={`stat-card ${selectedFresherCategories.includes('confirmed_0_to_2_yoe') ? 'stat-card-active' : ''}`}
@@ -407,12 +395,12 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
             textAlign: 'left',
           }}
         >
-          <div style={{ fontSize: '10.5px', color: 'var(--accent-emerald)', textTransform: 'uppercase', fontWeight: 600 }}>0–2 YOE Roles</div>
+          <div style={{ fontSize: '10.5px', color: 'var(--accent-emerald)', textTransform: 'uppercase', fontWeight: 600 }}>Early-career — experience required</div>
           <div style={{ fontSize: '18px', fontWeight: 700, color: 'var(--accent-emerald)', marginTop: '2px' }}>{metrics.confirmed0to2}</div>
-          <div style={{ fontSize: '10px', color: 'var(--text-muted)' }}>SDE I / Junior / Associate</div>
+          <div style={{ fontSize: '10px', color: 'var(--text-muted)' }}>1+ YOE / Prior Exp Required</div>
         </button>
 
-        {/* 4. Eligible Internships */}
+        {/* 4. Internship — enrollment required */}
         <button
           type="button"
           className={`stat-card ${selectedFresherCategories.includes('eligible_internship') ? 'stat-card-active' : ''}`}
@@ -426,12 +414,12 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
             textAlign: 'left',
           }}
         >
-          <div style={{ fontSize: '10.5px', color: '#c084fc', textTransform: 'uppercase', fontWeight: 600 }}>Internships</div>
+          <div style={{ fontSize: '10.5px', color: '#c084fc', textTransform: 'uppercase', fontWeight: 600 }}>Internship — enrollment required</div>
           <div style={{ fontSize: '18px', fontWeight: 700, color: '#c084fc', marginTop: '2px' }}>{metrics.eligibleInternships}</div>
-          <div style={{ fontSize: '10px', color: 'var(--text-muted)' }}>Student software co-op</div>
+          <div style={{ fontSize: '10px', color: 'var(--text-muted)' }}>Enrolled student status required</div>
         </button>
 
-        {/* 5. Experience Not Specified */}
+        {/* 5. Experience not specified */}
         <button
           type="button"
           className={`stat-card ${selectedFresherCategories.includes('experience_not_specified') ? 'stat-card-active' : ''}`}
@@ -445,9 +433,9 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
             textAlign: 'left',
           }}
         >
-          <div style={{ fontSize: '10.5px', color: 'var(--accent-amber)', textTransform: 'uppercase', fontWeight: 600 }}>Unspecified (Review)</div>
+          <div style={{ fontSize: '10.5px', color: 'var(--accent-amber)', textTransform: 'uppercase', fontWeight: 600 }}>Experience not specified</div>
           <div style={{ fontSize: '18px', fontWeight: 700, color: 'var(--accent-amber)', marginTop: '2px' }}>{metrics.unspecifiedExp}</div>
-          <div style={{ fontSize: '10px', color: 'var(--text-muted)' }}>Omitted / ambiguous</div>
+          <div style={{ fontSize: '10px', color: 'var(--text-muted)' }}>Omitted / Unspecified</div>
         </button>
 
         {/* 6. Jobs Open in India */}

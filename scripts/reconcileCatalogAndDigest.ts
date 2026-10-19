@@ -1,7 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import type { JobListing } from '../src/types/job';
-import { evaluateCandidateEligibility } from '../src/services/verification/eligibilityClassifier';
+import { evaluateCandidateEligibility, getStrictEligibilityLabel } from '../src/services/verification/eligibilityClassifier';
 import { generateDailyDigest, formatDigestAsMarkdown } from '../src/services/digest/digestGenerator';
 
 const SHARED_SCAN_ID = 'scan-2026-10-19T17-00-00-000Z';
@@ -80,6 +80,7 @@ async function reconcile() {
       snapshotVersion: CATALOGUE_VERSION,
       catalogGeneratedAt: GENERATION_TIMESTAMP,
       primaryCategory: primaryCat,
+      experienceLabel: getStrictEligibilityLabel(j),
     };
   });
 

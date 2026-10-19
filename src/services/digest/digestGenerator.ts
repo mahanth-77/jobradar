@@ -1,6 +1,7 @@
 import type { JobListing } from '../../types/job'
 import type { DiscoverySyncReport } from '../connectors/discoveryEngine'
 import type { DailyDigest, JobDigestItem, DigestSourceSummary } from '../../types/digest'
+import { getStrictEligibilityLabel, isIndiaEligible } from '../verification/eligibilityClassifier'
 
 export function toJobDigestItem(job: JobListing, extra?: { changeSummary?: string; closureEvidence?: string }): JobDigestItem {
   return {
@@ -14,7 +15,7 @@ export function toJobDigestItem(job: JobListing, extra?: { changeSummary?: strin
     remoteEligibility: job.remoteEligibility,
     allowedCountries: job.allowedCountries,
     experienceLevel: job.experienceLevel,
-    experienceLabel: job.experienceLabel,
+    experienceLabel: getStrictEligibilityLabel(job),
     isExperienceUnspecified: Boolean(job.isExperienceUnspecified),
     accepts2026Grads: Boolean(job.eligibility?.accepts2026Grads),
     applyUrl: job.employerApplyUrl || job.originalSourceUrl,
@@ -83,33 +84,31 @@ export function generateDailyDigest(
     }
   }
 
-  // Filter 2026 Freshers / New Grads (active only)
+  // Filter Confirmed Freshers / New Grads (active only, excluding roles requiring prior experience or unspecified experience)
   const eligible2026Freshers = activeJobs
-    .filter(
-      j =>
-        j.eligibility?.accepts2026Grads === true ||
-        j.eligibility?.acceptsFreshers === true ||
+    .filter(j => {
+      if (j.verificationStatus === 'Closed') return false
+      if (j.isExperienceUnspecified || j.fresherCategory === 'experience_not_specified') return false
+      if (j.fresherCategory === 'not_fresher_eligible' || j.fresherCategory === 'confirmed_0_to_2_yoe') return false
+      if (j.experienceLevel === 'experienced_3_plus_yoe') return false
+      if (j.eligibility?.maxExperienceYearsRequired !== undefined && j.eligibility.maxExperienceYearsRequired > 0 && !j.eligibility.acceptsFreshers) return false
+
+      return (
+        j.fresherCategory === 'confirmed_fresher_new_grad' ||
         j.experienceLevel === '2026_graduate' ||
         j.experienceLevel === 'fresher_0_yoe'
-    )
+      )
+    })
     .map(j => toJobDigestItem(j))
 
   // Filter Unspecified Experience Roles (clearly separated)
   const unspecifiedExperienceRoles = activeJobs
-    .filter(j => j.isExperienceUnspecified === true || j.experienceLevel === 'experience_not_specified')
+    .filter(j => j.isExperienceUnspecified === true || j.experienceLevel === 'experience_not_specified' || j.fresherCategory === 'experience_not_specified')
     .map(j => toJobDigestItem(j))
 
-  // Filter India-eligible roles (remote India, open worldwide, or India onsite/hybrid)
+  // Filter India-eligible roles (strictly verified open to India)
   const indiaEligibleRoles = activeJobs
-    .filter(j => {
-      const isIndiaLoc = (j.location || '').toLowerCase().includes('india')
-      const isIndiaRemote = j.remoteEligibility === 'india_only'
-      const isWorldwide = j.remoteEligibility === 'open_worldwide'
-      const allowedHasIndia = (j.allowedCountries || []).some(
-        c => c.toLowerCase() === 'india' || c.toLowerCase() === 'worldwide'
-      )
-      return isIndiaLoc || isIndiaRemote || isWorldwide || allowedHasIndia
-    })
+    .filter(j => isIndiaEligible(j))
     .map(j => toJobDigestItem(j))
 
   // Source audits summary

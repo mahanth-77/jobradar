@@ -312,7 +312,7 @@ describe('JobRadar — Production Integrity and Fresher Job Discovery', () => {
         'Candidates must be actively enrolled in an undergraduate degree program and returning to school following completion of the internship.'
       )
       expect(res.level).toBe('2026_graduate')
-      expect(res.label).toBe('Internship (Enrolled Students)')
+      expect(res.label).toBe('Internship — enrollment required')
       expect(res.accepts2026).toBe(true)
       expect(res.acceptsFreshers).toBe(true)
     })

@@ -95,6 +95,7 @@ export interface EligibilityEvidence {
   acceptsFreshers: boolean
   maxExperienceYearsRequired?: number
   degreeRestrictions?: string[]
+  isAmbiguous?: boolean
 }
 
 export interface JobListing {

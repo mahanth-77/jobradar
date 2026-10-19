@@ -8,7 +8,7 @@
 | Newly Discovered Listings | **+0** |
 | Materially Changed Listings | **0** |
 | Confirmed Closed Requisitions | **2664** |
-| Explicitly Eligible 2026 / Freshers | **189** |
+| Explicitly Eligible 2026 / Freshers | **165** |
 | India-Eligible Remote / Onsite Roles | **479** |
 | Unspecified Experience Roles | **1244** |
 | Source Sync Failures | **0** |
@@ -20,574 +20,502 @@
 ## Newly Discovered Opportunities (0)
 *No new jobs discovered since the previous successful scan.*
 
-## 2026 Graduate & Fresher Opportunities (189)
-- **[Software Development Engineer I](https://jobs.lever.co/safe/91e23536-2a94-496c-9c74-9dbfd815923f/apply)** — Safe Security
-  - **Location:** Bengaluru | **Source:** Safe Security (LEVER)
-  - **Experience:** Entry-Level / Junior (0–2 YOE)
-- **[Software Development Engineer I](https://jobs.lever.co/safe/6c2f5678-38a5-40ac-a0d7-f5274a1fd620/apply)** — Safe Security
-  - **Location:** New Delhi | **Source:** Safe Security (LEVER)
-  - **Experience:** Entry-Level / Junior (0–2 YOE)
+## 2026 Graduate & Fresher Opportunities (165)
 - **[Backend Services Programmer Intern](https://epicgames.com/careers/jobs/6183293004?gh_jid=6183293004#app)** — Epic Games
   - **Location:** Cary,North Carolina,United States | **Source:** Epic Games (GREENHOUSE)
-  - **Experience:** Internship (Student)
+  - **Experience:** Internship — enrollment required
 - **[Web Engineer Intern](https://epicgames.com/careers/jobs/6174265004?gh_jid=6174265004#app)** — Epic Games
   - **Location:** Novi Sad,Vojvodina,Serbia | **Source:** Epic Games (GREENHOUSE)
-  - **Experience:** Internship (Student)
+  - **Experience:** Internship — enrollment required
 - **[Web Engineer Intern](https://epicgames.com/careers/jobs/6163851004?gh_jid=6163851004#app)** — Epic Games
   - **Location:** London,England,United Kingdom | **Source:** Epic Games (GREENHOUSE)
-  - **Experience:** Internship (Student)
+  - **Experience:** Internship — enrollment required
 - **[UI Programmer Intern](https://epicgames.com/careers/jobs/6183401004?gh_jid=6183401004#app)** — Epic Games
   - **Location:** Cary,North Carolina,United States | **Source:** Epic Games (GREENHOUSE)
-  - **Experience:** Internship (Student)
+  - **Experience:** Internship — enrollment required
 - **[Tools Programmer Intern](https://epicgames.com/careers/jobs/6147167004?gh_jid=6147167004#app)** — Epic Games
   - **Location:** Cary,North Carolina,United States | **Source:** Epic Games (GREENHOUSE)
-  - **Experience:** Internship (Student)
+  - **Experience:** Internship — enrollment required
 - **[Tools Programmer Intern](https://epicgames.com/careers/jobs/6200355004?gh_jid=6200355004#app)** — Epic Games
   - **Location:** Cary,North Carolina,United States | **Source:** Epic Games (GREENHOUSE)
-  - **Experience:** Internship (Student)
+  - **Experience:** Internship — enrollment required
 - **[SDET Intern](https://epicgames.com/careers/jobs/6219626004?gh_jid=6219626004#app)** — Epic Games
   - **Location:** Cary,North Carolina,United States | **Source:** Epic Games (GREENHOUSE)
-  - **Experience:** Internship (Student)
+  - **Experience:** Internship — enrollment required
 - **[Gameplay Programmer Intern](https://epicgames.com/careers/jobs/6152263004?gh_jid=6152263004#app)** — Epic Games
   - **Location:** Cary,North Carolina,United States | **Source:** Epic Games (GREENHOUSE)
-  - **Experience:** Internship (Student)
+  - **Experience:** Internship — enrollment required
 - **[Frontend Programmer Intern](https://epicgames.com/careers/jobs/6173862004?gh_jid=6173862004#app)** — Epic Games
   - **Location:** Cary,North Carolina,United States | **Source:** Epic Games (GREENHOUSE)
-  - **Experience:** Internship (Student)
+  - **Experience:** Internship — enrollment required
 - **[Engine Programmer Intern](https://epicgames.com/careers/jobs/6202659004?gh_jid=6202659004#app)** — Epic Games
   - **Location:** Cary,North Carolina,United States | **Source:** Epic Games (GREENHOUSE)
-  - **Experience:** Internship (Student)
+  - **Experience:** Internship — enrollment required
 - **[Engine Programmer Intern](https://epicgames.com/careers/jobs/6147283004?gh_jid=6147283004#app)** — Epic Games
   - **Location:** London,England,United Kingdom | **Source:** Epic Games (GREENHOUSE)
-  - **Experience:** Internship (Student)
+  - **Experience:** Internship — enrollment required
 - **[Software Engineer Intern (Summer 2027)](https://job-boards.greenhouse.io/purestorage/jobs/8249749#app)** — Pure Storage
   - **Location:** Santa Clara, California | **Source:** Pure Storage (GREENHOUSE)
-  - **Experience:** Internship (Student)
-- **[Software Development Engineer - Java + Distributed Systems](https://job-boards.greenhouse.io/zscaler/jobs/5261571007#app)** — Zscaler
-  - **Location:** Hyderabad, IND | **Source:** Zscaler (GREENHOUSE)
-  - **Experience:** 0–2 YOE (Fresher Friendly)
+  - **Experience:** Internship — enrollment required
 - **[Software Engineer Intern - Berlin (2027)](https://jobs.ashbyhq.com/snowflake/ab028e3c-c1cf-4455-8915-8e4e6b0cc9e8/application)** — Snowflake
   - **Location:** DE-Berlin-Trion Building | **Source:** Snowflake (ASHBY)
-  - **Experience:** Internship (Student)
+  - **Experience:** Internship — enrollment required
 - **[Software Engineer Intern - Zurich (2026)](https://jobs.ashbyhq.com/snowflake/26a0ae52-97a6-4a46-9216-3c382570d89b/application)** — Snowflake
   - **Location:** CH-Zurich-Observe | **Source:** Snowflake (ASHBY)
-  - **Experience:** Internship (Student)
+  - **Experience:** Internship — enrollment required
 - **[Software Engineer Intern - Berlin (2026)](https://jobs.ashbyhq.com/snowflake/41e65c6c-a01e-4f40-af14-ae75d3b95e27/application)** — Snowflake
   - **Location:** DE-Berlin-Trion Building | **Source:** Snowflake (ASHBY)
-  - **Experience:** Internship (Student)
+  - **Experience:** Internship — enrollment required
 - **[Software Engineer (Machine Learning) Intern (Summer 2027)](https://job-boards.greenhouse.io/affirm/jobs/8008645003#app)** — Affirm
   - **Location:** San Francisco, California, United States | **Source:** Affirm (GREENHOUSE)
-  - **Experience:** Internship (Student)
+  - **Experience:** Internship — enrollment required
 - **[Software Engineer Intern (Summer 2027)](https://job-boards.greenhouse.io/affirm/jobs/8011590003#app)** — Affirm
   - **Location:** San Francisco, California, United States | **Source:** Affirm (GREENHOUSE)
-  - **Experience:** Internship (Student)
-- **[Software Engineer I, Fullstack (Search)](https://job-boards.greenhouse.io/affirm/jobs/8017342003#app)** — Affirm
-  - **Location:** Remote Canada | **Source:** Affirm (GREENHOUSE)
-  - **Experience:** Entry-Level / Junior (0–2 YOE)
-- **[Software Engineer I, Fullstack (Search)](https://job-boards.greenhouse.io/affirm/jobs/8017340003#app)** — Affirm
-  - **Location:** Remote US | **Source:** Affirm (GREENHOUSE)
-  - **Experience:** Entry-Level / Junior (0–2 YOE)
-- **[Software Engineer I, Frontend (Upfunnel)](https://job-boards.greenhouse.io/affirm/jobs/7985907003#app)** — Affirm
-  - **Location:** Remote Canada | **Source:** Affirm (GREENHOUSE)
-  - **Experience:** Entry-Level / Junior (0–2 YOE)
-- **[Software Engineer I, Backend (Collections)](https://job-boards.greenhouse.io/affirm/jobs/7807506003#app)** — Affirm
-  - **Location:** Remote Spain | **Source:** Affirm (GREENHOUSE)
-  - **Experience:** Entry-Level / Junior (0–2 YOE)
-- **[Software Engineer I, Backend (Collections)](https://job-boards.greenhouse.io/affirm/jobs/7807508003#app)** — Affirm
-  - **Location:** Remote Poland | **Source:** Affirm (GREENHOUSE)
-  - **Experience:** Entry-Level / Junior (0–2 YOE)
-- **[Software Engineer, Early Career (SF)](https://job-boards.greenhouse.io/affirm/jobs/8010617003#app)** — Affirm
-  - **Location:** San Francisco, California, United States | **Source:** Affirm (GREENHOUSE)
-  - **Experience:** Entry-Level / Junior (0–2 YOE)
-- **[Software Engineer, Early Career (NYC)](https://job-boards.greenhouse.io/affirm/jobs/8008649003#app)** — Affirm
-  - **Location:** New York, New York, United States | **Source:** Affirm (GREENHOUSE)
-  - **Experience:** Entry-Level / Junior (0–2 YOE)
+  - **Experience:** Internship — enrollment required
 - **[Software Engineer Intern, Mobile (Winter 2027)](https://jobs.ashbyhq.com/notion/2b587e66-deac-421a-a824-9415ba78b5a7/application)** — Notion
   - **Location:** Remote (San Francisco, California, New York, New York) | **Source:** Notion (ASHBY)
-  - **Experience:** Internship (Student)
+  - **Experience:** Internship — enrollment required
 - **[Software Engineer, New Grad (Dec 2026)](https://jobs.ashbyhq.com/notion/e32799d2-8ef8-4803-8189-c72514afa816/application)** — Notion
   - **Location:** Remote (San Francisco, California) | **Source:** Notion (ASHBY)
-  - **Experience:** Graduate / New Grad
+  - **Experience:** Confirmed fresher/new-grad
 - **[Software Engineer Intern (Summer 2027)](https://jobs.ashbyhq.com/notion/3fba1c39-c5cb-47d7-9ad2-1cec4d7e9d0c/application)** — Notion
   - **Location:** Remote (San Francisco, California, New York, New York) | **Source:** Notion (ASHBY)
-  - **Experience:** Internship (Student)
+  - **Experience:** Internship — enrollment required
 - **[Software Engineer Intern (Winter 2027)](https://jobs.ashbyhq.com/notion/e66c6658-9e65-4c58-8db2-844628b6e8f8/application)** — Notion
   - **Location:** Remote (San Francisco, California, New York, New York) | **Source:** Notion (ASHBY)
-  - **Experience:** Internship (Student)
-- **[Software Engineer, Early Career](https://jobs.ashbyhq.com/notion/297b4ece-765f-4eea-b1b8-46057cb6501f/application)** — Notion
-  - **Location:** San Francisco, California | **Source:** Notion (ASHBY)
-  - **Experience:** Entry-Level / Junior (0–2 YOE)
-- **[Software Engineer, Early Career (AI)](https://jobs.ashbyhq.com/notion/85947779-6b87-466a-98bc-30a640448c28/application)** — Notion
-  - **Location:** Remote (San Francisco, California) | **Source:** Notion (ASHBY)
-  - **Experience:** Entry-Level / Junior (0–2 YOE)
+  - **Experience:** Internship — enrollment required
 - **[Year at Palantir - Software Engineer, Internship](https://jobs.lever.co/palantir/655f9937-a4ce-4e7d-80e2-a6659af07329/apply)** — Palantir
   - **Location:** New York, NY | **Source:** Palantir (LEVER)
-  - **Experience:** Internship (Student)
+  - **Experience:** Internship — enrollment required
 - **[Year at Palantir - Forward Deployed Software Engineer, Internship - USG](https://jobs.lever.co/palantir/5c7bb70c-83ea-43e7-8055-0c8f319f4333/apply)** — Palantir
   - **Location:** New York, NY | **Source:** Palantir (LEVER)
-  - **Experience:** Internship (Student)
+  - **Experience:** Internship — enrollment required
 - **[Year at Palantir - Forward Deployed Software Engineer, Internship - USG](https://jobs.lever.co/palantir/5c4c65c5-77da-4d36-856c-4ade87631019/apply)** — Palantir
   - **Location:** Washington, D.C. | **Source:** Palantir (LEVER)
-  - **Experience:** Internship (Student)
+  - **Experience:** Internship — enrollment required
 - **[Year at Palantir - Forward Deployed Software Engineer, Internship - Commercial](https://jobs.lever.co/palantir/e6789b17-62fb-4226-a079-f8c17ff19e2d/apply)** — Palantir
   - **Location:** New York, NY | **Source:** Palantir (LEVER)
-  - **Experience:** Internship (Student)
+  - **Experience:** Internship — enrollment required
 - **[Year at Palantir - Forward Deployed Software Engineer, Internship - Commercial](https://jobs.lever.co/palantir/75cc1c09-8ebd-44c8-b3bc-d122cd1fecb3/apply)** — Palantir
   - **Location:** Chicago, IL | **Source:** Palantir (LEVER)
-  - **Experience:** Internship (Student)
+  - **Experience:** Internship — enrollment required
 - **[Software Engineer, New Grad - Production Infrastructure](https://jobs.lever.co/palantir/e1a6c138-98bf-45e2-97f7-2c70371cc38a/apply)** — Palantir
   - **Location:** New York, NY | **Source:** Palantir (LEVER)
-  - **Experience:** Graduate / New Grad
+  - **Experience:** Confirmed fresher/new-grad
 - **[Software Engineer, New Grad - Production Infrastructure](https://jobs.lever.co/palantir/4d5a144e-87ea-45e2-a68c-3fad590629af/apply)** — Palantir
   - **Location:** Seattle, WA | **Source:** Palantir (LEVER)
-  - **Experience:** Graduate / New Grad
+  - **Experience:** Confirmed fresher/new-grad
 - **[Software Engineer, New Grad - Production Infrastructure](https://jobs.lever.co/palantir/15844944-fb69-4b57-9531-e988650b20c6/apply)** — Palantir
   - **Location:** Washington, D.C. | **Source:** Palantir (LEVER)
-  - **Experience:** Graduate / New Grad
+  - **Experience:** Confirmed fresher/new-grad
 - **[Software Engineer, New Grad - Infrastructure](https://jobs.lever.co/palantir/9265acce-12cd-4179-8c50-55d15963532b/apply)** — Palantir
   - **Location:** London, United Kingdom | **Source:** Palantir (LEVER)
-  - **Experience:** Graduate / New Grad
+  - **Experience:** Confirmed fresher/new-grad
 - **[Software Engineer, New Grad - Infrastructure](https://jobs.lever.co/palantir/7d75bed5-45d8-4876-840a-2d92ea79c98d/apply)** — Palantir
   - **Location:** Palo Alto, CA | **Source:** Palantir (LEVER)
-  - **Experience:** Graduate / New Grad
+  - **Experience:** Confirmed fresher/new-grad
 - **[Software Engineer, New Grad - Infrastructure](https://jobs.lever.co/palantir/4abf26b4-795c-420a-bf22-1ab98db268b4/apply)** — Palantir
   - **Location:** New York, NY | **Source:** Palantir (LEVER)
-  - **Experience:** Graduate / New Grad
+  - **Experience:** Confirmed fresher/new-grad
 - **[Software Engineer, New Grad - Defense](https://jobs.lever.co/palantir/f362d7aa-360d-4059-ab38-f482742693b3/apply)** — Palantir
   - **Location:** Palo Alto, CA | **Source:** Palantir (LEVER)
-  - **Experience:** Graduate / New Grad
+  - **Experience:** Confirmed fresher/new-grad
 - **[Software Engineer, New Grad - Defense](https://jobs.lever.co/palantir/18d901fc-93bb-4d18-9f04-c72031e20d79/apply)** — Palantir
   - **Location:** Washington, D.C. | **Source:** Palantir (LEVER)
-  - **Experience:** Graduate / New Grad
+  - **Experience:** Confirmed fresher/new-grad
 - **[Software Engineer, New Grad - Defense](https://jobs.lever.co/palantir/0a838e66-1ab0-4fc4-b4d3-4671c0352278/apply)** — Palantir
   - **Location:** New York, NY | **Source:** Palantir (LEVER)
-  - **Experience:** Graduate / New Grad
+  - **Experience:** Confirmed fresher/new-grad
 - **[Software Engineer, New Grad](https://jobs.lever.co/palantir/d372c805-d0cd-4a10-9522-fbecc78d6f3e/apply)** — Palantir
   - **Location:** London, United Kingdom | **Source:** Palantir (LEVER)
-  - **Experience:** Graduate / New Grad
+  - **Experience:** Confirmed fresher/new-grad
 - **[Software Engineer, New Grad](https://jobs.lever.co/palantir/c34b424e-caf2-455a-b104-ae1096ccca29/apply)** — Palantir
   - **Location:** Denver, CO | **Source:** Palantir (LEVER)
-  - **Experience:** Graduate / New Grad
+  - **Experience:** Confirmed fresher/new-grad
 - **[Software Engineer, New Grad](https://jobs.lever.co/palantir/94984771-0704-446c-88c6-91ce748f6d92/apply)** — Palantir
   - **Location:** New York, NY | **Source:** Palantir (LEVER)
-  - **Experience:** Graduate / New Grad
+  - **Experience:** Confirmed fresher/new-grad
 - **[Software Engineer, New Grad](https://jobs.lever.co/palantir/2458ba08-de79-4e8f-b553-060f9568727e/apply)** — Palantir
   - **Location:** Singapore, Singapore | **Source:** Palantir (LEVER)
-  - **Experience:** Graduate / New Grad
+  - **Experience:** Confirmed fresher/new-grad
 - **[Software Engineer, Internship - Production Infrastructure](https://jobs.lever.co/palantir/3ab9e715-1ea9-4c6c-ad50-7340eac14e86/apply)** — Palantir
   - **Location:** Washington, D.C. | **Source:** Palantir (LEVER)
-  - **Experience:** Internship (Student)
+  - **Experience:** Internship — enrollment required
 - **[Software Engineer, Internship - Production Infrastructure](https://jobs.lever.co/palantir/37964982-9b4c-471e-a1d8-fb8f45d7f116/apply)** — Palantir
   - **Location:** New York, NY | **Source:** Palantir (LEVER)
-  - **Experience:** Internship (Student)
+  - **Experience:** Internship — enrollment required
 - **[Software Engineer, Internship - Production Infrastructure](https://jobs.lever.co/palantir/373367a9-3160-49d8-b7af-2efec062fad1/apply)** — Palantir
   - **Location:** Seattle, WA | **Source:** Palantir (LEVER)
-  - **Experience:** Internship (Student)
+  - **Experience:** Internship — enrollment required
 - **[Software Engineer, Internship - Infrastructure](https://jobs.lever.co/palantir/fd3603a9-7016-45c6-9c8d-04c9279ab85e/apply)** — Palantir
   - **Location:** London, United Kingdom | **Source:** Palantir (LEVER)
-  - **Experience:** Internship (Student)
+  - **Experience:** Internship — enrollment required
 - **[Software Engineer, Internship - Infrastructure](https://jobs.lever.co/palantir/f221738b-e97c-4ce3-a12a-17ada2b855e4/apply)** — Palantir
   - **Location:** Palo Alto, CA | **Source:** Palantir (LEVER)
-  - **Experience:** Internship (Student)
+  - **Experience:** Internship — enrollment required
 - **[Software Engineer, Internship - Infrastructure](https://jobs.lever.co/palantir/b229baac-494b-4a0d-9a13-2e38806e06f3/apply)** — Palantir
   - **Location:** New York, NY | **Source:** Palantir (LEVER)
-  - **Experience:** Internship (Student)
+  - **Experience:** Internship — enrollment required
 - **[Software Engineer, Internship - Defense Tech](https://jobs.lever.co/palantir/f17e98d0-046a-4e6e-9d65-ed0b12dd0ff7/apply)** — Palantir
   - **Location:** Washington, D.C. | **Source:** Palantir (LEVER)
-  - **Experience:** Internship (Student)
+  - **Experience:** Internship — enrollment required
 - **[Software Engineer, Internship - Defense Tech](https://jobs.lever.co/palantir/a483f41b-0da9-42ea-8ed6-cbf6eb93cc6d/apply)** — Palantir
   - **Location:** Palo Alto, CA | **Source:** Palantir (LEVER)
-  - **Experience:** Internship (Student)
+  - **Experience:** Internship — enrollment required
 - **[Software Engineer, Internship - Defense Tech](https://jobs.lever.co/palantir/8bcf4f33-0a79-4248-bbfd-49ac4be9dd8e/apply)** — Palantir
   - **Location:** New York, NY | **Source:** Palantir (LEVER)
-  - **Experience:** Internship (Student)
+  - **Experience:** Internship — enrollment required
 - **[Software Engineer, Internship](https://jobs.lever.co/palantir/e27af7ab-41fc-40c9-b31d-02c6cb1c505c/apply)** — Palantir
   - **Location:** Palo Alto, CA | **Source:** Palantir (LEVER)
-  - **Experience:** Internship (Student)
+  - **Experience:** Internship — enrollment required
 - **[Software Engineer, Internship](https://jobs.lever.co/palantir/bdcfb29f-4f27-42de-933f-7f83a359b9f0/apply)** — Palantir
   - **Location:** Washington, D.C. | **Source:** Palantir (LEVER)
-  - **Experience:** Internship (Student)
+  - **Experience:** Internship — enrollment required
 - **[Software Engineer, Internship](https://jobs.lever.co/palantir/7d69cf8a-06fd-4f05-bd84-27149db29c4d/apply)** — Palantir
   - **Location:** New York, NY | **Source:** Palantir (LEVER)
-  - **Experience:** Internship (Student)
+  - **Experience:** Internship — enrollment required
 - **[Software Engineer, Internship](https://jobs.lever.co/palantir/76a60923-bb49-40f5-b061-7c7eb1299602/apply)** — Palantir
   - **Location:** London, United Kingdom | **Source:** Palantir (LEVER)
-  - **Experience:** Internship (Student)
+  - **Experience:** Internship — enrollment required
 - **[Software Engineer, Internship](https://jobs.lever.co/palantir/373eb939-6f57-4836-8479-be79a5e07249/apply)** — Palantir
   - **Location:** Denver, CO | **Source:** Palantir (LEVER)
-  - **Experience:** Internship (Student)
+  - **Experience:** Internship — enrollment required
 - **[Software Engineer, Internship](https://jobs.lever.co/palantir/3531977a-9b2f-40a0-a486-4eeb38e75fc1/apply)** — Palantir
   - **Location:** Singapore, Singapore | **Source:** Palantir (LEVER)
-  - **Experience:** Internship (Student)
+  - **Experience:** Internship — enrollment required
 - **[Product Designer, Internship - US Government](https://jobs.lever.co/palantir/fa060d94-f85d-4d02-be58-b81787fe57e5/apply)** — Palantir
   - **Location:** Washington, D.C. | **Source:** Palantir (LEVER)
-  - **Experience:** Internship (Student)
+  - **Experience:** Internship — enrollment required
 - **[Product Designer, Internship - US Government](https://jobs.lever.co/palantir/9db71277-3a9a-481b-a2a3-25c3125b0e8a/apply)** — Palantir
   - **Location:** Palo Alto, CA | **Source:** Palantir (LEVER)
-  - **Experience:** Internship (Student)
+  - **Experience:** Internship — enrollment required
 - **[Product Designer, Internship - US Government](https://jobs.lever.co/palantir/8f7bbffa-92aa-4d25-9586-943b3322a27d/apply)** — Palantir
   - **Location:** New York, NY | **Source:** Palantir (LEVER)
-  - **Experience:** Internship (Student)
+  - **Experience:** Internship — enrollment required
 - **[Product Designer, Internship](https://jobs.lever.co/palantir/44129013-01e0-4699-8fc1-7a189bb37b63/apply)** — Palantir
   - **Location:** London, United Kingdom | **Source:** Palantir (LEVER)
-  - **Experience:** Internship (Student)
+  - **Experience:** Internship — enrollment required
 - **[Product Designer, Internship](https://jobs.lever.co/palantir/1a935143-e857-480c-bc5a-ad625d754eb6/apply)** — Palantir
   - **Location:** New York, NY | **Source:** Palantir (LEVER)
-  - **Experience:** Internship (Student)
+  - **Experience:** Internship — enrollment required
 - **[Information Security Engineer, Internship](https://jobs.lever.co/palantir/ef725594-42dd-4f0d-ba8e-df8179dbc6cb/apply)** — Palantir
   - **Location:** New York, NY | **Source:** Palantir (LEVER)
-  - **Experience:** Internship (Student)
+  - **Experience:** Internship — enrollment required
 - **[Forward Deployed Software Engineer, New Grad - US Government](https://jobs.lever.co/palantir/d1ac83d0-e923-42a5-8e6d-58dd0cab25ca/apply)** — Palantir
   - **Location:** New York, NY | **Source:** Palantir (LEVER)
-  - **Experience:** Graduate / New Grad
+  - **Experience:** Confirmed fresher/new-grad
 - **[Forward Deployed Software Engineer, New Grad - US Government](https://jobs.lever.co/palantir/cbe90327-3e6e-451c-a54c-1d3cbcef5aeb/apply)** — Palantir
   - **Location:** Washington, D.C. | **Source:** Palantir (LEVER)
-  - **Experience:** Graduate / New Grad
+  - **Experience:** Confirmed fresher/new-grad
 - **[Forward Deployed Software Engineer, New Grad - UK Government](https://jobs.lever.co/palantir/b4aa51a2-bc43-4d67-bf55-12db7feefb3a/apply)** — Palantir
   - **Location:** London, United Kingdom | **Source:** Palantir (LEVER)
-  - **Experience:** Graduate / New Grad
+  - **Experience:** Confirmed fresher/new-grad
 - **[Forward Deployed Software Engineer, New Grad - Intel, US Government](https://jobs.lever.co/palantir/fbca0358-083a-4222-bdbb-3bd729b48382/apply)** — Palantir
   - **Location:** Washington, D.C. | **Source:** Palantir (LEVER)
-  - **Experience:** Graduate / New Grad
+  - **Experience:** Confirmed fresher/new-grad
 - **[Forward Deployed Software Engineer, New Grad - Commercial](https://jobs.lever.co/palantir/e500bcf3-19d8-4d3c-b340-4d76e4a55b40/apply)** — Palantir
   - **Location:** Chicago, IL | **Source:** Palantir (LEVER)
-  - **Experience:** Graduate / New Grad
+  - **Experience:** Confirmed fresher/new-grad
 - **[Forward Deployed Software Engineer, New Grad - Commercial](https://jobs.lever.co/palantir/341d5cae-a473-4813-9a6c-0f67fcc1b253/apply)** — Palantir
   - **Location:** Seoul, South Korea | **Source:** Palantir (LEVER)
-  - **Experience:** Graduate / New Grad
+  - **Experience:** Confirmed fresher/new-grad
 - **[Forward Deployed Software Engineer, New Grad - Commercial](https://jobs.lever.co/palantir/2e6b0ac8-83e9-4be5-a3aa-cf319f751728/apply)** — Palantir
   - **Location:** New York, NY | **Source:** Palantir (LEVER)
-  - **Experience:** Graduate / New Grad
+  - **Experience:** Confirmed fresher/new-grad
 - **[Forward Deployed Software Engineer, New Grad - Commercial](https://jobs.lever.co/palantir/2aa14e4f-d406-486e-9aa8-6ff3358d70a0/apply)** — Palantir
   - **Location:** London, United Kingdom | **Source:** Palantir (LEVER)
-  - **Experience:** Graduate / New Grad
+  - **Experience:** Confirmed fresher/new-grad
 - **[Forward Deployed Software Engineer, Internship - US Government](https://jobs.lever.co/palantir/e6ff8bf2-135e-474d-ad37-24f490ae1dd2/apply)** — Palantir
   - **Location:** Washington, D.C. | **Source:** Palantir (LEVER)
-  - **Experience:** Internship (Student)
+  - **Experience:** Internship — enrollment required
 - **[Forward Deployed Software Engineer, Internship - US Government](https://jobs.lever.co/palantir/e0010393-c300-446f-bf67-fa2ef067f16f/apply)** — Palantir
   - **Location:** New York, NY | **Source:** Palantir (LEVER)
-  - **Experience:** Internship (Student)
+  - **Experience:** Internship — enrollment required
 - **[Forward Deployed Software Engineer, Internship - US Government](https://jobs.lever.co/palantir/315f695d-04d1-4a9a-848e-cb2bec7a997e/apply)** — Palantir
   - **Location:** Honolulu, HI | **Source:** Palantir (LEVER)
-  - **Experience:** Internship (Student)
+  - **Experience:** Internship — enrollment required
 - **[Forward Deployed Software Engineer, Internship - UK Government](https://jobs.lever.co/palantir/26e23f5d-083b-45aa-b223-1a6e43d960bf/apply)** — Palantir
   - **Location:** London, United Kingdom | **Source:** Palantir (LEVER)
-  - **Experience:** Internship (Student)
+  - **Experience:** Internship — enrollment required
 - **[Forward Deployed Software Engineer, Internship - Intel](https://jobs.lever.co/palantir/9e40d77f-b07c-437b-98e7-def9b0184d89/apply)** — Palantir
   - **Location:** Washington, D.C. | **Source:** Palantir (LEVER)
-  - **Experience:** Internship (Student)
+  - **Experience:** Internship — enrollment required
 - **[Forward Deployed Software Engineer, Internship - France](https://jobs.lever.co/palantir/ac0dc094-2480-43c2-8495-26ade227ff4f/apply)** — Palantir
   - **Location:** New York, NY | **Source:** Palantir (LEVER)
-  - **Experience:** Internship (Student)
+  - **Experience:** Internship — enrollment required
 - **[Forward Deployed Software Engineer, Internship - Defense Tech](https://jobs.lever.co/palantir/cccfe1bd-f15b-4fe5-b044-c793e7961c1b/apply)** — Palantir
   - **Location:** Washington, D.C. | **Source:** Palantir (LEVER)
-  - **Experience:** Internship (Student)
+  - **Experience:** Internship — enrollment required
 - **[Forward Deployed Software Engineer, Internship - Commercial](https://jobs.lever.co/palantir/d5486403-c050-4920-b2e0-91b69b61ebb2/apply)** — Palantir
   - **Location:** Chicago, IL | **Source:** Palantir (LEVER)
-  - **Experience:** Internship (Student)
+  - **Experience:** Internship — enrollment required
 - **[Forward Deployed Software Engineer, Internship - Commercial](https://jobs.lever.co/palantir/599b1907-aba1-4303-837b-66e69a521636/apply)** — Palantir
   - **Location:** London, United Kingdom | **Source:** Palantir (LEVER)
-  - **Experience:** Internship (Student)
+  - **Experience:** Internship — enrollment required
 - **[Forward Deployed Software Engineer, Internship - Commercial](https://jobs.lever.co/palantir/4d29249a-d7e8-4c39-880d-3b35d7b2f6f6/apply)** — Palantir
   - **Location:** New York, NY | **Source:** Palantir (LEVER)
-  - **Experience:** Internship (Student)
+  - **Experience:** Internship — enrollment required
 - **[Forward Deployed Software Engineer, Internship - Commercial](https://jobs.lever.co/palantir/2ad0ab10-34c3-410d-883b-8052864a95cd/apply)** — Palantir
   - **Location:** Seoul, South Korea | **Source:** Palantir (LEVER)
-  - **Experience:** Internship (Student)
+  - **Experience:** Internship — enrollment required
 - **[Forward Deployed Software Engineer, Internship - AUS Government](https://jobs.lever.co/palantir/395a4483-fc3d-4b77-a500-501923fd0976/apply)** — Palantir
   - **Location:** Sydney, Australia | **Source:** Palantir (LEVER)
-  - **Experience:** Internship (Student)
+  - **Experience:** Internship — enrollment required
 - **[Forward Deployed Software Engineer, Internship](https://jobs.lever.co/palantir/1b6f1d82-d459-4dea-8bc2-8d2ffe6f881a/apply)** — Palantir
   - **Location:** Paris, France | **Source:** Palantir (LEVER)
-  - **Experience:** Internship (Student)
+  - **Experience:** Internship — enrollment required
 - **[Forward Deployed Infrastructure Engineer, New Grad - US Government](https://jobs.lever.co/palantir/91117724-9389-48dc-912f-98e48d4d45d8/apply)** — Palantir
   - **Location:** New York, NY | **Source:** Palantir (LEVER)
-  - **Experience:** Graduate / New Grad
+  - **Experience:** Confirmed fresher/new-grad
 - **[Forward Deployed Infrastructure Engineer, New Grad - US Government](https://jobs.lever.co/palantir/701a9307-0619-45d3-b077-cabe9897cd12/apply)** — Palantir
   - **Location:** Honolulu, HI | **Source:** Palantir (LEVER)
-  - **Experience:** Graduate / New Grad
+  - **Experience:** Confirmed fresher/new-grad
 - **[Forward Deployed Infrastructure Engineer, New Grad - US Government](https://jobs.lever.co/palantir/5a28f3a5-8655-47f2-ab19-a79b8a319da8/apply)** — Palantir
   - **Location:** Washington, D.C. | **Source:** Palantir (LEVER)
-  - **Experience:** Graduate / New Grad
+  - **Experience:** Confirmed fresher/new-grad
 - **[Forward Deployed Infrastructure Engineer, New Grad - US Government](https://jobs.lever.co/palantir/33243fb5-6907-40c7-930c-968b25d825d0/apply)** — Palantir
   - **Location:** Palo Alto, CA | **Source:** Palantir (LEVER)
-  - **Experience:** Graduate / New Grad
+  - **Experience:** Confirmed fresher/new-grad
 - **[Forward Deployed Infrastructure Engineer, New Grad - UK Government](https://jobs.lever.co/palantir/cadc0eb2-2703-43e4-8e4f-41edf5b071c6/apply)** — Palantir
   - **Location:** London, United Kingdom | **Source:** Palantir (LEVER)
-  - **Experience:** Graduate / New Grad
+  - **Experience:** Confirmed fresher/new-grad
 - **[Forward Deployed Infrastructure Engineer, Internship - US Government](https://jobs.lever.co/palantir/8f362a1f-1eff-4327-94c1-ff46e2101c69/apply)** — Palantir
   - **Location:** Palo Alto, CA | **Source:** Palantir (LEVER)
-  - **Experience:** Internship (Student)
+  - **Experience:** Internship — enrollment required
 - **[Forward Deployed Infrastructure Engineer, Internship - US Government](https://jobs.lever.co/palantir/3db7e40a-28e0-4ad1-96c5-93de5bc96aa9/apply)** — Palantir
   - **Location:** Washington, D.C. | **Source:** Palantir (LEVER)
-  - **Experience:** Internship (Student)
+  - **Experience:** Internship — enrollment required
 - **[Deployment Strategist, Internship - US Government](https://jobs.lever.co/palantir/a49d4181-a289-435a-b581-7f5af0497c8e/apply)** — Palantir
   - **Location:** Honolulu, HI | **Source:** Palantir (LEVER)
-  - **Experience:** Internship (Student)
+  - **Experience:** Internship — enrollment required
 - **[Deployment Strategist, Internship](https://jobs.lever.co/palantir/774cf5c9-bf6a-4d77-bf60-d50ef1beb1a0/apply)** — Palantir
   - **Location:** Paris, France | **Source:** Palantir (LEVER)
-  - **Experience:** Internship (Student)
+  - **Experience:** Internship — enrollment required
 - **[University Grad Software Engineer 2027 (USA)](https://www.pinterestcareers.com/jobs/?gh_jid=7838591#app)** — Pinterest
   - **Location:** San Francisco, CA, US; Remote, US | **Source:** Pinterest (GREENHOUSE)
-  - **Experience:** Graduate / New Grad
+  - **Experience:** Confirmed fresher/new-grad
 - **[University Grad Machine Learning Engineer 2027 (Zurich)](https://www.pinterestcareers.com/jobs/?gh_jid=8267930#app)** — Pinterest
   - **Location:** Zurich, CH | **Source:** Pinterest (GREENHOUSE)
-  - **Experience:** Graduate / New Grad
+  - **Experience:** Confirmed fresher/new-grad
 - **[Software Engineer Intern 2027 (USA)](https://www.pinterestcareers.com/jobs/?gh_jid=7838577#app)** — Pinterest
   - **Location:** San Francisco, CA, US; Remote, US | **Source:** Pinterest (GREENHOUSE)
-  - **Experience:** Internship (Student)
+  - **Experience:** Internship — enrollment required
 - **[Software Engineering Intern 2027 (Zurich)](https://www.pinterestcareers.com/jobs/?gh_jid=8214745#app)** — Pinterest
   - **Location:** Zurich, CH | **Source:** Pinterest (GREENHOUSE)
-  - **Experience:** Internship (Student)
+  - **Experience:** Internship — enrollment required
 - **[Software Engineering Intern 2027 (Toronto)](https://www.pinterestcareers.com/jobs/?gh_jid=8138039#app)** — Pinterest
   - **Location:** Toronto, ON, CA | **Source:** Pinterest (GREENHOUSE)
-  - **Experience:** Internship (Student)
+  - **Experience:** Internship — enrollment required
 - **[Software Engineering Intern 2027 (Dublin)](https://www.pinterestcareers.com/jobs/?gh_jid=8138034#app)** — Pinterest
   - **Location:** Dublin, IE | **Source:** Pinterest (GREENHOUSE)
-  - **Experience:** Internship (Student)
+  - **Experience:** Internship — enrollment required
 - **[PhD University Grad Machine Learning Engineer (USA)](https://www.pinterestcareers.com/jobs/?gh_jid=8140363#app)** — Pinterest
   - **Location:** San Francisco, CA, US; Palo Alto, CA, US; Seattle, WA, US | **Source:** Pinterest (GREENHOUSE)
-  - **Experience:** Graduate / New Grad
+  - **Experience:** Confirmed fresher/new-grad
 - **[Master's University Grad Machine Learning Engineer 2027 (USA)](https://www.pinterestcareers.com/jobs/?gh_jid=8140219#app)** — Pinterest
   - **Location:** San Francisco, CA, US; Palo Alto, CA, US; Seattle, WA, US; New York, NY, US | **Source:** Pinterest (GREENHOUSE)
-  - **Experience:** Graduate / New Grad
-- **[Software Engineer 1, Backend](https://boards.greenhouse.io/robinhood/jobs/7263578?t=gh_src=&gh_jid=7263578#app)** — Robinhood
-  - **Location:** Menlo Park, CA; New York, NY | **Source:** Robinhood (GREENHOUSE)
-  - **Experience:** Entry-Level / Junior (0–2 YOE)
+  - **Experience:** Confirmed fresher/new-grad
 - **[Software Engineer Intern (Summer 2027)](https://boards.greenhouse.io/figma/jobs/6143238004?gh_jid=6143238004#app)** — Figma
   - **Location:** San Francisco, CA • New York, NY | **Source:** Figma (GREENHOUSE)
-  - **Experience:** Internship (Student)
+  - **Experience:** Internship — enrollment required
 - **[Software Engineer Intern (London, United Kingdom) (Summer 2027)](https://boards.greenhouse.io/figma/jobs/6152695004?gh_jid=6152695004#app)** — Figma
   - **Location:** London, England | **Source:** Figma (GREENHOUSE)
-  - **Experience:** Internship (Student)
+  - **Experience:** Internship — enrollment required
 - **[PhD Intern, Software Engineer - Graphics (2027)](https://boards.greenhouse.io/figma/jobs/6219995004?gh_jid=6219995004#app)** — Figma
   - **Location:** San Francisco, CA • New York, NY | **Source:** Figma (GREENHOUSE)
-  - **Experience:** Internship (Student)
+  - **Experience:** Internship — enrollment required
 - **[Data Engineer Intern (2027)](https://boards.greenhouse.io/figma/jobs/6178851004?gh_jid=6178851004#app)** — Figma
   - **Location:** San Francisco, CA • New York, NY | **Source:** Figma (GREENHOUSE)
-  - **Experience:** Internship (Student)
+  - **Experience:** Internship — enrollment required
 - **[Firmware Engineer Co-Op](https://www.samsara.com/company/careers/roles/8226602?gh_jid=8226602#app)** — Samsara
   - **Location:** San Francisco - SF9 | **Source:** Samsara (GREENHOUSE)
-  - **Experience:** Internship (Student)
+  - **Experience:** Internship — enrollment required
 - **[Software Engineer Intern](https://www.coinbase.com/careers/positions/8168315?gh_jid=8168315#app)** — Coinbase
   - **Location:** Hybrid - San Francisco, CA | **Source:** Coinbase (GREENHOUSE)
-  - **Experience:** Internship (Student)
+  - **Experience:** Internship — enrollment required
 - **[Machine Learning Engineer Intern](https://www.coinbase.com/careers/positions/8175441?gh_jid=8175441#app)** — Coinbase
   - **Location:** Hybrid - San Francisco, CA | **Source:** Coinbase (GREENHOUSE)
-  - **Experience:** Internship (Student)
+  - **Experience:** Internship — enrollment required
 - **[Data Engineer Intern](https://www.coinbase.com/careers/positions/8175459?gh_jid=8175459#app)** — Coinbase
   - **Location:** Hybrid - San Francisco, CA | **Source:** Coinbase (GREENHOUSE)
-  - **Experience:** Internship (Student)
+  - **Experience:** Internship — enrollment required
 - **[Analytics Engineer Intern](https://www.coinbase.com/careers/positions/8175471?gh_jid=8175471#app)** — Coinbase
   - **Location:** Hybrid - New York, NY | **Source:** Coinbase (GREENHOUSE)
-  - **Experience:** Internship (Student)
+  - **Experience:** Internship — enrollment required
 - **[Software Engineering Intern, iOS](https://jobs.ashbyhq.com/ramp/b66be397-240b-41a6-9b05-493299b270a9/application)** — Ramp
   - **Location:** Remote (New York, NY (HQ)) | **Source:** Ramp (ASHBY)
-  - **Experience:** Internship (Student)
+  - **Experience:** Internship — enrollment required
 - **[Software Engineering Intern, Android](https://jobs.ashbyhq.com/ramp/fcf118cc-521a-4a62-9d13-945e5b6e3cb8/application)** — Ramp
   - **Location:** New York, NY (HQ) | **Source:** Ramp (ASHBY)
-  - **Experience:** Internship (Student)
+  - **Experience:** Internship — enrollment required
 - **[Software Engineering Intern, Backend](https://jobs.ashbyhq.com/ramp/acf6b28d-767f-483f-8ff2-114620cd7e04/application)** — Ramp
   - **Location:** New York, NY (HQ) | **Source:** Ramp (ASHBY)
-  - **Experience:** Internship (Student)
+  - **Experience:** Internship — enrollment required
 - **[Software Engineering Intern, Frontend](https://jobs.ashbyhq.com/ramp/a13ae586-f4cb-4385-8822-c42b9b54ed74/application)** — Ramp
   - **Location:** Remote (New York, NY (HQ)) | **Source:** Ramp (ASHBY)
-  - **Experience:** Internship (Student)
+  - **Experience:** Internship — enrollment required
 - **[2027 - Software Engineer Intern, Dublin - 6 Month Internship](https://www.mongodb.com/careers/job/?gh_jid=8258279#app)** — MongoDB
   - **Location:** Dublin | **Source:** MongoDB (GREENHOUSE)
-  - **Experience:** Internship (Student)
-- **[Software Engineer I - AI Observability](https://jobs.elastic.co/jobs?gh_jid=8260767&gh_jid=8260767#app)** — Elastic
-  - **Location:** Portugal | **Source:** Elastic (GREENHOUSE)
-  - **Experience:** Entry-Level / Junior (0–2 YOE)
-- **[Software Engineer I - AI Observability](https://jobs.elastic.co/jobs?gh_jid=8245844&gh_jid=8245844#app)** — Elastic
-  - **Location:** Spain | **Source:** Elastic (GREENHOUSE)
-  - **Experience:** Entry-Level / Junior (0–2 YOE)
-- **[Software Engineer I - AI Observability](https://jobs.elastic.co/jobs?gh_jid=8260766&gh_jid=8260766#app)** — Elastic
-  - **Location:** Greece | **Source:** Elastic (GREENHOUSE)
-  - **Experience:** Entry-Level / Junior (0–2 YOE)
+  - **Experience:** Internship — enrollment required
 - **[Software Engineering Intern (2027 Start) - Winter](https://databricks.com/company/careers/open-positions/job?gh_jid=8732364002#app)** — Databricks
   - **Location:** Bellevue, Washington; Mountain View, California; San Francisco, California | **Source:** Databricks (GREENHOUSE)
-  - **Experience:** Internship (Student)
+  - **Experience:** Internship — enrollment required
 - **[Software Engineering Intern (2027 Start) - London](https://databricks.com/company/careers/open-positions/job?gh_jid=8847738002#app)** — Databricks
   - **Location:** London, United Kingdom | **Source:** Databricks (GREENHOUSE)
-  - **Experience:** Internship (Student)
+  - **Experience:** Internship — enrollment required
 - **[Software Engineering Intern (2027 Start) - Berlin](https://databricks.com/company/careers/open-positions/job?gh_jid=6866531002#app)** — Databricks
   - **Location:** Berlin, Germany | **Source:** Databricks (GREENHOUSE)
-  - **Experience:** Internship (Student)
+  - **Experience:** Internship — enrollment required
 - **[Software Engineering Intern (2027 Start) - Belgrade](https://databricks.com/company/careers/open-positions/job?gh_jid=7640764002#app)** — Databricks
   - **Location:** Belgrade, Serbia | **Source:** Databricks (GREENHOUSE)
-  - **Experience:** Internship (Student)
+  - **Experience:** Internship — enrollment required
 - **[Software Engineering Intern (2027 Start) - Amsterdam](https://databricks.com/company/careers/open-positions/job?gh_jid=6866534002#app)** — Databricks
   - **Location:** Amsterdam, Netherlands | **Source:** Databricks (GREENHOUSE)
-  - **Experience:** Internship (Student)
+  - **Experience:** Internship — enrollment required
 - **[Software Engineering Intern (2027 Start) - Aarhus](https://databricks.com/company/careers/open-positions/job?gh_jid=8133710002#app)** — Databricks
   - **Location:** Aarhus, Denmark | **Source:** Databricks (GREENHOUSE)
-  - **Experience:** Internship (Student)
+  - **Experience:** Internship — enrollment required
 - **[Software Engineering Intern (2027)](https://databricks.com/company/careers/open-positions/job?gh_jid=6865687002#app)** — Databricks
   - **Location:** Bellevue, Washington; Mountain View, California; San Francisco, California; Vancouver, Canada | **Source:** Databricks (GREENHOUSE)
-  - **Experience:** Internship (Student)
+  - **Experience:** Internship — enrollment required
 - **[Software Engineer Intern (2027) - Austin, TX](https://boards.greenhouse.io/cloudflare/jobs/8199958?gh_jid=8199958#app)** — Cloudflare
   - **Location:** In-Office | **Source:** Cloudflare (GREENHOUSE)
-  - **Experience:** Internship (Student)
+  - **Experience:** Internship — enrollment required
 - **[Software Engineer Intern (2027)](https://boards.greenhouse.io/cloudflare/jobs/8245211?gh_jid=8245211#app)** — Cloudflare
   - **Location:** In-Office | **Source:** Cloudflare (GREENHOUSE)
-  - **Experience:** Internship (Student)
+  - **Experience:** Internship — enrollment required
 - **[Software Engineer Intern (2027)](https://boards.greenhouse.io/cloudflare/jobs/8245197?gh_jid=8245197#app)** — Cloudflare
   - **Location:** In-Office | **Source:** Cloudflare (GREENHOUSE)
-  - **Experience:** Internship (Student)
+  - **Experience:** Internship — enrollment required
 - **[Software Engineering Intern (Summer)](https://careers.datadoghq.com/detail/8052118/?gh_jid=8052118#app)** — Datadog
   - **Location:** Boston, Massachusetts, USA; New York, New York, USA | **Source:** Datadog (GREENHOUSE)
-  - **Experience:** Internship (Student)
+  - **Experience:** Internship — enrollment required
 - **[Software Engineering Intern](https://careers.datadoghq.com/detail/8114161/?gh_jid=8114161#app)** — Datadog
   - **Location:** Madrid, Spain | **Source:** Datadog (GREENHOUSE)
-  - **Experience:** Internship (Student)
+  - **Experience:** Internship — enrollment required
 - **[Software Engineering Intern](https://careers.datadoghq.com/detail/8114186/?gh_jid=8114186#app)** — Datadog
   - **Location:** Paris, France | **Source:** Datadog (GREENHOUSE)
-  - **Experience:** Internship (Student)
+  - **Experience:** Internship — enrollment required
 - **[IT Support Technician Intern](https://careers.datadoghq.com/detail/8129799/?gh_jid=8129799#app)** — Datadog
   - **Location:** Paris, France | **Source:** Datadog (GREENHOUSE)
-  - **Experience:** Internship (Student)
+  - **Experience:** Internship — enrollment required
 - **[Software Engineer, New Grad - Frontend](https://stripe.com/jobs/search?gh_jid=8130927#app)** — Stripe
   - **Location:** Barcelona | **Source:** Stripe (GREENHOUSE)
-  - **Experience:** Graduate / New Grad
+  - **Experience:** Confirmed fresher/new-grad
 - **[Software Engineer, New Grad](https://stripe.com/jobs/search?gh_jid=8130881#app)** — Stripe
   - **Location:** Dublin | **Source:** Stripe (GREENHOUSE)
-  - **Experience:** Graduate / New Grad
+  - **Experience:** Confirmed fresher/new-grad
 - **[Software Engineer, New Grad](https://stripe.com/jobs/search?gh_jid=8130922#app)** — Stripe
   - **Location:** Bucharest | **Source:** Stripe (GREENHOUSE)
-  - **Experience:** Graduate / New Grad
+  - **Experience:** Confirmed fresher/new-grad
 - **[Software Engineer, New Grad](https://stripe.com/jobs/search?gh_jid=8160776#app)** — Stripe
   - **Location:** Singapore | **Source:** Stripe (GREENHOUSE)
-  - **Experience:** Graduate / New Grad
+  - **Experience:** Confirmed fresher/new-grad
 - **[Software Engineer, New Grad](https://stripe.com/jobs/search?gh_jid=8128744#app)** — Stripe
   - **Location:** San Francisco, Seattle, New York | **Source:** Stripe (GREENHOUSE)
-  - **Experience:** Graduate / New Grad
+  - **Experience:** Confirmed fresher/new-grad
 - **[Software Engineer, New Grad](https://stripe.com/jobs/search?gh_jid=8157838#app)** — Stripe
   - **Location:** Toronto | **Source:** Stripe (GREENHOUSE)
-  - **Experience:** Graduate / New Grad
+  - **Experience:** Confirmed fresher/new-grad
 - **[Software Engineer, New Grad](https://stripe.com/jobs/search?gh_jid=8130930#app)** — Stripe
   - **Location:** London | **Source:** Stripe (GREENHOUSE)
-  - **Experience:** Graduate / New Grad
+  - **Experience:** Confirmed fresher/new-grad
 - **[Software Engineer, Intern (Summer or Winter)](https://stripe.com/jobs/search?gh_jid=8130805#app)** — Stripe
   - **Location:** Toronto | **Source:** Stripe (GREENHOUSE)
-  - **Experience:** Internship (Student)
+  - **Experience:** Internship — enrollment required
 - **[Software Engineer, Intern (Summer or Winter)](https://stripe.com/jobs/search?gh_jid=8097801#app)** — Stripe
   - **Location:** Dublin | **Source:** Stripe (GREENHOUSE)
-  - **Experience:** Internship (Student)
+  - **Experience:** Internship — enrollment required
 - **[Software Engineer, Intern (Summer or Winter)](https://stripe.com/jobs/search?gh_jid=8128745#app)** — Stripe
   - **Location:** San Francisco, Seattle, New York City | **Source:** Stripe (GREENHOUSE)
-  - **Experience:** Internship (Student)
+  - **Experience:** Internship — enrollment required
 - **[Software Engineer, Intern](https://stripe.com/jobs/search?gh_jid=8130807#app)** — Stripe
   - **Location:** Bucharest | **Source:** Stripe (GREENHOUSE)
-  - **Experience:** Internship (Student)
+  - **Experience:** Internship — enrollment required
 - **[Software Engineer, Intern](https://stripe.com/jobs/search?gh_jid=8031833#app)** — Stripe
   - **Location:** Bengaluru | **Source:** Stripe (GREENHOUSE)
-  - **Experience:** Internship (Student)
+  - **Experience:** Internship — enrollment required
 - **[Software Engineer, Intern](https://stripe.com/jobs/search?gh_jid=8130867#app)** — Stripe
   - **Location:** London | **Source:** Stripe (GREENHOUSE)
-  - **Experience:** Internship (Student)
+  - **Experience:** Internship — enrollment required
 - **[Software Engineer, Intern](https://stripe.com/jobs/search?gh_jid=8130883#app)** — Stripe
   - **Location:** Singapore | **Source:** Stripe (GREENHOUSE)
-  - **Experience:** Internship (Student)
-- **[Software Engineer, Early Career — Immediate Start](https://stripe.com/jobs/search?gh_jid=8212508#app)** — Stripe
-  - **Location:** San Francisco, Seattle, New York | **Source:** Stripe (GREENHOUSE)
-  - **Experience:** Entry-Level / Junior (0–2 YOE)
-- **[Software Engineer, Early Career — Immediate Start](https://stripe.com/jobs/search?gh_jid=8212517#app)** — Stripe
-  - **Location:** Toronto | **Source:** Stripe (GREENHOUSE)
-  - **Experience:** Entry-Level / Junior (0–2 YOE)
+  - **Experience:** Internship — enrollment required
 - **[Software Engineer, New Grad (2027)](https://jobs.ashbyhq.com/sentry/f345b525-b2e9-4dc1-bec1-85fb4c3b3cf2/application)** — Sentry
   - **Location:** Remote (Vienna, Austria) | **Source:** Sentry (ASHBY)
-  - **Experience:** Graduate / New Grad
+  - **Experience:** Confirmed fresher/new-grad
 - **[Software Engineer, Intern (Summer 2027)](https://jobs.ashbyhq.com/sentry/fa522ac5-fc9f-4ce1-a191-842496a235a2/application)** — Sentry
   - **Location:** Remote (Vienna, Austria) | **Source:** Sentry (ASHBY)
-  - **Experience:** Internship (Student)
+  - **Experience:** Internship — enrollment required
 - **[Software Engineering Intern – Winter 2027](https://jobs.ashbyhq.com/replit/7c3c9d29-cec2-4367-8564-eadaed165aea/application)** — Replit
   - **Location:** Remote (Foster City, CA) | **Source:** Replit (ASHBY)
-  - **Experience:** Internship (Student)
+  - **Experience:** Internship — enrollment required
 - **[Software Engineer Intern (Winter 2027)](https://jobs.ashbyhq.com/cohere/8c035d3d-081d-4c8a-914a-72f4efaad254/application)** — Cohere
   - **Location:** Remote (Canada, Dubai, London, United States, United Kingdom) | **Source:** Cohere (ASHBY)
-  - **Experience:** Internship (Student)
+  - **Experience:** Internship — enrollment required
 - **[Software Engineer, New Grad 2027](https://jobs.ashbyhq.com/cursor/d0e5b41d-84ab-4887-bd3a-55589b11dd7b/application)** — Cursor (Anysphere)
   - **Location:** San Francisco, New York, Palo Alto, CA | **Source:** Cursor (Anysphere) (ASHBY)
-  - **Experience:** Graduate / New Grad
+  - **Experience:** Confirmed fresher/new-grad
 - **[Internship - Search Machine Learning Engineer](https://jobs.ashbyhq.com/perplexity/71168628-1998-47d3-87a9-be7bc56a430d/application)** — Perplexity AI
   - **Location:** London | **Source:** Perplexity AI (ASHBY)
-  - **Experience:** Internship (Student)
+  - **Experience:** Internship — enrollment required
 - **[Internship - Search Backend Infra Engineer](https://jobs.ashbyhq.com/perplexity/be94e89b-89d5-4f2a-a58b-7929c8d97f92/application)** — Perplexity AI
   - **Location:** Remote (Belgrade) | **Source:** Perplexity AI (ASHBY)
-  - **Experience:** Internship (Student)
+  - **Experience:** Internship — enrollment required
 - **[Internship - Search Machine Learning Engineer](https://jobs.ashbyhq.com/perplexity/9246cf02-26fd-4ae8-90c5-639c6e85e9e2/application)** — Perplexity AI
   - **Location:** Belgrade | **Source:** Perplexity AI (ASHBY)
-  - **Experience:** Internship (Student)
+  - **Experience:** Internship — enrollment required
 - **[Software Engineer - Python - Cloud - graduate level](https://job-boards.greenhouse.io/canonical/jobs/3257589#app)** — Canonical
   - **Location:** Home Based - Americas | **Source:** Canonical (GREENHOUSE)
-  - **Experience:** Graduate / New Grad
-- **[Junior Ubuntu Software Engineer](https://job-boards.greenhouse.io/canonical/jobs/6707669#app)** — Canonical
-  - **Location:** Home based - Worldwide | **Source:** Canonical (GREENHOUSE)
-  - **Experience:** Entry-Level / Junior (0–2 YOE)
-- **[Junior Linux Kernel Engineer - Ubuntu](https://job-boards.greenhouse.io/canonical/jobs/5370815#app)** — Canonical
-  - **Location:** Home based - Worldwide | **Source:** Canonical (GREENHOUSE)
-  - **Experience:** Entry-Level / Junior (0–2 YOE)
+  - **Experience:** Confirmed fresher/new-grad
 - **[Graduate Software Engineer, Open Source and Linux, Canonical Ubuntu](https://job-boards.greenhouse.io/canonical/jobs/8249005#app)** — Canonical
   - **Location:** Home based - Worldwide | **Source:** Canonical (GREENHOUSE)
-  - **Experience:** Graduate / New Grad
+  - **Experience:** Confirmed fresher/new-grad
 - **[Intern - Technologist, Hardware Development Engineering (Studying Ph.D Degree)](https://jobs.smartrecruiters.com/WesternDigital/744000149229769-intern-technologist-hardware-development-engineering-studying-ph-d-degree-?oga=true)** — Western Digital
   - **Location:** BangPa-in, PHRA NAKHON SI AYUTTHAYA, TH | **Source:** Western Digital (SMARTRECRUITERS)
-  - **Experience:** Internship (Student)
+  - **Experience:** Internship — enrollment required
 - **[Summer 2027 Intern - Software Engineering](https://jobs.smartrecruiters.com/WesternDigital/744000143171017-summer-2027-intern-software-engineering?oga=true)** — Western Digital
   - **Location:** San Jose, CA, United States | **Source:** Western Digital (SMARTRECRUITERS)
-  - **Experience:** Internship (Student)
+  - **Experience:** Internship — enrollment required
 - **[Internship - Software Engineering](https://jobs.smartrecruiters.com/WesternDigital/744000142050119-internship-software-engineering?oga=true)** — Western Digital
   - **Location:** Petaling Jaya, Selangor, MY | **Source:** Western Digital (SMARTRECRUITERS)
-  - **Experience:** Internship (Student)
+  - **Experience:** Internship — enrollment required
 - **[Intern, Firmware Engineering](https://jobs.smartrecruiters.com/WesternDigital/744000141840819-intern-firmware-engineering?oga=true)** — Western Digital
   - **Location:** Petaling Jaya, Selangor, MY | **Source:** Western Digital (SMARTRECRUITERS)
-  - **Experience:** Internship (Student)
+  - **Experience:** Internship — enrollment required
 - **[Intern Firmware Engineering](https://jobs.smartrecruiters.com/WesternDigital/744000141227773-intern-firmware-engineering?oga=true)** — Western Digital
   - **Location:** Petaling Jaya, Selangor, MY | **Source:** Western Digital (SMARTRECRUITERS)
-  - **Experience:** Internship (Student)
+  - **Experience:** Internship — enrollment required
 - **[Intern - Automation Development Engineer (Studying Master's Degree)](https://jobs.smartrecruiters.com/WesternDigital/744000136959345-intern-automation-development-engineer-studying-master-s-degree-?oga=true)** — Western Digital
   - **Location:** BangPa-in, PHRA NAKHON SI AYUTTHAYA, TH | **Source:** Western Digital (SMARTRECRUITERS)
-  - **Experience:** Internship (Student)
+  - **Experience:** Internship — enrollment required
 - **[Intern - Automation Development Engineer (Studying Master's Degree)](https://jobs.smartrecruiters.com/WesternDigital/744000136954658-intern-automation-development-engineer-studying-master-s-degree-?oga=true)** — Western Digital
   - **Location:** BangPa-in, PHRA NAKHON SI AYUTTHAYA, TH | **Source:** Western Digital (SMARTRECRUITERS)
-  - **Experience:** Internship (Student)
-- **[Junior Cloud Native DevOps Engineer](https://jobs.smartrecruiters.com/Endava/744000156223099-junior-cloud-native-devops-engineer?oga=true)** — Endava
-  - **Location:** Ho Chi Minh City, VN | **Source:** Endava (SMARTRECRUITERS)
-  - **Experience:** Entry-Level / Junior (0–2 YOE)
-- **[Junior Software Engineer (C/C++, Linux)](https://jobs.smartrecruiters.com/Endava/744000153660909-junior-software-engineer-c-c-linux-?oga=true)** — Endava
-  - **Location:** Ho Chi Minh City, VN | **Source:** Endava (SMARTRECRUITERS)
-  - **Experience:** Entry-Level / Junior (0–2 YOE)
-- **[Junior C/C++ Software Engineer](https://jobs.smartrecruiters.com/Endava/744000152826209-junior-c-c-software-engineer?oga=true)** — Endava
-  - **Location:** Ho Chi Minh City, VN | **Source:** Endava (SMARTRECRUITERS)
-  - **Experience:** Entry-Level / Junior (0–2 YOE)
-- **[Junior DevOps Engineer](https://jobs.smartrecruiters.com/Endava/744000145322494-junior-devops-engineer?oga=true)** — Endava
-  - **Location:** Ho Chi Minh City, VN | **Source:** Endava (SMARTRECRUITERS)
-  - **Experience:** Entry-Level / Junior (0–2 YOE)
+  - **Experience:** Internship — enrollment required
 - **[Software Engineering Co-Op - Spring 2027](https://jobs.smartrecruiters.com/BoschGroup/744000156311682-software-engineering-co-op-spring-2027?oga=true)** — Bosch
   - **Location:** Fountain Inn, SC, United States | **Source:** Bosch (SMARTRECRUITERS)
-  - **Experience:** Internship (Student)
+  - **Experience:** Internship — enrollment required
 - **[Extracurricular Internship: Gateway Firmware Engineer (f/m/div.)](https://jobs.smartrecruiters.com/BoschGroup/744000155702622-extracurricular-internship-gateway-firmware-engineer-f-m-div-?oga=true)** — Bosch
   - **Location:** Aveiro, PT | **Source:** Bosch (SMARTRECRUITERS)
-  - **Experience:** Internship (Student)
+  - **Experience:** Internship — enrollment required
 - **[IoT Engineer Intern (Jakarta)](https://jobs.smartrecruiters.com/BoschGroup/744000155438299-iot-engineer-intern-jakarta-?oga=true)** — Bosch
   - **Location:** South Jakarta, DKI Jakarta, ID | **Source:** Bosch (SMARTRECRUITERS)
-  - **Experience:** Internship (Student)
+  - **Experience:** Internship — enrollment required
 - **[IoT Engineer Intern (Batam)](https://jobs.smartrecruiters.com/BoschGroup/744000155438229-iot-engineer-intern-batam-?oga=true)** — Bosch
   - **Location:** Batam, ID | **Source:** Bosch (SMARTRECRUITERS)
-  - **Experience:** Internship (Student)
+  - **Experience:** Internship — enrollment required
 - **[IT Operations and Support Intern](https://jobs.smartrecruiters.com/BoschGroup/744000155427793-it-operations-and-support-intern?oga=true)** — Bosch
   - **Location:** Beograd, RS | **Source:** Bosch (SMARTRECRUITERS)
-  - **Experience:** Internship (Enrolled Students)
+  - **Experience:** Internship — enrollment required
 - **[[SX/BSV-VN] Embedded Test Engineer Intern](https://jobs.smartrecruiters.com/BoschGroup/744000155409889--sx-bsv-vn-embedded-test-engineer-intern?oga=true)** — Bosch
   - **Location:** Ha Noi, VN | **Source:** Bosch (SMARTRECRUITERS)
-  - **Experience:** Internship (Student)
+  - **Experience:** Internship — enrollment required
 - **[[EAA] Embedded Test Engineer Intern (C/C++)](https://jobs.smartrecruiters.com/BoschGroup/744000155154629--eaa-embedded-test-engineer-intern-c-c-?oga=true)** — Bosch
   - **Location:** Ho Chi Minh, VN | **Source:** Bosch (SMARTRECRUITERS)
-  - **Experience:** Internship (Student)
+  - **Experience:** Internship — enrollment required
 - **[[BD] DevOps Intern](https://jobs.smartrecruiters.com/BoschGroup/744000154925330--bd-devops-intern?oga=true)** — Bosch
   - **Location:** Ho Chi Minh, VN | **Source:** Bosch (SMARTRECRUITERS)
-  - **Experience:** Internship (Student)
+  - **Experience:** Internship — enrollment required
 
 ## India-Eligible Roles (Remote & On-Site) (479)
 - **[Manager Site Reliability Engineer](https://jobs.lever.co/zeta/cac1b9e2-b9fd-4450-8d20-16d3c4f37a10/apply)** — Zeta (Hyderabad)

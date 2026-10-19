@@ -14,6 +14,155 @@ export interface CandidateEligibilityEvaluation {
   maxExperienceYears?: number
 }
 
+export type StrictEligibilityLabel =
+  | 'Confirmed fresher/new-grad'
+  | 'Early-career — experience required'
+  | 'Internship — enrollment required'
+  | 'Experience not specified'
+  | 'Closed/unavailable'
+  | 'Manual review'
+
+/**
+ * Checks whether an opportunity is genuinely open to candidates residing in India.
+ * Does not rely on loose substring matching alone; enforces strict country and timezone restrictions.
+ */
+export function isIndiaEligible(job: {
+  location?: string
+  remoteEligibility?: string
+  allowedCountries?: string[]
+  allowedTimezones?: string[]
+}): boolean {
+  const allowed = (job.allowedCountries || []).map(c => c.trim().toLowerCase())
+  const loc = (job.location || '').toLowerCase()
+  const remote = job.remoteEligibility || ''
+
+  // 1. Explicit country restrictions:
+  // If remoteEligibility is restricted_regions, India must be in allowedCountries
+  if (remote === 'restricted_regions') {
+    return allowed.some(c => c === 'india' || c.includes('india'))
+  }
+
+  if (allowed.length > 0) {
+    if (allowed.some(c => c === 'india' || c.includes('india'))) {
+      return true
+    }
+    // If countries are restricted to specific foreign locations (e.g. ['US', 'Canada'], ['United States'])
+    const hasOnlyForeignRestricted = allowed.every(
+      c => !['india', 'worldwide', 'all countries', 'open worldwide', 'global'].includes(c)
+    )
+    if (hasOnlyForeignRestricted) {
+      return false
+    }
+  }
+
+  // 2. Explicit India remote
+  if (remote === 'india_only') {
+    return true
+  }
+
+  // 3. Open worldwide remote
+  if (remote === 'open_worldwide') {
+    // Check if location or title restricts to specific countries outside India
+    if (
+      /\b(?:us\s*only|usa\s*only|americas?\s*only|emea\s*only|europe\s*only|uk\s*only|north\s*america\s*only|canada\s*only)\b/i.test(
+        loc
+      )
+    ) {
+      return false
+    }
+    // Check timezones if defined
+    if (job.allowedTimezones && job.allowedTimezones.length > 0) {
+      const hasApacOrIndia = job.allowedTimezones.some(tz =>
+        /\b(?:apac|asia|ist|indian\s*ocean|utc\+5|gmt\+5)\b/i.test(tz)
+      )
+      const tzAllAmerOrEmea = job.allowedTimezones.every(
+        tz =>
+          /\b(?:est|pst|cst|mst|amer|north\s*america|europe|uk)\b/i.test(tz) &&
+          !/\b(?:apac|asia|worldwide|global)\b/i.test(tz)
+      )
+      if (tzAllAmerOrEmea && !hasApacOrIndia) {
+        return false
+      }
+    }
+    return true
+  }
+
+  // 4. On-site or hybrid in India
+  const indianCitiesAndRegions =
+    /\b(?:india|bangalore|bengaluru|hyderabad|pune|gurgaon|gurugram|noida|chennai|mumbai|delhi|new\s*delhi|mohali|chandigarh|ahmedabad|kochi|kolkata)\b/i
+  if (indianCitiesAndRegions.test(loc)) {
+    return true
+  }
+
+  return false
+}
+
+/**
+ * Returns the exact, user-mandated strict eligibility label for any job listing.
+ */
+export function getStrictEligibilityLabel(job: Partial<JobListing>): StrictEligibilityLabel {
+  // 1. Closed or unreachable
+  if (
+    job.verificationStatus === 'Closed' ||
+    job.destinationType === 'unreachable' ||
+    job.applyDestinationType === 'unreachable'
+  ) {
+    return 'Closed/unavailable'
+  }
+
+  // 2. Internship (requires enrollment)
+  if (
+    job.employmentType === 'internship' ||
+    job.fresherCategory === 'eligible_internship' ||
+    /\b(?:intern|internship|co-op)\b/i.test(job.title || '')
+  ) {
+    return 'Internship — enrollment required'
+  }
+
+  // 3. Ambiguous requirements or manual review
+  if (job.eligibility?.isAmbiguous || job.experienceLabel === 'Manual review') {
+    return 'Manual review'
+  }
+
+  // 4. Experience not specified
+  if (
+    job.isExperienceUnspecified ||
+    job.fresherCategory === 'experience_not_specified' ||
+    job.experienceLevel === 'experience_not_specified'
+  ) {
+    return 'Experience not specified'
+  }
+
+  // 5. Confirmed fresher / new grad (0 YOE, GET, 2026 Batch)
+  if (
+    job.fresherCategory === 'confirmed_fresher_new_grad' ||
+    job.experienceLabel === 'Confirmed fresher/new-grad'
+  ) {
+    if (
+      job.eligibility?.maxExperienceYearsRequired !== undefined &&
+      job.eligibility.maxExperienceYearsRequired > 0 &&
+      !job.eligibility.acceptsFreshers
+    ) {
+      return 'Early-career — experience required'
+    }
+    return 'Confirmed fresher/new-grad'
+  }
+
+  // 6. Early-career — experience required (1+ YOE, 1-2 YOE, 1-3 YOE, junior with required experience, etc.)
+  if (
+    job.fresherCategory === 'confirmed_0_to_2_yoe' ||
+    job.experienceLabel === 'Early-career — experience required' ||
+    job.experienceLevel === '0_to_1_yoe' ||
+    job.experienceLevel === '1_to_2_yoe' ||
+    job.fresherCategory === 'not_fresher_eligible' ||
+    job.experienceLevel === 'experienced_3_plus_yoe'
+  ) {
+    return 'Early-career — experience required'
+  }
+
+  return 'Manual review'
+}
+
 /**
  * Production-grade Candidate Eligibility Classifier.
  * 
@@ -44,7 +193,7 @@ export function evaluateCandidateEligibility(
   // Match patterns like:
   // "3+ years of professional backend software development experience", "5+ years designing distributed systems", "minimum 3 years", "0-2 years", etc.
   const numericYoeMatch = plainTextContent.match(
-    /(?:(?:minimum|at\s*least|requires?)\s+)?(\d+)(?:\s*(?:to|-)\s*(\d+))?\s*\+?\s*years?(?:\s+of)?(?:\s+[^.,\n]{0,80}?(?:experience|designing|building|working|development|engineering|industry))?/i
+    /(?:(?:minimum|at\s*least|requires?)\s+)?(\d+)(?:\s*(?:to|[-–—])\s*(\d+))?\s*\+?\s*years?(?:\s+of)?(?:\s+[^.,\n]{0,80}?(?:experience|designing|building|working|development|engineering|industry))?/i
   )
 
   let statedMinYears: number | undefined
@@ -58,6 +207,13 @@ export function evaluateCandidateEligibility(
     yoeQuote = plainTextContent.slice(Math.max(0, quoteIndex - 25), quoteIndex + 95).replace(/\s+/g, ' ').trim()
   }
 
+  // 1b. Check for negative new grad phrasing ("new grad — do not apply", "not open to new grads", etc.)
+  const hasNegativeNewGradContext =
+    /\b(?:do\s*not\s*apply|please\s*do\s*not\s*apply|not\s*open\s*to\s*(?:new\s*grads?|interns?)|not\s*accepting\s*(?:new\s*grads?|interns?)|new\s*grads?\s*[-–—:]?\s*(?:do\s*not|please\s*do\s*not)\s*apply)\b/i.test(
+      content
+    ) ||
+    /\bnew\s*grads?\s*[-–—:]?\s*(?:do\s*not|please\s*do\s*not)\s*apply\b/i.test(tLower)
+
   // 2. CONTRADICTION CHECK: Title mentions "New Grad" or "Junior", but description requires >= 3 YOE
   // (Internships are student programs and never require 3+ YOE)
   const isInternship = /\b(?:intern|internship|co-op|industrial\s+trainee)\b/i.test(tLower) || /\binternship program\b/i.test(content)
@@ -65,7 +221,7 @@ export function evaluateCandidateEligibility(
     const hasMisleadingEntryTitle = /\b(?:new\s*grad|graduate|junior|entry[\s-]level|associate|sde[- ]?[i1]|software\s+engineer\s+[i1])\b/i.test(tLower)
     return {
       level: 'experienced_3_plus_yoe',
-      label: `${statedMinYears}+ YOE (Senior / Mid)`,
+      label: 'Early-career — experience required',
       fresherCategory: 'not_fresher_eligible',
       isUnspecified: false,
       isAmbiguous: hasMisleadingEntryTitle,
@@ -79,6 +235,23 @@ export function evaluateCandidateEligibility(
     }
   }
 
+  // 2b. NEGATIVE PHRASING CHECK: Explicit "new grad — do not apply"
+  if (hasNegativeNewGradContext && !isInternship) {
+    const isJuniorOrEarly = statedMinYears !== undefined && statedMinYears <= 3
+    return {
+      level: statedMinYears !== undefined && statedMinYears >= 3 ? 'experienced_3_plus_yoe' : '0_to_1_yoe',
+      label: isJuniorOrEarly ? 'Early-career — experience required' : 'Manual review',
+      fresherCategory: 'not_fresher_eligible',
+      isUnspecified: statedMinYears === undefined,
+      isAmbiguous: false,
+      summary: 'Posting explicitly states "new grad — do not apply". Freshers and new graduates are ineligible.',
+      sourceQuote: 'Posting explicitly specifies new graduates should not apply.',
+      accepts2026: false,
+      acceptsFreshers: false,
+      maxExperienceYears: statedMinYears,
+    }
+  }
+
   // 3. SENIORITY IN TITLE CHECK (Senior, Staff, Principal, Lead, Architect, Director, Manager)
   const isSeniorTitle =
     /\b(?:senior|sr\.?|staff|principal|lead|director|head of|vp|architect|manager)\b/i.test(tLower) &&
@@ -86,7 +259,7 @@ export function evaluateCandidateEligibility(
   if (isSeniorTitle) {
     return {
       level: 'experienced_3_plus_yoe',
-      label: 'Senior / Experienced',
+      label: 'Early-career — experience required',
       fresherCategory: 'not_fresher_eligible',
       isUnspecified: false,
       isAmbiguous: false,
@@ -107,7 +280,7 @@ export function evaluateCandidateEligibility(
   if (isMidOrSeniorLevel && !isInternship) {
     return {
       level: 'experienced_3_plus_yoe',
-      label: 'Mid / Senior Level (L2+ / SDE II+)',
+      label: 'Early-career — experience required',
       fresherCategory: 'not_fresher_eligible',
       isUnspecified: false,
       isAmbiguous: false,
@@ -129,7 +302,7 @@ export function evaluateCandidateEligibility(
     const quote = plainTextContent.slice(Math.max(0, qIndex - 25), qIndex + 120).replace(/\s+/g, ' ').trim()
     return {
       level: '2026_graduate',
-      label: '2026 Batch Eligible',
+      label: 'Confirmed fresher/new-grad',
       fresherCategory: 'confirmed_fresher_new_grad',
       isUnspecified: false,
       isAmbiguous: false,
@@ -150,10 +323,10 @@ export function evaluateCandidateEligibility(
     const quote = plainTextContent.slice(Math.max(0, qIndex - 25), qIndex + 120).replace(/\s+/g, ' ').trim()
     return {
       level: 'experience_not_specified',
-      label: '2027 Batch Only (Not 2026)',
+      label: 'Manual review',
       fresherCategory: 'not_fresher_eligible',
       isUnspecified: false,
-      isAmbiguous: false,
+      isAmbiguous: true,
       summary: 'Targets 2027 batch students exclusively. 2026 graduating batch candidates are ineligible.',
       sourceQuote: quote,
       accepts2026: false,
@@ -171,10 +344,10 @@ export function evaluateCandidateEligibility(
     if (isNonSweInternship) {
       return {
         level: 'experience_not_specified',
-        label: 'Non-SWE Internship (Excluded)',
+        label: 'Manual review',
         fresherCategory: 'not_fresher_eligible',
         isUnspecified: false,
-        isAmbiguous: false,
+        isAmbiguous: true,
         summary: 'Non-software engineering internship (Procurement, Operations, Mechanical, or Non-Technical discipline). Excluded from software engineering catalog.',
         sourceQuote: `Title designates non-software discipline: "${t}".`,
         accepts2026: false,
@@ -182,34 +355,31 @@ export function evaluateCandidateEligibility(
       }
     }
 
-    const requiresEnrollment =
-      /\b(?:enrolled|returning to school|active(?:ly)? enrolled|currently enrolled|student enrollment)\b/i.test(content)
     return {
       level: '2026_graduate',
-      label: requiresEnrollment ? 'Internship (Enrolled Students)' : 'Internship (Student)',
+      label: 'Internship — enrollment required',
       fresherCategory: 'eligible_internship',
       isUnspecified: false,
       isAmbiguous: false,
-      summary: requiresEnrollment
-        ? 'Internship requiring active university student enrollment.'
-        : 'Student internship / co-op opportunity for enrolled university students.',
-      sourceQuote: 'Student internship program for enrolled university students.',
+      summary: 'Software engineering internship program. Requires active university student enrollment.',
+      sourceQuote: 'Student internship program requiring active student enrollment.',
       accepts2026: true,
       acceptsFreshers: true,
       maxExperienceYears: 0,
     }
   }
 
-  // 6. NUMERIC ENTRY-LEVEL RANGES (0 YOE, 0-1 YOE, 0-2 YOE, 1-2 YOE)
+  // 6. NUMERIC ENTRY-LEVEL RANGES (0 YOE, 0-1 YOE, 0-2 YOE, 1-2 YOE, 1-3 YOE)
   if (statedMinYears !== undefined) {
+    // Zero experience explicitly accepted (0 YOE / 0-1 YOE) -> Confirmed fresher
     if (statedMinYears === 0 && statedMaxYears !== undefined && statedMaxYears <= 1) {
       return {
         level: 'fresher_0_yoe',
-        label: 'Fresher (0 YOE)',
+        label: 'Confirmed fresher/new-grad',
         fresherCategory: 'confirmed_fresher_new_grad',
         isUnspecified: false,
         isAmbiguous: false,
-        summary: `Accepts entry-level candidates (${statedMinYears}–${statedMaxYears} YOE).`,
+        summary: `Explicitly accepts zero-experience fresher candidates (${statedMinYears}–${statedMaxYears} YOE).`,
         sourceQuote: yoeQuote,
         accepts2026: true,
         acceptsFreshers: true,
@@ -217,14 +387,15 @@ export function evaluateCandidateEligibility(
       }
     }
 
-    if (statedMinYears <= 1 && statedMaxYears !== undefined && statedMaxYears <= 2) {
+    // 0-2 YOE range -> Early-career
+    if (statedMinYears === 0 && statedMaxYears !== undefined && statedMaxYears === 2) {
       return {
         level: '0_to_1_yoe',
-        label: statedMaxYears === 2 ? '0–2 YOE (Fresher Friendly)' : '0–1 YOE',
+        label: 'Early-career — experience required',
         fresherCategory: 'confirmed_0_to_2_yoe',
         isUnspecified: false,
         isAmbiguous: false,
-        summary: `Requires entry-level engineering experience (${statedMinYears}–${statedMaxYears} YOE).`,
+        summary: `Accepts entry-level engineers (${statedMinYears}–${statedMaxYears} YOE).`,
         sourceQuote: yoeQuote,
         accepts2026: true,
         acceptsFreshers: true,
@@ -232,17 +403,18 @@ export function evaluateCandidateEligibility(
       }
     }
 
-    if (statedMinYears <= 2 && statedMaxYears !== undefined && statedMaxYears <= 2) {
+    // Explicit 1+ years required (e.g. 1-2 YOE, 1-3 YOE) -> Prior experience required!
+    if (statedMinYears >= 1 && statedMaxYears !== undefined && statedMaxYears <= 3) {
       return {
-        level: '1_to_2_yoe',
-        label: '1–2 YOE',
+        level: statedMinYears === 1 ? '1_to_2_yoe' : '0_to_1_yoe',
+        label: 'Early-career — experience required',
         fresherCategory: 'confirmed_0_to_2_yoe',
         isUnspecified: false,
         isAmbiguous: false,
-        summary: 'Requires 1–2 years practical software development experience.',
+        summary: `Explicitly requires ${statedMinYears}–${statedMaxYears} years prior software engineering experience. Prior experience is required.`,
         sourceQuote: yoeQuote,
-        accepts2026: true,
-        acceptsFreshers: true,
+        accepts2026: false,
+        acceptsFreshers: false,
         maxExperienceYears: statedMaxYears,
       }
     }
@@ -253,10 +425,6 @@ export function evaluateCandidateEligibility(
     /\b(?:new\s*grad(?:uate)?|university\s*grad(?:uate)?|campus\s*grad(?:uate)?|college\s*grad(?:uate)?|campus\s*hire|graduate\s*software\s*engineer|graduate\s*(?:engineer\s*)?trainee|graduate\s*systems\s*engineer|graduate\s*developer|graduate\s*technical|university\s*graduate\s*software\s*engineer|graduate[\s-]level|graduate\s+program(?:me)?)\b/i.test(
       tLower
     )
-  const hasNegativeNewGradContext =
-    /\b(?:do\s*not\s*apply|please\s*do\s*not\s*apply|not\s*open\s*to\s*(?:new\s*grads?|interns?)|not\s*accepting\s*(?:new\s*grads?|interns?))\b/i.test(
-      content
-    )
   const isNewGradContent =
     !hasNegativeNewGradContext &&
     /\b(?:new\s*grad(?:uate)?|university\s*grad(?:uate)?|campus\s*grad(?:uate)?|college\s*grad(?:uate)?|graduate\s*software\s*engineer|recent\s*university\s*graduate|graduate\s*engineer\s*trainee|graduate\s+program(?:me)?)\b/i.test(
@@ -265,11 +433,11 @@ export function evaluateCandidateEligibility(
   if (isNewGradTitle || isNewGradContent) {
     return {
       level: '2026_graduate',
-      label: 'Graduate / New Grad',
+      label: 'Confirmed fresher/new-grad',
       fresherCategory: 'confirmed_fresher_new_grad',
       isUnspecified: false,
       isAmbiguous: false,
-      summary: 'Targets university graduates and entry-level degree holders.',
+      summary: 'Targets university graduates and entry-level degree holders with zero prior experience required.',
       sourceQuote: `Explicit graduate role: "${t}".`,
       accepts2026: true,
       acceptsFreshers: true,
@@ -277,23 +445,19 @@ export function evaluateCandidateEligibility(
     }
   }
 
-  // 8. JUNIOR / ENTRY-LEVEL / ASSOCIATE / SDE I / EARLY CAREER ROLES
+  // 8. JUNIOR / ENTRY-LEVEL / ASSOCIATE / SDE I
   const isJuniorRole =
     /\b(?:junior|entry[\s-]level|associate\s+(?:software|developer|engineer|systems|qa|devops|data|platform|cloud|sre|technical\s+services|support|solution|solutions)|software\s+engineer\s+[i1]\b|sde[- ]?[i1]\b|swe[- ]?[i1]\b|sdet[- ]?[i1]\b|software\s+development\s+engineer\s+[i1]\b|early\s+career\s+software\s+engineer|software\s+engineer[,\s]+early\s+career)\b/i.test(
       tLower
-    ) ||
-    /\b0[-–—]2\s*years?(?:\s*of)?\s*(?:experience)?\b/i.test(tLower) ||
-    /\b(?:entry[\s-]level\s+(?:software|developer|engineer)|junior\s+(?:software|developer|engineer)|early\s+career\s+(?:software|developer|engineer))\b/i.test(
-      content
     )
   if (isJuniorRole) {
     return {
       level: '0_to_1_yoe',
-      label: 'Entry-Level / Junior (0–2 YOE)',
+      label: 'Early-career — experience required',
       fresherCategory: 'confirmed_0_to_2_yoe',
       isUnspecified: false,
       isAmbiguous: false,
-      summary: 'Targets entry-level, junior, SDE I, and associate engineers (0–2 YOE).',
+      summary: 'Targets entry-level, junior, SDE I, and associate engineers (0–2 YOE). Prior experience or early career required.',
       sourceQuote: `Explicit entry-level title: "${t}".`,
       accepts2026: true,
       acceptsFreshers: true,
@@ -306,7 +470,7 @@ export function evaluateCandidateEligibility(
   if (statedMinYears !== undefined && statedMaxYears !== undefined && statedMaxYears - statedMinYears >= 3) {
     return {
       level: 'experience_not_specified',
-      label: 'Needs Review (Ambiguous)',
+      label: 'Manual review',
       fresherCategory: 'experience_not_specified',
       isUnspecified: true,
       isAmbiguous: true,
@@ -342,3 +506,4 @@ export function classifyJobFresherCategory(job: Partial<JobListing>): FresherCat
   const res = evaluateCandidateEligibility(job.title || '', job.description || '')
   return res.fresherCategory
 }
+

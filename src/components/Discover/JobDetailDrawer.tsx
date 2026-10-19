@@ -20,6 +20,7 @@ import {
 } from 'lucide-react'
 import type { JobListing } from '../../types/job'
 import { getLinkActionDescriptor } from '../../services/verification/urlVerifier'
+import { getStrictEligibilityLabel, isIndiaEligible } from '../../services/verification/eligibilityClassifier'
 
 interface JobDetailDrawerProps {
   job: JobListing | null
@@ -54,6 +55,9 @@ export const JobDetailDrawer: React.FC<JobDetailDrawerProps> = ({
     job.employerApplyUrl !== job.originalSourceUrl &&
     job.applyDestinationType !== 'unreachable'
 
+  const strictLabel = getStrictEligibilityLabel(job)
+  const indiaEligible = isIndiaEligible(job)
+
   return (
     <div className="drawer-backdrop" onClick={onClose}>
       <aside
@@ -85,12 +89,31 @@ export const JobDetailDrawer: React.FC<JobDetailDrawerProps> = ({
             <h2 style={{ fontSize: '18px', fontWeight: 700, color: 'var(--text-primary)', marginTop: '4px' }}>
               {job.title}
             </h2>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginTop: '8px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginTop: '8px', flexWrap: 'wrap' }}>
               <span className="job-pill font-mono" style={{ fontSize: '11px' }}>
                 ID: {job.sourceJobId}
               </span>
               <span className="job-pill" style={{ fontSize: '11px' }}>
                 {job.location}
+              </span>
+              <span
+                className="job-pill"
+                style={{
+                  fontSize: '11px',
+                  fontWeight: 600,
+                  color:
+                    strictLabel === 'Confirmed fresher/new-grad'
+                      ? 'var(--accent-cyan)'
+                      : strictLabel === 'Early-career — experience required'
+                      ? 'var(--accent-emerald)'
+                      : strictLabel === 'Internship — enrollment required'
+                      ? '#c084fc'
+                      : strictLabel === 'Closed/unavailable'
+                      ? 'var(--accent-rose)'
+                      : 'var(--accent-amber)',
+                }}
+              >
+                {strictLabel}
               </span>
             </div>
           </div>
@@ -100,6 +123,28 @@ export const JobDetailDrawer: React.FC<JobDetailDrawerProps> = ({
         </div>
 
         <div className="drawer-content">
+          {/* Internship Enrollment Notice (Visible Before Applying) */}
+          {(strictLabel === 'Internship — enrollment required' || job.employmentType === 'internship') && (
+            <div
+              style={{
+                padding: '10px 14px',
+                borderRadius: 'var(--radius-md)',
+                background: 'rgba(192, 132, 252, 0.12)',
+                border: '1px solid rgba(192, 132, 252, 0.35)',
+                color: '#c084fc',
+                fontSize: '12.5px',
+                display: 'flex',
+                alignItems: 'center',
+                gap: '8px',
+              }}
+            >
+              <Info size={16} style={{ flexShrink: 0 }} />
+              <span>
+                <strong>Internship — enrollment required:</strong> Active university student enrollment is required. Candidates must currently be pursuing a degree and returning to school following completion.
+              </span>
+            </div>
+          )}
+
           {/* Sample Data Notice if applicable */}
           {job.isSampleData && (
             <div
@@ -300,6 +345,7 @@ export const JobDetailDrawer: React.FC<JobDetailDrawerProps> = ({
               <div>Work Arrangement: <strong style={{ color: 'var(--text-primary)' }}>{job.workArrangement.toUpperCase()}</strong></div>
               <div>Remote Eligibility: <strong style={{ color: 'var(--text-primary)' }}>{job.remoteEligibility}</strong></div>
               <div>Eligible Countries: <strong style={{ color: 'var(--text-primary)' }}>{job.allowedCountries.join(', ')}</strong></div>
+              <div>India Eligibility: <strong style={{ color: indiaEligible ? 'var(--accent-emerald)' : 'var(--accent-rose)' }}>{indiaEligible ? '✓ Confirmed Open to India Applicants' : '✗ Restricted (Not Open to India)'}</strong></div>
             </div>
           </div>
 

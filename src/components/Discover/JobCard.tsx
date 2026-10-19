@@ -18,6 +18,7 @@ import {
 } from 'lucide-react'
 import type { JobListing, VerificationStatus, RemoteEligibility } from '../../types/job'
 import { getLinkActionDescriptor } from '../../services/verification/urlVerifier'
+import { getStrictEligibilityLabel, isIndiaEligible } from '../../services/verification/eligibilityClassifier'
 
 interface JobCardProps {
   job: JobListing
@@ -217,16 +218,50 @@ export const JobCard: React.FC<JobCardProps> = ({
 
       {/* Pill Row: Experience, Location, Type, Destination */}
       <div className="job-pill-row">
-        {job.isExperienceUnspecified ? (
-          <span className="pill-unspecified-warning" title="Experience requirement is missing or unclear in original posting. Never assume qualification.">
-            Experience not specified
-          </span>
-        ) : (
-          <span className="job-pill" style={{ color: 'var(--text-primary)', fontWeight: 500 }}>
-            <GraduationCap size={12} color="var(--accent-cyan)" />
-            <span>{job.experienceLabel}</span>
-          </span>
-        )}
+        {(() => {
+          const strictLabel = getStrictEligibilityLabel(job)
+          if (strictLabel === 'Closed/unavailable') {
+            return (
+              <span className="job-pill" style={{ color: 'var(--accent-rose)', borderColor: 'rgba(244, 63, 94, 0.4)', background: 'rgba(244, 63, 94, 0.08)', fontWeight: 600 }}>
+                Closed/unavailable
+              </span>
+            )
+          }
+          if (strictLabel === 'Internship — enrollment required') {
+            return (
+              <span className="job-pill" style={{ color: '#c084fc', borderColor: 'rgba(192, 132, 252, 0.4)', background: 'rgba(192, 132, 252, 0.08)', fontWeight: 600 }}>
+                🎓 Internship — enrollment required
+              </span>
+            )
+          }
+          if (strictLabel === 'Confirmed fresher/new-grad') {
+            return (
+              <span className="job-pill" style={{ color: 'var(--accent-cyan)', borderColor: 'rgba(56, 189, 248, 0.4)', background: 'rgba(56, 189, 248, 0.08)', fontWeight: 600 }}>
+                <GraduationCap size={12} color="var(--accent-cyan)" />
+                <span>Confirmed fresher/new-grad</span>
+              </span>
+            )
+          }
+          if (strictLabel === 'Early-career — experience required') {
+            return (
+              <span className="job-pill" style={{ color: 'var(--accent-emerald)', borderColor: 'rgba(16, 185, 129, 0.4)', background: 'rgba(16, 185, 129, 0.08)', fontWeight: 500 }}>
+                <span>Early-career — experience required</span>
+              </span>
+            )
+          }
+          if (strictLabel === 'Manual review') {
+            return (
+              <span className="job-pill" style={{ color: 'var(--accent-amber)', borderColor: 'rgba(245, 158, 11, 0.4)', background: 'rgba(245, 158, 11, 0.08)', fontWeight: 500 }}>
+                Manual review
+              </span>
+            )
+          }
+          return (
+            <span className="pill-unspecified-warning" title="Experience requirement is missing or unclear in original posting. Never assume qualification.">
+              Experience not specified
+            </span>
+          )
+        })()}
 
         {renderRemoteBadge(job.remoteEligibility)}
         {renderDestinationBadge()}
@@ -235,19 +270,13 @@ export const JobCard: React.FC<JobCardProps> = ({
           {job.location}
         </span>
 
-        {job.employmentType === 'internship' && (
-          <span className="job-pill" style={{ color: '#c084fc', borderColor: 'rgba(192, 132, 252, 0.3)' }}>
-            Internship
-          </span>
-        )}
-
         {(job.category === 'java_backend' || job.tags.includes('Java / Spring') || /(?:java|spring\s*boot)/i.test(job.title)) && (
           <span className="job-pill" style={{ color: '#fb923c', borderColor: 'rgba(251, 146, 60, 0.4)', background: 'rgba(251, 146, 60, 0.1)' }}>
             ☕ Java / Spring
           </span>
         )}
 
-        {(job.allowedCountries.includes('India') || job.location.toLowerCase().includes('india') || job.location.toLowerCase().includes('bangalore') || job.location.toLowerCase().includes('bengaluru') || job.location.toLowerCase().includes('hyderabad') || job.location.toLowerCase().includes('pune')) && (
+        {isIndiaEligible(job) && (
           <span className="job-pill" style={{ color: '#34d399', borderColor: 'rgba(52, 211, 153, 0.35)', background: 'rgba(52, 211, 153, 0.08)' }}>
             🇮🇳 India Eligible
           </span>

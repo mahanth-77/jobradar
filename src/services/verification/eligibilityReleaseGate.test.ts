@@ -1,0 +1,254 @@
+import { describe, it, expect, vi } from 'vitest'
+import {
+  evaluateCandidateEligibility,
+  getStrictEligibilityLabel,
+  isIndiaEligible,
+} from './eligibilityClassifier'
+import { verifyJobUrl, deriveVerificationStatus, getLinkActionDescriptor } from './urlVerifier'
+import { generateDailyDigest } from '../digest/digestGenerator'
+import type { JobListing } from '../../types/job'
+import type { DiscoverySyncReport } from '../connectors/discoveryEngine'
+
+describe('JobRadar — Release Gate & Eligibility Accuracy Regression Tests', () => {
+  // Test 1: An experienced job containing the phrase “new grad — do not apply.”
+  it('Regression 1: Experienced job containing "new grad — do not apply" is strictly excluded from freshers', () => {
+    const evalRes = evaluateCandidateEligibility(
+      'Senior Backend Engineer',
+      'Architect large scale distributed Java microservices. Minimum 5 years experience. Note: new grad — do not apply.'
+    )
+
+    expect(evalRes.acceptsFreshers).toBe(false)
+    expect(evalRes.accepts2026).toBe(false)
+    expect(evalRes.fresherCategory).toBe('not_fresher_eligible')
+    expect(evalRes.label).not.toContain('fresher-friendly')
+    expect(evalRes.label).toBe('Early-career — experience required')
+
+    // Also verify with an early-career title that has the negative phrase
+    const earlyCareerNegative = evaluateCandidateEligibility(
+      'Software Engineer',
+      'Backend engineering with Java and SQL. Requires 2 years experience. new grad — do not apply.'
+    )
+    expect(earlyCareerNegative.acceptsFreshers).toBe(false)
+    expect(earlyCareerNegative.accepts2026).toBe(false)
+    expect(earlyCareerNegative.fresherCategory).toBe('not_fresher_eligible')
+    expect(earlyCareerNegative.label).toBe('Early-career — experience required')
+  })
+
+  // Test 2: A junior role requiring 1–3 years.
+  it('Regression 2: A junior role requiring 1–3 years is strictly labeled Early-career — experience required (never fresher-friendly)', () => {
+    const evalRes = evaluateCandidateEligibility(
+      'Junior Backend Developer',
+      'We are looking for a Junior Backend Developer. 1–3 years of hands-on software development experience required in Java or Python.'
+    )
+
+    expect(evalRes.label).toBe('Early-career — experience required')
+    expect(evalRes.fresherCategory).toBe('confirmed_0_to_2_yoe')
+    expect(evalRes.acceptsFreshers).toBe(false) // 1+ years means prior experience is required
+    expect(evalRes.label).not.toContain('fresher-friendly')
+
+    // Strict label check
+    const mockJob: Partial<JobListing> = {
+      title: 'Junior Backend Developer',
+      experienceLevel: '0_to_1_yoe',
+      fresherCategory: 'confirmed_0_to_2_yoe',
+      eligibility: {
+        accepts2026Grads: false,
+        acceptsFreshers: false,
+        maxExperienceYearsRequired: 3,
+        summary: evalRes.summary,
+        sourceQuote: evalRes.sourceQuote,
+      },
+    }
+    expect(getStrictEligibilityLabel(mockJob)).toBe('Early-career — experience required')
+  })
+
+  // Test 3: A job with experience not specified.
+  it('Regression 3: A job with experience not specified is strictly labeled Experience not specified and never counted as confirmed fresher', () => {
+    const evalRes = evaluateCandidateEligibility(
+      'Software Engineer, Platform Core',
+      'Join our distributed systems team. Proficiency in Java, Go, Kubernetes, and distributed consensus algorithms.'
+    )
+
+    expect(evalRes.isUnspecified).toBe(true)
+    expect(evalRes.label).toBe('Experience not specified')
+    expect(evalRes.fresherCategory).toBe('experience_not_specified')
+    expect(evalRes.acceptsFreshers).toBe(false)
+    expect(evalRes.accepts2026).toBe(false)
+
+    const mockJob: Partial<JobListing> = {
+      title: 'Software Engineer, Platform Core',
+      isExperienceUnspecified: true,
+      fresherCategory: 'experience_not_specified',
+    }
+    expect(getStrictEligibilityLabel(mockJob)).toBe('Experience not specified')
+  })
+
+  // Test 4: An internship requiring active student enrollment.
+  it('Regression 4: An internship requiring active student enrollment is labeled Internship — enrollment required', () => {
+    const evalRes = evaluateCandidateEligibility(
+      'Software Engineering Intern - Summer 2026',
+      'Candidates must be actively enrolled in an accredited undergraduate or graduate university program and returning to school.'
+    )
+
+    expect(evalRes.label).toBe('Internship — enrollment required')
+    expect(evalRes.fresherCategory).toBe('eligible_internship')
+    expect(evalRes.acceptsFreshers).toBe(true) // Open to university student applicants
+
+    const mockJob: Partial<JobListing> = {
+      employmentType: 'internship',
+      fresherCategory: 'eligible_internship',
+    }
+    expect(getStrictEligibilityLabel(mockJob)).toBe('Internship — enrollment required')
+  })
+
+  // Test 5: A worldwide remote job whose eligible countries are restricted.
+  it('Regression 5: Worldwide remote job whose eligible countries are restricted is NOT India eligible', () => {
+    // Case A: remote with restricted_regions and allowedCountries lacking India
+    const restrictedRemoteJob = {
+      location: 'Remote - Worldwide',
+      remoteEligibility: 'restricted_regions',
+      allowedCountries: ['United States', 'Canada'],
+    }
+    expect(isIndiaEligible(restrictedRemoteJob)).toBe(false)
+
+    // Case B: remote open_worldwide but allowedCountries only permits US/UK
+    const foreignRestrictedJob = {
+      location: 'Home based - Worldwide',
+      remoteEligibility: 'open_worldwide',
+      allowedCountries: ['United States', 'United Kingdom'],
+    }
+    expect(isIndiaEligible(foreignRestrictedJob)).toBe(false)
+
+    // Case C: remote open_worldwide but location explicitly specifies US only
+    const usOnlyJob = {
+      location: 'Remote - Worldwide (US Only)',
+      remoteEligibility: 'open_worldwide',
+      allowedCountries: ['Worldwide'],
+    }
+    expect(isIndiaEligible(usOnlyJob)).toBe(false)
+
+    // Case D: genuine India-eligible worldwide remote job (Canonical pattern)
+    const genuineIndiaJob = {
+      location: 'Home based - Worldwide',
+      remoteEligibility: 'open_worldwide',
+      allowedCountries: ['Worldwide', 'India'],
+      allowedTimezones: ['EMEA', 'APAC (Asia Pacific and Indian Ocean)', 'AMER'],
+    }
+    expect(isIndiaEligible(genuineIndiaJob)).toBe(true)
+  })
+
+  // Test 6: A closed job appearing in a cached digest.
+  it('Regression 6: A closed job appearing in a cached digest is strictly labeled Closed/unavailable and never in active freshers', () => {
+    const closedJob: JobListing = {
+      id: 'src-gh-closed-001',
+      sourceJobId: 'closed-001',
+      title: 'Junior Software Engineer',
+      employer: 'Acme Corp',
+      description: 'Java backend development for freshers.',
+      category: 'java_backend',
+      experienceLevel: '2026_graduate',
+      experienceLabel: 'Confirmed fresher/new-grad',
+      isExperienceUnspecified: false,
+      eligibility: {
+        accepts2026Grads: true,
+        acceptsFreshers: true,
+        maxExperienceYearsRequired: 0,
+        summary: '2026 Batch Eligible',
+        sourceQuote: '2026 Batch',
+      },
+      fresherCategory: 'confirmed_fresher_new_grad',
+      employmentType: 'full_time',
+      workArrangement: 'remote',
+      location: 'Bangalore, India',
+      remoteEligibility: 'india_only',
+      allowedCountries: ['India'],
+      tags: ['Java'],
+      originalSourceUrl: 'https://boards.greenhouse.io/acme/jobs/101',
+      employerApplyUrl: 'https://boards.greenhouse.io/acme/jobs/101',
+      destinationType: 'exact_job_page',
+      sourceName: 'Greenhouse',
+      sourceId: 'acme',
+      isSampleData: false,
+      firstDiscoveredAt: '2026-10-18T00:00:00Z',
+      lastCheckedAt: '2026-10-19T00:00:00Z',
+      lastChangedAt: '2026-10-19T00:00:00Z',
+      verificationStatus: 'Closed',
+      lastVerificationResult: 'HTTP 404: Requisition closed.',
+      closureEvidence: 'Greenhouse API returned HTTP 404 Not Found.',
+    }
+
+    // Strict label must be Closed/unavailable
+    expect(getStrictEligibilityLabel(closedJob)).toBe('Closed/unavailable')
+
+    // Digest generation must never place closed jobs into eligible2026Freshers
+    const dummySyncReport: DiscoverySyncReport = {
+      timestamp: '2026-10-19T10:00:00Z',
+      scans: [],
+      totalSourcesChecked: 1,
+      totalItemsFetched: 1,
+      validJobsIngested: 1,
+      newJobsAdded: 0,
+      existingJobsUpdated: 0,
+      jobsMarkedClosed: 1,
+      errors: [],
+      outcome: 'success',
+    }
+
+    const digest = generateDailyDigest([closedJob], [], dummySyncReport, 'scan-test-01')
+    expect(digest.eligible2026Freshers).toHaveLength(0)
+    expect(digest.summaryCounts.confirmedClosedCount).toBe(1)
+    expect(digest.confirmedClosedJobs).toHaveLength(1)
+  })
+
+  // Test 7: An official ATS URL returning an error or a closed-job page.
+  it('Regression 7: An official ATS URL returning an error or closed-job page is correctly classified and marked closed or unreachable', async () => {
+    // 7a. Official Greenhouse API returns HTTP 404 for delisted job
+    const mock404Fetch = vi.fn().mockResolvedValue({
+      status: 404,
+      json: async () => ({ message: 'Not found' }),
+    })
+
+    const record404 = await verifyJobUrl('https://boards.greenhouse.io/cloudsek/jobs/6222340004', {
+      fetchFn: mock404Fetch,
+    })
+
+    expect(record404.httpStatus).toBe(404)
+    expect(record404.responseType).toBe('http_404_not_found')
+    expect(deriveVerificationStatus(record404)).toBe('Closed')
+
+    // 7b. Official ATS URL returning HTTP 200 with soft-404 closed notice
+    const mockSoft404Fetch = vi.fn().mockResolvedValue({
+      status: 200,
+      url: 'https://jobs.lever.co/example/12345',
+      text: async () => '<html><body>This position has been closed. Explore other opportunities.</body></html>',
+    })
+
+    const recordSoft404 = await verifyJobUrl('https://jobs.lever.co/example/12345', {
+      fetchFn: mockSoft404Fetch,
+    })
+
+    expect(recordSoft404.responseType).toBe('soft_404_generic_content')
+    expect(deriveVerificationStatus(recordSoft404)).toBe('Closed')
+
+    // 7c. Official ATS URL returning HTTP 500 server error
+    const mock500Fetch = vi.fn().mockResolvedValue({
+      status: 500,
+      url: 'https://jobs.lever.co/example/500error',
+      text: async () => 'Internal Server Error',
+    })
+
+    const record500 = await verifyJobUrl('https://jobs.lever.co/example/500error', {
+      fetchFn: mock500Fetch,
+    })
+
+    expect(record500.httpStatus).toBe(500)
+    expect(record500.responseType).toBe('network_error')
+    expect(deriveVerificationStatus(record500)).toBe('Source error')
+
+    // 7d. Link Action Descriptor for Closed job disables application button
+    const closedDescriptor = getLinkActionDescriptor('exact_job_page', 'Closed', false)
+    expect(closedDescriptor.isEnabled).toBe(false)
+    expect(closedDescriptor.label).toBe('Posting Closed')
+    expect(closedDescriptor.disabledReason).toContain('closed or expired')
+  })
+})
