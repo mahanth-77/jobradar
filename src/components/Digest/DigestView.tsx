@@ -14,6 +14,7 @@ import { jobRepository } from '../../services/storage/jobRepository'
 import { getFeedUrl } from '../../utils/feedUrl'
 
 interface DigestViewProps {
+  initialDigest?: DailyDigest
   onToggleSaveJob: (jobId: string) => void
   onTrackApplication: (jobId: string) => void
   savedJobIds: string[]
@@ -29,13 +30,14 @@ type DigestSection =
   | 'sources'
 
 export const DigestView: React.FC<DigestViewProps> = ({
+  initialDigest,
   onToggleSaveJob,
   onTrackApplication,
   savedJobIds,
 }) => {
-  const [digest, setDigest] = useState<DailyDigest | null>(null)
+  const [digest, setDigest] = useState<DailyDigest | null>(initialDigest || null)
   const [isFeedStale, setIsFeedStale] = useState(false)
-  const [isLoading, setIsLoading] = useState(true)
+  const [isLoading, setIsLoading] = useState(!initialDigest)
   const [isSyncingFeed, setIsSyncingFeed] = useState(false)
   const [syncStatusMsg, setSyncStatusMsg] = useState<string | null>(null)
   const [activeSection, setActiveSection] = useState<DigestSection>('freshers')
@@ -73,8 +75,10 @@ export const DigestView: React.FC<DigestViewProps> = ({
   }
 
   useEffect(() => {
-    loadDigest()
-  }, [])
+    if (!initialDigest) {
+      loadDigest()
+    }
+  }, [initialDigest])
 
   const handleSyncRemoteFeed = async () => {
     setIsSyncingFeed(true)
