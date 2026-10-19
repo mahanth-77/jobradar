@@ -25,6 +25,7 @@ const TAB_TITLES: Record<ActiveTab, string> = {
   digest: 'Daily Opportunity Digest',
   saved: 'Saved Opportunities',
   tracker: 'Application Tracker',
+  companies: 'Company Directory (Sections A–N)',
   sources: 'Source Monitoring & Health',
   scans: 'Scan History & Ingestion Logs',
   settings: 'Preferences & Storage Settings',

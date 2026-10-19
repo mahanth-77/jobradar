@@ -1,0 +1,4991 @@
+[
+  {
+    "index": 1,
+    "name": "Google",
+    "originalNames": [
+      "Google"
+    ],
+    "section": "A",
+    "category": "Big Tech and global product companies",
+    "currentUrl": "https://www.google.com/about/careers/applications/jobs/results",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 2,
+    "name": "Microsoft",
+    "originalNames": [
+      "Microsoft"
+    ],
+    "section": "A",
+    "category": "Big Tech and global product companies",
+    "currentUrl": "https://careers.microsoft.com/v2/global/en/home.html",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 3,
+    "name": "Amazon",
+    "originalNames": [
+      "Amazon"
+    ],
+    "section": "A",
+    "category": "Big Tech and global product companies",
+    "currentUrl": "https://www.amazon.jobs/en/",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 4,
+    "name": "Apple",
+    "originalNames": [
+      "Apple"
+    ],
+    "section": "A",
+    "category": "Big Tech and global product companies",
+    "currentUrl": "https://jobs.apple.com/en-in/search",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 5,
+    "name": "Meta",
+    "originalNames": [
+      "Meta"
+    ],
+    "section": "A",
+    "category": "Big Tech and global product companies",
+    "currentUrl": "https://www.metacareers.com/jobs",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 6,
+    "name": "Netflix",
+    "originalNames": [
+      "Netflix"
+    ],
+    "section": "A",
+    "category": "Big Tech and global product companies",
+    "currentUrl": "https://jobs.netflix.com/",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 7,
+    "name": "NVIDIA",
+    "originalNames": [
+      "NVIDIA"
+    ],
+    "section": "A",
+    "category": "Big Tech and global product companies",
+    "currentUrl": "https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 8,
+    "name": "Qualcomm",
+    "originalNames": [
+      "Qualcomm"
+    ],
+    "section": "A",
+    "category": "Big Tech and global product companies",
+    "currentUrl": "https://qualcomm.wd5.myworkdayjobs.com/External",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 9,
+    "name": "Intel",
+    "originalNames": [
+      "Intel"
+    ],
+    "section": "A",
+    "category": "Big Tech and global product companies",
+    "currentUrl": "https://jobs.intel.com/en",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 10,
+    "name": "AMD",
+    "originalNames": [
+      "AMD"
+    ],
+    "section": "A",
+    "category": "Big Tech and global product companies",
+    "currentUrl": "https://careers.amd.com/careers-home",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 11,
+    "name": "Broadcom",
+    "originalNames": [
+      "Broadcom",
+      "VMware / Broadcom"
+    ],
+    "section": "A",
+    "category": "Big Tech and global product companies",
+    "currentUrl": "https://broadcom.wd1.myworkdayjobs.com/External_Career",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 12,
+    "name": "Cisco",
+    "originalNames": [
+      "Cisco"
+    ],
+    "section": "A",
+    "category": "Big Tech and global product companies",
+    "currentUrl": "https://jobs.cisco.com/jobs/SearchJobs",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 13,
+    "name": "IBM",
+    "originalNames": [
+      "IBM"
+    ],
+    "section": "A",
+    "category": "Big Tech and global product companies",
+    "currentUrl": "https://www.ibm.com/careers/search",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 14,
+    "name": "Oracle",
+    "originalNames": [
+      "Oracle"
+    ],
+    "section": "A",
+    "category": "Big Tech and global product companies",
+    "currentUrl": "https://www.oracle.com/corporate/careers/",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 15,
+    "name": "Adobe",
+    "originalNames": [
+      "Adobe"
+    ],
+    "section": "A",
+    "category": "Big Tech and global product companies",
+    "currentUrl": "https://adobe.wd5.myworkdayjobs.com/external_experienced",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 16,
+    "name": "Salesforce",
+    "originalNames": [
+      "Salesforce"
+    ],
+    "section": "A",
+    "category": "Big Tech and global product companies",
+    "currentUrl": "https://careers.salesforce.com/en/jobs/",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 17,
+    "name": "ServiceNow",
+    "originalNames": [
+      "ServiceNow"
+    ],
+    "section": "A",
+    "category": "Big Tech and global product companies",
+    "currentUrl": "https://careers.servicenow.com/",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 18,
+    "name": "SAP",
+    "originalNames": [
+      "SAP"
+    ],
+    "section": "A",
+    "category": "Big Tech and global product companies",
+    "currentUrl": "https://jobs.sap.com/",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 19,
+    "name": "Workday",
+    "originalNames": [
+      "Workday"
+    ],
+    "section": "A",
+    "category": "Big Tech and global product companies",
+    "currentUrl": "https://workday.wd5.myworkdayjobs.com/Workday",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 20,
+    "name": "Intuit",
+    "originalNames": [
+      "Intuit"
+    ],
+    "section": "A",
+    "category": "Big Tech and global product companies",
+    "currentUrl": "https://jobs.intuit.com/",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 21,
+    "name": "PayPal",
+    "originalNames": [
+      "PayPal"
+    ],
+    "section": "A",
+    "category": "Big Tech and global product companies",
+    "currentUrl": "https://paypal.wd1.myworkdayjobs.com/jobs",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 22,
+    "name": "LinkedIn",
+    "originalNames": [
+      "LinkedIn"
+    ],
+    "section": "A",
+    "category": "Big Tech and global product companies",
+    "currentUrl": "https://careers.linkedin.com/",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 23,
+    "name": "Uber",
+    "originalNames": [
+      "Uber"
+    ],
+    "section": "A",
+    "category": "Big Tech and global product companies",
+    "currentUrl": "https://www.uber.com/us/en/careers/list/",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 24,
+    "name": "Airbnb",
+    "originalNames": [
+      "Airbnb"
+    ],
+    "section": "A",
+    "category": "Big Tech and global product companies",
+    "currentUrl": "https://careers.airbnb.com",
+    "integrationStatus": "LIVE_API"
+  },
+  {
+    "index": 25,
+    "name": "Atlassian",
+    "originalNames": [
+      "Atlassian"
+    ],
+    "section": "A",
+    "category": "Big Tech and global product companies",
+    "currentUrl": "https://www.atlassian.com/company/careers/all-jobs",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 26,
+    "name": "Booking.com",
+    "originalNames": [
+      "Booking.com"
+    ],
+    "section": "A",
+    "category": "Big Tech and global product companies",
+    "currentUrl": "https://jobs.booking.com/",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 27,
+    "name": "Expedia Group",
+    "originalNames": [
+      "Expedia Group"
+    ],
+    "section": "A",
+    "category": "Big Tech and global product companies",
+    "currentUrl": "https://careers.expediagroup.com/jobs/",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 28,
+    "name": "Walmart Global Tech",
+    "originalNames": [
+      "Walmart Global Tech"
+    ],
+    "section": "A",
+    "category": "Big Tech and global product companies",
+    "currentUrl": "https://careers.walmart.com/technology",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 29,
+    "name": "Target",
+    "originalNames": [
+      "Target"
+    ],
+    "section": "A",
+    "category": "Big Tech and global product companies",
+    "currentUrl": "https://target.wd5.myworkdayjobs.com/targetcareers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 30,
+    "name": "eBay",
+    "originalNames": [
+      "eBay"
+    ],
+    "section": "A",
+    "category": "Big Tech and global product companies",
+    "currentUrl": "https://jobs.ebayinc.com/",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 31,
+    "name": "Dell Technologies",
+    "originalNames": [
+      "Dell Technologies"
+    ],
+    "section": "A",
+    "category": "Big Tech and global product companies",
+    "currentUrl": "https://jobs.dell.com/",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 32,
+    "name": "Hewlett Packard Enterprise (HPE)",
+    "originalNames": [
+      "Hewlett Packard Enterprise (HPE)"
+    ],
+    "section": "A",
+    "category": "Big Tech and global product companies",
+    "currentUrl": "https://careers.hpe.com/",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 33,
+    "name": "HP Inc.",
+    "originalNames": [
+      "HP Inc."
+    ],
+    "section": "A",
+    "category": "Big Tech and global product companies",
+    "currentUrl": "https://jobs.hp.com/",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 34,
+    "name": "Motorola Solutions",
+    "originalNames": [
+      "Motorola Solutions"
+    ],
+    "section": "A",
+    "category": "Big Tech and global product companies",
+    "currentUrl": "https://www.motorolasolutions.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 35,
+    "name": "Ericsson",
+    "originalNames": [
+      "Ericsson"
+    ],
+    "section": "A",
+    "category": "Big Tech and global product companies",
+    "currentUrl": "https://www.ericsson.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 36,
+    "name": "Nokia",
+    "originalNames": [
+      "Nokia"
+    ],
+    "section": "A",
+    "category": "Big Tech and global product companies",
+    "currentUrl": "https://www.nokia.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 37,
+    "name": "Samsung R&D",
+    "originalNames": [
+      "Samsung R&D"
+    ],
+    "section": "A",
+    "category": "Big Tech and global product companies",
+    "currentUrl": "https://www.samsungrd.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 38,
+    "name": "Sony",
+    "originalNames": [
+      "Sony"
+    ],
+    "section": "A",
+    "category": "Big Tech and global product companies",
+    "currentUrl": "https://www.sony.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 39,
+    "name": "Siemens",
+    "originalNames": [
+      "Siemens",
+      "Siemens Technology"
+    ],
+    "section": "A,H",
+    "category": "Big Tech and global product companies",
+    "currentUrl": "https://www.siemens.com/global/en/company/jobs.html",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 40,
+    "name": "Bosch",
+    "originalNames": [
+      "Bosch",
+      "Bosch Global Software Technologies"
+    ],
+    "section": "A,H",
+    "category": "Big Tech and global product companies",
+    "currentUrl": "https://www.bosch.in/careers/",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 41,
+    "name": "Philips",
+    "originalNames": [
+      "Philips"
+    ],
+    "section": "A",
+    "category": "Big Tech and global product companies",
+    "currentUrl": "https://www.careers.philips.com/",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 42,
+    "name": "GE HealthCare",
+    "originalNames": [
+      "GE HealthCare"
+    ],
+    "section": "A",
+    "category": "Big Tech and global product companies",
+    "currentUrl": "https://careers.gehealthcare.com/",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 43,
+    "name": "Schneider Electric",
+    "originalNames": [
+      "Schneider Electric"
+    ],
+    "section": "A",
+    "category": "Big Tech and global product companies",
+    "currentUrl": "https://www.se.com/in/en/about-us/careers/",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 44,
+    "name": "Red Hat",
+    "originalNames": [
+      "Red Hat"
+    ],
+    "section": "A",
+    "category": "Big Tech and global product companies",
+    "currentUrl": "https://redhat.wd5.myworkdayjobs.com/jobs",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 45,
+    "name": "Cloudflare",
+    "originalNames": [
+      "Cloudflare"
+    ],
+    "section": "A",
+    "category": "Big Tech and global product companies",
+    "currentUrl": "https://www.cloudflare.com/careers",
+    "integrationStatus": "LIVE_API"
+  },
+  {
+    "index": 46,
+    "name": "Akamai",
+    "originalNames": [
+      "Akamai"
+    ],
+    "section": "A",
+    "category": "Big Tech and global product companies",
+    "currentUrl": "https://www.akamai.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 47,
+    "name": "Snowflake",
+    "originalNames": [
+      "Snowflake"
+    ],
+    "section": "A",
+    "category": "Big Tech and global product companies",
+    "currentUrl": "https://careers.snowflake.com/",
+    "integrationStatus": "LIVE_API"
+  },
+  {
+    "index": 48,
+    "name": "Databricks",
+    "originalNames": [
+      "Databricks"
+    ],
+    "section": "A",
+    "category": "Big Tech and global product companies",
+    "currentUrl": "https://www.databricks.com/company/careers",
+    "integrationStatus": "LIVE_API"
+  },
+  {
+    "index": 49,
+    "name": "MongoDB",
+    "originalNames": [
+      "MongoDB"
+    ],
+    "section": "A",
+    "category": "Big Tech and global product companies",
+    "currentUrl": "https://www.mongodb.com/company/careers",
+    "integrationStatus": "LIVE_API"
+  },
+  {
+    "index": 50,
+    "name": "Elastic",
+    "originalNames": [
+      "Elastic"
+    ],
+    "section": "A",
+    "category": "Big Tech and global product companies",
+    "currentUrl": "https://www.elastic.co/about/careers",
+    "integrationStatus": "LIVE_API"
+  },
+  {
+    "index": 51,
+    "name": "Confluent",
+    "originalNames": [
+      "Confluent"
+    ],
+    "section": "A",
+    "category": "Big Tech and global product companies",
+    "currentUrl": "https://www.confluent.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 52,
+    "name": "Nutanix",
+    "originalNames": [
+      "Nutanix"
+    ],
+    "section": "A",
+    "category": "Big Tech and global product companies",
+    "currentUrl": "https://www.nutanix.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 53,
+    "name": "Pure Storage",
+    "originalNames": [
+      "Pure Storage"
+    ],
+    "section": "A",
+    "category": "Big Tech and global product companies",
+    "currentUrl": "https://www.purestorage.com/company/careers.html",
+    "integrationStatus": "LIVE_API"
+  },
+  {
+    "index": 54,
+    "name": "Rubrik",
+    "originalNames": [
+      "Rubrik"
+    ],
+    "section": "A",
+    "category": "Big Tech and global product companies",
+    "currentUrl": "https://www.rubrik.com/company/careers",
+    "integrationStatus": "LIVE_API"
+  },
+  {
+    "index": 55,
+    "name": "Cohesity",
+    "originalNames": [
+      "Cohesity"
+    ],
+    "section": "A",
+    "category": "Big Tech and global product companies",
+    "currentUrl": "https://www.cohesity.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 56,
+    "name": "Palo Alto Networks",
+    "originalNames": [
+      "Palo Alto Networks"
+    ],
+    "section": "A",
+    "category": "Big Tech and global product companies",
+    "currentUrl": "https://www.paloaltonetworks.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 57,
+    "name": "Fortinet",
+    "originalNames": [
+      "Fortinet"
+    ],
+    "section": "A",
+    "category": "Big Tech and global product companies",
+    "currentUrl": "https://www.fortinet.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 58,
+    "name": "CrowdStrike",
+    "originalNames": [
+      "CrowdStrike"
+    ],
+    "section": "A",
+    "category": "Big Tech and global product companies",
+    "currentUrl": "https://www.crowdstrike.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 59,
+    "name": "Zscaler",
+    "originalNames": [
+      "Zscaler"
+    ],
+    "section": "A",
+    "category": "Big Tech and global product companies",
+    "currentUrl": "https://www.zscaler.com/careers",
+    "integrationStatus": "LIVE_API"
+  },
+  {
+    "index": 60,
+    "name": "F5",
+    "originalNames": [
+      "F5"
+    ],
+    "section": "A",
+    "category": "Big Tech and global product companies",
+    "currentUrl": "https://www.f5.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 61,
+    "name": "Juniper Networks",
+    "originalNames": [
+      "Juniper Networks"
+    ],
+    "section": "A",
+    "category": "Big Tech and global product companies",
+    "currentUrl": "https://www.junipernetworks.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 62,
+    "name": "Autodesk",
+    "originalNames": [
+      "Autodesk"
+    ],
+    "section": "A",
+    "category": "Big Tech and global product companies",
+    "currentUrl": "https://www.autodesk.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 63,
+    "name": "Synopsys",
+    "originalNames": [
+      "Synopsys"
+    ],
+    "section": "A",
+    "category": "Big Tech and global product companies",
+    "currentUrl": "https://www.synopsys.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 64,
+    "name": "Cadence Design Systems",
+    "originalNames": [
+      "Cadence Design Systems"
+    ],
+    "section": "A",
+    "category": "Big Tech and global product companies",
+    "currentUrl": "https://www.cadencedesignsystems.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 65,
+    "name": "Arm",
+    "originalNames": [
+      "Arm"
+    ],
+    "section": "A",
+    "category": "Big Tech and global product companies",
+    "currentUrl": "https://www.arm.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 66,
+    "name": "Micron Technology",
+    "originalNames": [
+      "Micron Technology"
+    ],
+    "section": "A",
+    "category": "Big Tech and global product companies",
+    "currentUrl": "https://www.microntechnology.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 67,
+    "name": "Western Digital",
+    "originalNames": [
+      "Western Digital"
+    ],
+    "section": "A",
+    "category": "Big Tech and global product companies",
+    "currentUrl": "https://www.westerndigital.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 68,
+    "name": "Seagate",
+    "originalNames": [
+      "Seagate"
+    ],
+    "section": "A",
+    "category": "Big Tech and global product companies",
+    "currentUrl": "https://www.seagate.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 69,
+    "name": "Texas Instruments",
+    "originalNames": [
+      "Texas Instruments"
+    ],
+    "section": "A",
+    "category": "Big Tech and global product companies",
+    "currentUrl": "https://www.texasinstruments.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 70,
+    "name": "Applied Materials",
+    "originalNames": [
+      "Applied Materials"
+    ],
+    "section": "A",
+    "category": "Big Tech and global product companies",
+    "currentUrl": "https://www.appliedmaterials.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 71,
+    "name": "Lam Research",
+    "originalNames": [
+      "Lam Research"
+    ],
+    "section": "A",
+    "category": "Big Tech and global product companies",
+    "currentUrl": "https://www.lamresearch.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 72,
+    "name": "KLA",
+    "originalNames": [
+      "KLA"
+    ],
+    "section": "A",
+    "category": "Big Tech and global product companies",
+    "currentUrl": "https://www.kla.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 73,
+    "name": "Teradyne",
+    "originalNames": [
+      "Teradyne"
+    ],
+    "section": "A",
+    "category": "Big Tech and global product companies",
+    "currentUrl": "https://www.teradyne.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 74,
+    "name": "Flipkart",
+    "originalNames": [
+      "Flipkart"
+    ],
+    "section": "B",
+    "category": "Indian product companies — e-commerce, consumer internet and marketplaces",
+    "currentUrl": "https://www.flipkartcareers.com/",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 75,
+    "name": "Myntra",
+    "originalNames": [
+      "Myntra"
+    ],
+    "section": "B",
+    "category": "Indian product companies — e-commerce, consumer internet and marketplaces",
+    "currentUrl": "https://careers.myntra.com/",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 76,
+    "name": "Meesho",
+    "originalNames": [
+      "Meesho"
+    ],
+    "section": "B",
+    "category": "Indian product companies — e-commerce, consumer internet and marketplaces",
+    "currentUrl": "https://www.meesho.io/careers",
+    "integrationStatus": "LIVE_API"
+  },
+  {
+    "index": 77,
+    "name": "Snapdeal",
+    "originalNames": [
+      "Snapdeal"
+    ],
+    "section": "B",
+    "category": "Indian product companies — e-commerce, consumer internet and marketplaces",
+    "currentUrl": "https://www.snapdeal.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 78,
+    "name": "IndiaMART",
+    "originalNames": [
+      "IndiaMART"
+    ],
+    "section": "B",
+    "category": "Indian product companies — e-commerce, consumer internet and marketplaces",
+    "currentUrl": "https://www.indiamart.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 79,
+    "name": "Info Edge",
+    "originalNames": [
+      "Info Edge",
+      "Naukri.com",
+      "Jeevansathi",
+      "99acres"
+    ],
+    "section": "B",
+    "category": "Indian product companies — e-commerce, consumer internet and marketplaces",
+    "currentUrl": "https://www.infoedge.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 80,
+    "name": "OLX India",
+    "originalNames": [
+      "OLX India"
+    ],
+    "section": "B",
+    "category": "Indian product companies — e-commerce, consumer internet and marketplaces",
+    "currentUrl": "https://www.olxindia.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 81,
+    "name": "Quikr",
+    "originalNames": [
+      "Quikr"
+    ],
+    "section": "B",
+    "category": "Indian product companies — e-commerce, consumer internet and marketplaces",
+    "currentUrl": "https://www.quikr.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 82,
+    "name": "Nykaa",
+    "originalNames": [
+      "Nykaa"
+    ],
+    "section": "B",
+    "category": "Indian product companies — e-commerce, consumer internet and marketplaces",
+    "currentUrl": "https://www.nykaa.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 83,
+    "name": "FirstCry",
+    "originalNames": [
+      "FirstCry"
+    ],
+    "section": "B",
+    "category": "Indian product companies — e-commerce, consumer internet and marketplaces",
+    "currentUrl": "https://www.firstcry.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 84,
+    "name": "Lenskart",
+    "originalNames": [
+      "Lenskart"
+    ],
+    "section": "B",
+    "category": "Indian product companies — e-commerce, consumer internet and marketplaces",
+    "currentUrl": "https://www.lenskart.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 85,
+    "name": "BigBasket",
+    "originalNames": [
+      "BigBasket"
+    ],
+    "section": "B",
+    "category": "Indian product companies — e-commerce, consumer internet and marketplaces",
+    "currentUrl": "https://www.bigbasket.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 86,
+    "name": "Reliance Retail",
+    "originalNames": [
+      "JioMart",
+      "Reliance Retail Digital",
+      "JioStar",
+      "Reliance Retail"
+    ],
+    "section": "B,D,N",
+    "category": "Indian product companies — e-commerce, consumer internet and marketplaces",
+    "currentUrl": "https://www.relianceretail.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 87,
+    "name": "Blinkit",
+    "originalNames": [
+      "Blinkit"
+    ],
+    "section": "B",
+    "category": "Indian product companies — e-commerce, consumer internet and marketplaces",
+    "currentUrl": "https://blinkit.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 88,
+    "name": "Zepto",
+    "originalNames": [
+      "Zepto"
+    ],
+    "section": "B",
+    "category": "Indian product companies — e-commerce, consumer internet and marketplaces",
+    "currentUrl": "https://www.zepto.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 89,
+    "name": "Swiggy",
+    "originalNames": [
+      "Swiggy"
+    ],
+    "section": "B",
+    "category": "Indian product companies — e-commerce, consumer internet and marketplaces",
+    "currentUrl": "https://careers.swiggy.com/",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 90,
+    "name": "Zomato",
+    "originalNames": [
+      "Zomato",
+      "Eternal"
+    ],
+    "section": "B",
+    "category": "Indian product companies — e-commerce, consumer internet and marketplaces",
+    "currentUrl": "https://www.zomato.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 91,
+    "name": "Dream11",
+    "originalNames": [
+      "Dream11",
+      "Dream Sports"
+    ],
+    "section": "B,M",
+    "category": "Indian product companies — e-commerce, consumer internet and marketplaces",
+    "currentUrl": "https://www.dream11.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 92,
+    "name": "Games24x7",
+    "originalNames": [
+      "Games24x7"
+    ],
+    "section": "B",
+    "category": "Indian product companies — e-commerce, consumer internet and marketplaces",
+    "currentUrl": "https://www.games24x7.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 93,
+    "name": "MPL",
+    "originalNames": [
+      "MPL"
+    ],
+    "section": "B",
+    "category": "Indian product companies — e-commerce, consumer internet and marketplaces",
+    "currentUrl": "https://www.mpl.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 94,
+    "name": "Acko",
+    "originalNames": [
+      "Acko"
+    ],
+    "section": "B",
+    "category": "Indian product companies — e-commerce, consumer internet and marketplaces",
+    "currentUrl": "https://www.acko.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 95,
+    "name": "Policybazaar",
+    "originalNames": [
+      "Policybazaar"
+    ],
+    "section": "B",
+    "category": "Indian product companies — e-commerce, consumer internet and marketplaces",
+    "currentUrl": "https://www.policybazaar.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 96,
+    "name": "Paisabazaar",
+    "originalNames": [
+      "Paisabazaar"
+    ],
+    "section": "B",
+    "category": "Indian product companies — e-commerce, consumer internet and marketplaces",
+    "currentUrl": "https://www.paisabazaar.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 97,
+    "name": "NoBroker",
+    "originalNames": [
+      "NoBroker"
+    ],
+    "section": "B",
+    "category": "Indian product companies — e-commerce, consumer internet and marketplaces",
+    "currentUrl": "https://www.nobroker.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 98,
+    "name": "Urban Company",
+    "originalNames": [
+      "Urban Company"
+    ],
+    "section": "B",
+    "category": "Indian product companies — e-commerce, consumer internet and marketplaces",
+    "currentUrl": "https://www.urbancompany.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 99,
+    "name": "Cars24",
+    "originalNames": [
+      "Cars24"
+    ],
+    "section": "B",
+    "category": "Indian product companies — e-commerce, consumer internet and marketplaces",
+    "currentUrl": "https://www.cars24.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 100,
+    "name": "Spinny",
+    "originalNames": [
+      "Spinny"
+    ],
+    "section": "B",
+    "category": "Indian product companies — e-commerce, consumer internet and marketplaces",
+    "currentUrl": "https://www.spinny.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 101,
+    "name": "CarDekho",
+    "originalNames": [
+      "CarDekho"
+    ],
+    "section": "B",
+    "category": "Indian product companies — e-commerce, consumer internet and marketplaces",
+    "currentUrl": "https://www.cardekho.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 102,
+    "name": "Porter",
+    "originalNames": [
+      "Porter"
+    ],
+    "section": "B",
+    "category": "Indian product companies — e-commerce, consumer internet and marketplaces",
+    "currentUrl": "https://porter.in/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 103,
+    "name": "Delhivery",
+    "originalNames": [
+      "Delhivery"
+    ],
+    "section": "B",
+    "category": "Indian product companies — e-commerce, consumer internet and marketplaces",
+    "currentUrl": "https://www.delhivery.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 104,
+    "name": "BlackBuck",
+    "originalNames": [
+      "BlackBuck"
+    ],
+    "section": "B",
+    "category": "Indian product companies — e-commerce, consumer internet and marketplaces",
+    "currentUrl": "https://www.blackbuck.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 105,
+    "name": "Shiprocket",
+    "originalNames": [
+      "Shiprocket"
+    ],
+    "section": "B",
+    "category": "Indian product companies — e-commerce, consumer internet and marketplaces",
+    "currentUrl": "https://www.shiprocket.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 106,
+    "name": "OfBusiness",
+    "originalNames": [
+      "OfBusiness"
+    ],
+    "section": "B",
+    "category": "Indian product companies — e-commerce, consumer internet and marketplaces",
+    "currentUrl": "https://www.ofbusiness.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 107,
+    "name": "Moglix",
+    "originalNames": [
+      "Moglix"
+    ],
+    "section": "B",
+    "category": "Indian product companies — e-commerce, consumer internet and marketplaces",
+    "currentUrl": "https://www.moglix.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 108,
+    "name": "Udaan",
+    "originalNames": [
+      "Udaan"
+    ],
+    "section": "B",
+    "category": "Indian product companies — e-commerce, consumer internet and marketplaces",
+    "currentUrl": "https://www.udaan.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 109,
+    "name": "Infra.Market",
+    "originalNames": [
+      "Infra.Market"
+    ],
+    "section": "B",
+    "category": "Indian product companies — e-commerce, consumer internet and marketplaces",
+    "currentUrl": "https://www.inframarket.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 110,
+    "name": "Zetwerk",
+    "originalNames": [
+      "Zetwerk"
+    ],
+    "section": "B",
+    "category": "Indian product companies — e-commerce, consumer internet and marketplaces",
+    "currentUrl": "https://www.zetwerk.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 111,
+    "name": "Zoho",
+    "originalNames": [
+      "Zoho"
+    ],
+    "section": "C",
+    "category": "Indian SaaS, enterprise software, developer tools and fintech",
+    "currentUrl": "https://www.zoho.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 112,
+    "name": "Freshworks",
+    "originalNames": [
+      "Freshworks"
+    ],
+    "section": "C",
+    "category": "Indian SaaS, enterprise software, developer tools and fintech",
+    "currentUrl": "https://www.freshworks.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 113,
+    "name": "Chargebee",
+    "originalNames": [
+      "Chargebee"
+    ],
+    "section": "C",
+    "category": "Indian SaaS, enterprise software, developer tools and fintech",
+    "currentUrl": "https://www.chargebee.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 114,
+    "name": "Postman",
+    "originalNames": [
+      "Postman"
+    ],
+    "section": "C",
+    "category": "Indian SaaS, enterprise software, developer tools and fintech",
+    "currentUrl": "https://www.postman.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 115,
+    "name": "BrowserStack",
+    "originalNames": [
+      "BrowserStack"
+    ],
+    "section": "C",
+    "category": "Indian SaaS, enterprise software, developer tools and fintech",
+    "currentUrl": "https://www.browserstack.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 116,
+    "name": "Hasura",
+    "originalNames": [
+      "Hasura"
+    ],
+    "section": "C",
+    "category": "Indian SaaS, enterprise software, developer tools and fintech",
+    "currentUrl": "https://www.hasura.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 117,
+    "name": "Whatfix",
+    "originalNames": [
+      "Whatfix"
+    ],
+    "section": "C",
+    "category": "Indian SaaS, enterprise software, developer tools and fintech",
+    "currentUrl": "https://www.whatfix.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 118,
+    "name": "Druva",
+    "originalNames": [
+      "Druva"
+    ],
+    "section": "C",
+    "category": "Indian SaaS, enterprise software, developer tools and fintech",
+    "currentUrl": "https://www.druva.com/about/careers",
+    "integrationStatus": "LIVE_API"
+  },
+  {
+    "index": 119,
+    "name": "Icertis",
+    "originalNames": [
+      "Icertis"
+    ],
+    "section": "C",
+    "category": "Indian SaaS, enterprise software, developer tools and fintech",
+    "currentUrl": "https://www.icertis.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 120,
+    "name": "Innovaccer",
+    "originalNames": [
+      "Innovaccer"
+    ],
+    "section": "C",
+    "category": "Indian SaaS, enterprise software, developer tools and fintech",
+    "currentUrl": "https://www.innovaccer.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 121,
+    "name": "LeadSquared",
+    "originalNames": [
+      "LeadSquared"
+    ],
+    "section": "C",
+    "category": "Indian SaaS, enterprise software, developer tools and fintech",
+    "currentUrl": "https://www.leadsquared.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 122,
+    "name": "MoEngage",
+    "originalNames": [
+      "MoEngage"
+    ],
+    "section": "C",
+    "category": "Indian SaaS, enterprise software, developer tools and fintech",
+    "currentUrl": "https://www.moengage.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 123,
+    "name": "CleverTap",
+    "originalNames": [
+      "CleverTap"
+    ],
+    "section": "C",
+    "category": "Indian SaaS, enterprise software, developer tools and fintech",
+    "currentUrl": "https://www.clevertap.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 124,
+    "name": "Amagi",
+    "originalNames": [
+      "Amagi"
+    ],
+    "section": "C",
+    "category": "Indian SaaS, enterprise software, developer tools and fintech",
+    "currentUrl": "https://www.amagi.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 125,
+    "name": "Uniphore",
+    "originalNames": [
+      "Uniphore"
+    ],
+    "section": "C",
+    "category": "Indian SaaS, enterprise software, developer tools and fintech",
+    "currentUrl": "https://www.uniphore.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 126,
+    "name": "Gupshup",
+    "originalNames": [
+      "Gupshup"
+    ],
+    "section": "C",
+    "category": "Indian SaaS, enterprise software, developer tools and fintech",
+    "currentUrl": "https://www.gupshup.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 127,
+    "name": "Yellow.ai",
+    "originalNames": [
+      "Yellow.ai"
+    ],
+    "section": "C",
+    "category": "Indian SaaS, enterprise software, developer tools and fintech",
+    "currentUrl": "https://www.yellowai.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 128,
+    "name": "Exotel",
+    "originalNames": [
+      "Exotel"
+    ],
+    "section": "C",
+    "category": "Indian SaaS, enterprise software, developer tools and fintech",
+    "currentUrl": "https://www.exotel.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 129,
+    "name": "Keka",
+    "originalNames": [
+      "Keka"
+    ],
+    "section": "C",
+    "category": "Indian SaaS, enterprise software, developer tools and fintech",
+    "currentUrl": "https://www.keka.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 130,
+    "name": "Darwinbox",
+    "originalNames": [
+      "Darwinbox"
+    ],
+    "section": "C",
+    "category": "Indian SaaS, enterprise software, developer tools and fintech",
+    "currentUrl": "https://www.darwinbox.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 131,
+    "name": "PeopleStrong",
+    "originalNames": [
+      "PeopleStrong"
+    ],
+    "section": "C",
+    "category": "Indian SaaS, enterprise software, developer tools and fintech",
+    "currentUrl": "https://www.peoplestrong.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 132,
+    "name": "greytHR",
+    "originalNames": [
+      "greytHR"
+    ],
+    "section": "C",
+    "category": "Indian SaaS, enterprise software, developer tools and fintech",
+    "currentUrl": "https://www.greythr.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 133,
+    "name": "Kissflow",
+    "originalNames": [
+      "Kissflow"
+    ],
+    "section": "C",
+    "category": "Indian SaaS, enterprise software, developer tools and fintech",
+    "currentUrl": "https://www.kissflow.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 134,
+    "name": "Wingify",
+    "originalNames": [
+      "Wingify"
+    ],
+    "section": "C",
+    "category": "Indian SaaS, enterprise software, developer tools and fintech",
+    "currentUrl": "https://www.wingify.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 135,
+    "name": "Appsmith",
+    "originalNames": [
+      "Appsmith"
+    ],
+    "section": "C",
+    "category": "Indian SaaS, enterprise software, developer tools and fintech",
+    "currentUrl": "https://www.appsmith.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 136,
+    "name": "Facets.cloud",
+    "originalNames": [
+      "Facets.cloud"
+    ],
+    "section": "C",
+    "category": "Indian SaaS, enterprise software, developer tools and fintech",
+    "currentUrl": "https://www.facetscloud.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 137,
+    "name": "Newgen Software",
+    "originalNames": [
+      "Newgen Software"
+    ],
+    "section": "C",
+    "category": "Indian SaaS, enterprise software, developer tools and fintech",
+    "currentUrl": "https://www.newgensoftware.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 138,
+    "name": "Ramco Systems",
+    "originalNames": [
+      "Ramco Systems"
+    ],
+    "section": "C",
+    "category": "Indian SaaS, enterprise software, developer tools and fintech",
+    "currentUrl": "https://www.ramcosystems.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 139,
+    "name": "Tally Solutions",
+    "originalNames": [
+      "Tally Solutions"
+    ],
+    "section": "C",
+    "category": "Indian SaaS, enterprise software, developer tools and fintech",
+    "currentUrl": "https://www.tallysolutions.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 140,
+    "name": "Perfios",
+    "originalNames": [
+      "Perfios"
+    ],
+    "section": "C",
+    "category": "Indian SaaS, enterprise software, developer tools and fintech",
+    "currentUrl": "https://www.perfios.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 141,
+    "name": "Signzy",
+    "originalNames": [
+      "Signzy"
+    ],
+    "section": "C",
+    "category": "Indian SaaS, enterprise software, developer tools and fintech",
+    "currentUrl": "https://www.signzy.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 142,
+    "name": "Juspay",
+    "originalNames": [
+      "Juspay"
+    ],
+    "section": "C",
+    "category": "Indian SaaS, enterprise software, developer tools and fintech",
+    "currentUrl": "https://www.juspay.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 143,
+    "name": "Zeta",
+    "originalNames": [
+      "Zeta"
+    ],
+    "section": "C",
+    "category": "Indian SaaS, enterprise software, developer tools and fintech",
+    "currentUrl": "https://www.zeta.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 144,
+    "name": "Razorpay",
+    "originalNames": [
+      "Razorpay"
+    ],
+    "section": "C",
+    "category": "Indian SaaS, enterprise software, developer tools and fintech",
+    "currentUrl": "https://www.razorpay.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 145,
+    "name": "Cashfree Payments",
+    "originalNames": [
+      "Cashfree Payments"
+    ],
+    "section": "C",
+    "category": "Indian SaaS, enterprise software, developer tools and fintech",
+    "currentUrl": "https://www.cashfreepayments.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 146,
+    "name": "Pine Labs",
+    "originalNames": [
+      "Pine Labs"
+    ],
+    "section": "C",
+    "category": "Indian SaaS, enterprise software, developer tools and fintech",
+    "currentUrl": "https://www.pinelabs.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 147,
+    "name": "PayU",
+    "originalNames": [
+      "PayU"
+    ],
+    "section": "C",
+    "category": "Indian SaaS, enterprise software, developer tools and fintech",
+    "currentUrl": "https://www.payu.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 148,
+    "name": "CCAvenue",
+    "originalNames": [
+      "CCAvenue"
+    ],
+    "section": "C",
+    "category": "Indian SaaS, enterprise software, developer tools and fintech",
+    "currentUrl": "https://www.ccavenue.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 149,
+    "name": "BillDesk",
+    "originalNames": [
+      "BillDesk"
+    ],
+    "section": "C",
+    "category": "Indian SaaS, enterprise software, developer tools and fintech",
+    "currentUrl": "https://www.billdesk.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 150,
+    "name": "PhonePe",
+    "originalNames": [
+      "PhonePe"
+    ],
+    "section": "C",
+    "category": "Indian SaaS, enterprise software, developer tools and fintech",
+    "currentUrl": "https://www.phonepe.com/careers/",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 151,
+    "name": "Paytm",
+    "originalNames": [
+      "Paytm"
+    ],
+    "section": "C",
+    "category": "Indian SaaS, enterprise software, developer tools and fintech",
+    "currentUrl": "https://paytm.com/careers/",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 152,
+    "name": "BharatPe",
+    "originalNames": [
+      "BharatPe"
+    ],
+    "section": "C",
+    "category": "Indian SaaS, enterprise software, developer tools and fintech",
+    "currentUrl": "https://www.bharatpe.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 153,
+    "name": "CRED",
+    "originalNames": [
+      "CRED"
+    ],
+    "section": "C",
+    "category": "Indian SaaS, enterprise software, developer tools and fintech",
+    "currentUrl": "https://cred.club/careers",
+    "integrationStatus": "LIVE_API"
+  },
+  {
+    "index": 154,
+    "name": "Groww",
+    "originalNames": [
+      "Groww"
+    ],
+    "section": "C",
+    "category": "Indian SaaS, enterprise software, developer tools and fintech",
+    "currentUrl": "https://groww.in/careers",
+    "integrationStatus": "LIVE_API"
+  },
+  {
+    "index": 155,
+    "name": "Zerodha",
+    "originalNames": [
+      "Zerodha"
+    ],
+    "section": "C",
+    "category": "Indian SaaS, enterprise software, developer tools and fintech",
+    "currentUrl": "https://zerodha.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 156,
+    "name": "Upstox",
+    "originalNames": [
+      "Upstox"
+    ],
+    "section": "C",
+    "category": "Indian SaaS, enterprise software, developer tools and fintech",
+    "currentUrl": "https://www.upstox.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 157,
+    "name": "Angel One",
+    "originalNames": [
+      "Angel One"
+    ],
+    "section": "C",
+    "category": "Indian SaaS, enterprise software, developer tools and fintech",
+    "currentUrl": "https://www.angelone.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 158,
+    "name": "Navi",
+    "originalNames": [
+      "Navi"
+    ],
+    "section": "C",
+    "category": "Indian SaaS, enterprise software, developer tools and fintech",
+    "currentUrl": "https://www.navi.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 159,
+    "name": "slice",
+    "originalNames": [
+      "slice"
+    ],
+    "section": "C",
+    "category": "Indian SaaS, enterprise software, developer tools and fintech",
+    "currentUrl": "https://www.slice.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 160,
+    "name": "Jupiter",
+    "originalNames": [
+      "Jupiter"
+    ],
+    "section": "C",
+    "category": "Indian SaaS, enterprise software, developer tools and fintech",
+    "currentUrl": "https://www.jupiter.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 161,
+    "name": "Fi",
+    "originalNames": [
+      "Fi"
+    ],
+    "section": "C",
+    "category": "Indian SaaS, enterprise software, developer tools and fintech",
+    "currentUrl": "https://www.fi.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 162,
+    "name": "INDmoney",
+    "originalNames": [
+      "INDmoney"
+    ],
+    "section": "C",
+    "category": "Indian SaaS, enterprise software, developer tools and fintech",
+    "currentUrl": "https://www.indmoney.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 163,
+    "name": "CoinSwitch",
+    "originalNames": [
+      "CoinSwitch"
+    ],
+    "section": "C",
+    "category": "Indian SaaS, enterprise software, developer tools and fintech",
+    "currentUrl": "https://www.coinswitch.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 164,
+    "name": "CoinDCX",
+    "originalNames": [
+      "CoinDCX"
+    ],
+    "section": "C",
+    "category": "Indian SaaS, enterprise software, developer tools and fintech",
+    "currentUrl": "https://www.coindcx.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 165,
+    "name": "Jio Platforms",
+    "originalNames": [
+      "Jio Platforms"
+    ],
+    "section": "D",
+    "category": "Indian technology, telecom, digital platforms and other product businesses",
+    "currentUrl": "https://careers.jio.com/",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 166,
+    "name": "Tata Digital",
+    "originalNames": [
+      "Tata Digital"
+    ],
+    "section": "D",
+    "category": "Indian technology, telecom, digital platforms and other product businesses",
+    "currentUrl": "https://www.tatadigital.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 167,
+    "name": "Tata Elxsi",
+    "originalNames": [
+      "Tata Elxsi"
+    ],
+    "section": "D",
+    "category": "Indian technology, telecom, digital platforms and other product businesses",
+    "currentUrl": "https://www.tataelxsi.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 168,
+    "name": "Tejas Networks",
+    "originalNames": [
+      "Tejas Networks"
+    ],
+    "section": "D",
+    "category": "Indian technology, telecom, digital platforms and other product businesses",
+    "currentUrl": "https://www.tejasnetworks.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 169,
+    "name": "C-DOT",
+    "originalNames": [
+      "C-DOT"
+    ],
+    "section": "D",
+    "category": "Indian technology, telecom, digital platforms and other product businesses",
+    "currentUrl": "https://www.cdot.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 170,
+    "name": "MapmyIndia",
+    "originalNames": [
+      "MapmyIndia"
+    ],
+    "section": "D",
+    "category": "Indian technology, telecom, digital platforms and other product businesses",
+    "currentUrl": "https://www.mapmyindia.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 171,
+    "name": "ideaForge",
+    "originalNames": [
+      "ideaForge"
+    ],
+    "section": "D",
+    "category": "Indian technology, telecom, digital platforms and other product businesses",
+    "currentUrl": "https://www.ideaforge.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 172,
+    "name": "Ather Energy",
+    "originalNames": [
+      "Ather Energy"
+    ],
+    "section": "D",
+    "category": "Indian technology, telecom, digital platforms and other product businesses",
+    "currentUrl": "https://www.atherenergy.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 173,
+    "name": "Ola Electric",
+    "originalNames": [
+      "Ola Electric"
+    ],
+    "section": "D",
+    "category": "Indian technology, telecom, digital platforms and other product businesses",
+    "currentUrl": "https://www.olaelectric.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 174,
+    "name": "Ola",
+    "originalNames": [
+      "Ola"
+    ],
+    "section": "D",
+    "category": "Indian technology, telecom, digital platforms and other product businesses",
+    "currentUrl": "https://www.ola.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 175,
+    "name": "Rapido",
+    "originalNames": [
+      "Rapido"
+    ],
+    "section": "D",
+    "category": "Indian technology, telecom, digital platforms and other product businesses",
+    "currentUrl": "https://www.rapido.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 176,
+    "name": "Netradyne",
+    "originalNames": [
+      "Netradyne"
+    ],
+    "section": "D",
+    "category": "Indian technology, telecom, digital platforms and other product businesses",
+    "currentUrl": "https://www.netradyne.com/careers",
+    "integrationStatus": "LIVE_API"
+  },
+  {
+    "index": 177,
+    "name": "Exponent Energy",
+    "originalNames": [
+      "Exponent Energy"
+    ],
+    "section": "D",
+    "category": "Indian technology, telecom, digital platforms and other product businesses",
+    "currentUrl": "https://www.exponentenergy.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 178,
+    "name": "Ample",
+    "originalNames": [
+      "Ample"
+    ],
+    "section": "D",
+    "category": "Indian technology, telecom, digital platforms and other product businesses",
+    "currentUrl": "https://www.ample.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 179,
+    "name": "Skyroot Aerospace",
+    "originalNames": [
+      "Skyroot Aerospace"
+    ],
+    "section": "D",
+    "category": "Indian technology, telecom, digital platforms and other product businesses",
+    "currentUrl": "https://www.skyrootaerospace.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 180,
+    "name": "Agnikul Cosmos",
+    "originalNames": [
+      "Agnikul Cosmos"
+    ],
+    "section": "D",
+    "category": "Indian technology, telecom, digital platforms and other product businesses",
+    "currentUrl": "https://www.agnikulcosmos.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 181,
+    "name": "Pixxel",
+    "originalNames": [
+      "Pixxel"
+    ],
+    "section": "D",
+    "category": "Indian technology, telecom, digital platforms and other product businesses",
+    "currentUrl": "https://www.pixxel.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 182,
+    "name": "Digantara",
+    "originalNames": [
+      "Digantara"
+    ],
+    "section": "D",
+    "category": "Indian technology, telecom, digital platforms and other product businesses",
+    "currentUrl": "https://www.digantara.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 183,
+    "name": "Sarvam AI",
+    "originalNames": [
+      "Sarvam AI"
+    ],
+    "section": "D",
+    "category": "Indian technology, telecom, digital platforms and other product businesses",
+    "currentUrl": "https://www.sarvamai.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 184,
+    "name": "Krutrim",
+    "originalNames": [
+      "Krutrim"
+    ],
+    "section": "D",
+    "category": "Indian technology, telecom, digital platforms and other product businesses",
+    "currentUrl": "https://www.krutrim.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 185,
+    "name": "Qure.ai",
+    "originalNames": [
+      "Qure.ai"
+    ],
+    "section": "D",
+    "category": "Indian technology, telecom, digital platforms and other product businesses",
+    "currentUrl": "https://www.qureai.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 186,
+    "name": "Fractal Analytics",
+    "originalNames": [
+      "Fractal Analytics"
+    ],
+    "section": "D",
+    "category": "Indian technology, telecom, digital platforms and other product businesses",
+    "currentUrl": "https://www.fractalanalytics.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 187,
+    "name": "Tredence",
+    "originalNames": [
+      "Tredence"
+    ],
+    "section": "D",
+    "category": "Indian technology, telecom, digital platforms and other product businesses",
+    "currentUrl": "https://www.tredence.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 188,
+    "name": "Mu Sigma",
+    "originalNames": [
+      "Mu Sigma"
+    ],
+    "section": "D",
+    "category": "Indian technology, telecom, digital platforms and other product businesses",
+    "currentUrl": "https://www.musigma.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 189,
+    "name": "LatentView Analytics",
+    "originalNames": [
+      "LatentView Analytics"
+    ],
+    "section": "D",
+    "category": "Indian technology, telecom, digital platforms and other product businesses",
+    "currentUrl": "https://www.latentviewanalytics.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 190,
+    "name": "Tiger Analytics",
+    "originalNames": [
+      "Tiger Analytics"
+    ],
+    "section": "D",
+    "category": "Indian technology, telecom, digital platforms and other product businesses",
+    "currentUrl": "https://www.tigeranalytics.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 191,
+    "name": "Quantiphi",
+    "originalNames": [
+      "Quantiphi"
+    ],
+    "section": "D",
+    "category": "Indian technology, telecom, digital platforms and other product businesses",
+    "currentUrl": "https://www.quantiphi.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 192,
+    "name": "Sigmoid",
+    "originalNames": [
+      "Sigmoid"
+    ],
+    "section": "D",
+    "category": "Indian technology, telecom, digital platforms and other product businesses",
+    "currentUrl": "https://www.sigmoid.com/careers/",
+    "integrationStatus": "LIVE_API"
+  },
+  {
+    "index": 193,
+    "name": "BookMyShow",
+    "originalNames": [
+      "BookMyShow"
+    ],
+    "section": "D",
+    "category": "Indian technology, telecom, digital platforms and other product businesses",
+    "currentUrl": "https://www.bookmyshow.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 194,
+    "name": "ShareChat",
+    "originalNames": [
+      "ShareChat",
+      "Moj"
+    ],
+    "section": "D",
+    "category": "Indian technology, telecom, digital platforms and other product businesses",
+    "currentUrl": "https://www.sharechat.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 195,
+    "name": "VerSe Innovation (Dailyhunt)",
+    "originalNames": [
+      "VerSe Innovation (Dailyhunt)"
+    ],
+    "section": "D",
+    "category": "Indian technology, telecom, digital platforms and other product businesses",
+    "currentUrl": "https://verse.in/careers/",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 196,
+    "name": "InMobi",
+    "originalNames": [
+      "InMobi",
+      "Glance"
+    ],
+    "section": "D",
+    "category": "Indian technology, telecom, digital platforms and other product businesses",
+    "currentUrl": "https://www.inmobi.com/company/careers",
+    "integrationStatus": "LIVE_API"
+  },
+  {
+    "index": 197,
+    "name": "Gameskraft",
+    "originalNames": [
+      "Gameskraft"
+    ],
+    "section": "D",
+    "category": "Indian technology, telecom, digital platforms and other product businesses",
+    "currentUrl": "https://www.gameskraft.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 198,
+    "name": "Nazara Technologies",
+    "originalNames": [
+      "Nazara Technologies"
+    ],
+    "section": "D",
+    "category": "Indian technology, telecom, digital platforms and other product businesses",
+    "currentUrl": "https://www.nazaratechnologies.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 199,
+    "name": "MakeMyTrip",
+    "originalNames": [
+      "MakeMyTrip"
+    ],
+    "section": "D",
+    "category": "Indian technology, telecom, digital platforms and other product businesses",
+    "currentUrl": "https://www.makemytrip.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 200,
+    "name": "ixigo",
+    "originalNames": [
+      "ixigo"
+    ],
+    "section": "D",
+    "category": "Indian technology, telecom, digital platforms and other product businesses",
+    "currentUrl": "https://www.ixigo.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 201,
+    "name": "redBus",
+    "originalNames": [
+      "redBus"
+    ],
+    "section": "D",
+    "category": "Indian technology, telecom, digital platforms and other product businesses",
+    "currentUrl": "https://www.redbus.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 202,
+    "name": "Yatra",
+    "originalNames": [
+      "Yatra"
+    ],
+    "section": "D",
+    "category": "Indian technology, telecom, digital platforms and other product businesses",
+    "currentUrl": "https://www.yatra.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 203,
+    "name": "OYO",
+    "originalNames": [
+      "OYO"
+    ],
+    "section": "D",
+    "category": "Indian technology, telecom, digital platforms and other product businesses",
+    "currentUrl": "https://www.oyo.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 204,
+    "name": "Practo",
+    "originalNames": [
+      "Practo"
+    ],
+    "section": "D",
+    "category": "Indian technology, telecom, digital platforms and other product businesses",
+    "currentUrl": "https://www.practo.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 205,
+    "name": "PharmEasy",
+    "originalNames": [
+      "PharmEasy"
+    ],
+    "section": "D",
+    "category": "Indian technology, telecom, digital platforms and other product businesses",
+    "currentUrl": "https://www.pharmeasy.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 206,
+    "name": "Tata 1mg",
+    "originalNames": [
+      "Tata 1mg"
+    ],
+    "section": "D",
+    "category": "Indian technology, telecom, digital platforms and other product businesses",
+    "currentUrl": "https://www.1mg.com/jobs",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 207,
+    "name": "Healthify",
+    "originalNames": [
+      "Healthify"
+    ],
+    "section": "D",
+    "category": "Indian technology, telecom, digital platforms and other product businesses",
+    "currentUrl": "https://www.healthify.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 208,
+    "name": "Cult.fit",
+    "originalNames": [
+      "Cult.fit"
+    ],
+    "section": "D",
+    "category": "Indian technology, telecom, digital platforms and other product businesses",
+    "currentUrl": "https://www.cultfit.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 209,
+    "name": "Licious",
+    "originalNames": [
+      "Licious"
+    ],
+    "section": "D",
+    "category": "Indian technology, telecom, digital platforms and other product businesses",
+    "currentUrl": "https://www.licious.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 210,
+    "name": "Country Delight",
+    "originalNames": [
+      "Country Delight"
+    ],
+    "section": "D",
+    "category": "Indian technology, telecom, digital platforms and other product businesses",
+    "currentUrl": "https://www.countrydelight.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 211,
+    "name": "Fynd",
+    "originalNames": [
+      "Fynd"
+    ],
+    "section": "D",
+    "category": "Indian technology, telecom, digital platforms and other product businesses",
+    "currentUrl": "https://www.fynd.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 212,
+    "name": "Pepperfry",
+    "originalNames": [
+      "Pepperfry"
+    ],
+    "section": "D",
+    "category": "Indian technology, telecom, digital platforms and other product businesses",
+    "currentUrl": "https://www.pepperfry.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 213,
+    "name": "Wakefit",
+    "originalNames": [
+      "Wakefit"
+    ],
+    "section": "D",
+    "category": "Indian technology, telecom, digital platforms and other product businesses",
+    "currentUrl": "https://www.wakefit.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 214,
+    "name": "Goldman Sachs Engineering",
+    "originalNames": [
+      "Goldman Sachs Engineering"
+    ],
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "currentUrl": "https://www.goldmansachsengineering.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 215,
+    "name": "JPMorgan Chase",
+    "originalNames": [
+      "JPMorgan Chase"
+    ],
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "currentUrl": "https://www.jpmorganchase.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 216,
+    "name": "Morgan Stanley",
+    "originalNames": [
+      "Morgan Stanley"
+    ],
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "currentUrl": "https://www.morganstanley.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 217,
+    "name": "American Express",
+    "originalNames": [
+      "American Express"
+    ],
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "currentUrl": "https://www.americanexpress.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 218,
+    "name": "Visa",
+    "originalNames": [
+      "Visa"
+    ],
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "currentUrl": "https://www.visa.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 219,
+    "name": "Mastercard",
+    "originalNames": [
+      "Mastercard"
+    ],
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "currentUrl": "https://www.mastercard.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 220,
+    "name": "Bloomberg",
+    "originalNames": [
+      "Bloomberg"
+    ],
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "currentUrl": "https://www.bloomberg.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 221,
+    "name": "Fidelity Investments",
+    "originalNames": [
+      "Fidelity Investments"
+    ],
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "currentUrl": "https://www.fidelityinvestments.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 222,
+    "name": "Nasdaq",
+    "originalNames": [
+      "Nasdaq"
+    ],
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "currentUrl": "https://www.nasdaq.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 223,
+    "name": "S&P Global",
+    "originalNames": [
+      "S&P Global"
+    ],
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "currentUrl": "https://www.spglobal.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 224,
+    "name": "Moody's",
+    "originalNames": [
+      "Moody's"
+    ],
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "currentUrl": "https://www.moodys.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 225,
+    "name": "MSCI",
+    "originalNames": [
+      "MSCI"
+    ],
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "currentUrl": "https://www.msci.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 226,
+    "name": "BlackRock",
+    "originalNames": [
+      "BlackRock"
+    ],
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "currentUrl": "https://www.blackrock.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 227,
+    "name": "UBS",
+    "originalNames": [
+      "UBS"
+    ],
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "currentUrl": "https://www.ubs.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 228,
+    "name": "Deutsche Bank",
+    "originalNames": [
+      "Deutsche Bank"
+    ],
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "currentUrl": "https://www.deutschebank.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 229,
+    "name": "Barclays",
+    "originalNames": [
+      "Barclays"
+    ],
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "currentUrl": "https://www.barclays.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 230,
+    "name": "HSBC",
+    "originalNames": [
+      "HSBC"
+    ],
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "currentUrl": "https://www.hsbc.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 231,
+    "name": "Wells Fargo",
+    "originalNames": [
+      "Wells Fargo"
+    ],
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "currentUrl": "https://www.wellsfargo.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 232,
+    "name": "Bank of America",
+    "originalNames": [
+      "Bank of America"
+    ],
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "currentUrl": "https://www.bankofamerica.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 233,
+    "name": "Societe Generale",
+    "originalNames": [
+      "Societe Generale"
+    ],
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "currentUrl": "https://www.societegenerale.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 234,
+    "name": "BNP Paribas",
+    "originalNames": [
+      "BNP Paribas"
+    ],
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "currentUrl": "https://www.bnpparibas.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 235,
+    "name": "Citi",
+    "originalNames": [
+      "Citi"
+    ],
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "currentUrl": "https://www.citi.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 236,
+    "name": "State Street",
+    "originalNames": [
+      "State Street"
+    ],
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "currentUrl": "https://www.statestreet.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 237,
+    "name": "Northern Trust",
+    "originalNames": [
+      "Northern Trust"
+    ],
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "currentUrl": "https://www.northerntrust.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 238,
+    "name": "Broadridge",
+    "originalNames": [
+      "Broadridge"
+    ],
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "currentUrl": "https://www.broadridge.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 239,
+    "name": "Fiserv",
+    "originalNames": [
+      "Fiserv"
+    ],
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "currentUrl": "https://www.fiserv.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 240,
+    "name": "FIS",
+    "originalNames": [
+      "FIS"
+    ],
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "currentUrl": "https://www.fis.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 241,
+    "name": "Temenos",
+    "originalNames": [
+      "Temenos"
+    ],
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "currentUrl": "https://www.temenos.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 242,
+    "name": "Guidewire",
+    "originalNames": [
+      "Guidewire"
+    ],
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "currentUrl": "https://www.guidewire.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 243,
+    "name": "Verisk",
+    "originalNames": [
+      "Verisk"
+    ],
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "currentUrl": "https://www.verisk.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 244,
+    "name": "Wolters Kluwer",
+    "originalNames": [
+      "Wolters Kluwer"
+    ],
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "currentUrl": "https://www.wolterskluwer.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 245,
+    "name": "Thomson Reuters",
+    "originalNames": [
+      "Thomson Reuters"
+    ],
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "currentUrl": "https://www.thomsonreuters.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 246,
+    "name": "RELX",
+    "originalNames": [
+      "RELX"
+    ],
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "currentUrl": "https://www.relx.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 247,
+    "name": "Elsevier",
+    "originalNames": [
+      "Elsevier"
+    ],
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "currentUrl": "https://www.elsevier.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 248,
+    "name": "Gartner",
+    "originalNames": [
+      "Gartner"
+    ],
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "currentUrl": "https://www.gartner.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 249,
+    "name": "Morningstar",
+    "originalNames": [
+      "Morningstar"
+    ],
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "currentUrl": "https://www.morningstar.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 250,
+    "name": "Nielsen",
+    "originalNames": [
+      "Nielsen"
+    ],
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "currentUrl": "https://www.nielsen.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 251,
+    "name": "Warner Bros. Discovery",
+    "originalNames": [
+      "Warner Bros. Discovery"
+    ],
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "currentUrl": "https://www.warnerbrosdiscovery.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 252,
+    "name": "Disney",
+    "originalNames": [
+      "Disney"
+    ],
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "currentUrl": "https://www.disney.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 253,
+    "name": "Sony Interactive Entertainment",
+    "originalNames": [
+      "Sony Interactive Entertainment"
+    ],
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "currentUrl": "https://www.sonyinteractive.com/en/careers/",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 254,
+    "name": "Electronic Arts (EA)",
+    "originalNames": [
+      "Electronic Arts (EA)"
+    ],
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "currentUrl": "https://www.electronicartsea.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 255,
+    "name": "Ubisoft",
+    "originalNames": [
+      "Ubisoft"
+    ],
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "currentUrl": "https://www.ubisoft.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 256,
+    "name": "Rockstar Games",
+    "originalNames": [
+      "Rockstar Games"
+    ],
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "currentUrl": "https://www.rockstargames.com/careers",
+    "integrationStatus": "LIVE_API"
+  },
+  {
+    "index": 257,
+    "name": "Zynga",
+    "originalNames": [
+      "Zynga"
+    ],
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "currentUrl": "https://www.zynga.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 258,
+    "name": "Unity",
+    "originalNames": [
+      "Unity"
+    ],
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "currentUrl": "https://www.unity.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 259,
+    "name": "Epic Games",
+    "originalNames": [
+      "Epic Games"
+    ],
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "currentUrl": "https://www.epicgames.com/site/en-US/careers",
+    "integrationStatus": "LIVE_API"
+  },
+  {
+    "index": 260,
+    "name": "Take-Two Interactive",
+    "originalNames": [
+      "Take-Two Interactive"
+    ],
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "currentUrl": "https://www.taketwointeractive.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 261,
+    "name": "Dolby",
+    "originalNames": [
+      "Dolby"
+    ],
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "currentUrl": "https://www.dolby.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 262,
+    "name": "Harman",
+    "originalNames": [
+      "Harman"
+    ],
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "currentUrl": "https://www.harman.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 263,
+    "name": "Mercedes-Benz Research and Development India",
+    "originalNames": [
+      "Mercedes-Benz Research and Development India"
+    ],
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "currentUrl": "https://www.mercedesbenzresearchanddevelopmentindia.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 264,
+    "name": "BMW Group Technology Office India",
+    "originalNames": [
+      "BMW Group Technology Office India"
+    ],
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "currentUrl": "https://www.bmwgrouptechnologyofficeindia.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 265,
+    "name": "Volkswagen Group Technology Solutions",
+    "originalNames": [
+      "Volkswagen Group Technology Solutions"
+    ],
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "currentUrl": "https://www.volkswagengrouptechnologysolutions.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 266,
+    "name": "Volvo Group",
+    "originalNames": [
+      "Volvo Group"
+    ],
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "currentUrl": "https://www.volvogroup.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 267,
+    "name": "Toyota Connected",
+    "originalNames": [
+      "Toyota Connected"
+    ],
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "currentUrl": "https://www.toyotaconnected.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 268,
+    "name": "Ford",
+    "originalNames": [
+      "Ford"
+    ],
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "currentUrl": "https://www.ford.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 269,
+    "name": "General Motors",
+    "originalNames": [
+      "General Motors"
+    ],
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "currentUrl": "https://www.generalmotors.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 270,
+    "name": "John Deere",
+    "originalNames": [
+      "John Deere"
+    ],
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "currentUrl": "https://www.johndeere.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 271,
+    "name": "Caterpillar",
+    "originalNames": [
+      "Caterpillar"
+    ],
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "currentUrl": "https://www.caterpillar.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 272,
+    "name": "Honeywell",
+    "originalNames": [
+      "Honeywell"
+    ],
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "currentUrl": "https://www.honeywell.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 273,
+    "name": "ABB",
+    "originalNames": [
+      "ABB"
+    ],
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "currentUrl": "https://www.abb.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 274,
+    "name": "Emerson",
+    "originalNames": [
+      "Emerson"
+    ],
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "currentUrl": "https://www.emerson.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 275,
+    "name": "Rockwell Automation",
+    "originalNames": [
+      "Rockwell Automation"
+    ],
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "currentUrl": "https://www.rockwellautomation.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 276,
+    "name": "Airbus",
+    "originalNames": [
+      "Airbus"
+    ],
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "currentUrl": "https://www.airbus.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 277,
+    "name": "Boeing",
+    "originalNames": [
+      "Boeing"
+    ],
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "currentUrl": "https://www.boeing.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 278,
+    "name": "RTX",
+    "originalNames": [
+      "RTX"
+    ],
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "currentUrl": "https://www.rtx.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 279,
+    "name": "Thales",
+    "originalNames": [
+      "Thales"
+    ],
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "currentUrl": "https://www.thales.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 280,
+    "name": "Lockheed Martin",
+    "originalNames": [
+      "Lockheed Martin"
+    ],
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "currentUrl": "https://www.lockheedmartin.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 281,
+    "name": "Medtronic",
+    "originalNames": [
+      "Medtronic"
+    ],
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "currentUrl": "https://www.medtronic.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 282,
+    "name": "Siemens Healthineers",
+    "originalNames": [
+      "Siemens Healthineers"
+    ],
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "currentUrl": "https://www.siemens-healthineers.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 283,
+    "name": "Roche",
+    "originalNames": [
+      "Roche"
+    ],
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "currentUrl": "https://www.roche.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 284,
+    "name": "AstraZeneca",
+    "originalNames": [
+      "AstraZeneca"
+    ],
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "currentUrl": "https://www.astrazeneca.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 285,
+    "name": "Eli Lilly",
+    "originalNames": [
+      "Eli Lilly"
+    ],
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "currentUrl": "https://www.elililly.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 286,
+    "name": "Novo Nordisk",
+    "originalNames": [
+      "Novo Nordisk"
+    ],
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "currentUrl": "https://www.novonordisk.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 287,
+    "name": "IQVIA",
+    "originalNames": [
+      "IQVIA"
+    ],
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "currentUrl": "https://www.iqvia.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 288,
+    "name": "Optum",
+    "originalNames": [
+      "Optum"
+    ],
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "currentUrl": "https://www.optum.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 289,
+    "name": "UnitedHealth Group",
+    "originalNames": [
+      "UnitedHealth Group"
+    ],
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "currentUrl": "https://www.unitedhealthgroup.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 290,
+    "name": "Thermo Fisher Scientific",
+    "originalNames": [
+      "Thermo Fisher Scientific"
+    ],
+    "section": "E",
+    "category": "International product companies and engineering employers",
+    "currentUrl": "https://www.thermofisherscientific.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 291,
+    "name": "Tata Consultancy Services (TCS)",
+    "originalNames": [
+      "Tata Consultancy Services (TCS)"
+    ],
+    "section": "F",
+    "category": "Major IT service companies",
+    "currentUrl": "https://www.tcs.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 292,
+    "name": "Infosys",
+    "originalNames": [
+      "Infosys"
+    ],
+    "section": "F",
+    "category": "Major IT service companies",
+    "currentUrl": "https://www.infosys.com/careers.html",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 293,
+    "name": "Wipro",
+    "originalNames": [
+      "Wipro"
+    ],
+    "section": "F",
+    "category": "Major IT service companies",
+    "currentUrl": "https://careers.wipro.com/",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 294,
+    "name": "HCLTech",
+    "originalNames": [
+      "HCLTech"
+    ],
+    "section": "F",
+    "category": "Major IT service companies",
+    "currentUrl": "https://www.hcltech.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 295,
+    "name": "Tech Mahindra",
+    "originalNames": [
+      "Tech Mahindra"
+    ],
+    "section": "F",
+    "category": "Major IT service companies",
+    "currentUrl": "https://careers.techmahindra.com/",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 296,
+    "name": "Cognizant",
+    "originalNames": [
+      "Cognizant"
+    ],
+    "section": "F",
+    "category": "Major IT service companies",
+    "currentUrl": "https://careers.cognizant.com/global-en/",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 297,
+    "name": "Accenture",
+    "originalNames": [
+      "Accenture",
+      "Accenture Strategy & Consulting"
+    ],
+    "section": "F,G",
+    "category": "Major IT service companies",
+    "currentUrl": "https://www.accenture.com/in-en/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 298,
+    "name": "Capgemini",
+    "originalNames": [
+      "Capgemini",
+      "Capgemini Invent",
+      "Capgemini Engineering"
+    ],
+    "section": "F,G,H",
+    "category": "Major IT service companies",
+    "currentUrl": "https://www.capgemini.com/in-en/careers/",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 299,
+    "name": "IBM Consulting",
+    "originalNames": [
+      "IBM Consulting"
+    ],
+    "section": "F",
+    "category": "Major IT service companies",
+    "currentUrl": "https://www.ibmconsulting.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 300,
+    "name": "NTT DATA",
+    "originalNames": [
+      "NTT DATA"
+    ],
+    "section": "F",
+    "category": "Major IT service companies",
+    "currentUrl": "https://www.nttdata.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 301,
+    "name": "DXC Technology",
+    "originalNames": [
+      "DXC Technology"
+    ],
+    "section": "F",
+    "category": "Major IT service companies",
+    "currentUrl": "https://www.dxctechnology.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 302,
+    "name": "CGI",
+    "originalNames": [
+      "CGI"
+    ],
+    "section": "F",
+    "category": "Major IT service companies",
+    "currentUrl": "https://www.cgi.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 303,
+    "name": "LTIMindtree",
+    "originalNames": [
+      "LTIMindtree",
+      "L&T Infotech legacy organization"
+    ],
+    "section": "F",
+    "category": "Major IT service companies",
+    "currentUrl": "https://www.ltimindtree.com/careers/",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 304,
+    "name": "Persistent Systems",
+    "originalNames": [
+      "Persistent Systems"
+    ],
+    "section": "F",
+    "category": "Major IT service companies",
+    "currentUrl": "https://www.persistent.com/careers/",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 305,
+    "name": "Mphasis",
+    "originalNames": [
+      "Mphasis"
+    ],
+    "section": "F",
+    "category": "Major IT service companies",
+    "currentUrl": "https://www.mphasis.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 306,
+    "name": "Hexaware Technologies",
+    "originalNames": [
+      "Hexaware Technologies"
+    ],
+    "section": "F",
+    "category": "Major IT service companies",
+    "currentUrl": "https://www.hexawaretechnologies.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 307,
+    "name": "Coforge",
+    "originalNames": [
+      "Coforge"
+    ],
+    "section": "F",
+    "category": "Major IT service companies",
+    "currentUrl": "https://www.coforge.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 308,
+    "name": "Birlasoft",
+    "originalNames": [
+      "Birlasoft"
+    ],
+    "section": "F",
+    "category": "Major IT service companies",
+    "currentUrl": "https://www.birlasoft.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 309,
+    "name": "L&T Technology Services (LTTS)",
+    "originalNames": [
+      "L&T Technology Services (LTTS)"
+    ],
+    "section": "F",
+    "category": "Major IT service companies",
+    "currentUrl": "https://www.lttechnologyservicesltts.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 310,
+    "name": "KPIT Technologies",
+    "originalNames": [
+      "KPIT Technologies"
+    ],
+    "section": "F",
+    "category": "Major IT service companies",
+    "currentUrl": "https://www.kpittechnologies.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 311,
+    "name": "Cyient",
+    "originalNames": [
+      "Cyient"
+    ],
+    "section": "F",
+    "category": "Major IT service companies",
+    "currentUrl": "https://www.cyient.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 312,
+    "name": "Sonata Software",
+    "originalNames": [
+      "Sonata Software"
+    ],
+    "section": "F",
+    "category": "Major IT service companies",
+    "currentUrl": "https://www.sonatasoftware.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 313,
+    "name": "Zensar Technologies",
+    "originalNames": [
+      "Zensar Technologies"
+    ],
+    "section": "F",
+    "category": "Major IT service companies",
+    "currentUrl": "https://www.zensartechnologies.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 314,
+    "name": "eClerx",
+    "originalNames": [
+      "eClerx"
+    ],
+    "section": "F",
+    "category": "Major IT service companies",
+    "currentUrl": "https://www.eclerx.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 315,
+    "name": "Happiest Minds",
+    "originalNames": [
+      "Happiest Minds"
+    ],
+    "section": "F",
+    "category": "Major IT service companies",
+    "currentUrl": "https://www.happiestminds.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 316,
+    "name": "Tata Technologies",
+    "originalNames": [
+      "Tata Technologies"
+    ],
+    "section": "F",
+    "category": "Major IT service companies",
+    "currentUrl": "https://www.tatatechnologies.com/careers/",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 317,
+    "name": "UST",
+    "originalNames": [
+      "UST"
+    ],
+    "section": "F",
+    "category": "Major IT service companies",
+    "currentUrl": "https://www.ust.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 318,
+    "name": "Virtusa",
+    "originalNames": [
+      "Virtusa"
+    ],
+    "section": "F",
+    "category": "Major IT service companies",
+    "currentUrl": "https://www.virtusa.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 319,
+    "name": "EPAM Systems",
+    "originalNames": [
+      "EPAM Systems"
+    ],
+    "section": "F",
+    "category": "Major IT service companies",
+    "currentUrl": "https://www.epamsystems.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 320,
+    "name": "Globant",
+    "originalNames": [
+      "Globant"
+    ],
+    "section": "F",
+    "category": "Major IT service companies",
+    "currentUrl": "https://www.globant.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 321,
+    "name": "Publicis Sapient",
+    "originalNames": [
+      "Publicis Sapient"
+    ],
+    "section": "F",
+    "category": "Major IT service companies",
+    "currentUrl": "https://www.publicissapient.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 322,
+    "name": "Nagarro",
+    "originalNames": [
+      "Nagarro"
+    ],
+    "section": "F",
+    "category": "Major IT service companies",
+    "currentUrl": "https://www.nagarro.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 323,
+    "name": "Thoughtworks",
+    "originalNames": [
+      "Thoughtworks"
+    ],
+    "section": "F",
+    "category": "Major IT service companies",
+    "currentUrl": "https://www.thoughtworks.com/careers",
+    "integrationStatus": "LIVE_API"
+  },
+  {
+    "index": 324,
+    "name": "Endava",
+    "originalNames": [
+      "Endava"
+    ],
+    "section": "F",
+    "category": "Major IT service companies",
+    "currentUrl": "https://www.endava.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 325,
+    "name": "Sopra Steria",
+    "originalNames": [
+      "Sopra Steria"
+    ],
+    "section": "F",
+    "category": "Major IT service companies",
+    "currentUrl": "https://www.soprasteria.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 326,
+    "name": "Atos",
+    "originalNames": [
+      "Atos"
+    ],
+    "section": "F",
+    "category": "Major IT service companies",
+    "currentUrl": "https://www.atos.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 327,
+    "name": "Eviden",
+    "originalNames": [
+      "Eviden"
+    ],
+    "section": "F",
+    "category": "Major IT service companies",
+    "currentUrl": "https://www.eviden.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 328,
+    "name": "Kyndryl",
+    "originalNames": [
+      "Kyndryl"
+    ],
+    "section": "F",
+    "category": "Major IT service companies",
+    "currentUrl": "https://www.kyndryl.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 329,
+    "name": "Perficient",
+    "originalNames": [
+      "Perficient"
+    ],
+    "section": "F",
+    "category": "Major IT service companies",
+    "currentUrl": "https://www.perficient.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 330,
+    "name": "Slalom",
+    "originalNames": [
+      "Slalom"
+    ],
+    "section": "F",
+    "category": "Major IT service companies",
+    "currentUrl": "https://www.slalom.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 331,
+    "name": "Avanade",
+    "originalNames": [
+      "Avanade"
+    ],
+    "section": "F",
+    "category": "Major IT service companies",
+    "currentUrl": "https://www.avanade.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 332,
+    "name": "Alight Solutions",
+    "originalNames": [
+      "Alight Solutions"
+    ],
+    "section": "F",
+    "category": "Major IT service companies",
+    "currentUrl": "https://www.alightsolutions.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 333,
+    "name": "Genpact",
+    "originalNames": [
+      "Genpact"
+    ],
+    "section": "F",
+    "category": "Major IT service companies",
+    "currentUrl": "https://www.genpact.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 334,
+    "name": "EXL",
+    "originalNames": [
+      "EXL"
+    ],
+    "section": "F",
+    "category": "Major IT service companies",
+    "currentUrl": "https://www.exl.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 335,
+    "name": "WNS",
+    "originalNames": [
+      "WNS"
+    ],
+    "section": "F",
+    "category": "Major IT service companies",
+    "currentUrl": "https://www.wns.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 336,
+    "name": "Concentrix",
+    "originalNames": [
+      "Concentrix"
+    ],
+    "section": "F",
+    "category": "Major IT service companies",
+    "currentUrl": "https://www.concentrix.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 337,
+    "name": "Foundever",
+    "originalNames": [
+      "Foundever"
+    ],
+    "section": "F",
+    "category": "Major IT service companies",
+    "currentUrl": "https://www.foundever.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 338,
+    "name": "Sutherland",
+    "originalNames": [
+      "Sutherland"
+    ],
+    "section": "F",
+    "category": "Major IT service companies",
+    "currentUrl": "https://www.sutherland.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 339,
+    "name": "Teleperformance",
+    "originalNames": [
+      "Teleperformance"
+    ],
+    "section": "F",
+    "category": "Major IT service companies",
+    "currentUrl": "https://www.teleperformance.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 340,
+    "name": "Firstsource",
+    "originalNames": [
+      "Firstsource"
+    ],
+    "section": "F",
+    "category": "Major IT service companies",
+    "currentUrl": "https://www.firstsource.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 341,
+    "name": "Hinduja Global Solutions (HGS)",
+    "originalNames": [
+      "Hinduja Global Solutions (HGS)"
+    ],
+    "section": "F",
+    "category": "Major IT service companies",
+    "currentUrl": "https://www.hindujaglobalsolutionshgs.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 342,
+    "name": "Mastek",
+    "originalNames": [
+      "Mastek"
+    ],
+    "section": "F",
+    "category": "Major IT service companies",
+    "currentUrl": "https://www.mastek.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 343,
+    "name": "R Systems",
+    "originalNames": [
+      "R Systems"
+    ],
+    "section": "F",
+    "category": "Major IT service companies",
+    "currentUrl": "https://www.rsystems.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 344,
+    "name": "3i Infotech",
+    "originalNames": [
+      "3i Infotech"
+    ],
+    "section": "F",
+    "category": "Major IT service companies",
+    "currentUrl": "https://www.3iinfotech.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 345,
+    "name": "Intellect Design Arena",
+    "originalNames": [
+      "Intellect Design Arena"
+    ],
+    "section": "F",
+    "category": "Major IT service companies",
+    "currentUrl": "https://www.intellectdesignarena.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 346,
+    "name": "Datamatics",
+    "originalNames": [
+      "Datamatics"
+    ],
+    "section": "F",
+    "category": "Major IT service companies",
+    "currentUrl": "https://www.datamatics.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 347,
+    "name": "Cigniti Technologies",
+    "originalNames": [
+      "Cigniti Technologies"
+    ],
+    "section": "F",
+    "category": "Major IT service companies",
+    "currentUrl": "https://www.cignititechnologies.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 348,
+    "name": "Qualitest",
+    "originalNames": [
+      "Qualitest"
+    ],
+    "section": "F",
+    "category": "Major IT service companies",
+    "currentUrl": "https://www.qualitest.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 349,
+    "name": "GlobalLogic",
+    "originalNames": [
+      "GlobalLogic"
+    ],
+    "section": "F",
+    "category": "Major IT service companies",
+    "currentUrl": "https://www.globallogic.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 350,
+    "name": "HARMAN Digital Transformation Solutions",
+    "originalNames": [
+      "HARMAN Digital Transformation Solutions"
+    ],
+    "section": "F",
+    "category": "Major IT service companies",
+    "currentUrl": "https://www.harmandigitaltransformationsolutions.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 351,
+    "name": "Quest Global",
+    "originalNames": [
+      "Quest Global"
+    ],
+    "section": "F",
+    "category": "Major IT service companies",
+    "currentUrl": "https://www.questglobal.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 352,
+    "name": "Akkodis",
+    "originalNames": [
+      "Akkodis"
+    ],
+    "section": "F",
+    "category": "Major IT service companies",
+    "currentUrl": "https://www.akkodis.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 353,
+    "name": "Alten",
+    "originalNames": [
+      "Alten"
+    ],
+    "section": "F",
+    "category": "Major IT service companies",
+    "currentUrl": "https://www.alten.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 354,
+    "name": "Bertrandt",
+    "originalNames": [
+      "Bertrandt"
+    ],
+    "section": "F",
+    "category": "Major IT service companies",
+    "currentUrl": "https://www.bertrandt.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 355,
+    "name": "Deloitte",
+    "originalNames": [
+      "Deloitte"
+    ],
+    "section": "G",
+    "category": "IT consulting and professional services",
+    "currentUrl": "https://jobsindia.deloitte.com/",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 356,
+    "name": "PwC",
+    "originalNames": [
+      "PwC"
+    ],
+    "section": "G",
+    "category": "IT consulting and professional services",
+    "currentUrl": "https://www.pwc.in/careers.html",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 357,
+    "name": "EY",
+    "originalNames": [
+      "EY"
+    ],
+    "section": "G",
+    "category": "IT consulting and professional services",
+    "currentUrl": "https://www.ey.com/en_in/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 358,
+    "name": "KPMG",
+    "originalNames": [
+      "KPMG"
+    ],
+    "section": "G",
+    "category": "IT consulting and professional services",
+    "currentUrl": "https://kpmg.com/in/en/home/careers.html",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 359,
+    "name": "McKinsey & Company",
+    "originalNames": [
+      "McKinsey & Company"
+    ],
+    "section": "G",
+    "category": "IT consulting and professional services",
+    "currentUrl": "https://www.mckinseycompany.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 360,
+    "name": "Boston Consulting Group (BCG)",
+    "originalNames": [
+      "Boston Consulting Group (BCG)"
+    ],
+    "section": "G",
+    "category": "IT consulting and professional services",
+    "currentUrl": "https://www.bostonconsultinggroupbcg.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 361,
+    "name": "Bain & Company",
+    "originalNames": [
+      "Bain & Company"
+    ],
+    "section": "G",
+    "category": "IT consulting and professional services",
+    "currentUrl": "https://www.baincompany.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 362,
+    "name": "Kearney",
+    "originalNames": [
+      "Kearney"
+    ],
+    "section": "G",
+    "category": "IT consulting and professional services",
+    "currentUrl": "https://www.kearney.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 363,
+    "name": "Oliver Wyman",
+    "originalNames": [
+      "Oliver Wyman"
+    ],
+    "section": "G",
+    "category": "IT consulting and professional services",
+    "currentUrl": "https://www.oliverwyman.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 364,
+    "name": "Roland Berger",
+    "originalNames": [
+      "Roland Berger"
+    ],
+    "section": "G",
+    "category": "IT consulting and professional services",
+    "currentUrl": "https://www.rolandberger.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 365,
+    "name": "ZS",
+    "originalNames": [
+      "ZS"
+    ],
+    "section": "G",
+    "category": "IT consulting and professional services",
+    "currentUrl": "https://www.zs.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 366,
+    "name": "Protiviti",
+    "originalNames": [
+      "Protiviti"
+    ],
+    "section": "G",
+    "category": "IT consulting and professional services",
+    "currentUrl": "https://www.protiviti.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 367,
+    "name": "Grant Thornton",
+    "originalNames": [
+      "Grant Thornton"
+    ],
+    "section": "G",
+    "category": "IT consulting and professional services",
+    "currentUrl": "https://www.grantthornton.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 368,
+    "name": "Alvarez & Marsal",
+    "originalNames": [
+      "Alvarez & Marsal"
+    ],
+    "section": "G",
+    "category": "IT consulting and professional services",
+    "currentUrl": "https://www.alvarezmarsal.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 369,
+    "name": "Mercer",
+    "originalNames": [
+      "Mercer"
+    ],
+    "section": "G",
+    "category": "IT consulting and professional services",
+    "currentUrl": "https://www.mercer.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 370,
+    "name": "Aon",
+    "originalNames": [
+      "Aon"
+    ],
+    "section": "G",
+    "category": "IT consulting and professional services",
+    "currentUrl": "https://www.aon.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 371,
+    "name": "Willis Towers Watson",
+    "originalNames": [
+      "Willis Towers Watson"
+    ],
+    "section": "G",
+    "category": "IT consulting and professional services",
+    "currentUrl": "https://www.willistowerswatson.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 372,
+    "name": "FTI Consulting",
+    "originalNames": [
+      "FTI Consulting"
+    ],
+    "section": "G",
+    "category": "IT consulting and professional services",
+    "currentUrl": "https://www.fticonsulting.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 373,
+    "name": "Tietoevry",
+    "originalNames": [
+      "Tietoevry"
+    ],
+    "section": "H",
+    "category": "Engineering and R&D service companies",
+    "currentUrl": "https://www.tietoevry.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 374,
+    "name": "Sasken Technologies",
+    "originalNames": [
+      "Sasken Technologies"
+    ],
+    "section": "H",
+    "category": "Engineering and R&D service companies",
+    "currentUrl": "https://www.saskentechnologies.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 375,
+    "name": "eInfochips",
+    "originalNames": [
+      "eInfochips"
+    ],
+    "section": "H",
+    "category": "Engineering and R&D service companies",
+    "currentUrl": "https://www.einfochips.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 376,
+    "name": "VVDN Technologies",
+    "originalNames": [
+      "VVDN Technologies"
+    ],
+    "section": "H",
+    "category": "Engineering and R&D service companies",
+    "currentUrl": "https://www.vvdntechnologies.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 377,
+    "name": "MosChip Technologies",
+    "originalNames": [
+      "MosChip Technologies"
+    ],
+    "section": "H",
+    "category": "Engineering and R&D service companies",
+    "currentUrl": "https://www.moschiptechnologies.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 378,
+    "name": "Tata Advanced Systems",
+    "originalNames": [
+      "Tata Advanced Systems"
+    ],
+    "section": "H",
+    "category": "Engineering and R&D service companies",
+    "currentUrl": "https://www.tataadvancedsystems.com/careers/",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 379,
+    "name": "Expleo",
+    "originalNames": [
+      "Expleo"
+    ],
+    "section": "H",
+    "category": "Engineering and R&D service companies",
+    "currentUrl": "https://www.expleo.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 380,
+    "name": "Segula Technologies",
+    "originalNames": [
+      "Segula Technologies"
+    ],
+    "section": "H",
+    "category": "Engineering and R&D service companies",
+    "currentUrl": "https://www.segulatechnologies.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 381,
+    "name": "Aumovio",
+    "originalNames": [
+      "Aumovio"
+    ],
+    "section": "H",
+    "category": "Engineering and R&D service companies",
+    "currentUrl": "https://www.aumovio.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 382,
+    "name": "Encora",
+    "originalNames": [
+      "Encora"
+    ],
+    "section": "H",
+    "category": "Engineering and R&D service companies",
+    "currentUrl": "https://www.encora.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 383,
+    "name": "Tesco Bengaluru",
+    "originalNames": [
+      "Tesco Bengaluru"
+    ],
+    "section": "I",
+    "category": "Additional GCC employers and global engineering centres",
+    "currentUrl": "https://www.tescobengaluru.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 384,
+    "name": "Lowe's India",
+    "originalNames": [
+      "Lowe's India"
+    ],
+    "section": "I",
+    "category": "Additional GCC employers and global engineering centres",
+    "currentUrl": "https://www.lowesindia.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 385,
+    "name": "Home Depot",
+    "originalNames": [
+      "Home Depot"
+    ],
+    "section": "I",
+    "category": "Additional GCC employers and global engineering centres",
+    "currentUrl": "https://www.homedepot.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 386,
+    "name": "Charles Schwab",
+    "originalNames": [
+      "Charles Schwab"
+    ],
+    "section": "I",
+    "category": "Additional GCC employers and global engineering centres",
+    "currentUrl": "https://www.charlesschwab.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 387,
+    "name": "BNY",
+    "originalNames": [
+      "BNY"
+    ],
+    "section": "I",
+    "category": "Additional GCC employers and global engineering centres",
+    "currentUrl": "https://www.bny.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 388,
+    "name": "Swiss Re",
+    "originalNames": [
+      "Swiss Re"
+    ],
+    "section": "I",
+    "category": "Additional GCC employers and global engineering centres",
+    "currentUrl": "https://www.swissre.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 389,
+    "name": "Munich Re",
+    "originalNames": [
+      "Munich Re"
+    ],
+    "section": "I",
+    "category": "Additional GCC employers and global engineering centres",
+    "currentUrl": "https://www.munichre.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 390,
+    "name": "Allianz",
+    "originalNames": [
+      "Allianz"
+    ],
+    "section": "I",
+    "category": "Additional GCC employers and global engineering centres",
+    "currentUrl": "https://www.allianz.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 391,
+    "name": "AXA",
+    "originalNames": [
+      "AXA"
+    ],
+    "section": "I",
+    "category": "Additional GCC employers and global engineering centres",
+    "currentUrl": "https://www.axa.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 392,
+    "name": "MetLife",
+    "originalNames": [
+      "MetLife"
+    ],
+    "section": "I",
+    "category": "Additional GCC employers and global engineering centres",
+    "currentUrl": "https://www.metlife.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 393,
+    "name": "Prudential",
+    "originalNames": [
+      "Prudential"
+    ],
+    "section": "I",
+    "category": "Additional GCC employers and global engineering centres",
+    "currentUrl": "https://www.prudential.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 394,
+    "name": "AIG",
+    "originalNames": [
+      "AIG"
+    ],
+    "section": "I",
+    "category": "Additional GCC employers and global engineering centres",
+    "currentUrl": "https://www.aig.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 395,
+    "name": "Continental",
+    "originalNames": [
+      "Continental"
+    ],
+    "section": "I",
+    "category": "Additional GCC employers and global engineering centres",
+    "currentUrl": "https://www.continental.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 396,
+    "name": "ZF",
+    "originalNames": [
+      "ZF"
+    ],
+    "section": "I",
+    "category": "Additional GCC employers and global engineering centres",
+    "currentUrl": "https://www.zf.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 397,
+    "name": "Aptiv",
+    "originalNames": [
+      "Aptiv"
+    ],
+    "section": "I",
+    "category": "Additional GCC employers and global engineering centres",
+    "currentUrl": "https://www.aptiv.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 398,
+    "name": "Visteon",
+    "originalNames": [
+      "Visteon"
+    ],
+    "section": "I",
+    "category": "Additional GCC employers and global engineering centres",
+    "currentUrl": "https://www.visteon.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 399,
+    "name": "GE Aerospace",
+    "originalNames": [
+      "GE Aerospace"
+    ],
+    "section": "I",
+    "category": "Additional GCC employers and global engineering centres",
+    "currentUrl": "https://www.geaerospace.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 400,
+    "name": "LG",
+    "originalNames": [
+      "LG"
+    ],
+    "section": "I",
+    "category": "Additional GCC employers and global engineering centres",
+    "currentUrl": "https://www.lg.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 401,
+    "name": "Panasonic",
+    "originalNames": [
+      "Panasonic"
+    ],
+    "section": "I",
+    "category": "Additional GCC employers and global engineering centres",
+    "currentUrl": "https://www.panasonic.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 402,
+    "name": "Novartis",
+    "originalNames": [
+      "Novartis"
+    ],
+    "section": "I",
+    "category": "Additional GCC employers and global engineering centres",
+    "currentUrl": "https://www.novartis.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 403,
+    "name": "Pfizer",
+    "originalNames": [
+      "Pfizer"
+    ],
+    "section": "I",
+    "category": "Additional GCC employers and global engineering centres",
+    "currentUrl": "https://www.pfizer.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 404,
+    "name": "Sanofi",
+    "originalNames": [
+      "Sanofi"
+    ],
+    "section": "I",
+    "category": "Additional GCC employers and global engineering centres",
+    "currentUrl": "https://www.sanofi.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 405,
+    "name": "Johnson & Johnson",
+    "originalNames": [
+      "Johnson & Johnson"
+    ],
+    "section": "I",
+    "category": "Additional GCC employers and global engineering centres",
+    "currentUrl": "https://www.johnsonjohnson.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 406,
+    "name": "Setu",
+    "originalNames": [
+      "Setu"
+    ],
+    "section": "J",
+    "category": "Indian fintech startups and financial technology companies",
+    "currentUrl": "https://www.setu.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 407,
+    "name": "M2P Fintech",
+    "originalNames": [
+      "M2P Fintech"
+    ],
+    "section": "J",
+    "category": "Indian fintech startups and financial technology companies",
+    "currentUrl": "https://www.m2pfintech.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 408,
+    "name": "Decentro",
+    "originalNames": [
+      "Decentro"
+    ],
+    "section": "J",
+    "category": "Indian fintech startups and financial technology companies",
+    "currentUrl": "https://www.decentro.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 409,
+    "name": "KreditBee",
+    "originalNames": [
+      "KreditBee"
+    ],
+    "section": "J",
+    "category": "Indian fintech startups and financial technology companies",
+    "currentUrl": "https://www.kreditbee.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 410,
+    "name": "Moneyview",
+    "originalNames": [
+      "Moneyview"
+    ],
+    "section": "J",
+    "category": "Indian fintech startups and financial technology companies",
+    "currentUrl": "https://www.moneyview.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 411,
+    "name": "Lendingkart",
+    "originalNames": [
+      "Lendingkart"
+    ],
+    "section": "J",
+    "category": "Indian fintech startups and financial technology companies",
+    "currentUrl": "https://www.lendingkart.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 412,
+    "name": "InsuranceDekho",
+    "originalNames": [
+      "InsuranceDekho"
+    ],
+    "section": "J",
+    "category": "Indian fintech startups and financial technology companies",
+    "currentUrl": "https://www.insurancedekho.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 413,
+    "name": "Fibe",
+    "originalNames": [
+      "Fibe"
+    ],
+    "section": "J",
+    "category": "Indian fintech startups and financial technology companies",
+    "currentUrl": "https://www.fibe.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 414,
+    "name": "InCred",
+    "originalNames": [
+      "InCred"
+    ],
+    "section": "J",
+    "category": "Indian fintech startups and financial technology companies",
+    "currentUrl": "https://www.incred.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 415,
+    "name": "Yubi",
+    "originalNames": [
+      "Yubi"
+    ],
+    "section": "J",
+    "category": "Indian fintech startups and financial technology companies",
+    "currentUrl": "https://www.yubi.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 416,
+    "name": "Fam",
+    "originalNames": [
+      "Fam"
+    ],
+    "section": "J",
+    "category": "Indian fintech startups and financial technology companies",
+    "currentUrl": "https://www.fam.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 417,
+    "name": "Stable Money",
+    "originalNames": [
+      "Stable Money"
+    ],
+    "section": "J",
+    "category": "Indian fintech startups and financial technology companies",
+    "currentUrl": "https://www.stablemoney.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 418,
+    "name": "Shadowfax",
+    "originalNames": [
+      "Shadowfax"
+    ],
+    "section": "K",
+    "category": "Additional e-commerce, logistics and commerce startups",
+    "currentUrl": "https://www.shadowfax.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 419,
+    "name": "ElasticRun",
+    "originalNames": [
+      "ElasticRun"
+    ],
+    "section": "K",
+    "category": "Additional e-commerce, logistics and commerce startups",
+    "currentUrl": "https://www.elasticrun.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 420,
+    "name": "Observe.AI",
+    "originalNames": [
+      "Observe.AI"
+    ],
+    "section": "L",
+    "category": "Additional AI, data, cloud, cybersecurity and SaaS companies",
+    "currentUrl": "https://www.observe.ai/careers",
+    "integrationStatus": "LIVE_API"
+  },
+  {
+    "index": 421,
+    "name": "Mad Street Den",
+    "originalNames": [
+      "Mad Street Den"
+    ],
+    "section": "L",
+    "category": "Additional AI, data, cloud, cybersecurity and SaaS companies",
+    "currentUrl": "https://www.madstreetden.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 422,
+    "name": "CloudSEK",
+    "originalNames": [
+      "CloudSEK"
+    ],
+    "section": "L",
+    "category": "Additional AI, data, cloud, cybersecurity and SaaS companies",
+    "currentUrl": "https://cloudsek.com/careers/",
+    "integrationStatus": "LIVE_API"
+  },
+  {
+    "index": 423,
+    "name": "Sequretek",
+    "originalNames": [
+      "Sequretek"
+    ],
+    "section": "L",
+    "category": "Additional AI, data, cloud, cybersecurity and SaaS companies",
+    "currentUrl": "https://www.sequretek.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 424,
+    "name": "Safe Security",
+    "originalNames": [
+      "Safe Security"
+    ],
+    "section": "L",
+    "category": "Additional AI, data, cloud, cybersecurity and SaaS companies",
+    "currentUrl": "https://www.safesecurity.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 425,
+    "name": "Securonix",
+    "originalNames": [
+      "Securonix"
+    ],
+    "section": "L",
+    "category": "Additional AI, data, cloud, cybersecurity and SaaS companies",
+    "currentUrl": "https://www.securonix.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 426,
+    "name": "WinZO",
+    "originalNames": [
+      "WinZO"
+    ],
+    "section": "M",
+    "category": "Additional gaming, media and consumer technology companies",
+    "currentUrl": "https://www.winzo.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 427,
+    "name": "Pocket FM",
+    "originalNames": [
+      "Pocket FM"
+    ],
+    "section": "M",
+    "category": "Additional gaming, media and consumer technology companies",
+    "currentUrl": "https://www.pocketfm.com/careers",
+    "integrationStatus": "LIVE_API"
+  },
+  {
+    "index": 428,
+    "name": "JetSynthesys",
+    "originalNames": [
+      "JetSynthesys"
+    ],
+    "section": "M",
+    "category": "Additional gaming, media and consumer technology companies",
+    "currentUrl": "https://www.jetsynthesys.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 429,
+    "name": "Games2win",
+    "originalNames": [
+      "Games2win"
+    ],
+    "section": "M",
+    "category": "Additional gaming, media and consumer technology companies",
+    "currentUrl": "https://www.games2win.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 430,
+    "name": "IKEA",
+    "originalNames": [
+      "IKEA"
+    ],
+    "section": "N",
+    "category": "Healthcare, retail, automotive, telecom, manufacturing and other employers",
+    "currentUrl": "https://www.ikea.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 431,
+    "name": "HDFC Bank",
+    "originalNames": [
+      "HDFC Bank"
+    ],
+    "section": "N",
+    "category": "Healthcare, retail, automotive, telecom, manufacturing and other employers",
+    "currentUrl": "https://www.hdfcbank.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 432,
+    "name": "ICICI Bank",
+    "originalNames": [
+      "ICICI Bank"
+    ],
+    "section": "N",
+    "category": "Healthcare, retail, automotive, telecom, manufacturing and other employers",
+    "currentUrl": "https://www.icicibank.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 433,
+    "name": "Axis Bank",
+    "originalNames": [
+      "Axis Bank"
+    ],
+    "section": "N",
+    "category": "Healthcare, retail, automotive, telecom, manufacturing and other employers",
+    "currentUrl": "https://www.axisbank.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 434,
+    "name": "Kotak Mahindra Bank",
+    "originalNames": [
+      "Kotak Mahindra Bank"
+    ],
+    "section": "N",
+    "category": "Healthcare, retail, automotive, telecom, manufacturing and other employers",
+    "currentUrl": "https://www.kotakmahindrabank.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 435,
+    "name": "State Bank of India (SBI)",
+    "originalNames": [
+      "State Bank of India (SBI)"
+    ],
+    "section": "N",
+    "category": "Healthcare, retail, automotive, telecom, manufacturing and other employers",
+    "currentUrl": "https://www.statebankofindiasbi.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 436,
+    "name": "IDFC FIRST Bank",
+    "originalNames": [
+      "IDFC FIRST Bank"
+    ],
+    "section": "N",
+    "category": "Healthcare, retail, automotive, telecom, manufacturing and other employers",
+    "currentUrl": "https://www.idfcfirstbank.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 437,
+    "name": "ICICI Lombard",
+    "originalNames": [
+      "ICICI Lombard"
+    ],
+    "section": "N",
+    "category": "Healthcare, retail, automotive, telecom, manufacturing and other employers",
+    "currentUrl": "https://www.icicilombard.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 438,
+    "name": "HDFC ERGO",
+    "originalNames": [
+      "HDFC ERGO"
+    ],
+    "section": "N",
+    "category": "Healthcare, retail, automotive, telecom, manufacturing and other employers",
+    "currentUrl": "https://www.hdfcergo.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 439,
+    "name": "Physics Wallah",
+    "originalNames": [
+      "Physics Wallah"
+    ],
+    "section": "N",
+    "category": "Healthcare, retail, automotive, telecom, manufacturing and other employers",
+    "currentUrl": "https://www.physicswallah.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 440,
+    "name": "Unacademy",
+    "originalNames": [
+      "Unacademy"
+    ],
+    "section": "N",
+    "category": "Healthcare, retail, automotive, telecom, manufacturing and other employers",
+    "currentUrl": "https://www.unacademy.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 441,
+    "name": "upGrad",
+    "originalNames": [
+      "upGrad"
+    ],
+    "section": "N",
+    "category": "Healthcare, retail, automotive, telecom, manufacturing and other employers",
+    "currentUrl": "https://www.upgrad.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 442,
+    "name": "Vedantu",
+    "originalNames": [
+      "Vedantu"
+    ],
+    "section": "N",
+    "category": "Healthcare, retail, automotive, telecom, manufacturing and other employers",
+    "currentUrl": "https://www.vedantu.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 443,
+    "name": "LEAD",
+    "originalNames": [
+      "LEAD"
+    ],
+    "section": "N",
+    "category": "Healthcare, retail, automotive, telecom, manufacturing and other employers",
+    "currentUrl": "https://www.lead.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 444,
+    "name": "Testbook",
+    "originalNames": [
+      "Testbook"
+    ],
+    "section": "N",
+    "category": "Healthcare, retail, automotive, telecom, manufacturing and other employers",
+    "currentUrl": "https://www.testbook.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 445,
+    "name": "Airtel",
+    "originalNames": [
+      "Airtel"
+    ],
+    "section": "N",
+    "category": "Healthcare, retail, automotive, telecom, manufacturing and other employers",
+    "currentUrl": "https://www.airtel.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 446,
+    "name": "ReNew",
+    "originalNames": [
+      "ReNew"
+    ],
+    "section": "N",
+    "category": "Healthcare, retail, automotive, telecom, manufacturing and other employers",
+    "currentUrl": "https://www.renew.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 447,
+    "name": "Tata Power",
+    "originalNames": [
+      "Tata Power"
+    ],
+    "section": "N",
+    "category": "Healthcare, retail, automotive, telecom, manufacturing and other employers",
+    "currentUrl": "https://www.tatapower.com/careers/",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 448,
+    "name": "BEL",
+    "originalNames": [
+      "BEL"
+    ],
+    "section": "N",
+    "category": "Healthcare, retail, automotive, telecom, manufacturing and other employers",
+    "currentUrl": "https://www.bel.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 449,
+    "name": "ECIL",
+    "originalNames": [
+      "ECIL"
+    ],
+    "section": "N",
+    "category": "Healthcare, retail, automotive, telecom, manufacturing and other employers",
+    "currentUrl": "https://www.ecil.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 450,
+    "name": "RailTel",
+    "originalNames": [
+      "RailTel"
+    ],
+    "section": "N",
+    "category": "Healthcare, retail, automotive, telecom, manufacturing and other employers",
+    "currentUrl": "https://www.railtel.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 451,
+    "name": "NIC",
+    "originalNames": [
+      "NIC"
+    ],
+    "section": "N",
+    "category": "Healthcare, retail, automotive, telecom, manufacturing and other employers",
+    "currentUrl": "https://www.nic.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  },
+  {
+    "index": 452,
+    "name": "C-DAC",
+    "originalNames": [
+      "C-DAC"
+    ],
+    "section": "N",
+    "category": "Healthcare, retail, automotive, telecom, manufacturing and other employers",
+    "currentUrl": "https://www.cdac.com/careers",
+    "integrationStatus": "CAREERS_LINK_ONLY"
+  }
+]

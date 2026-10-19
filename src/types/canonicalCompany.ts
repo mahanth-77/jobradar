@@ -5,13 +5,24 @@ export type IntegrationStatus =
   | 'UNAVAILABLE'
   | 'NEEDS_VERIFICATION'
 
+export type CompanyVerificationStatus = 'Company verified' | 'Needs verification'
+export type CareersVerificationStatus = 'Careers page verified' | 'Needs verification'
+export type ScanningStatus = 'Automated scanning enabled' | 'Manual careers link only'
+
 export interface CanonicalCompanyRecord {
+  id: string
   canonicalName: string
   aliases: string[]
   directorySections: string[]
   directoryCategories: string[]
   originalNames: string[]
-  careersUrl: string
+  officialWebsiteUrl: string
+  officialCareersUrl: string
+  careersUrl: string // Kept for backwards compatibility
+  companyVerificationStatus: CompanyVerificationStatus
+  careersVerificationStatus: CareersVerificationStatus
+  scanningStatus: ScanningStatus
+  verificationEvidence: string
   atsProvider: string
   boardIdentifier?: string
   integrationStatus: IntegrationStatus
@@ -23,3 +34,4 @@ export interface CanonicalCompanyRecord {
   lastScanError: string | null
   missingReason?: string
 }
+

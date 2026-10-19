@@ -9,6 +9,7 @@ import { SourcesView } from './components/Sources/SourcesView'
 import { ScanHistoryView } from './components/ScanHistory/ScanHistoryView'
 import { SettingsView } from './components/Settings/SettingsView'
 import { DigestView } from './components/Digest/DigestView'
+import { CompanyDirectoryView } from './components/CompanyDirectory/CompanyDirectoryView'
 import { JobDetailDrawer } from './components/Discover/JobDetailDrawer'
 import { jobRepository } from './services/storage/jobRepository'
 import { getFeedUrl } from './utils/feedUrl'
@@ -242,6 +243,15 @@ export function App() {
             onUpdateNotes={handleUpdateNotes}
             onDeleteApplication={handleDeleteApplication}
             onSelectJob={setSelectedJobForDrawer}
+          />
+        )}
+
+        {activeTab === 'companies' && (
+          <CompanyDirectoryView
+            jobs={jobs}
+            onSelectCompanyJobs={_companyName => {
+              setActiveTab('discover')
+            }}
           />
         )}
 

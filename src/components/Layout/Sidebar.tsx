@@ -11,6 +11,7 @@ import {
   GraduationCap,
   MapPin,
   Sparkles,
+  Building2,
 } from 'lucide-react'
 
 export type ActiveTab =
@@ -18,6 +19,7 @@ export type ActiveTab =
   | 'digest'
   | 'saved'
   | 'tracker'
+  | 'companies'
   | 'sources'
   | 'scans'
   | 'settings'
@@ -63,6 +65,12 @@ export const Sidebar: React.FC<SidebarProps> = ({
       label: 'Application Tracker',
       icon: Kanban,
       badge: trackedCount,
+    },
+    {
+      id: 'companies' as ActiveTab,
+      label: 'Company Directory',
+      icon: Building2,
+      badge: 452,
     },
     {
       id: 'sources' as ActiveTab,
