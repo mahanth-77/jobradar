@@ -149,4 +149,36 @@ describe('digestGenerator', () => {
     expect(md).toContain('Graduate Software Engineer')
     expect(md).toContain('https://boards.greenhouse.io/canonical/jobs/101')
   })
+
+  it('strictly excludes closed jobs from active fresher and India recommendations', () => {
+    const closedFresher: JobListing = {
+      ...baseJob,
+      id: 'src-gh-cloudsek-6222340004',
+      title: 'SDE Intern - Backend',
+      employer: 'CloudSEK',
+      verificationStatus: 'Closed',
+      experienceLevel: '2026_graduate',
+      fresherCategory: 'eligible_internship',
+      closureEvidence: 'Official Greenhouse API returned 404 Job not found. Requisition delisted.',
+    }
+
+    const activeFresher: JobListing = {
+      ...baseJob,
+      id: 'src-greenhouse-canonical-8249005',
+      title: 'Graduate Software Engineer',
+      verificationStatus: 'Verified',
+    }
+
+    const digest = generateDailyDigest([closedFresher, activeFresher], [closedFresher, activeFresher], mockSyncReport, 'test-digest-07')
+
+    // Confirm closed job is NOT in active fresher recommendations
+    expect(digest.eligible2026Freshers.some(j => j.id === 'src-gh-cloudsek-6222340004')).toBe(false)
+    expect(digest.eligible2026Freshers.some(j => j.id === 'src-greenhouse-canonical-8249005')).toBe(true)
+
+    // Confirm closed job is NOT in active India recommendations
+    expect(digest.indiaEligibleRoles.some(j => j.id === 'src-gh-cloudsek-6222340004')).toBe(false)
+
+    // Confirm closed job is present in confirmedClosedJobs
+    expect(digest.confirmedClosedJobs.some(j => j.id === 'src-gh-cloudsek-6222340004')).toBe(true)
+  })
 })

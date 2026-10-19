@@ -131,6 +131,7 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
 
   const liveCount = jobs.filter(j => !j.isSampleData).length
   const sampleCount = jobs.filter(j => j.isSampleData).length
+  const closedCount = jobs.filter(j => j.verificationStatus === 'Closed').length
 
   // Toggle helpers
   const toggleCategory = (cat: JobCategory) => {
@@ -157,6 +158,13 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
   const toggleRemote = (rem: RemoteEligibility) => {
     setSelectedRemote(prev =>
       prev.includes(rem) ? prev.filter(r => r !== rem) : [...prev, rem]
+    )
+    setCurrentPage(1)
+  }
+
+  const toggleStatus = (status: VerificationStatus) => {
+    setSelectedStatuses(prev =>
+      prev.includes(status) ? prev.filter(s => s !== status) : [...prev, status]
     )
     setCurrentPage(1)
   }
@@ -257,6 +265,7 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
 
       // 2026 or Fresher shortcut
       if (only2026OrFresher) {
+        if (job.verificationStatus === 'Closed') return false
         if (job.isExperienceUnspecified) return false
         if (job.experienceLevel === 'experienced_3_plus_yoe') return false
         if (job.eligibility.maxExperienceYearsRequired !== undefined && job.eligibility.maxExperienceYearsRequired > 2) return false
@@ -694,6 +703,25 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
             >
               📋 Demo Data ({sampleCount})
             </button>
+
+            <button
+              className={`filter-pill-btn ${selectedStatuses.includes('Verified') ? 'active' : ''}`}
+              onClick={() => toggleStatus('Verified')}
+              title="Filter to confirmed active listings"
+            >
+              ✅ Active Verified
+            </button>
+
+            {closedCount > 0 && (
+              <button
+                className={`filter-pill-btn ${selectedStatuses.includes('Closed') ? 'active' : ''}`}
+                onClick={() => toggleStatus('Closed')}
+                title="View inactive / delisted history"
+                style={selectedStatuses.includes('Closed') ? { background: 'rgba(239, 68, 68, 0.2)', borderColor: 'var(--accent-rose)', color: 'var(--accent-rose)' } : {}}
+              >
+                🔒 Inactive / Closed ({closedCount})
+              </button>
+            )}
           </div>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>

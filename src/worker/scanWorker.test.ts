@@ -324,4 +324,79 @@ describe('scanWorker & Background Ingestion Hardening', () => {
     expect(parsedDigest.scanId).toBe(result.scanId)
     expect(parsedDigest.summaryCounts.totalActiveJobs).toBeGreaterThan(0)
   })
+
+  it('preserves CloudSEK delisted closure status across scheduled worker runs and never resurrects closed jobs', async () => {
+    const cloudsekJobId = 'src-gh-cloudsek-6222340004'
+    const closedCloudsekJob: JobListing = {
+      ...sampleJobA,
+      id: cloudsekJobId,
+      sourceId: 'src-gh-cloudsek',
+      sourceJobId: '6222340004',
+      title: 'SDE Intern - Backend',
+      employer: 'CloudSEK',
+      verificationStatus: 'Closed',
+      lastVerificationResult: 'Official Greenhouse API returned 404 Job not found. Requisition delisted.',
+    }
+
+    // Seed repository with closed CloudSEK listing
+    await jobRepository.upsertJobs([closedCloudsekJob], {
+      sourceId: 'src-gh-cloudsek',
+      isFullSourceSync: false,
+    })
+
+    const activeCloudsekJob: JobListing = {
+      ...sampleJobA,
+      id: 'src-gh-cloudsek-6115382004',
+      sourceId: 'src-gh-cloudsek',
+      sourceJobId: '6115382004',
+      title: 'Security Consultant Intern',
+      employer: 'CloudSEK',
+      verificationStatus: 'Verified',
+    }
+
+    // Simulate next scheduled scan fetching CloudSEK live board (where 6222340004 is absent)
+    const engine = new DiscoveryEngine()
+    engine.clearConnectors()
+    const mockCloudsekSource: JobSource = {
+      id: 'src-gh-cloudsek',
+      name: 'CloudSEK Greenhouse API',
+      type: 'official_api',
+      baseUrl: 'https://boards-api.greenhouse.io/v1/boards/cloudsek/jobs',
+      status: 'healthy',
+      lastSyncAt: null,
+      syncCadenceHours: 24,
+      activeListingsCount: 1,
+      totalDiscoveredCount: 1,
+      failureCountConsecutive: 0,
+      isPermitted: true,
+      requiresAuth: false,
+      notes: 'CloudSEK test source',
+    }
+
+    const mockCloudsekConnector: IJobSourceConnector = {
+      sourceInfo: mockCloudsekSource,
+      checkHealth: async () => ({ healthy: true, message: 'OK' }),
+      fetchListings: async () => ({
+        sourceId: 'src-gh-cloudsek',
+        itemsProcessed: 1,
+        validListings: [activeCloudsekJob],
+        errors: [],
+        durationMs: 40,
+      }),
+      verifyListing: async () => ({ isOpen: true }),
+    }
+
+    engine.registerConnector('src-gh-cloudsek', mockCloudsekConnector)
+    const report = await engine.runSync()
+
+    expect(report.outcome).toBe('success')
+
+    // Confirm closed job was NOT resurrected or overwritten to Verified
+    const checkedClosed = await jobRepository.getJobById(cloudsekJobId)
+    expect(checkedClosed?.verificationStatus).toBe('Closed')
+
+    // Confirm active job was ingested
+    const checkedActive = await jobRepository.getJobById('src-gh-cloudsek-6115382004')
+    expect(checkedActive?.verificationStatus).toBe('Verified')
+  })
 })

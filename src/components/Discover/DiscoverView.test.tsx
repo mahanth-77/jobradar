@@ -106,4 +106,47 @@ describe('DiscoverView Component', () => {
     fireEvent.click(saveButtons[0])
     expect(handleToggleSave).toHaveBeenCalled()
   })
+
+  it('excludes closed jobs from 2026/Fresher shortcut and isolates them under Closed filter', () => {
+    const closedJob: (typeof DEMO_JOBS)[0] = {
+      ...DEMO_JOBS[0],
+      id: 'job-closed-cloudsek',
+      title: 'SDE Intern - Backend',
+      employer: 'CloudSEK',
+      verificationStatus: 'Closed',
+      fresherCategory: 'eligible_internship',
+    }
+
+    const testJobs = [...DEMO_JOBS, closedJob]
+
+    render(
+      <DiscoverView
+        jobs={testJobs}
+        savedJobIds={[]}
+        onToggleSave={vi.fn()}
+        onTrackApplication={vi.fn()}
+      />
+    )
+
+    // 1. Click "2026 / Fresher Only" shortcut
+    const fresherFilterBtn = screen.getByText(/2026 \/ Fresher Only/i)
+    fireEvent.click(fresherFilterBtn)
+
+    // Canonical (active 2026 graduate) should be present
+    expect(screen.getByText('Canonical')).toBeInTheDocument()
+    // CloudSEK (closed) must NOT be present
+    expect(screen.queryByText('CloudSEK')).not.toBeInTheDocument()
+
+    // Unclick "2026 / Fresher Only"
+    fireEvent.click(fresherFilterBtn)
+
+    // 2. Click "Inactive / Closed" status button
+    const closedStatusBtn = screen.getByText(/Inactive \/ Closed/i)
+    fireEvent.click(closedStatusBtn)
+
+    // Now CloudSEK (closed) should be isolated
+    expect(screen.getByText('CloudSEK')).toBeInTheDocument()
+    // Active jobs should be filtered out
+    expect(screen.queryByText('Canonical')).not.toBeInTheDocument()
+  })
 })
