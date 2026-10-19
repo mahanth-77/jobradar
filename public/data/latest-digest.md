@@ -1,73 +1,154 @@
 # JobRadar Daily Opportunity Digest
-**Scan ID:** `scan-2026-10-18T16-47-37-814Z` | **Generated At:** 2026-10-18T16:47:37.919Z | **Status:** SUCCESS
+**Scan ID:** `scan-2026-10-19T06-02-12-666Z` | **Generated At:** 2026-10-19T06:02:12.796Z | **Status:** PARTIAL_FAILURE
 
 ## Executive Summary
 | Metric | Count |
 | :--- | :--- |
-| Total Active Verified Jobs | **4807** |
-| Newly Discovered Listings | **+0** |
-| Materially Changed Listings | **0** |
-| Confirmed Closed Requisitions | **692** |
-| Explicitly Eligible 2026 / Freshers | **258** |
-| India-Eligible Remote / Onsite Roles | **388** |
-| Unspecified Experience Roles | **1812** |
-| Source Sync Failures | **0** |
+| Total Active Verified Jobs | **3187** |
+| Newly Discovered Listings | **+4** |
+| Materially Changed Listings | **12** |
+| Confirmed Closed Requisitions | **2670** |
+| Explicitly Eligible 2026 / Freshers | **228** |
+| India-Eligible Remote / Onsite Roles | **307** |
+| Unspecified Experience Roles | **629** |
+| Source Sync Failures | **2** |
 
 ## Source Audit & Pipeline Health
 | Source | Status | Fetched | Ingested | New | Closed | Notes |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| InMobi (GREENHOUSE) | `success` | 79 | 79 | +0 | 0 | All listings verified |
+| InMobi (GREENHOUSE) | `success` | 79 | 79 | +1 | 0 | All listings verified |
 | Meesho (LEVER) | `success` | 59 | 59 | +0 | 0 | All listings verified |
 | CRED (LEVER) | `success` | 7 | 7 | +0 | 0 | All listings verified |
 | Groww (GREENHOUSE) | `success` | 10 | 10 | +0 | 0 | All listings verified |
 | Atlan (ASHBY) | `success` | 7 | 7 | +0 | 0 | All listings verified |
-| Rubrik (GREENHOUSE) | `success` | 143 | 143 | +0 | 0 | All listings verified |
+| Rubrik (GREENHOUSE) | `success` | 140 | 140 | +0 | 0 | All listings verified |
 | Canonical (GREENHOUSE) | `success` | 309 | 309 | +0 | 0 | All listings verified |
-| GitLab (GREENHOUSE) | `success` | 232 | 232 | +0 | 0 | All listings verified |
-| OpenAI (ASHBY) | `success` | 813 | 813 | +0 | 0 | All listings verified |
-| Anthropic (GREENHOUSE) | `success` | 656 | 656 | +0 | 0 | All listings verified |
-| Perplexity AI (ASHBY) | `success` | 133 | 133 | +0 | 0 | All listings verified |
+| GitLab (GREENHOUSE) | `success` | 231 | 231 | +0 | 0 | All listings verified |
+| OpenAI (ASHBY) | `success` | 814 | 814 | +1 | 0 | All listings verified |
+| Anthropic (GREENHOUSE) | `success` | 657 | 657 | +2 | 0 | All listings verified |
+| Perplexity AI (ASHBY) | `success` | 134 | 134 | +0 | 0 | All listings verified |
 | Cursor (Anysphere) (ASHBY) | `success` | 133 | 133 | +0 | 0 | All listings verified |
-| Cohere (ASHBY) | `success` | 118 | 118 | +0 | 0 | All listings verified |
+| Cohere (ASHBY) | `success` | 116 | 116 | +0 | 0 | All listings verified |
 | LangChain (ASHBY) | `success` | 102 | 102 | +0 | 0 | All listings verified |
-| Linear (ASHBY) | `success` | 29 | 29 | +0 | 0 | All listings verified |
+| Linear (ASHBY) | `success` | 29 | 29 | +1 | 0 | All listings verified |
 | Supabase (ASHBY) | `success` | 54 | 54 | +0 | 0 | All listings verified |
 | Sentry (ASHBY) | `success` | 46 | 46 | +0 | 0 | All listings verified |
 | Modal Labs (ASHBY) | `success` | 43 | 43 | +0 | 0 | All listings verified |
 | Replit (ASHBY) | `success` | 65 | 65 | +0 | 0 | All listings verified |
 | Resend (ASHBY) | `success` | 14 | 14 | +0 | 0 | All listings verified |
 | Browserbase (ASHBY) | `success` | 9 | 9 | +0 | 0 | All listings verified |
-| Stripe (GREENHOUSE) | `success` | 731 | 731 | +0 | 0 | All listings verified |
+| Stripe (GREENHOUSE) | `success` | 729 | 729 | +0 | 0 | All listings verified |
 | Cloudflare (GREENHOUSE) | `success` | 434 | 434 | +0 | 0 | All listings verified |
-| Databricks (GREENHOUSE) | `success` | 898 | 898 | +0 | 0 | All listings verified |
+| Databricks (GREENHOUSE) | `success` | 897 | 897 | +0 | 0 | All listings verified |
 | Datadog (GREENHOUSE) | `success` | 433 | 433 | +0 | 0 | All listings verified |
 | MongoDB (GREENHOUSE) | `success` | 401 | 401 | +0 | 0 | All listings verified |
 | Elastic (GREENHOUSE) | `success` | 380 | 380 | +0 | 0 | All listings verified |
 | Palantir (LEVER) | `success` | 310 | 310 | +0 | 0 | All listings verified |
 | Spotify (LEVER) | `success` | 82 | 82 | +0 | 0 | All listings verified |
-| Okta (GREENHOUSE) | `success` | 393 | 393 | +0 | 0 | All listings verified |
+| Okta (GREENHOUSE) | `success` | 386 | 386 | +0 | 0 | All listings verified |
 | Coinbase (GREENHOUSE) | `success` | 226 | 226 | +0 | 0 | All listings verified |
 | Samsara (GREENHOUSE) | `success` | 263 | 263 | +0 | 0 | All listings verified |
 | Airbnb (GREENHOUSE) | `success` | 174 | 174 | +0 | 0 | All listings verified |
 | Ramp (ASHBY) | `success` | 167 | 167 | +0 | 0 | All listings verified |
 | Brex (GREENHOUSE) | `success` | 260 | 260 | +0 | 0 | All listings verified |
 | Figma (GREENHOUSE) | `success` | 139 | 139 | +0 | 0 | All listings verified |
-| Reddit (GREENHOUSE) | `success` | 146 | 146 | +0 | 0 | All listings verified |
+| Reddit (GREENHOUSE) | `success` | 147 | 147 | +0 | 0 | All listings verified |
 | Pinterest (GREENHOUSE) | `success` | 156 | 156 | +0 | 0 | All listings verified |
-| Robinhood (GREENHOUSE) | `success` | 152 | 152 | +0 | 0 | All listings verified |
+| Robinhood (GREENHOUSE) | `success` | 153 | 153 | +0 | 0 | All listings verified |
 | Twilio (GREENHOUSE) | `success` | 133 | 133 | +0 | 0 | All listings verified |
 | Instacart (GREENHOUSE) | `success` | 126 | 126 | +0 | 0 | All listings verified |
-| Gusto (GREENHOUSE) | `success` | 103 | 103 | +0 | 0 | All listings verified |
+| Gusto (GREENHOUSE) | `success` | 104 | 104 | +0 | 0 | All listings verified |
 | Vanta (ASHBY) | `success` | 85 | 85 | +0 | 0 | All listings verified |
 | Duolingo (GREENHOUSE) | `success` | 63 | 63 | +0 | 0 | All listings verified |
 | Coursera (GREENHOUSE) | `success` | 20 | 20 | +0 | 0 | All listings verified |
 | Dropbox (GREENHOUSE) | `success` | 18 | 18 | +0 | 0 | All listings verified |
 | Cockroach Labs (GREENHOUSE) | `success` | 18 | 18 | +0 | 0 | All listings verified |
+| Thoughtworks (GREENHOUSE) | `failed` | 0 | 0 | +0 | 0 | Failed to fetch Greenhouse board "thoughtworks": The operation was aborted due to timeout |
+| Druva (GREENHOUSE) | `success` | 34 | 34 | +0 | 0 | All listings verified |
+| Grafana Labs (GREENHOUSE) | `failed` | 0 | 0 | +0 | 0 | Failed to fetch Greenhouse board "grafanalabs": The operation was aborted due to timeout |
+| Notion (ASHBY) | `success` | 129 | 129 | +0 | 0 | All listings verified |
+| ElevenLabs (ASHBY) | `success` | 152 | 152 | +0 | 0 | All listings verified |
+| Snyk (ASHBY) | `success` | 27 | 27 | +0 | 0 | All listings verified |
+| Affirm (GREENHOUSE) | `success` | 212 | 212 | +0 | 0 | All listings verified |
+| Asana (GREENHOUSE) | `success` | 103 | 103 | +0 | 0 | All listings verified |
+| PagerDuty (GREENHOUSE) | `success` | 61 | 61 | +0 | 0 | All listings verified |
+| Scale AI (GREENHOUSE) | `success` | 182 | 182 | +0 | 0 | All listings verified |
 
-## Newly Discovered Opportunities (0)
-*No new jobs discovered since the previous successful scan.*
+## Newly Discovered Opportunities (4)
+- **[Principal Engineer Capacity/Compute](https://job-boards.greenhouse.io/anthropic/jobs/5456405008#app)** — Anthropic
+  - **Location:** New York City, NY (on_site, not_remote)
+  - **Experience:** Senior / Experienced | **2026 Eligible:** No
+- **[Principal Engineer Capacity/Compute](https://job-boards.greenhouse.io/anthropic/jobs/5456406008#app)** — Anthropic
+  - **Location:** Seattle, WA (on_site, not_remote)
+  - **Experience:** Senior / Experienced | **2026 Eligible:** No
+- **[Applied AI Engineer, Startups (Mandarin-speaking)](https://jobs.ashbyhq.com/openai/502fcf97-75b2-4e54-9957-a29cee8eb1ca/application)** — OpenAI
+  - **Location:** Remote (Singapore) (remote, restricted_regions)
+  - **Experience:** 5+ YOE (Senior / Mid) | **2026 Eligible:** No
+- **[SDE II - AI](https://job-boards.greenhouse.io/inmobi/jobs/8073988#app)** — InMobi
+  - **Location:** Bangalore (hybrid, not_remote)
+  - **Experience:** 5+ YOE (Senior / Mid) | **2026 Eligible:** No
 
-## 2026 Graduate & Fresher Opportunities (258)
+## 2026 Graduate & Fresher Opportunities (228)
+- **[AI/ML Engineer](https://job-boards.greenhouse.io/pagerduty/jobs/6147470004#app)** — PagerDuty
+  - **Location:** Lisbon | **Source:** PagerDuty (GREENHOUSE)
+  - **Experience:** 1–2 YOE
+- **[Machine Learning Engineer, Public Sector](https://job-boards.greenhouse.io/scaleai/jobs/4631848005#app)** — Scale AI
+  - **Location:** Denver, CO; Honolulu, HI; Washington, DC | **Source:** Scale AI (GREENHOUSE)
+  - **Experience:** 1–2 YOE
+- **[Software Engineer (Machine Learning) Intern (Summer 2027)](https://job-boards.greenhouse.io/affirm/jobs/8008645003#app)** — Affirm
+  - **Location:** San Francisco, California, United States | **Source:** Affirm (GREENHOUSE)
+  - **Experience:** Internship (Student)
+- **[Software Engineer Intern (Summer 2027)](https://job-boards.greenhouse.io/affirm/jobs/8011590003#app)** — Affirm
+  - **Location:** San Francisco, California, United States | **Source:** Affirm (GREENHOUSE)
+  - **Experience:** Internship (Student)
+- **[Software Engineer II, Backend (Online Storage)](https://job-boards.greenhouse.io/affirm/jobs/8012043003#app)** — Affirm
+  - **Location:** Remote Canada | **Source:** Affirm (GREENHOUSE)
+  - **Experience:** 1–2 YOE
+- **[Software Engineer II, Backend (Card)](https://job-boards.greenhouse.io/affirm/jobs/8006329003#app)** — Affirm
+  - **Location:** Remote Spain | **Source:** Affirm (GREENHOUSE)
+  - **Experience:** 1–2 YOE
+- **[Software Engineer II, Backend (Card)](https://job-boards.greenhouse.io/affirm/jobs/8006331003#app)** — Affirm
+  - **Location:** Remote Poland | **Source:** Affirm (GREENHOUSE)
+  - **Experience:** 1–2 YOE
+- **[Machine Learning Engineer II (Underwriting ML)](https://job-boards.greenhouse.io/affirm/jobs/7822389003#app)** — Affirm
+  - **Location:** Remote Canada | **Source:** Affirm (GREENHOUSE)
+  - **Experience:** 1–2 YOE
+- **[Machine Learning Engineer II (Underwriting ML)](https://job-boards.greenhouse.io/affirm/jobs/7822387003#app)** — Affirm
+  - **Location:** Remote US | **Source:** Affirm (GREENHOUSE)
+  - **Experience:** 1–2 YOE
+- **[Machine Learning Engineer II (ROA + LTV ML)](https://job-boards.greenhouse.io/affirm/jobs/8033261003#app)** — Affirm
+  - **Location:** Remote Canada | **Source:** Affirm (GREENHOUSE)
+  - **Experience:** 1–2 YOE
+- **[Software Engineer, Development Infrastructure](https://www.asana.com/jobs/apply/8140029?gh_jid=8140029#app)** — Asana
+  - **Location:** Reykjavík | **Source:** Asana (GREENHOUSE)
+  - **Experience:** 1–2 YOE
+- **[Software Engineer, Data Loading Infrastructure](https://www.asana.com/jobs/apply/7962412?gh_jid=7962412#app)** — Asana
+  - **Location:** San Francisco | **Source:** Asana (GREENHOUSE)
+  - **Experience:** 1–2 YOE
+- **[Software Engineer](https://www.asana.com/jobs/apply/8194522?gh_jid=8194522#app)** — Asana
+  - **Location:** San Francisco | **Source:** Asana (GREENHOUSE)
+  - **Experience:** 1–2 YOE
+- **[Software Engineer Intern, Mobile (Winter 2027)](https://jobs.ashbyhq.com/notion/2b587e66-deac-421a-a824-9415ba78b5a7/application)** — Notion
+  - **Location:** Remote (San Francisco, California, New York, New York) | **Source:** Notion (ASHBY)
+  - **Experience:** Internship (Student)
+- **[Software Engineer, New Grad (Dec 2026)](https://jobs.ashbyhq.com/notion/e32799d2-8ef8-4803-8189-c72514afa816/application)** — Notion
+  - **Location:** Remote (San Francisco, California) | **Source:** Notion (ASHBY)
+  - **Experience:** Graduate / New Grad
+- **[Software Engineer Intern (Summer 2027)](https://jobs.ashbyhq.com/notion/3fba1c39-c5cb-47d7-9ad2-1cec4d7e9d0c/application)** — Notion
+  - **Location:** Remote (San Francisco, California, New York, New York) | **Source:** Notion (ASHBY)
+  - **Experience:** Internship (Student)
+- **[Software Engineer Intern (Winter 2027)](https://jobs.ashbyhq.com/notion/e66c6658-9e65-4c58-8db2-844628b6e8f8/application)** — Notion
+  - **Location:** Remote (San Francisco, California, New York, New York) | **Source:** Notion (ASHBY)
+  - **Experience:** Internship (Student)
+- **[Software Engineer, Early Career](https://jobs.ashbyhq.com/notion/297b4ece-765f-4eea-b1b8-46057cb6501f/application)** — Notion
+  - **Location:** San Francisco, California | **Source:** Notion (ASHBY)
+  - **Experience:** Graduate / New Grad
+- **[Software Engineer, Early Career (AI)](https://jobs.ashbyhq.com/notion/85947779-6b87-466a-98bc-30a640448c28/application)** — Notion
+  - **Location:** Remote (San Francisco, California) | **Source:** Notion (ASHBY)
+  - **Experience:** Graduate / New Grad
+- **[Software Procurement Intern](https://www.thoughtworks.com/careers/jobs/8236673?gh_jid=8236673#app)** — Thoughtworks
+  - **Location:** Gurgaon, India; Pune, India | **Source:** Thoughtworks (GREENHOUSE)
+  - **Experience:** Internship (Student)
 - **[Year at Palantir - Software Engineer, Internship](https://jobs.lever.co/palantir/655f9937-a4ce-4e7d-80e2-a6659af07329/apply)** — Palantir
   - **Location:** New York, NY | **Source:** Palantir (LEVER)
   - **Experience:** Internship (Student)
@@ -83,6 +164,57 @@
 - **[Year at Palantir - Forward Deployed Software Engineer, Internship - Commercial](https://jobs.lever.co/palantir/75cc1c09-8ebd-44c8-b3bc-d122cd1fecb3/apply)** — Palantir
   - **Location:** Chicago, IL | **Source:** Palantir (LEVER)
   - **Experience:** Internship (Student)
+- **[Year at Palantir - Forward Deployed Software Engineer, Internship - USG](https://jobs.lever.co/palantir/5c7bb70c-83ea-43e7-8055-0c8f319f4333/apply)** — Palantir
+  - **Location:** New York, NY | **Source:** Palantir (LEVER)
+  - **Experience:** Internship (Student)
+- **[Year at Palantir - Forward Deployed Software Engineer, Internship - USG](https://jobs.lever.co/palantir/5c4c65c5-77da-4d36-856c-4ade87631019/apply)** — Palantir
+  - **Location:** Washington, D.C. | **Source:** Palantir (LEVER)
+  - **Experience:** Internship (Student)
+- **[Year at Palantir - Forward Deployed Software Engineer, Internship - Commercial](https://jobs.lever.co/palantir/e6789b17-62fb-4226-a079-f8c17ff19e2d/apply)** — Palantir
+  - **Location:** New York, NY | **Source:** Palantir (LEVER)
+  - **Experience:** Internship (Student)
+- **[Year at Palantir - Forward Deployed Software Engineer, Internship - Commercial](https://jobs.lever.co/palantir/75cc1c09-8ebd-44c8-b3bc-d122cd1fecb3/apply)** — Palantir
+  - **Location:** Chicago, IL | **Source:** Palantir (LEVER)
+  - **Experience:** Internship (Student)
+- **[Software Engineer, New Grad - Production Infrastructure](https://jobs.lever.co/palantir/e1a6c138-98bf-45e2-97f7-2c70371cc38a/apply)** — Palantir
+  - **Location:** New York, NY | **Source:** Palantir (LEVER)
+  - **Experience:** Graduate / New Grad
+- **[Software Engineer, New Grad - Production Infrastructure](https://jobs.lever.co/palantir/4d5a144e-87ea-45e2-a68c-3fad590629af/apply)** — Palantir
+  - **Location:** Seattle, WA | **Source:** Palantir (LEVER)
+  - **Experience:** Graduate / New Grad
+- **[Software Engineer, New Grad - Production Infrastructure](https://jobs.lever.co/palantir/15844944-fb69-4b57-9531-e988650b20c6/apply)** — Palantir
+  - **Location:** Washington, D.C. | **Source:** Palantir (LEVER)
+  - **Experience:** Graduate / New Grad
+- **[Software Engineer, New Grad - Infrastructure](https://jobs.lever.co/palantir/9265acce-12cd-4179-8c50-55d15963532b/apply)** — Palantir
+  - **Location:** London, United Kingdom | **Source:** Palantir (LEVER)
+  - **Experience:** Graduate / New Grad
+- **[Software Engineer, New Grad - Infrastructure](https://jobs.lever.co/palantir/7d75bed5-45d8-4876-840a-2d92ea79c98d/apply)** — Palantir
+  - **Location:** Palo Alto, CA | **Source:** Palantir (LEVER)
+  - **Experience:** Graduate / New Grad
+- **[Software Engineer, New Grad - Infrastructure](https://jobs.lever.co/palantir/4abf26b4-795c-420a-bf22-1ab98db268b4/apply)** — Palantir
+  - **Location:** New York, NY | **Source:** Palantir (LEVER)
+  - **Experience:** Graduate / New Grad
+- **[Software Engineer, New Grad - Defense](https://jobs.lever.co/palantir/f362d7aa-360d-4059-ab38-f482742693b3/apply)** — Palantir
+  - **Location:** Palo Alto, CA | **Source:** Palantir (LEVER)
+  - **Experience:** Graduate / New Grad
+- **[Software Engineer, New Grad - Defense](https://jobs.lever.co/palantir/18d901fc-93bb-4d18-9f04-c72031e20d79/apply)** — Palantir
+  - **Location:** Washington, D.C. | **Source:** Palantir (LEVER)
+  - **Experience:** Graduate / New Grad
+- **[Software Engineer, New Grad - Defense](https://jobs.lever.co/palantir/0a838e66-1ab0-4fc4-b4d3-4671c0352278/apply)** — Palantir
+  - **Location:** New York, NY | **Source:** Palantir (LEVER)
+  - **Experience:** Graduate / New Grad
+- **[Software Engineer, New Grad](https://jobs.lever.co/palantir/d372c805-d0cd-4a10-9522-fbecc78d6f3e/apply)** — Palantir
+  - **Location:** London, United Kingdom | **Source:** Palantir (LEVER)
+  - **Experience:** Graduate / New Grad
+- **[Software Engineer, New Grad](https://jobs.lever.co/palantir/c34b424e-caf2-455a-b104-ae1096ccca29/apply)** — Palantir
+  - **Location:** Denver, CO | **Source:** Palantir (LEVER)
+  - **Experience:** Graduate / New Grad
+- **[Software Engineer, New Grad](https://jobs.lever.co/palantir/94984771-0704-446c-88c6-91ce748f6d92/apply)** — Palantir
+  - **Location:** New York, NY | **Source:** Palantir (LEVER)
+  - **Experience:** Graduate / New Grad
+- **[Software Engineer, New Grad](https://jobs.lever.co/palantir/2458ba08-de79-4e8f-b553-060f9568727e/apply)** — Palantir
+  - **Location:** Singapore, Singapore | **Source:** Palantir (LEVER)
+  - **Experience:** Graduate / New Grad
 - **[Software Engineer, Internship - Production Infrastructure](https://jobs.lever.co/palantir/3ab9e715-1ea9-4c6c-ad50-7340eac14e86/apply)** — Palantir
   - **Location:** Washington, D.C. | **Source:** Palantir (LEVER)
   - **Experience:** Internship (Student)
@@ -146,12 +278,6 @@
 - **[Privacy and Civil Liberties Software Engineer, Internship](https://jobs.lever.co/palantir/09846827-b931-4a9f-bd64-c3bb8860187b/apply)** — Palantir
   - **Location:** New York, NY | **Source:** Palantir (LEVER)
   - **Experience:** Internship (Student)
-- **[International Tax Manager](https://jobs.lever.co/palantir/ff2c33a1-f707-4fc2-b003-4ba878812edf/apply)** — Palantir
-  - **Location:** Palo Alto, CA | **Source:** Palantir (LEVER)
-  - **Experience:** Internship (Student)
-- **[International Accountant](https://jobs.lever.co/palantir/20f220d8-02bb-404f-bbf1-1022ff3df6b7/apply)** — Palantir
-  - **Location:** London, United Kingdom | **Source:** Palantir (LEVER)
-  - **Experience:** Internship (Student)
 - **[Information Security Engineer, Internship](https://jobs.lever.co/palantir/ef725594-42dd-4f0d-ba8e-df8179dbc6cb/apply)** — Palantir
   - **Location:** New York, NY | **Source:** Palantir (LEVER)
   - **Experience:** Internship (Student)
@@ -206,48 +332,42 @@
 - **[Deployment Strategist, Internship](https://jobs.lever.co/palantir/774cf5c9-bf6a-4d77-bf60-d50ef1beb1a0/apply)** — Palantir
   - **Location:** Paris, France | **Source:** Palantir (LEVER)
   - **Experience:** Internship (Student)
-- **[IT Internal Controls](https://job-boards.greenhouse.io/gusto/jobs/7905578#app)** — Gusto
-  - **Location:** Denver, CO - Hybrid; New York, NY - Hybrid; San Francisco, CA - Hybrid | **Source:** Gusto (GREENHOUSE)
-  - **Experience:** Internship (Student)
-- **[Finance Intern (Summer 2027)](https://job-boards.greenhouse.io/gusto/jobs/8257115#app)** — Gusto
-  - **Location:** New York, NY - Hybrid | **Source:** Gusto (GREENHOUSE)
-  - **Experience:** Internship (Student)
-- **[Product Manager, MBA Intern](https://careers.duolingo.com/jobs/8888045002?gh_jid=8888045002#app)** — Duolingo
-  - **Location:** Pittsburgh, PA | **Source:** Duolingo (GREENHOUSE)
-  - **Experience:** Internship (Student)
-- **[Illustrator, Intern](https://careers.duolingo.com/jobs/8863967002?gh_jid=8863967002#app)** — Duolingo
-  - **Location:** Detroit, MI | **Source:** Duolingo (GREENHOUSE)
-  - **Experience:** Internship (Student)
-- **[Data Scientist, Intern (PhD)](https://careers.duolingo.com/jobs/8888848002?gh_jid=8888848002#app)** — Duolingo
-  - **Location:** New York, NY; Pittsburgh, PA | **Source:** Duolingo (GREENHOUSE)
-  - **Experience:** Internship (Student)
-- **[Data Scientist, Intern](https://careers.duolingo.com/jobs/8888721002?gh_jid=8888721002#app)** — Duolingo
-  - **Location:** New York, NY; Pittsburgh, PA | **Source:** Duolingo (GREENHOUSE)
-  - **Experience:** Internship (Student)
-- **[AI Research Engineer, New PhD Graduate](https://careers.duolingo.com/jobs/8881612002?gh_jid=8881612002#app)** — Duolingo
-  - **Location:** New York, NY; Pittsburgh, PA | **Source:** Duolingo (GREENHOUSE)
-  - **Experience:** Graduate / Early Career
-- **[Head of Internal Communications](https://jobs.ashbyhq.com/vanta/4ecbf29d-7566-471a-96de-d604489ae5d0/application)** — Vanta
-  - **Location:** Remote U.S. | **Source:** Vanta (ASHBY)
-  - **Experience:** Internship (Student)
-- **[Senior International Payroll Analyst](https://job-boards.greenhouse.io/twilio/jobs/8249285#app)** — Twilio
-  - **Location:** Remote - Ireland | **Source:** Twilio (GREENHOUSE)
-  - **Experience:** Internship (Student)
-- **[Senior Internal Auditor](https://job-boards.greenhouse.io/twilio/jobs/8256427#app)** — Twilio
+- **[Software Engineer, Platform Engineering (L2)](https://job-boards.greenhouse.io/twilio/jobs/8026207#app)** — Twilio
   - **Location:** Remote - US | **Source:** Twilio (GREENHOUSE)
-  - **Experience:** Internship (Student)
-- **[Senior Internal Auditor](https://job-boards.greenhouse.io/twilio/jobs/8256912#app)** — Twilio
-  - **Location:** Remote - Canada | **Source:** Twilio (GREENHOUSE)
-  - **Experience:** Internship (Student)
+  - **Experience:** 0–2 YOE (Fresher Friendly)
+- **[Software Engineer, Platform Access (L2)](https://job-boards.greenhouse.io/twilio/jobs/8026211#app)** — Twilio
+  - **Location:** Remote - US | **Source:** Twilio (GREENHOUSE)
+  - **Experience:** 1–2 YOE
+- **[Software Engineer L2 - Cloud Infrastructure](https://job-boards.greenhouse.io/twilio/jobs/7434770#app)** — Twilio
+  - **Location:** Remote - US | **Source:** Twilio (GREENHOUSE)
+  - **Experience:** 1–2 YOE
+- **[Machine Learning Engineer](https://job-boards.greenhouse.io/twilio/jobs/8007455#app)** — Twilio
+  - **Location:** Remote - Spain | **Source:** Twilio (GREENHOUSE)
+  - **Experience:** 1–2 YOE
+- **[Machine Learning Engineer](https://job-boards.greenhouse.io/twilio/jobs/7996774#app)** — Twilio
+  - **Location:** Remote - Ireland | **Source:** Twilio (GREENHOUSE)
+  - **Experience:** 1–2 YOE
+- **[Developer Success Engineer](https://job-boards.greenhouse.io/twilio/jobs/8266975#app)** — Twilio
+  - **Location:** Remote - US | **Source:** Twilio (GREENHOUSE)
+  - **Experience:** 1–2 YOE
 - **[UX Quantitative Research Intern (USA)](https://www.pinterestcareers.com/jobs/?gh_jid=8140217#app)** — Pinterest
   - **Location:** Remote, US | **Source:** Pinterest (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Solutions Engineer Intern 2027 (USA)](https://www.pinterestcareers.com/jobs/?gh_jid=8214788#app)** — Pinterest
+- **[University Grad Software Engineer 2027 (USA)](https://www.pinterestcareers.com/jobs/?gh_jid=7838591#app)** — Pinterest
   - **Location:** San Francisco, CA, US; Remote, US | **Source:** Pinterest (GREENHOUSE)
-  - **Experience:** Internship (Student)
+  - **Experience:** Graduate / New Grad
+- **[University Grad Machine Learning Engineer 2027 (Zurich)](https://www.pinterestcareers.com/jobs/?gh_jid=8267930#app)** — Pinterest
+  - **Location:** Zurich, CH | **Source:** Pinterest (GREENHOUSE)
+  - **Experience:** Graduate / New Grad
+- **[Sr. Machine Learning Engineer, EPD Ads](https://www.pinterestcareers.com/jobs/?gh_jid=6121551#app)** — Pinterest
+  - **Location:** San Francisco, CA, US; Palo Alto, CA, US; Seattle, WA, US | **Source:** Pinterest (GREENHOUSE)
+  - **Experience:** 1–2 YOE
+- **[Software Engineer, iOS](https://www.pinterestcareers.com/jobs/?gh_jid=6922682#app)** — Pinterest
+  - **Location:** Toronto, ON, CA | **Source:** Pinterest (GREENHOUSE)
+  - **Experience:** 1–2 YOE
 - **[Software Engineer Intern 2027 (USA)](https://www.pinterestcareers.com/jobs/?gh_jid=7838577#app)** — Pinterest
   - **Location:** San Francisco, CA, US; Remote, US | **Source:** Pinterest (GREENHOUSE)
-  - **Experience:** Internship (Student)
+  - **Experience:** Internship (Enrolled Students)
 - **[Software Engineering Intern 2027 (Zurich)](https://www.pinterestcareers.com/jobs/?gh_jid=8214745#app)** — Pinterest
   - **Location:** Zurich, CH | **Source:** Pinterest (GREENHOUSE)
   - **Experience:** Internship (Student)
@@ -257,15 +377,24 @@
 - **[Software Engineering Intern 2027 (Dublin)](https://www.pinterestcareers.com/jobs/?gh_jid=8138034#app)** — Pinterest
   - **Location:** Dublin, IE | **Source:** Pinterest (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[PhD Machine Learning Internship 2027 (USA)](https://www.pinterestcareers.com/jobs/?gh_jid=8140140#app)** — Pinterest
-  - **Location:** San Francisco, CA, US; Palo Alto, CA, US; Seattle, WA, US; New York, NY, US | **Source:** Pinterest (GREENHOUSE)
-  - **Experience:** Internship (Student)
+- **[Software Engineer II, Full Stack](https://www.pinterestcareers.com/jobs/?gh_jid=5459622#app)** — Pinterest
+  - **Location:** Toronto, ON, CA | **Source:** Pinterest (GREENHOUSE)
+  - **Experience:** 1–2 YOE
+- **[Software Engineer II, EPD Ads](https://www.pinterestcareers.com/jobs/?gh_jid=8227344#app)** — Pinterest
+  - **Location:** San Francisco, CA; Palo Alto, CA; Seattle, WA; New York, NY; Remote, US | **Source:** Pinterest (GREENHOUSE)
+  - **Experience:** 1–2 YOE
+- **[Software Engineer II, Data Analytics & Engineering](https://www.pinterestcareers.com/jobs/?gh_jid=8213988#app)** — Pinterest
+  - **Location:** San Francisco, CA, US; Remote, US | **Source:** Pinterest (GREENHOUSE)
+  - **Experience:** 1–2 YOE
+- **[PhD University Grad Machine Learning Engineer (USA)](https://www.pinterestcareers.com/jobs/?gh_jid=8140363#app)** — Pinterest
+  - **Location:** San Francisco, CA, US; Palo Alto, CA, US; Seattle, WA, US | **Source:** Pinterest (GREENHOUSE)
+  - **Experience:** Graduate / New Grad
 - **[PhD Data Science Internship 2027 (USA)](https://www.pinterestcareers.com/jobs/?gh_jid=8140169#app)** — Pinterest
   - **Location:** San Francisco, CA, US; Palo Alto, CA, US; Seattle, WA, US; New York, NY, US | **Source:** Pinterest (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Master's Machine Learning Internship 2027 (USA)](https://www.pinterestcareers.com/jobs/?gh_jid=8138090#app)** — Pinterest
+- **[Master's University Grad Machine Learning Engineer 2027 (USA)](https://www.pinterestcareers.com/jobs/?gh_jid=8140219#app)** — Pinterest
   - **Location:** San Francisco, CA, US; Palo Alto, CA, US; Seattle, WA, US; New York, NY, US | **Source:** Pinterest (GREENHOUSE)
-  - **Experience:** Internship (Student)
+  - **Experience:** Graduate / New Grad
 - **[Master's Data Science Internship 2027 (USA)](https://www.pinterestcareers.com/jobs/?gh_jid=8138097#app)** — Pinterest
   - **Location:** San Francisco, CA, US; Palo Alto, CA, US; Seattle, WA, US; New York, NY, US | **Source:** Pinterest (GREENHOUSE)
   - **Experience:** Internship (Student)
@@ -278,187 +407,91 @@
 - **[Machine Learning Intern 2027 (Dublin)](https://www.pinterestcareers.com/jobs/?gh_jid=8244922#app)** — Pinterest
   - **Location:** Dublin, IE | **Source:** Pinterest (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Staff PM, International Growth & Expansion](https://boards.greenhouse.io/robinhood/jobs/8060585?t=gh_src=&gh_jid=8060585#app)** — Robinhood
-  - **Location:** Menlo Park, CA; New York, NY | **Source:** Robinhood (GREENHOUSE)
-  - **Experience:** Internship (Student)
-- **[Senior Software Engineer, International](https://boards.greenhouse.io/robinhood/jobs/8126312?t=gh_src=&gh_jid=8126312#app)** — Robinhood
-  - **Location:** Menlo Park, CA; New York, NY | **Source:** Robinhood (GREENHOUSE)
-  - **Experience:** Internship (Student)
-- **[Senior Software Engineer, International](https://boards.greenhouse.io/robinhood/jobs/8126314?t=gh_src=&gh_jid=8126314#app)** — Robinhood
-  - **Location:** Toronto, Canada | **Source:** Robinhood (GREENHOUSE)
-  - **Experience:** Internship (Student)
-- **[Senior PM, International Trading](https://boards.greenhouse.io/robinhood/jobs/8060600?t=gh_src=&gh_jid=8060600#app)** — Robinhood
-  - **Location:** Menlo Park, CA; New York, NY | **Source:** Robinhood (GREENHOUSE)
-  - **Experience:** Internship (Student)
-- **[Product Designer, International](https://boards.greenhouse.io/robinhood/jobs/8240638?t=gh_src=&gh_jid=8240638#app)** — Robinhood
-  - **Location:** Menlo Park, CA; New York, NY | **Source:** Robinhood (GREENHOUSE)
-  - **Experience:** Internship (Student)
-- **[iOS Developer, International](https://boards.greenhouse.io/robinhood/jobs/8246088?t=gh_src=&gh_jid=8246088#app)** — Robinhood
-  - **Location:** Toronto, Canada | **Source:** Robinhood (GREENHOUSE)
-  - **Experience:** Internship (Student)
-- **[Investment Analyst MBA Intern, Robinhood Ventures (Summer 2027)](https://boards.greenhouse.io/robinhood/jobs/8198187?t=gh_src=&gh_jid=8198187#app)** — Robinhood
+- **[Machine Learning Engineer II, Visual AI](https://www.pinterestcareers.com/jobs/?gh_jid=7697137#app)** — Pinterest
+  - **Location:** San Francisco, CA, US; Remote, US | **Source:** Pinterest (GREENHOUSE)
+  - **Experience:** 1–2 YOE
+- **[Machine Learning Engineer II, Responsible AI](https://www.pinterestcareers.com/jobs/?gh_jid=8162046#app)** — Pinterest
+  - **Location:** San Francisco, CA, US; Remote, US | **Source:** Pinterest (GREENHOUSE)
+  - **Experience:** 1–2 YOE
+- **[Machine Learning Engineer II, Core Engineering](https://www.pinterestcareers.com/jobs/?gh_jid=7473497#app)** — Pinterest
+  - **Location:** Toronto, ON, CA | **Source:** Pinterest (GREENHOUSE)
+  - **Experience:** 1–2 YOE
+- **[Machine Learning Engineer, EPD Ads](https://www.pinterestcareers.com/jobs/?gh_jid=6121543#app)** — Pinterest
+  - **Location:** San Francisco, CA, US; Palo Alto, CA, US; Seattle, WA, US | **Source:** Pinterest (GREENHOUSE)
+  - **Experience:** 1–2 YOE
+- **[Machine Learning Engineer, Core Engineering](https://www.pinterestcareers.com/jobs/?gh_jid=6121450#app)** — Pinterest
+  - **Location:** San Francisco, CA, US; Palo Alto, CA, US; Seattle, WA, US; Remote, US | **Source:** Pinterest (GREENHOUSE)
+  - **Experience:** 1–2 YOE
+- **[Web Engineer](https://boards.greenhouse.io/robinhood/jobs/7543003?t=gh_src=&gh_jid=7543003#app)** — Robinhood
   - **Location:** Menlo Park, CA | **Source:** Robinhood (GREENHOUSE)
-  - **Experience:** Internship (Student)
-- **[Internal Audit Senior Manager, Crypto](https://boards.greenhouse.io/robinhood/jobs/8250286?t=gh_src=&gh_jid=8250286#app)** — Robinhood
+  - **Experience:** 1–2 YOE
+- **[Software Engineer, Web3 Backend](https://boards.greenhouse.io/robinhood/jobs/8258305?t=gh_src=&gh_jid=8258305#app)** — Robinhood
   - **Location:** Menlo Park, CA; New York, NY | **Source:** Robinhood (GREENHOUSE)
-  - **Experience:** Internship (Student)
-- **[Internal Audit Senior Associate](https://boards.greenhouse.io/robinhood/jobs/8202146?t=gh_src=&gh_jid=8202146#app)** — Robinhood
-  - **Location:** Ljubljana, Slovenia | **Source:** Robinhood (GREENHOUSE)
-  - **Experience:** Internship (Student)
-- **[Fraud Operations Intern (Summer 2027)](https://boards.greenhouse.io/robinhood/jobs/8198241?t=gh_src=&gh_jid=8198241#app)** — Robinhood
-  - **Location:** Denver, CO | **Source:** Robinhood (GREENHOUSE)
-  - **Experience:** Internship (Student)
-- **[Engineering Manager, International](https://boards.greenhouse.io/robinhood/jobs/8175215?t=gh_src=&gh_jid=8175215#app)** — Robinhood
+  - **Experience:** 1–2 YOE
+- **[Software Engineer, Web3 Backend](https://boards.greenhouse.io/robinhood/jobs/8258307?t=gh_src=&gh_jid=8258307#app)** — Robinhood
   - **Location:** Toronto, Canada | **Source:** Robinhood (GREENHOUSE)
-  - **Experience:** Internship (Student)
-- **[Engineering Manager, International](https://boards.greenhouse.io/robinhood/jobs/8175213?t=gh_src=&gh_jid=8175213#app)** — Robinhood
-  - **Location:** New York, NY | **Source:** Robinhood (GREENHOUSE)
-  - **Experience:** Internship (Student)
+  - **Experience:** 1–2 YOE
+- **[Software Engineer 2, Backend](https://boards.greenhouse.io/robinhood/jobs/7263592?t=gh_src=&gh_jid=7263592#app)** — Robinhood
+  - **Location:** Menlo Park, CA; New York, NY | **Source:** Robinhood (GREENHOUSE)
+  - **Experience:** 1–2 YOE
+- **[Software Engineer 1, Backend](https://boards.greenhouse.io/robinhood/jobs/7263578?t=gh_src=&gh_jid=7263578#app)** — Robinhood
+  - **Location:** Menlo Park, CA; New York, NY | **Source:** Robinhood (GREENHOUSE)
+  - **Experience:** 1–2 YOE
 - **[Software Engineer Intern (Summer 2027)](https://boards.greenhouse.io/figma/jobs/6143238004?gh_jid=6143238004#app)** — Figma
   - **Location:** San Francisco, CA • New York, NY | **Source:** Figma (GREENHOUSE)
   - **Experience:** Internship (Student)
 - **[Software Engineer Intern (London, United Kingdom) (Summer 2027)](https://boards.greenhouse.io/figma/jobs/6152695004?gh_jid=6152695004#app)** — Figma
   - **Location:** London, England | **Source:** Figma (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Product Design Intern (2027)](https://boards.greenhouse.io/figma/jobs/6180005004?gh_jid=6180005004#app)** — Figma
-  - **Location:** San Francisco, CA • New York, NY | **Source:** Figma (GREENHOUSE)
-  - **Experience:** Internship (Student)
 - **[PhD Intern, Software Engineer - Graphics (2027)](https://boards.greenhouse.io/figma/jobs/6219995004?gh_jid=6219995004#app)** — Figma
-  - **Location:** San Francisco, CA • New York, NY | **Source:** Figma (GREENHOUSE)
-  - **Experience:** Internship (Student)
-- **[PhD Intern, Data Science (2027)](https://boards.greenhouse.io/figma/jobs/6200626004?gh_jid=6200626004#app)** — Figma
-  - **Location:** San Francisco, CA • New York, NY | **Source:** Figma (GREENHOUSE)
-  - **Experience:** Internship (Student)
-- **[PhD Intern, AI Applied Scientist (2027)](https://boards.greenhouse.io/figma/jobs/6207801004?gh_jid=6207801004#app)** — Figma
-  - **Location:** San Francisco, CA • New York, NY | **Source:** Figma (GREENHOUSE)
-  - **Experience:** Internship (Student)
-- **[Data Science Intern (2027)](https://boards.greenhouse.io/figma/jobs/6178857004?gh_jid=6178857004#app)** — Figma
   - **Location:** San Francisco, CA • New York, NY | **Source:** Figma (GREENHOUSE)
   - **Experience:** Internship (Student)
 - **[Data Engineer Intern (2027)](https://boards.greenhouse.io/figma/jobs/6178851004?gh_jid=6178851004#app)** — Figma
   - **Location:** San Francisco, CA • New York, NY | **Source:** Figma (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Senior Software Engineer - Full Stack Internal Tooling (Build and Deployment Platform)](https://job-boards.greenhouse.io/reddit/jobs/7976852#app)** — Reddit
+- **[Software Engineer, Content Platform](https://job-boards.greenhouse.io/reddit/jobs/8139781#app)** — Reddit
   - **Location:** Remote - United States | **Source:** Reddit (GREENHOUSE)
-  - **Experience:** Internship (Student)
-- **[International Payroll Analyst](https://job-boards.greenhouse.io/reddit/jobs/8192369#app)** — Reddit
+  - **Experience:** 1–2 YOE
+- **[Software Engineer, Content Platform](https://job-boards.greenhouse.io/reddit/jobs/8139781#app)** — Reddit
   - **Location:** Remote - United States | **Source:** Reddit (GREENHOUSE)
-  - **Experience:** Internship (Student)
-- **[International Payroll Analyst](https://job-boards.greenhouse.io/reddit/jobs/8234154#app)** — Reddit
-  - **Location:** Remote - United Kingdom | **Source:** Reddit (GREENHOUSE)
-  - **Experience:** Internship (Student)
-- **[Software Engineering Internship - San Francisco](https://www.samsara.com/company/careers/roles/8082091?gh_jid=8082091#app)** — Samsara
+  - **Experience:** 1–2 YOE
+- **[Firmware Engineer Co-Op](https://www.samsara.com/company/careers/roles/8226602?gh_jid=8226602#app)** — Samsara
   - **Location:** San Francisco - SF9 | **Source:** Samsara (GREENHOUSE)
-  - **Experience:** Internship (Student)
-- **[Account Development Representative Intern - Phoenix](https://www.samsara.com/company/careers/roles/8099799?gh_jid=8099799#app)** — Samsara
-  - **Location:** Phoenix, Arizona, United States | **Source:** Samsara (GREENHOUSE)
-  - **Experience:** Internship (Student)
-- **[Account Development Representative Intern - Atlanta](https://www.samsara.com/company/careers/roles/8103119?gh_jid=8103119#app)** — Samsara
-  - **Location:** Atlanta, Georgia, United States | **Source:** Samsara (GREENHOUSE)
-  - **Experience:** Internship (Student)
-- **[Strategic Finance & Analytics Intern (MBA)](https://careers.airbnb.com/positions/8285171?gh_jid=8285171#app)** — Airbnb
-  - **Location:** United States | **Source:** Airbnb (GREENHOUSE)
-  - **Experience:** Internship (Student)
-- **[Staff Experience Designer, International](https://careers.airbnb.com/positions/8121074?gh_jid=8121074#app)** — Airbnb
-  - **Location:** Singapore | **Source:** Airbnb (GREENHOUSE)
-  - **Experience:** Internship (Student)
-- **[User Research Intern](https://www.coinbase.com/careers/positions/8175360?gh_jid=8175360#app)** — Coinbase
-  - **Location:** Hybrid - San Francisco, CA | **Source:** Coinbase (GREENHOUSE)
-  - **Experience:** Internship (Student)
-- **[Tax Operations Intern](https://www.coinbase.com/careers/positions/8175453?gh_jid=8175453#app)** — Coinbase
-  - **Location:** Hybrid - New York, NY | **Source:** Coinbase (GREENHOUSE)
-  - **Experience:** Internship (Student)
-- **[Tax Information Reporting Intern](https://www.coinbase.com/careers/positions/8221241?gh_jid=8221241#app)** — Coinbase
-  - **Location:** Hybrid - New York, NY | **Source:** Coinbase (GREENHOUSE)
-  - **Experience:** Internship (Student)
-- **[Strategic Finance Intern](https://www.coinbase.com/careers/positions/8175438?gh_jid=8175438#app)** — Coinbase
-  - **Location:** Hybrid - New York, NY | **Source:** Coinbase (GREENHOUSE)
-  - **Experience:** Internship (Student)
+  - **Experience:** Internship (Enrolled Students)
+- **[Software Engineer, Tech Foundations](https://careers.airbnb.com/positions/8154749?gh_jid=8154749#app)** — Airbnb
+  - **Location:** Sao Paulo - Brazil | **Source:** Airbnb (GREENHOUSE)
+  - **Experience:** 1–2 YOE
+- **[Threat Intelligence Platform Engineer](https://www.coinbase.com/careers/positions/8177619?gh_jid=8177619#app)** — Coinbase
+  - **Location:** Remote - USA | **Source:** Coinbase (GREENHOUSE)
+  - **Experience:** 1–2 YOE
+- **[Software Engineer- Money Movement](https://www.coinbase.com/careers/positions/8177946?gh_jid=8177946#app)** — Coinbase
+  - **Location:** Remote - USA | **Source:** Coinbase (GREENHOUSE)
+  - **Experience:** 1–2 YOE
 - **[Software Engineer Intern](https://www.coinbase.com/careers/positions/8168315?gh_jid=8168315#app)** — Coinbase
   - **Location:** Hybrid - San Francisco, CA | **Source:** Coinbase (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Senior Internal Communications Manager, People](https://www.coinbase.com/careers/positions/8162914?gh_jid=8162914#app)** — Coinbase
+- **[Software Engineer, CDP - Stablecoin](https://www.coinbase.com/careers/positions/8234278?gh_jid=8234278#app)** — Coinbase
   - **Location:** Remote - USA | **Source:** Coinbase (GREENHOUSE)
-  - **Experience:** Internship (Student)
-- **[Sales Intern](https://www.coinbase.com/careers/positions/8187551?gh_jid=8187551#app)** — Coinbase
-  - **Location:** Hybrid - New York, NY | **Source:** Coinbase (GREENHOUSE)
-  - **Experience:** Internship (Student)
-- **[Real Estate & Builds Intern](https://www.coinbase.com/careers/positions/8175507?gh_jid=8175507#app)** — Coinbase
-  - **Location:** Hybrid - New York, NY | **Source:** Coinbase (GREENHOUSE)
-  - **Experience:** Internship (Student)
-- **[Product Design Intern](https://www.coinbase.com/careers/positions/8175339?gh_jid=8175339#app)** — Coinbase
-  - **Location:** Hybrid - San Francisco, CA | **Source:** Coinbase (GREENHOUSE)
-  - **Experience:** Internship (Student)
-- **[Policy Intern](https://www.coinbase.com/careers/positions/8175556?gh_jid=8175556#app)** — Coinbase
-  - **Location:** Hybrid - New York, NY | **Source:** Coinbase (GREENHOUSE)
-  - **Experience:** Internship (Student)
-- **[People Analytics Intern](https://www.coinbase.com/careers/positions/8175517?gh_jid=8175517#app)** — Coinbase
-  - **Location:** Hybrid - New York, NY | **Source:** Coinbase (GREENHOUSE)
-  - **Experience:** Internship (Student)
-- **[Payment Risk Intern](https://www.coinbase.com/careers/positions/8175447?gh_jid=8175447#app)** — Coinbase
-  - **Location:** Hybrid - New York, NY | **Source:** Coinbase (GREENHOUSE)
-  - **Experience:** Internship (Student)
+  - **Experience:** 1–2 YOE
+- **[Software Engineer, CDP - Foundations](https://www.coinbase.com/careers/positions/8241522?gh_jid=8241522#app)** — Coinbase
+  - **Location:** Remote - USA | **Source:** Coinbase (GREENHOUSE)
+  - **Experience:** 1–2 YOE
+- **[Software Engineer, Blockchain Platform Nodes](https://www.coinbase.com/careers/positions/8105437?gh_jid=8105437#app)** — Coinbase
+  - **Location:** Remote - USA | **Source:** Coinbase (GREENHOUSE)
+  - **Experience:** 1–2 YOE
+- **[Software Engineer](https://www.coinbase.com/careers/positions/8003605?gh_jid=8003605#app)** — Coinbase
+  - **Location:** Remote - USA | **Source:** Coinbase (GREENHOUSE)
+  - **Experience:** 1–2 YOE
 - **[Machine Learning Engineer Intern](https://www.coinbase.com/careers/positions/8175441?gh_jid=8175441#app)** — Coinbase
   - **Location:** Hybrid - San Francisco, CA | **Source:** Coinbase (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Learning & Development Intern](https://www.coinbase.com/careers/positions/8175514?gh_jid=8175514#app)** — Coinbase
-  - **Location:** Hybrid - New York, NY | **Source:** Coinbase (GREENHOUSE)
-  - **Experience:** Internship (Student)
-- **[Internal Communications Manager](https://www.coinbase.com/careers/positions/8162911?gh_jid=8162911#app)** — Coinbase
-  - **Location:** Remote - USA | **Source:** Coinbase (GREENHOUSE)
-  - **Experience:** Internship (Student)
-- **[Internal Audit Senior Associate, Operations & Compliance](https://www.coinbase.com/careers/positions/8114684?gh_jid=8114684#app)** — Coinbase
-  - **Location:** Remote - USA | **Source:** Coinbase (GREENHOUSE)
-  - **Experience:** Internship (Student)
-- **[Internal Audit Manager](https://www.coinbase.com/careers/positions/8097292?gh_jid=8097292#app)** — Coinbase
-  - **Location:** Remote - Luxembourg | **Source:** Coinbase (GREENHOUSE)
-  - **Experience:** Internship (Student)
-- **[Internal Audit Intern](https://www.coinbase.com/careers/positions/8175432?gh_jid=8175432#app)** — Coinbase
-  - **Location:** Hybrid - New York, NY | **Source:** Coinbase (GREENHOUSE)
-  - **Experience:** Internship (Student)
-- **[Internal Audit Analytics Intern](https://www.coinbase.com/careers/positions/8221238?gh_jid=8221238#app)** — Coinbase
-  - **Location:** Hybrid - New York, NY | **Source:** Coinbase (GREENHOUSE)
-  - **Experience:** Internship (Student)
-- **[Institutional Operations Intern](https://www.coinbase.com/careers/positions/8175569?gh_jid=8175569#app)** — Coinbase
-  - **Location:** Hybrid - New York, NY | **Source:** Coinbase (GREENHOUSE)
-  - **Experience:** Internship (Student)
-- **[Forward Deployed Engineer Intern (HR Technology)](https://www.coinbase.com/careers/positions/8175510?gh_jid=8175510#app)** — Coinbase
-  - **Location:** Hybrid - New York, NY | **Source:** Coinbase (GREENHOUSE)
-  - **Experience:** Internship (Student)
-- **[Employee and Workplace Experience Intern](https://www.coinbase.com/careers/positions/8175429?gh_jid=8175429#app)** — Coinbase
-  - **Location:** Hybrid - New York, NY | **Source:** Coinbase (GREENHOUSE)
-  - **Experience:** Internship (Student)
-- **[Data Science Intern](https://www.coinbase.com/careers/positions/8175462?gh_jid=8175462#app)** — Coinbase
-  - **Location:** Hybrid - New York, NY | **Source:** Coinbase (GREENHOUSE)
-  - **Experience:** Internship (Student)
+- **[Machine Learning Engineer](https://www.coinbase.com/careers/positions/7985187?gh_jid=7985187#app)** — Coinbase
+  - **Location:** Remote - India (Remote India) | **Source:** Coinbase (GREENHOUSE)
+  - **Experience:** 1–2 YOE
 - **[Data Engineer Intern](https://www.coinbase.com/careers/positions/8175459?gh_jid=8175459#app)** — Coinbase
   - **Location:** Hybrid - San Francisco, CA | **Source:** Coinbase (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Crypto Inventory Operations Intern](https://www.coinbase.com/careers/positions/8175435?gh_jid=8175435#app)** — Coinbase
-  - **Location:** Hybrid - New York, NY | **Source:** Coinbase (GREENHOUSE)
-  - **Experience:** Internship (Student)
-- **[Credit Risk Intern](https://www.coinbase.com/careers/positions/8175369?gh_jid=8175369#app)** — Coinbase
-  - **Location:** Hybrid - New York, NY | **Source:** Coinbase (GREENHOUSE)
-  - **Experience:** Internship (Student)
-- **[Compliance, International Investigations Associate](https://www.coinbase.com/careers/positions/8224726?gh_jid=8224726#app)** — Coinbase
-  - **Location:** Remote - UK | **Source:** Coinbase (GREENHOUSE)
-  - **Experience:** Internship (Student)
-- **[Business Controller Intern](https://www.coinbase.com/careers/positions/8175366?gh_jid=8175366#app)** — Coinbase
-  - **Location:** Hybrid - New York, NY | **Source:** Coinbase (GREENHOUSE)
-  - **Experience:** Internship (Student)
-- **[Associate Product Manager Intern](https://www.coinbase.com/careers/positions/8168322?gh_jid=8168322#app)** — Coinbase
-  - **Location:** Hybrid - San Francisco, CA | **Source:** Coinbase (GREENHOUSE)
-  - **Experience:** Internship (Student)
-- **[Associate Manager, Internal Audit](https://www.coinbase.com/careers/positions/8154987?gh_jid=8154987#app)** — Coinbase
-  - **Location:** Remote - UK | **Source:** Coinbase (GREENHOUSE)
-  - **Experience:** Internship (Student)
 - **[Analytics Engineer Intern](https://www.coinbase.com/careers/positions/8175471?gh_jid=8175471#app)** — Coinbase
-  - **Location:** Hybrid - New York, NY | **Source:** Coinbase (GREENHOUSE)
-  - **Experience:** Internship (Student)
-- **[Accounting Intern](https://www.coinbase.com/careers/positions/8173991?gh_jid=8173991#app)** — Coinbase
-  - **Location:** Hybrid - New York, NY | **Source:** Coinbase (GREENHOUSE)
-  - **Experience:** Internship (Student)
-- **[Accelerations Programs Intern](https://www.coinbase.com/careers/positions/8175363?gh_jid=8175363#app)** — Coinbase
   - **Location:** Hybrid - New York, NY | **Source:** Coinbase (GREENHOUSE)
   - **Experience:** Internship (Student)
 - **[Software Engineering Intern, iOS](https://jobs.ashbyhq.com/ramp/b66be397-240b-41a6-9b05-493299b270a9/application)** — Ramp
@@ -473,129 +506,102 @@
 - **[Software Engineering Intern, Frontend](https://jobs.ashbyhq.com/ramp/a13ae586-f4cb-4385-8822-c42b9b54ed74/application)** — Ramp
   - **Location:** Remote (New York, NY (HQ)) | **Source:** Ramp (ASHBY)
   - **Experience:** Internship (Student)
-- **[Growth Creative Designer, International](https://jobs.ashbyhq.com/ramp/566c4ad0-03ea-4022-8f11-04f0d8969f97/application)** — Ramp
-  - **Location:** London, UK | **Source:** Ramp (ASHBY)
-  - **Experience:** Internship (Student)
-- **[Software Engineer, International](https://jobs.ashbyhq.com/ramp/009dc18b-26a3-4fac-a773-c60d742cf840/application)** — Ramp
-  - **Location:** Remote (London, UK) | **Source:** Ramp (ASHBY)
-  - **Experience:** Internship (Student)
-- **[Applied Scientist Intern](https://jobs.ashbyhq.com/ramp/b39ceb08-a0a7-4f8b-a760-2fb88e209956/application)** — Ramp
+- **[Software Engineer, Onboarding](https://jobs.ashbyhq.com/ramp/f1b3ca8d-d55f-4159-9a3b-f69ad0d981bc/application)** — Ramp
   - **Location:** Remote (New York, NY (HQ)) | **Source:** Ramp (ASHBY)
-  - **Experience:** Internship (Student)
-- **[Product Manager | International](https://jobs.ashbyhq.com/ramp/8baec095-2235-41ab-ab64-9abc57823b4b/application)** — Ramp
-  - **Location:** Remote (New York, NY (HQ), San Francisco, CA) | **Source:** Ramp (ASHBY)
-  - **Experience:** Internship (Student)
-- **[Staff Product Manager - Internal AI](https://www.mongodb.com/careers/job/?gh_jid=7781724#app)** — MongoDB
-  - **Location:** Palo Alto | **Source:** MongoDB (GREENHOUSE)
-  - **Experience:** Internship (Student)
-- **[Senior Specialist 2, Internal Audit](https://www.mongodb.com/careers/job/?gh_jid=8160600#app)** — MongoDB
-  - **Location:** Gurugram | **Source:** MongoDB (GREENHOUSE)
-  - **Experience:** Internship (Student)
-- **[Product Manager, Internal Financial Data](https://www.mongodb.com/careers/job/?gh_jid=7908293#app)** — MongoDB
-  - **Location:** Austin; New York City; Palo Alto; San Francisco; United States | **Source:** MongoDB (GREENHOUSE)
-  - **Experience:** Internship (Student)
+  - **Experience:** 1–2 YOE
+- **[Software Engineer, Production Engineering](https://jobs.ashbyhq.com/ramp/be496b52-cfbf-494e-b862-61fb4a188b24/application)** — Ramp
+  - **Location:** New York, NY (HQ), Remote (Canada), San Francisco, CA, Remote (US) | **Source:** Ramp (ASHBY)
+  - **Experience:** 1–2 YOE
+- **[Software Engineer, Credit](https://jobs.ashbyhq.com/ramp/5598f7b8-4ae2-4105-a2b4-2d0f55c54c40/application)** — Ramp
+  - **Location:** Remote (New York, NY (HQ)) | **Source:** Ramp (ASHBY)
+  - **Experience:** 1–2 YOE
+- **[Software Engineer, Core Product](https://jobs.ashbyhq.com/ramp/5fe4c64e-9336-4384-9e6f-ff32eeb3fdae/application)** — Ramp
+  - **Location:** Remote (New York, NY (HQ)) | **Source:** Ramp (ASHBY)
+  - **Experience:** 1–2 YOE
+- **[Mobile Engineer, iOS](https://jobs.ashbyhq.com/ramp/4859cd5e-f2a9-44d7-81f7-8bfc0e62369f/application)** — Ramp
+  - **Location:** New York, NY (HQ), Remote (Canada), San Francisco, CA, Remote (US) | **Source:** Ramp (ASHBY)
+  - **Experience:** 0–1 YOE
+- **[Software Engineer, Frontend](https://jobs.ashbyhq.com/ramp/4e64ab86-4e30-403b-b1b9-41dc052570ce/application)** — Ramp
+  - **Location:** New York, NY (HQ), Remote (Canada), San Francisco, CA, Remote (US), Miami, FL | **Source:** Ramp (ASHBY)
+  - **Experience:** 1–2 YOE
+- **[Mobile Engineer, Android](https://jobs.ashbyhq.com/ramp/f564dcf9-9390-4a3f-896f-8047a5086040/application)** — Ramp
+  - **Location:** New York, NY (HQ), Remote (Canada), San Francisco, CA, Remote (US) | **Source:** Ramp (ASHBY)
+  - **Experience:** 0–1 YOE
+- **[Associate Technical Services Engineer II (Cloud)](https://www.mongodb.com/careers/job/?gh_jid=8239148#app)** — MongoDB
+  - **Location:** Dublin | **Source:** MongoDB (GREENHOUSE)
+  - **Experience:** Entry-Level / Junior
+- **[Associate Technical Services Engineer II (Cloud)](https://www.mongodb.com/careers/job/?gh_jid=8223199#app)** — MongoDB
+  - **Location:** Dublin | **Source:** MongoDB (GREENHOUSE)
+  - **Experience:** Entry-Level / Junior
+- **[Associate Technical Services Engineer II](https://www.mongodb.com/careers/job/?gh_jid=8234520#app)** — MongoDB
+  - **Location:** Toronto | **Source:** MongoDB (GREENHOUSE)
+  - **Experience:** Entry-Level / Junior
+- **[Associate Technical Services Engineer II](https://www.mongodb.com/careers/job/?gh_jid=8044218#app)** — MongoDB
+  - **Location:** Austin | **Source:** MongoDB (GREENHOUSE)
+  - **Experience:** Entry-Level / Junior
 - **[2027 - Software Engineer Intern, Dublin - 6 Month Internship](https://www.mongodb.com/careers/job/?gh_jid=8258279#app)** — MongoDB
   - **Location:** Dublin | **Source:** MongoDB (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Senior Software Engineer - Query Engine, Database Internals - Elasticsearch](https://jobs.elastic.co/jobs?gh_jid=7723819&gh_jid=7723819#app)** — Elastic
-  - **Location:** United States | **Source:** Elastic (GREENHOUSE)
-  - **Experience:** Internship (Student)
-- **[Senior Software Developer - Query Engine, Database Internals - Elasticsearch](https://jobs.elastic.co/jobs?gh_jid=8174948&gh_jid=8174948#app)** — Elastic
-  - **Location:** Canada | **Source:** Elastic (GREENHOUSE)
-  - **Experience:** Internship (Student)
-- **[Principal Software Engineer - Query Engine, Database Internals - Elasticsearch](https://jobs.elastic.co/jobs?gh_jid=7784606&gh_jid=7784606#app)** — Elastic
-  - **Location:** United States | **Source:** Elastic (GREENHOUSE)
-  - **Experience:** Internship (Student)
-- **[Principal Software Developer - Query Engine, Database Internals - Elasticsearch](https://jobs.elastic.co/jobs?gh_jid=8169102&gh_jid=8169102#app)** — Elastic
-  - **Location:** Canada | **Source:** Elastic (GREENHOUSE)
-  - **Experience:** Internship (Student)
-- **[Staff Software Engineer - Database Engine Internals](https://databricks.com/company/careers/open-positions/job?gh_jid=8012818002#app)** — Databricks
-  - **Location:** Belgrade, Serbia | **Source:** Databricks (GREENHOUSE)
-  - **Experience:** Internship (Student)
-- **[Staff Software Engineer - Database Engine Internals](https://databricks.com/company/careers/open-positions/job?gh_jid=5646866002#app)** — Databricks
-  - **Location:** San Francisco, California | **Source:** Databricks (GREENHOUSE)
-  - **Experience:** Internship (Student)
-- **[Staff Software Engineer - Database Engine Internals](https://databricks.com/company/careers/open-positions/job?gh_jid=6544386002#app)** — Databricks
-  - **Location:** Mountain View, California | **Source:** Databricks (GREENHOUSE)
-  - **Experience:** Internship (Student)
-- **[Sr. Legal Counsel, International Public Sector Compliance](https://databricks.com/company/careers/open-positions/job?gh_jid=8750820002#app)** — Databricks
-  - **Location:** Ireland | **Source:** Databricks (GREENHOUSE)
-  - **Experience:** Internship (Student)
+- **[Solutions Engineer](https://databricks.com/company/careers/open-positions/job?gh_jid=8886944002#app)** — Databricks
+  - **Location:** Chicago, Illinois | **Source:** Databricks (GREENHOUSE)
+  - **Experience:** 1–2 YOE
+- **[Solutions Engineer](https://databricks.com/company/careers/open-positions/job?gh_jid=8886384002#app)** — Databricks
+  - **Location:** New York City, New York | **Source:** Databricks (GREENHOUSE)
+  - **Experience:** 1–2 YOE
 - **[Software Engineering Intern (2027 Start) - Winter](https://databricks.com/company/careers/open-positions/job?gh_jid=8732364002#app)** — Databricks
   - **Location:** Bellevue, Washington; Mountain View, California; San Francisco, California | **Source:** Databricks (GREENHOUSE)
   - **Experience:** Internship (Student)
 - **[Software Engineering Intern (2027 Start) - London](https://databricks.com/company/careers/open-positions/job?gh_jid=8847738002#app)** — Databricks
   - **Location:** London, United Kingdom | **Source:** Databricks (GREENHOUSE)
-  - **Experience:** Internship (Student)
+  - **Experience:** Internship (Enrolled Students)
 - **[Software Engineering Intern (2027 Start) - Berlin](https://databricks.com/company/careers/open-positions/job?gh_jid=6866531002#app)** — Databricks
   - **Location:** Berlin, Germany | **Source:** Databricks (GREENHOUSE)
-  - **Experience:** Internship (Student)
+  - **Experience:** Internship (Enrolled Students)
 - **[Software Engineering Intern (2027 Start) - Belgrade](https://databricks.com/company/careers/open-positions/job?gh_jid=7640764002#app)** — Databricks
   - **Location:** Belgrade, Serbia | **Source:** Databricks (GREENHOUSE)
   - **Experience:** Internship (Student)
 - **[Software Engineering Intern (2027 Start) - Amsterdam](https://databricks.com/company/careers/open-positions/job?gh_jid=6866534002#app)** — Databricks
   - **Location:** Amsterdam, Netherlands | **Source:** Databricks (GREENHOUSE)
-  - **Experience:** Internship (Student)
+  - **Experience:** Internship (Enrolled Students)
 - **[Software Engineering Intern (2027 Start) - Aarhus](https://databricks.com/company/careers/open-positions/job?gh_jid=8133710002#app)** — Databricks
   - **Location:** Aarhus, Denmark | **Source:** Databricks (GREENHOUSE)
   - **Experience:** Internship (Student)
 - **[Software Engineering Intern (2027)](https://databricks.com/company/careers/open-positions/job?gh_jid=6865687002#app)** — Databricks
   - **Location:** Bellevue, Washington; Mountain View, California; San Francisco, California; Vancouver, Canada | **Source:** Databricks (GREENHOUSE)
-  - **Experience:** Internship (Student)
-- **[Software Engineer - Database Engine Internals](https://databricks.com/company/careers/open-positions/job?gh_jid=8012658002#app)** — Databricks
-  - **Location:** Belgrade, Serbia | **Source:** Databricks (GREENHOUSE)
-  - **Experience:** Internship (Student)
-- **[Senior Software Engineer - Database Engine Internals](https://databricks.com/company/careers/open-positions/job?gh_jid=5048461002#app)** — Databricks
-  - **Location:** San Francisco, California | **Source:** Databricks (GREENHOUSE)
-  - **Experience:** Internship (Student)
-- **[Senior Software Engineer - Database Engine Internals](https://databricks.com/company/careers/open-positions/job?gh_jid=8012809002#app)** — Databricks
-  - **Location:** Belgrade, Serbia | **Source:** Databricks (GREENHOUSE)
-  - **Experience:** Internship (Student)
-- **[Senior Software Engineer - Database Engine Internals](https://databricks.com/company/careers/open-positions/job?gh_jid=6544383002#app)** — Databricks
-  - **Location:** Mountain View, California | **Source:** Databricks (GREENHOUSE)
-  - **Experience:** Internship (Student)
-- **[Product Management Intern (Summer 2027)](https://databricks.com/company/careers/open-positions/job?gh_jid=6883068002#app)** — Databricks
-  - **Location:** Bellevue, Washington; Mountain View, California; San Francisco, California | **Source:** Databricks (GREENHOUSE)
-  - **Experience:** Internship (Student)
-- **[Product Management Intern (2027) - Berlin](https://databricks.com/company/careers/open-positions/job?gh_jid=8145776002#app)** — Databricks
-  - **Location:** Berlin, Germany | **Source:** Databricks (GREENHOUSE)
-  - **Experience:** Internship (Student)
-- **[Product Management Intern (2027) - Belgrade](https://databricks.com/company/careers/open-positions/job?gh_jid=8863328002#app)** — Databricks
-  - **Location:** Belgrade, Serbia | **Source:** Databricks (GREENHOUSE)
-  - **Experience:** Internship (Student)
-- **[Product Management Intern (2027) - Amsterdam](https://databricks.com/company/careers/open-positions/job?gh_jid=8133715002#app)** — Databricks
+  - **Experience:** Internship (Enrolled Students)
+- **[Software Engineer - Backend](https://databricks.com/company/careers/open-positions/job?gh_jid=7737233002#app)** — Databricks
+  - **Location:** Aarhus, Denmark | **Source:** Databricks (GREENHOUSE)
+  - **Experience:** 1–2 YOE
+- **[Software Engineer - Backend](https://databricks.com/company/careers/open-positions/job?gh_jid=8029666002#app)** — Databricks
   - **Location:** Amsterdam, Netherlands | **Source:** Databricks (GREENHOUSE)
-  - **Experience:** Internship (Student)
-- **[Product Design Intern (2027 Start)](https://databricks.com/company/careers/open-positions/job?gh_jid=8787352002#app)** — Databricks
-  - **Location:** San Francisco, California; Seattle, Washington | **Source:** Databricks (GREENHOUSE)
-  - **Experience:** Internship (Student)
+  - **Experience:** 1–2 YOE
 - **[PhD GenAI Research Scientist Intern](https://databricks.com/company/careers/open-positions/job?gh_jid=7011263002#app)** — Databricks
   - **Location:** San Francisco, California | **Source:** Databricks (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[International Accounts Payable Manager](https://databricks.com/company/careers/open-positions/job?gh_jid=8717004002#app)** — Databricks
-  - **Location:** Bengaluru, India | **Source:** Databricks (GREENHOUSE)
-  - **Experience:** Internship (Student)
-- **[Director, International Communications](https://databricks.com/company/careers/open-positions/job?gh_jid=8632282002#app)** — Databricks
-  - **Location:** London, United Kingdom | **Source:** Databricks (GREENHOUSE)
-  - **Experience:** Internship (Student)
+- **[Manager, Field Engineering (Specialist) - HCLS](https://databricks.com/company/careers/open-positions/job?gh_jid=8614656002#app)** — Databricks
+  - **Location:** Northeast - United States | **Source:** Databricks (GREENHOUSE)
+  - **Experience:** 1–2 YOE
+- **[Manager, Engineering - AI/BI](https://databricks.com/company/careers/open-positions/job?gh_jid=8176503002#app)** — Databricks
+  - **Location:** Vancouver, Canada | **Source:** Databricks (GREENHOUSE)
+  - **Experience:** 1–2 YOE
 - **[Software Engineer Intern (2027) - Austin, TX](https://boards.greenhouse.io/cloudflare/jobs/8199958?gh_jid=8199958#app)** — Cloudflare
   - **Location:** In-Office | **Source:** Cloudflare (GREENHOUSE)
-  - **Experience:** Internship (Student)
+  - **Experience:** Internship (Enrolled Students)
 - **[Software Engineer Intern (2027)](https://boards.greenhouse.io/cloudflare/jobs/8245211?gh_jid=8245211#app)** — Cloudflare
   - **Location:** In-Office | **Source:** Cloudflare (GREENHOUSE)
-  - **Experience:** Internship (Student)
+  - **Experience:** Internship (Enrolled Students)
 - **[Software Engineer Intern (2027)](https://boards.greenhouse.io/cloudflare/jobs/8245197?gh_jid=8245197#app)** — Cloudflare
   - **Location:** In-Office | **Source:** Cloudflare (GREENHOUSE)
-  - **Experience:** Internship (Student)
-- **[Senior Software Engineer, Internal Fraud Platform](https://boards.greenhouse.io/cloudflare/jobs/8185561?gh_jid=8185561#app)** — Cloudflare
-  - **Location:** Hybrid | **Source:** Cloudflare (GREENHOUSE)
-  - **Experience:** Internship (Student)
-- **[Engineering Manager, Agentic Internet & Data Insights](https://boards.greenhouse.io/cloudflare/jobs/8143649?gh_jid=8143649#app)** — Cloudflare
-  - **Location:** Hybrid | **Source:** Cloudflare (GREENHOUSE)
-  - **Experience:** Internship (Student)
-- **[Staff Software Engineer - Frontend](https://careers.datadoghq.com/detail/8202699/?gh_jid=8202699#app)** — Datadog
+  - **Experience:** Internship (Enrolled Students)
+- **[Technical Support Engineer II](https://careers.datadoghq.com/detail/6759702/?gh_jid=6759702#app)** — Datadog
+  - **Location:** Tokyo, Japan | **Source:** Datadog (GREENHOUSE)
+  - **Experience:** 1–2 YOE
+- **[Technical Support Engineer 2, Premier - Sao Paulo](https://careers.datadoghq.com/detail/8096181/?gh_jid=8096181#app)** — Datadog
+  - **Location:** Sao Paulo, Brazil | **Source:** Datadog (GREENHOUSE)
+  - **Experience:** 1–2 YOE
+- **[Technical Support Engineer 2, Premier - NYC (Japanese Speaking)](https://careers.datadoghq.com/detail/8109441/?gh_jid=8109441#app)** — Datadog
   - **Location:** New York, New York, USA | **Source:** Datadog (GREENHOUSE)
-  - **Experience:** Graduate / Early Career
+  - **Experience:** 1–2 YOE
 - **[Software Engineering Intern (Summer)](https://careers.datadoghq.com/detail/8052118/?gh_jid=8052118#app)** — Datadog
   - **Location:** Boston, Massachusetts, USA; New York, New York, USA | **Source:** Datadog (GREENHOUSE)
   - **Experience:** Internship (Student)
@@ -607,14 +613,11 @@
   - **Experience:** Internship (Student)
 - **[Research Science Intern (PhD)](https://careers.datadoghq.com/detail/8203657/?gh_jid=8203657#app)** — Datadog
   - **Location:** New York, New York, USA; Pittsburgh, Pennsylvania, USA | **Source:** Datadog (GREENHOUSE)
-  - **Experience:** Internship (Student)
+  - **Experience:** Internship (Enrolled Students)
 - **[Product Management Intern](https://careers.datadoghq.com/detail/8143729/?gh_jid=8143729#app)** — Datadog
   - **Location:** Paris, France | **Source:** Datadog (GREENHOUSE)
   - **Experience:** Internship (Student)
 - **[Product Management Intern](https://careers.datadoghq.com/detail/8108241/?gh_jid=8108241#app)** — Datadog
-  - **Location:** New York, New York, USA | **Source:** Datadog (GREENHOUSE)
-  - **Experience:** Internship (Student)
-- **[Manager, Internal Product Analytics](https://careers.datadoghq.com/detail/8128810/?gh_jid=8128810#app)** — Datadog
   - **Location:** New York, New York, USA | **Source:** Datadog (GREENHOUSE)
   - **Experience:** Internship (Student)
 - **[IT Support Technician Intern](https://careers.datadoghq.com/detail/8129799/?gh_jid=8129799#app)** — Datadog
@@ -623,6 +626,42 @@
 - **[Applied Science Intern](https://careers.datadoghq.com/detail/8181440/?gh_jid=8181440#app)** — Datadog
   - **Location:** Paris, France | **Source:** Datadog (GREENHOUSE)
   - **Experience:** Internship (Student)
+- **[Software Engineer, Vulnerability Management](https://stripe.com/jobs/search?gh_jid=8089353#app)** — Stripe
+  - **Location:** US - Remote | **Source:** Stripe (GREENHOUSE)
+  - **Experience:** 1–2 YOE
+- **[Software Engineer, Stripe Tax](https://stripe.com/jobs/search?gh_jid=8076626#app)** — Stripe
+  - **Location:** Dublin, Ireland | **Source:** Stripe (GREENHOUSE)
+  - **Experience:** 1–2 YOE
+- **[Software Engineer, Stripe Tax](https://stripe.com/jobs/search?gh_jid=8232358#app)** — Stripe
+  - **Location:** Barcelona | **Source:** Stripe (GREENHOUSE)
+  - **Experience:** 1–2 YOE
+- **[Software Engineer, Security Business Enablement](https://stripe.com/jobs/search?gh_jid=8175656#app)** — Stripe
+  - **Location:** Dublin | **Source:** Stripe (GREENHOUSE)
+  - **Experience:** 1–2 YOE
+- **[Software Engineer, New Grad - Frontend](https://stripe.com/jobs/search?gh_jid=8130927#app)** — Stripe
+  - **Location:** Barcelona | **Source:** Stripe (GREENHOUSE)
+  - **Experience:** Graduate / New Grad
+- **[Software Engineer, New Grad](https://stripe.com/jobs/search?gh_jid=8130881#app)** — Stripe
+  - **Location:** Dublin | **Source:** Stripe (GREENHOUSE)
+  - **Experience:** Graduate / New Grad
+- **[Software Engineer, New Grad](https://stripe.com/jobs/search?gh_jid=8130922#app)** — Stripe
+  - **Location:** Bucharest | **Source:** Stripe (GREENHOUSE)
+  - **Experience:** Graduate / New Grad
+- **[Software Engineer, New Grad](https://stripe.com/jobs/search?gh_jid=8160776#app)** — Stripe
+  - **Location:** Singapore | **Source:** Stripe (GREENHOUSE)
+  - **Experience:** Graduate / New Grad
+- **[Software Engineer, New Grad](https://stripe.com/jobs/search?gh_jid=8128744#app)** — Stripe
+  - **Location:** San Francisco, Seattle, New York | **Source:** Stripe (GREENHOUSE)
+  - **Experience:** Graduate / New Grad
+- **[Software Engineer, New Grad](https://stripe.com/jobs/search?gh_jid=8157838#app)** — Stripe
+  - **Location:** Toronto | **Source:** Stripe (GREENHOUSE)
+  - **Experience:** Graduate / New Grad
+- **[Software Engineer, New Grad](https://stripe.com/jobs/search?gh_jid=8130930#app)** — Stripe
+  - **Location:** London | **Source:** Stripe (GREENHOUSE)
+  - **Experience:** Graduate / New Grad
+- **[Software Engineer, Metronome Infrastructure](https://stripe.com/jobs/search?gh_jid=8231439#app)** — Stripe
+  - **Location:** Toronto, Vancouver, Canada-Remote | **Source:** Stripe (GREENHOUSE)
+  - **Experience:** 1–2 YOE
 - **[Software Engineer, Intern (Summer or Winter)](https://stripe.com/jobs/search?gh_jid=8130805#app)** — Stripe
   - **Location:** Toronto | **Source:** Stripe (GREENHOUSE)
   - **Experience:** Internship (Student)
@@ -631,12 +670,6 @@
   - **Experience:** Internship (Student)
 - **[Software Engineer, Intern (Summer or Winter)](https://stripe.com/jobs/search?gh_jid=8128745#app)** — Stripe
   - **Location:** San Francisco, Seattle, New York City | **Source:** Stripe (GREENHOUSE)
-  - **Experience:** Internship (Student)
-- **[Software Engineer, Internal Systems](https://stripe.com/jobs/search?gh_jid=7543868#app)** — Stripe
-  - **Location:** Bengaluru, India | **Source:** Stripe (GREENHOUSE)
-  - **Experience:** Internship (Student)
-- **[Software Engineer, Internal Identity](https://stripe.com/jobs/search?gh_jid=8265763#app)** — Stripe
-  - **Location:** na | **Source:** Stripe (GREENHOUSE)
   - **Experience:** Internship (Student)
 - **[Software Engineer, Intern](https://stripe.com/jobs/search?gh_jid=8130807#app)** — Stripe
   - **Location:** Bucharest | **Source:** Stripe (GREENHOUSE)
@@ -650,230 +683,158 @@
 - **[Software Engineer, Intern](https://stripe.com/jobs/search?gh_jid=8130883#app)** — Stripe
   - **Location:** Singapore | **Source:** Stripe (GREENHOUSE)
   - **Experience:** Internship (Student)
-- **[Product Designer, Internal Tools](https://stripe.com/jobs/search?gh_jid=7954207#app)** — Stripe
-  - **Location:** US / Canada | **Source:** Stripe (GREENHOUSE)
-  - **Experience:** Internship (Student)
-- **[PhD Data Scientist, Intern](https://stripe.com/jobs/search?gh_jid=8194285#app)** — Stripe
+- **[Software Engineer, Early Career — Immediate Start](https://stripe.com/jobs/search?gh_jid=8212508#app)** — Stripe
+  - **Location:** San Francisco, Seattle, New York | **Source:** Stripe (GREENHOUSE)
+  - **Experience:** Graduate / New Grad
+- **[Software Engineer, Early Career — Immediate Start](https://stripe.com/jobs/search?gh_jid=8212517#app)** — Stripe
   - **Location:** Toronto | **Source:** Stripe (GREENHOUSE)
-  - **Experience:** Internship (Student)
-- **[PhD Data Scientist, Intern](https://stripe.com/jobs/search?gh_jid=8194283#app)** — Stripe
-  - **Location:** New York, Seattle, South San Francisco HQ | **Source:** Stripe (GREENHOUSE)
-  - **Experience:** Internship (Student)
-- **[Partner Development Manager, International Bank Partnerships](https://stripe.com/jobs/search?gh_jid=8274773#app)** — Stripe
-  - **Location:** United Kingdom; Ireland | **Source:** Stripe (GREENHOUSE)
-  - **Experience:** Internship (Student)
-- **[Internal Product Engineer, Developer Productivity AI](https://stripe.com/jobs/search?gh_jid=7896151#app)** — Stripe
-  - **Location:** Toronto, Canada | **Source:** Stripe (GREENHOUSE)
-  - **Experience:** Internship (Student)
-- **[Internal Audit - Treasury](https://stripe.com/jobs/search?gh_jid=7678541#app)** — Stripe
-  - **Location:** Dublin OR London | **Source:** Stripe (GREENHOUSE)
-  - **Experience:** Internship (Student)
-- **[Internal Audit - Regulatory Lead, EMEA](https://stripe.com/jobs/search?gh_jid=8205278#app)** — Stripe
-  - **Location:** London | **Source:** Stripe (GREENHOUSE)
-  - **Experience:** Internship (Student)
-- **[Internal Auditor - APAC Regulatory & Financial Operations](https://stripe.com/jobs/search?gh_jid=8036233#app)** — Stripe
-  - **Location:** Singapore | **Source:** Stripe (GREENHOUSE)
-  - **Experience:** Internship (Student)
-- **[Internal Audit Data Analytics Lead](https://stripe.com/jobs/search?gh_jid=8026689#app)** — Stripe
-  - **Location:** Toronto, New York, San Francisco, Atlanta, Seattle | **Source:** Stripe (GREENHOUSE)
-  - **Experience:** Internship (Student)
-- **[Integration Reliability Engineer Intern, Technical Operations](https://stripe.com/jobs/search?gh_jid=8186367#app)** — Stripe
-  - **Location:** Singapore | **Source:** Stripe (GREENHOUSE)
-  - **Experience:** Internship (Student)
-- **[High School Internship, Software Engineering (Summer 2027)](https://stripe.com/jobs/search?gh_jid=8241260#app)** — Stripe
-  - **Location:** Seattle, San Francisco | **Source:** Stripe (GREENHOUSE)
-  - **Experience:** Internship (Student)
-- **[Financial Data Analyst Intern, Technical Operations](https://stripe.com/jobs/search?gh_jid=8186442#app)** — Stripe
-  - **Location:** Singapore | **Source:** Stripe (GREENHOUSE)
-  - **Experience:** Internship (Student)
-- **[Data Analyst, Intern](https://stripe.com/jobs/search?gh_jid=8194291#app)** — Stripe
-  - **Location:** New York, Seattle, South San Francisco HQ | **Source:** Stripe (GREENHOUSE)
-  - **Experience:** Internship (Student)
-- **[Data Analyst, Intern](https://stripe.com/jobs/search?gh_jid=8194287#app)** — Stripe
-  - **Location:** Toronto | **Source:** Stripe (GREENHOUSE)
-  - **Experience:** Internship (Student)
+  - **Experience:** Graduate / New Grad
+- **[Software Engineer](https://stripe.com/jobs/search?gh_jid=8267736#app)** — Stripe
+  - **Location:** Seattle, WA | **Source:** Stripe (GREENHOUSE)
+  - **Experience:** 1–2 YOE
+- **[Machine Learning Engineer, Radar](https://stripe.com/jobs/search?gh_jid=8243617#app)** — Stripe
+  - **Location:** Seattle | **Source:** Stripe (GREENHOUSE)
+  - **Experience:** 1–2 YOE
+- **[IT Support Engineer](https://stripe.com/jobs/search?gh_jid=8265151#app)** — Stripe
+  - **Location:** New York | **Source:** Stripe (GREENHOUSE)
+  - **Experience:** 1–2 YOE
+- **[Firmware Engineer](https://stripe.com/jobs/search?gh_jid=8040825#app)** — Stripe
+  - **Location:** Taipei City | **Source:** Stripe (GREENHOUSE)
+  - **Experience:** 1–2 YOE
+- **[Android Engineer, Terminal - CA](https://stripe.com/jobs/search?gh_jid=8274893#app)** — Stripe
+  - **Location:** Toronto, CA | **Source:** Stripe (GREENHOUSE)
+  - **Experience:** 1–2 YOE
+- **[Android BSP Engineer](https://stripe.com/jobs/search?gh_jid=8239006#app)** — Stripe
+  - **Location:** Taipei, Taiwan | **Source:** Stripe (GREENHOUSE)
+  - **Experience:** 1–2 YOE
+- **[Software Engineer, New Grad (2027)](https://jobs.ashbyhq.com/sentry/f345b525-b2e9-4dc1-bec1-85fb4c3b3cf2/application)** — Sentry
+  - **Location:** Remote (Vienna, Austria) | **Source:** Sentry (ASHBY)
+  - **Experience:** Graduate / New Grad
 - **[Software Engineer, Intern (Summer 2027)](https://jobs.ashbyhq.com/sentry/fa522ac5-fc9f-4ce1-a191-842496a235a2/application)** — Sentry
   - **Location:** Remote (Vienna, Austria) | **Source:** Sentry (ASHBY)
-  - **Experience:** Internship (Student)
+  - **Experience:** Internship (Enrolled Students)
 - **[ML Research Intern](https://jobs.ashbyhq.com/modal/38888294-6bc7-4dab-b072-6d0f0c2ed79a/application)** — Modal Labs
   - **Location:** New York, San Francisco | **Source:** Modal Labs (ASHBY)
   - **Experience:** Internship (Student)
+- **[Forward Deployed Engineer - ML](https://jobs.ashbyhq.com/modal/9fadb51f-ce11-41b1-84d5-470e66cc8ee9/application)** — Modal Labs
+  - **Location:** New York, San Francisco | **Source:** Modal Labs (ASHBY)
+  - **Experience:** 1–2 YOE
 - **[Software Engineering Intern – Winter 2027](https://jobs.ashbyhq.com/replit/7c3c9d29-cec2-4367-8564-eadaed165aea/application)** — Replit
   - **Location:** Remote (Foster City, CA) | **Source:** Replit (ASHBY)
   - **Experience:** Internship (Student)
-- **[Machine Learning Intern/Co-op  (Winter 2027)](https://jobs.ashbyhq.com/cohere/36d1f52f-8270-4652-adf5-5303a0ff341b/application)** — Cohere
-  - **Location:** Remote (Canada, Europe, United States, United Kingdom) | **Source:** Cohere (ASHBY)
-  - **Experience:** Internship (Student)
-- **[Research Internship (Winter 2027)](https://jobs.ashbyhq.com/cohere/73bd3e2b-6597-4124-b64b-1e5dbc32e785/application)** — Cohere
-  - **Location:** Remote (Canada, San Francisco, Europe, London, United States, United Kingdom, Toronto, Montreal) | **Source:** Cohere (ASHBY)
-  - **Experience:** Internship (Student)
 - **[Software Engineer Intern (Winter 2027)](https://jobs.ashbyhq.com/cohere/8c035d3d-081d-4c8a-914a-72f4efaad254/application)** — Cohere
   - **Location:** Remote (Canada, Dubai, London, United States, United Kingdom) | **Source:** Cohere (ASHBY)
-  - **Experience:** Internship (Student)
-- **[Senior Full-Stack Engineer, Internal Applications](https://jobs.ashbyhq.com/cohere/7133d205-5421-4336-a8e2-6037b5f55073/application)** — Cohere
-  - **Location:** Remote (Toronto, Canada) | **Source:** Cohere (ASHBY)
-  - **Experience:** Internship (Student)
-- **[Perplexity Research Fellowship](https://jobs.ashbyhq.com/perplexity/ab076e26-adf1-414f-a006-7b1bdc9247c8/application)** — Perplexity AI
-  - **Location:** San Francisco, Palo Alto, New York City | **Source:** Perplexity AI (ASHBY)
-  - **Experience:** Internship (Student)
-- **[Internal Communications Manager](https://jobs.ashbyhq.com/perplexity/8f2873af-9149-4037-a36f-2dda73cee1a0/application)** — Perplexity AI
-  - **Location:** San Francisco | **Source:** Perplexity AI (ASHBY)
-  - **Experience:** Internship (Student)
+  - **Experience:** Internship (Enrolled Students)
+- **[Frontend Engineer, AI Observability & Evals Platform](https://jobs.ashbyhq.com/langchain/f7de4819-e7aa-4dfb-9acd-8b81ad8caf2c/application)** — LangChain
+  - **Location:** San Francisco, CA, Boston, MA, New York, NY | **Source:** LangChain (ASHBY)
+  - **Experience:** 1–2 YOE
+- **[FullStack Engineer,  AI Observability & Evals Platform (LangSmith)](https://jobs.ashbyhq.com/langchain/ddf92275-1cc3-49c0-9f25-e8ded43b07f6/application)** — LangChain
+  - **Location:** San Francisco, CA, Boston, MA, New York, NY | **Source:** LangChain (ASHBY)
+  - **Experience:** 1–2 YOE
+- **[Software Engineer, New Grad 2027](https://jobs.ashbyhq.com/cursor/d0e5b41d-84ab-4887-bd3a-55589b11dd7b/application)** — Cursor (Anysphere)
+  - **Location:** San Francisco, New York, Palo Alto, CA | **Source:** Cursor (Anysphere) (ASHBY)
+  - **Experience:** Graduate / New Grad
 - **[Internship - Search Machine Learning Engineer](https://jobs.ashbyhq.com/perplexity/71168628-1998-47d3-87a9-be7bc56a430d/application)** — Perplexity AI
   - **Location:** London | **Source:** Perplexity AI (ASHBY)
   - **Experience:** Internship (Student)
 - **[Internship - Search Backend Infra Engineer](https://jobs.ashbyhq.com/perplexity/be94e89b-89d5-4f2a-a58b-7929c8d97f92/application)** — Perplexity AI
   - **Location:** Remote (Belgrade) | **Source:** Perplexity AI (ASHBY)
-  - **Experience:** Internship (Student)
-- **[Internship - Machine Learning Research Engineer](https://jobs.ashbyhq.com/perplexity/b9e1ff15-d52a-46d5-abf0-26460f2a116c/application)** — Perplexity AI
-  - **Location:** Remote (Berlin) | **Source:** Perplexity AI (ASHBY)
-  - **Experience:** Internship (Student)
+  - **Experience:** Internship (Enrolled Students)
 - **[Internship - Search Machine Learning Engineer](https://jobs.ashbyhq.com/perplexity/9246cf02-26fd-4ae8-90c5-639c6e85e9e2/application)** — Perplexity AI
   - **Location:** Belgrade | **Source:** Perplexity AI (ASHBY)
-  - **Experience:** Internship (Student)
-- **[Warehouse and Logistics Manager - International](https://job-boards.greenhouse.io/anthropic/jobs/5416979008#app)** — Anthropic
-  - **Location:** San Francisco, CA | New York City, NY | **Source:** Anthropic (GREENHOUSE)
-  - **Experience:** Internship (Student)
-- **[National Security Partnerships Lead, Intelligence and International Security](https://job-boards.greenhouse.io/anthropic/jobs/5427236008#app)** — Anthropic
-  - **Location:** Washington, DC | **Source:** Anthropic (GREENHOUSE)
-  - **Experience:** Internship (Student)
-- **[International Indirect Tax, VAT/GST](https://job-boards.greenhouse.io/anthropic/jobs/5358118008#app)** — Anthropic
-  - **Location:** Dublin, IE | **Source:** Anthropic (GREENHOUSE)
-  - **Experience:** Internship (Student)
-- **[International Accounting, APAC](https://job-boards.greenhouse.io/anthropic/jobs/5440812008#app)** — Anthropic
-  - **Location:** Singapore | **Source:** Anthropic (GREENHOUSE)
-  - **Experience:** Internship (Student)
-- **[Internal Communications Manager, Tech](https://job-boards.greenhouse.io/anthropic/jobs/5383388008#app)** — Anthropic
-  - **Location:** San Francisco, CA | Seattle, WA | **Source:** Anthropic (GREENHOUSE)
-  - **Experience:** Internship (Student)
-- **[Internal Communications Manager: GTM](https://job-boards.greenhouse.io/anthropic/jobs/5442842008#app)** — Anthropic
-  - **Location:** San Francisco, CA | New York City, NY | **Source:** Anthropic (GREENHOUSE)
-  - **Experience:** Internship (Student)
-- **[Director, US International Tax Planning](https://job-boards.greenhouse.io/anthropic/jobs/5387009008#app)** — Anthropic
-  - **Location:** San Francisco, CA | New York City, NY | Seattle, WA | **Source:** Anthropic (GREENHOUSE)
-  - **Experience:** Internship (Student)
-- **[Director, US International Tax](https://job-boards.greenhouse.io/anthropic/jobs/5358120008#app)** — Anthropic
-  - **Location:** San Francisco, CA | New York City, NY | Seattle, WA | **Source:** Anthropic (GREENHOUSE)
-  - **Experience:** Internship (Student)
-- **[Applied AI Architect, International Policy](https://job-boards.greenhouse.io/anthropic/jobs/5439830008#app)** — Anthropic
-  - **Location:** San Francisco, CA | New York City, NY | Washington, DC | **Source:** Anthropic (GREENHOUSE)
-  - **Experience:** Internship (Student)
-- **[Software Engineer (CPD) - Winter Intern](https://www.rubrik.com/company/careers/departments/job.8166537?gh_jid=8166537#app)** — Rubrik
+  - **Experience:** Internship (Enrolled Students)
+- **[Software Engineer- SaaS O365](https://www.rubrik.com/company/careers/departments/job.8256407?gh_jid=8256407#app)** — Rubrik
   - **Location:** Bangalore | **Source:** Rubrik (GREENHOUSE)
-  - **Experience:** Internship (Student)
-- **[Product Growth Intern (MBA), Summer 2027](https://www.rubrik.com/company/careers/departments/job.8224424?gh_jid=8224424#app)** — Rubrik
+  - **Experience:** 0–2 YOE (Fresher Friendly)
+- **[Software Engineer - Reliability (US Citizen)](https://www.rubrik.com/company/careers/departments/job.8177762?gh_jid=8177762#app)** — Rubrik
   - **Location:** Palo Alto, CA | **Source:** Rubrik (GREENHOUSE)
-  - **Experience:** Internship (Student)
-- **[ENG Project/ Program - Intern](https://www.rubrik.com/company/careers/departments/job.8166514?gh_jid=8166514#app)** — Rubrik
+  - **Experience:** 1–2 YOE
+- **[Software Engineer - Product Platform Security](https://www.rubrik.com/company/careers/departments/job.8243737?gh_jid=8243737#app)** — Rubrik
+  - **Location:** Palo Alto, CA | **Source:** Rubrik (GREENHOUSE)
+  - **Experience:** 0–2 YOE (Fresher Friendly)
+- **[Software Engineer - Cloud: Azure](https://www.rubrik.com/company/careers/departments/job.8258200?gh_jid=8258200#app)** — Rubrik
   - **Location:** Bangalore | **Source:** Rubrik (GREENHOUSE)
-  - **Experience:** Internship (Student)
-- **[Internal Communications Lead,  Enterprise & Growth](https://jobs.ashbyhq.com/openai/5d5a4116-b409-4676-b357-7094ad87d15d/application)** — OpenAI
-  - **Location:** Remote (San Francisco, New York City) | **Source:** OpenAI (ASHBY)
-  - **Experience:** Internship (Student)
-- **[International Payroll Operations](https://jobs.ashbyhq.com/openai/0cebbcd0-7ff4-4492-8638-a7d7df1c0d22/application)** — OpenAI
-  - **Location:** Remote (Dublin, Ireland) | **Source:** OpenAI (ASHBY)
-  - **Experience:** Internship (Student)
-- **[Global Account Director, International Organisations, ME & LATAM](https://jobs.ashbyhq.com/openai/9745f423-9048-48c0-8c57-639611b04abc/application)** — OpenAI
-  - **Location:** Remote (London, UK) | **Source:** OpenAI (ASHBY)
-  - **Experience:** Internship (Student)
-- **[Internal Communications, Research and Product](https://jobs.ashbyhq.com/openai/83ef2875-3b91-4f4d-88c5-68317e56d039/application)** — OpenAI
-  - **Location:** Remote (San Francisco) | **Source:** OpenAI (ASHBY)
-  - **Experience:** Internship (Student)
-- **[Applied AI Engineer, Government, International](https://jobs.ashbyhq.com/openai/6c01266f-6ddb-42d1-a529-84736ae8587a/application)** — OpenAI
-  - **Location:** Remote (London, UK) | **Source:** OpenAI (ASHBY)
-  - **Experience:** Internship (Student)
+  - **Experience:** 0–2 YOE (Fresher Friendly)
 - **[Software Engineer, Applied Emerging Talent (2027)](https://jobs.ashbyhq.com/openai/55150071-fce8-48f5-aea4-14ed78b83511/application)** — OpenAI
   - **Location:** Remote (San Francisco) | **Source:** OpenAI (ASHBY)
   - **Experience:** Fresher (0 YOE)
-- **[Internal Communications, Enterprise & Growth](https://jobs.ashbyhq.com/openai/dcbb011b-bc0f-41e6-b3c6-34068d177e54/application)** — OpenAI
-  - **Location:** Remote (San Francisco, New York City) | **Source:** OpenAI (ASHBY)
-  - **Experience:** Internship (Student)
-- **[Intern - Creative & Communications, People Team](https://job-boards.greenhouse.io/inmobi/jobs/8207429#app)** — InMobi
-  - **Location:** Bangalore | **Source:** InMobi (GREENHOUSE)
-  - **Experience:** Internship (Student)
-- **[Video Editor Intern](https://job-boards.eu.greenhouse.io/groww/jobs/4956817101#app)** — Groww
-  - **Location:** Bengaluru-VTP, India | **Source:** Groww (GREENHOUSE)
-  - **Experience:** Internship (Student)
-- **[Assistant Manager - Internal Audit](https://job-boards.eu.greenhouse.io/groww/jobs/4970739101#app)** — Groww
-  - **Location:** Bengaluru-VTP, India | **Source:** Groww (GREENHOUSE)
-  - **Experience:** Internship (Student)
-- **[Lead Internal Events & Production Strategist](https://job-boards.greenhouse.io/gitlab/jobs/8617777002#app)** — GitLab
-  - **Location:** Remote, United States | **Source:** GitLab Greenhouse Official API
-  - **Experience:** Internship (Student)
-- **[Talent Scientist - Graduate Lead](https://job-boards.greenhouse.io/canonical/jobs/7214510#app)** — Canonical
-  - **Location:** Home based - EMEA | **Source:** Canonical Greenhouse Official API
-  - **Experience:** Graduate / Early Career
-- **[Software Engineer - Python - Cloud - graduate level](https://job-boards.greenhouse.io/canonical/jobs/3257589#app)** — Canonical
-  - **Location:** Home Based - Americas | **Source:** Canonical Greenhouse Official API
-  - **Experience:** Graduate / Early Career
-- **[Linux Kernel Engineer](https://job-boards.greenhouse.io/canonical/jobs/5151903#app)** — Canonical
-  - **Location:** Home based - Worldwide | **Source:** Canonical Greenhouse Official API
-  - **Experience:** Graduate / Early Career
+- **[Software Developer in Observability](https://job-boards.greenhouse.io/canonical/jobs/2166631#app)** — Canonical
+  - **Location:** Home based - EMEA | **Source:** Canonical (GREENHOUSE)
+  - **Experience:** Entry-Level / Junior
+- **[Junior Ubuntu Software Engineer](https://job-boards.greenhouse.io/canonical/jobs/6707669#app)** — Canonical
+  - **Location:** Home based - Worldwide | **Source:** Canonical (GREENHOUSE)
+  - **Experience:** Entry-Level / Junior
 - **[Junior Linux Kernel Engineer - Ubuntu](https://job-boards.greenhouse.io/canonical/jobs/5370815#app)** — Canonical
-  - **Location:** Home based - Worldwide | **Source:** Canonical Greenhouse Official API
-  - **Experience:** Graduate / Early Career
-- **[Internal Auditor](https://job-boards.greenhouse.io/canonical/jobs/8008666#app)** — Canonical
-  - **Location:** Home Based - Americas; Home based - EMEA; Office Based - London, UK | **Source:** Canonical Greenhouse Official API
-  - **Experience:** Internship (Student)
-- **[Graduate Talent Scientist](https://job-boards.greenhouse.io/canonical/jobs/6464146#app)** — Canonical
-  - **Location:** Home based - EMEA | **Source:** Canonical Greenhouse Official API
-  - **Experience:** Graduate / Early Career
+  - **Location:** Home based - Worldwide | **Source:** Canonical (GREENHOUSE)
+  - **Experience:** Entry-Level / Junior
 - **[Graduate Software Engineer, Open Source and Linux, Canonical Ubuntu](https://job-boards.greenhouse.io/canonical/jobs/8249005#app)** — Canonical
-  - **Location:** Home based - Worldwide | **Source:** Canonical Greenhouse Official API
+  - **Location:** Home based - Worldwide | **Source:** Canonical (GREENHOUSE)
   - **Experience:** 2026 Batch Eligible
-- **[Graduate Sales Development Representative (UK)](https://job-boards.greenhouse.io/canonical/jobs/7661586#app)** — Canonical
-  - **Location:** Office Based - London, UK | **Source:** Canonical Greenhouse Official API
-  - **Experience:** Graduate / Early Career
-- **[Graduate Sales Development Representative - Canada (Remote)](https://job-boards.greenhouse.io/canonical/jobs/7981854#app)** — Canonical
-  - **Location:** Home Based - Americas | **Source:** Canonical Greenhouse Official API
-  - **Experience:** Graduate / Early Career
-- **[Graduate Sales Development Representative](https://job-boards.greenhouse.io/canonical/jobs/5915299#app)** — Canonical
-  - **Location:** Home based - Worldwide | **Source:** Canonical Greenhouse Official API
-  - **Experience:** Graduate / Early Career
-- **[Graduate Partner Marketing Manager](https://job-boards.greenhouse.io/canonical/jobs/4981249#app)** — Canonical
-  - **Location:** Home Based - Americas | **Source:** Canonical Greenhouse Official API
-  - **Experience:** Graduate / Early Career
-- **[Graduate HR Generalist - APAC](https://job-boards.greenhouse.io/canonical/jobs/5253092#app)** — Canonical
-  - **Location:** Home Based - APAC | **Source:** Canonical Greenhouse Official API
-  - **Experience:** Graduate / Early Career
-- **[Graduate HR Generalist - Americas](https://job-boards.greenhouse.io/canonical/jobs/7048263#app)** — Canonical
-  - **Location:** Home Based - Americas | **Source:** Canonical Greenhouse Official API
-  - **Experience:** Graduate / Early Career
-- **[Graduate Customer Success Manager](https://job-boards.greenhouse.io/canonical/jobs/6103331#app)** — Canonical
-  - **Location:** Home based - Worldwide | **Source:** Canonical Greenhouse Official API
-  - **Experience:** Graduate / Early Career
+- **[C++/Rust Graphics and Windowing System Software Engineer - Mir](https://job-boards.greenhouse.io/canonical/jobs/4439935#app)** — Canonical
+  - **Location:** Home Based - APAC; Home based - EMEA | **Source:** Canonical (GREENHOUSE)
+  - **Experience:** 1–2 YOE
 
-## India-Eligible Roles (Remote & On-Site) (388)
-- **[Member of Technical Staff (Senior - Specialized Indexing)](https://www.cockroachlabs.com/careers/job/?gh_jid=7422578#app)** — Cockroach Labs (Bangalore, India)
+## India-Eligible Roles (Remote & On-Site) (307)
+- **[SDE II - AI](https://job-boards.greenhouse.io/inmobi/jobs/8073988#app)** — InMobi (Bangalore)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://www.cockroachlabs.com/careers/job/?gh_jid=7422578#app)
-- **[Manager, Technical Support (APAC)](https://www.cockroachlabs.com/careers/job/?gh_jid=8233337#app)** — Cockroach Labs (Bangalore, India)
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/inmobi/jobs/8073988#app)
+- **[Forward Deployed Engineer, India](https://jobs.ashbyhq.com/notion/79c18580-c927-456c-9d5f-72efbc6c43cb/application)** — Notion (Remote, India)
+  - **Arrangement:** remote | **Remote Scope:** india_only
+  - **Direct Apply:** [Official Posting](https://jobs.ashbyhq.com/notion/79c18580-c927-456c-9d5f-72efbc6c43cb/application)
+- **[Software Engineer, Developer Experience](https://jobs.ashbyhq.com/notion/49bdf081-6e20-4323-8c73-6d6b19544ff5/application)** — Notion (Remote, India)
+  - **Arrangement:** remote | **Remote Scope:** india_only
+  - **Direct Apply:** [Official Posting](https://jobs.ashbyhq.com/notion/49bdf081-6e20-4323-8c73-6d6b19544ff5/application)
+- **[Senior Solutions Engineer | Preference for Mumbai, India](https://job-boards.greenhouse.io/grafanalabs/jobs/6191204004#app)** — Grafana Labs (India (Remote) (Remote India))
+  - **Arrangement:** remote | **Remote Scope:** india_only
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/grafanalabs/jobs/6191204004#app)
+- **[Software Procurement Intern](https://www.thoughtworks.com/careers/jobs/8236673?gh_jid=8236673#app)** — Thoughtworks (Gurgaon, India; Pune, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://www.cockroachlabs.com/careers/job/?gh_jid=8233337#app)
+  - **Direct Apply:** [Official Posting](https://www.thoughtworks.com/careers/jobs/8236673?gh_jid=8236673#app)
+- **[Staff Software Engineer in Test](https://www.druva.com/why-druva/explore/careers/jobs/8750848002/?gh_jid=8750848002#app)** — Druva (Pune, Maharashtra, India)
+  - **Arrangement:** hybrid | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://www.druva.com/why-druva/explore/careers/jobs/8750848002/?gh_jid=8750848002#app)
+- **[Senior Staff Software Engineer in Test](https://www.druva.com/why-druva/explore/careers/jobs/8736185002/?gh_jid=8736185002#app)** — Druva (Pune, Maharashtra, India)
+  - **Arrangement:** hybrid | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://www.druva.com/why-druva/explore/careers/jobs/8736185002/?gh_jid=8736185002#app)
+- **[Senior Staff Software Engineer - Engineering Escalations](https://www.druva.com/why-druva/explore/careers/jobs/8192672002/?gh_jid=8192672002#app)** — Druva (Pune, Maharashtra, India)
+  - **Arrangement:** hybrid | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://www.druva.com/why-druva/explore/careers/jobs/8192672002/?gh_jid=8192672002#app)
+- **[Senior Staff Software Engineer, Distributed Systems](https://www.druva.com/why-druva/explore/careers/jobs/8207141002/?gh_jid=8207141002#app)** — Druva (Pune, Maharashtra, India)
+  - **Arrangement:** hybrid | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://www.druva.com/why-druva/explore/careers/jobs/8207141002/?gh_jid=8207141002#app)
+- **[Senior Staff Software Engineer (DataLake)](https://www.druva.com/why-druva/explore/careers/jobs/7892681002/?gh_jid=7892681002#app)** — Druva (Pune, Maharashtra, India)
+  - **Arrangement:** hybrid | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://www.druva.com/why-druva/explore/careers/jobs/7892681002/?gh_jid=7892681002#app)
+- **[Senior Staff Software Engineer](https://www.druva.com/why-druva/explore/careers/jobs/8598308002/?gh_jid=8598308002#app)** — Druva (Pune, Maharashtra, India)
+  - **Arrangement:** hybrid | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://www.druva.com/why-druva/explore/careers/jobs/8598308002/?gh_jid=8598308002#app)
+- **[Senior Staff Software Engineer](https://www.druva.com/why-druva/explore/careers/jobs/8660270002/?gh_jid=8660270002#app)** — Druva (Pune, Maharashtra, India)
+  - **Arrangement:** hybrid | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://www.druva.com/why-druva/explore/careers/jobs/8660270002/?gh_jid=8660270002#app)
+- **[Senior Staff Software Engineer](https://www.druva.com/why-druva/explore/careers/jobs/8640266002/?gh_jid=8640266002#app)** — Druva (Pune, Maharashtra, India)
+  - **Arrangement:** hybrid | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://www.druva.com/why-druva/explore/careers/jobs/8640266002/?gh_jid=8640266002#app)
+- **[Senior Staff Software Engineer](https://www.druva.com/why-druva/explore/careers/jobs/8564138002/?gh_jid=8564138002#app)** — Druva (Pune, Maharashtra, India)
+  - **Arrangement:** hybrid | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://www.druva.com/why-druva/explore/careers/jobs/8564138002/?gh_jid=8564138002#app)
+- **[Senior Staff Software Engineer](https://www.druva.com/why-druva/explore/careers/jobs/8720275002/?gh_jid=8720275002#app)** — Druva (Hyderabad, Andhra Pradesh, India)
+  - **Arrangement:** hybrid | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://www.druva.com/why-druva/explore/careers/jobs/8720275002/?gh_jid=8720275002#app)
+- **[Senior Staff Engineer, Product Security](https://www.druva.com/why-druva/explore/careers/jobs/8814777002/?gh_jid=8814777002#app)** — Druva (Pune, Maharashtra, India)
+  - **Arrangement:** hybrid | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://www.druva.com/why-druva/explore/careers/jobs/8814777002/?gh_jid=8814777002#app)
 - **[Senior Software Engineer, Backend & Infrastructure](https://job-boards.greenhouse.io/coursera/jobs/6126490004#app)** — Coursera (India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/coursera/jobs/6126490004#app)
 - **[Senior Software Engineer, Applied AI and Customer Solutions](https://job-boards.greenhouse.io/coursera/jobs/6145774004#app)** — Coursera (India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/coursera/jobs/6145774004#app)
-- **[LLMops Engineer](https://job-boards.greenhouse.io/coursera/jobs/6212857004#app)** — Coursera (India)
-  - **Arrangement:** hybrid | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/coursera/jobs/6212857004#app)
-- **[Enterprise Agentic AI Architect](https://job-boards.greenhouse.io/coursera/jobs/6223129004#app)** — Coursera (India)
-  - **Arrangement:** hybrid | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/coursera/jobs/6223129004#app)
-- **[Technical Support Engineer 2](https://job-boards.greenhouse.io/twilio/jobs/7917665#app)** — Twilio (Remote - India (Remote India))
-  - **Arrangement:** remote | **Remote Scope:** india_only
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/twilio/jobs/7917665#app)
 - **[Tech Lead /Sr. Principal Engineer (L6)](https://job-boards.greenhouse.io/twilio/jobs/7966928#app)** — Twilio (Remote - India (Remote India))
   - **Arrangement:** remote | **Remote Scope:** india_only
   - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/twilio/jobs/7966928#app)
 - **[Staff Machine Learning Engineer (L4)](https://job-boards.greenhouse.io/twilio/jobs/8258593#app)** — Twilio (Remote - India (Remote India))
   - **Arrangement:** remote | **Remote Scope:** india_only
   - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/twilio/jobs/8258593#app)
-- **[Senior Network Engineer](https://job-boards.greenhouse.io/twilio/jobs/7657993#app)** — Twilio (Remote - India (Remote India))
-  - **Arrangement:** remote | **Remote Scope:** india_only
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/twilio/jobs/7657993#app)
 - **[Senior Manager, Software Engineering (L5)](https://job-boards.greenhouse.io/twilio/jobs/8267554#app)** — Twilio (Remote - India (Remote India))
   - **Arrangement:** remote | **Remote Scope:** india_only
   - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/twilio/jobs/8267554#app)
@@ -889,9 +850,6 @@
 - **[Machine Learning Engineer (L3)](https://job-boards.greenhouse.io/twilio/jobs/8258587#app)** — Twilio (Remote - India (Remote India))
   - **Arrangement:** remote | **Remote Scope:** india_only
   - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/twilio/jobs/8258587#app)
-- **[Applications Engineer 2](https://job-boards.greenhouse.io/twilio/jobs/7781659#app)** — Twilio (Remote - India (Remote India))
-  - **Arrangement:** remote | **Remote Scope:** india_only
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/twilio/jobs/7781659#app)
 - **[Staff Software Engineer - Platform and Infrastructure](https://www.samsara.com/company/careers/roles/7266287?gh_jid=7266287#app)** — Samsara (Bengaluru - BLR1)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.samsara.com/company/careers/roles/7266287?gh_jid=7266287#app)
@@ -901,18 +859,12 @@
 - **[Network Engineer II](https://www.samsara.com/company/careers/roles/8168295?gh_jid=8168295#app)** — Samsara (Bengaluru - BLR1)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.samsara.com/company/careers/roles/8168295?gh_jid=8168295#app)
-- **[AI Engineering Manager](https://www.samsara.com/company/careers/roles/8020028?gh_jid=8020028#app)** — Samsara (Bengaluru - BLR1)
-  - **Arrangement:** hybrid | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://www.samsara.com/company/careers/roles/8020028?gh_jid=8020028#app)
 - **[Senior Staff Software Engineer, Payments](https://careers.airbnb.com/positions/7525479?gh_jid=7525479#app)** — Airbnb (Remote - Bangalore, India (Remote India))
   - **Arrangement:** remote | **Remote Scope:** india_only
   - **Direct Apply:** [Official Posting](https://careers.airbnb.com/positions/7525479?gh_jid=7525479#app)
 - **[Senior Business Solutions Engineer, BizTech(LegalTech)](https://careers.airbnb.com/positions/8053132?gh_jid=8053132#app)** — Airbnb (Bangalore, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://careers.airbnb.com/positions/8053132?gh_jid=8053132#app)
-- **[Engineering Manager, Tech Foundations](https://careers.airbnb.com/positions/8288417?gh_jid=8288417#app)** — Airbnb (Bangalore, India)
-  - **Arrangement:** hybrid | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://careers.airbnb.com/positions/8288417?gh_jid=8288417#app)
 - **[Staff Software Engineer, Security Platform](https://www.coinbase.com/careers/positions/8167571?gh_jid=8167571#app)** — Coinbase (Remote - India (Remote India))
   - **Arrangement:** remote | **Remote Scope:** india_only
   - **Direct Apply:** [Official Posting](https://www.coinbase.com/careers/positions/8167571?gh_jid=8167571#app)
@@ -934,57 +886,81 @@
 - **[Machine Learning Engineer](https://www.coinbase.com/careers/positions/7985187?gh_jid=7985187#app)** — Coinbase (Remote - India (Remote India))
   - **Arrangement:** remote | **Remote Scope:** india_only
   - **Direct Apply:** [Official Posting](https://www.coinbase.com/careers/positions/7985187?gh_jid=7985187#app)
-- **[Solutions Architect](https://www.mongodb.com/careers/job/?gh_jid=8173661#app)** — MongoDB (Bengaluru; Gurugram; Hyderabad)
+- **[Technical Services Engineer](https://www.mongodb.com/careers/job/?gh_jid=8170628#app)** — MongoDB (Gurugram)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://www.mongodb.com/careers/job/?gh_jid=8173661#app)
+  - **Direct Apply:** [Official Posting](https://www.mongodb.com/careers/job/?gh_jid=8170628#app)
+- **[Staff Site Reliability Engineer](https://www.mongodb.com/careers/job/?gh_jid=8051387#app)** — MongoDB (Gurugram)
+  - **Arrangement:** hybrid | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://www.mongodb.com/careers/job/?gh_jid=8051387#app)
+- **[Staff Engineer - Business Systems (Integrations)](https://www.mongodb.com/careers/job/?gh_jid=7778981#app)** — MongoDB (Gurugram)
+  - **Arrangement:** hybrid | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://www.mongodb.com/careers/job/?gh_jid=7778981#app)
+- **[Staff Engineer - Business Systems](https://www.mongodb.com/careers/job/?gh_jid=8122748#app)** — MongoDB (Gurugram)
+  - **Arrangement:** hybrid | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://www.mongodb.com/careers/job/?gh_jid=8122748#app)
+- **[Software Engineer 3 - Enterprise Architecture](https://www.mongodb.com/careers/job/?gh_jid=8221290#app)** — MongoDB (Gurugram)
+  - **Arrangement:** hybrid | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://www.mongodb.com/careers/job/?gh_jid=8221290#app)
+- **[Software Engineer 3, Atlas Agent Engine](https://www.mongodb.com/careers/job/?gh_jid=7597723#app)** — MongoDB (Gurugram)
+  - **Arrangement:** hybrid | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://www.mongodb.com/careers/job/?gh_jid=7597723#app)
+- **[Software Engineer 3, AI Framework Integrations](https://www.mongodb.com/careers/job/?gh_jid=8127772#app)** — MongoDB (Gurugram)
+  - **Arrangement:** hybrid | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://www.mongodb.com/careers/job/?gh_jid=8127772#app)
+- **[Software Engineer 3, AI Builder Experience](https://www.mongodb.com/careers/job/?gh_jid=8111979#app)** — MongoDB (Gurugram)
+  - **Arrangement:** hybrid | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://www.mongodb.com/careers/job/?gh_jid=8111979#app)
+- **[Software Engineer 3](https://www.mongodb.com/careers/job/?gh_jid=7993984#app)** — MongoDB (Gurugram)
+  - **Arrangement:** hybrid | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://www.mongodb.com/careers/job/?gh_jid=7993984#app)
+- **[Software Engineer 3](https://www.mongodb.com/careers/job/?gh_jid=8208074#app)** — MongoDB (Gurugram)
+  - **Arrangement:** hybrid | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://www.mongodb.com/careers/job/?gh_jid=8208074#app)
+- **[Software Engineer 3](https://www.mongodb.com/careers/job/?gh_jid=8239047#app)** — MongoDB (Gurugram)
+  - **Arrangement:** hybrid | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://www.mongodb.com/careers/job/?gh_jid=8239047#app)
+- **[Software Engineer 3](https://www.mongodb.com/careers/job/?gh_jid=8083366#app)** — MongoDB (Gurugram)
+  - **Arrangement:** hybrid | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://www.mongodb.com/careers/job/?gh_jid=8083366#app)
+- **[Senior Software Engineer, Atlas Agent Engine](https://www.mongodb.com/careers/job/?gh_jid=7590644#app)** — MongoDB (Gurugram)
+  - **Arrangement:** hybrid | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://www.mongodb.com/careers/job/?gh_jid=7590644#app)
+- **[Senior Software Engineer, AI Framework Integrations](https://www.mongodb.com/careers/job/?gh_jid=8107301#app)** — MongoDB (Gurugram)
+  - **Arrangement:** hybrid | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://www.mongodb.com/careers/job/?gh_jid=8107301#app)
+- **[Senior Software Engineer, AI Builder Experience (ABX)](https://www.mongodb.com/careers/job/?gh_jid=8106099#app)** — MongoDB (Gurugram)
+  - **Arrangement:** hybrid | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://www.mongodb.com/careers/job/?gh_jid=8106099#app)
 - **[Senior Software Engineer](https://www.mongodb.com/careers/job/?gh_jid=8178900#app)** — MongoDB (Bengaluru)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.mongodb.com/careers/job/?gh_jid=8178900#app)
-- **[Senior Sales Compensation Engineer](https://www.mongodb.com/careers/job/?gh_jid=8121701#app)** — MongoDB (Bengaluru; Gurugram)
+- **[Senior Site Reliability Engineer](https://www.mongodb.com/careers/job/?gh_jid=8051379#app)** — MongoDB (Gurugram)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://www.mongodb.com/careers/job/?gh_jid=8121701#app)
-- **[Senior Engineering Manager, Atlas Agent Engine](https://www.mongodb.com/careers/job/?gh_jid=8239745#app)** — MongoDB (Bengaluru)
+  - **Direct Apply:** [Official Posting](https://www.mongodb.com/careers/job/?gh_jid=8051379#app)
+- **[Senior Salesforce Engineer](https://www.mongodb.com/careers/job/?gh_jid=8018423#app)** — MongoDB (Gurugram)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://www.mongodb.com/careers/job/?gh_jid=8239745#app)
-- **[Senior Administrator - Business Systems](https://www.mongodb.com/careers/job/?gh_jid=7778975#app)** — MongoDB (India)
+  - **Direct Apply:** [Official Posting](https://www.mongodb.com/careers/job/?gh_jid=8018423#app)
+- **[Senior Engineer - GTM Tech](https://www.mongodb.com/careers/job/?gh_jid=8094387#app)** — MongoDB (Gurugram)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://www.mongodb.com/careers/job/?gh_jid=7778975#app)
-- **[Cloud Operations Engineer](https://www.mongodb.com/careers/job/?gh_jid=8184637#app)** — MongoDB (Bengaluru)
+  - **Direct Apply:** [Official Posting](https://www.mongodb.com/careers/job/?gh_jid=8094387#app)
+- **[Senior Engineer - GTM Tech](https://www.mongodb.com/careers/job/?gh_jid=8008794#app)** — MongoDB (Gurugram)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://www.mongodb.com/careers/job/?gh_jid=8184637#app)
-- **[Application Engineer](https://www.mongodb.com/careers/job/?gh_jid=8143980#app)** — MongoDB (Bengaluru)
+  - **Direct Apply:** [Official Posting](https://www.mongodb.com/careers/job/?gh_jid=8008794#app)
+- **[Senior Engineer - Business Systems (Integrations)](https://www.mongodb.com/careers/job/?gh_jid=7778978#app)** — MongoDB (Gurugram)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://www.mongodb.com/careers/job/?gh_jid=8143980#app)
-- **[UX Engineer](https://jobs.elastic.co/jobs?gh_jid=8237463&gh_jid=8237463#app)** — Elastic (Bangalore, India)
+  - **Direct Apply:** [Official Posting](https://www.mongodb.com/careers/job/?gh_jid=7778978#app)
+- **[Salesforce CPQ engineer 3](https://www.mongodb.com/careers/job/?gh_jid=7779016#app)** — MongoDB (Gurugram)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://jobs.elastic.co/jobs?gh_jid=8237463&gh_jid=8237463#app)
-- **[Senior Solutions Architect( Security)- Mumbai, India](https://jobs.elastic.co/jobs?gh_jid=8111756&gh_jid=8111756#app)** — Elastic (Mumbai, India)
+  - **Direct Apply:** [Official Posting](https://www.mongodb.com/careers/job/?gh_jid=7779016#app)
+- **[Lead Salesforce Engineer](https://www.mongodb.com/careers/job/?gh_jid=8018420#app)** — MongoDB (Gurugram)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://jobs.elastic.co/jobs?gh_jid=8111756&gh_jid=8111756#app)
-- **[Senior Solution Architect, Mumbai](https://jobs.elastic.co/jobs?gh_jid=7817945&gh_jid=7817945#app)** — Elastic (Mumbai, India)
+  - **Direct Apply:** [Official Posting](https://www.mongodb.com/careers/job/?gh_jid=8018420#app)
+- **[Engineer 3 - Business Systems](https://www.mongodb.com/careers/job/?gh_jid=8122751#app)** — MongoDB (Gurugram)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://jobs.elastic.co/jobs?gh_jid=7817945&gh_jid=7817945#app)
-- **[Senior Partner Solutions Architect](https://jobs.elastic.co/jobs?gh_jid=8226083&gh_jid=8226083#app)** — Elastic (Bangalore, India)
-  - **Arrangement:** hybrid | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://jobs.elastic.co/jobs?gh_jid=8226083&gh_jid=8226083#app)
-- **[Marketing AI Engineer](https://jobs.elastic.co/jobs?gh_jid=8265123&gh_jid=8265123#app)** — Elastic (Bangalore, India)
-  - **Arrangement:** hybrid | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://jobs.elastic.co/jobs?gh_jid=8265123&gh_jid=8265123#app)
+  - **Direct Apply:** [Official Posting](https://www.mongodb.com/careers/job/?gh_jid=8122751#app)
 - **[Lead Salesforce Full Stack AI Engineer](https://jobs.elastic.co/jobs?gh_jid=8138062&gh_jid=8138062#app)** — Elastic (Bangalore, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://jobs.elastic.co/jobs?gh_jid=8138062&gh_jid=8138062#app)
-- **[Consulting Architect - Search](https://jobs.elastic.co/jobs?gh_jid=7447236&gh_jid=7447236#app)** — Elastic (India)
-  - **Arrangement:** hybrid | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://jobs.elastic.co/jobs?gh_jid=7447236&gh_jid=7447236#app)
-- **[Consulting Architect - Platform](https://jobs.elastic.co/jobs?gh_jid=7447426&gh_jid=7447426#app)** — Elastic (India)
-  - **Arrangement:** hybrid | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://jobs.elastic.co/jobs?gh_jid=7447426&gh_jid=7447426#app)
-- **[Consulting Architect - Observability](https://jobs.elastic.co/jobs?gh_jid=7447246&gh_jid=7447246#app)** — Elastic (India)
-  - **Arrangement:** hybrid | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://jobs.elastic.co/jobs?gh_jid=7447246&gh_jid=7447246#app)
-- **[Workday Extend Developer](https://www.okta.com/company/careers/opportunity/8195169?gh_jid=8195169#app)** — Okta (Bengaluru, India)
-  - **Arrangement:** hybrid | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://www.okta.com/company/careers/opportunity/8195169?gh_jid=8195169#app)
 - **[Staff SRE for K8s Platform Team (AWS, Kubernetes, Platform Creation, Helm, Karpenter, Istio)](https://www.okta.com/company/careers/opportunity/8102369?gh_jid=8102369#app)** — Okta (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.okta.com/company/careers/opportunity/8102369?gh_jid=8102369#app)
@@ -1072,33 +1048,18 @@
 - **[Staff Engineer - Fullstack](https://www.okta.com/company/careers/opportunity/7593555?gh_jid=7593555#app)** — Okta (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.okta.com/company/careers/opportunity/7593555?gh_jid=7593555#app)
-- **[Solutions Engineer, Okta](https://www.okta.com/company/careers/opportunity/8168822?gh_jid=8168822#app)** — Okta (Bengaluru, India)
-  - **Arrangement:** hybrid | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://www.okta.com/company/careers/opportunity/8168822?gh_jid=8168822#app)
-- **[Solution Engineer](https://www.okta.com/company/careers/opportunity/6839581?gh_jid=6839581#app)** — Okta (Bengaluru, India)
-  - **Arrangement:** hybrid | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://www.okta.com/company/careers/opportunity/6839581?gh_jid=6839581#app)
 - **[Software Engineer, Professional Services R&D](https://www.okta.com/company/careers/opportunity/8056119?gh_jid=8056119#app)** — Okta (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.okta.com/company/careers/opportunity/8056119?gh_jid=8056119#app)
-- **[Software Engineering Manager - Core & Resilience Engineering](https://www.okta.com/company/careers/opportunity/8001002?gh_jid=8001002#app)** — Okta (Bengaluru, India)
-  - **Arrangement:** hybrid | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://www.okta.com/company/careers/opportunity/8001002?gh_jid=8001002#app)
 - **[Software Backend Architect](https://www.okta.com/company/careers/opportunity/7233212?gh_jid=7233212#app)** — Okta (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.okta.com/company/careers/opportunity/7233212?gh_jid=7233212#app)
-- **[Software Architect, Lifecycle Management](https://www.okta.com/company/careers/opportunity/7771673?gh_jid=7771673#app)** — Okta (Bengaluru, India)
-  - **Arrangement:** hybrid | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://www.okta.com/company/careers/opportunity/7771673?gh_jid=7771673#app)
 - **[Software Architect, Java Backend](https://www.okta.com/company/careers/opportunity/7882676?gh_jid=7882676#app)** — Okta (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.okta.com/company/careers/opportunity/7882676?gh_jid=7882676#app)
 - **[Site Reliability Engineer](https://www.okta.com/company/careers/opportunity/8243101?gh_jid=8243101#app)** — Okta (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.okta.com/company/careers/opportunity/8243101?gh_jid=8243101#app)
-- **[ServiceNow Developer SAM](https://www.okta.com/company/careers/opportunity/7727730?gh_jid=7727730#app)** — Okta (Bengaluru, India)
-  - **Arrangement:** hybrid | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://www.okta.com/company/careers/opportunity/7727730?gh_jid=7727730#app)
 - **[Senior UI Software Engineer](https://www.okta.com/company/careers/opportunity/7902410?gh_jid=7902410#app)** — Okta (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.okta.com/company/careers/opportunity/7902410?gh_jid=7902410#app)
@@ -1135,9 +1096,6 @@
 - **[Senior Software Engineer in Test](https://www.okta.com/company/careers/opportunity/7840417?gh_jid=7840417#app)** — Okta (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.okta.com/company/careers/opportunity/7840417?gh_jid=7840417#app)
-- **[Senior Software Engineer in Test](https://www.okta.com/company/careers/opportunity/8284518?gh_jid=8284518#app)** — Okta (Bengaluru, India)
-  - **Arrangement:** hybrid | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://www.okta.com/company/careers/opportunity/8284518?gh_jid=8284518#app)
 - **[Senior Software Engineer in Test](https://www.okta.com/company/careers/opportunity/8239048?gh_jid=8239048#app)** — Okta (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.okta.com/company/careers/opportunity/8239048?gh_jid=8239048#app)
@@ -1171,9 +1129,6 @@
 - **[Senior Site Reliability Engineer](https://www.okta.com/company/careers/opportunity/8015032?gh_jid=8015032#app)** — Okta (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.okta.com/company/careers/opportunity/8015032?gh_jid=8015032#app)
-- **[Senior Manager, Engineering - Lifecycle Management](https://www.okta.com/company/careers/opportunity/8236528?gh_jid=8236528#app)** — Okta (Bengaluru, India)
-  - **Arrangement:** hybrid | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://www.okta.com/company/careers/opportunity/8236528?gh_jid=8236528#app)
 - **[Senior Java Engineer (Design & DSA)](https://www.okta.com/company/careers/opportunity/8159014?gh_jid=8159014#app)** — Okta (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.okta.com/company/careers/opportunity/8159014?gh_jid=8159014#app)
@@ -1213,24 +1168,9 @@
 - **[Manager, Site Reliability Engineer](https://www.okta.com/company/careers/opportunity/7247309?gh_jid=7247309#app)** — Okta (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.okta.com/company/careers/opportunity/7247309?gh_jid=7247309#app)
-- **[Manager, Engineering - Identity Threat Protection](https://www.okta.com/company/careers/opportunity/8242296?gh_jid=8242296#app)** — Okta (Bengaluru, India)
-  - **Arrangement:** hybrid | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://www.okta.com/company/careers/opportunity/8242296?gh_jid=8242296#app)
-- **[Manager, Engineering](https://www.okta.com/company/careers/opportunity/8124367?gh_jid=8124367#app)** — Okta (Bengaluru, India)
-  - **Arrangement:** hybrid | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://www.okta.com/company/careers/opportunity/8124367?gh_jid=8124367#app)
-- **[Engineering Manager - Access Essentials - Core Product](https://www.okta.com/company/careers/opportunity/7587916?gh_jid=7587916#app)** — Okta (Bengaluru, India)
-  - **Arrangement:** hybrid | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://www.okta.com/company/careers/opportunity/7587916?gh_jid=7587916#app)
 - **[Director, Site Reliability Engineering](https://www.okta.com/company/careers/opportunity/8155879?gh_jid=8155879#app)** — Okta (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.okta.com/company/careers/opportunity/8155879?gh_jid=8155879#app)
-- **[Developer Support Engineer](https://www.okta.com/company/careers/opportunity/7770733?gh_jid=7770733#app)** — Okta (Bengaluru, India)
-  - **Arrangement:** hybrid | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://www.okta.com/company/careers/opportunity/7770733?gh_jid=7770733#app)
-- **[Staff Technical Solutions Engineer (Platform)](https://databricks.com/company/careers/open-positions/job?gh_jid=7845334002#app)** — Databricks (Bengaluru, India)
-  - **Arrangement:** hybrid | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://databricks.com/company/careers/open-positions/job?gh_jid=7845334002#app)
 - **[Staff Software Engineer  (Search Ranking)](https://databricks.com/company/careers/open-positions/job?gh_jid=7958688002#app)** — Databricks (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://databricks.com/company/careers/open-positions/job?gh_jid=7958688002#app)
@@ -1285,18 +1225,12 @@
 - **[Staff Software Engineer](https://databricks.com/company/careers/open-positions/job?gh_jid=7651346002#app)** — Databricks (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://databricks.com/company/careers/open-positions/job?gh_jid=7651346002#app)
-- **[Staff Forward Deployed Engineer](https://databricks.com/company/careers/open-positions/job?gh_jid=8530855002#app)** — Databricks (Remote - India (Remote India))
-  - **Arrangement:** remote | **Remote Scope:** india_only
-  - **Direct Apply:** [Official Posting](https://databricks.com/company/careers/open-positions/job?gh_jid=8530855002#app)
 - **[Sr.Staff Software Engineer- Network Platform](https://databricks.com/company/careers/open-positions/job?gh_jid=8462811002#app)** — Databricks (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://databricks.com/company/careers/open-positions/job?gh_jid=8462811002#app)
 - **[Sr Staff Software Engineer (Backend)](https://databricks.com/company/careers/open-positions/job?gh_jid=7630152002#app)** — Databricks (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://databricks.com/company/careers/open-positions/job?gh_jid=7630152002#app)
-- **[Sr. Solutions Architect](https://databricks.com/company/careers/open-positions/job?gh_jid=8476064002#app)** — Databricks (Bengaluru, India)
-  - **Arrangement:** hybrid | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://databricks.com/company/careers/open-positions/job?gh_jid=8476064002#app)
 - **[Sr. Software Engineer - Observability](https://databricks.com/company/careers/open-positions/job?gh_jid=7925560002#app)** — Databricks (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://databricks.com/company/careers/open-positions/job?gh_jid=7925560002#app)
@@ -1306,42 +1240,12 @@
 - **[Sr Software Engineer - Agentic Applications (Full Stack)](https://databricks.com/company/careers/open-positions/job?gh_jid=8679982002#app)** — Databricks (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://databricks.com/company/careers/open-positions/job?gh_jid=8679982002#app)
-- **[Sr. Recruiter, GTM – Field Engineering (Contract)](https://databricks.com/company/careers/open-positions/job?gh_jid=8587088002#app)** — Databricks (Bengaluru, India)
-  - **Arrangement:** hybrid | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://databricks.com/company/careers/open-positions/job?gh_jid=8587088002#app)
-- **[Sr. Manager, AI Forward Deployed Engineering](https://databricks.com/company/careers/open-positions/job?gh_jid=8630019002#app)** — Databricks (Bengaluru, India)
-  - **Arrangement:** hybrid | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://databricks.com/company/careers/open-positions/job?gh_jid=8630019002#app)
-- **[Specialist Solutions Architect - AI/ML](https://databricks.com/company/careers/open-positions/job?gh_jid=8593505002#app)** — Databricks (Mumbai, India)
-  - **Arrangement:** hybrid | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://databricks.com/company/careers/open-positions/job?gh_jid=8593505002#app)
-- **[Specialist Solutions Architect - AI/ML](https://databricks.com/company/careers/open-positions/job?gh_jid=8585164002#app)** — Databricks (Bengaluru, India)
-  - **Arrangement:** hybrid | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://databricks.com/company/careers/open-positions/job?gh_jid=8585164002#app)
-- **[Solutions Architect - Public Sector](https://databricks.com/company/careers/open-positions/job?gh_jid=8438777002#app)** — Databricks (Delhi, India)
-  - **Arrangement:** hybrid | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://databricks.com/company/careers/open-positions/job?gh_jid=8438777002#app)
-- **[Solutions Architect (Genie)](https://databricks.com/company/careers/open-positions/job?gh_jid=8657549002#app)** — Databricks (Bengaluru, India; Delhi, India; India; Mumbai, India)
-  - **Arrangement:** hybrid | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://databricks.com/company/careers/open-positions/job?gh_jid=8657549002#app)
-- **[Solutions Architect - Core FSI](https://databricks.com/company/careers/open-positions/job?gh_jid=8637781002#app)** — Databricks (Mumbai, India)
-  - **Arrangement:** hybrid | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://databricks.com/company/careers/open-positions/job?gh_jid=8637781002#app)
-- **[Solutions Architect](https://databricks.com/company/careers/open-positions/job?gh_jid=8795446002#app)** — Databricks (Bengaluru, India)
-  - **Arrangement:** hybrid | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://databricks.com/company/careers/open-positions/job?gh_jid=8795446002#app)
-- **[Solutions Architect](https://databricks.com/company/careers/open-positions/job?gh_jid=8641892002#app)** — Databricks (Pune, India)
-  - **Arrangement:** hybrid | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://databricks.com/company/careers/open-positions/job?gh_jid=8641892002#app)
 - **[Software Engineer, Infrastructure](https://databricks.com/company/careers/open-positions/job?gh_jid=8829029002#app)** — Databricks (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://databricks.com/company/careers/open-positions/job?gh_jid=8829029002#app)
 - **[Software Engineer (Backend - SDE 2)](https://databricks.com/company/careers/open-positions/job?gh_jid=7955594002#app)** — Databricks (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://databricks.com/company/careers/open-positions/job?gh_jid=7955594002#app)
-- **[Senior Technical Solutions Engineer (Platform)](https://databricks.com/company/careers/open-positions/job?gh_jid=7845320002#app)** — Databricks (Bengaluru, India)
-  - **Arrangement:** hybrid | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://databricks.com/company/careers/open-positions/job?gh_jid=7845320002#app)
 - **[Senior Staff Software Engineer- Search Quality](https://databricks.com/company/careers/open-positions/job?gh_jid=8439350002#app)** — Databricks (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://databricks.com/company/careers/open-positions/job?gh_jid=8439350002#app)
@@ -1360,27 +1264,9 @@
 - **[Senior Solutions Engineer](https://databricks.com/company/careers/open-positions/job?gh_jid=8747434002#app)** — Databricks (India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://databricks.com/company/careers/open-positions/job?gh_jid=8747434002#app)
-- **[Senior Solutions Architect (Lakebase)](https://databricks.com/company/careers/open-positions/job?gh_jid=8568023002#app)** — Databricks (Mumbai, India)
-  - **Arrangement:** hybrid | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://databricks.com/company/careers/open-positions/job?gh_jid=8568023002#app)
-- **[Senior Solutions Architect](https://databricks.com/company/careers/open-positions/job?gh_jid=8661245002#app)** — Databricks (Bengaluru, India)
-  - **Arrangement:** hybrid | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://databricks.com/company/careers/open-positions/job?gh_jid=8661245002#app)
-- **[Senior Solutions Architect](https://databricks.com/company/careers/open-positions/job?gh_jid=8620637002#app)** — Databricks (Mumbai, India)
-  - **Arrangement:** hybrid | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://databricks.com/company/careers/open-positions/job?gh_jid=8620637002#app)
-- **[Senior Solutions Architect](https://databricks.com/company/careers/open-positions/job?gh_jid=8652984002#app)** — Databricks (Bengaluru, India)
-  - **Arrangement:** hybrid | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://databricks.com/company/careers/open-positions/job?gh_jid=8652984002#app)
-- **[Senior Software Engineer - Search](https://databricks.com/company/careers/open-positions/job?gh_jid=7841782002#app)** — Databricks (Bengaluru, India)
-  - **Arrangement:** hybrid | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://databricks.com/company/careers/open-positions/job?gh_jid=7841782002#app)
 - **[Senior Software Engineer - Partner Ecosystem](https://databricks.com/company/careers/open-positions/job?gh_jid=7938410002#app)** — Databricks (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://databricks.com/company/careers/open-positions/job?gh_jid=7938410002#app)
-- **[Senior Software Engineer - Observability](https://databricks.com/company/careers/open-positions/job?gh_jid=7619811002#app)** — Databricks (Bengaluru, India)
-  - **Arrangement:** hybrid | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://databricks.com/company/careers/open-positions/job?gh_jid=7619811002#app)
 - **[Senior Software Engineer- Networking](https://databricks.com/company/careers/open-positions/job?gh_jid=7647353002#app)** — Databricks (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://databricks.com/company/careers/open-positions/job?gh_jid=7647353002#app)
@@ -1399,9 +1285,6 @@
 - **[Senior Software Engineer (Data Platform)](https://databricks.com/company/careers/open-positions/job?gh_jid=7647369002#app)** — Databricks (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://databricks.com/company/careers/open-positions/job?gh_jid=7647369002#app)
-- **[Senior Software Engineer - Data Platform](https://databricks.com/company/careers/open-positions/job?gh_jid=7601580002#app)** — Databricks (Bengaluru, India)
-  - **Arrangement:** hybrid | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://databricks.com/company/careers/open-positions/job?gh_jid=7601580002#app)
 - **[Senior Software Engineer - Data + AI Observability](https://databricks.com/company/careers/open-positions/job?gh_jid=7897431002#app)** — Databricks (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://databricks.com/company/careers/open-positions/job?gh_jid=7897431002#app)
@@ -1417,33 +1300,9 @@
 - **[Senior Software Engineer (App-Framework)](https://databricks.com/company/careers/open-positions/job?gh_jid=8294304002#app)** — Databricks (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://databricks.com/company/careers/open-positions/job?gh_jid=8294304002#app)
-- **[Senior SAP Developer](https://databricks.com/company/careers/open-positions/job?gh_jid=8679980002#app)** — Databricks (Bengaluru, India)
-  - **Arrangement:** hybrid | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://databricks.com/company/careers/open-positions/job?gh_jid=8679980002#app)
-- **[Senior ML & AI Technical Solutions Engineer](https://databricks.com/company/careers/open-positions/job?gh_jid=7845325002#app)** — Databricks (Bengaluru, India)
-  - **Arrangement:** hybrid | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://databricks.com/company/careers/open-positions/job?gh_jid=7845325002#app)
-- **[Senior Forward Deployed Engineer](https://databricks.com/company/careers/open-positions/job?gh_jid=8629999002#app)** — Databricks (Bengaluru, India)
-  - **Arrangement:** hybrid | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://databricks.com/company/careers/open-positions/job?gh_jid=8629999002#app)
 - **[Senior Engineering Manager - Backend](https://databricks.com/company/careers/open-positions/job?gh_jid=7495457002#app)** — Databricks (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://databricks.com/company/careers/open-positions/job?gh_jid=7495457002#app)
-- **[SAP Functional SME](https://databricks.com/company/careers/open-positions/job?gh_jid=8688851002#app)** — Databricks (Bengaluru, India)
-  - **Arrangement:** hybrid | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://databricks.com/company/careers/open-positions/job?gh_jid=8688851002#app)
-- **[Partner Enablement Operations Manager](https://databricks.com/company/careers/open-positions/job?gh_jid=8644000002#app)** — Databricks (Bengaluru, India; Mumbai, India)
-  - **Arrangement:** hybrid | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://databricks.com/company/careers/open-positions/job?gh_jid=8644000002#app)
-- **[Manager, Forward Deployed Engineering](https://databricks.com/company/careers/open-positions/job?gh_jid=8503068002#app)** — Databricks (Remote - India (Remote India))
-  - **Arrangement:** remote | **Remote Scope:** india_only
-  - **Direct Apply:** [Official Posting](https://databricks.com/company/careers/open-positions/job?gh_jid=8503068002#app)
-- **[International Accounts Payable Manager](https://databricks.com/company/careers/open-positions/job?gh_jid=8717004002#app)** — Databricks (Bengaluru, India)
-  - **Arrangement:** hybrid | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://databricks.com/company/careers/open-positions/job?gh_jid=8717004002#app)
-- **[Forward Deployed Engineer](https://databricks.com/company/careers/open-positions/job?gh_jid=8771566002#app)** — Databricks (Remote - India (Remote India))
-  - **Arrangement:** remote | **Remote Scope:** india_only
-  - **Direct Apply:** [Official Posting](https://databricks.com/company/careers/open-positions/job?gh_jid=8771566002#app)
 - **[Engineering Manager (Ingestion)](https://databricks.com/company/careers/open-positions/job?gh_jid=8357216002#app)** — Databricks (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://databricks.com/company/careers/open-positions/job?gh_jid=8357216002#app)
@@ -1459,21 +1318,6 @@
 - **[Director of Engineering](https://databricks.com/company/careers/open-positions/job?gh_jid=7896551002#app)** — Databricks (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://databricks.com/company/careers/open-positions/job?gh_jid=7896551002#app)
-- **[Mid-Market Sales Engineer](https://careers.datadoghq.com/detail/8164122/?gh_jid=8164122#app)** — Datadog (Bangalore, India)
-  - **Arrangement:** hybrid | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://careers.datadoghq.com/detail/8164122/?gh_jid=8164122#app)
-- **[Staff Engineer, Support Experiences](https://stripe.com/jobs/search?gh_jid=8162185#app)** — Stripe (Bengaluru)
-  - **Arrangement:** hybrid | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://stripe.com/jobs/search?gh_jid=8162185#app)
-- **[Staff Engineer, Revenue Experiences](https://stripe.com/jobs/search?gh_jid=8222459#app)** — Stripe (Bengaluru)
-  - **Arrangement:** hybrid | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://stripe.com/jobs/search?gh_jid=8222459#app)
-- **[Staff Engineer, Core Infrastructure](https://stripe.com/jobs/search?gh_jid=8070949#app)** — Stripe (Bengaluru, India)
-  - **Arrangement:** hybrid | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://stripe.com/jobs/search?gh_jid=8070949#app)
-- **[Solutions Architect (India)](https://stripe.com/jobs/search?gh_jid=8042913#app)** — Stripe (Bengaluru)
-  - **Arrangement:** hybrid | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://stripe.com/jobs/search?gh_jid=8042913#app)
 - **[Software Engineer, Stripe Data Pipeline](https://stripe.com/jobs/search?gh_jid=8209970#app)** — Stripe (Bangalore)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://stripe.com/jobs/search?gh_jid=8209970#app)
@@ -1486,24 +1330,12 @@
 - **[Software Engineer, Core Technology](https://stripe.com/jobs/search?gh_jid=7618977#app)** — Stripe (Bangalore)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://stripe.com/jobs/search?gh_jid=7618977#app)
-- **[Seller Systems Team Lead (Night Shift)](https://stripe.com/jobs/search?gh_jid=8175820#app)** — Stripe (Bengaluru)
-  - **Arrangement:** hybrid | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://stripe.com/jobs/search?gh_jid=8175820#app)
-- **[Global People Operations - Systems Administrator](https://stripe.com/jobs/search?gh_jid=8227570#app)** — Stripe (Bengaluru)
-  - **Arrangement:** hybrid | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://stripe.com/jobs/search?gh_jid=8227570#app)
-- **[Engineering Manager, Accounting Products](https://stripe.com/jobs/search?gh_jid=8234252#app)** — Stripe (Bengaluru, India)
-  - **Arrangement:** hybrid | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://stripe.com/jobs/search?gh_jid=8234252#app)
 - **[Platform Engineer - Compute](https://jobs.ashbyhq.com/supabase/6b314e83-6617-49fc-8c73-021ebae9a757/application)** — Supabase (Remote, Global)
   - **Arrangement:** remote | **Remote Scope:** open_worldwide
   - **Direct Apply:** [Official Posting](https://jobs.ashbyhq.com/supabase/6b314e83-6617-49fc-8c73-021ebae9a757/application)
 - **[FinOps Data Engineer](https://jobs.ashbyhq.com/supabase/73ddf93b-fe0c-455d-ba27-cdde0d3fb94f/application)** — Supabase (Remote, Global)
   - **Arrangement:** remote | **Remote Scope:** open_worldwide
   - **Direct Apply:** [Official Posting](https://jobs.ashbyhq.com/supabase/73ddf93b-fe0c-455d-ba27-cdde0d3fb94f/application)
-- **[Product Manager - Auth](https://jobs.ashbyhq.com/supabase/9a4c9984-07c7-4b47-982f-371de3f6ff50/application)** — Supabase (Remote, Global)
-  - **Arrangement:** remote | **Remote Scope:** open_worldwide
-  - **Direct Apply:** [Official Posting](https://jobs.ashbyhq.com/supabase/9a4c9984-07c7-4b47-982f-371de3f6ff50/application)
 - **[SDK Engineer - Python](https://jobs.ashbyhq.com/supabase/b65287c7-2071-4bc6-8717-58c090e2a372/application)** — Supabase (Remote, Global)
   - **Arrangement:** remote | **Remote Scope:** open_worldwide
   - **Direct Apply:** [Official Posting](https://jobs.ashbyhq.com/supabase/b65287c7-2071-4bc6-8717-58c090e2a372/application)
@@ -1525,12 +1357,6 @@
 - **[Platform Engineer - Compute Capacity](https://jobs.ashbyhq.com/supabase/4eb14408-51e6-4c58-812a-3782d5c0b045/application)** — Supabase (Remote, Global)
   - **Arrangement:** remote | **Remote Scope:** open_worldwide
   - **Direct Apply:** [Official Posting](https://jobs.ashbyhq.com/supabase/4eb14408-51e6-4c58-812a-3782d5c0b045/application)
-- **[Product Manager - Realtime](https://jobs.ashbyhq.com/supabase/bd5ce178-84c9-469e-89f4-493c21b50622/application)** — Supabase (Remote, Global)
-  - **Arrangement:** remote | **Remote Scope:** open_worldwide
-  - **Direct Apply:** [Official Posting](https://jobs.ashbyhq.com/supabase/bd5ce178-84c9-469e-89f4-493c21b50622/application)
-- **[Senior Data Analyst - Marketing](https://jobs.ashbyhq.com/supabase/59083a14-b2b6-4dd8-8037-739aa1ad1e22/application)** — Supabase (Remote, Global)
-  - **Arrangement:** remote | **Remote Scope:** open_worldwide
-  - **Direct Apply:** [Official Posting](https://jobs.ashbyhq.com/supabase/59083a14-b2b6-4dd8-8037-739aa1ad1e22/application)
 - **[Cloud Platform Engineer](https://jobs.ashbyhq.com/supabase/5d09daeb-2d7e-42de-9151-81a1341195c4/application)** — Supabase (Remote, Global)
   - **Arrangement:** remote | **Remote Scope:** open_worldwide
   - **Direct Apply:** [Official Posting](https://jobs.ashbyhq.com/supabase/5d09daeb-2d7e-42de-9151-81a1341195c4/application)
@@ -1552,9 +1378,6 @@
 - **[Engineering Manager](https://jobs.ashbyhq.com/supabase/99a80436-89ec-412b-b782-1dd462bd16dc/application)** — Supabase (Remote, Global)
   - **Arrangement:** remote | **Remote Scope:** open_worldwide
   - **Direct Apply:** [Official Posting](https://jobs.ashbyhq.com/supabase/99a80436-89ec-412b-b782-1dd462bd16dc/application)
-- **[Product Lead - Infrastructure](https://jobs.ashbyhq.com/supabase/47bcfdb8-b954-423e-8a9e-85256434575c/application)** — Supabase (Remote, Global)
-  - **Arrangement:** remote | **Remote Scope:** open_worldwide
-  - **Direct Apply:** [Official Posting](https://jobs.ashbyhq.com/supabase/47bcfdb8-b954-423e-8a9e-85256434575c/application)
 - **[Software Engineer - Functions (Compute)](https://jobs.ashbyhq.com/supabase/3ab0b926-c9b5-4197-aff2-88d5bf009e13/application)** — Supabase (Remote, Global)
   - **Arrangement:** remote | **Remote Scope:** open_worldwide
   - **Direct Apply:** [Official Posting](https://jobs.ashbyhq.com/supabase/3ab0b926-c9b5-4197-aff2-88d5bf009e13/application)
@@ -1570,48 +1393,18 @@
 - **[Multigres Deployment Engineer](https://jobs.ashbyhq.com/supabase/f035bda1-b5d3-4c5b-8736-b9c335fe1c3b/application)** — Supabase (Remote, Global)
   - **Arrangement:** remote | **Remote Scope:** open_worldwide
   - **Direct Apply:** [Official Posting](https://jobs.ashbyhq.com/supabase/f035bda1-b5d3-4c5b-8736-b9c335fe1c3b/application)
-- **[Support Engineer (EMEA - Weekends)](https://jobs.ashbyhq.com/supabase/590a0742-97f1-47f4-81a2-567efc939ae2/application)** — Supabase (Remote, Global)
-  - **Arrangement:** remote | **Remote Scope:** open_worldwide
-  - **Direct Apply:** [Official Posting](https://jobs.ashbyhq.com/supabase/590a0742-97f1-47f4-81a2-567efc939ae2/application)
 - **[Multigres Engineer](https://jobs.ashbyhq.com/supabase/2e718684-4f75-4a99-8d6b-3b6bd44e4228/application)** — Supabase (Remote, Global)
   - **Arrangement:** remote | **Remote Scope:** open_worldwide
   - **Direct Apply:** [Official Posting](https://jobs.ashbyhq.com/supabase/2e718684-4f75-4a99-8d6b-3b6bd44e4228/application)
 - **[AI Platform Engineer](https://jobs.ashbyhq.com/supabase/3b5d54ca-741b-45ac-bd3f-31605a0d3541/application)** — Supabase (Remote, Global)
   - **Arrangement:** remote | **Remote Scope:** open_worldwide
   - **Direct Apply:** [Official Posting](https://jobs.ashbyhq.com/supabase/3b5d54ca-741b-45ac-bd3f-31605a0d3541/application)
-- **[Forward Deployed Engineer - India](https://jobs.ashbyhq.com/cursor/166c3951-1d2a-4e61-b79b-bedefe96073b/application)** — Cursor (Anysphere) (Bengaluru, New Delhi, Mumbai)
-  - **Arrangement:** on_site | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://jobs.ashbyhq.com/cursor/166c3951-1d2a-4e61-b79b-bedefe96073b/application)
-- **[Regional Director, Forward Deployed Engineering](https://jobs.ashbyhq.com/cursor/c30b1b69-518a-4fdd-a316-667380bcd608/application)** — Cursor (Anysphere) (Remote, India)
-  - **Arrangement:** remote | **Remote Scope:** india_only
-  - **Direct Apply:** [Official Posting](https://jobs.ashbyhq.com/cursor/c30b1b69-518a-4fdd-a316-667380bcd608/application)
-- **[Solutions Architect - India](https://jobs.ashbyhq.com/cursor/32350e7d-b6c8-4556-b8ba-3e58490f7cb7/application)** — Cursor (Anysphere) (Bengaluru, New Delhi, Mumbai)
-  - **Arrangement:** on_site | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://jobs.ashbyhq.com/cursor/32350e7d-b6c8-4556-b8ba-3e58490f7cb7/application)
-- **[Field Engineer - India](https://jobs.ashbyhq.com/cursor/a6c00f7f-2288-4461-a64d-0f1cd9878909/application)** — Cursor (Anysphere) (Bengaluru, New Delhi, Mumbai)
-  - **Arrangement:** on_site | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://jobs.ashbyhq.com/cursor/a6c00f7f-2288-4461-a64d-0f1cd9878909/application)
-- **[Applied AI Architect, Partnerships](https://job-boards.greenhouse.io/anthropic/jobs/5447368008#app)** — Anthropic (Bangalore, India)
-  - **Arrangement:** hybrid | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/anthropic/jobs/5447368008#app)
-- **[Applied AI Architect](https://job-boards.greenhouse.io/anthropic/jobs/5443882008#app)** — Anthropic (Bangalore, India)
-  - **Arrangement:** hybrid | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/anthropic/jobs/5443882008#app)
-- **[Applied AI Architect](https://job-boards.greenhouse.io/anthropic/jobs/5424310008#app)** — Anthropic (Mumbai, India)
-  - **Arrangement:** hybrid | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/anthropic/jobs/5424310008#app)
-- **[Staff Cloud Security Architect](https://www.rubrik.com/company/careers/departments/job.7715043?gh_jid=7715043#app)** — Rubrik (Bangalore, India)
-  - **Arrangement:** hybrid | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://www.rubrik.com/company/careers/departments/job.7715043?gh_jid=7715043#app)
 - **[Software Engineer- SaaS O365](https://www.rubrik.com/company/careers/departments/job.8256407?gh_jid=8256407#app)** — Rubrik (Bangalore)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.rubrik.com/company/careers/departments/job.8256407?gh_jid=8256407#app)
 - **[Software Engineer - IAM](https://www.rubrik.com/company/careers/departments/job.7956918?gh_jid=7956918#app)** — Rubrik (Pune)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.rubrik.com/company/careers/departments/job.7956918?gh_jid=7956918#app)
-- **[Software Engineer (CPD) - Winter Intern](https://www.rubrik.com/company/careers/departments/job.8166537?gh_jid=8166537#app)** — Rubrik (Bangalore)
-  - **Arrangement:** hybrid | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://www.rubrik.com/company/careers/departments/job.8166537?gh_jid=8166537#app)
 - **[Software Engineer - Cloud: Azure](https://www.rubrik.com/company/careers/departments/job.8258200?gh_jid=8258200#app)** — Rubrik (Bangalore)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.rubrik.com/company/careers/departments/job.8258200?gh_jid=8258200#app)
@@ -1621,18 +1414,12 @@
 - **[Senior Software Engineer - CPD (IAM)](https://www.rubrik.com/company/careers/departments/job.7956920?gh_jid=7956920#app)** — Rubrik (Bengaluru)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.rubrik.com/company/careers/departments/job.7956920?gh_jid=7956920#app)
-- **[Senior Sales Engineer](https://www.rubrik.com/company/careers/departments/job.8108586?gh_jid=8108586#app)** — Rubrik (Mumbai)
-  - **Arrangement:** hybrid | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://www.rubrik.com/company/careers/departments/job.8108586?gh_jid=8108586#app)
 - **[Senior Engineering Manager - Dev Platform](https://www.rubrik.com/company/careers/departments/job.8239039?gh_jid=8239039#app)** — Rubrik (Bangalore)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.rubrik.com/company/careers/departments/job.8239039?gh_jid=8239039#app)
 - **[Senior AI Evals Engineer](https://www.rubrik.com/company/careers/departments/job.8273834?gh_jid=8273834#app)** — Rubrik (Bangalore)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.rubrik.com/company/careers/departments/job.8273834?gh_jid=8273834#app)
-- **[Security Engineer - Identity and Access](https://www.rubrik.com/company/careers/departments/job.8220011?gh_jid=8220011#app)** — Rubrik (Bangalore, India)
-  - **Arrangement:** hybrid | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://www.rubrik.com/company/careers/departments/job.8220011?gh_jid=8220011#app)
 - **[Principal Engineer](https://www.rubrik.com/company/careers/departments/job.7270376?gh_jid=7270376#app)** — Rubrik (Bangalore)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.rubrik.com/company/careers/departments/job.7270376?gh_jid=7270376#app)
@@ -1642,69 +1429,24 @@
 - **[Engineering Manager Polaris Platform](https://www.rubrik.com/company/careers/departments/job.8161018?gh_jid=8161018#app)** — Rubrik (Bengaluru)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.rubrik.com/company/careers/departments/job.8161018?gh_jid=8161018#app)
-- **[Cyber Resilience Architect, APJ](https://www.rubrik.com/company/careers/departments/job.7486469?gh_jid=7486469#app)** — Rubrik (Bangalore, India)
-  - **Arrangement:** hybrid | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://www.rubrik.com/company/careers/departments/job.7486469?gh_jid=7486469#app)
-- **[Manager, Applied AI Architect (India)](https://jobs.ashbyhq.com/openai/2aae72af-8c35-42bc-86f6-9d5634391245/application)** — OpenAI (Bangalore - Remote)
-  - **Arrangement:** remote | **Remote Scope:** india_only
-  - **Direct Apply:** [Official Posting](https://jobs.ashbyhq.com/openai/2aae72af-8c35-42bc-86f6-9d5634391245/application)
-- **[Partner AI Deployment Engineer - AWS](https://jobs.ashbyhq.com/openai/87989505-81e5-4513-bba0-5f00bb064216/application)** — OpenAI (Bangalore - Remote, Mumbai, India, Delhi, India)
-  - **Arrangement:** remote | **Remote Scope:** india_only
-  - **Direct Apply:** [Official Posting](https://jobs.ashbyhq.com/openai/87989505-81e5-4513-bba0-5f00bb064216/application)
-- **[Applied AI Architect](https://jobs.ashbyhq.com/openai/28cd6fe2-4096-426b-8b08-52a66458e2c6/application)** — OpenAI (Delhi, India, Mumbai, India, Bangalore - Remote)
-  - **Arrangement:** remote | **Remote Scope:** india_only
-  - **Direct Apply:** [Official Posting](https://jobs.ashbyhq.com/openai/28cd6fe2-4096-426b-8b08-52a66458e2c6/application)
 - **[Staff Engineer I](https://job-boards.greenhouse.io/inmobi/jobs/7493120#app)** — InMobi (Bangalore)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/inmobi/jobs/7493120#app)
 - **[Staff Engineer 1 – Salesforce AI](https://job-boards.greenhouse.io/inmobi/jobs/8019835#app)** — InMobi (Bangalore)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/inmobi/jobs/8019835#app)
-- **[Staff Applied Science Manager](https://job-boards.greenhouse.io/inmobi/jobs/8187837#app)** — InMobi (Bangalore)
+- **[Staff Engineer 1 – Salesforce AI](https://job-boards.greenhouse.io/inmobi/jobs/8019835#app)** — InMobi (Bangalore)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/inmobi/jobs/8187837#app)
-- **[Senior Manager - Product Marketing](https://job-boards.greenhouse.io/inmobi/jobs/7179702#app)** — InMobi (Bangalore)
-  - **Arrangement:** hybrid | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/inmobi/jobs/7179702#app)
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/inmobi/jobs/8019835#app)
 - **[SDE III - Devops](https://job-boards.greenhouse.io/inmobi/jobs/7393433#app)** — InMobi (Bangalore)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/inmobi/jobs/7393433#app)
-- **[Product Manager - Programmatic Monetization](https://job-boards.greenhouse.io/inmobi/jobs/8232722#app)** — InMobi (Bangalore)
+- **[SDE III - Devops](https://job-boards.greenhouse.io/inmobi/jobs/7393433#app)** — InMobi (Bangalore)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/inmobi/jobs/8232722#app)
-- **[Product Analyst II](https://job-boards.greenhouse.io/inmobi/jobs/8181422#app)** — InMobi (Bangalore)
-  - **Arrangement:** hybrid | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/inmobi/jobs/8181422#app)
-- **[Manager- Application Security](https://job-boards.greenhouse.io/inmobi/jobs/7116456#app)** — InMobi (Bengaluru)
-  - **Arrangement:** hybrid | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/inmobi/jobs/7116456#app)
-- **[Lead - Executive Assistant](https://job-boards.greenhouse.io/inmobi/jobs/8095849#app)** — InMobi (Bangalore)
-  - **Arrangement:** hybrid | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/inmobi/jobs/8095849#app)
-- **[Intern - Creative & Communications, People Team](https://job-boards.greenhouse.io/inmobi/jobs/8207429#app)** — InMobi (Bangalore)
-  - **Arrangement:** hybrid | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/inmobi/jobs/8207429#app)
-- **[Director - Programmatic Monetization](https://job-boards.greenhouse.io/inmobi/jobs/8179385#app)** — InMobi (Bangalore)
-  - **Arrangement:** hybrid | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/inmobi/jobs/8179385#app)
-- **[Applied Scientist III](https://job-boards.greenhouse.io/inmobi/jobs/8156285#app)** — InMobi (Bangalore)
-  - **Arrangement:** hybrid | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/inmobi/jobs/8156285#app)
-- **[Video Editor Intern](https://job-boards.eu.greenhouse.io/groww/jobs/4956817101#app)** — Groww (Bengaluru-VTP, India)
-  - **Arrangement:** hybrid | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://job-boards.eu.greenhouse.io/groww/jobs/4956817101#app)
-- **[Assistant Manager - Internal Audit](https://job-boards.eu.greenhouse.io/groww/jobs/4970739101#app)** — Groww (Bengaluru-VTP, India)
-  - **Arrangement:** hybrid | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://job-boards.eu.greenhouse.io/groww/jobs/4970739101#app)
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/inmobi/jobs/7393433#app)
 - **[Principal Software Engineer - Agent & App Platform](https://jobs.ashbyhq.com/atlan/9ba81415-2033-4b72-af4a-d9d2f288abaa/application)** — Atlan (Remote, India)
   - **Arrangement:** remote | **Remote Scope:** india_only
   - **Direct Apply:** [Official Posting](https://jobs.ashbyhq.com/atlan/9ba81415-2033-4b72-af4a-d9d2f288abaa/application)
-- **[Senior Security Engineer - Corporate Security](https://jobs.ashbyhq.com/atlan/254c1250-953b-4323-8d18-9fe5e41d8d7d/application)** — Atlan (Remote, India)
-  - **Arrangement:** remote | **Remote Scope:** india_only
-  - **Direct Apply:** [Official Posting](https://jobs.ashbyhq.com/atlan/254c1250-953b-4323-8d18-9fe5e41d8d7d/application)
-- **[Threat Research Engineer](https://job-boards.greenhouse.io/gitlab/jobs/8867649002#app)** — GitLab (Bangalore, India)
-  - **Arrangement:** hybrid | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/gitlab/jobs/8867649002#app)
 - **[Staff Software Engineer - NLP](https://job-boards.greenhouse.io/gitlab/jobs/8781299002#app)** — GitLab (Bangalore, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/gitlab/jobs/8781299002#app)
@@ -1723,21 +1465,12 @@
 - **[Site Reliability Engineer, Cells Infrastructure](https://job-boards.greenhouse.io/gitlab/jobs/8867756002#app)** — GitLab (Bangalore, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/gitlab/jobs/8867756002#app)
-- **[Senior Support Engineer](https://job-boards.greenhouse.io/gitlab/jobs/8692874002#app)** — GitLab (Bangalore, India)
-  - **Arrangement:** hybrid | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/gitlab/jobs/8692874002#app)
-- **[Senior Solutions Architect](https://job-boards.greenhouse.io/gitlab/jobs/8731996002#app)** — GitLab (Bangalore, India)
-  - **Arrangement:** hybrid | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/gitlab/jobs/8731996002#app)
 - **[Senior Software Engineer, SSCS : Authentication](https://job-boards.greenhouse.io/gitlab/jobs/8878486002#app)** — GitLab (Bangalore, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/gitlab/jobs/8878486002#app)
 - **[Senior Site Reliability Engineer - Monitoring and Anomaly Detection (Monetization)](https://job-boards.greenhouse.io/gitlab/jobs/8615319002#app)** — GitLab (Bangalore, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/gitlab/jobs/8615319002#app)
-- **[Senior Release Engineer](https://job-boards.greenhouse.io/gitlab/jobs/8730125002#app)** — GitLab (Bangalore, India)
-  - **Arrangement:** hybrid | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/gitlab/jobs/8730125002#app)
 - **[Senior Frontend Engineer](https://job-boards.greenhouse.io/gitlab/jobs/8826920002#app)** — GitLab (Bangalore, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/gitlab/jobs/8826920002#app)
@@ -1771,9 +1504,6 @@
 - **[Engineering Manager](https://job-boards.greenhouse.io/gitlab/jobs/8799044002#app)** — GitLab (Bangalore, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/gitlab/jobs/8799044002#app)
-- **[Director of Recruiting, Engineering & IT, Bangalore India](https://job-boards.greenhouse.io/gitlab/jobs/8726744002#app)** — GitLab (Bangalore, India)
-  - **Arrangement:** hybrid | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/gitlab/jobs/8726744002#app)
 - **[Director, Engineering, Platform Operations & Productivity](https://job-boards.greenhouse.io/gitlab/jobs/8626772002#app)** — GitLab (Bangalore, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/gitlab/jobs/8626772002#app)
@@ -1786,9 +1516,6 @@
 - **[Ubuntu Security Engineer](https://job-boards.greenhouse.io/canonical/jobs/2925180#app)** — Canonical (Home based - Worldwide)
   - **Arrangement:** remote | **Remote Scope:** open_worldwide
   - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/2925180#app)
-- **[Ubuntu Sales Engineer (Entry-Level)](https://job-boards.greenhouse.io/canonical/jobs/5643282#app)** — Canonical (Home based - Worldwide)
-  - **Arrangement:** remote | **Remote Scope:** open_worldwide
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/5643282#app)
 - **[Ubuntu Package Management - Engineering Manager](https://job-boards.greenhouse.io/canonical/jobs/7732724#app)** — Canonical (Home based - Worldwide)
   - **Arrangement:** remote | **Remote Scope:** open_worldwide
   - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/7732724#app)
@@ -1801,27 +1528,12 @@
 - **[Ubuntu Engineering Lead](https://job-boards.greenhouse.io/canonical/jobs/6707885#app)** — Canonical (Home based - Worldwide)
   - **Arrangement:** remote | **Remote Scope:** open_worldwide
   - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/6707885#app)
-- **[Technical Manager - Automotive and Industrial](https://job-boards.greenhouse.io/canonical/jobs/4541445#app)** — Canonical (Home based - Worldwide)
-  - **Arrangement:** remote | **Remote Scope:** open_worldwide
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/4541445#app)
-- **[Technical Author (multiple roles and seniority levels)](https://job-boards.greenhouse.io/canonical/jobs/3798310#app)** — Canonical (Home based - Worldwide)
-  - **Arrangement:** remote | **Remote Scope:** open_worldwide
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/3798310#app)
 - **[Sustaining Operations Engineer](https://job-boards.greenhouse.io/canonical/jobs/3737190#app)** — Canonical (Home based - Worldwide)
   - **Arrangement:** remote | **Remote Scope:** open_worldwide
   - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/3737190#app)
 - **[Support Engineering Manager](https://job-boards.greenhouse.io/canonical/jobs/6854119#app)** — Canonical (Home based - Worldwide)
   - **Arrangement:** remote | **Remote Scope:** open_worldwide
   - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/6854119#app)
-- **[Staff Security Operations Engineer](https://job-boards.greenhouse.io/canonical/jobs/6485081#app)** — Canonical (Home based - Worldwide)
-  - **Arrangement:** remote | **Remote Scope:** open_worldwide
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/6485081#app)
-- **[Solutions Architect for Automotive](https://job-boards.greenhouse.io/canonical/jobs/6292448#app)** — Canonical (Home based - Worldwide)
-  - **Arrangement:** remote | **Remote Scope:** open_worldwide
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/6292448#app)
-- **[Solution Architecture Manager](https://job-boards.greenhouse.io/canonical/jobs/5516858#app)** — Canonical (Home based - Worldwide)
-  - **Arrangement:** remote | **Remote Scope:** open_worldwide
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/5516858#app)
 - **[Software Support Engineer](https://job-boards.greenhouse.io/canonical/jobs/6635593#app)** — Canonical (Home based - Worldwide)
   - **Arrangement:** remote | **Remote Scope:** open_worldwide
   - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/6635593#app)
@@ -1864,15 +1576,9 @@
 - **[Senior Site Reliability Engineer](https://job-boards.greenhouse.io/canonical/jobs/3029798#app)** — Canonical (Home based - Worldwide)
   - **Arrangement:** remote | **Remote Scope:** open_worldwide
   - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/3029798#app)
-- **[Senior Security Operations Engineer](https://job-boards.greenhouse.io/canonical/jobs/5391149#app)** — Canonical (Home based - Worldwide)
-  - **Arrangement:** remote | **Remote Scope:** open_worldwide
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/5391149#app)
 - **[Security Software Engineer](https://job-boards.greenhouse.io/canonical/jobs/5146620#app)** — Canonical (Home based - Worldwide)
   - **Arrangement:** remote | **Remote Scope:** open_worldwide
   - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/5146620#app)
-- **[Security Risk Management Specialist](https://job-boards.greenhouse.io/canonical/jobs/5422575#app)** — Canonical (Home based - Worldwide)
-  - **Arrangement:** remote | **Remote Scope:** open_worldwide
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/5422575#app)
 - **[Rust Engineering Lead - Linux and Open Source](https://job-boards.greenhouse.io/canonical/jobs/5833620#app)** — Canonical (Home based - Worldwide)
   - **Arrangement:** remote | **Remote Scope:** open_worldwide
   - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/5833620#app)
@@ -1915,21 +1621,9 @@
 - **[Junior Linux Kernel Engineer - Ubuntu](https://job-boards.greenhouse.io/canonical/jobs/5370815#app)** — Canonical (Home based - Worldwide)
   - **Arrangement:** remote | **Remote Scope:** open_worldwide
   - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/5370815#app)
-- **[IoT Solutions Architecture Manager (Americas only)](https://job-boards.greenhouse.io/canonical/jobs/6587365#app)** — Canonical (Home based - Worldwide)
-  - **Arrangement:** remote | **Remote Scope:** open_worldwide
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/6587365#app)
-- **[Head of Security Operations](https://job-boards.greenhouse.io/canonical/jobs/4209375#app)** — Canonical (Home based - Worldwide)
-  - **Arrangement:** remote | **Remote Scope:** open_worldwide
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/4209375#app)
 - **[Graduate Software Engineer, Open Source and Linux, Canonical Ubuntu](https://job-boards.greenhouse.io/canonical/jobs/8249005#app)** — Canonical (Home based - Worldwide)
   - **Arrangement:** remote | **Remote Scope:** open_worldwide
   - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/8249005#app)
-- **[Graduate Sales Development Representative](https://job-boards.greenhouse.io/canonical/jobs/5915299#app)** — Canonical (Home based - Worldwide)
-  - **Arrangement:** remote | **Remote Scope:** open_worldwide
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/5915299#app)
-- **[Graduate Customer Success Manager](https://job-boards.greenhouse.io/canonical/jobs/6103331#app)** — Canonical (Home based - Worldwide)
-  - **Arrangement:** remote | **Remote Scope:** open_worldwide
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/6103331#app)
 - **[Golang Engineer](https://job-boards.greenhouse.io/canonical/jobs/5146709#app)** — Canonical (Home based - Worldwide)
   - **Arrangement:** remote | **Remote Scope:** open_worldwide
   - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/5146709#app)
@@ -1987,12 +1681,6 @@
 - **[Cloud Support Engineer](https://job-boards.greenhouse.io/canonical/jobs/2456563#app)** — Canonical (Home based - Worldwide)
   - **Arrangement:** remote | **Remote Scope:** open_worldwide
   - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/2456563#app)
-- **[Cloud Solutions Architect - Alliances](https://job-boards.greenhouse.io/canonical/jobs/5915936#app)** — Canonical (Home based - Worldwide)
-  - **Arrangement:** remote | **Remote Scope:** open_worldwide
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/5915936#app)
-- **[Cloud Professional Services Manager](https://job-boards.greenhouse.io/canonical/jobs/6283017#app)** — Canonical (Home based - Worldwide)
-  - **Arrangement:** remote | **Remote Scope:** open_worldwide
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/6283017#app)
 - **[Cloud Field Engineering Manager](https://job-boards.greenhouse.io/canonical/jobs/7410479#app)** — Canonical (Home based - Worldwide)
   - **Arrangement:** remote | **Remote Scope:** open_worldwide
   - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/7410479#app)
@@ -2009,57 +1697,363 @@
   - **Arrangement:** remote | **Remote Scope:** open_worldwide
   - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/3433732#app)
 
-## Roles with Unspecified Experience Criteria (1812)
+## Roles with Unspecified Experience Criteria (629)
 *Note: JobRadar strictly separates roles whose postings do not state minimum or maximum years of experience.*
-- **[Web Design Engineer](https://jobs.lever.co/palantir/a3eaa0ef-3378-495f-8308-edbd9a93d26c/apply)** — Palantir (New York, NY) [Experience not specified]
-- **[Web Application Developer - Defense](https://jobs.lever.co/palantir/96e4295f-3af7-48e5-a2c8-74622eaf5587/apply)** — Palantir (Palo Alto, CA) [Experience not specified]
-- **[Web Application Developer - Defense](https://jobs.lever.co/palantir/6a82fd06-5754-46c2-8214-9ca4cd89fb9d/apply)** — Palantir (New York, NY) [Experience not specified]
-- **[Web Application Developer - Defense](https://jobs.lever.co/palantir/4255e21c-d0f2-4f57-b5db-1f65830d6425/apply)** — Palantir (Washington, D.C.) [Experience not specified]
-- **[Support Engineer](https://jobs.lever.co/palantir/838bce97-415d-4cdc-95ea-904005feb131/apply)** — Palantir (New York, NY) [Experience not specified]
-- **[Support Engineer](https://jobs.lever.co/palantir/40d0499b-e2ec-42cc-8a19-c454ed510195/apply)** — Palantir (London, United Kingdom) [Experience not specified]
-- **[Software Engineer, New Grad - Production Infrastructure](https://jobs.lever.co/palantir/e1a6c138-98bf-45e2-97f7-2c70371cc38a/apply)** — Palantir (New York, NY) [Experience not specified]
-- **[Software Engineer, New Grad - Production Infrastructure](https://jobs.lever.co/palantir/4d5a144e-87ea-45e2-a68c-3fad590629af/apply)** — Palantir (Seattle, WA) [Experience not specified]
-- **[Software Engineer, New Grad - Production Infrastructure](https://jobs.lever.co/palantir/15844944-fb69-4b57-9531-e988650b20c6/apply)** — Palantir (Washington, D.C.) [Experience not specified]
-- **[Software Engineer, New Grad - Infrastructure](https://jobs.lever.co/palantir/9265acce-12cd-4179-8c50-55d15963532b/apply)** — Palantir (London, United Kingdom) [Experience not specified]
-- *...and 1802 more unspecified experience roles.*
+- **[Software Engineer, Public Sector](https://job-boards.greenhouse.io/scaleai/jobs/4302243005#app)** — Scale AI (San Francisco, CA; St. Louis, MO; New York, NY; Washington, DC) [Experience not specified]
+- **[Software Engineer, Frontier AI Infrastructure](https://job-boards.greenhouse.io/scaleai/jobs/4363623005#app)** — Scale AI (San Francisco, CA; St. Louis, MO; New York, NY; Washington, DC) [Experience not specified]
+- **[Software Engineer, ARC Team](https://job-boards.greenhouse.io/scaleai/jobs/4673771005#app)** — Scale AI (San Francisco, CA; St. Louis, MO; New York, NY; Washington, DC) [Experience not specified]
+- **[Security Engineer, Product Security](https://job-boards.greenhouse.io/scaleai/jobs/4643029005#app)** — Scale AI (New York, NY; San Francisco, CA; Seattle, WA; Washington, DC) [Experience not specified]
+- **[Product Security Engineer, Public Sector](https://job-boards.greenhouse.io/scaleai/jobs/4651559005#app)** — Scale AI (New York, NY; St. Louis, MO; Washington, DC) [Experience not specified]
+- **[Infrastructure Security Engineer, Public Sector](https://job-boards.greenhouse.io/scaleai/jobs/4718258005#app)** — Scale AI (New York, NY; St. Louis, MO; Washington, DC) [Experience not specified]
+- **[Field Engineer, Public Sector](https://job-boards.greenhouse.io/scaleai/jobs/4717648005#app)** — Scale AI (Austin, TX; Colorado Springs, CO; Omaha, NE; St. Louis, MO; Washington, DC) [Experience not specified]
+- **[Field Engineer, Data Engine](https://job-boards.greenhouse.io/scaleai/jobs/4518690005#app)** — Scale AI (Colorado Springs, CO; Omaha, NE; St. Louis, MO; Washington, DC) [Experience not specified]
+- **[DevOps Engineer, Infrastructure & Security](https://job-boards.greenhouse.io/scaleai/jobs/4674863005#app)** — Scale AI (Washington, DC) [Experience not specified]
+- **[Software Engineer II, Backend (Decisions Orchestration)](https://job-boards.greenhouse.io/affirm/jobs/8003018003#app)** — Affirm (Remote Canada) [Experience not specified]
+- *...and 619 more unspecified experience roles.*
 
-## Confirmed Closed Listings (692)
+## Materially Changed Job Listings (12)
+- **[Software Engineer, Content Platform](https://job-boards.greenhouse.io/reddit/jobs/8139781#app)** — Reddit: Experience reclassified from Experience not specified to 1–2 YOE; 2026 Grad eligibility changed to Eligible
+- **[Software Engineer, Content Platform](https://job-boards.greenhouse.io/reddit/jobs/8139781#app)** — Reddit: Experience reclassified from Experience not specified to 1–2 YOE; 2026 Grad eligibility changed to Eligible
+- **[Technical Solutions Engineer](https://stripe.com/jobs/search?gh_jid=7377101#app)** — Stripe: Experience reclassified from Experience not specified to 4+ YOE (Senior / Mid)
+- **[Technical Solutions Engineer](https://stripe.com/jobs/search?gh_jid=7377101#app)** — Stripe: Experience reclassified from Experience not specified to 4+ YOE (Senior / Mid)
+- **[Product Manager, Mobile Apps](https://jobs.ashbyhq.com/perplexity/3c9c051f-e6ca-4a70-9abf-1f640e154ee1/application)** — Perplexity AI: Experience reclassified from Experience not specified to 4+ YOE (Senior / Mid)
+- **[Product Manager, Mobile Apps](https://jobs.ashbyhq.com/perplexity/3c9c051f-e6ca-4a70-9abf-1f640e154ee1/application)** — Perplexity AI: Experience reclassified from Experience not specified to 4+ YOE (Senior / Mid)
+- **[Software Engineer, Research Tools](https://job-boards.greenhouse.io/anthropic/jobs/4981828008#app)** — Anthropic: Experience reclassified from Experience not specified to 5+ YOE (Senior / Mid)
+- **[Software Engineer, Research Tools](https://job-boards.greenhouse.io/anthropic/jobs/4981828008#app)** — Anthropic: Experience reclassified from Experience not specified to 5+ YOE (Senior / Mid)
+- **[Software Engineer, Observability & Profiling](https://job-boards.greenhouse.io/anthropic/jobs/5412272008#app)** — Anthropic: Experience reclassified from Experience not specified to 10+ YOE (Senior / Mid)
+- **[Partner Applied AI Engineer - LATAM](https://jobs.ashbyhq.com/openai/e808f3eb-f1bc-42ed-bf0c-12e339cabc92/application)** — OpenAI: Experience reclassified from Experience not specified to 8+ YOE (Senior / Mid)
+- **[Forward Deployed Engineer - London](https://jobs.ashbyhq.com/openai/cf83e70e-6949-480f-ad97-df0f22cd0283/application)** — OpenAI: Experience reclassified from Experience not specified to 5+ YOE (Senior / Mid)
+- **[Software Engineer, OpenAI Presence](https://jobs.ashbyhq.com/openai/b94099f6-8418-48b0-82b5-5953a27d636f/application)** — OpenAI: Experience reclassified from Experience not specified to 9+ YOE (Senior / Mid)
+
+## Confirmed Closed Listings (2670)
+- **Senior Identity Security Engineer** (Palantir) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Identity Security Engineer** (Palantir) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Identity Security Engineer** (Palantir) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Production Engineer - Database Operations** (Palantir) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Product Reliability Engineer - Defense** (Palantir) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Product Reliability Engineer - Defense** (Palantir) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Platform Intelligence Engineer** (Palantir) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Offensive Security Engineer** (Palantir) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Offensive Security Engineer** (Palantir) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Mixed Reality Developer** (Palantir) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **International Tax Manager** (Palantir) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **International Accountant** (Palantir) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Information Security Engineer - Insider Risk** (Palantir) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Information Security Engineer - Insider Risk** (Palantir) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Information Security Engineer - Infrastructure Security** (Palantir) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Information Security Engineer - Infrastructure Security** (Palantir) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Information Security Engineer** (Palantir) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Information Security Engineer** (Palantir) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Information Security Engineer** (Palantir) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Incident Management Engineer** (Palantir) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Forward Deployed Security Engineer - US Government** (Palantir) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Forward Deployed Reliability Engineer** (Palantir) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Forward Deployed Reliability Engineer** (Palantir) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Forward Deployed Engineer - Mixed Reality** (Palantir) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Data Engineer - Talent Acquisition Operations** (Palantir) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Product Manager - Data & Analytics Platform** (Meesho) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Principal Data Scientist** (Meesho) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Director Data Science** (Meesho) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Data Scientist III (Team- Valmo)** (Meesho) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Data Scientist III** (Meesho) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Value Engineer, Solutions Engineering** (Cockroach Labs) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Staff Product Marketing Manager, Developer Experience** (Cockroach Labs) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Staff Sales Engineer, Australia** (Cockroach Labs) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Principal Partner Solutions Architect** (Cockroach Labs) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Member of Technical Staff (Senior - Specialized Indexing)** (Cockroach Labs) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Manager, Technical Support (APAC)** (Cockroach Labs) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Staff Software Engineer, Payroll Platform** (Gusto) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Staff Software Engineer, HR Experience** (Gusto) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Staff Software Engineer, HR Experience** (Gusto) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Manager - Developer Productivity, AI Tools** (Gusto) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **IT Internal Controls** (Gusto) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Finance Intern (Summer 2027)** (Gusto) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Channel Partnerships Manager, Investor Ecosystems (VC & PE)** (Gusto) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Software Engineer II, Marketing Enablement & Technology** (Instacart) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Software Engineer II, Marketing Enablement & Technology** (Instacart) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Sales Engineer** (Instacart) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Sales Engineer** (Instacart) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Detection Engineer II** (Instacart) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Detection Engineer II** (Instacart) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Staff Technical Program Manager, Developer Amplification** (Duolingo) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Staff Technical Program Manager** (Duolingo) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Product Manager, MBA Intern** (Duolingo) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Illustrator, Intern** (Duolingo) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Data Scientist, Intern (PhD)** (Duolingo) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Data Scientist, Intern** (Duolingo) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **LLMops Engineer** (Coursera) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Enterprise Agentic AI Architect** (Coursera) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Head of Enterprise Sales, EMEA** (Vanta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Product Manager, Integrations** (Vanta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Account Executive, Early Stage - DACH** (Vanta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Account Executive, Growth - Benelux** (Vanta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Account Executive, Growth - UK&I** (Vanta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Product Manager, Document Management** (Vanta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Creative Director** (Vanta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Head of Enterprise Sales, EMEA** (Vanta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Sales Manager, Early Stage** (Vanta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Product Designer, Risk Modeling** (Vanta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Account Executive, Growth - DACH** (Vanta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Account Executive, SLED Government - South** (Vanta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Account Executive, SLED Government - Mountain West** (Vanta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Product Designer, Agent Experience** (Vanta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Revenue Enablement Manager, EMEA** (Vanta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Sales Development Representative, Enterprise** (Vanta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Account Executive - Japan** (Vanta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Governance, Risk, and Compliance Expert, GTM - V4G** (Vanta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Data Analyst, Strategic Finance** (Vanta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Director, Vanta for Government Partnerships** (Vanta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Director of Product, Governance & Compliance** (Vanta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior GTM Strategy & Operations Manager, Mid-Late Sales Funnel** (Vanta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Staff Visual Product Designer, Design Systems** (Vanta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Product Marketing Lead - EMEA** (Vanta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Product Marketing Lead - EMEA** (Vanta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Director of Product Design** (Vanta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Systems Designer, EPD** (Vanta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Product Builder, Organizational Intelligence** (Vanta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Product Manager, Agent Ecosystem** (Vanta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Manager, Security Operations** (Vanta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Data Scientist** (Vanta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Head of Internal Communications** (Vanta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Manager, Systems Engineering** (Vanta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Technical Support Engineer** (Vanta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Account Executive, Growth - France** (Vanta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Strategic Account Executive, West** (Vanta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Account Executive, Early Stage** (Vanta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Manager, Solutions Engineering - EMEA** (Vanta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **GRC Pre-Sales Consultant / Solutions Engineer – EMEA** (Vanta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **GRC Pre-Sales Consultant / Solutions Engineer – EMEA** (Vanta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Solutions Engineer (Upmarket, Pre-Sales) - EMEA** (Vanta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Solutions Engineer (Upmarket, Pre-Sales) - EMEA** (Vanta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Staff Product Designer, Design Systems** (Vanta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Account Executive, Upmarket - UK&I** (Vanta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **AI Agent Support Specialist** (Vanta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Account Executive, SLED Government - East** (Vanta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Business Development Representative, DACH** (Vanta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Staff Product Manager, Data Platform** (Vanta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Head of Design** (Vanta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **VP, Success & Services** (Vanta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. AI GTM Engineer** (Vanta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Account Executive, Growth - UK&I** (Vanta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Business Development Representative [German Fluency]** (Vanta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Account Executive, Early Stage - DACH** (Vanta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Sales Development Representative, Enterprise** (Vanta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Account Executive, Early Stage - UK&I** (Vanta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Account Executive, Early Stage - UK&I** (Vanta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Technical Support Engineer 2** (Twilio) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Technical Support Engineer 2** (Twilio) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Technical Support Engineer 2** (Twilio) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Technical Support Engineer 2** (Twilio) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Technical Support Engineer 2** (Twilio) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Technical Support Engineer** (Twilio) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Technical Support Engineer** (Twilio) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Staff Security Engineer, Threat Hunting** (Twilio) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Staff Enterprise Security Engineer, AI Security** (Twilio) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr Architect - Emerging Technologies** (Twilio) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr AI Architect - Conversational AI** (Twilio) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Solution Engineer** (Twilio) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Security Engineer, Incident Response** (Twilio) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Presales Engineer** (Twilio) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Presales Engineer** (Twilio) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Network Engineer** (Twilio) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior International Payroll Analyst** (Twilio) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Internal Auditor** (Twilio) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Internal Auditor** (Twilio) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Security Engineer, Incident Response** (Twilio) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Security Engineer, Incident Response** (Twilio) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Principal Presales Product Specialist** (Twilio) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Principal Presales Engineer, Product Specialist** (Twilio) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Principal Presales Engineer, ISV HLS** (Twilio) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Principal Presales Engineer - ISV** (Twilio) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Principal Presales Engineer** (Twilio) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Presales Engineer (German Speaking)** (Twilio) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Presales Engineer** (Twilio) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Presales Engineer** (Twilio) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Presales Engineer** (Twilio) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Presales Architect** (Twilio) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Global Security Operations Center Operator** (Twilio) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Applications Engineer 2** (Twilio) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Technical Program Manager II, Infrastructure (Capacity & Efficiency)** (Pinterest) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Staff Technical Program Manager, Security** (Pinterest) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Staff Product Manager, Content-to-Discovery Infrastructure** (Pinterest) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Staff Data Scientist, Trust and Safety** (Pinterest) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Staff Data Scientist, Notifications** (Pinterest) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Staff Data Scientist, Forecasting** (Pinterest) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Technical Program Manager, Ads Delivery Infrastructure** (Pinterest) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Systems Engineer, Sales & Marketing** (Pinterest) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Manager, Machine Learning Engineering-Applied Research** (Pinterest) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Manager, Machine Learning Engineering, Ads Measurement Products** (Pinterest) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Data Scientist, Monetization** (Pinterest) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Data Scientist, Core** (Pinterest) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Data Scientist** (Pinterest) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Solutions Engineer Intern 2027 (USA)** (Pinterest) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Staff Technical Program Manager, Search Signals** (Pinterest) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **PhD Machine Learning Internship 2027 (USA)** (Pinterest) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Master's University Grad Data Scientist (USA)** (Pinterest) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Master's Machine Learning Internship 2027 (USA)** (Pinterest) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Director, Machine Learning Engineering, Ads Quality** (Pinterest) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Director, Machine Learning Engineering, Ads Measurement** (Pinterest) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Staff PM, International Growth & Expansion** (Robinhood) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Staff Offensive Security Engineer** (Robinhood) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Staff Offensive Security Engineer** (Robinhood) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Staff Security Engineer, Security Operations** (Robinhood) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Staff Security Engineer, Security Engineering** (Robinhood) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Security Engineer, Detection & Response** (Robinhood) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior PM, International Trading** (Robinhood) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Physical Security Operations Manager** (Robinhood) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Offensive Security Engineer** (Robinhood) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Engineering Manager - Agent Experience** (Robinhood) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Data Science Manager, Algorithms** (Robinhood) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Product Designer, International** (Robinhood) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Investment Analyst MBA Intern, Robinhood Ventures (Summer 2027)** (Robinhood) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Internal Audit Senior Manager, Crypto** (Robinhood) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Internal Audit Senior Associate** (Robinhood) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Fraud Operations Intern (Summer 2027)** (Robinhood) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Engineering Manager, Data** (Robinhood) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Engineering Manager, AI Platform & Agentic Apps** (Robinhood) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Technical Program Manager - Infrastructure** (Figma) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Support Engineer, AI Infrastructure & Tooling** (Figma) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Security Scientist** (Figma) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Product Manager, Developer Platform** (Figma) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Product Design Intern (2027)** (Figma) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **PhD Intern, Data Science (2027)** (Figma) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **PhD Intern, AI Applied Scientist (2027)** (Figma) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Marketing Engineer** (Figma) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Manager, Security Operations** (Figma) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Manager, Design - Systems & Infrastructure** (Figma) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Director, People Partners - Product, Design & Engineering** (Figma) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Director, Data Science** (Figma) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Director, Business Systems** (Figma) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Data Scientist** (Figma) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Data Science Intern (2027)** (Figma) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Compliance Engineer** (Figma) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Business Systems Analyst** (Figma) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Staff Android Engineer, Brand Ad Formats** (Reddit) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Product Manager, Go-To-Market Systems** (Reddit) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Principal UX Engineer, Ads** (Reddit) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Machine Learning Manager, Feed Ecosystems** (Reddit) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **International Payroll Analyst** (Reddit) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **International Payroll Analyst** (Reddit) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Technical Support Engineer I - Mexico** (Samsara) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Staff Application Security Engineer** (Samsara) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Staff Application Security Engineer** (Samsara) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Staff Application Security Engineer** (Samsara) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Staff Application Security Engineer** (Samsara) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Staff Application Security Engineer** (Samsara) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Staff Application Security Engineer** (Samsara) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Recruiter, Sales Engineering (Contract)** (Samsara) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr Offensive AI Security Engineer II** (Samsara) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr Offensive AI Security Engineer II** (Samsara) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr Offensive AI Security Engineer II** (Samsara) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr Offensive AI Security Engineer II** (Samsara) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr Offensive AI Security Engineer II** (Samsara) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Content Developer** (Samsara) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Solutions Integration Engineer IV** (Samsara) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Solutions Integration Engineer III** (Samsara) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Solutions Integration Engineer II** (Samsara) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Software Engineering Internship - San Francisco** (Samsara) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Security Operations Engineer I** (Samsara) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Security Operations Engineer** (Samsara) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Security Operations Engineer** (Samsara) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Security Operations Engineer** (Samsara) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Security Operations Engineer** (Samsara) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Security Operations Engineer** (Samsara) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Security Operations Engineer** (Samsara) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Security Operations Engineer** (Samsara) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Security Engineer - Threat Detection** (Samsara) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Security Engineer - Threat Detection** (Samsara) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Security Engineer - Threat Detection** (Samsara) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Security Engineer - Enterprise Security** (Samsara) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Manager, AI Quality Engineering** (Samsara) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sales Engineer - Mid Market - West** (Samsara) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sales Engineer, Mid Market - TOLA** (Samsara) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sales Engineer - Mid Market - Southeast** (Samsara) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sales Engineer, Mid Market - Public Sector** (Samsara) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sales Engineer, Mid Market - Northeast** (Samsara) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sales Engineer, Mid Market - Midwest** (Samsara) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Manager, Operations Program Management** (Samsara) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Manager II, Software Engineering, Infrastructure** (Samsara) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Manager II, Software Engineering, Infrastructure** (Samsara) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Lead Design Engineer** (Samsara) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Lead Design Engineer** (Samsara) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Finance & Strategy AI Engineer** (Samsara) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Enterprise Sales Engineer - US Southeast** (Samsara) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Enterprise Sales Engineer - Public Sector - East** (Samsara) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Enterprise Core Sales Engineer - West** (Samsara) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Enterprise Core Sales Engineer - TOLA** (Samsara) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Enterprise Core Sales Engineer - Southeast** (Samsara) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Enterprise Core Sales Engineer - Northeast** (Samsara) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Enterprise Core Sales Engineer - Midwest** (Samsara) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Electrical Engineering Co-Op** (Samsara) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Director, Field Sales Engineering** (Samsara) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Associate Sales Engineer, SE Desk - TOLA** (Samsara) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Associate Sales Engineer, SE Desk - Southeast** (Samsara) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Associate Sales Engineer, SE Desk - Northeast** (Samsara) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Associate Sales Engineer, SE Desk - Mid West** (Samsara) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Associate Sales Engineer, SE Desk (French Bilingual)** (Samsara) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **AI Engineering Manager** (Samsara) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **AI Engineer, Customer Success** (Samsara) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **AI Architect - GTM Systems** (Samsara) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **AI Architect - GTM Systems** (Samsara) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Account Development Representative Intern - Phoenix** (Samsara) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Account Development Representative Intern - Atlanta** (Samsara) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Strategic Finance & Analytics Intern (MBA)** (Airbnb) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Staff Technical Program Manager, Infrastructure Security** (Airbnb) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Staff Experience Designer, International** (Airbnb) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Staff Software Engineer, Marketing Technology** (Airbnb) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Manager, Technical Program Management (Data, Reliability & Developer Experience)** (Airbnb) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Engineering Manager, Tech Foundations** (Airbnb) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Developer Support Specialist** (Brex) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Data Scientist II, Applied ML** (Brex) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Data Scientist II, Applied ML** (Brex) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Data Engineer** (Brex) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Data Engineer** (Brex) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **User Research Intern** (Coinbase) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Technical Program Manager, Knowledge Systems** (Coinbase) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Tax Operations Intern** (Coinbase) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Tax Information Reporting Intern** (Coinbase) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Strategic Finance Intern** (Coinbase) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Systems Analyst, Finance, Enterprise Apps** (Coinbase) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Staff Technical Risk Architect, Unified Trading** (Coinbase) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Staff Technical Architect, Unified Trading** (Coinbase) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Threat Intelligence Engineer** (Coinbase) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Internal Communications Manager, People** (Coinbase) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Enterprise Engineer - Salesforce Platform (EAA - STP)** (Coinbase) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Analyst, Compliance Technology** (Coinbase) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sales Intern** (Coinbase) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Real Estate & Builds Intern** (Coinbase) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Product Security Engineer** (Coinbase) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Product Design Intern** (Coinbase) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Policy Intern** (Coinbase) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **People Analytics Intern** (Coinbase) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Payment Risk Intern** (Coinbase) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Learning & Development Intern** (Coinbase) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **IT Support Engineer** (Coinbase) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Internal Communications Manager** (Coinbase) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Internal Audit Senior Associate, Operations & Compliance** (Coinbase) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Internal Audit Manager** (Coinbase) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Internal Audit Intern** (Coinbase) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Internal Audit Analytics Intern** (Coinbase) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Institutional Operations Intern** (Coinbase) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Group Product Manager, Developer Infrastructure** (Coinbase) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Forward Deployed Engineer, Legal [Office of the CTO]** (Coinbase) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Forward Deployed Engineer Intern (HR Technology)** (Coinbase) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Forward Deployed Engineer, Finance [Office of the CTO]** (Coinbase) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Enterprise Engineer** (Coinbase) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Employee and Workplace Experience Intern** (Coinbase) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Data Science Intern** (Coinbase) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Crypto Inventory Operations Intern** (Coinbase) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Credit Risk Intern** (Coinbase) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Compliance, International Investigations Associate** (Coinbase) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Business Controller Intern** (Coinbase) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Associate Product Manager Intern** (Coinbase) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Associate Manager, Internal Audit** (Coinbase) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Accounting Intern** (Coinbase) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Accelerations Programs Intern** (Coinbase) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Account Executive | SLED** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Brand Partnerships Manager** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Analyst, Deal Operations** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Physical Security Lead** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **People Programs Lead** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Manager, Account Manager | Growth** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Manager, Account Executive | Enterprise** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
@@ -2069,44 +2063,61 @@
 - **Senior Manager, Account Manager, Enterprise** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Analyst, Global Mobility & Immigration** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Manager, Enterprise Solutions Consulting** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Design Systems Lead** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Corporate Paralegal** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Growth Creative Designer, International** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Paid Social Manager** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Principal Brand Designer** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Product Operations Specialist | Procurement** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Technical Program Manager** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Compliance Innovation Senior Strategist** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Lead, Employment Counsel** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Chief Compliance Officer, Ramp Advisory LLC** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Tech Lead, Ramp Travel** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Sales Development Representative, Strategic Accounts** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Associate GTM Recruiter** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Enterprise Manager, Sales Development** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Applied Scientist Intern** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **GTM Senior Business Systems Analyst, Pre-Sales** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Channel Partner Manager, Flex** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Manager, Sales Development | SMB** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Social Media Lead** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Channel Partner Manager, Canada** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **GTM Business Systems Engineer, Post Sales** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Channel Partner Manager, Accounting** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **AI Solutions Strategist** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Product Operations Specialist | Juno** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Sales Development Representative, SMB** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Sales Development Representative, Mid-Market** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Executive Assistant | Multiple Openings** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Customer Experience Associate** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Director, Partnerships** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Analyst, Economic Research and Special Projects** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Recruiter | GTM Expansion** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Performance Marketing Manager** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Recruiter, Emerging Talent** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Manager, Strategic Technical Consulting** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Channel Partner Manager, Canada** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Product Manager | International** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Technical Consultant, Enterprise, Microsoft Dynamics F&O** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **IT Site Specialist** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Data Scientist, Finance** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Director, Customer Experience** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **BDR, Manager** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Technical Consultant, Enterprise, Oracle Cloud** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Program Lead, Global Mobility & Immigration** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Account Executive | Enterprise** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Commercial Account Manager, Canada** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Partner Consultant, Systems Integrators** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Scaled Customer Activation Manager | Canada** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Manager, Account Executive | Commercial** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Technical Consultant, Workday Financials** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Technical Consultant, Strategic, Oracle Cloud** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Analyst, Employee Lifecycle Data (Workday)** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Technical Consultant, S/4HANA** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Credit Underwriter | UK** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Manager, Channel Partnerships | Private Equity** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Product Manager | Vendor Intelligence & Marketplace** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Director, Brand Operations** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Engagement Manager** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Business Development** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
@@ -2122,20 +2133,25 @@
 - **Account Manager | Enterprise** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Customer Experience Associate - London** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Product Partnerships Manager** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **AI Solutions Engineer** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Account Executive | Mid-Market** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Partner Development Representative | Reseller** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Solutions Consultant, Public Sector** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Manager, Account Manager | Mid-Market** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Design Engineer** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Head of Brand** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Director, Strategic Finance** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Manager, Head of Talent Operations** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Customer Activation Manager | Commercial** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Customer Activation Manager | Partnerships** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Enterprise Customer Activation Manager | Bill Pay & Procurement** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Data Scientist** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Business Development Representative | Ontario, Canada** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Financial Crimes Compliance Strategist** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Customer Activation Manager | Scaled** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Technical Recruiter | Engineering** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Technical Consultant, Mid-Market** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Procurement Solutions Architect** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Solutions Consultant, Mid-Market** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Partner Consultant, Accounting** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Lead Recruiter | Design** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
@@ -2146,6 +2162,8 @@
 - **Customer Experience Associate (Evening Shift)** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Solutions Consultant, Enterprise** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Commercial Account Executive, Canada** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Product Manager | Growth** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Product Manager | Procurement** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Brand Designer, Growth** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Technical Consultant, Enterprise** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Customer Activation Manager | Scaled** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
@@ -2162,23 +2180,924 @@
 - **Account Manager | Commercial** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Manager, Account Executive | Mid-Market** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Partner Development Representative | Accounting** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Product Operations Specialist | Generalist** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Account Executive | Strategic** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Credit Risk Associate** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Staff Product Manager - Internal AI** (MongoDB) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Staff Engineer, Search Systems** (MongoDB) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Staff Engineer, Atlas Agent Engine** (MongoDB) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Staff Engineer, Atlas Agent Engine** (MongoDB) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Staff Engineer** (MongoDB) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Staff Engineer** (MongoDB) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Staff Engineer** (MongoDB) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Solutions Architect / Sr. Solutions Architect (Pre-Sales)** (MongoDB) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Solutions Architect, German speaker** (MongoDB) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Solutions Architect - French or Spanish Speaking** (MongoDB) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Solutions Architect** (MongoDB) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Solutions Architect** (MongoDB) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Solutions Architect** (MongoDB) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Solutions Architect** (MongoDB) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Solutions Architect** (MongoDB) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Solutions Architect** (MongoDB) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Solutions Architect** (MongoDB) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Solutions Architect** (MongoDB) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Staff Engineer, Atlas Agent Engine** (MongoDB) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Specialist 2, Internal Audit** (MongoDB) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Solutions Architect (Search Specialist)** (MongoDB) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Solutions Architect (Pre-Sales)** (MongoDB) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Solutions Architect (Pre-Sales)** (MongoDB) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Solutions Architect (Pre-Sales)** (MongoDB) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Solutions Architect (Pre-Sales)** (MongoDB) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Solutions Architect (Pre-Sales)** (MongoDB) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Solutions Architect** (MongoDB) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Solutions Architect** (MongoDB) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Solutions Architect** (MongoDB) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Solutions Architect** (MongoDB) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Solutions Architect** (MongoDB) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Solutions Architect** (MongoDB) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Solutions Architect** (MongoDB) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Solutions Architect** (MongoDB) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Solutions Architect** (MongoDB) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Solutions Architect** (MongoDB) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Sales Compensation Engineer** (MongoDB) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Product Security Engineer, Assessments** (MongoDB) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Pre-Sales Solutions Architect** (MongoDB) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Pre-Sales Solutions Architect** (MongoDB) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Partner Solutions Architect (SI Partnerships)** (MongoDB) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Partner Solutions Architect (SI Partnerships)** (MongoDB) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Partner Solutions Architect** (MongoDB) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Engineering Manager, Storage Execution** (MongoDB) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Engineering Manager, Storage Execution** (MongoDB) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Engineering Manager, Atlas Agent Engine** (MongoDB) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Engineer - Enterprise Architecture** (MongoDB) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Consulting Engineer** (MongoDB) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Consulting Engineer** (MongoDB) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Consulting Engineer** (MongoDB) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Consulting Engineer** (MongoDB) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Administrator - Business Systems** (MongoDB) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Administrator - Business Systems** (MongoDB) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Product Manager, Internal Financial Data** (MongoDB) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Principal Security Engineer** (MongoDB) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Principal Application Engineer** (MongoDB) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Manager, Solutions Architecture (Pre-Sales)** (MongoDB) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Manager, Solutions Architecture** (MongoDB) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Manager / Senior Manager, Solution Architecture** (MongoDB) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Lead, Platform Engineering** (MongoDB) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Forward Deployed Engineer, Industry Solutions** (MongoDB) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Forward Deployed Engineer, Industry Solutions** (MongoDB) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Forward Deployed Architect, Industry Solutions** (MongoDB) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Engineering Manager, AI Builder Experience** (MongoDB) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Director of Global Security Operations** (MongoDB) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Consulting Engineer** (MongoDB) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Cloud Operations Engineer** (MongoDB) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Cloud Operations Engineer** (MongoDB) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Application Engineer** (MongoDB) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Advisory Solutions Architect** (MongoDB) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Advisory Solutions Architect** (MongoDB) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Advisory Solutions Architect** (MongoDB) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **UX Engineer** (Elastic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Solutions Architect - Strategic East (Presales)** (Elastic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Solutions Architect, Enterprise East (Presales)** (Elastic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Customer Architect** (Elastic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Business Systems Analyst** (Elastic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Application Engineer - Xactly** (Elastic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Solutions Architect - Search Specialist** (Elastic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Snr Solutions Architect** (Elastic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Value Engineer** (Elastic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Support Engineer - 3rd Shift** (Elastic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Solutions Architect - SIEM** (Elastic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Solutions Architect - Security Specialist** (Elastic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Solutions Architect( Security)- Mumbai, India** (Elastic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Solutions Architect - Public Sector - (Canberra)** (Elastic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Solutions Architect (NATO)** (Elastic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Solutions Architect, Mid-Market East (Presales)** (Elastic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Solutions Architect** (Elastic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Solutions Architect** (Elastic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Solution Architect - Public Sector** (Elastic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Solution Architect (pre-sales)** (Elastic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Solution Architect, Mumbai** (Elastic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Solution Architect - Enterprise** (Elastic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Solution Architect** (Elastic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Salesforce Engineer** (Elastic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Product Manager - Self service cloud** (Elastic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Product Manager - Self service cloud** (Elastic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Product Manager - Self service cloud** (Elastic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Product Manager - Self service cloud** (Elastic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Product Manager - Self service cloud** (Elastic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Product Manager - Self service cloud** (Elastic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Partner Solutions Architect - ASEAN** (Elastic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Partner Solutions Architect** (Elastic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Network Security Engineer | Zero Trust Architecture** (Elastic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Field Engineering Manager - Japan** (Elastic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Developer Advocate** (Elastic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Developer Advocate** (Elastic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Developer Advocate** (Elastic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Developer Advocate** (Elastic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Developer Advocate** (Elastic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Developer Advocate** (Elastic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Developer Advocate** (Elastic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Developer Advocate** (Elastic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Developer Advocate** (Elastic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Customer Architect** (Elastic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Customer Architect** (Elastic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Security Sales Executive** (Elastic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Principal Solutions Architect, Security Specialist** (Elastic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Principal Solutions Architect, Security Specialist** (Elastic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Principal Security Compliance Analyst - Public Sector - InfoSec** (Elastic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Principal Consulting Architect - Observability/Security - ANZ** (Elastic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Principal AI Ecosystem Architect - OpenAI/Anthropic** (Elastic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Principal AI Ecosystem Architect - OpenAI/Anthropic** (Elastic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Principal, Agentic Engineering Platform** (Elastic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Partner Solutions Architect - Public Sector** (Elastic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Partner Solutions Architect - Public Sector** (Elastic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Partner Solutions Architect** (Elastic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Partner Solutions Architect** (Elastic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Partner Solution Architect - LATAM (Portuguese/Spanish/English-speaking)** (Elastic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Okta Identity Engineer** (Elastic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Marketing AI Engineer** (Elastic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Manager, Salesforce Revenue Cloud** (Elastic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Elastic Consulting Architect - Public Sector** (Elastic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Customer Architect** (Elastic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Consulting Architect - Security/SIEM (Canberra)** (Elastic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Consulting Architect - Security (EMEA / Public Sector eligible )** (Elastic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Consulting Architect - Search** (Elastic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Consulting Architect - Platform** (Elastic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Consulting Architect - Observability** (Elastic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Analytics Engineer, HR Analytics** (Elastic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Workday Extend Developer** (Okta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Technical Support Engineer** (Okta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Technical Architect, Auth0** (Okta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Technical Architect** (Okta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Staff Product Security Engineer, Reviews** (Okta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Staff Product Security Engineer, PSIRT** (Okta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Staff Product Marketing Manager, Security** (Okta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Staff Product Manager - Developer Productivity** (Okta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Staff Identity Governance and Access Engineer** (Okta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Staff Identity Engineer** (Okta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Staff DevSecOps Engineer (TS/SCI)** (Okta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Product Manager - Agentic Security** (Okta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Product Manager - Agentic Security** (Okta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Solutions Engineer, Okta (Enterprise)** (Okta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Solutions Engineer, Okta** (Okta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Solutions Engineer, Auth0 (Central - Enterprise Accounts)** (Okta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Solution Engineer** (Okta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Software Engineering Manager - Core & Resilience Engineering** (Okta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Software Architect, Lifecycle Management** (Okta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **ServiceNow Developer SAM** (Okta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Solutions Engineer, UK&I** (Okta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Solutions Engineer, Okta (Strategic Accounts - Minnesota)** (Okta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Solutions Engineer, Okta** (Okta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Solutions Engineer, Okta** (Okta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Software Reliability Engineer - Data Platform** (Okta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Software Engineer in Test** (Okta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Product Manager - Cloud Infrastructure** (Okta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Manager, Technical Architecture** (Okta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Manager, Solutions Engineering, SLED** (Okta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Manager, Solutions Engineering, Okta** (Okta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Manager, Solutions Engineering, Auth0** (Okta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Manager, Engineering - Lifecycle Management** (Okta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Engineering Technical Program Manager - Jira Administration** (Okta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Director, R&D Planning & Operations** (Okta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Director, R&D Planning & Operations** (Okta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Director, Quality Engineering – Performance, Scalability & Reliability** (Okta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Developer Support Engineer - Builder Experience (BX)** (Okta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Developer Advocate (Auth0)** (Okta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Product Architect, AI (Auth0)** (Okta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Product Architect, AI (Auth0)** (Okta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Principal, Global Security Operations Center** (Okta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Principal Developer Support Engineer - Builder Experience (BX)** (Okta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Principal Classified Systems Architect, Okta Federal** (Okta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Manager, Engineering, SecureAI** (Okta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Manager, Engineering - Identity Threat Protection** (Okta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Manager, Engineering** (Okta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Engineering Manager, Okta Identity Governance** (Okta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Engineering Manager, Okta Access Gateway** (Okta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Engineering Manager, Governance Intelligence** (Okta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Engineering Manager - Access Essentials - Core Product** (Okta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Director, Engineering - Okta Integration Network** (Okta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Developer Support Engineer** (Okta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Corporate Counsel, U.S. Federal,  Defense and National Security Compliance** (Okta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Associate Solutions Engineer, Auth0** (Okta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Technical Program Manager, Forward Deployed Engineering** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Tech Lead Manager - Lakebase** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Staff Unified Communications Engineer** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Staff Technical Solutions Engineer (Platform)** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Staff Technical Program Manager- Security** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Staff Technical Program Manager- Security** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Staff Technical Program Manager- Platform Features** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Staff Technical Program Manager - Cleared/Security** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Staff Software Engineer, Sales Data & Agents** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Staff Security Engineer, Incident Response** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Staff Security Engineer, Incident Response** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Staff Security Assurance Engineer** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Staff Product Operations Lead, Marketplace Operations** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Staff Product Manager, Security** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Staff Product Manager, Security** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Staff Product Manager, SAP** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Staff Product Manager, Agentic AI Applications** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Staff Partner Engineer, Azure** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Staff Partner Engineer, AI Partnerships** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Staff Forward Deployed Engineer** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Staff Forward Deployed Engineer** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Staff Enterprise Security Engineer** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Staff Data Scientist - Trust and Safety** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Staff Data Scientist - Infrastructure** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Staff Data Scientist** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Staff Backline Engineer – ML/AI** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Technical Solutions Engineer - Platform (Support)** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr Staff Technical Program Manager- Security** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr Staff Technical Program Manager- Security** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Staff Technical Program Manager - Reliability** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Staff Technical Program Manager - Reliability** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr Staff Product Operations Manager** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr Staff Product Operations Manager** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Staff Forward Deployed Engineer** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Specialist Solutions Architect** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Specialist Solutions Architect** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Solutions Architect - Travel and Hospitality** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Solutions Architect - Teleco** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Solutions Architect - Retail, Travel & Hospitality** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Solutions Architect - Public Sector (SLED)** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Solutions Architect - Public Sector (Defense Industrial Base)** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Solutions Architect (Pre-sales) – Public Sector** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Solutions Architect (Lakebase)** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Solutions Architect - Lakebase** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Solutions Architect (Greater China)** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Solutions Architect - FSI** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Solutions Architect France** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Solutions Architect - Financial Services (Hunter)** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Solutions Architect - Financial Services (Banking and Payments)** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Solutions Architect - Digital Native Business, Strategics** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Solutions Architect - Digital Native Business (Strategic Accounts)** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Solutions Architect, Customer Lake** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Solutions Architect (CustomerLake)** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Solutions Architect - Automotive** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Solutions Architect - Agencies** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Solutions Architect** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Solutions Architect** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Solutions Architect** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Solutions Architect** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Solutions Architect** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Solutions Architect** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Solutions Architect** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Solutions Architect** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Solutions Architect** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Solutions Architect** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Solutions Architect** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Solutions Architect** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Solutions Architect** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Solutions Architect** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Security Engineer, Enterprise Security** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Recruiter, GTM – Field Engineering (Contract)** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Recruiter, Field Engineering & FDE** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr Product Manager, Employee Experience** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Product Manager, Data Engineering** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr Platform Monitoring Engineer** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Manager, Security — Continuous Monitoring v 2.0** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Manager, Partner Solutions Architect** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Manager – Data & AI Support Engineering** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Manager, AI Forward Deployed Engineering** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Manager, AI Forward Deployed Engineering** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Manager, AI Forward Deployed Engineering** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Legal Counsel, International Public Sector Compliance** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Forward Deployed Engineer - Public Sector** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Forward Deployed Engineer - National Security** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Forward Deployed Engineer - National Security** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Forward Deployed Engineer (FDE) - Retail** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Forward Deployed Engineer (FDE) - Retail** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Forward Deployed Engineer (FDE) - Retail** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Forward Deployed Engineer (FDE) - Retail** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Forward Deployed Engineer (FDE) - Retail** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Forward Deployed Engineer (FDE) - Retail** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Forward Deployed Engineer (FDE) - Retail** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Forward Deployed Engineer (FDE) - Public Sector/National Security** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Forward Deployed Engineer (FDE) - Public Sector** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Forward Deployed Engineer (FDE) - Manufacturing** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Forward Deployed Engineer (FDE) - Manufacturing** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Forward Deployed Engineer (FDE) - Manufacturing** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Forward Deployed Engineer (FDE) - Manufacturing** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Forward Deployed Engineer (FDE) - Healthcare & Life Sciences** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Forward Deployed Engineer (FDE) - Healthcare & Life Sciences** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Forward Deployed Engineer (FDE) - Healthcare & Life Sciences** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Forward Deployed Engineer (FDE) - Healthcare & Life Sciences** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Forward Deployed Engineer (FDE) - Healthcare & Life Sciences** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Forward Deployed Engineer (FDE) - Healthcare & Life Sciences** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Forward Deployed Engineer (FDE) - Healthcare & Life Sciences** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Forward Deployed Engineer (FDE) - Financial Services** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Forward Deployed Engineer (FDE) - Financial Services** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Forward Deployed Engineer (FDE) - Financial Services** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Forward Deployed Engineer (FDE) - Financial Services** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Forward Deployed Engineer (FDE) - Financial Services** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Forward Deployed Engineer (FDE) - Financial Services** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Forward Deployed Engineer (FDE) - Financial Services** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Forward Deployed Engineer (FDE) - Financial Services** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Forward Deployed Engineer (FDE) - Financial Services** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Forward Deployed Engineer (FDE) - Digital Native Business** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Forward Deployed Engineer (FDE) - Digital Native Business** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Forward Deployed Engineer (FDE) - Digital Native Business** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Forward Deployed Engineer (FDE) - Digital Native Business** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Forward Deployed Engineer (FDE) - Digital Native Business** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Forward Deployed Engineer (FDE) - Digital Native Business** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Forward Deployed Engineer (FDE) - Communications, Media, Entertainment & Games** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Forward Deployed Engineer (FDE) - Communications, Media, Entertainment & Games** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Forward Deployed Engineer (FDE) - Communications, Media, Entertainment & Games** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Forward Deployed Engineer (FDE) - Communications, Media, Entertainment & Games** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Forward Deployed Engineer (FDE) - Communications, Media, Entertainment & Games** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Forward Deployed Engineer (FDE) - Communications, Media, Entertainment & Games** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Forward Deployed Engineer (FDE) - Communications, Media, Entertainment & Games** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Forward Deployed Engineer (FDE) - Communications, Media, Entertainment & Games** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Forward Deployed Engineer (FDE) - Communications, Media, Entertainment & Games** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Forward Deployed Engineer (FDE) - Communications, Media, Entertainment & Games** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Forward Deployed Engineer (FDE) - Communications, Media, Entertainment & Games** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Forward Deployed Engineer (FDE) - Communications, Media, Entertainment & Games** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Forward Deployed Engineer (FDE) - Communications, Media, Entertainment & Games** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Forward Deployed Engineer (FDE) - Communications, Media, Entertainment & Games** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Forward Deployed Engineer** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Forward Deployed Engineer** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Forward Deployed Engineer** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Forward Deployed Engineer** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Forward Deployed Engineer** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Forward Deployed Engineer** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Forward Deployed Engineer** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Forward Deployed Engineer** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Forward Deployed Engineer** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Forward Deployed Engineer** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Forward Deployed Engineer** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Executive Assistant** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Engagement Manager, Forward Deployed Engineering - Public Sector** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Developer Advocate, Open Source — Omnigent** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Developer Advocate, Open Source — Omnigent** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Developer Advocate - Neon** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Developer Advocate, AI and Machine Learning** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Developer Advocate, AI and Machine Learning** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Designated Support Engineer, Apache Spark™** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Designated Support Engineer, Apache Spark™** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Delivery Solutions Architect (Greater China Region)** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Delivery Solutions Architect** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Delivery Solutions Architect** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Delivery Solutions Architect** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Specialist Solutions Architect (Security)** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Specialist Solutions Architect - Security** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Specialist Solutions Architect (Data Warehousing)** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Specialist Solutions Architect - Data Warehousing** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Specialist Solutions Architect - Azure Infrastructure & AI Platform** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Specialist Solutions Architect - AWS Infrastructure & AI Platform** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Specialist Solutions Architect - AI/ML** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Specialist Solutions Architect - AI/ML** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Specialist Solutions Architect - AI/ML** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Solutions Architect - Strategic High Tech** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Solutions Architect - Retail, Travel & Hospitality** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Solutions Architect - Retail, Consumer Goods, Travel & Hospitality** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Solutions Architect - Public Sector (SLED)** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Solutions Architect - Public Sector** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Solutions Architect - Public Sector** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Solutions Architect (Pre-sales) - Utilities/Energy** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Solutions Architect (Pre-sales) – Manufacturing & Automotive** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Solutions Architect (Pre-sales) - Benelux Strategic Accounts** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Solutions Architect (Portuguese Speaking) Madrid Spain** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Solutions Architect - Nordics Fungible** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Solutions Architect - MFG - West** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Solutions Architect (Media, Entertainment and Agencies)** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Solutions Architect - Manufacturing** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Solutions Architect - Manufacturing** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Solutions Architect (Lakebase)** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Solutions Architect - Lakebase** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Solutions Architect - Lakebase** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Solutions Architect - Healthcare/Life Sciences Team (HLS)** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Solutions Architect - Healthcare/Life Sciences Team (HLS)** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Solutions Architect Greenfield Enterprise France** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Solutions Architect (Genie)** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Solutions Architect - FSI** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Solutions Architect - Financial Services (Professional Services)** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Solutions Architect - Financial Services & Insurance** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Solutions Architect - Financial Services (Banking and Payments)** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Solutions Architect - Emerging Enterprise (Startups)** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Solutions Architect - Emerging Enterprise** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Solutions Architect, EMEA Startups — France** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Solutions Architect - Digital Native Business, Named Accounts** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Solutions Architect - Digital Native Business, Named Accounts** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Solutions Architect - Digital Native Business (Healthtech)** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Solutions Architect - Digital Native Business (Fintech)** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Solutions Architect (Digital Native Business)** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Solutions Architect - Digital Native Business** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Solutions Architect - CPG and Manufacturing** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Solutions Architect - Core FSI** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Solutions Architect - Communications, Media, Entertainment & Gaming** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Solutions Architect - Communications, Media, Entertainment and Games** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Solutions Architect - Communications, Media, Entertainment and Games** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Solutions Architect - Communications, Media, Entertainment and Games** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Solutions Architect - Communications, Media, Entertainment and Games** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Solutions Architect - Communications, Media, Entertainment and Games** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Solutions Architect - Communications, Media, Entertainment and Games** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Solutions Architect - Benelux Fungible** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Solutions Architect** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Solutions Architect** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Solutions Architect** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Solutions Architect** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Solutions Architect** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Solutions Architect** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Solutions Architect** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Solutions Architect** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Solutions Architect** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Solutions Architect** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Solutions Architect** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Solutions Architect** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Solutions Architect** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Solutions Architect** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Solutions Architect** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Solutions Architect** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Skills Systems Architect** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Technical Solutions Engineer (Platform)** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Specialist Solutions Architect (SSA - Cloud Infrastructure)** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Specialist Solutions Architect (AI/ML)** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Solutions Architect (Transport)** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Solutions Architect - Retail, Consumer Goods, Travel & Hospitality** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Solutions Architect (Pre-sales) - Life Sciences** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Solutions Architect (Lakebase)** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Solutions Architect - Lakebase** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Solutions Architect (EDW Enterprise Data Warehouse Migrations)** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Solutions Architect (EDW Enterprise Data Warehouse Migrations)** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Solutions Architect (EDW Enterprise Data Warehouse Migrations)** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Solutions Architect (EDW Enterprise Data Warehouse Migrations)** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Solutions Architect (EDW Enterprise Data Warehouse Migrations)** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Solutions Architect (Data & AI) - Leeds based** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Solutions Architect (Banking, Financial Services)** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Solutions Architect** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Solutions Architect** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Solutions Architect** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Solutions Architect** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Solutions Architect** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Software Engineer - Search** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Software Engineer - Observability** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Software Engineer - Data Platform** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Scale Solution Engineer (Korean-speaking; English required)** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Scale Solution Engineer** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior SAP Developer** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Production Engineer - Realtime Products** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior ML & AI Technical Solutions Engineer** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Manager, Infrastructure Data Science** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Manager, Infrastructure Data Science** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Manager, Identity & Access Management (IAM)** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Manager, Global Premier Support** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Manager, Forward Deployed Engineering (UAE)** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Manager, AI Forward Deployed Engineering - London** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Forward Deployed Engineer (Technical Data Architect)** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Forward Deployed Engineer** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Engagement Manager, Forward Deployed Engineering** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Data Scientist** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Scale Solution Engineer (Japanese-speaking; English required)** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Scale Solution Engineer** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **SAP Technical Lead** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **SAP Functional SME** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **SAP Functional SME** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Recruiter, Field Engineering & FDE** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Product Management Intern (Summer 2027)** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Product Management Intern (2027) - Berlin** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Product Management Intern (2027) - Belgrade** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Product Management Intern (2027) - Amsterdam** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Product Finance Senior Manager, Cloud Platform Costs & Operations** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Product Finance Director, R&D Capital Allocation & Engineering Operations** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Product Design Intern (2027 Start)** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Principal Security Field Engineer** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Principal Research Scientist – Scaling** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Principal AI Research Scientist, Research Director - AI Scaling** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Pre-sales Engineering Manager (Retail & CPG)** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Partner Solutions Architect** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Partner Engineer: Partner Intelligence, AI & Apps** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Partner Enablement Operations Manager** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Manager, Forward Deployed Engineering - CMEG** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Manager, Forward Deployed Engineering** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Manager, Forward Deployed Engineering** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Manager, Forward Deployed Engineering** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Manager, Forward Deployed Engineering** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Manager, Field Engineering (Pre-Sales) – Benelux Named Accounts** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Manager, Developer Relations - Open Source** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Manager, Developer Relations - Open Source** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Manager, Delivery Solutions Architects - Toronto, ON** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Manager, Delivery Solutions Architects - Healthcare & Life Sciences (HLS)** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Manager, Delivery Solutions Architects - Financial Services** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Manager, Delivery Solutions Architects** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Manager, Delivery Solutions Architects** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Lead Technical Enablement Specialist, Field Capability & Readiness** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Lead Solutions Architect - Generative AI (EMEA Emerging DNB)** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Lead Solutions Architect - Generative AI (EMEA Emerging DNB)** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Lead Solutions Architect - Generative AI (EMEA Emerging DNB)** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Lead Solutions Architect - Generative AI (EMEA Emerging DNB)** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Lead Solutions Architect - Generative AI (EMEA Emerging DNB)** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Lead Solutions Architect** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **International Accounts Payable Manager** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Head of Corporate Engineering** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **GTM Product Enablement Lead** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **GTM Motions & Skills Enablement Lead** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Forward Deployed Engineering - Senior Architect** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Forward Deployed Engineering - Architect** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Forward Deployed Engineer (FDE) - Public Sector** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Forward Deployed Engineer - Emerging Enterprise & DNB** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Forward Deployed Engineer** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Forward Deployed Engineer** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Forward Deployed Engineer** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Forward Deployed Engineer** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Forward Deployed Engineer** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Forward Deployed Engineer** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Field CTO - America Industries** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Executive Assistant, R&D** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Executive Assistant** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Evergreen - FDE Brazil** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Director, International Communications** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Director, Global Delivery Excellence** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Director, Delivery Solutions Architects - Public Sector** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Deputy Facility Security Officer** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Delivery Solutions Architect - Startups & Emerging Enterprise** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Delivery Solutions Architect - Public Sector (SLED)** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Delivery Solutions Architect - Public Sector (Federal)** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Delivery Solutions Architect - Public Sector (DOW, DHS, Intelligence Community)** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Delivery Solutions Architect - Public Sector (DOJ)** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Delivery Solutions Architect - Public Sector (Defense Industrial Base)** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Delivery Solutions Architect - Public Sector** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Delivery Solutions Architect - Oil & Gas** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Delivery Solutions Architect - High-Tech & Manufacturing** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Delivery Solutions Architect - Healthcare & Life Sciences** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Delivery Solutions Architect - Financial Services** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Delivery Solutions Architect - Digital Native Business** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Delivery Solutions Architect - Digital Native Business** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Delivery Solutions Architect - Digital Native Business** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Delivery Solutions Architect - Communications, Media, Entertainment & Games** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Delivery Solutions Architect** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Delivery Solutions Architect** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Delivery Solutions Architect** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Delivery Solutions Architect** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Delivery Solutions Architect** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Delivery Solutions Architect** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Delivery Solutions Architect** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Delivery Solutions Architect** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Delivery Solutions Architect** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Customer Enablement Architect (Capability Engineering & AI Adoption)** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Customer Enablement Architect** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **AI Forward Deployed Engineer - Sweden** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **AI Forward Deployed Engineer - Netherlands** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **AI Forward Deployed Engineer - London** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Vulnerability Management Engineer** (Cloudflare) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Vice President, Cloudflare One GTM** (Cloudflare) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Territory Account Executive, Qatar** (Cloudflare) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Technical Support Engineer, Zero Trust** (Cloudflare) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Technical Support Engineer - Developer Platform** (Cloudflare) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Technical Support Engineer, Application Security** (Cloudflare) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Systems Engineering, Metrics and Alerting** (Cloudflare) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Supply Chain Program Manager - Rack Integration** (Cloudflare) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Solutions Architect, AI/Cloudflare Developer Platform** (Cloudflare) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Threat Intelligence Engineer** (Cloudflare) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Technical Program Manager** (Cloudflare) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Specialist Solutions Engineer, Cloudflare One** (Cloudflare) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Solutions Engineer, Cloudflare One (SASE/SSE)** (Cloudflare) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Solutions Architect, Cloudflare Developer Platform** (Cloudflare) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Solutions Architect, APJC (Developer Platform) - India Market** (Cloudflare) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Professional Services Engineer** (Cloudflare) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Product Security Engineer** (Cloudflare) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Product Manager, Email Security** (Cloudflare) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Product Manager, Cloudflare Workers** (Cloudflare) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Practice Leader, Developer Platform for Professional Services, APAC** (Cloudflare) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Network Hardware Engineer** (Cloudflare) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Manager, Solutions Architecture, AI & Developer Platform** (Cloudflare) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Manager, Forward Deployed Engineering** (Cloudflare) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Forward Deployed Engineer** (Cloudflare) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Forward Deployed Engineer** (Cloudflare) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Forward Deployed Engineer** (Cloudflare) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Forward Deployed Engineer** (Cloudflare) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Forward Deployed Engineer** (Cloudflare) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Enterprise Systems Developer - Procurement Systems** (Cloudflare) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Engineering Manager — Network Connectivity** (Cloudflare) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Engineering Manager - Cloudforce One** (Cloudflare) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Customer Engineer (Pre-sales), East China** (Cloudflare) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Customer Engineer, Hong Kong (Pre-sales)** (Cloudflare) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Cloudflare One GTM Specialist** (Cloudflare) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Certificate Authority Architect** (Cloudflare) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Security Engineer (IAM)** (Cloudflare) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Security Engineer, Applied Research & Labs** (Cloudflare) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Response Engineer - Cloudflare Managed Defense Center (CMDC)** (Cloudflare) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Product Security Engineer** (Cloudflare) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Principal Solutions Architect - SAARC** (Cloudflare) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Principal Solutions Architect, Public Sector Federal** (Cloudflare) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Principal Solutions Architect, APJC (Developer Platform) - Mandarin Speaking** (Cloudflare) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Principal Presales Customer Engineer (based in Canberra)** (Cloudflare) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Principal Engineer - GTM Data Platform** (Cloudflare) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Principal Data Scientist, Detection** (Cloudflare) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Presales Customer Engineer** (Cloudflare) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Partner Solutions Architect- Service Providers  Location New York/ New Jersey, Dallas, Denver or Seattle.** (Cloudflare) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Partner Engineer, Spain** (Cloudflare) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Network Security Engineer** (Cloudflare) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Network Deployment Engineer - APJC** (Cloudflare) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Network Deployment Engineer** (Cloudflare) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Manager, Presales Customer Engineering** (Cloudflare) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Manager, Data Center Rack Integration** (Cloudflare) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Logistics Operations Specialist** (Cloudflare) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Infrastructure Network & Supply Engineer - FTC (6 months)** (Cloudflare) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Infrastructure Network & Supply Engineer** (Cloudflare) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **IAM Security Engineer** (Cloudflare) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **GRC Engineer** (Cloudflare) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Forward Deployed Engineer, Professional Services (Application Security)** (Cloudflare) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Forward Deployed Engineer, Professional Services** (Cloudflare) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Forward Deployed Engineer, Professional Services** (Cloudflare) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Forward Deployed Engineer, Professional Services** (Cloudflare) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Forward Deployed Engineer (FDE)** (Cloudflare) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Enterprise Systems Developer- Order to Cash** (Cloudflare) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Engineering Manager, Cloudflare Network Interconnect** (Cloudflare) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Digital Presales Customer Engineer** (Cloudflare) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Developer GTM Strategy Manager, Technical Programs** (Cloudflare) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Data Center Engineer** (Cloudflare) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Customer Solutions Strategy Lead** (Cloudflare) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Customer Solutions Engineer** (Cloudflare) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **AI Security Research & Red Team Engineer** (Cloudflare) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Web Content Engineering & AI Visibility Lead** (Datadog) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Technical Escalations Engineer II (Revenue and Cost Management) - APJ** (Datadog) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Staff GenAI Engineer - Application Performance Monitoring (APM)** (Datadog) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Staff Engineer - Data Platform Experience** (Datadog) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Staff Engineer - Data Platform Experience** (Datadog) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Staff Engineer, Compute** (Datadog) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Staff Engineer, Compute** (Datadog) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Staff Engineer - Cloud Networks** (Datadog) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Solution Architect, Datadog for Startups** (Datadog) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Services Architect 3 - Paris/London** (Datadog) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Services Architect 3 - Denver** (Datadog) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Technology Partner Engineer** (Datadog) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Services Architect** (Datadog) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Security Sales Engineer** (Datadog) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Security Sales Engineer** (Datadog) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Security Sales Engineer** (Datadog) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Security Engineer, Vulnerability Management** (Datadog) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Security Engineer, Security Incident Response Team** (Datadog) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Security Engineer - Platform Trust & Safety** (Datadog) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Sales Engineer - Public Sector (UK)** (Datadog) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Sales Engineer - Paris** (Datadog) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Sales Engineer - NorthCentral** (Datadog) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Sales Engineer - Majors (West)** (Datadog) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Sales Engineer - Majors (UK/Nordics/Netherlands)** (Datadog) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Sales Engineer - Majors (East)** (Datadog) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Sales Engineer - Majors (Central)** (Datadog) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Sales Engineer - Key Accounts** (Datadog) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Sales Engineer - FED** (Datadog) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Sales Engineer - Bay Area** (Datadog) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Sales Engineer - AI Accounts** (Datadog) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Product Security Engineer - AI Agents** (Datadog) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Platform Security Engineer** (Datadog) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Partner Solutions Architect (Pan-EMEA GSI)** (Datadog) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Partner Marketing Manager - Cloud & Channel** (Datadog) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Partner Manager - Channels (Security)** (Datadog) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Partner Manager - Channels (Security)** (Datadog) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Partner Manager - Channels (Security)** (Datadog) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Manager, Product Solutions Architecture** (Datadog) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Manager, Product Design - Security** (Datadog) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Manager, Product Design - Security** (Datadog) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Incident and Escalations Manager** (Datadog) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Financial Systems Analyst** (Datadog) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Enablement Program Manager, Support Engineering** (Datadog) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Enablement Program Manager, Sales Engineering** (Datadog) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Developer Advocate - Modern App Development** (Datadog) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Design Manager - Design Systems** (Datadog) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Business Systems Analyst** (Datadog) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Application Security Engineer** (Datadog) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sales Engineer - Enterprise** (Datadog) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sales Engineer (Customer Success)** (Datadog) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sales Engineer (Customer Success)** (Datadog) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sales Engineer 2 (Customer Success) - Denver** (Datadog) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Regional Manager, Sales Engineering - UK** (Datadog) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Regional Manager, Sales Engineering - Public Sector** (Datadog) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Regional Manager, Sales Engineering - Public Sector** (Datadog) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Regional Manager, Sales Engineering - Majors (West)** (Datadog) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Recruiter II, GTM Ecosystems** (Datadog) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Program Manager, AI and Developer Community Content and Events** (Datadog) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Product Solutions Architect - FinOps** (Datadog) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Product Manager II, AI & Data Security** (Datadog) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Product Manager II, AI & Data Security** (Datadog) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **People Systems Developer** (Datadog) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Partner Solutions Architect (Pan-EMEA GSI)** (Datadog) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Partner Solutions Architect (Pan-EMEA GSI)** (Datadog) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Partner Solutions Architect (EMEA)** (Datadog) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Partner Solutions Architect (EMEA)** (Datadog) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Partner Solutions Architect (EMEA)** (Datadog) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Partner Solutions Architect** (Datadog) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Mid-Market Sales Engineer** (Datadog) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Manager ll, Engineering - Datadog Agent SDLC** (Datadog) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Manager, Internal Product Analytics** (Datadog) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Manager II, Services Architect** (Datadog) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Manager II, Engineering - Database Monitoring (AI)** (Datadog) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Manager II, Developer Advocacy** (Datadog) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Manager I, Engineering - Source Code Integration** (Datadog) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Manager I, Engineering - Sensitive Data Scanner** (Datadog) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Manager I, Engineering - Security Libraries** (Datadog) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Manager I, Engineering - Language Platform** (Datadog) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Manager I, Engineering - Language Platform** (Datadog) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Manager I, Engineering - Husky** (Datadog) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Manager I, Engineering - Coordination Systems Storage** (Datadog) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Manager I, Engineering - Code Intelligence** (Datadog) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Manager I, Engineering - Cloud FinOps** (Datadog) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Manager I, Engineering - Applied AI/ML Product Analytics Suite** (Datadog) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Manager I, Engineering - Anomaly Detection** (Datadog) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Manager I, Engineering - AI Platform - Training & Serving** (Datadog) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Manager I, Engineering - AI Platform - Evaluation & Annotation** (Datadog) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Manager, Commercial Sales Engineering (Sao Paulo)** (Datadog) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Incident and Escalations Manager 3 - US-West** (Datadog) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Incident and Escalation Manager, EMEA** (Datadog) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Group Product Manager - Code Security** (Datadog) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Group Product Manager - Bring Your Own Cloud** (Datadog) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Global Safety & Security Manager** (Datadog) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Global Safety & Security Manager** (Datadog) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **FP&A Analyst, Cloud Finance** (Datadog) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Forward Deployed Engineering Lead - Datadog for Startups** (Datadog) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Enterprise Security Sales Specialist** (Datadog) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Enterprise Security Sales Specialist** (Datadog) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Enterprise Security Sales Specialist** (Datadog) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Enterprise Security Sales Specialist** (Datadog) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Enterprise Sales Engineer - UK/Ireland** (Datadog) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Enterprise Sales Engineer - Netherlands** (Datadog) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Enterprise Sales Engineer (Bahasa Indonesia Speaking)** (Datadog) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Enterprise Sales Engineer (Bahasa Indonesia Speaking)** (Datadog) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Enterprise Sales Engineer** (Datadog) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Enterprise Sales Engineer** (Datadog) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Engineering Manager I, Commercial Audit** (Datadog) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Engineering Compensation Partner** (Datadog) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Distinguished Architect, AI** (Datadog) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Director, Security Channels (North America)** (Datadog) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Director, Sales Engineering - ASEAN** (Datadog) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Director, Product Management - Cloud Security and Shared Capabilities** (Datadog) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Director, Enterprise Sales Engineering - US Central** (Datadog) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Director, Engineering - Digital Experience Monitoring** (Datadog) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Director, Engineering** (Datadog) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Developer Engagement Lead** (Datadog) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Developer Advocate - Service Management EMEA** (Datadog) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Developer Advocate - Service Management** (Datadog) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Commercial Sales Engineer (Spanish-Speaking)** (Datadog) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Commercial Sales Engineer (Sao Paulo)** (Datadog) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Commercial Sales Engineer - Boston** (Datadog) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Commercial Sales Engineer (Bahasa Indonesia-Speaking)** (Datadog) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Commercial Sales Engineer (AMER - West)** (Datadog) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Commercial Sales Engineer 2 (Sao Paulo)** (Datadog) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Commercial Sales Engineer 2 (AMER - West)** (Datadog) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Commercial Sales Engineer** (Datadog) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Commercial & Mid-Market Sales Engineer** (Datadog) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Commercial & Mid-Market Sales Engineer** (Datadog) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Commercial & Mid-Market Sales Engineer** (Datadog) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Commercial & Mid-Market Sales Engineer** (Datadog) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **AI Research Engineer - Datadog AI Research (DAIR)** (Datadog) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Technical Support Engineer, Metronome** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Strategy & Transformation Advisor (Enterprise Commerce Architecture)** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Staff Security Engineer, Abuse Control** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Staff Security Engineer, Abuse Control** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Staff Engineer, Support Experiences** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Staff Engineer, Revenue Experiences** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Staff Engineer, Core Infrastructure** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Staff Engineer, Compute Foundation** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Specialist Solutions Architecture, Link** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Specialist Solutions Architect, Tax** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Specialist Solutions Architect, Radar (Fraud/Risk)** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Specialist Solutions Architect, Radar (APAC)** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Specialist Solutions Architect, Payments** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Specialist Solutions Architect, Payments** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Specialist Solutions Architect, Money Management** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Specialist Solutions Architect, Data** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Specialist Solutions Architect, Crypto & Stablecoins** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Specialist Solutions Architect, Crypto** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Specialist Solutions Architect, Billing** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Solutions Engineer, AI Build Team** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Solutions Architect, SMB** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Solutions Architect, Platforms, UK** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Solutions Architect, Metronome (Startups)** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Solutions Architect, Metronome (Startups)** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Solutions Architect, Metronome (AI Native)** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Solutions Architect, (Italian fluency)** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Solutions Architect (India)** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Solutions Architect (Greater China)** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Solutions Architect, Enterprise, UK** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Solutions Architect, Enterprise (Presales)** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Solutions Architect, Enterprise Hunter (Presales)** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Solutions Architect, Commercial, UK/I** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Solutions Architect, AI** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Software Quality Assurance Engineer** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Software Engineer, Revenue and Financial Automation** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Mechanical and Industrial Design Engineer** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Seller Systems Team Lead (Night Shift)** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Security Incident Response Manager, Abuse Operations** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Security GRC Program Manager, Third Party Risk** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Security GRC Analyst/Program Manager, Bridge** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Security Engineer, Privy** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Security Engineer, New Grad** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Security Engineer, Bridge** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Security Engineer, ACE** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Security Engineer** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Product Manager - Developer Experience, Bridge** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Product Designer, Internal Tools** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Product Designer, Design Systems** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Product Analytics - Developer Experience, Bridge** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Pre-Sales Solutions Architect, Money Management** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **PhD Data Scientist, Intern** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **PhD Data Scientist, Intern** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **People Operations Systems Administrator** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Partner Solutions Engineer, Ecosystem** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Partner Solutions Architecture Manager** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Partner Solutions Architect - LatAm** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Partner Solutions Architect - Billing** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Partner Development Manager, International Bank Partnerships** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Offensive Security Engineer** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Manager, Solutions Architecture - Platforms (Chicago)** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Manager, Solutions Architecture - Enterprise (West)** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Manager, Solutions Architecture- Enterprise Hunter** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Manager, Solution Architecture Platforms** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Internal Product Engineer, Developer Productivity AI** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Internal Audit - Treasury** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Internal Audit - Regulatory Lead, EMEA** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Internal Auditor - APAC Regulatory & Financial Operations** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Internal Audit Data Analytics Lead** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Integration Reliability Engineer, Technical Operations** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Integration Reliability Engineer, Payments** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Integration Reliability Engineer Intern, Technical Operations** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Integration Engineer, Professional Services** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Integration Engineer, Professional Services** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Integration Engineer, Metronome** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Integration Engineer, Metronome** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Integration Engineer (Metronome)** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Integration Engineer (Chicago)** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Integration Engineer** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Integration Engineer** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Incident Response Manager - Security** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **High School Internship, Software Engineering (Summer 2027)** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Head of Specialist Solutions Architecture, Revenue (AMER)** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Head of Platforms Solutions Architecture** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **GTM Operations Process Architect** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Global People Operations - Systems Administrator** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Full Stack Engineer, Web Presence and Platform** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Full Stack Engineer, Support Experience (Greater China Support)** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Full Stack Engineer, Revenue** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Full Stack Engineer, Money Movement** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Full Stack Engineer, Money as a Service** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Full Stack Engineer, Link** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Full Stack Engineer, Enterprise Engineering** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Full Stack Engineer, Enterprise Engineering** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Full Stack Engineer, Enterprise & Ecosystem** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Full Stack Engineer, Developer & End User Experience Platform** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Full Stack Engineer, Builder Experience** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Full Stack Engineer, Bridge** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Fraud Architect** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Forward Deployed Security Engineer** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Forward Deployed Engineer, Privy** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Financial Data Analyst Intern, Technical Operations** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Engineering Manager, Terminal** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Engineering Manager - Support Experience** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Engineering Manager, Self Serve Direct Onboarding** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Engineering Manager, Revenue Foundations** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Engineering Manager, Payments** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Engineering Manager of Managers, Service Infrastructure** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Engineering Manager, Machine Learning - Fraud Detection** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Engineering Manager, Machine Learning - Credit Risk** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Engineering Manager - LPM Foundations** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Engineering Manager, Infrastructure** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Engineering Manager, Forward Deployed (Privy)** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Engineering Manager, Data Transformation** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Engineering Manager, Checkout Optimization** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Engineering Manager, Billing Products** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Engineering Manager, APAC & EMEA Cards** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Engineering Manager, AI Conversation Platform** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Engineering Manager, Accounting Products** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Design Engineer, Expansion** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Data Analyst, Intern** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Data Analyst, Intern** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Cloud Security Engineer** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Client Platform Security Engineer** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Business Systems Architect (Tax)** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Abuse Research Engineer** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Content Lead** (Browserbase) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Business Recruiter** (Browserbase) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Technical Customer Success Manager (TCSM)** (Browserbase) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Account Executive** (Browserbase) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sales Engineer** (Browserbase) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Manager, Support Engineering** (Sentry) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Manager, Design Engineering** (Sentry) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Technical Program Manager, AI Platform** (Sentry) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **FP&A Manager** (Sentry) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Director, FP&A** (Sentry) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Security Engineer, Detection & Response** (Sentry) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Security Engineer, Application Security** (Sentry) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Security Engineer, Detection & Response** (Sentry) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Security Engineer, Application Security** (Sentry) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Editorial Lead** (Sentry) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sales Engineer** (Sentry) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Technical Support Engineer** (Sentry) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Technical Support Engineer** (Sentry) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Startups Marketing Lead** (Sentry) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Technical Customer Success Manager** (Sentry) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Technical Customer Success Manager** (Sentry) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Technical Enablement Director** (Sentry) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Technical Customer Success Manager** (Sentry) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Solutions Engineer** (Sentry) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Developer Experience Engineer** (Sentry) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Solutions Engineer** (Sentry) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **GTM Engineer - Data Platform** (Modal Labs) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Member of Technical Staff - Storage (Stockholm)** (Modal Labs) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Legal Operations Lead** (Modal Labs) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Commercial Counsel** (Modal Labs) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Member of Technical Staff - Inference Runtime** (Modal Labs) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Global Workplace Lead** (Modal Labs) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Member of Technical Staff - Machines** (Modal Labs) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Member of Technical Staff - Storage** (Modal Labs) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **IT Lead** (Modal Labs) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Account Manager** (Modal Labs) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **People Operations Generalist** (Modal Labs) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Talent Programs Manager** (Modal Labs) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
@@ -2186,43 +3105,92 @@
 - **Regional Director** (Modal Labs) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **People Operations Generalist** (Modal Labs) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Revenue Operations** (Modal Labs) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Member of Technical Staff - SDK (Stockholm)** (Modal Labs) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Member of Technical Staff - Research, Post-Training** (Modal Labs) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Member of Technical Staff - Research, Inference** (Modal Labs) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Member of Technical Staff - Product (Growth)** (Modal Labs) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Solutions Architect** (Modal Labs) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Member of Technical Staff - Systems** (Modal Labs) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Talent Partner, Technical** (Modal Labs) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Member of Design Staff - Brand** (Modal Labs) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Talent Partner, GTM** (Modal Labs) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Account Executive - Enterprise** (Modal Labs) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Developer Relations Engineer** (Modal Labs) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Member of Technical Staff - SDK** (Modal Labs) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Member of Technical Staff - ML Performance** (Modal Labs) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Business Operations Manager** (Modal Labs) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Member of Technical Staff - Systems** (Modal Labs) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Technical Account Executive** (Resend) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Customer Success Engineer** (Resend) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Data Scientist, Growth** (Replit) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Support Specialist** (Replit) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Head of Corporate Development** (Replit) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Support Engineer I (NYC, Weekend Shift)** (Replit) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Commercial Counsel** (Replit) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Product Partnerships Manager, Consumer/SMB** (Replit) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Premium Support Engineer (Singapore, Weekend)** (Replit) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Premium Support Engineer (London, Weekend)** (Replit) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Cohort 0** (Replit) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Legal Operations Manager** (Replit) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Support Systems Lead (NYC)** (Replit) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Support Systems Lead (Foster City)** (Replit) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **AI Agent Security Architect** (Replit) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Sales Leader (New York)** (Replit) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Premium Support Engineer (Tokyo)** (Replit) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Learning Experiences Creator** (Replit) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Strategic Finance** (Replit) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **AEO/GEO/SEO Lead** (Replit) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Head of Marketing Strategy & Operations** (Replit) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Account Executive (Japan)** (Replit) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Enterprise Product Manager** (Replit) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Director of Compensation Strategy** (Replit) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Japan Growth Lead** (Replit) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Partnerships Lead, GSIs** (Replit) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Sr. Manager, Business Development** (Replit) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Premium Support Engineer (NYC, Weekend Shift)** (Replit) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Premium Support Engineer (Foster City, Weekend Shift)** (Replit) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Director of Product Design** (Replit) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Premium Support Engineer (London)** (Replit) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Support Engineer I (FC, Weekend Shift)** (Replit) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Brand Designer** (Replit) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Mid-Market Account Manager** (Replit) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Enterprise Account Executive** (Replit) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Cloud Security Lead** (Replit) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Data Scientist, Enterprise** (Replit) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior/Product Marketing Manager** (Replit) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Brand Copy Lead** (Replit) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Product Manager - Auth** (Supabase) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Head of AI Native Operations** (Supabase) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Database Support Engineer (Japanese Speaking)** (Supabase) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **AWS Partner Marketing Manager** (Supabase) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **AWS Gaming GTM Segment Lead** (Supabase) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **People Business Partner - GTM** (Supabase) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Product Manager - Realtime** (Supabase) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Product Manager - Strategic Partner Integrations (Bay Area based)** (Supabase) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Technical Account Management (TAM) Leader** (Supabase) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Developer Relations Engineer (London, UK)** (Supabase) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Developer Relations Engineer (New York, NY)** (Supabase) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Data Analyst - Marketing** (Supabase) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Partnerships Lead (APAC)** (Supabase) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Member of Technical Staff/ Partners** (Supabase) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Executive Assistant to the CEO** (Supabase) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **OrioleDB Developer (AMER)** (Supabase) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Product Lead - Infrastructure** (Supabase) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Database Support Engineer (APAC)** (Supabase) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Database Support Engineer (EMEA)** (Supabase) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Database Support Engineer (AMER)** (Supabase) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Customer Solution Architect, Team Lead** (Supabase) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Account Executive (EMEA)** (Supabase) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Support Engineer (EMEA - Weekends)** (Supabase) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Support Engineer (AMER - Weekends)** (Supabase) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Developer Relations Engineer** (Supabase) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Support Engineer (APAC)** (Supabase) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Support Engineer (AMER)** (Supabase) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Support Engineer (EMEA)** (Supabase) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Customer Solution Architect (AMER)** (Supabase) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Chief of Staff** (Cohere) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Member of Technical Staff - Post-training (Data Infrastructure)** (Cohere) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Design Engineer** (Cohere) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Account Executive** (Cohere) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Manager, Executive Communications** (Cohere) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Product & Technology Communications Manager** (Cohere) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
@@ -2232,69 +3200,121 @@
 - **IT Support Specialist** (Cohere) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Revenue Enablement Program Manager** (Cohere) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Account Executive, SLED (East)** (Cohere) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Office Manager & Security Coordinator** (Cohere) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Partner Development Manager** (Cohere) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Head of Corporate Development** (Cohere) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Product Manager,  Managed North** (Cohere) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Solutions Architect - Nordics** (Cohere) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Account Executive - Technology** (Cohere) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Account Executive, META** (Cohere) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Customer Success Manager - Public Sector & Defense, France** (Cohere) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Customer Success Manager - UAE** (Cohere) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Technical Program Manager, AI Delivery** (Cohere) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Member of Technical Staff, North Modelling (Evals)** (Cohere) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Solutions Architect - UAE** (Cohere) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Member of Technical Staff - RL Environments** (Cohere) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Account Executive - Montreal/Atlantic Canada** (Cohere) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Government Affairs Lead - Middle East (UAE or Saudi Arabia based)** (Cohere) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Account Executive** (Cohere) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Director, Solutions Architecture, APAC** (Cohere) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Tax Associate / Tax Manager, Indirect Tax** (Cohere) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Global Public Policy Manager, Compute, Infrastructure & Sovereign AI** (Cohere) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Head of Sales EMEA, Public Sector** (Cohere) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Business Development Representative** (Cohere) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Business Development Representative - French Speaking** (Cohere) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Business Development Representative** (Cohere) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Member of Technical Staff, Agentic Environments** (Cohere) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Data Annotation Specialist, Generalist** (Cohere) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Engineering Manager, GPU Infrastructure** (Cohere) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Technical Program Manager, AI Delivery, Korea** (Cohere) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Technical Program Manager, AI Delivery for Public Sector & Defense, France** (Cohere) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Sales Operations Specialist** (Cohere) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Director, Solutions Architecture — Americas** (Cohere) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Account Executive Japan** (Cohere) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Finance Systems and Automation Manager** (Cohere) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **PR Director, APAC** (Cohere) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Technical Program Manager, AI Delivery for Public Sector & Defence, UK** (Cohere) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **PR Director, EMEA** (Cohere) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Partner Development Manager - AWS** (Cohere) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Partner Development Manager - Japan** (Cohere) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Staff Technical Program Manager, Machine Learning** (Cohere) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Research Engineer - Safety Tooling and Data** (Cohere) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Technical Program Manager, AI Delivery for Public Sector & Defence, Canada** (Cohere) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Product Manager, Integrations** (Cohere) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Data Annotation Specialist, Data Science** (Cohere) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Account Executive, Germany PUBSEC (Berlin, Germany)** (Cohere) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Account Executive, SLED (West)** (Cohere) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Account Executive, Federal Defense and Intelligence** (Cohere) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Member of Technical Staff, Web Data** (Cohere) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Manager, Security Engineering** (Cohere) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Machine Learning Intern/Co-op  (Winter 2027)** (Cohere) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **VP Sales, EMEA** (Cohere) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Manager of Financial Planning & Analysis** (Cohere) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Data Annotation Specialist, Engineering (civil, mechanical, electrical, chemical)** (Cohere) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Research Internship (Winter 2027)** (Cohere) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Lead Data Scientist** (Cohere) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Member of Technical Staff, Safety and Security for Agents** (Cohere) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Product Manager, Agent Harness & Modelling** (Cohere) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Strategic Account Executive - Energy (Oil and Gas) & Utilities** (Cohere) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Account Executive - US Public Sector (Civilian and Federal)** (Cohere) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Member of Technical Staff, Synthetic Data** (Cohere) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Audio Inference Engineer, Model Efficiency** (Cohere) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Staff Research Engineer, Model Efficiency** (Cohere) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Member of Technical Staff, Model Efficiency** (Cohere) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Security Engineer** (Cohere) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Member of Technical Staff - Sovereign AI** (Cohere) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Research Scientist, Model Evaluation** (Cohere) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Member of Technical Staff, Agent Code** (Cohere) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Member of Technical Staff, Integration/RL Team (Research Engineer)** (Cohere) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Member of Technical Staff, Pre-Training Data** (Cohere) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Member of Technical Staff, Multilingual** (Cohere) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Member of Technical Staff, Data Analysis and Evaluation** (Cohere) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Member of Technical Staff, Post-Training** (Cohere) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Solutions Architect - Public Sector** (Cohere) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Member of Technical Staff, Training Infra Engineer** (Cohere) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Member of Technical Staff, Training Performance Engineer** (Cohere) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Lead - US Government Affairs & Public Policy** (Cohere) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Member of Technical Staff, Multimodal AI** (Cohere) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Revenue Enablement Manager - EMEA** (Cohere) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Member of Technical Staff, Modeling** (Cohere) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Manager - Sales Development Representatives (SDR) (London) - EMEA** (LangChain) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Sales Development Manager** (LangChain) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **IT Systems Administrator** (LangChain) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **GTM Enablement Program Manager, Systems & Product** (LangChain) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Order Management Operations & Automation** (LangChain) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Order Management Operations & Automation** (LangChain) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Enterprise Account Executive (AZ)** (LangChain) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Account Executive (Mid Market- NYC)** (LangChain) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **People Operations Specialist** (LangChain) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Solutions Marketing Manager** (LangChain) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Business Systems Analyst, GTM Systems** (LangChain) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Commercial Account Executive (NYC)** (LangChain) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Partner Engineer** (LangChain) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Enterprise Account Executive (Colorado)** (LangChain) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Commercial Account Executive - Benelux & Nordics** (LangChain) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Sales Development Representative (NY)** (LangChain) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Commercial Account Executive - Southern EMEA** (LangChain) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Enterprise Account Executive - Benelux** (LangChain) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Product Designer** (LangChain) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Regional Demand Generation Marketer** (LangChain) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Deployed Architect, Professional Services (APAC)** (LangChain) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Partner Alliance Lead - Federal** (LangChain) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Head of Narratives** (LangChain) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sales Engineer (Bay Area)** (LangChain) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Enterprise Account Executive, South EMEA (UK)** (LangChain) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **EMEA Deal Strategy & Operations Lead** (LangChain) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Account Manager, Renewals & Expansion (West Coast)** (LangChain) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Deployed Architect, Professional Services (Remote)** (LangChain) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Federal Account Executive** (LangChain) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Sales Development Representative (London) - EMEA** (LangChain) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Regional Director, Enterprise Sales (DMV)** (LangChain) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Deployed Architect, Professional Services (Dallas)** (LangChain) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Deployed Architect, Professional Services (Austin)** (LangChain) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Deployed Architect, Professional Services (NYC)** (LangChain) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Enterprise Account Executive (Philadelphia)** (LangChain) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Enterprise Account Executive (Boston)** (LangChain) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Deployed Architect, Professional Services (London)** (LangChain) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Deployed Architect, Professional Services (Amsterdam)** (LangChain) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Commercial Account Executive (UK)** (LangChain) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Enterprise Account Executive (Stockholm)** (LangChain) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Director of Commercial Sales** (LangChain) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
@@ -2309,17 +3329,25 @@
 - **Commercial Account Executive (SF)** (LangChain) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Enterprise Account Executive (NYC)** (LangChain) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **People Partner** (LangChain) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Deployed Architect, Professional Services (San Francisco)** (LangChain) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Product Manager, LangSmith** (LangChain) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Enterprise Account Executive (Atlanta)** (LangChain) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Enterprise Account Executive (Florida)** (LangChain) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Developer Productivity** (LangChain) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Commercial Counsel** (LangChain) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Account Manager, Renewals & Expansion (East Coast)** (LangChain) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Enterprise Account Executive (San Francisco Bay Area)** (LangChain) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Forward Deployed Engineer - Japan** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Brand Designer** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Creator Campaign Manager** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Strategic Account Executive, Enterprise - Indonesia** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Strategic Account Executive, Enterprise - Phillippines** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Forward Deployed Strategist** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **AI Deployment Manager - Japan** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Field Engineer - South Korea** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Strategic Account Executive, Enterprise - South Korea** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Forward Deployed Engineer - India** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Regional Director, Forward Deployed Engineering** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **AI Deployment Manager, Scale** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Field Marketing Manager, Healthcare / SLED** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Executive Assistant - Japan** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
@@ -2338,35 +3366,60 @@
 - **Sales Development Leader - APJ** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **RVP, Geo Enterprise East** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Ai Deployment Manager - India** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Solutions Architect - India** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Field Engineer, Healthcare** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Manager, Channel & Partners** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Field Engineer, Public Sector** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Forward Deployed Strategist** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Product Education Engineer** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Integrated Campaigns, AMER** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Forward Deployed Engineer** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **GTM Applications Engineer** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Regional Vice President, Business Development** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Regional Vice President, Business Development EMEA** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Startup Events & Community** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Deal Desk Manager, APJ** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Field Engineer - India** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Strategic Enterprise Account Executive - India** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Technical Program Manager, Field** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Strategic Account Executive, Enterprise - Victoria** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Account Executive - Commercial** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Regional Director, Field Engineering, Healthcare** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Strategic Account Executive, Federal Sales  - Australia** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Solutions Architect, Central Europe** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Strategic Account Executive, Federal Sales — DoW** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **RVP, Forward Deployed Engineering - EMEA** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Sales Development Leader, APJ** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Regional Director, Forward Deployed Engineering** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Data Analyst, User Operations** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Field Engineer, Life Sciences** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Solutions Architect - Japan** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Strategic Account Executive, Federal Systems Integrators** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Regional Director, Commercial Expansion - EMEA** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Sales Development Representative** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Account Executive, Commercial** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Strategic Enterprise Account Executive - Japan** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Field Engineering - Japan** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Field Marketing Manager** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Strategic Account Executive, SLED** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Account Executive, Commercial - San Francisco** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Field Engineer - ASEAN** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Strategic Account Executive, Federal Sales — Civilian** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Strategic Account Executive, Healthcare** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Forward Deployed Engineer - EMEA** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Technical Program Manager (TPM), Infrastructure** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Solutions Architect - Western Europe** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Support Operations Systems Lead** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Regional Director, Field Engineering - Verticals** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Account Executive, Commercial - ANZ** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Recruiting Coordinator** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Field Engineer - ANZ** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Head of Americas Field Marketing** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Head of APJ Field Marketing** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Solutions Architect** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Product Marketing Manager** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Sales Development Representative - New York** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Forward Deployed Engineer** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Sales Development Representative - San Francisco** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Strategic Account Executive, Life Sciences** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Account Executive, Geo Enterprise - New York** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
@@ -2375,39 +3428,61 @@
 - **Account Executive, Commercial** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Account Executive, Commercial Expansion - San Francisco** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **HRBP, GTM** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Regional Director, Field Engineering** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Regional Director, AI Deployment** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Technical Support Engineering Leader, Singapore, Australia, New Zealand, Indonesia** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Research Scientist** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **AI Deployment Manager** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Field Engineer** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Account Executive, Geo Enterprise - San Francisco** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Account Executive, Geo Enterprise** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior / Staff Security Engineer** (Linear) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Account Executive, Enterprise** (Linear) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Account Executive, Growth** (Linear) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Analytics Engineer** (Linear) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Deal Desk** (Linear) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Production Designer** (Linear) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Production Designer** (Linear) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Implementation Manager** (Linear) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Product Marketing Manager** (Linear) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Product Marketing Manager** (Linear) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Customer Success Manager, Enterprise** (Linear) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Product Support Specialist, Europe** (Linear) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Developer Relations** (Linear) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Developer Relations** (Linear) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Solutions Engineer, Europe** (Linear) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Customer Success Manager, Growth** (Linear) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Principal Product Designer** (Linear) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior / Staff Product Designer** (Linear) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior / Staff Product Engineer, Applied AI** (Linear) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Account Executive, Startups** (Linear) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Product Support Specialist, Pacific/Mountain Time** (Linear) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Product Manager** (Linear) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Product Manager** (Linear) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Product Engineer** (Linear) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior / Staff Product Engineer** (Linear) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Strategic Finance Lead - GTM** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Member of Technical Staff (Search Crawler Analyst)** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Commercial Sales Manager** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Enterprise Sales Manager** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Billing Operations Lead** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Product Manager, Platform** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Engineering Manager (Enterprise)** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Director of Events and Experiences** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Global Workplace Business Operations Lead** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Member of Technical Staff (New Grad)** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Global Mobility Lead** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Sr. Workplace Coordinator** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Payroll Analyst** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Enterprise Customer Support Specialist** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Sales Leader, Sales Development, Enterprise** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Sr. Business Recruiter, Communications & Marketing** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Member of Technical Staff, AI Products (Early Career - Industry)** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Member of Technical Staff (Search Core, Indexing & Data Pipeline Stream)** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Perplexity Research Fellowship** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Engineering Manager (TLM, Agents)** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Technical Customer Success Manager, API** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Strategic Business Operations Lead, API** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Enablement Specialist, Perplexity Computer** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Virtual Events Manager** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Product Manager, SMB Growth** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Product Manager, Growth** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Product Manager, AI Capabilities** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Member of Technical Staff (TPM, Inference)** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Strategic Finance Lead - AI** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Strategic Finance Lead - Compute** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Counsel, Product** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
@@ -2418,19 +3493,24 @@
 - **Lead Product Designer, Growth** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Principal Counsel, Corporate** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Technical Sourcer, AI** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Writer** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Sr. Technical Recruiter (London)** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Engineering Site Lead** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Revenue Operations Analyst** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Account Executive, API** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Legal and Operations Engineering Lead** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Member of Technical Staff (Model Behavior)** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Design Engineer, Growth & Marketing** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Program Manager, Talent Acquisition** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **AI Strategist, Financial Services** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **AI Strategist, Legal** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Member of Data Staff (Data Acceleration)** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **GTM Strategy & Operations Lead** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Member of Technical Staff (Secure Intelligence Institute)** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Business Development Manager, Enterprise** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Growth Manager, Enterprise Lifecycle** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Brand Designer, Growth** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Technical Recruiter, AI** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Editor** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Internal Communications Manager** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Social Media Manager** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Sr. Technical Sourcer** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Recruiting Coordinator** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
@@ -2439,155 +3519,433 @@
 - **Web Designer** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Motion Designer** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Cinematographer, Brand Studio** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sales Systems Engineer, Enterprise Operations** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Scaled Enterprise Customer Success Manager** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Enterprise Account Executive** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Product Manager (Builder)** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Solutions Product Marketing Manager** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Field Marketing Manager** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Member of Technical Staff (Machine Learning Research Engineer)** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Member of Technical Staff (Offensive Security Engineer)** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Corporate IT Engineer** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Engineering Manager (API Platform)** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Demand Generation Lead** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Member of Data Staff (Data Scientist)** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Member of Technical Staff (Answer Quality & Evals)** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Member of Technical Staff (Search Quality Analyst)** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Business Development Representative** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Executive Communications Manager** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Product Marketing Manager** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Member of Tehnical Staff (Senior QA Web)** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Internship - Machine Learning Research Engineer** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Member of Technical Staff (AI Inference Engineer)** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Governance, Risk & Compliance Analyst** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Enterprise Customer Success Manager** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Commercial Counsel/Senior Counsel** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Member of Technical Staff (AI Researcher)** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Member of Technical Staff (Search Engine Developer, Search Core)** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Member of Technical Staff (AI Inference Engineer)** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Associate Product Marketing Manager** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Product Marketing Manager, Partnerships** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Warehouse and Logistics Manager - North America** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Warehouse and Logistics Manager - International** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **User Experience Researcher, Platform** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Threat Intelligence Engineer** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Technical Program Manager, GTM Systems** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Technical Architect** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Silicon Engineer** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior/Staff Security Engineer, Detection & Response** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Manager, Finance Systems - Treasury** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Security Technology Deployment Specialist** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Security Risk & Compliance, Data Centers & Compute** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Security Risk & Compliance, Agent Security** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Security Risk Analyst, Risk Engineering** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Security Engineer - Threat Intel** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Security Engineer, Offensive Security** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Security Engineer, Detection & Response** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Security Engineer, Corporate Security** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Salesforce Developer** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Research Scientist, Life Sciences (Experimental Biology)** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Research Scientist, Life Sciences (Computational)** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Research Scientist, Life Sciences (Chemistry)** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Red Team Engineer, Safeguards** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Recruiting Analytics Data Engineer** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Product Manager, Multi-Cloud Trust & Safety** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Product Manager, Multi-Cloud Growth - Google** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Product Manager, Cybersecurity** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Product Engineer - Manufacturing Operations** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Product Designer, Safeguards** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Product Designer, Growth** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Product Designer, Claude Developer Platform** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Policy Communications Manager, Responsible Scaling, Security, and Governance** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Platform Security Engineering, Operating Systems** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Platform Hardware Security** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Partner Sales Manager, Systems Integrators** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Partner Account Manager, Systems Integrators** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **National Security Partnerships Lead, Intelligence and International Security** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Manufacturing Engineer - Data Center Hardware** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Manager, Web Engineering** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Manager of Applied AI Architecture, Startups** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Manager of Applied AI Architecture, Commercial** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Manager, Forward Deployed Engineering** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Manager, Forward Deployed Engineering** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Manager, Corporate Network Engineering** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Manager, Applied AI Engineering (Megas)** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Manager Applied AI Architecture, Healthcare & Life Sciences** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Manager Applied AI Architecture, Financial Services** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Manager, Applied AI Architecture, Enterprise Tech** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Manager, Applied AI Architects - Digital Natives, EMEA** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Manager, Applied AI Architect** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Manager, Applied AI Architect** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **[London] Applied AI Architect, Partnerships** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Life Sciences Operator, Lead** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Lead, Security Controls Assurance - SOX** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Lead, Data Center Security Delivery (Construction to Operations)** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **IT Support Engineer, Executive Support** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **IT Support Engineer** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **IT Support Engineer** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **IT Support Engineer** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **IT Support Engineer** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **IT Operations Engineer, Asset Management** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **International Indirect Tax, VAT/GST** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **International Accounting, APAC** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Internal Communications Manager, Tech** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Internal Communications Manager: GTM** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Infrastructure Capacity Planner, Demand Planning** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Head of National Security Sales (DoW/IC)** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Hardware Systems Architect** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Front End Engineer, Marketing** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Forward Deployed Engineer** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Forward Deployed Engineer** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Forward Deployed Engineer** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Finance Systems Engineer, Finance and Strategy** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Finance Systems Analyst, Tax** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Field Marketing Lead, Cybersecurity** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Field Executive Architect** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **[Expression of Interest] Research Manager, Interpretability** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Engineering Manager, Safeguards Review Tooling** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Engineering Manager, Hardware Platform Security** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Engineering Manager, Business Technology** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Enforcement Operations Lead, Cloud Partners** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Director, US International Tax Planning** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Director, US International Tax** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Director, Finance Systems - Revenue Systems Engineering** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Developer Relations Manager, Claude Platform** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Developer Relations** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Developer Education Lead, Claude Platform** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Data Operations Manager, Human Data** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Data Center Mechanical Engineer** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Data Center Engineer, Reliability & Infrastructure Management – Compute Supply** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Data Center Electrical Engineer** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Data Center Controls Engineer** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Data Center Architect, CSA** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Cybersecurity Sales Specialist** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Cyber Evaluations Engineer** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Customer Success Manager, Public Sector (National Security)** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Controls Specialist, Security GRC** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Conceptual Reasoning Fellow** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Cloud Hyperscaler Readiness Lead** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Business Systems Analyst, New Product Introduction** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Business Systems Analyst, GTM Systems** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **AV Engineer, Platform & Automation** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **AV Engineer, Builds and Design** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **AV Engineer, Builds and Design** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Applied AI, Research Engineer** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Applied AI Architect, Strategic Enterprise Tech** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Applied AI Architect, Startups** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Applied AI Architect, Startups** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Applied AI Architects, Partner** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Applied AI Architects, Partner** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Applied AI Architect, Security Specialist** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Applied AI Architect, Public Sector** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Applied AI Architect, Partnerships** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Applied AI Architect, Partnerships** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Applied AI Architect, Partnerships** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Applied AI Architect, Partnerships** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Applied AI Architect, Partnerships** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Applied AI Architect, International Policy** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Applied AI Architect, Industries** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Applied AI Architect, Industries** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Applied AI Architect, Industries** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Applied AI Architect, Industries** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Applied AI Architect, Enterprise Tech** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Applied AI Architect, Digital Natives Business** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Applied AI Architect, Commercial** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Applied AI Architect,  Beneficial Deployments (Life Sciences Community & Enablement)** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Applied AI Architect** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Applied AI Architect** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Applied AI Architect** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Applied AI Architect** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Anthropic STEM Fellow** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Anthropic Fellows Program, The Anthropic Institute (Economics & Policy)** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Anthropic Fellows Program, ML Systems & Reinforcement Learning** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Anthropic Fellows Program, AI Safety & Security** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **AI Operations Engineer, Partnerships** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **AI Infrastructure Operations, Demand Planning** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Strategic Sales Engineer** (Rubrik) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Staff Platform Product Manager, Platform & Cloud Security** (Rubrik) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Staff Cloud Security Architect** (Rubrik) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Sales Engineer - Rubrik Agent Cloud** (Rubrik) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Sales Engineer - Rubrik Agent Cloud** (Rubrik) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Software Engineer (CPD) - Winter Intern** (Rubrik) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Services Engineering Leader, Professional Services** (Rubrik) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Strategic Sourcing Manager, Cloud & Strategic Partnerships** (Rubrik) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Sales Engineer, Melbourne** (Rubrik) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Sales Engineer, Chicago** (Rubrik) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Sales Engineer, Brisbane** (Rubrik) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Sales Engineer** (Rubrik) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Manager, Security Operations Center** (Rubrik) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Security Engineer - Identity and Access** (Rubrik) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sales Engineer (Public Sector / Defence)** (Rubrik) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sales Engineer, Netherlands** (Rubrik) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sales Engineer, Germany** (Rubrik) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Product Growth Intern (MBA), Summer 2027** (Rubrik) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Principal AI Architect** (Rubrik) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Global Solutions Architect - Cloud** (Rubrik) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Global Solutions Architect** (Rubrik) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Global Solutions Architect** (Rubrik) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Cyber Resilience Architect, APJ** (Rubrik) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Customer Success Engineer/ Sr Customer Success Engineer** (Rubrik) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Marketplace Lead** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **B2B Ecosystem Lead, Business Development** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Head of Enterprise Risk Management** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **SoC Engineer** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Researcher, Safety - Frontier Assurance** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Strategic Finance Partner, OpenAI for Inference** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Global Head of Education GTM** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Enablement Lead, Knowledge Work** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Enablement Lead, Knowledge Work** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Account Director, Large Enterprise** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Infrastructure Communications Lead** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Account Director, Enterprise | ANZ** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Compensation Operations Analyst** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Client Partner, Ads Solutions - Financial Services** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Account Director, Mid-Market | Korea** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Market Research Lead, ChatGPT** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Accounting Manager** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Technical Recruiter, Consumer Devices - Singapore** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Technical Program Manager, Robotics Infrastructure** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Head of LATAM Product Partnerships** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **B2B Ecosystem Lead, Partner Growth** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Education Content Marketing Lead** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Account Director, Digital Natives** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Motion Designer, Business Marketing** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Creative Delivery Director, Business Marketing** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Account Director, Large Enterprise - Tokyo** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Technical Accounting Lead, Ads Revenue** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Business Recruiter, APAC** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Strategy and Operations, OpenAI for Government** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Deployment Lead, FDE - SF** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Internal Communications Lead,  Enterprise & Growth** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Legal Contract Manager, Public Sector** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Account Director, Large Enterprise** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Payroll Initiatives Lead** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Ads Marketing Manager, Japan** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Total Rewards Business Partner, APAC** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Product Manager, Financial Services** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Full Stack Software Engineer, Sales Platform** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Dedicated Support Engineer - London** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Integrated Marketing Manager, Hardware** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **People Technology Analyst, Workday PATT & Benefits** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Deal Operations, EMEA** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **ITAV Event Technical Producer** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Pricing Operations Lead** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **International Payroll Operations** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **APAC Vendor Lead, Ads - Singapore** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **North America Vendor Lead, Ads** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **US Congressional Lead** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Manager, Accounts Payable - Compute** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Manager, Applied AI Architect (India)** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Vendor Security Technical Program Manager** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Strategic Sourcing Leader, Professional Services** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Content Studio Lead** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Account Director, Manufacturing- Tokyo** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Senior Counsel, France** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Product Designer, Consumer Verticals** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Growth Lead, Japan** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Growth Lead, France** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **AI Support Engineer - Singapore (Weekend Shift)** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Strategic Delivery Lead, Federal Civilian & State and Local Government** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Applied AI Delivery Lead** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Program Manager, Government Trusted Access** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **AI Support Engineer - Tokyo (Weekend Shift)** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **AI Support Engineer - Toronto (Weekend Shift)** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Technical Program Manager, People Innovation Labs** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Integrated Marketing Manager, AI Impact** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Model Policy Manager, National Security** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Physical Engineering Business Lead (Special Situations)** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Integrated Marketing Manager, EMEA** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **HR Business Partner, EMEA** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Web Strategist Lead** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Enterprise Field Marketer** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Cyber Enablement Lead, Gov** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Counsel, Product** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Technical Program Manager, Global Programs — Applied AI Engineering** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Wireless Regulatory Engineer - SAR** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Research Lead, Policy Communications** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Strategic Delivery Lead, Cyber** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Client Partner, Ads Solutions (Spanish Speaking)** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Engineering Manager, Rosalind Workbench** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Global Account Director, International Organisations, ME & LATAM** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Technical Recruiter** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Dedicated Support Engineer - Singapore** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Technical Recruiter** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Deal Lead, Special Situations** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **M&A Finance Integration Lead** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Strategic Finance, Ads** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Dedicated Support Engineer - Tokyo** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Dedicated Support Engineer - Dublin** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **B2B Marketing Lead, ANZ** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Applied Risk Standards Architect** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Product Manager, Technology Vertical** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Head of Sourcing Enablement & Delivery** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Manager, Revenue Accounting, Technical (Strategic Commercial Deals)** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Account Director, Digital Natives | MENA** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Head of Employee Tech & Experience (ETX)** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Research Program Manager, Frontier Assurance** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Partner Solutions Engineer, Ads Solutions - San Francisco** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Pricing Strategist, GTM** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Workforce Development & Education Manager, Infrastructure Sites** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Systems & Enablement Lead, Recruiting Operations** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Creative Lead, Japan** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Product Manager, Enterprise Identity** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Data Center Design Manager** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Product Designer, Higher Education** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Global Head of Events** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Launch Producer** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Corporate Security Manager - Americas** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **IT Logistics Lead** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Lead, Revenue Accounting, Technical** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Product Marketing, Messaging Lead** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Regulatory Operations Analyst, User Safety & Risk Operations** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Model Policy Manager, Multimodal Safety** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Global Transportation Programs, Senior Manager** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Dedicated Support Engineer - San Francisco** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Head of Finance - Data Centers** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Dedicated Support Engineering Lead** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Strategy & Operations Lead - Japan** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Experiential Producer** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Technical Program Manager, Multimodal** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Business Development Manager, Product Partnerships** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Account Director, Large Enterprise** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Staff PLM & Engineering Applications Engineer, Consumer Devices** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Development Planner, Industrial Compute** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Product Marketing Manager, Advertising** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Data Engineering Manager, Growth & Revenue** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Business Systems Lead, Procure-to-Pay** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Creative Director, Art** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Customer Success Manager, Ads Solutions (Seattle)** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Customer Success Manager, Ads Solutions (San Francisco)** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Strategy & Operations Lead — Korea** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Integrated Marketing Manager - LATAM** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Researcher, Safety Training, National Security** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Developer Experience Engineer, Cyber** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Sales Development Leader - Tokyo** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **B2B Communications Manager, LATAM** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Development Lead** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Capture Manager, OpenAI for Government** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Infrastructure Operations & Sustainability Lead** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Manager, Applied AI Engineering (Codex)** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Product Designer, Accessibility** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Engineering Manager, Cooperative Systems** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Product Designer, Youth** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Mechanical Engineer, Dynamometer and Actuator Testing Infrastructure** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Manufacturing Engineer, Motors & Actuators** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Mechanical Design Engineer, Motor Design & Prototyping** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Research Program Manager, Governance** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Engineering Manager, ChatGPT Search Infrastructure** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Engineering Manager, Client Platform Engineering** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Technical Program Manager, Storage & Data Infrastructure** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Account Director, Mid-Market** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **SMB Innovation Sales & Strategy Lead** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Research Engineer, AI for Chip Design** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Partnerships Operations Lead, OAI for Government** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Consumer Marketing Manager, Japan** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Applied AI Architect, Large Enterprise** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Manager, EHS - Robotics** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Growth Marketing, Creative and Ad Operations** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Hardware Exploratory** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Operations Exploratory** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Client Partner, Ads Solutions - Travel** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Manager, AI Deployment Engineering (Southeast Asia)** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Agent Standards Architect, Global Affairs** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Technical Program Manager, Infrastructure Systems & Tooling** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Hardware Systems Planning Lead (1P)** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Technical Program Manager, Applied Infrastructure** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Researcher, Agent Safety, Oversight and System Mitigations** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Researcher, Agent Safety, Training and Evaluations** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Data Center Hardware Quality & Reliability Engineer** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Technical Program Manager, Developer Velocity** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Support Program Manager, Support Delivery** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Technical Program Manager, Model Deployment & Capacity** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Employee Relations Partner** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Manager, Technical & Operational Accounting** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Product Engineer, Cyber** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **AI Deployment Manager** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Researcher, Alignment Interpretability** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Partner Marketing Manager, Ads** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **PCB Layout Engineer, Robotics** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Technical Program Manager, Foundations Data and Operations** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Applied AI Architect, Education** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Manager, Applied AI Architects** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Customer Success Manager - Ads Solutions (Spanish speaking)** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Lead, Technical Accounting (Compute Infrastructure)** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Applied AI Architect, Government** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Account Director, Higher Education** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Director of Events Management** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Integrated Marketing Lead, Brand & Policy** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Data Scientist, B2B Strategy & Intelligence** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Head of First Party Chip Finance** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Manager, Senior Support Engineering** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Safety Response Operations Lead** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Marketing Scientist** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Recruiting Coordinator - Contract** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Support Specialist, Ads** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Executive Programs Lead, Americas** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Solutions Engineer, Ads Solutions - Singapore** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **US Congressional Lead, Global Affairs** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Systems Test Engineer, End-to-End Validation | Consumer Devices** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Manager, Applied AI Architects** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Forward Deployed Engineer (FDE), Legal-SF** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Manager, Applied AI Engineering (Codex)** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Hardware Engineer, Test** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Partner Director, PwC** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Manager, Applied AI Architects - Digital Natives** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Data Center Infrastructure Architect** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Account Director, Government** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Systems Integration Manager | Consumer Devices** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Software Security Architect, Operating Systems | Consumer Devices** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **People Research Scientist** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Product Manager, Learning** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Lab Operations Engineer, Systems Integration | Consumer Devices** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Applied AI Architect, Partner** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Partner Marketing Manager, Technology Partners & ISVs** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Support Delivery Lead** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Account Director, Digital Natives - France** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Research Engineer / Research Scientist, Health** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Product Manager, Youth** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Strategy & Systems Manager, Communications** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Product Design Lead, Growth - Codex** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Red Team - Cyber** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Model Policy Manager, Agentic Safety** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Technical Program Manager, Actuators** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Hardware Strategic Sourcing & Manufacturing Partnerships Manager** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Data Scientist, Real Estate & Workplace** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **RE/RS, Data Understanding - Foundations** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Content Marketing Manager, Demand Generation** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Lead, Corporate Technical Accounting and Strategic Transactions** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Operations Analyst, User Safety & Risk Operations** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Technical Program Manager, Enterprise** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Technical Program Manager, AI Safety & Safeguards** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Account Director, Startups (Mandarin-Speaking)** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **AI Support Engineer, Government - Washington, D.C.** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Counsel, Commercial (Infrastructure)** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **AI Support Engineer, Government - San Francisco, CA** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Network Engineer** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Network Engineer** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **AI Support Engineer - Toronto** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Deal Operations, APAC** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Data Scientist, Cybersecurity** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Support Engineer - Toronto** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Hardware Finance Manager** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **IT Software Architect, SaaS Enablement and Governance** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **ITAV Deployment Engineer** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Financial Systems Engineer** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Corporate Development, Deal Lead** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Support Delivery Lead - Toronto** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Program Manager, Consumer Device Safety Operations** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Backend Software Engineer - Codex for Finance** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Full Stack Software Engineer - Codex for Finance** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Product Marketing Lead, API Models & Research** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Forward Deployed Engineer (FDE), Legal-NYC** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Researcher, Frontier Risk Mitigations** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Support Program Manager, Partnerships** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Researcher, Recursive Self-Improvement Safety** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Technical Systems Program Manager, User Operations** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Agency Partner, Ads Solutions** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Account Director, Large Enterprise** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Account Director, Digital Natives** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
@@ -2595,124 +3953,450 @@
 - **Partner Director - AWS Alliance Partnership, Japan** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Contract Management Lead (Procurement)** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Asset Compliance Program Lead, Hardware** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Lead Safety Engineer, Robotics** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Product Designer, Engineering Acceleration** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Product Designer, Payments** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Account Director, Startups** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Consumer Device Safety & Risk Operations Specialist, User Safety & Risk Operations** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Business Development Lead, Compute Strategy** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Strategic Sourcing Lead, Professional Services – Human Data** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Product Engineer, Full Stack - Agents** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **AI Support Engineer - Dublin (Weekend Shift)** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Researcher, Multimodal Safety** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **User Safety & Risk Operations Analyst - Global Response (Weekend Shift)** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Systems Integration Engineer, Build Systems | Consumer Devices** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Events Design Producer** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Account Director, Startups | Tokyo** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Lead, Ads Prospecting & Customer Intelligence** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **B2B Marketing Manager, DACH** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Audio Engineer, Live Video** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Data Scientist, SMB Ads Growth** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Data Scientist, Ads Demand** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **GRC Program Manager, Audit & Controls** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **GTM Strategy & Operations, Professional Services** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Commissioning Program Manager, Infrastructure Delivery** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Business Lead, Special Situations** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Electrical Commissioning Lead** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Mechanical Commissioning Lead** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Lead Revenue Accounting, Technical (Strategic Partnerships)** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Early Access Deployment Engineer** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Webinar & Digital Events Strategist** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Manager, Ads Revenue Accounting** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **AI Support Engineer - Tokyo** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **AI Support Engineer - Singapore** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Research Engineer/Research Scientist- Personal AGI, Model Experience** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Commissioning Project Lead, Data Center Delivery** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Data Center Compute, OpenHouse Savannah 2026** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Community Engagement Lead, Ohio** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Associate General Counsel, Commercial – Infrastructure** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Communications Manager, Monetization** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Growth - Digital Marketing (Enterprise)** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Growth - Digital Marketing (Business)** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **AI Support Engineer, Biosciences - San Francisco** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Growth - Digital Marketing (Consumer)** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Supply Chain Manager, Industrial Compute** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Site Operations Technician** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Strategic Sourcing Manager, Data Center Infrastructure, Owner Furnished Equipment** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Cyber Operations Strategist, Critical Harm Operations** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **HRBP, Consumer Devices** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Member of Executive Operations, Seattle** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Support Delivery Lead, Ads** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Support Delivery Lead, Government** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Technical Program Manager, Cloud AI Partnerships** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Partner Director, HCL, Wipro & Cognizant** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **PCBA Manufacturing Engineer** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Land Development & Due Diligence Lead** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Powered Land Developer, Development & Power Projects** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Deployment Lead, Semiconductors- SF** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Engineering Manager, Core Experimentation** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Product Engagement Specialist, User Operations** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Industrial Compute** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Account Associate - SF** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Internal Communications, Enterprise & Growth** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **B2B Marketing Lead, India** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Strategic Finance, B2B Partnerships** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **IT Support Dublin, EMEA Regional Lead** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Full Stack Engineer, Enterprise Expansions** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Growth Marketing Manager, SMB Ads** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Tech Lead Manager, Education** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Subject Matter Expert, Investment Banking** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Network Operations Engineer, AI Networking** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Manager, Applied AI Engineering  (Enterprise)** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Product Manager, Core Models** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Researcher, Alignment CoT Monitorability** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Founding Full Stack Software Engineer, Legal** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Technical Program Manager, Strategic Initiatives** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Device Safety & Risk Operations Specialist, User Safety & Risk Operations** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Enablement Lead (Builder) - Tokyo** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Account Associate - Singapore (Korean-speaking)** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Research Engineer/Research Scientist - Personal AGI, North Stars** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Platform Operations Program Manager** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **RTL Design Engineer – Interconnect & Network Datapath** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Account Director, Life Sciences** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Growth Marketing Manager - Web & Organic, SMB Ads** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Staff Security Reliability Engineer** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Account Director, Financial Services** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Account Director, Large Enterprise** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Account Director, Mid-Market** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Account Director, Mid-Market** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Program Manager, Technology Capital Builds** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Agent Post-Training, Personality** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Account Director, Public Sector - Tokyo** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **System Performance Engineer, Consumer Devices** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **People Research Data Scientist, AI Fairness & Bias** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **GRC Technical Program Manager, Product Lifecycle Assurance** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Research Program Manager, Human Data Campaigns** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Account Director, Financial Services Industry - Japan** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Agent Post-Training Research** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Applied Data Science & Insights Leader - GTM Intelligence Solutions and Technical Success** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Technical Program Manager, Applied API & Product** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Strategic Finance, Partnerships** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Account Director, Digital Natives - Nordics** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Research Engineer / Research Scientist - Personal AGI, Personalization** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Product Marketing Lead, ChatGPT Work** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Cyber Operations Lead, Critical Harm Operations** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Agent Post-Training, Frontier Evals and Environments Research** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Applied AI Architect (Brazil)** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Researcher, Training - London** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Agent Post-Training, Context Research** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Compensation Business Partner, GTM** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Manufacturing Test Engineer** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Agent Post-Training, Connectors Research** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Researcher, Frontier Cybersecurity Risks** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Integrations Engineer, Supply Chain Technology** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Developer Marketing Lead, APAC** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Compute Infrastructure, Critical Facilities Manager** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Engineering Technician, Actuators** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Regional Manager, Ads Solutions (APAC)** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Agent Post-Training, Computer Use Research** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Agent Post-Training, Artifacts Research** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Agent Post-Training, API & Power Users** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **HR Business Partner** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Account Associate- EMEA (French Speaking)** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Account Associate - EMEA (German Speaking)** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Partner AI Deployment Engineer - AWS** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Safety Transparency Editor, Safety Systems** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Technical Program Manager, Support Delivery** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Manager, Financial Reporting** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Forward Deployed Security Engineer** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Manager, Applied AI Engineering (Startups)** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Tech Lead, Deployment & Operations — Custom Infrastructure** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Data Scientist, Safety** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **APAC Vendor Lead, Ads - Sydney** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Supply Chain Program Manager (SCPM) - AI Infrastructure** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Support Delivery Lead, EMEA - Dublin** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **US External Affairs Associate, Global Affairs** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **AI Support Engineer - Tokyo (Korean Speaking)** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Account Director, Digital Natives Growth** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Technical Lead Manager - Training Runtime, Data(set) Movement** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Platform Product Partnerships Lead** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Data Scientist, Core Experimentation** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Data Scientist, FinEng** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **GTM Strategy & Operations, Policy** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **APAC Sales Development Leader** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **AI Support Engineer - Singapore (Korean Speaking)** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Account Director, Digital Natives** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Account Associate, Japan** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Product Manager, Financial Engineering** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Deployment Lead (DL), FDE - Singapore** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Support Operations Lead** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Lifecycle Marketing Manager, SMB Ads** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **GPT Infrastructure Lead** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **AWS Specialist Seller, Strategic Pursuits** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Performance Modeling Engineer ~2** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Product Manager, API Infrastructure** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Engineering Manager, Cooperative Systems** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **CPU/Storage/PoP-WAN Program Manager** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **3P Systems Architect** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Performance Modeling Engineer** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Performance Modeling Lead** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Data Center Infrastructure Engineering Program Manager (Network and Whitespace)** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Workday Engineer** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Special Programs Security Manager (CSSO/CPSO)** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Partner Director, McKinsey Alliance** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Account Director, Large Enterprise (FSI)** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Deployment Lead (DL), FDE - Tokyo** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Product Manager, Integrity** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Scaled Programs Lead, SMB Ads** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Account Director, Cyber** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Engineering Manager, MLE** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Product Manufacturing Engineer - PCBA** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Manager, Applied AI Architect** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Principal Security Engineer, Infrastructure Security** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Account Director, Large Enterprise** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Research Engineer / Research Scientist - Personal AGI, Memory** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Counsel, Corporate (M&A)** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Applied AI Architect, Digital Natives** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Strategy & Operations Lead — SEA & ANZ** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Engineering Manager, ChatGPT Space** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Customer Success Manager, Ads Solutions (New York City)** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Demo Experience Engineer, Technical Success** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Technical Sourcer, Applications Engineering** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Counsel, Commercial** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Training - Runtime Foundations Engineer** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Hardware / Software CoDesign Engineer  - 3P** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Data Scientist, Preparedness** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Product Manager, API Agents** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Enablement Lead, Government** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Member of Executive Operations** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Engineering Manager, Distillation & Detection Platform** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Personnel Security Specialist** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Applied AI Architect, Healthcare & Life Sciences** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Applied AI Architect, Retail** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Applied AI Architect, Enterprise** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Applied AI Architect, Digital Natives** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Applied AI Architect, Digital Natives (Strategics)** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Engineering Manager, Core Services** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Research Program Manager – Adversarial Model Research** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Account Director, Digital Native New Business** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Applied AI Architect** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Account Director, Digital Native Enterprise** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Account Director, Digital Native Large Enterprise** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Growth - Lifecycle Lead (B2B)** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Applied AI Architect, Large Enterprise** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Client Partner, Ads Solutions** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Data Scientist, B2B Demand Generation, Growth & Measurement** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Support Vendor Manager** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Signal Integrity Engineer** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **AI Support Engineer - San Francisco (Weekend Shift)** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **AI Support Engineer - Dublin** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Safety Response Operations Lead** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Federal Account Director, National Security** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Account Director, Digital Native** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Supply Chain Operations Program Manager, AI Infrastructure** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Account Director, Large Enterprise** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Trust & Safety Ads Operations Analyst, Programs** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Applied AI Architect** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Applied AI Architect** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Account Associate - EMEA** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Account Associate - Singapore (ANZ Market)** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Sales Development Manager, Enterprise (AMER)** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Release Engineer | Consumer Devices** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Solutions Engineer, Ads Solutions - San Francisco** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Researcher, Synthetic RL** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Field Engineer** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Deployment Lead, FDE- NYC** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Strategic Technology Negotiations Lead** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Systems Generalist, GPT Infrastructure** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Physical Design Engineer** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Applied AI Architect** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Manager, Extended Workforce Program** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Program Manager, Human Data** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Design Verification Engineer** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Manager, Applied AI Architects** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Mechanical Engineer, Hardware Systems** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Manager, Revenue Accounting** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Support Engineer - Singapore** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Applied AI Architect - Tokyo** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Media Relations, Safety Communications** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Account Director, Healthcare** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Protection Scientist Engineer, Integrity** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Security Engineer, Infrastructure Security** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Training Performance Engineer** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Data Scientist, Financial Engineering** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Data Scientist, Platform and B2B Products** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Data Scientist, Codex** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Technical Commodity Manager - Robotics** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Strategic Sourcing Manager,  Compute Infrastructure** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Deployment Lead, Life Sciences- NYC** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Hardware Operations Engineer** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Datacenter Networking Technician, AI Compute Deployment - Stargate** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Strategic Finance, Compute** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Manager, Applied AI Engineering (Digital Natives)** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Data Center Controls Network Engineer** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Hardware Strategic Sourcing Manager, Optics** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Protection Scientist Engineer, Integrity** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Electrical Engineer, Robotics** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Account Director, Digital Natives** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Strategic Sourcing Manager, Data Center Infrastructure, Electrical** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Strategic Sourcing Manager, Data Center Infrastructure, Mechanical** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Applied AI Architect** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Research Engineer, Codex** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Strategic Finance, Emerging B2B Products** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Research Engineer, Privacy** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **RE/RS, Data Understanding (MM)** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Data Scientist, Infrastructure** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Data Center Infrastructure Electrical Engineer** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Security Engineer, Agent Security** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Strategy & Operations, Support** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Researcher, Interpretability** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Product Manufacturing Engineer** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **AI Support Engineer - San Francisco** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **ChatGPT Performance Engineer** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Critical Facilities Lead, Compute Infrastructure** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Engineering Manager, Multimodal (API)** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Research Engineer/Research Scientist, RL/Reasoning** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **RE / RS - Foundations, Search** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Prototyping Lab Technician, Robotics** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Inference Engineer, Robotics** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Security Engineer, Detection and Response** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Security Engineer, Application Security** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **IT Support Specialist** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Security Engineer, Application Security** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Full Stack Engineer, Fleet Scheduling** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Manager, Occupancy Planning & Workplace Strategy** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Data Scientist, Product** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Researcher, Safety Oversight** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Support Engineer - San Francisco** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Research Program Manager, Data Acquisition** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Applied AI Architect** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Data Center Design Engineer, Electrical** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Research Engineer / Research Scientist- Personal AGI (Post Training)** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Support Engineer - Dublin** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Research Program Manager** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Researcher, Alignment** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Industry Product Marketing Manager** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Researcher, Training** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Technical Threat Investigator, Threat Intel Engineering** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Security Engineer, Application Security** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Technical Program Manager - Security** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Research Scientist** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Clean Energy and New Technology Lead** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Research Engineer, Frontier Evals & Environments** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Training: ML Framework Engineer** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Researcher, Robustness & Safety Training** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Research Engineer, Retrieval & Search, Applied Engineering** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Product Manager - Programmatic Monetization** (InMobi) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Product Analyst II** (InMobi) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Manager- Application Security** (InMobi) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Lead - Executive Assistant** (InMobi) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Intern - Creative & Communications, People Team** (InMobi) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Director - Programmatic Monetization** (InMobi) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Director – Product Management, Commerce Exchange** (InMobi) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Applied Scientist – User Intelligence** (InMobi) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Applied Scientist III** (InMobi) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Applied Scientist III** (InMobi) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Video Editor Intern** (Groww) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Assistant Manager - Internal Audit** (Groww) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Sales Engineer** (Atlan) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Enterprise Account Executive - SF/Bay Area** (Atlan) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Associate Business Development Representative** (Atlan) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Business Development Representative** (Atlan) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Enterprise Account Executive - West** (Atlan) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Security Engineer - Corporate Security** (Atlan) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Product Manager - User Platform** (Spotify) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Product Manager - Customer Service Platform** (Spotify) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Data Scientist, Company Planning & Execution** (Spotify) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Data Scientist - Music Promotion** (Spotify) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Data Scientist - Music Mission** (Spotify) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Threat Research Engineer** (GitLab) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Support Engineer, U.S. Government Support** (GitLab) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Support Engineer (AMER)** (GitLab) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Staff Solutions Architect, AI Subject Matter Expert** (GitLab) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Staff Solutions Architect, AI Subject Matter Expert** (GitLab) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Staff Security Researcher** (GitLab) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Staff Security Governance Engineer, Policies & Standards** (GitLab) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Staff Product Security Architect** (GitLab) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Staff Product Manager,  RevOps & Finance Systems** (GitLab) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Staff Forward Deployed Engineer** (GitLab) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Staff Enterprise Architect** (GitLab) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Staff Corporate Security Engineer** (GitLab) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Sr. Manager, Solutions Architect SME** (GitLab) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Solutions Architect, Public Sector - West** (GitLab) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Solutions Architect, Public Sector - East** (GitLab) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Solutions Architect, New Business, EMEA** (GitLab) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Support Engineer** (GitLab) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Support Engineer** (GitLab) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Solutions Architect- Sydney** (GitLab) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Solutions Architect (Singapore)** (GitLab) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Solutions Architect Operations Manager** (GitLab) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Solutions Architect** (GitLab) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Solutions Architect** (GitLab) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Security Risk Engineer** (GitLab) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Security Engineer, Security Incident Response Team (SIRT) - EMEA** (GitLab) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Security Engineer, Incident Response Team (Australia)** (GitLab) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Release Engineer** (GitLab) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Professional Services Technical Architect - Security** (GitLab) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Professional Services Engineer - PubSec - US Only** (GitLab) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Professional Services Engineer- PubSec - DC Metro** (GitLab) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Professional Services Engineer, Japan** (GitLab) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Professional Services Engineer** (GitLab) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Product Manager, CRM & GTM Systems** (GitLab) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior People Business Partner, Engineering** (GitLab) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Partner Solutions Architect, Strategic Partnerships** (GitLab) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Manager of Success Architects** (GitLab) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Fullstack Engineer, Marketing** (GitLab) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Director, Global SME Solutions Architecture** (GitLab) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Developer Advocate** (GitLab) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Customer Success Engineer, Japan** (GitLab) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Customer Success Architect - Singapore** (GitLab) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Customer Success Architect, CEUR** (GitLab) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Assigned Support Engineer (EMEA)** (GitLab) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Assigned Support Engineer (AMER)** (GitLab) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Regional Sales Director, National Security Group** (GitLab) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Professional Services Technical Architect - West** (GitLab) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Professional Services - Technical Architect** (GitLab) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Principal Security Researcher** (GitLab) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Migration Engineer - GitLab Dedicated** (GitLab) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Manager, Support Engineering (AMER)** (GitLab) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Manager, Solutions Architects - San Francisco** (GitLab) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Manager, Customer Success Engineering** (GitLab) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Manager, Assigned Support Engineering (EMEA)** (GitLab) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Lead Internal Events & Production Strategist** (GitLab) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Intermediate Support Engineer (SHIFT)** (GitLab) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Intermediate Security Engineer, Security Incident Response Team (SIRT)** (GitLab) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Intermediate Security Analyst, Vulnerability Operations  (North America)** (GitLab) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Forward Deployed Engineer - EMEA** (GitLab) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Director of Recruiting, Engineering & IT, Bangalore India** (GitLab) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Director, Analytics Engineering** (GitLab) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Demo Architect, EMEA** (GitLab) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Customer Success Engineer, LATAM (Spanish, Portugese)** (GitLab) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Customer Success Architect, Japan** (GitLab) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Customer Success Architect** (GitLab) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **UX Designer - Developer experience** (Canonical) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **UX Designer - Design systems** (Canonical) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Usability Engineer - User Science** (Canonical) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Ubuntu Sales Engineer (Entry-Level)** (Canonical) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Technical Product Marketing Manager - Cybersecurity** (Canonical) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Technical Manager - Automotive and Industrial** (Canonical) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Technical Author (multiple roles and seniority levels)** (Canonical) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Talent Scientist - Graduate Lead** (Canonical) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Staff Security Operations Engineer** (Canonical) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Staff Design Engineer - Cloud Networking UX** (Canonical) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Solutions Architect for Automotive** (Canonical) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Solution Architecture Manager** (Canonical) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Software Architect - Containers / Virtualisation** (Canonical) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Security Operations Engineer** (Canonical) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Jira Administrator** (Canonical) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Security Risk Management Specialist** (Canonical) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Salesforce/NetSuite Engineering Manager, Commercial Systems** (Canonical) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Python Engineering Manager, Commercial Systems** (Canonical) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Public Cloud Solution Architect** (Canonical) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Public Cloud Project Manager** (Canonical) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Project Manager - Ubuntu Embedded Systems** (Canonical) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Project Manager - Ubuntu Embedded Systems** (Canonical) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Project Manager - Ubuntu Embedded Systems** (Canonical) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Product Manager - Security** (Canonical) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Product Manager - Cloud** (Canonical) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Linux Desktop Support Associate (London UK office)** (Canonical) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Lead Data Governance Engineer** (Canonical) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **IoT Solutions Architecture Manager (Americas only)** (Canonical) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **IoT Field Engineer - China & Region** (Canonical) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Internal Auditor** (Canonical) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Information Systems - Open Source Technical Architect** (Canonical) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Head of Security Operations** (Canonical) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Graduate Talent Scientist** (Canonical) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Graduate Sales Development Representative (UK)** (Canonical) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Graduate Sales Development Representative - Canada (Remote)** (Canonical) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Graduate Sales Development Representative** (Canonical) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Graduate Partner Marketing Manager** (Canonical) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Graduate HR Generalist - APAC** (Canonical) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Graduate HR Generalist - Americas** (Canonical) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Graduate Customer Success Manager** (Canonical) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Golang Engineering Manager, Commercial Systems** (Canonical) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Global Head of Cloud Alliances** (Canonical) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **GitOps Engineering Manager** (Canonical) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Engineering Manager - Python and K8s** (Canonical) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Engineering Manager, Commercial Systems** (Canonical) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Engineering Director - Commercial Systems** (Canonical) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Engineering Director - Business Data** (Canonical) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Embedded Linux Consultant - Japan** (Canonical) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Cloud Solutions Architect - Alliances** (Canonical) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Cloud Professional Services Manager** (Canonical) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Cloud Alliances Business Development Lead** (Canonical) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Graduate Software Engineer, Open Source and Linux, Canonical Ubuntu** (Canonical) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Intermediate Backend Engineer, India** (GitLab) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+
+## Source Failures and Warnings (2)
+- **Thoughtworks (GREENHOUSE)** (`src-gh-thoughtworks`): Failed to fetch Greenhouse board "thoughtworks": The operation was aborted due to timeout
+- **Grafana Labs (GREENHOUSE)** (`src-gh-grafanalabs`): Failed to fetch Greenhouse board "grafanalabs": The operation was aborted due to timeout

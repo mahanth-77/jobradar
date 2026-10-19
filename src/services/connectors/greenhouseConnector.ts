@@ -7,6 +7,8 @@ import type {
 } from '../../types/job'
 import type { JobSource } from '../../types/source'
 import type { IJobSourceConnector, ConnectorScanResult } from './types'
+import { isSoftwareEngineeringRole } from '../verification/roleClassifier'
+import { evaluateCandidateEligibility } from '../verification/eligibilityClassifier'
 
 export interface GreenhouseJobApiItem {
   id: number
@@ -472,40 +474,24 @@ export class GreenhouseJobBoardConnector implements IJobSourceConnector {
 
         const plainDescription = sanitizeHtmlContent(raw.content)
         const primaryDept = raw.departments && raw.departments.length > 0 ? raw.departments[0].name : undefined
-        const category = classifyRoleCategory(raw.title, primaryDept)
-        const locInfo = determineWorkArrangementAndEligibility(raw.location?.name)
-        const expInfo = extractExperienceCriteria(raw.title, plainDescription)
-
-        // Keep technical and engineering opportunities; filter out pure sales/HR roles from tech categories
-        const titleLower = raw.title.toLowerCase()
-        const isTechnical =
-          titleLower.includes('engineer') ||
-          titleLower.includes('developer') ||
-          titleLower.includes('programmer') ||
-          titleLower.includes('architect') ||
-          titleLower.includes('sre') ||
-          titleLower.includes('devops') ||
-          titleLower.includes('qa') ||
-          titleLower.includes('sdet') ||
-          titleLower.includes('cloud') ||
-          titleLower.includes('intern') ||
-          titleLower.includes('graduate') ||
-          titleLower.includes('kernel') ||
-          titleLower.includes('systems') ||
-          titleLower.includes('security') ||
-          (raw.departments && raw.departments.some(d => d.name.toLowerCase().includes('engineering')))
-
-        if (!isTechnical) {
-          // Skip non-engineering listings (e.g. Sales Account Executive, Legal Counsel)
+        
+        // Comprehensive software engineering role validation
+        const roleEval = isSoftwareEngineeringRole(raw.title, primaryDept, plainDescription)
+        if (!roleEval.isSoftwareEngineering) {
+          // Strictly exclude non-engineering roles (Sales, HR, Recruiter, Marketing, Legal, Ops)
           continue
         }
+
+        const category = roleEval.category === 'non_technical' ? 'software_engineer' : roleEval.category
+        const locInfo = determineWorkArrangementAndEligibility(raw.location?.name)
+        const expInfo = evaluateCandidateEligibility(raw.title, plainDescription)
 
         const jobListing: JobListing = {
           id: `${this.sourceInfo.id}-${raw.id}`,
           sourceJobId: String(raw.id),
           title: raw.title.trim(),
           employer: this.employerName,
-          description: plainDescription.slice(0, 1200) || `${raw.title} at ${this.employerName}`,
+          description: plainDescription.slice(0, 360).trim() + (plainDescription.length > 360 ? '...' : '') || `${raw.title} at ${this.employerName}`,
           category,
           experienceLevel: expInfo.level,
           experienceLabel: expInfo.label,

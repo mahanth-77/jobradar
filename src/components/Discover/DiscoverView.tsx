@@ -67,6 +67,8 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
   const [onlyExactJobPages, setOnlyExactJobPages] = useState(false)
   const [provenanceFilter, setProvenanceFilter] = useState<'all' | 'live' | 'sample'>('all')
   const [sortBy, setSortBy] = useState<'newest' | 'employer'>('newest')
+  const [currentPage, setCurrentPage] = useState(1)
+  const PAGE_SIZE = 40
 
   const [activeJobForDrawer, setActiveJobForDrawer] = useState<JobListing | null>(null)
 
@@ -78,18 +80,21 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
     setSelectedCategories(prev =>
       prev.includes(cat) ? prev.filter(c => c !== cat) : [...prev, cat]
     )
+    setCurrentPage(1)
   }
 
   const toggleExperience = (exp: ExperienceLevel) => {
     setSelectedExperience(prev =>
       prev.includes(exp) ? prev.filter(e => e !== exp) : [...prev, exp]
     )
+    setCurrentPage(1)
   }
 
   const toggleRemote = (rem: RemoteEligibility) => {
     setSelectedRemote(prev =>
       prev.includes(rem) ? prev.filter(r => r !== rem) : [...prev, rem]
     )
+    setCurrentPage(1)
   }
 
   const resetAllFilters = () => {
@@ -103,6 +108,7 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
     setOnly2026OrFresher(false)
     setOnlyExactJobPages(false)
     setProvenanceFilter('all')
+    setCurrentPage(1)
   }
 
   const hasActiveFilters =
@@ -168,10 +174,14 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
 
       // 2026 or Fresher shortcut
       if (only2026OrFresher) {
+        if (job.isExperienceUnspecified) return false
+        if (job.experienceLevel === 'experienced_3_plus_yoe') return false
+        if (job.eligibility.maxExperienceYearsRequired !== undefined && job.eligibility.maxExperienceYearsRequired > 2) return false
         const isEntry =
           job.experienceLevel === '2026_graduate' ||
           job.experienceLevel === 'fresher_0_yoe' ||
           job.experienceLevel === '0_to_1_yoe' ||
+          job.experienceLevel === '1_to_2_yoe' ||
           job.eligibility.accepts2026Grads ||
           job.eligibility.acceptsFreshers
         if (!isEntry) return false
@@ -211,6 +221,12 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
     provenanceFilter,
     sortBy,
   ])
+
+  const totalPages = Math.max(1, Math.ceil(filteredJobs.length / PAGE_SIZE))
+  const paginatedJobs = useMemo(() => {
+    const start = (currentPage - 1) * PAGE_SIZE
+    return filteredJobs.slice(start, start + PAGE_SIZE)
+  }, [filteredJobs, currentPage])
 
   return (
     <div className="view-content-area">
@@ -467,17 +483,85 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
           </button>
         </div>
       ) : (
-        <div className="job-cards-grid">
-          {filteredJobs.map(job => (
-            <JobCard
-              key={job.id}
-              job={job}
-              isSaved={savedJobIds.includes(job.id)}
-              onToggleSave={onToggleSave}
-              onSelectJob={setActiveJobForDrawer}
-            />
-          ))}
-        </div>
+        <>
+          <div className="job-cards-grid">
+            {paginatedJobs.map(job => (
+              <JobCard
+                key={job.id}
+                job={job}
+                isSaved={savedJobIds.includes(job.id)}
+                onToggleSave={onToggleSave}
+                onSelectJob={setActiveJobForDrawer}
+              />
+            ))}
+          </div>
+
+          {totalPages > 1 && (
+            <div
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                flexWrap: 'wrap',
+                gap: '12px',
+                marginTop: '24px',
+                padding: '12px 18px',
+                background: 'var(--bg-surface)',
+                borderRadius: 'var(--radius-md)',
+                border: '1px solid var(--border-subtle)',
+              }}
+            >
+              <div style={{ fontSize: '13px', color: 'var(--text-secondary)' }}>
+                Showing <strong>{(currentPage - 1) * PAGE_SIZE + 1}</strong> –{' '}
+                <strong>{Math.min(currentPage * PAGE_SIZE, filteredJobs.length)}</strong> of{' '}
+                <strong>{filteredJobs.length}</strong> opportunities
+              </div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                <button
+                  type="button"
+                  className="btn-secondary"
+                  onClick={() => setCurrentPage(p => Math.max(1, p - 1))}
+                  disabled={currentPage === 1}
+                  style={{
+                    opacity: currentPage === 1 ? 0.4 : 1,
+                    cursor: currentPage === 1 ? 'not-allowed' : 'pointer',
+                    padding: '6px 14px',
+                    fontSize: '12px',
+                  }}
+                >
+                  Previous
+                </button>
+                <span
+                  style={{
+                    fontSize: '12px',
+                    fontWeight: 600,
+                    padding: '6px 12px',
+                    background: 'var(--bg-card)',
+                    borderRadius: 'var(--radius-sm)',
+                    border: '1px solid var(--border-subtle)',
+                    color: 'var(--text-primary)',
+                  }}
+                >
+                  Page {currentPage} of {totalPages}
+                </span>
+                <button
+                  type="button"
+                  className="btn-secondary"
+                  onClick={() => setCurrentPage(p => Math.min(totalPages, p + 1))}
+                  disabled={currentPage === totalPages}
+                  style={{
+                    opacity: currentPage === totalPages ? 0.4 : 1,
+                    cursor: currentPage === totalPages ? 'not-allowed' : 'pointer',
+                    padding: '6px 14px',
+                    fontSize: '12px',
+                  }}
+                >
+                  Next
+                </button>
+              </div>
+            </div>
+          )}
+        </>
       )}
 
       {/* Drawer */}

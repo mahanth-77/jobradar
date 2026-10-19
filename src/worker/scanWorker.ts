@@ -95,7 +95,12 @@ export async function executeScheduledDailyScan(
     const digestJsonPath = path.join(targetDir, 'latest-digest.json')
     const digestMdPath = path.join(targetDir, 'latest-digest.md')
 
-    fs.writeFileSync(jobsJsonPath, JSON.stringify(currentCatalog, null, 2), 'utf-8')
+    const compactedCatalog = currentCatalog.map(job => ({
+      ...job,
+      description: job.description.length > 360 ? job.description.slice(0, 360).trim() + '...' : job.description,
+    }))
+
+    fs.writeFileSync(jobsJsonPath, JSON.stringify(compactedCatalog), 'utf-8')
     fs.writeFileSync(digestJsonPath, JSON.stringify(digest, null, 2), 'utf-8')
     fs.writeFileSync(digestMdPath, markdownSummary, 'utf-8')
 

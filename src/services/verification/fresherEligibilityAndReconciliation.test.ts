@@ -7,6 +7,8 @@ import {
 import { parseLeverWorkplaceAndLocations } from '../connectors/leverConnector'
 import { verifyJobUrl, deriveVerificationStatus } from './urlVerifier'
 import { LocalJobRepository } from '../storage/jobRepository'
+import { evaluateCandidateEligibility } from './eligibilityClassifier'
+import { isSoftwareEngineeringRole } from './roleClassifier'
 import type { JobListing } from '../../types/job'
 
 describe('JobRadar — Production Integrity and Fresher Job Discovery', () => {
@@ -279,6 +281,118 @@ describe('JobRadar — Production Integrity and Fresher Job Discovery', () => {
       expect(rec.responseType).toBe('timeout')
       expect(deriveVerificationStatus(rec)).toBe('Needs recheck')
       expect(deriveVerificationStatus(rec)).not.toBe('Closed')
+    })
+  })
+
+  describe('6. P0 Contradictory Cases & Strict Candidate Eligibility', () => {
+    it('contradiction: title says "New Grad" but description specifies 3+ years required -> strictly excluded from fresher/2026', () => {
+      const res = evaluateCandidateEligibility(
+        'Software Engineer - New Grad',
+        'Requirements: Minimum 3+ years of professional backend software development experience in Java.'
+      )
+      expect(res.level).toBe('experienced_3_plus_yoe')
+      expect(res.acceptsFreshers).toBe(false)
+      expect(res.accepts2026).toBe(false)
+      expect(res.maxExperienceYears).toBe(3)
+    })
+
+    it('contradiction: generic "Software Engineer" title but senior 5+ years required in description -> strictly excluded from fresher', () => {
+      const res = evaluateCandidateEligibility(
+        'Software Engineer, Platform Core',
+        'Qualifications: 5+ years designing distributed storage engines and microservices in Go or C++.'
+      )
+      expect(res.level).toBe('experienced_3_plus_yoe')
+      expect(res.acceptsFreshers).toBe(false)
+      expect(res.accepts2026).toBe(false)
+    })
+
+    it('contradiction: internship requiring current student enrollment vs new graduate', () => {
+      const res = evaluateCandidateEligibility(
+        'Software Engineering Intern (Summer 2026)',
+        'Candidates must be actively enrolled in an undergraduate degree program and returning to school following completion of the internship.'
+      )
+      expect(res.level).toBe('2026_graduate')
+      expect(res.label).toBe('Internship (Enrolled Students)')
+      expect(res.accepts2026).toBe(true)
+      expect(res.acceptsFreshers).toBe(true)
+    })
+
+    it('contradiction: role accepting only 2027 graduates -> ineligible for 2026 graduate candidate', () => {
+      const res = evaluateCandidateEligibility(
+        'Software Engineer Intern',
+        'Targeting students graduating in 2027 or 2028 only.'
+      )
+      expect(res.accepts2026).toBe(false)
+    })
+
+    it('contradiction: role with no stated experience requirement is preserved as experience_not_specified without guessing', () => {
+      const res = evaluateCandidateEligibility(
+        'Software Engineer, Payments',
+        'Build mission-critical payment workflows. Familiarity with SQL, REST APIs, and microservices architecture.'
+      )
+      expect(res.level).toBe('experience_not_specified')
+      expect(res.label).toBe('Experience not specified')
+      expect(res.isUnspecified).toBe(true)
+      expect(res.accepts2026).toBe(false)
+      expect(res.acceptsFreshers).toBe(false)
+    })
+
+    it('accepts genuine 0-2 years entry-level requirement', () => {
+      const res = evaluateCandidateEligibility(
+        'Software Engineer',
+        'Qualifications: 0-2 years of software development experience. Fresh graduates with strong programming fundamentals welcome.'
+      )
+      expect(res.level).toBe('0_to_1_yoe')
+      expect(res.acceptsFreshers).toBe(true)
+      expect(res.accepts2026).toBe(true)
+      expect(res.maxExperienceYears).toBe(2)
+    })
+  })
+
+  describe('7. P0 Software Engineering Role Relevance', () => {
+    it('accepts genuine software engineering disciplines', () => {
+      const roles = [
+        'Software Development Engineer I (SDE 1)',
+        'Associate Software Engineer',
+        'Junior Backend Developer',
+        'Java Backend Engineer',
+        'Spring Boot Developer',
+        'Full Stack Software Engineer',
+        'Frontend Developer (React)',
+        'Android Software Engineer',
+        'iOS Developer',
+        'SDET / QA Automation Engineer',
+        'DevOps / Site Reliability Engineer (SRE)',
+        'Cloud Infrastructure Engineer',
+        'Developer Tools Engineer',
+        'AI Application Software Engineer',
+      ]
+
+      for (const title of roles) {
+        const evalResult = isSoftwareEngineeringRole(title, 'Engineering', 'Coding and building software services')
+        expect(evalResult.isSoftwareEngineering, `Expected "${title}" to be accepted as software engineering`).toBe(true)
+        expect(evalResult.category).not.toBe('non_technical')
+      }
+    })
+
+    it('strictly excludes non-engineering disciplines even if title mentions "Intern" or "Graduate"', () => {
+      const nonTechRoles = [
+        'HR Intern',
+        'Sales Development Representative (Graduate)',
+        'Marketing Intern',
+        'Legal Counsel',
+        'Account Executive',
+        'Technical Recruiter',
+        'Customer Support Specialist',
+        'Finance Analyst Intern',
+        'Operations Coordinator',
+      ]
+
+      for (const title of nonTechRoles) {
+        const evalResult = isSoftwareEngineeringRole(title, 'Business', 'Non-coding operations and administration')
+        expect(evalResult.isSoftwareEngineering, `Expected "${title}" to be excluded as non-technical`).toBe(false)
+        expect(evalResult.category).toBe('non_technical')
+      }
     })
   })
 })

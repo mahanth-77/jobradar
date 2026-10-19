@@ -5,11 +5,9 @@ import type {
 } from '../../types/job'
 import type { JobSource } from '../../types/source'
 import type { IJobSourceConnector, ConnectorScanResult } from './types'
-import {
-  sanitizeHtmlContent,
-  classifyRoleCategory,
-  extractExperienceCriteria,
-} from './greenhouseConnector'
+import { sanitizeHtmlContent } from './greenhouseConnector'
+import { isSoftwareEngineeringRole } from '../verification/roleClassifier'
+import { evaluateCandidateEligibility } from '../verification/eligibilityClassifier'
 
 export interface LeverCategories {
   commitment?: string
@@ -228,36 +226,18 @@ export class LeverJobBoardConnector implements IJobSourceConnector {
         }
         seenIds.add(raw.id)
 
-        const titleLower = raw.text.toLowerCase()
-        const teamLower = (raw.categories?.team || '').toLowerCase()
-        const deptLower = (raw.categories?.department || '').toLowerCase()
+        const plainDesc = raw.descriptionPlain || sanitizeHtmlContent(raw.description || raw.descriptionBody)
+        const primaryDept = raw.categories?.department || raw.categories?.team
 
-        // Filter to technical / engineering / product development roles
-        const isTechnical =
-          titleLower.includes('engineer') ||
-          titleLower.includes('developer') ||
-          titleLower.includes('programmer') ||
-          titleLower.includes('architect') ||
-          titleLower.includes('sre') ||
-          titleLower.includes('devops') ||
-          titleLower.includes('data') ||
-          titleLower.includes('qa') ||
-          titleLower.includes('sdet') ||
-          titleLower.includes('cloud') ||
-          titleLower.includes('platform') ||
-          titleLower.includes('intern') ||
-          titleLower.includes('graduate') ||
-          teamLower.includes('engineering') ||
-          deptLower.includes('engineering')
-
-        if (!isTechnical) {
+        // Comprehensive software engineering role validation
+        const roleEval = isSoftwareEngineeringRole(raw.text, primaryDept, plainDesc)
+        if (!roleEval.isSoftwareEngineering) {
           continue
         }
 
-        const plainDesc = raw.descriptionPlain || sanitizeHtmlContent(raw.description || raw.descriptionBody)
-        const category = classifyRoleCategory(raw.text, raw.categories?.department || raw.categories?.team)
+        const category = roleEval.category === 'non_technical' ? 'software_engineer' : roleEval.category
         const workplaceInfo = parseLeverWorkplaceAndLocations(raw.workplaceType, raw.categories, raw.country)
-        const expInfo = extractExperienceCriteria(raw.text, plainDesc)
+        const expInfo = evaluateCandidateEligibility(raw.text, plainDesc)
 
         const jobListing: JobListing = {
           id: `${this.sourceInfo.id}-${raw.id}`,
@@ -279,7 +259,7 @@ export class LeverJobBoardConnector implements IJobSourceConnector {
           employmentType:
             raw.categories?.commitment?.toLowerCase().includes('intern')
               ? 'internship'
-              : category === 'internship_graduate_program'
+              : expInfo.accepts2026 && expInfo.maxExperienceYears === 0
               ? 'graduate_program'
               : 'full_time',
           workArrangement: workplaceInfo.workArrangement,

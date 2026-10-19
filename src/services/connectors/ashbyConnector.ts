@@ -6,11 +6,9 @@ import type {
 } from '../../types/job'
 import type { JobSource } from '../../types/source'
 import type { IJobSourceConnector, ConnectorScanResult } from './types'
-import {
-  sanitizeHtmlContent,
-  classifyRoleCategory,
-  extractExperienceCriteria,
-} from './greenhouseConnector'
+import { sanitizeHtmlContent } from './greenhouseConnector'
+import { isSoftwareEngineeringRole } from '../verification/roleClassifier'
+import { evaluateCandidateEligibility } from '../verification/eligibilityClassifier'
 
 export interface AshbyLocationItem {
   location?: string
@@ -242,41 +240,16 @@ export class AshbyJobBoardConnector implements IJobSourceConnector {
         // Skip non-listed jobs if specified
         if (item.isListed === false) continue
 
-        // Filter to technical / engineering / research / data opportunities
-        const titleLower = item.title.toLowerCase()
-        const deptLower = (item.department || '').toLowerCase()
-        const teamLower = (item.team || '').toLowerCase()
-        const isTechnical =
-          titleLower.includes('engineer') ||
-          titleLower.includes('developer') ||
-          titleLower.includes('programmer') ||
-          titleLower.includes('architect') ||
-          titleLower.includes('sre') ||
-          titleLower.includes('devops') ||
-          titleLower.includes('qa') ||
-          titleLower.includes('sdet') ||
-          titleLower.includes('cloud') ||
-          titleLower.includes('intern') ||
-          titleLower.includes('graduate') ||
-          titleLower.includes('kernel') ||
-          titleLower.includes('systems') ||
-          titleLower.includes('security') ||
-          titleLower.includes('research') ||
-          titleLower.includes('scientist') ||
-          titleLower.includes('platform') ||
-          titleLower.includes('infra') ||
-          titleLower.includes('data') ||
-          deptLower.includes('engineering') ||
-          deptLower.includes('research') ||
-          deptLower.includes('product') ||
-          teamLower.includes('engineering') ||
-          teamLower.includes('research')
+        const description = item.descriptionPlain || (item.descriptionHtml ? sanitizeHtmlContent(item.descriptionHtml) : '')
+        const primaryDept = item.department || item.team
 
-        if (!isTechnical) {
+        // Comprehensive software engineering role validation
+        const roleEval = isSoftwareEngineeringRole(item.title, primaryDept, description)
+        if (!roleEval.isSoftwareEngineering) {
           continue
         }
 
-        const description = item.descriptionPlain || (item.descriptionHtml ? sanitizeHtmlContent(item.descriptionHtml) : '')
+        const category = roleEval.category === 'non_technical' ? 'software_engineer' : roleEval.category
         const { workArrangement, remoteEligibility, locationString, allowedCountries } =
           parseAshbyWorkplaceAndLocations(
             item.workplaceType,
@@ -285,9 +258,13 @@ export class AshbyJobBoardConnector implements IJobSourceConnector {
             item.secondaryLocations
           )
 
-        const experienceCriteria = extractExperienceCriteria(item.title, description)
-        const category = classifyRoleCategory(item.title, item.department || item.team || '')
-        const employmentType = normalizeAshbyEmploymentType(item.employmentType)
+        const experienceCriteria = evaluateCandidateEligibility(item.title, description)
+        const employmentType =
+          normalizeAshbyEmploymentType(item.employmentType) === 'internship'
+            ? 'internship'
+            : experienceCriteria.accepts2026 && experienceCriteria.maxExperienceYears === 0
+            ? 'graduate_program'
+            : 'full_time'
 
         const directApplyUrl = item.applyUrl || item.jobUrl || `https://jobs.ashbyhq.com/${this.boardToken}/${item.id}/application`
         const publicJobPageUrl = item.jobUrl || `https://jobs.ashbyhq.com/${this.boardToken}/${item.id}`
@@ -310,7 +287,7 @@ export class AshbyJobBoardConnector implements IJobSourceConnector {
           sourceJobId: String(item.id),
           title: item.title.trim(),
           employer: this.employerName,
-          description: description ? description.slice(0, 800) : 'Job details available on official career page.',
+          description: description ? (description.slice(0, 360).trim() + (description.length > 360 ? '...' : '')) : 'Job details available on official career page.',
           category,
           experienceLevel: experienceCriteria.level,
           experienceLabel: experienceCriteria.label,
@@ -320,6 +297,7 @@ export class AshbyJobBoardConnector implements IJobSourceConnector {
             sourceQuote: experienceCriteria.sourceQuote,
             accepts2026Grads: experienceCriteria.accepts2026,
             acceptsFreshers: experienceCriteria.acceptsFreshers,
+            maxExperienceYearsRequired: experienceCriteria.maxExperienceYears,
           },
           employmentType,
           workArrangement,

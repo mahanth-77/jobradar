@@ -73,7 +73,11 @@ export function App() {
   }
 
   useEffect(() => {
-    const init = async () => {
+    // 1. Instant local render: load cached jobs from storage immediately without network blocking
+    refreshAllData()
+
+    // 2. Background feed hydration: reconcile published feed asynchronously
+    const hydrateRemoteFeed = async () => {
       try {
         if (typeof window !== 'undefined' && typeof fetch !== 'undefined') {
           const res = await fetch(getFeedUrl('latest-jobs.json'))
@@ -87,14 +91,15 @@ export function App() {
               // Ignore digest parsing errors
             }
             await jobRepository.reconcileRemoteFeed(remoteJobs, remoteDigest)
+            await refreshAllData()
           }
         }
       } catch {
         // Offline or test environment fallback
       }
-      await refreshAllData()
     }
-    init()
+
+    hydrateRemoteFeed()
   }, [])
 
   // Action handlers
