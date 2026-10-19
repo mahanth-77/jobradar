@@ -81,7 +81,7 @@ export function evaluateCandidateEligibility(
 
   // 3. SENIORITY IN TITLE CHECK (Senior, Staff, Principal, Lead, Architect, Director, Manager)
   const isSeniorTitle =
-    /\b(?:senior|staff|principal|lead|director|head of|vp|architect|manager)\b/i.test(tLower) &&
+    /\b(?:senior|sr\.?|staff|principal|lead|director|head of|vp|architect|manager)\b/i.test(tLower) &&
     !/\b(?:intern|internship|co-op)\b/i.test(tLower)
   if (isSeniorTitle) {
     return {
@@ -95,6 +95,25 @@ export function evaluateCandidateEligibility(
       accepts2026: false,
       acceptsFreshers: false,
       maxExperienceYears: 5,
+    }
+  }
+
+  // 3b. MID / SENIOR LEVEL NUMBERING CHECK (SDE II, SWE 2, Level 2+, Software Engineer II, etc.)
+  const isMidOrSeniorLevel =
+    /\b(?:sde|swe|software\s+engineer|developer|systems\s+engineer)\s*(?:ii|iii|iv|v|2|3|4|5)\b/i.test(tLower) ||
+    /\b(?:level|lvl|l)[-\s]*(?:2|3|4|5|6)\b/i.test(tLower)
+  if (isMidOrSeniorLevel && !isInternship) {
+    return {
+      level: 'experienced_3_plus_yoe',
+      label: 'Mid / Senior Level (L2+ / SDE II+)',
+      fresherCategory: 'not_fresher_eligible',
+      isUnspecified: false,
+      isAmbiguous: false,
+      summary: 'Mid or senior level technical role (Level II+ / SDE II+). Requires 2+ years of professional experience.',
+      sourceQuote: `Title explicitly designates mid/senior level: "${t}".`,
+      accepts2026: false,
+      acceptsFreshers: false,
+      maxExperienceYears: 3,
     }
   }
 
@@ -211,7 +230,7 @@ export function evaluateCandidateEligibility(
 
   // 7. NEW GRAD / GRADUATE PROGRAM (General degree holders, GETs)
   const isNewGradTitle =
-    /\b(?:new\s*grad|university\s*grad|campus\s*grad|college\s*grad|campus\s*hire|graduate\s*software\s*engineer|graduate\s*(?:engineer\s*)?trainee|graduate\s*systems\s*engineer|graduate\s*developer|graduate\s*technical|university\s*graduate\s*software\s*engineer)\b/i.test(
+    /\b(?:new\s*grad|university\s*grad|campus\s*grad|college\s*grad|campus\s*hire|graduate\s*software\s*engineer|graduate\s*(?:engineer\s*)?trainee|graduate\s*systems\s*engineer|graduate\s*developer|graduate\s*technical|university\s*graduate\s*software\s*engineer|graduate[\s-]level)\b/i.test(
       tLower
     )
   const isNewGradContent =

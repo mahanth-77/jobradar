@@ -3,8 +3,9 @@ import type { IJobSourceConnector } from '../connectors/types'
 import { GreenhouseJobBoardConnector } from '../connectors/greenhouseConnector'
 import { LeverJobBoardConnector } from '../connectors/leverConnector'
 import { AshbyJobBoardConnector } from '../connectors/ashbyConnector'
+import { SmartRecruitersJobBoardConnector } from '../connectors/smartRecruitersConnector'
 
-export type ATSPlatform = 'greenhouse' | 'lever' | 'ashby'
+export type ATSPlatform = 'greenhouse' | 'lever' | 'ashby' | 'smartrecruiters'
 
 export type EmployerCategory =
   | 'indian_tech'
@@ -1099,6 +1100,129 @@ export const EMPLOYER_SOURCE_REGISTRY: EmployerSourceDefinition[] = [
     notes: 'Cyber risk quantification and AI security platform incubated at IIT Bombay with Bengaluru engineering office.',
     tier: 1,
   },
+  // ==========================================
+  // VERIFIED DIRECTORY ADDITIONS (SmartRecruiters & Greenhouse)
+  // ==========================================
+  {
+    id: 'src-sr-servicenow',
+    companyName: 'ServiceNow',
+    platform: 'smartrecruiters',
+    boardToken: 'servicenow',
+    careersUrl: 'https://careers.servicenow.com',
+    headquarters: 'Santa Clara, USA (Major Hyderabad & Bengaluru R&D Hubs)',
+    country: 'India',
+    category: 'global_enterprise',
+    hiringInIndia: true,
+    remoteFriendly: true,
+    verifiedWorking: true,
+    notes: 'Global enterprise cloud platform leader with 700+ openings and major R&D centers in Hyderabad and Bengaluru.',
+    tier: 1,
+  },
+  {
+    id: 'src-sr-westerndigital',
+    companyName: 'Western Digital',
+    platform: 'smartrecruiters',
+    boardToken: 'westerndigital',
+    careersUrl: 'https://jobs.smartrecruiters.com/WesternDigital',
+    headquarters: 'San Jose, USA (Bengaluru R&D Hub)',
+    country: 'India',
+    category: 'global_enterprise',
+    hiringInIndia: true,
+    remoteFriendly: false,
+    verifiedWorking: true,
+    notes: 'Global data storage pioneer with major systems, firmware, and software engineering teams in Bengaluru.',
+    tier: 1,
+  },
+  {
+    id: 'src-sr-freshworks',
+    companyName: 'Freshworks',
+    platform: 'smartrecruiters',
+    boardToken: 'freshworks',
+    careersUrl: 'https://www.freshworks.com/company/careers',
+    headquarters: 'San Mateo, USA / Chennai, India',
+    country: 'India',
+    category: 'indian_tech',
+    hiringInIndia: true,
+    remoteFriendly: true,
+    verifiedWorking: true,
+    notes: 'Global SaaS enterprise founded in Chennai with large engineering hubs across Chennai, Bengaluru, and Hyderabad.',
+    tier: 1,
+  },
+  {
+    id: 'src-sr-swiggy',
+    companyName: 'Swiggy',
+    platform: 'smartrecruiters',
+    boardToken: 'swiggy',
+    careersUrl: 'https://careers.swiggy.com',
+    headquarters: 'Bengaluru, India',
+    country: 'India',
+    category: 'indian_tech',
+    hiringInIndia: true,
+    remoteFriendly: true,
+    verifiedWorking: true,
+    notes: 'Leading Indian on-demand delivery and quick-commerce platform with major engineering operations in Bengaluru.',
+    tier: 1,
+  },
+  {
+    id: 'src-sr-ixigo',
+    companyName: 'ixigo',
+    platform: 'smartrecruiters',
+    boardToken: 'ixigo',
+    careersUrl: 'https://www.ixigo.com/about/careers',
+    headquarters: 'Gurugram, India',
+    country: 'India',
+    category: 'indian_tech',
+    hiringInIndia: true,
+    remoteFriendly: false,
+    verifiedWorking: true,
+    notes: 'Indian travel and mobility tech platform hiring backend and mobile software engineers in Gurugram.',
+    tier: 1,
+  },
+  {
+    id: 'src-gh-toyotaconnected',
+    companyName: 'Toyota Connected',
+    platform: 'greenhouse',
+    boardToken: 'toyotaconnected',
+    careersUrl: 'https://toyotaconnected.com/careers',
+    headquarters: 'Plano, TX / Bengaluru, India',
+    country: 'India',
+    category: 'global_enterprise',
+    hiringInIndia: true,
+    remoteFriendly: true,
+    verifiedWorking: true,
+    notes: 'Toyota mobility technology and connected vehicle software engineering subsidiary.',
+    tier: 2,
+  },
+  {
+    id: 'src-sr-lendingkart',
+    companyName: 'Lendingkart',
+    platform: 'smartrecruiters',
+    boardToken: 'lendingkart',
+    careersUrl: 'https://www.lendingkart.com/careers',
+    headquarters: 'Bengaluru / Ahmedabad, India',
+    country: 'India',
+    category: 'indian_tech',
+    hiringInIndia: true,
+    remoteFriendly: false,
+    verifiedWorking: true,
+    notes: 'Indian MSME digital lending platform hiring backend and distributed systems software engineers.',
+    tier: 2,
+  },
+  {
+    id: 'src-sr-endava',
+    companyName: 'Endava',
+    platform: 'smartrecruiters',
+    boardToken: 'endava',
+    careersUrl: 'https://www.endava.com/careers',
+    headquarters: 'London, UK (Global Delivery Centers)',
+    country: 'India',
+    category: 'global_enterprise',
+    hiringInIndia: true,
+    remoteFriendly: true,
+    verifiedWorking: true,
+    notes: 'Global technology services provider with engineering, DevOps, and cloud delivery operations.',
+    tier: 2,
+  },
 ]
 
 /**
@@ -1116,6 +1240,9 @@ export function convertDefToJobSource(def: EmployerSourceDefinition): JobSource 
   } else if (def.platform === 'ashby') {
     baseUrl = `https://jobs.ashbyhq.com/${def.boardToken}`
     docUrl = 'https://developers.ashbyhq.com/reference/jobboardapioverview'
+  } else if (def.platform === 'smartrecruiters') {
+    baseUrl = `https://jobs.smartrecruiters.com/${def.boardToken}`
+    docUrl = 'https://dev.smartrecruiters.com'
   }
 
   return {
@@ -1152,6 +1279,8 @@ export function createConnectorForSource(
       return new LeverJobBoardConnector(sourceInfo, def.boardToken, def.companyName, customFetch)
     case 'ashby':
       return new AshbyJobBoardConnector(sourceInfo, def.boardToken, def.companyName, customFetch)
+    case 'smartrecruiters':
+      return new SmartRecruitersJobBoardConnector(sourceInfo, def.boardToken, def.companyName, customFetch)
   }
 }
 
@@ -1177,6 +1306,8 @@ export async function validateCandidateSource(
       url = `https://api.lever.co/v0/postings/${boardToken}?mode=json`
     } else if (platform === 'ashby') {
       url = `https://api.ashbyhq.com/posting-api/job-board/${boardToken}`
+    } else if (platform === 'smartrecruiters') {
+      url = `https://api.smartrecruiters.com/v1/companies/${boardToken}/postings?limit=1`
     }
 
     const res = await fetchFn(url)
@@ -1190,6 +1321,8 @@ export async function validateCandidateSource(
       count = Array.isArray(data) ? data.length : 0
     } else if (platform === 'greenhouse' || platform === 'ashby') {
       count = Array.isArray(data.jobs) ? data.jobs.length : 0
+    } else if (platform === 'smartrecruiters') {
+      count = Array.isArray(data.content) ? (data.totalFound || data.content.length) : 0
     }
 
     return { isValid: true, jobCount: count }

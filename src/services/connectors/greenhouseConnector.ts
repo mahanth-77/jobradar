@@ -446,7 +446,7 @@ export class GreenhouseJobBoardConnector implements IJobSourceConnector {
           Accept: 'application/json',
           'User-Agent': 'JobRadar/1.0 (Personal Job Discovery; Contact: developer@local)',
         },
-        signal: AbortSignal.timeout(12000),
+        signal: AbortSignal.timeout(30000),
       })
 
       if (!res.ok) {
