@@ -1,23 +1,43 @@
 {
-  "scanId": "scan-2026-10-19T14-44-35-591Z",
-  "generatedAt": "2026-10-19T14:44:35.595Z",
-  "scanPeriodStart": "2026-10-19T14:44:35.595Z",
-  "scanPeriodEnd": "2026-10-19T14:44:35.595Z",
+  "scanId": "scan-2026-10-19T17-00-00-000Z",
+  "generatedAt": "2026-10-19T17:00:00.000Z",
+  "scanPeriodStart": "2026-10-19T17:00:00.000Z",
+  "scanPeriodEnd": "2026-10-19T17:00:00.000Z",
   "overallOutcome": "success",
   "sourcesAudited": [],
   "summaryCounts": {
-    "totalActiveJobs": 4031,
+    "totalActiveJobs": 4030,
     "newlyDiscoveredCount": 0,
     "materiallyChangedCount": 0,
-    "confirmedClosedCount": 2663,
-    "eligible2026FreshersCount": 190,
-    "unspecifiedExperienceCount": 1245,
-    "indiaEligibleCount": 480,
+    "confirmedClosedCount": 2664,
+    "eligible2026FreshersCount": 189,
+    "unspecifiedExperienceCount": 1244,
+    "indiaEligibleCount": 479,
     "sourceFailuresCount": 0
   },
   "newlyDiscoveredJobs": [],
   "materiallyChangedJobs": [],
   "confirmedClosedJobs": [
+    {
+      "id": "src-gh-cloudsek-6222340004",
+      "sourceJobId": "6222340004",
+      "sourceName": "CloudSEK (GREENHOUSE)",
+      "title": "SDE Intern - Backend",
+      "employer": "CloudSEK",
+      "location": "Bengaluru, Karnataka, India",
+      "workArrangement": "hybrid",
+      "remoteEligibility": "not_remote",
+      "allowedCountries": [
+        "India"
+      ],
+      "experienceLevel": "2026_graduate",
+      "experienceLabel": "Internship (Student)",
+      "isExperienceUnspecified": false,
+      "accepts2026Grads": true,
+      "applyUrl": "https://job-boards.greenhouse.io/cloudsek/jobs/6222340004#app",
+      "discoveredAt": "2026-10-13T03:35:45-04:00",
+      "closureEvidence": "Requisition no longer present on official source portal during full synchronization (Greenhouse API HTTP 404)."
+    },
     {
       "id": "src-gh-netradyne-4722170005",
       "sourceJobId": "4722170005",
@@ -53407,25 +53427,6 @@
       "discoveredAt": "2026-09-28T16:49:37-04:00"
     },
     {
-      "id": "src-gh-cloudsek-6222340004",
-      "sourceJobId": "6222340004",
-      "sourceName": "CloudSEK (GREENHOUSE)",
-      "title": "SDE Intern - Backend",
-      "employer": "CloudSEK",
-      "location": "Bengaluru, Karnataka, India",
-      "workArrangement": "hybrid",
-      "remoteEligibility": "not_remote",
-      "allowedCountries": [
-        "India"
-      ],
-      "experienceLevel": "2026_graduate",
-      "experienceLabel": "Internship (Student)",
-      "isExperienceUnspecified": false,
-      "accepts2026Grads": true,
-      "applyUrl": "https://job-boards.greenhouse.io/cloudsek/jobs/6222340004#app",
-      "discoveredAt": "2026-10-13T03:35:45-04:00"
-    },
-    {
       "id": "src-gh-epicgames-6174265004",
       "sourceJobId": "6174265004",
       "sourceName": "Epic Games (GREENHOUSE)",
@@ -53633,6 +53634,25 @@
       "accepts2026Grads": true,
       "applyUrl": "https://job-boards.greenhouse.io/purestorage/jobs/8249749#app",
       "discoveredAt": "2026-10-06T12:13:27-04:00"
+    },
+    {
+      "id": "src-gh-zscaler-5261571007",
+      "sourceJobId": "5261571007",
+      "sourceName": "Zscaler (GREENHOUSE)",
+      "title": "Software Development Engineer - Java + Distributed Systems",
+      "employer": "Zscaler",
+      "location": "Hyderabad, IND",
+      "workArrangement": "hybrid",
+      "remoteEligibility": "not_remote",
+      "allowedCountries": [
+        "India"
+      ],
+      "experienceLevel": "1_to_2_yoe",
+      "experienceLabel": "0–2 YOE (Fresher Friendly)",
+      "isExperienceUnspecified": false,
+      "accepts2026Grads": true,
+      "applyUrl": "https://job-boards.greenhouse.io/zscaler/jobs/5261571007#app",
+      "discoveredAt": "2026-10-14T23:51:10-04:00"
     },
     {
       "id": "job-ashby-snowflake-ab028e3c-c1cf-4455-8915-8e4e6b0cc9e8",
@@ -56352,25 +56372,6 @@
       "discoveredAt": "2026-10-07T19:02:27-04:00"
     },
     {
-      "id": "src-gh-stripe-6176758",
-      "sourceJobId": "6176758",
-      "sourceName": "Stripe (GREENHOUSE)",
-      "title": "Backend/API Engineer, Money as a Service",
-      "employer": "Stripe",
-      "location": "US",
-      "workArrangement": "on_site",
-      "remoteEligibility": "not_remote",
-      "allowedCountries": [
-        "US"
-      ],
-      "experienceLevel": "2026_graduate",
-      "experienceLabel": "Graduate / New Grad",
-      "isExperienceUnspecified": false,
-      "accepts2026Grads": true,
-      "applyUrl": "https://stripe.com/jobs/search?gh_jid=6176758#app",
-      "discoveredAt": "2026-10-09T13:24:12-04:00"
-    },
-    {
       "id": "job-ashby-sentry-f345b525-b2e9-4dc1-bec1-85fb4c3b3cf2",
       "sourceJobId": "f345b525-b2e9-4dc1-bec1-85fb4c3b3cf2",
       "sourceName": "Sentry (ASHBY)",
@@ -58222,25 +58223,6 @@
       "accepts2026Grads": false,
       "applyUrl": "https://job-boards.greenhouse.io/purestorage/jobs/8023373#app",
       "discoveredAt": "2026-10-12T05:52:43-04:00"
-    },
-    {
-      "id": "src-gh-zscaler-5261571007",
-      "sourceJobId": "5261571007",
-      "sourceName": "Zscaler (GREENHOUSE)",
-      "title": "Software Development Engineer - Java + Distributed Systems",
-      "employer": "Zscaler",
-      "location": "Hyderabad, IND",
-      "workArrangement": "hybrid",
-      "remoteEligibility": "not_remote",
-      "allowedCountries": [
-        "India"
-      ],
-      "experienceLevel": "experience_not_specified",
-      "experienceLabel": "Experience not specified",
-      "isExperienceUnspecified": true,
-      "accepts2026Grads": false,
-      "applyUrl": "https://job-boards.greenhouse.io/zscaler/jobs/5261571007#app",
-      "discoveredAt": "2026-10-14T23:51:10-04:00"
     },
     {
       "id": "job-ashby-snowflake-88a70f56-834d-44d4-add8-e36b739e5495",
@@ -81334,25 +81316,6 @@
       "discoveredAt": "2026-10-19T03:12:22-04:00"
     },
     {
-      "id": "src-gh-cloudsek-6222340004",
-      "sourceJobId": "6222340004",
-      "sourceName": "CloudSEK (GREENHOUSE)",
-      "title": "SDE Intern - Backend",
-      "employer": "CloudSEK",
-      "location": "Bengaluru, Karnataka, India",
-      "workArrangement": "hybrid",
-      "remoteEligibility": "not_remote",
-      "allowedCountries": [
-        "India"
-      ],
-      "experienceLevel": "2026_graduate",
-      "experienceLabel": "Internship (Student)",
-      "isExperienceUnspecified": false,
-      "accepts2026Grads": true,
-      "applyUrl": "https://job-boards.greenhouse.io/cloudsek/jobs/6222340004#app",
-      "discoveredAt": "2026-10-13T03:35:45-04:00"
-    },
-    {
       "id": "src-gh-sigmoid-4808098002",
       "sourceJobId": "4808098002",
       "sourceName": "Sigmoid (GREENHOUSE)",
@@ -82181,10 +82144,10 @@
       "allowedCountries": [
         "India"
       ],
-      "experienceLevel": "experience_not_specified",
-      "experienceLabel": "Experience not specified",
-      "isExperienceUnspecified": true,
-      "accepts2026Grads": false,
+      "experienceLevel": "1_to_2_yoe",
+      "experienceLabel": "0–2 YOE (Fresher Friendly)",
+      "isExperienceUnspecified": false,
+      "accepts2026Grads": true,
       "applyUrl": "https://job-boards.greenhouse.io/zscaler/jobs/5261571007#app",
       "discoveredAt": "2026-10-14T23:51:10-04:00"
     },

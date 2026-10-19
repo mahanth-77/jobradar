@@ -253,7 +253,12 @@ export function evaluateCandidateEligibility(
     /\b(?:new\s*grad(?:uate)?|university\s*grad(?:uate)?|campus\s*grad(?:uate)?|college\s*grad(?:uate)?|campus\s*hire|graduate\s*software\s*engineer|graduate\s*(?:engineer\s*)?trainee|graduate\s*systems\s*engineer|graduate\s*developer|graduate\s*technical|university\s*graduate\s*software\s*engineer|graduate[\s-]level|graduate\s+program(?:me)?)\b/i.test(
       tLower
     )
+  const hasNegativeNewGradContext =
+    /\b(?:do\s*not\s*apply|please\s*do\s*not\s*apply|not\s*open\s*to\s*(?:new\s*grads?|interns?)|not\s*accepting\s*(?:new\s*grads?|interns?))\b/i.test(
+      content
+    )
   const isNewGradContent =
+    !hasNegativeNewGradContext &&
     /\b(?:new\s*grad(?:uate)?|university\s*grad(?:uate)?|campus\s*grad(?:uate)?|college\s*grad(?:uate)?|graduate\s*software\s*engineer|recent\s*university\s*graduate|graduate\s*engineer\s*trainee|graduate\s+program(?:me)?)\b/i.test(
       content
     )

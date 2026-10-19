@@ -1,16 +1,16 @@
 # JobRadar Daily Opportunity Digest
-**Scan ID:** `scan-2026-10-19T14-44-35-591Z` | **Generated At:** 2026-10-19T14:44:35.595Z | **Status:** SUCCESS
+**Scan ID:** `scan-2026-10-19T17-00-00-000Z` | **Generated At:** 2026-10-19T17:00:00.000Z | **Status:** SUCCESS
 
 ## Executive Summary
 | Metric | Count |
 | :--- | :--- |
-| Total Active Verified Jobs | **4031** |
+| Total Active Verified Jobs | **4030** |
 | Newly Discovered Listings | **+0** |
 | Materially Changed Listings | **0** |
-| Confirmed Closed Requisitions | **2663** |
-| Explicitly Eligible 2026 / Freshers | **190** |
-| India-Eligible Remote / Onsite Roles | **480** |
-| Unspecified Experience Roles | **1245** |
+| Confirmed Closed Requisitions | **2664** |
+| Explicitly Eligible 2026 / Freshers | **189** |
+| India-Eligible Remote / Onsite Roles | **479** |
+| Unspecified Experience Roles | **1244** |
 | Source Sync Failures | **0** |
 
 ## Source Audit & Pipeline Health
@@ -20,7 +20,7 @@
 ## Newly Discovered Opportunities (0)
 *No new jobs discovered since the previous successful scan.*
 
-## 2026 Graduate & Fresher Opportunities (190)
+## 2026 Graduate & Fresher Opportunities (189)
 - **[Software Development Engineer I](https://jobs.lever.co/safe/91e23536-2a94-496c-9c74-9dbfd815923f/apply)** — Safe Security
   - **Location:** Bengaluru | **Source:** Safe Security (LEVER)
   - **Experience:** Entry-Level / Junior (0–2 YOE)
@@ -29,9 +29,6 @@
   - **Experience:** Entry-Level / Junior (0–2 YOE)
 - **[Backend Services Programmer Intern](https://epicgames.com/careers/jobs/6183293004?gh_jid=6183293004#app)** — Epic Games
   - **Location:** Cary,North Carolina,United States | **Source:** Epic Games (GREENHOUSE)
-  - **Experience:** Internship (Student)
-- **[SDE Intern - Backend](https://job-boards.greenhouse.io/cloudsek/jobs/6222340004#app)** — CloudSEK
-  - **Location:** Bengaluru, Karnataka, India | **Source:** CloudSEK (GREENHOUSE)
   - **Experience:** Internship (Student)
 - **[Web Engineer Intern](https://epicgames.com/careers/jobs/6174265004?gh_jid=6174265004#app)** — Epic Games
   - **Location:** Novi Sad,Vojvodina,Serbia | **Source:** Epic Games (GREENHOUSE)
@@ -66,6 +63,9 @@
 - **[Software Engineer Intern (Summer 2027)](https://job-boards.greenhouse.io/purestorage/jobs/8249749#app)** — Pure Storage
   - **Location:** Santa Clara, California | **Source:** Pure Storage (GREENHOUSE)
   - **Experience:** Internship (Student)
+- **[Software Development Engineer - Java + Distributed Systems](https://job-boards.greenhouse.io/zscaler/jobs/5261571007#app)** — Zscaler
+  - **Location:** Hyderabad, IND | **Source:** Zscaler (GREENHOUSE)
+  - **Experience:** 0–2 YOE (Fresher Friendly)
 - **[Software Engineer Intern - Berlin (2027)](https://jobs.ashbyhq.com/snowflake/ab028e3c-c1cf-4455-8915-8e4e6b0cc9e8/application)** — Snowflake
   - **Location:** DE-Berlin-Trion Building | **Source:** Snowflake (ASHBY)
   - **Experience:** Internship (Student)
@@ -495,9 +495,6 @@
 - **[Software Engineer, Early Career — Immediate Start](https://stripe.com/jobs/search?gh_jid=8212517#app)** — Stripe
   - **Location:** Toronto | **Source:** Stripe (GREENHOUSE)
   - **Experience:** Entry-Level / Junior (0–2 YOE)
-- **[Backend/API Engineer, Money as a Service](https://stripe.com/jobs/search?gh_jid=6176758#app)** — Stripe
-  - **Location:** US | **Source:** Stripe (GREENHOUSE)
-  - **Experience:** Graduate / New Grad
 - **[Software Engineer, New Grad (2027)](https://jobs.ashbyhq.com/sentry/f345b525-b2e9-4dc1-bec1-85fb4c3b3cf2/application)** — Sentry
   - **Location:** Remote (Vienna, Austria) | **Source:** Sentry (ASHBY)
   - **Experience:** Graduate / New Grad
@@ -592,7 +589,7 @@
   - **Location:** Ho Chi Minh, VN | **Source:** Bosch (SMARTRECRUITERS)
   - **Experience:** Internship (Student)
 
-## India-Eligible Roles (Remote & On-Site) (480)
+## India-Eligible Roles (Remote & On-Site) (479)
 - **[Manager Site Reliability Engineer](https://jobs.lever.co/zeta/cac1b9e2-b9fd-4450-8d20-16d3c4f37a10/apply)** — Zeta (Hyderabad)
   - **Arrangement:** on_site | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://jobs.lever.co/zeta/cac1b9e2-b9fd-4450-8d20-16d3c4f37a10/apply)
@@ -689,9 +686,6 @@
 - **[Member of Technical Staff, Backend Engineering (Go, Kubernetes) - Portworx Enterprise](https://job-boards.greenhouse.io/purestorage/jobs/8300135#app)** — Pure Storage (Bangalore, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/purestorage/jobs/8300135#app)
-- **[SDE Intern - Backend](https://job-boards.greenhouse.io/cloudsek/jobs/6222340004#app)** — CloudSEK (Bengaluru, Karnataka, India)
-  - **Arrangement:** hybrid | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/cloudsek/jobs/6222340004#app)
 - **[Software Development Engineer II](https://job-boards.greenhouse.io/sigmoid/jobs/4808098002#app)** — Sigmoid (Bengaluru, Karnataka, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/sigmoid/jobs/4808098002#app)
@@ -2034,7 +2028,7 @@
   - **Arrangement:** on_site | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/BoschGroup/744000154886248-senior-hardware-functional-safety-engineer-braking-systems?oga=true)
 
-## Roles with Unspecified Experience Criteria (1245)
+## Roles with Unspecified Experience Criteria (1244)
 *Note: JobRadar strictly separates roles whose postings do not state minimum or maximum years of experience.*
 - **[Software Engineer - Model API Platform](https://jobs.ashbyhq.com/sarvam/0371342b-5cb8-487b-9310-4d0eb5b37f47/application)** — Sarvam AI (Bengaluru) [Experience not specified]
 - **[Agent Engineer](https://jobs.ashbyhq.com/sarvam/36f89b00-2010-4d23-aae3-17a2f53d9eaa/application)** — Sarvam AI (Bengaluru) [Experience not specified]
@@ -2046,9 +2040,10 @@
 - **[ML Ops Engineer, Chanakya](https://jobs.ashbyhq.com/sarvam/e7f783e8-6378-4158-97d5-48a397a91698/application)** — Sarvam AI (Delhi) [Experience not specified]
 - **[Strategic Deployment Engineer, Chanakya](https://jobs.ashbyhq.com/sarvam/87d5a5af-ea7d-4b94-a0fa-81dc64e54907/application)** — Sarvam AI (Delhi) [Experience not specified]
 - **[Embedded Infrastructure Engineer, Chanakya](https://jobs.ashbyhq.com/sarvam/b2201b5e-1e96-497a-962c-bca1768f75fd/application)** — Sarvam AI (Delhi) [Experience not specified]
-- *...and 1235 more unspecified experience roles.*
+- *...and 1234 more unspecified experience roles.*
 
-## Confirmed Closed Listings (2663)
+## Confirmed Closed Listings (2664)
+- **SDE Intern - Backend** (CloudSEK) — *Evidence: Requisition no longer present on official source portal during full synchronization (Greenhouse API HTTP 404).*
 - **Senior Staff Engineer - SDE** (Netradyne) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Engineering Manager, Self-Service Upgrades** (Pure Storage) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Sr. Staff SWE, Provisioning Platform** (Zscaler) — *Evidence: Requisition no longer present on official source portal during full synchronization.*

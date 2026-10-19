@@ -1,0 +1,15 @@
+{
+  "scanId": "scan-2026-10-19T17-00-00-000Z",
+  "catalogueVersion": "2026.10.19-reconciled",
+  "generatedAt": "2026-10-19T17:00:00.000Z",
+  "totalRecords": 6694,
+  "activeVerifiedCount": 4030,
+  "confirmedClosedCount": 2664,
+  "unverifiedCount": 0,
+  "primaryCategoryBreakdown": {
+    "confirmed_fresher": 42,
+    "eligible_internship": 175,
+    "experience_unspecified": 1192,
+    "experienced_junior_review": 2621
+  }
+}

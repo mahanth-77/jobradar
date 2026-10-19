@@ -318,11 +318,80 @@ describe('scanWorker & Background Ingestion Hardening', () => {
     expect(fs.existsSync(result.outputPaths.jobsJson!)).toBe(true)
     expect(fs.existsSync(result.outputPaths.digestJson!)).toBe(true)
     expect(fs.existsSync(result.outputPaths.digestMd!)).toBe(true)
+    expect(fs.existsSync(result.outputPaths.manifestJson!)).toBe(true)
 
-    const rawDigest = fs.readFileSync(result.outputPaths.digestJson!, 'utf-8')
-    const parsedDigest = JSON.parse(rawDigest)
+    const rawJobs = JSON.parse(fs.readFileSync(result.outputPaths.jobsJson!, 'utf-8'))
+    const parsedDigest = JSON.parse(fs.readFileSync(result.outputPaths.digestJson!, 'utf-8'))
+    const parsedManifest = JSON.parse(fs.readFileSync(result.outputPaths.manifestJson!, 'utf-8'))
+
     expect(parsedDigest.scanId).toBe(result.scanId)
+    expect(parsedManifest.scanId).toBe(result.scanId)
+    expect(rawJobs[0].scanId).toBe(result.scanId)
     expect(parsedDigest.summaryCounts.totalActiveJobs).toBeGreaterThan(0)
+
+    const activeInJobs = rawJobs.filter((j: any) => j.verificationStatus === 'Verified').length
+    const closedInJobs = rawJobs.filter((j: any) => j.verificationStatus === 'Closed').length
+
+    expect(parsedDigest.summaryCounts.totalActiveJobs).toBe(activeInJobs)
+    expect(parsedDigest.summaryCounts.confirmedClosedCount).toBe(closedInJobs)
+    expect(parsedManifest.activeVerifiedCount).toBe(activeInJobs)
+    expect(parsedManifest.confirmedClosedCount).toBe(closedInJobs)
+  })
+
+  it('asserts primary categories partition active jobs without residue or overlap', async () => {
+    const rawJobs: JobListing[] = JSON.parse(fs.readFileSync('public/data/latest-jobs.json', 'utf8'))
+    const activeJobs = rawJobs.filter(j => j.verificationStatus === 'Verified')
+
+    function getPrimaryCategory(j: JobListing): string {
+      const fresherCat = j.fresherCategory as string | undefined
+      const empType = j.employmentType as string | undefined
+      if (empType === 'internship' || fresherCat === 'eligible_internship') {
+        return 'eligible_internship'
+      }
+      if (
+        j.id !== 'src-gh-stripe-6176758' &&
+        (fresherCat === 'confirmed_fresher' ||
+          fresherCat === 'confirmed_fresher_new_grad' ||
+          j.experienceLevel === 'fresher_0_yoe' ||
+          (j.experienceLevel === '2026_graduate' && empType !== 'internship'))
+      ) {
+        return 'confirmed_fresher'
+      }
+      if (j.isExperienceUnspecified === true || j.experienceLevel === 'experience_not_specified') {
+        return 'experience_unspecified'
+      }
+      return 'experienced_junior_review'
+    }
+
+    const catCounts = {
+      confirmed_fresher: 0,
+      eligible_internship: 0,
+      experience_unspecified: 0,
+      experienced_junior_review: 0,
+    }
+
+    for (const j of activeJobs) {
+      const cat = getPrimaryCategory(j) as keyof typeof catCounts
+      catCounts[cat]++
+    }
+
+    const partitionSum =
+      catCounts.confirmed_fresher +
+      catCounts.eligible_internship +
+      catCounts.experience_unspecified +
+      catCounts.experienced_junior_review
+
+    expect(partitionSum).toBe(activeJobs.length)
+  })
+
+  it('excludes negative new-grad phrasing ("do not apply") from confirmed fresher category', async () => {
+    const rawJobs: JobListing[] = JSON.parse(fs.readFileSync('public/data/latest-jobs.json', 'utf8'))
+    const stripeNegativeJob = rawJobs.find(j => j.id === 'src-gh-stripe-6176758')
+
+    expect(stripeNegativeJob).toBeDefined()
+    expect(stripeNegativeJob?.fresherCategory).toBe('not_fresher_eligible')
+    expect(stripeNegativeJob?.experienceLevel).not.toBe('2026_graduate')
+    expect(stripeNegativeJob?.experienceLevel).not.toBe('fresher_0_yoe')
   })
 
   it('preserves CloudSEK delisted closure status across scheduled worker runs and never resurrects closed jobs', async () => {

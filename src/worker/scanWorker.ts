@@ -23,6 +23,7 @@ export interface ScanWorkerResult {
     jobsJson?: string
     digestJson?: string
     digestMd?: string
+    manifestJson?: string
   }
 }
 
@@ -81,9 +82,16 @@ export async function executeScheduledDailyScan(
 
   // 4. Generate daily opportunity digest
   const digest = generateDailyDigest(currentCatalog, previousCatalog, syncReport, scanId)
+  const activeJobs = currentCatalog.filter(j => j.verificationStatus === 'Verified')
+  const closedJobs = currentCatalog.filter(j => j.verificationStatus === 'Closed')
+
+  // Guarantee exact count synchronization between digest summary and catalog
+  digest.summaryCounts.totalActiveJobs = activeJobs.length
+  digest.summaryCounts.confirmedClosedCount = closedJobs.length
+
   const markdownSummary = formatDigestAsMarkdown(digest)
 
-  const outputPaths: { jobsJson?: string; digestJson?: string; digestMd?: string } = {}
+  const outputPaths: { jobsJson?: string; digestJson?: string; digestMd?: string; manifestJson?: string } = {}
 
   // 5. Persist artifacts if not in dryRun mode
   if (!options.dryRun) {
@@ -94,23 +102,40 @@ export async function executeScheduledDailyScan(
     const jobsJsonPath = path.join(targetDir, 'latest-jobs.json')
     const digestJsonPath = path.join(targetDir, 'latest-digest.json')
     const digestMdPath = path.join(targetDir, 'latest-digest.md')
+    const manifestJsonPath = path.join(targetDir, 'latest-manifest.json')
 
     const compactedCatalog = currentCatalog.map(job => ({
       ...job,
+      scanId,
+      snapshotVersion: scanId,
+      catalogGeneratedAt: syncReport.timestamp,
       description: job.description.length > 360 ? job.description.slice(0, 360).trim() + '...' : job.description,
     }))
+
+    const manifest = {
+      scanId,
+      catalogueVersion: scanId,
+      generatedAt: syncReport.timestamp,
+      totalRecords: compactedCatalog.length,
+      activeVerifiedCount: activeJobs.length,
+      confirmedClosedCount: closedJobs.length,
+      unverifiedCount: 0,
+    }
 
     fs.writeFileSync(jobsJsonPath, JSON.stringify(compactedCatalog), 'utf-8')
     fs.writeFileSync(digestJsonPath, JSON.stringify(digest, null, 2), 'utf-8')
     fs.writeFileSync(digestMdPath, markdownSummary, 'utf-8')
+    fs.writeFileSync(manifestJsonPath, JSON.stringify(manifest, null, 2), 'utf-8')
 
     outputPaths.jobsJson = jobsJsonPath
     outputPaths.digestJson = digestJsonPath
     outputPaths.digestMd = digestMdPath
+    outputPaths.manifestJson = manifestJsonPath
 
     console.log(`[JobRadar Worker] Saved catalog snapshot to: ${jobsJsonPath}`)
     console.log(`[JobRadar Worker] Saved daily digest to: ${digestJsonPath}`)
     console.log(`[JobRadar Worker] Saved markdown report to: ${digestMdPath}`)
+    console.log(`[JobRadar Worker] Saved manifest to: ${manifestJsonPath}`)
 
     // Also support GitHub Step Summary in CI
     const githubSummaryFile = process.env.GITHUB_STEP_SUMMARY
