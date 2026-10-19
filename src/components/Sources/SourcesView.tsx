@@ -69,7 +69,7 @@ export const SourcesView: React.FC<SourcesViewProps> = ({
   onSyncSource,
   onTriggerFullScan,
 }) => {
-  // Navigation tab: 'scanners' (73 live ATS connectors) vs 'directory' (442 canonical inventory)
+  // Navigation tab: 'scanners' (67 live ATS connectors) vs 'directory' (452 canonical inventory)
   const [activeTab, setActiveTab] = useState<'scanners' | 'directory'>('scanners')
 
   // Scanners Tab State
@@ -404,7 +404,7 @@ export const SourcesView: React.FC<SourcesViewProps> = ({
             </h2>
           </div>
           <p style={{ fontSize: '13.5px', color: 'var(--text-secondary)', margin: '6px 0 0 0', maxWidth: '820px' }}>
-            Comprehensive tracking across <strong>442 canonical employers</strong> (469 directory entries across Sections A–N) with <strong>73 live automated ATS connectors</strong>. Verified direct links, zero fabricated records, and transparent technical integration audit.
+            Comprehensive tracking across <strong>452 canonical employers</strong> (469 directory entries across Sections A–N) with <strong>67 live automated ATS connectors</strong>. Verified direct links, zero fabricated records, and transparent technical integration audit.
           </p>
         </div>
 
@@ -492,7 +492,7 @@ export const SourcesView: React.FC<SourcesViewProps> = ({
               fontWeight: 800,
             }}
           >
-            442 Canonical / 469 Raw
+            452 Canonical / 469 Raw
           </span>
         </button>
       </div>

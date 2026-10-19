@@ -50,7 +50,9 @@ export function evaluateCandidateEligibility(
   }
 
   // 2. CONTRADICTION CHECK: Title mentions "New Grad" or "Junior", but description requires >= 3 YOE
-  if (statedMinYears !== undefined && statedMinYears >= 3) {
+  // (Internships are student programs and never require 3+ YOE)
+  const isInternship = /\b(?:intern|internship|co-op)\b/i.test(tLower) || /\binternship program\b/i.test(content)
+  if (!isInternship && statedMinYears !== undefined && statedMinYears >= 3) {
     const hasMisleadingEntryTitle = /\b(?:new\s*grad|graduate|junior|entry[\s-]level|associate)\b/i.test(tLower)
     return {
       level: 'experienced_3_plus_yoe',
@@ -68,7 +70,9 @@ export function evaluateCandidateEligibility(
   }
 
   // 3. SENIORITY IN TITLE CHECK (Senior, Staff, Principal, Lead, Architect, Director, Manager)
-  const isSeniorTitle = /\b(?:senior|staff|principal|lead|director|head of|vp|architect|engineering manager)\b/i.test(tLower)
+  const isSeniorTitle =
+    /\b(?:senior|staff|principal|lead|director|head of|vp|architect|manager)\b/i.test(tLower) &&
+    !/\b(?:intern|internship|co-op)\b/i.test(tLower)
   if (isSeniorTitle) {
     return {
       level: 'experienced_3_plus_yoe',
@@ -125,7 +129,6 @@ export function evaluateCandidateEligibility(
   }
 
   // 5. INTERNSHIP & CO-OP PROGRAMS
-  const isInternship = /\b(?:intern|internship|co-op)\b/i.test(tLower) || /\binternship program\b/i.test(content)
   if (isInternship) {
     const requiresEnrollment =
       /\b(?:enrolled|returning to school|active(?:ly)? enrolled|currently enrolled|student enrollment)\b/i.test(content)

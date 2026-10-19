@@ -342,8 +342,17 @@ export function extractExperienceCriteria(
     }
   }
 
-  // 5. Senior in title explicitly
-  if (titleLower.includes('senior') || titleLower.includes('staff') || titleLower.includes('lead') || titleLower.includes('principal') || titleLower.includes('director')) {
+  // 5. Senior in title explicitly (including Manager, Architect, Lead, Director)
+  if (
+    (titleLower.includes('senior') ||
+      titleLower.includes('staff') ||
+      titleLower.includes('lead') ||
+      titleLower.includes('principal') ||
+      titleLower.includes('director') ||
+      titleLower.includes('manager') ||
+      titleLower.includes('architect')) &&
+    !titleLower.includes('intern')
+  ) {
     return {
       level: 'experienced_3_plus_yoe',
       label: 'Senior / Experienced',
