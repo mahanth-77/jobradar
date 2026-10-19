@@ -164,6 +164,24 @@ export function evaluateCandidateEligibility(
 
   // 5. INTERNSHIP & CO-OP PROGRAMS
   if (isInternship) {
+    const isNonSweInternship =
+      /\b(?:procurement|purchasing|sourcing|buyer|supply chain|logistics|manufacturing|mechanical|civil|chemical|industrial|marketing|sales|talent|recruiting|human resources|hr|accounting|finance|legal|tax|content|copywriter|graphic|waste\s+management)\b/i.test(
+        tLower
+      )
+    if (isNonSweInternship) {
+      return {
+        level: 'experience_not_specified',
+        label: 'Non-SWE Internship (Excluded)',
+        fresherCategory: 'not_fresher_eligible',
+        isUnspecified: false,
+        isAmbiguous: false,
+        summary: 'Non-software engineering internship (Procurement, Operations, Mechanical, or Non-Technical discipline). Excluded from software engineering catalog.',
+        sourceQuote: `Title designates non-software discipline: "${t}".`,
+        accepts2026: false,
+        acceptsFreshers: false,
+      }
+    }
+
     const requiresEnrollment =
       /\b(?:enrolled|returning to school|active(?:ly)? enrolled|currently enrolled|student enrollment)\b/i.test(content)
     return {

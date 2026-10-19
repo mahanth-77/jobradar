@@ -27,14 +27,14 @@ interface DiscoverViewProps {
 }
 
 const CATEGORY_OPTIONS: { id: JobCategory; label: string }[] = [
-  { id: 'software_engineer', label: 'Software / SDE' },
-  { id: 'java_backend', label: 'Java Backend' },
-  { id: 'backend_developer', label: 'Backend Developer' },
+  { id: 'java_backend', label: '☕ Java Backend / Spring Boot' },
+  { id: 'backend_developer', label: '⚙ Backend (Go / Python / Node)' },
+  { id: 'software_engineer', label: '💻 General Software / SDE' },
   { id: 'fullstack_developer', label: 'Full-Stack' },
   { id: 'frontend_developer', label: 'Frontend' },
   { id: 'devops_platform', label: 'DevOps / Cloud' },
   { id: 'sdet_qa_automation', label: 'SDET / QA' },
-  { id: 'internship_graduate_program', label: 'Internships' },
+  { id: 'internship_graduate_program', label: '💼 SWE Internships' },
 ]
 
 const EXPERIENCE_OPTIONS: { id: ExperienceLevel; label: string }[] = [
@@ -550,6 +550,20 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
             onClick={() => setOnly2026OrFresher(!only2026OrFresher)}
           >
             🎓 2026 Batch & Freshers
+          </button>
+          <button
+            type="button"
+            className={`filter-pill-btn ${selectedType === 'full_time' ? 'active' : ''}`}
+            onClick={() => setSelectedType(prev => (prev === 'full_time' ? 'all' : 'full_time'))}
+          >
+            🏢 Full-Time Roles
+          </button>
+          <button
+            type="button"
+            className={`filter-pill-btn ${selectedFresherCategories.includes('confirmed_0_to_2_yoe') ? 'active' : ''}`}
+            onClick={() => toggleFresherCategory('confirmed_0_to_2_yoe')}
+          >
+            ⚡ 0–2 YOE
           </button>
           <button
             type="button"

@@ -570,5 +570,34 @@ describe('JobRadar — Production Integrity and Fresher Job Discovery', () => {
       expect(contradictoryRole.acceptsFreshers).toBe(false)
       expect(contradictoryRole.accepts2026).toBe(false)
     })
+
+    it('strictly excludes non-SWE internships like procurement and manufacturing from eligible_internship', () => {
+      const procurementIntern = evaluateCandidateEligibility(
+        'Software Procurement Intern',
+        'Assist procurement team with vendor management.'
+      )
+      expect(procurementIntern.fresherCategory).toBe('not_fresher_eligible')
+
+      const mfgIntern = evaluateCandidateEligibility(
+        'Intern - Manufacturing Engineer',
+        'Support plant operations and industrial equipment.'
+      )
+      expect(mfgIntern.fresherCategory).toBe('not_fresher_eligible')
+
+      const sweIntern = evaluateCandidateEligibility(
+        'SDE Intern - Backend',
+        'Build APIs and distributed backend services.'
+      )
+      expect(sweIntern.fresherCategory).toBe('eligible_internship')
+    })
+
+    it('identifies non-software engineering disciplines in roleClassifier', () => {
+      const labOps = isSoftwareEngineeringRole('Lab Operations & Administration Engineer at PS-CC/EDT-IN', 'Engineering')
+      expect(labOps.isSoftwareEngineering).toBe(false)
+
+      const javaSwe = isSoftwareEngineeringRole('Software Development Engineer - Java + Distributed Systems', 'Engineering')
+      expect(javaSwe.isSoftwareEngineering).toBe(true)
+      expect(javaSwe.category).toBe('java_backend')
+    })
   })
 })

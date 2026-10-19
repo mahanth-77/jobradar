@@ -1,18 +1,5 @@
 {
   "before": {
-    "totalJobs": 6494,
-    "activeJobs": 3831,
-    "closedJobs": 2663,
-    "confirmedFresher": 44,
-    "confirmed0to2Yoe": 44,
-    "eligibleInternships": 159,
-    "experienceNotSpecified": 1108,
-    "notFresherEligible": 2476,
-    "indiaOpenJobs": 438,
-    "worldwideRemoteJobs": 86,
-    "automatedDirectoryEmployers": 34
-  },
-  "after": {
     "totalJobs": 6694,
     "activeJobs": 4031,
     "closedJobs": 2663,
@@ -21,6 +8,19 @@
     "eligibleInternships": 183,
     "experienceNotSpecified": 1124,
     "notFresherEligible": 2634,
+    "indiaOpenJobs": 480,
+    "worldwideRemoteJobs": 86,
+    "automatedDirectoryEmployers": 34
+  },
+  "after": {
+    "totalJobs": 6694,
+    "activeJobs": 4031,
+    "closedJobs": 2663,
+    "confirmedFresher": 43,
+    "confirmed0to2Yoe": 23,
+    "eligibleInternships": 124,
+    "experienceNotSpecified": 1180,
+    "notFresherEligible": 2661,
     "indiaOpenJobs": 480,
     "worldwideRemoteJobs": 86,
     "automatedDirectoryEmployers": 34

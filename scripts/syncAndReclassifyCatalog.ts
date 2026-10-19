@@ -6,6 +6,7 @@ import {
   createConnectorForSource,
 } from '../src/services/registry/sourceRegistry'
 import { evaluateCandidateEligibility } from '../src/services/verification/eligibilityClassifier'
+import { isSoftwareEngineeringRole } from '../src/services/verification/roleClassifier'
 import { generateDailyDigest, formatDigestAsMarkdown } from '../src/services/digest/digestGenerator'
 
 interface Metrics {
@@ -75,12 +76,31 @@ async function run() {
   const beforeMetrics = computeMetrics(rawCatalog, directoryInventory)
   console.log(beforeMetrics)
 
-  // 1. Reclassify all existing listings with the upgraded eligibility classifier
+  // 1. Reclassify all existing listings with the upgraded eligibility and role classifiers
   console.log('\n--- Reclassifying full existing catalog ---')
   let reclassifiedCount = 0
   for (const job of rawCatalog) {
+    const roleRes = isSoftwareEngineeringRole(job.title, '', job.description || '')
+    if (roleRes.isSoftwareEngineering && roleRes.category !== 'non_technical' && job.category !== roleRes.category) {
+      if (roleRes.category === 'java_backend' || roleRes.category === 'backend_developer') {
+        job.category = roleRes.category
+      }
+    }
+
     const evalRes = evaluateCandidateEligibility(job.title, job.description || '')
-    if (job.fresherCategory !== evalRes.fresherCategory) {
+    // If not a software engineering role, it cannot be in eligible_internship or fresher categories
+    if (!roleRes.isSoftwareEngineering && (evalRes.fresherCategory === 'eligible_internship' || evalRes.fresherCategory === 'confirmed_fresher_new_grad' || evalRes.fresherCategory === 'confirmed_0_to_2_yoe')) {
+      job.fresherCategory = 'not_fresher_eligible'
+      job.experienceLevel = 'experience_not_specified'
+      job.experienceLabel = 'Non-Technical Role'
+      job.eligibility = {
+        summary: roleRes.reason,
+        sourceQuote: `Title designates non-software role: "${job.title}".`,
+        accepts2026Grads: false,
+        acceptsFreshers: false,
+      }
+      reclassifiedCount++
+    } else if (job.fresherCategory !== evalRes.fresherCategory) {
       job.fresherCategory = evalRes.fresherCategory
       job.experienceLevel = evalRes.level
       job.experienceLabel = evalRes.label
@@ -98,17 +118,7 @@ async function run() {
   console.log(`Reclassified ${reclassifiedCount} existing listings.`)
 
   // 2. Sync newly added connectors
-  const targetSourceIds = [
-    'src-sr-bosch',
-    'src-sr-servicenow',
-    'src-sr-westerndigital',
-    'src-sr-freshworks',
-    'src-sr-swiggy',
-    'src-sr-ixigo',
-    'src-gh-toyotaconnected',
-    'src-sr-lendingkart',
-    'src-sr-endava',
-  ]
+  const targetSourceIds: string[] = []
 
   console.log(`\n--- Ingesting newly connected sources (${targetSourceIds.length}) ---`)
   const newDefinitions = EMPLOYER_SOURCE_REGISTRY.filter(d => targetSourceIds.includes(d.id))

@@ -38,6 +38,11 @@ const NON_ENGINEERING_TITLE_PATTERNS = [
   /\b(?:finance|accountant|accounting|payroll|tax analyst|billing operations|accounts payable|accounts receivable|controller)\b/i,
   // Customer Support & Operations (Non-engineering)
   /\b(?:customer support|support specialist|customer success manager|customer experience associate|executive assistant|office manager|facilities)\b/i,
+  // Procurement, Supply Chain & Logistics
+  /\b(?:procurement|purchasing|sourcing|buyer|supply chain|logistics|inventory|materials management)\b/i,
+  // Non-Software Engineering Disciplines (Mechanical, Manufacturing, Civil, Chemical, Plant, Lab Operations)
+  /\b(?:mechanical|civil|chemical|industrial|manufacturing|automotive\s+body|chassis|powertrain|plant|ehs|environmental|waste\s+management|lab\s+operations)\b/i,
+  /\b(?:administration\s+engineer|administrative\s+engineer)\b/i,
 ]
 
 // Non-engineering department patterns
@@ -165,7 +170,7 @@ export function isSoftwareEngineeringRole(
     /\b(?:software engineer(?: [i1])?|software development engineer(?: [i1])?|sde[- ]?[i1]|swe[- ]?[i1]|associate software engineer|graduate software engineer|graduate engineer trainee|software developer|programmer|developer tools|compiler|firmware)\b/i.test(
       tLower
     ) ||
-    (tLower.includes('engineer') && (dLower.includes('engineering') || dLower.includes('software') || dLower.includes('tech'))) ||
+    (tLower.includes('engineer') && (dLower.includes('software') || /\b(?:software|developer|programmer|systems?|code|web|cloud|platform|embedded|firmware|iot|automation|api|backend|frontend|fullstack|data|ml|ai)\b/i.test(tLower))) ||
     /\b(?:data engineer|analytics engineer|ml engineer|machine learning engineer|ai engineer)\b/i.test(tLower)
 
   if (isGeneralSWE) {
