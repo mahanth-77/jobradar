@@ -27,8 +27,9 @@ export type IndiaEligibilityStatus =
   | 'confirmed_india_remote'
   | 'remote_authorization_unclear'
   | 'explicitly_restricted_foreign'
+  | 'international_onsite_hybrid'
   | 'global_location_unknown'
-  | 'other_locations_manual_review'
+  | 'manual_review'
 
 export interface IndiaEligibilityEvaluation {
   status: IndiaEligibilityStatus
@@ -193,13 +194,24 @@ export function evaluateIndiaEligibility(job: {
     }
   }
 
-  // 6. Other foreign on-site/hybrid locations requiring manual review
+  // 6. Ambiguous location signals requiring manual review
+  if (/\b(?:various|multiple|flexible|tbd|see job description)\b/i.test(locLower)) {
+    return {
+      status: 'manual_review',
+      isIndiaEligible: false,
+      label: 'Location ambiguous / Manual review',
+      evidence: `Ambiguous location descriptor: ${loc}.`,
+      uncertaintyNotes: 'Requires manual review of posting details to determine eligible locations.',
+    }
+  }
+
+  // 7. International on-site/hybrid
   return {
-    status: 'other_locations_manual_review',
+    status: 'international_onsite_hybrid',
     isIndiaEligible: false,
-    label: 'Foreign on-site / Manual review',
-    evidence: `International on-site location: ${loc}.`,
-    uncertaintyNotes: 'Requires candidate relocation or employer-sponsored visa.',
+    label: 'International on-site/hybrid',
+    evidence: `International on-site or hybrid location: ${loc}.`,
+    uncertaintyNotes: 'Requires candidate relocation or local foreign work authorization.',
   }
 }
 

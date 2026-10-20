@@ -90,6 +90,9 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
 
   const metrics = useMemo(() => {
     const activeSWE = jobs.filter(j => j.verificationStatus !== 'Closed')
+    const baseRoles = onlyTargetCriteria
+      ? activeSWE.filter(j => isTargetEligibleRole(j))
+      : activeSWE
     let confirmedFresher = 0
     let confirmed0to2 = 0
     let eligibleInternships = 0
@@ -98,7 +101,7 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
     let indiaExplicit = 0
     let worldwideRemoteIndia = 0
 
-    for (const job of activeSWE) {
+    for (const job of baseRoles) {
       const cat = job.fresherCategory || classifyJobFresherCategory(job)
       if (cat === 'confirmed_fresher_new_grad') confirmedFresher++
       else if (cat === 'confirmed_0_to_2_yoe') confirmed0to2++
@@ -116,7 +119,7 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
     }
 
     return {
-      totalActiveSWE: activeSWE.length,
+      totalActiveSWE: baseRoles.length,
       confirmedFresher,
       confirmed0to2,
       eligibleInternships,
@@ -125,7 +128,7 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
       indiaExplicit,
       worldwideRemoteIndia,
     }
-  }, [jobs])
+  }, [jobs, onlyTargetCriteria])
 
   const [activeJobForDrawer, setActiveJobForDrawer] = useState<JobListing | null>(null)
 

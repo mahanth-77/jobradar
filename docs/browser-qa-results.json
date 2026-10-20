@@ -1,0 +1,41 @@
+{
+  "timestamp": "2026-10-20T15:46:13.116Z",
+  "url": "https://jobradar-dql.pages.dev",
+  "desktop": {
+    "title": "JobRadar — Developer Opportunity Command Center",
+    "initialRolesShown": "1141 of 7015 roles shown",
+    "indiaButtonCount": "🇮🇳 OPEN IN INDIA 105 On-Site, Hybrid, Remote",
+    "rolesShownAfterIndiaFilter": "105 of 7015 roles shown",
+    "searchTest": "Query \"Java\" returned 16 of 7015 roles shown",
+    "drawerTest": {
+      "employer": "ELEVENLABS",
+      "jobTitle": "Research Engineer - Data Infrastructure",
+      "geographicSectionText": "Apply on Employer Site\nView Job Details\nSave Opportunity\nTrack in Pipeline\nVerification Status: Verified\nLast checked: 20/10/2026\nDirect listing confirmed on official Ashby portal.\n• Official Source Listing: Confirmed on official employer API (ElevenLabs (ASHBY))\n• URL Reachability: Verified direct ",
+      "isSavedSuccess": true,
+      "isTrackedSuccess": true
+    },
+    "tabsTested": [
+      "Saved",
+      "Sources",
+      "Digest",
+      "Settings",
+      "Discover"
+    ],
+    "consoleErrors": []
+  },
+  "mobile": {
+    "initialRolesShown": "1141 of 7015 roles shown",
+    "drawerOpened": true,
+    "consoleErrors": []
+  },
+  "screenshotsCaptured": [
+    "C:\\Users\\mahan\\Downloads\\jobradar\\docs\\screenshots\\01-desktop-discover-default.png",
+    "C:\\Users\\mahan\\Downloads\\jobradar\\docs\\screenshots\\02-desktop-india-only.png",
+    "C:\\Users\\mahan\\Downloads\\jobradar\\docs\\screenshots\\04-desktop-search-java.png",
+    "C:\\Users\\mahan\\Downloads\\jobradar\\docs\\screenshots\\03-desktop-detail-drawer.png",
+    "C:\\Users\\mahan\\Downloads\\jobradar\\docs\\screenshots\\05-desktop-sources-tab.png",
+    "C:\\Users\\mahan\\Downloads\\jobradar\\docs\\screenshots\\06-desktop-digest-tab.png",
+    "C:\\Users\\mahan\\Downloads\\jobradar\\docs\\screenshots\\07-mobile-discover-layout.png",
+    "C:\\Users\\mahan\\Downloads\\jobradar\\docs\\screenshots\\08-mobile-detail-drawer.png"
+  ]
+}

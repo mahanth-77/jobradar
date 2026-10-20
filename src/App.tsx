@@ -93,6 +93,9 @@ export function App() {
             }
             await jobRepository.reconcileRemoteFeed(remoteJobs, remoteDigest)
             await refreshAllData()
+            if (typeof document !== 'undefined') {
+              document.body.setAttribute('data-feed-hydrated', 'true')
+            }
           }
         }
       } catch {

@@ -5,6 +5,7 @@ import type { ScanHistoryEntry } from '../../types/scan'
 import { DEMO_JOBS } from '../../data/mockJobs'
 import { DEMO_SOURCES } from '../../data/mockSources'
 import { DEMO_SCANS } from '../../data/mockScans'
+import { isIndiaEligible } from '../verification/eligibilityClassifier'
 
 const STORAGE_KEYS = {
   JOBS: 'jobradar_listings_v2',
@@ -90,6 +91,7 @@ const isTestEnv =
 export class LocalJobRepository implements IJobRepository {
   private hasInitialized = false
   private inMemoryJobs: JobListing[] | null = null
+  private inMemoryDigest: unknown = null
 
   private initDefaults() {
     if (this.hasInitialized) return
@@ -234,12 +236,7 @@ export class LocalJobRepository implements IJobRepository {
     }
 
     if (filters.onlyIndiaEligible) {
-      jobs = jobs.filter(
-        j =>
-          j.allowedCountries.includes('India') ||
-          j.remoteEligibility === 'open_worldwide' ||
-          j.remoteEligibility === 'india_only'
-      )
+      jobs = jobs.filter(j => isIndiaEligible(j))
     }
 
     if (filters.only2026OrFresher) {
@@ -635,6 +632,7 @@ export class LocalJobRepository implements IJobRepository {
     let appsModified = false
 
     const cleanRemoteJobs = remoteJobs.filter(j => !j.isSampleData)
+    const remoteJobMap = new Map(cleanRemoteJobs.map(j => [j.id, j]))
 
     for (const rJob of cleanRemoteJobs) {
       const existing = localJobMap.get(rJob.id)
@@ -646,7 +644,7 @@ export class LocalJobRepository implements IJobRepository {
           existing.experienceLevel !== rJob.experienceLevel
 
         if (hasChange) {
-          localJobMap.set(rJob.id, {
+          remoteJobMap.set(rJob.id, {
             ...existing,
             ...rJob,
             lastChangedAt: new Date().toISOString(),
@@ -657,17 +655,24 @@ export class LocalJobRepository implements IJobRepository {
           }
           const appIdx = apps.findIndex(a => a.jobId === rJob.id)
           if (appIdx >= 0) {
-            apps[appIdx].job = localJobMap.get(rJob.id)!
+            apps[appIdx].job = remoteJobMap.get(rJob.id)!
             appsModified = true
           }
         }
       } else {
-        localJobMap.set(rJob.id, rJob)
         inserted++
       }
     }
 
-    const merged = Array.from(localJobMap.values())
+    // Preserve any jobs actively tracked in applications even if delisted from remote feed
+    const trackedDelistedJobs: JobListing[] = []
+    for (const app of apps) {
+      if (!remoteJobMap.has(app.jobId) && app.job) {
+        trackedDelistedJobs.push(app.job)
+      }
+    }
+
+    const merged = cleanRemoteJobs.concat(trackedDelistedJobs)
     this.inMemoryJobs = merged
 
     try {
@@ -685,6 +690,7 @@ export class LocalJobRepository implements IJobRepository {
     }
 
     if (remoteDigest) {
+      this.inMemoryDigest = remoteDigest
       try {
         localStorage.setItem('jobradar_latest_remote_digest', JSON.stringify(remoteDigest))
       } catch {
@@ -696,8 +702,9 @@ export class LocalJobRepository implements IJobRepository {
   }
 
   async getLatestRemoteDigest<T = unknown>(): Promise<T | null> {
+    if (this.inMemoryDigest) return this.inMemoryDigest as T
     const raw = localStorage.getItem('jobradar_latest_remote_digest')
-    return raw ? JSON.parse(raw) as T : null
+    return raw ? (JSON.parse(raw) as T) : null
   }
 
   async resetDemoData(): Promise<void> {

@@ -125,12 +125,12 @@ describe('JobRadar Phase 4 — India Eligibility & Reliability Regression Suite'
       expect(unspecifiedLocation.isIndiaEligible).toBe(false)
     })
 
-    it('accurately classifies other foreign on-site/hybrid locations requiring relocation as manual review', () => {
+    it('accurately classifies international on-site/hybrid locations and ambiguous manual review cases', () => {
       const sfOnsite = evaluateIndiaEligibility({
         location: 'San Francisco, CA',
         workArrangement: 'on_site',
       })
-      expect(sfOnsite.status).toBe('other_locations_manual_review')
+      expect(sfOnsite.status).toBe('international_onsite_hybrid')
       expect(sfOnsite.isIndiaEligible).toBe(false)
       expect(sfOnsite.uncertaintyNotes).toContain('Requires candidate relocation')
 
@@ -138,13 +138,20 @@ describe('JobRadar Phase 4 — India Eligibility & Reliability Regression Suite'
         location: 'London, United Kingdom',
         workArrangement: 'hybrid',
       })
-      expect(londonHybrid.status).toBe('other_locations_manual_review')
+      expect(londonHybrid.status).toBe('international_onsite_hybrid')
       expect(londonHybrid.isIndiaEligible).toBe(false)
+
+      const ambiguousLocation = evaluateIndiaEligibility({
+        location: 'Multiple Locations / Flexible',
+      })
+      expect(ambiguousLocation.status).toBe('manual_review')
+      expect(ambiguousLocation.isIndiaEligible).toBe(false)
+      expect(ambiguousLocation.uncertaintyNotes).toContain('Requires manual review')
     })
   })
 
   describe('2. Snapshot Catalog Accounting Invariants', () => {
-    it('verifies exact 105 confirmed India roles and 1,036 foreign/unconfirmed roles in production target feed', () => {
+    it('verifies exact 105 confirmed India roles and 1,036 foreign/unconfirmed roles in production target feed across 7 states', () => {
       const catalogPath = path.resolve(process.cwd(), 'public', 'data', 'latest-jobs.json')
       const jobs: JobListing[] = JSON.parse(fs.readFileSync(catalogPath, 'utf8'))
       const activeJobs = jobs.filter(j => j.verificationStatus !== 'Closed')
@@ -157,8 +164,9 @@ describe('JobRadar Phase 4 — India Eligibility & Reliability Regression Suite'
         confirmed_india_remote: 0,
         remote_authorization_unclear: 0,
         explicitly_restricted_foreign: 0,
+        international_onsite_hybrid: 0,
         global_location_unknown: 0,
-        other_locations_manual_review: 0,
+        manual_review: 0,
       }
 
       for (const job of targetJobs) {
@@ -175,15 +183,17 @@ describe('JobRadar Phase 4 — India Eligibility & Reliability Regression Suite'
       expect(confirmedIndiaTotal).toBe(105)
 
       expect(counts.explicitly_restricted_foreign).toBe(805)
-      expect(counts.other_locations_manual_review).toBe(231)
+      expect(counts.international_onsite_hybrid).toBe(231)
       expect(counts.remote_authorization_unclear).toBe(0)
       expect(counts.global_location_unknown).toBe(0)
+      expect(counts.manual_review).toBe(0)
 
       const nonIndiaTotal =
         counts.explicitly_restricted_foreign +
-        counts.other_locations_manual_review +
+        counts.international_onsite_hybrid +
         counts.remote_authorization_unclear +
-        counts.global_location_unknown
+        counts.global_location_unknown +
+        counts.manual_review
       expect(nonIndiaTotal).toBe(1036)
 
       // 100% mutually exclusive and exhaustive sum
