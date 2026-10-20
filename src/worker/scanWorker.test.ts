@@ -336,6 +336,44 @@ describe('scanWorker & Background Ingestion Hardening', () => {
     expect(parsedDigest.summaryCounts.confirmedClosedCount).toBe(closedInJobs)
     expect(parsedManifest.activeVerifiedCount).toBe(activeInJobs)
     expect(parsedManifest.confirmedClosedCount).toBe(closedInJobs)
+    expect(parsedManifest.totalRecords).toBe(activeInJobs + closedInJobs)
+
+    // Verify scan metrics & eligibility accounting in manifest
+    expect(parsedManifest.scanMetrics).toBeDefined()
+    expect(parsedManifest.scanMetrics.rawSourceItemsFetched).toBe(1)
+    expect(parsedManifest.scanMetrics.validJobsIngestedThisScan).toBe(1)
+    expect(parsedManifest.scanMetrics.newJobsAdded).toBe(1)
+    expect(parsedManifest.eligibilityAccounting).toBeDefined()
+    expect(parsedManifest.eligibilityAccounting.invariantsVerified).toBe(true)
+    expect(
+      parsedManifest.eligibilityAccounting.targetEligibleFeedCount +
+        parsedManifest.eligibilityAccounting.excludedOver2Yoe +
+        parsedManifest.eligibilityAccounting.manualReview
+    ).toBe(activeInJobs)
+  })
+
+  it('verifies manifest invariant checks and count agreements across manifest, catalog, and target feed on current snapshot', async () => {
+    const manifestPath = path.resolve(process.cwd(), 'public', 'data', 'latest-manifest.json')
+    if (fs.existsSync(manifestPath)) {
+      const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'))
+      const jobs: JobListing[] = JSON.parse(fs.readFileSync('public/data/latest-jobs.json', 'utf8'))
+      const active = jobs.filter(j => j.verificationStatus === 'Verified')
+      const closed = jobs.filter(j => j.verificationStatus === 'Closed')
+
+      expect(manifest.totalRecords).toBe(jobs.length)
+      expect(manifest.activeVerifiedCount).toBe(active.length)
+      expect(manifest.confirmedClosedCount).toBe(closed.length)
+      expect(manifest.activeVerifiedCount + manifest.confirmedClosedCount).toBe(manifest.totalRecords)
+
+      if (manifest.eligibilityAccounting) {
+        expect(manifest.eligibilityAccounting.invariantsVerified).toBe(true)
+        expect(
+          manifest.eligibilityAccounting.targetEligibleFeedCount +
+            manifest.eligibilityAccounting.excludedOver2Yoe +
+            manifest.eligibilityAccounting.manualReview
+        ).toBe(active.length)
+      }
+    }
   })
 
   it('asserts primary categories partition active jobs without residue or overlap', async () => {

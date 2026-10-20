@@ -103,7 +103,7 @@ export function isSoftwareEngineeringRole(
   }
 
   // Backend Developer
-  const isBackend = /\b(?:backend|back-end|server|distributed systems|api developer)\b/i.test(tLower)
+  const isBackend = /\b(?:back[\s-]end|backend|server|distributed systems|api developer)\b/i.test(tLower)
   if (isBackend) {
     return {
       isSoftwareEngineering: true,
@@ -113,7 +113,7 @@ export function isSoftwareEngineeringRole(
   }
 
   // Full-Stack Developer
-  const isFullstack = /\b(?:full-stack|fullstack|web engineer|web developer)\b/i.test(tLower)
+  const isFullstack = /\b(?:full[\s-]stack|fullstack|web engineer|web developer)\b/i.test(tLower)
   if (isFullstack) {
     return {
       isSoftwareEngineering: true,
@@ -123,7 +123,7 @@ export function isSoftwareEngineeringRole(
   }
 
   // Frontend Developer
-  const isFrontend = /\b(?:frontend|front-end|ui engineer|ui developer|react developer|web frontend)\b/i.test(tLower)
+  const isFrontend = /\b(?:front[\s-]end|frontend|ui engineer|ui developer|react developer|web frontend)\b/i.test(tLower)
   if (isFrontend) {
     return {
       isSoftwareEngineering: true,

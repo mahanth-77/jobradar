@@ -293,32 +293,16 @@ export function evaluateCandidateEligibility(
   }
 
   // 4. BATCH SPECIFICITY & GRADUATION CHECKS
-  // Explicit 2026 Batch
-  const grad2026Match = plainTextContent.match(
-    /(?:2026\s*(?:and\s*2025\s*)?graduate|graduating\s*in\s*2026|class\s*of\s*2026|2026\s*batch)/i
-  )
-  if (grad2026Match || (tLower.includes('graduate') && tLower.includes('2026'))) {
-    const qIndex = grad2026Match ? grad2026Match.index || 0 : 0
-    const quote = plainTextContent.slice(Math.max(0, qIndex - 25), qIndex + 120).replace(/\s+/g, ' ').trim()
-    return {
-      level: '2026_graduate',
-      label: 'Confirmed fresher/new-grad',
-      fresherCategory: 'confirmed_fresher_new_grad',
-      isUnspecified: false,
-      isAmbiguous: false,
-      summary: 'Explicitly targets 2026 graduating university students.',
-      sourceQuote: quote || 'Graduate software engineering program accepting 2026 graduates.',
-      accepts2026: true,
-      acceptsFreshers: true,
-      maxExperienceYears: 0,
-    }
-  }
+  const hasNegative2026Context =
+    /\b(?:not\s*(?:open\s*to|accepting|eligible)\s*(?:for\s*)?2026|not\s*2026|excluding\s*2026|no\s*2026\s*grads?)\b/i.test(
+      content
+    )
 
   // Explicit 2027 Only Restriction Check
   const grad2027Match = plainTextContent.match(
-    /(?:2027\s*graduate|graduating\s*in\s*2027|class\s*of\s*2027|2027\s*batch)/i
+    /(?:2027\s*graduate|graduating\s*in\s*2027|class\s*of\s*2027|2027\s*batch|2027\s*only)/i
   )
-  if (grad2027Match && !tLower.includes('2026') && !content.includes('2026')) {
+  if (grad2027Match && (!tLower.includes('2026') || hasNegative2026Context) && (!content.includes('2026') || hasNegative2026Context)) {
     const qIndex = grad2027Match ? grad2027Match.index || 0 : 0
     const quote = plainTextContent.slice(Math.max(0, qIndex - 25), qIndex + 120).replace(/\s+/g, ' ').trim()
     return {
@@ -331,6 +315,27 @@ export function evaluateCandidateEligibility(
       sourceQuote: quote,
       accepts2026: false,
       acceptsFreshers: false,
+      maxExperienceYears: 0,
+    }
+  }
+
+  // Explicit 2026 Batch
+  const grad2026Match = !hasNegative2026Context && plainTextContent.match(
+    /(?:2026\s*(?:and\s*2025\s*)?graduate|graduating\s*in\s*2026|class\s*of\s*2026|2026\s*batch)/i
+  )
+  if (grad2026Match || (!hasNegative2026Context && tLower.includes('graduate') && tLower.includes('2026'))) {
+    const qIndex = grad2026Match ? grad2026Match.index || 0 : 0
+    const quote = plainTextContent.slice(Math.max(0, qIndex - 25), qIndex + 120).replace(/\s+/g, ' ').trim()
+    return {
+      level: '2026_graduate',
+      label: 'Confirmed fresher/new-grad',
+      fresherCategory: 'confirmed_fresher_new_grad',
+      isUnspecified: false,
+      isAmbiguous: false,
+      summary: 'Explicitly targets 2026 graduating university students.',
+      sourceQuote: quote || 'Graduate software engineering program accepting 2026 graduates.',
+      accepts2026: true,
+      acceptsFreshers: true,
       maxExperienceYears: 0,
     }
   }

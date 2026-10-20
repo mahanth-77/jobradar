@@ -1,11 +1,31 @@
 {
-  "scanId": "scan-2026-10-20T08-29-39-371Z",
-  "catalogueVersion": "scan-2026-10-20T08-29-39-371Z",
-  "generatedAt": "2026-10-20T08:29:39.772Z",
-  "totalRecords": 6962,
-  "activeVerifiedCount": 4111,
-  "confirmedClosedCount": 2851,
+  "scanId": "scan-2026-10-20T13-52-55-249Z",
+  "catalogueVersion": "scan-2026-10-20T13-52-55-249Z",
+  "generatedAt": "2026-10-20T13:52:55.413Z",
+  "totalRecords": 7015,
+  "activeVerifiedCount": 4247,
+  "confirmedClosedCount": 2768,
   "unverifiedCount": 0,
+  "scanMetrics": {
+    "rawSourceItemsFetched": 13343,
+    "validJobsIngestedThisScan": 3451,
+    "newJobsAdded": 53,
+    "existingJobsUpdated": 1331,
+    "unchangedJobsReverified": 2067,
+    "jobsMarkedClosedThisScan": 28,
+    "recordsRetainedFromPreviousScans": 3564
+  },
+  "eligibilityAccounting": {
+    "targetEligibleFeedCount": 1141,
+    "confirmedFresherNewGrad": 54,
+    "confirmed0to2Yoe": 73,
+    "relevantInternships": 193,
+    "experienceUnspecified": 821,
+    "excludedOver2Yoe": 3079,
+    "manualReview": 27,
+    "confirmedClosed": 2768,
+    "invariantsVerified": true
+  },
   "directoryAccounting": {
     "totalCanonicalCompanies": 452,
     "automatedScanningEnabled": 49,

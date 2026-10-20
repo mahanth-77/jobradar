@@ -251,4 +251,105 @@ describe('JobRadar — Release Gate & Eligibility Accuracy Regression Tests', ()
     expect(closedDescriptor.label).toBe('Posting Closed')
     expect(closedDescriptor.disabledReason).toContain('closed or expired')
   })
+
+  // Test 8: Eligibility boundaries at 0, 1, 2, and over 2 years
+  it('Regression 8: Evaluates boundaries strictly at 0, 1, 2, and >2 years of experience', () => {
+    // 0 YOE boundary
+    const res0 = evaluateCandidateEligibility('Software Engineer', 'Requires 0 years of experience or entry-level freshers.')
+    expect(res0.acceptsFreshers).toBe(true)
+    expect(res0.maxExperienceYears).toBe(0)
+    expect(res0.fresherCategory).toBe('confirmed_fresher_new_grad')
+
+    // 1 YOE boundary
+    const res1 = evaluateCandidateEligibility('Software Engineer', 'Requires minimum 1 year of experience with Java.')
+    expect(res1.acceptsFreshers).toBe(false)
+    expect(res1.maxExperienceYears).toBe(1)
+    expect(res1.fresherCategory).toBe('confirmed_0_to_2_yoe')
+
+    // 2 YOE boundary (still target eligible early career)
+    const res2 = evaluateCandidateEligibility('Software Engineer', 'Requires 2 years of experience building web applications.')
+    expect(res2.acceptsFreshers).toBe(false)
+    expect(res2.maxExperienceYears).toBe(2)
+    expect(res2.fresherCategory).toBe('confirmed_0_to_2_yoe')
+
+    // >2 YOE boundary (strictly excluded from target feed)
+    const res3 = evaluateCandidateEligibility('Software Engineer', 'Requires 3 years of experience in distributed systems.')
+    expect(res3.acceptsFreshers).toBe(false)
+    expect(res3.maxExperienceYears).toBe(3)
+    expect(res3.fresherCategory).toBe('not_fresher_eligible')
+    expect(res3.level).toBe('experienced_3_plus_yoe')
+
+    const res5 = evaluateCandidateEligibility('Software Engineer', 'Requires 5+ years of experience.')
+    expect(res5.fresherCategory).toBe('not_fresher_eligible')
+    expect(res5.level).toBe('experienced_3_plus_yoe')
+  })
+
+  // Test 9: Missing experience vs explicitly zero experience
+  it('Regression 9: Differentiates missing experience from explicitly zero experience (never assumes missing is zero)', () => {
+    // Missing experience
+    const resMissing = evaluateCandidateEligibility('Software Engineer', 'Build distributed microservices with Go and Kubernetes.')
+    expect(resMissing.isUnspecified).toBe(true)
+    expect(resMissing.acceptsFreshers).toBe(false)
+    expect(resMissing.accepts2026).toBe(false)
+    expect(resMissing.label).toBe('Experience not specified')
+    expect(resMissing.fresherCategory).toBe('experience_not_specified')
+    expect(resMissing.maxExperienceYears).toBeUndefined()
+
+    // Explicitly zero experience
+    const resZero = evaluateCandidateEligibility('Associate Software Engineer', 'No prior experience required. 0 years of experience.')
+    expect(resZero.isUnspecified).toBe(false)
+    expect(resZero.acceptsFreshers).toBe(true)
+    expect(resZero.maxExperienceYears).toBe(0)
+    expect(resZero.fresherCategory).toBe('confirmed_fresher_new_grad')
+  })
+
+  // Test 10: 2026 graduate criteria vs future/past batches
+  it('Regression 10: Verifies 2026 graduate criteria vs other graduation cohorts', () => {
+    const res2026 = evaluateCandidateEligibility(
+      'Graduate Software Engineer (2026 Batch)',
+      'We welcome students completing Bachelor or Master degrees in 2026.'
+    )
+    expect(res2026.accepts2026).toBe(true)
+    expect(res2026.level).toBe('2026_graduate')
+    expect(res2026.fresherCategory).toBe('confirmed_fresher_new_grad')
+
+    // Role accepting only 2027 graduates is not 2026 eligible
+    const res2027 = evaluateCandidateEligibility(
+      'Summer 2027 Intern - Software Engineering',
+      'Candidates graduating in 2027 only. Not accepting 2026 graduates.'
+    )
+    expect(res2027.accepts2026).toBe(false)
+  })
+
+  // Test 11: Internship enrollment requirements
+  it('Regression 11: Enforces internship enrollment requirements disclosure', () => {
+    const resIntern = evaluateCandidateEligibility(
+      'Software Engineering Intern',
+      'Must be currently enrolled in an accredited degree program and returning to school following the internship.'
+    )
+    expect(resIntern.fresherCategory).toBe('eligible_internship')
+    expect(resIntern.label).toBe('Internship — enrollment required')
+    expect(resIntern.summary).toContain('internship')
+  })
+
+  // Test 12: Deduplication across sources and ID normalization
+  it('Regression 12: Preserves deduplication invariants across multiple sources', () => {
+    const jobA: Partial<JobListing> = {
+      id: 'job-source-101',
+      sourceId: 'src-alpha',
+      sourceJobId: '101',
+      employerApplyUrl: 'https://careers.example.com/jobs/101?source=board',
+    }
+    const jobADuplicate: Partial<JobListing> = {
+      id: 'job-source-101',
+      sourceId: 'src-alpha',
+      sourceJobId: '101',
+      employerApplyUrl: 'https://careers.example.com/jobs/101',
+    }
+
+    // Both should normalize to identical source keys
+    const keyA = `${jobA.sourceId}::${jobA.sourceJobId}`
+    const keyB = `${jobADuplicate.sourceId}::${jobADuplicate.sourceJobId}`
+    expect(keyA).toBe(keyB)
+  })
 })

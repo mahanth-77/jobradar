@@ -164,10 +164,17 @@ export class WorkdayConnector implements IJobSourceConnector {
         },
         body: JSON.stringify({ appliedFacets: {}, limit: 1, offset: 0, searchText: '' }),
       })
-      if (res.ok) {
-        return { healthy: true, message: `Workday CXS API reachable for ${this.employerName}` }
+      if (!res.ok) {
+        return { healthy: false, message: `Workday returned HTTP ${res.status} for ${this.tenant}` }
       }
-      return { healthy: false, message: `Workday returned HTTP ${res.status} for ${this.tenant}` }
+      const payload = (await res.json().catch(() => null)) as WorkdayApiResponse | null
+      if (!payload || typeof payload.total !== 'number' || !Array.isArray(payload.jobPostings)) {
+        return { healthy: false, message: `Workday returned invalid or non-JSON response for ${this.tenant}` }
+      }
+      return {
+        healthy: true,
+        message: `Workday CXS API reachable for ${this.employerName} (${payload.total} total requisitions)`,
+      }
     } catch (err: unknown) {
       return {
         healthy: false,
@@ -188,36 +195,56 @@ export class WorkdayConnector implements IJobSourceConnector {
     }
 
     try {
-      // Step 1: Query Workday CXS for software opportunities
-      const response = await this.fetchFn(url, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36',
-          'Accept': 'application/json',
-        },
-        body: JSON.stringify({
-          appliedFacets: {},
-          limit: Math.min(50, this.maxResults),
-          offset: 0,
-          searchText: 'software',
-        }),
-      })
+      // Step 1: Query Workday CXS for software opportunities with bounded multi-page pagination
+      const PAGE_SIZE = 50
+      const MAX_PAGES = 3 // Bounded to 3 pages (up to 150 items) for fast, reliable scanning
+      let offset = 0
+      let page = 0
+      let totalAvailable = Infinity
+      const postings: WorkdayJobPostingSummary[] = []
 
-      if (!response.ok) {
-        result.errors.push(`Workday API returned HTTP ${response.status} ${response.statusText}`)
-        result.durationMs = Date.now() - startTime
-        return result
+      while (offset < totalAvailable && page < MAX_PAGES && postings.length < this.maxResults) {
+        page++
+        const fetchLimit = Math.min(PAGE_SIZE, this.maxResults - postings.length)
+        const response = await this.fetchFn(url, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36',
+            'Accept': 'application/json',
+          },
+          body: JSON.stringify({
+            appliedFacets: {},
+            limit: fetchLimit,
+            offset,
+            searchText: 'software',
+          }),
+        })
+
+        if (!response.ok) {
+          result.errors.push(`Workday API returned HTTP ${response.status} on page ${page} (offset: ${offset})`)
+          break
+        }
+
+        const payload = (await response.json()) as WorkdayApiResponse
+        if (!payload || !Array.isArray(payload.jobPostings)) {
+          result.errors.push(`Invalid Workday payload schema on page ${page}: missing jobPostings array`)
+          break
+        }
+
+        totalAvailable = typeof payload.total === 'number' ? payload.total : 0
+        if (payload.jobPostings.length === 0) {
+          break
+        }
+
+        postings.push(...payload.jobPostings)
+        offset += payload.jobPostings.length
+
+        if (offset >= totalAvailable) {
+          break
+        }
       }
 
-      const payload = (await response.json()) as WorkdayApiResponse
-      if (!payload || !Array.isArray(payload.jobPostings)) {
-        result.errors.push(`Invalid Workday payload schema: missing jobPostings array`)
-        result.durationMs = Date.now() - startTime
-        return result
-      }
-
-      const postings = payload.jobPostings
       result.itemsProcessed = postings.length
 
       const nowIso = new Date().toISOString()

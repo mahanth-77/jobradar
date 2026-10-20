@@ -155,5 +155,107 @@ describe('WorkdayConnector', () => {
 
     const health = await connector.checkHealth()
     expect(health.healthy).toBe(true)
+    expect(health.message).toContain('1 total requisitions')
+  })
+
+  it('rejects soft-200 non-JSON or HTML responses in checkHealth', async () => {
+    // Some anti-bot or captive portals return HTTP 200 with HTML login/challenge page
+    const htmlFetch = async () =>
+      new Response('<!DOCTYPE html><html><body>Please verify you are human</body></html>', {
+        status: 200,
+        headers: { 'Content-Type': 'text/html' },
+      })
+
+    const connector = new WorkdayConnector({
+      sourceInfo: dummySource,
+      tenant: 'adobe',
+      host: 'wd5',
+      site: 'external_experienced',
+      employerName: 'Adobe',
+      customFetch: htmlFetch as unknown as typeof fetch,
+    })
+
+    const health = await connector.checkHealth()
+    expect(health.healthy).toBe(false)
+    expect(health.message).toContain('invalid or non-JSON response')
+  })
+
+  it('paginates across multiple pages within bounded limits and increments offset', async () => {
+    const requestedOffsets: number[] = []
+
+    const mockMultiPageFetch = async (url: string | URL | Request, init?: RequestInit) => {
+      const urlStr = String(url)
+      if (urlStr.endsWith('/jobs')) {
+        const body = JSON.parse((init?.body as string) || '{}')
+        requestedOffsets.push(body.offset)
+
+        if (body.offset === 0) {
+          return new Response(
+            JSON.stringify({
+              total: 120,
+              jobPostings: [
+                {
+                  title: 'Backend Engineer Page 1',
+                  externalPath: '/job/p1_001',
+                  locationsText: 'Bengaluru, India',
+                },
+              ],
+            }),
+            { status: 200, headers: { 'Content-Type': 'application/json' } }
+          )
+        } else if (body.offset === 1) {
+          return new Response(
+            JSON.stringify({
+              total: 120,
+              jobPostings: [
+                {
+                  title: 'Full Stack Engineer Page 2',
+                  externalPath: '/job/p2_002',
+                  locationsText: 'Bengaluru, India',
+                },
+              ],
+            }),
+            { status: 200, headers: { 'Content-Type': 'application/json' } }
+          )
+        }
+
+        return new Response(
+          JSON.stringify({
+            total: 120,
+            jobPostings: [],
+          }),
+          { status: 200, headers: { 'Content-Type': 'application/json' } }
+        )
+      }
+
+      // Individual job detail requests
+      return new Response(
+        JSON.stringify({
+          jobPostingInfo: {
+            title: 'Sample Software Engineer',
+            jobDescription: '<p>Backend software development 0-2 years.</p>',
+            location: 'Bengaluru, India',
+          },
+        }),
+        { status: 200, headers: { 'Content-Type': 'application/json' } }
+      )
+    }
+
+    const connector = new WorkdayConnector({
+      sourceInfo: dummySource,
+      tenant: 'adobe',
+      host: 'wd5',
+      site: 'external_experienced',
+      employerName: 'Adobe',
+      maxResults: 50,
+      customFetch: mockMultiPageFetch as unknown as typeof fetch,
+    })
+
+    const result = await connector.fetchListings()
+    expect(result.errors).toHaveLength(0)
+    expect(result.itemsProcessed).toBe(2)
+    expect(requestedOffsets).toEqual([0, 1, 2])
+    expect(result.validListings).toHaveLength(2)
   })
 })
+

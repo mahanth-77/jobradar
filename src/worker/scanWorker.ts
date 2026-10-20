@@ -164,6 +164,95 @@ export async function executeScheduledDailyScan(
       description: job.description.length > 360 ? job.description.slice(0, 360).trim() + '...' : job.description,
     }))
 
+    // 5a. Mutually exclusive eligibility accounting
+    let confirmedFresherNewGrad = 0
+    let confirmed0to2Yoe = 0
+    let relevantInternships = 0
+    let experienceUnspecified = 0
+    let excludedOver2Yoe = 0
+    let manualReview = 0
+
+    for (const job of activeJobs) {
+      if (job.eligibility?.isAmbiguous || job.experienceLabel === 'Manual review') {
+        manualReview++
+        continue
+      }
+      const isOver2 =
+        job.experienceLevel === 'experienced_3_plus_yoe' ||
+        (job.eligibility?.maxExperienceYearsRequired !== undefined && job.eligibility.maxExperienceYearsRequired > 2) ||
+        job.fresherCategory === 'not_fresher_eligible'
+      if (isOver2) {
+        excludedOver2Yoe++
+        continue
+      }
+      const isIntern =
+        job.employmentType === 'internship' ||
+        job.fresherCategory === 'eligible_internship' ||
+        /\b(?:intern|internship|co-op)\b/i.test(job.title || '')
+      if (isIntern) {
+        relevantInternships++
+        continue
+      }
+      const isFresher =
+        job.fresherCategory === 'confirmed_fresher_new_grad' ||
+        job.experienceLabel === 'Confirmed fresher/new-grad' ||
+        job.experienceLevel === '2026_graduate' ||
+        job.experienceLevel === 'fresher_0_yoe'
+      if (isFresher) {
+        confirmedFresherNewGrad++
+        continue
+      }
+      const is0to2 =
+        job.fresherCategory === 'confirmed_0_to_2_yoe' ||
+        job.experienceLevel === '0_to_1_yoe' ||
+        job.experienceLevel === '1_to_2_yoe' ||
+        job.experienceLabel === 'Early-career — experience required'
+      if (is0to2) {
+        confirmed0to2Yoe++
+        continue
+      }
+      const isUnspec =
+        job.isExperienceUnspecified ||
+        job.fresherCategory === 'experience_not_specified' ||
+        job.experienceLevel === 'experience_not_specified' ||
+        job.experienceLabel === 'Experience not specified'
+      if (isUnspec) {
+        experienceUnspecified++
+        continue
+      }
+      manualReview++
+    }
+
+    const targetEligibleFeedCount =
+      confirmedFresherNewGrad + confirmed0to2Yoe + relevantInternships + experienceUnspecified
+
+    // Ingestion accounting breakdown
+    const rawSourceItemsFetched = syncReport.totalItemsFetched
+    const validJobsIngestedThisScan = syncReport.validJobsIngested
+    const newJobsAdded = syncReport.newJobsAdded
+    const existingJobsUpdated = syncReport.existingJobsUpdated
+    const unchangedJobsReverified = Math.max(0, validJobsIngestedThisScan - (newJobsAdded + existingJobsUpdated))
+    const jobsMarkedClosedThisScan = syncReport.jobsMarkedClosed
+    const recordsRetainedFromPreviousScans = Math.max(0, compactedCatalog.length - validJobsIngestedThisScan)
+
+    // Invariant Checks
+    const invariantActiveClosedTotal = activeJobs.length + closedJobs.length === compactedCatalog.length
+    const invariantActiveBreakdown =
+      targetEligibleFeedCount + excludedOver2Yoe + manualReview === activeJobs.length
+    const invariantIngestedComponents =
+      newJobsAdded + existingJobsUpdated + unchangedJobsReverified === validJobsIngestedThisScan
+    const invariantIngestedPlusRetained =
+      validJobsIngestedThisScan + recordsRetainedFromPreviousScans === compactedCatalog.length
+
+    if (!invariantActiveClosedTotal || !invariantActiveBreakdown) {
+      console.warn(`[JobRadar Worker] Invariant Warning: count reconciliation mismatch!`, {
+        activeVerified: activeJobs.length,
+        closed: closedJobs.length,
+        total: compactedCatalog.length,
+        activeBreakdownSum: targetEligibleFeedCount + excludedOver2Yoe + manualReview,
+      })
+    }
+
     const manifest = {
       scanId,
       catalogueVersion: scanId,
@@ -172,6 +261,30 @@ export async function executeScheduledDailyScan(
       activeVerifiedCount: activeJobs.length,
       confirmedClosedCount: closedJobs.length,
       unverifiedCount: 0,
+      scanMetrics: {
+        rawSourceItemsFetched,
+        validJobsIngestedThisScan,
+        newJobsAdded,
+        existingJobsUpdated,
+        unchangedJobsReverified,
+        jobsMarkedClosedThisScan,
+        recordsRetainedFromPreviousScans,
+      },
+      eligibilityAccounting: {
+        targetEligibleFeedCount,
+        confirmedFresherNewGrad,
+        confirmed0to2Yoe,
+        relevantInternships,
+        experienceUnspecified,
+        excludedOver2Yoe,
+        manualReview,
+        confirmedClosed: closedJobs.length,
+        invariantsVerified:
+          invariantActiveClosedTotal &&
+          invariantActiveBreakdown &&
+          invariantIngestedComponents &&
+          invariantIngestedPlusRetained,
+      },
       directoryAccounting: {
         totalCanonicalCompanies: updatedInventory.length || 452,
         automatedScanningEnabled: updatedInventory.filter(c => c.scanningStatus === 'Automated scanning enabled').length || 49,
