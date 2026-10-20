@@ -125,7 +125,7 @@ export function evaluateIndiaEligibility(job: {
     if (
       isRemoteArrangement &&
       (remote === 'india_only' ||
-        /\b(?:india\s*remote|remote[,\s-]+india|anywhere\s*in\s*india)\b/i.test(locLower))
+        /\b(?:india\s*[\(-]?\s*remote|remote[,\s-]+india|anywhere\s*in\s*india)\b/i.test(locLower))
     ) {
       return {
         status: 'confirmed_india_remote',
@@ -386,14 +386,14 @@ export function evaluateCandidateEligibility(
     }
   }
 
-  // 3. SENIORITY IN TITLE CHECK (Senior, Staff, Principal, Lead, Architect, Director, Manager)
+  // 3. SENIORITY IN TITLE CHECK (Senior, Staff, Principal, Distinguished, Lead, Architect, Director, Manager)
   const isSeniorTitle =
-    /\b(?:senior|sr\.?|staff|principal|lead|director|head of|vp|architect|manager)\b/i.test(tLower) &&
+    /\b(?:senior|sr\.?|staff|principal|distinguished|fellow|chief|lead|director|head of|vp|vice\s+president|architect|manager)\b/i.test(tLower) &&
     !/\b(?:intern|internship|co-op)\b/i.test(tLower)
   if (isSeniorTitle) {
     return {
       level: 'experienced_3_plus_yoe',
-      label: 'Early-career — experience required',
+      label: 'Excluded >2 YOE',
       fresherCategory: 'not_fresher_eligible',
       isUnspecified: false,
       isAmbiguous: false,
@@ -414,7 +414,7 @@ export function evaluateCandidateEligibility(
   if (isMidOrSeniorLevel && !isInternship) {
     return {
       level: 'experienced_3_plus_yoe',
-      label: 'Early-career — experience required',
+      label: 'Excluded >2 YOE',
       fresherCategory: 'not_fresher_eligible',
       isUnspecified: false,
       isAmbiguous: false,
@@ -675,19 +675,28 @@ export function classifyPrimaryEligibilityCategory(job: Partial<JobListing>): Pr
   }
 
   // 3. Excluded >2 YOE (Senior, Lead, Architect, or explicit >2 YOE requirements)
+  const titleLower = (job.title || '').toLowerCase()
+  const isIntern =
+    job.employmentType === 'internship' ||
+    job.fresherCategory === 'eligible_internship' ||
+    /\b(?:intern|internship|co-op)\b/i.test(titleLower)
+
+  const isSeniorOrLeadTitle =
+    !isIntern &&
+    (/\b(?:senior|sr\.?|staff|principal|distinguished|fellow|chief|lead|director|head of|vp|vice\s+president|architect|manager)\b/i.test(titleLower) ||
+     /\b(?:sde|swe|sdet|software\s+(?:development\s+)?engineer|developer|systems?\s+engineer|test\s+engineer|qa\s+engineer|engineer)\s*[-–—]?\s*(?:ii|iii|iv|v|2|3|4|5)\b/i.test(titleLower) ||
+     /\b(?:level|lvl|l)[-\s]*(?:2|3|4|5|6)\b/i.test(titleLower))
+
   const isOver2 =
     job.experienceLevel === 'experienced_3_plus_yoe' ||
     (job.eligibility?.maxExperienceYearsRequired !== undefined && job.eligibility.maxExperienceYearsRequired > 2) ||
-    job.fresherCategory === 'not_fresher_eligible'
+    job.fresherCategory === 'not_fresher_eligible' ||
+    isSeniorOrLeadTitle
   if (isOver2) {
     return 'excluded_over_2_yoe'
   }
 
   // 4. Relevant SWE Internships
-  const isIntern =
-    job.employmentType === 'internship' ||
-    job.fresherCategory === 'eligible_internship' ||
-    /\b(?:intern|internship|co-op)\b/i.test(job.title || '')
   if (isIntern) {
     return 'eligible_internship'
   }

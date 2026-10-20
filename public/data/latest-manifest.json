@@ -16,12 +16,12 @@
     "recordsRetainedFromPreviousScans": 3564
   },
   "eligibilityAccounting": {
-    "targetEligibleFeedCount": 1141,
+    "targetEligibleFeedCount": 1140,
     "confirmedFresherNewGrad": 54,
     "confirmed0to2Yoe": 73,
     "relevantInternships": 193,
-    "experienceUnspecified": 821,
-    "excludedOver2Yoe": 3079,
+    "experienceUnspecified": 820,
+    "excludedOver2Yoe": 3080,
     "manualReview": 27,
     "confirmedClosed": 2768,
     "invariantsVerified": true

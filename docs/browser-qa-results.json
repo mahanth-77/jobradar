@@ -1,16 +1,16 @@
 {
-  "timestamp": "2026-10-20T15:46:13.116Z",
+  "timestamp": "2026-10-20T16:42:16.022Z",
   "url": "https://jobradar-dql.pages.dev",
   "desktop": {
     "title": "JobRadar — Developer Opportunity Command Center",
-    "initialRolesShown": "1141 of 7015 roles shown",
+    "initialRolesShown": "1140 of 7015 roles shown",
     "indiaButtonCount": "🇮🇳 OPEN IN INDIA 105 On-Site, Hybrid, Remote",
     "rolesShownAfterIndiaFilter": "105 of 7015 roles shown",
     "searchTest": "Query \"Java\" returned 16 of 7015 roles shown",
     "drawerTest": {
       "employer": "ELEVENLABS",
       "jobTitle": "Research Engineer - Data Infrastructure",
-      "geographicSectionText": "Apply on Employer Site\nView Job Details\nSave Opportunity\nTrack in Pipeline\nVerification Status: Verified\nLast checked: 20/10/2026\nDirect listing confirmed on official Ashby portal.\n• Official Source Listing: Confirmed on official employer API (ElevenLabs (ASHBY))\n• URL Reachability: Verified direct ",
+      "geographicSectionText": "Apply on Employer Site\nView Job Details\nSave Opportunity\nTrack in Pipeline\nVerification Status: Verified\nLast checked: 20/10/2026\nDirect listing confirmed on official Ashby portal.\n• Official Source Listing: Confirmed on official employer API (ElevenLabs (ASHBY))\n• Original Posting Date: Not disclos",
       "isSavedSuccess": true,
       "isTrackedSuccess": true
     },
@@ -24,7 +24,7 @@
     "consoleErrors": []
   },
   "mobile": {
-    "initialRolesShown": "1141 of 7015 roles shown",
+    "initialRolesShown": "1140 of 7015 roles shown",
     "drawerOpened": true,
     "consoleErrors": []
   },

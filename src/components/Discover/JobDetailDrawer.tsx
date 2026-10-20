@@ -25,6 +25,7 @@ import {
   isIndiaEligible,
   evaluateIndiaEligibility,
 } from '../../services/verification/eligibilityClassifier'
+import { getJobPostingDateInfo } from '../../services/verification/dateHelper'
 
 interface JobDetailDrawerProps {
   job: JobListing | null
@@ -62,6 +63,7 @@ export const JobDetailDrawer: React.FC<JobDetailDrawerProps> = ({
   const strictLabel = getStrictEligibilityLabel(job)
   const indiaEligible = isIndiaEligible(job)
   const indiaEval = evaluateIndiaEligibility(job)
+  const postingDateInfo = getJobPostingDateInfo(job)
 
   return (
     <div className="drawer-backdrop" onClick={onClose}>
@@ -304,6 +306,8 @@ export const JobDetailDrawer: React.FC<JobDetailDrawerProps> = ({
 
             <div style={{ marginTop: '10px', paddingTop: '8px', borderTop: '1px solid var(--border-subtle)', display: 'flex', flexDirection: 'column', gap: '4px', fontSize: '11.5px', color: 'var(--text-muted)' }}>
               <div>• <strong>Official Source Listing:</strong> Confirmed on official employer API ({job.sourceName})</div>
+              <div>• <strong>Original Posting Date:</strong> {postingDateInfo.isKnown ? `${postingDateInfo.postingDate} (${postingDateInfo.displayLabel})` : 'Not disclosed by source ATS (creation timestamp omitted by employer API)'}</div>
+              <div>• <strong>Last Crawler Verification:</strong> {new Date(job.lastCheckedAt).toLocaleDateString()} (Active vacancy confirmed)</div>
               <div>• <strong>URL Reachability:</strong> {job.destinationType === 'exact_job_page' ? 'Verified direct requisition page' : job.destinationType.replace(/_/g, ' ')}</div>
               <div>• <strong>Application Availability:</strong> Direct apply form reachable on employer ATS; submission intake subject to employer capacity</div>
             </div>

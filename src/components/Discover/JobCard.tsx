@@ -19,6 +19,7 @@ import {
 import type { JobListing, VerificationStatus, RemoteEligibility } from '../../types/job'
 import { getLinkActionDescriptor } from '../../services/verification/urlVerifier'
 import { getStrictEligibilityLabel, isIndiaEligible } from '../../services/verification/eligibilityClassifier'
+import { getJobPostingDateInfo } from '../../services/verification/dateHelper'
 
 interface JobCardProps {
   job: JobListing
@@ -38,6 +39,8 @@ export const JobCard: React.FC<JobCardProps> = ({
     job.verificationStatus,
     job.isSampleData
   )
+
+  const postingDateInfo = getJobPostingDateInfo(job)
 
   const renderVerificationBadge = (status: VerificationStatus) => {
     switch (status) {
@@ -307,14 +310,25 @@ export const JobCard: React.FC<JobCardProps> = ({
 
       {/* Provenance & Verified Link Footer */}
       <div className="job-card-footer">
-        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }} title="Provenance source name">
             <ShieldCheck size={13} color="var(--text-muted)" />
             <span>{job.sourceName}</span>
           </div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '4px', fontSize: '11px', color: 'var(--text-muted)' }} title={`Last checked: ${new Date(job.lastCheckedAt).toLocaleString()}`}>
+          {postingDateInfo.isKnown ? (
+            <div style={{ display: 'flex', alignItems: 'center', gap: '4px', fontSize: '11px', color: 'var(--accent-cyan)' }} title={`Original posting date: ${postingDateInfo.postingDate}`}>
+              <Calendar size={11} />
+              <span>{postingDateInfo.displayLabel}</span>
+            </div>
+          ) : (
+            <div style={{ display: 'flex', alignItems: 'center', gap: '4px', fontSize: '11px', color: 'var(--text-muted)' }} title="Original posting date was not provided in public ATS API">
+              <Calendar size={11} />
+              <span>Date: Unspecified</span>
+            </div>
+          )}
+          <div style={{ display: 'flex', alignItems: 'center', gap: '4px', fontSize: '11px', color: 'var(--text-muted)' }} title={`Crawler verified: ${new Date(job.lastCheckedAt).toLocaleString()}`}>
             <Clock size={11} />
-            <span>{formattedLastChecked}</span>
+            <span>Verified: {formattedLastChecked}</span>
           </div>
         </div>
 

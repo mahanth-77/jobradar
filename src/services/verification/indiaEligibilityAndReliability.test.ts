@@ -157,7 +157,7 @@ describe('JobRadar Phase 4 — India Eligibility & Reliability Regression Suite'
       const activeJobs = jobs.filter(j => j.verificationStatus !== 'Closed')
       const targetJobs = activeJobs.filter(j => isTargetEligibleRole(j))
 
-      expect(targetJobs.length).toBe(1141)
+      expect(targetJobs.length).toBe(1140)
 
       const counts: Record<IndiaEligibilityStatus, number> = {
         confirmed_india_onsite_hybrid: 0,
@@ -182,7 +182,7 @@ describe('JobRadar Phase 4 — India Eligibility & Reliability Regression Suite'
       const confirmedIndiaTotal = counts.confirmed_india_onsite_hybrid + counts.confirmed_india_remote
       expect(confirmedIndiaTotal).toBe(105)
 
-      expect(counts.explicitly_restricted_foreign).toBe(805)
+      expect(counts.explicitly_restricted_foreign).toBe(804)
       expect(counts.international_onsite_hybrid).toBe(231)
       expect(counts.remote_authorization_unclear).toBe(0)
       expect(counts.global_location_unknown).toBe(0)
@@ -194,10 +194,10 @@ describe('JobRadar Phase 4 — India Eligibility & Reliability Regression Suite'
         counts.remote_authorization_unclear +
         counts.global_location_unknown +
         counts.manual_review
-      expect(nonIndiaTotal).toBe(1036)
+      expect(nonIndiaTotal).toBe(1035)
 
       // 100% mutually exclusive and exhaustive sum
-      expect(confirmedIndiaTotal + nonIndiaTotal).toBe(1141)
+      expect(confirmedIndiaTotal + nonIndiaTotal).toBe(1140)
     })
 
     it('verifies 100% of target feed opportunities have direct exact_job_page destinations', () => {
