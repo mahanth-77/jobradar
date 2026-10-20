@@ -109,30 +109,30 @@ export const JobCard: React.FC<JobCardProps> = ({
     switch (job.destinationType) {
       case 'exact_job_page':
         return (
-          <span className="job-pill" style={{ color: 'var(--accent-emerald)', borderColor: 'rgba(16, 185, 129, 0.3)' }} title="Link opens specific job detail page">
+          <span className="job-pill" style={{ color: 'var(--accent-emerald)', borderColor: 'rgba(16, 185, 129, 0.3)' }} title="Application page verified: Link opens specific requisition on employer platform">
             <Compass size={11} />
-            <span>Exact Job Page</span>
+            <span>Application page verified</span>
           </span>
         )
       case 'careers_homepage':
         return (
-          <span className="job-pill" style={{ color: 'var(--accent-amber)', borderColor: 'rgba(245, 158, 11, 0.3)' }} title="Direct link unavailable; opens company careers homepage">
+          <span className="job-pill" style={{ color: 'var(--accent-amber)', borderColor: 'rgba(245, 158, 11, 0.3)' }} title="Careers page only: Direct requisition link unavailable; opens company careers homepage">
             <Compass size={11} />
-            <span>Careers Homepage</span>
+            <span>Careers page only</span>
           </span>
         )
       case 'search_results_page':
         return (
           <span className="job-pill" style={{ color: 'var(--accent-cyan)', borderColor: 'rgba(56, 189, 248, 0.3)' }} title="Opens search results page on employer portal">
             <Compass size={11} />
-            <span>Search Page</span>
+            <span>Search page only</span>
           </span>
         )
       case 'unreachable':
         return (
           <span className="job-pill" style={{ color: 'var(--accent-rose)', borderColor: 'rgba(244, 63, 94, 0.3)' }} title="External domain is not reachable">
             <AlertOctagon size={11} />
-            <span>Inaccessible Domain</span>
+            <span>Inaccessible URL</span>
           </span>
         )
       default:

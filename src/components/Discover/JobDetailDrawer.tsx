@@ -20,7 +20,11 @@ import {
 } from 'lucide-react'
 import type { JobListing } from '../../types/job'
 import { getLinkActionDescriptor } from '../../services/verification/urlVerifier'
-import { getStrictEligibilityLabel, isIndiaEligible } from '../../services/verification/eligibilityClassifier'
+import {
+  getStrictEligibilityLabel,
+  isIndiaEligible,
+  evaluateIndiaEligibility,
+} from '../../services/verification/eligibilityClassifier'
 
 interface JobDetailDrawerProps {
   job: JobListing | null
@@ -57,6 +61,7 @@ export const JobDetailDrawer: React.FC<JobDetailDrawerProps> = ({
 
   const strictLabel = getStrictEligibilityLabel(job)
   const indiaEligible = isIndiaEligible(job)
+  const indiaEval = evaluateIndiaEligibility(job)
 
   return (
     <div className="drawer-backdrop" onClick={onClose}>
@@ -343,16 +348,60 @@ export const JobDetailDrawer: React.FC<JobDetailDrawerProps> = ({
             </div>
           </div>
 
-          {/* Remote & Geographic Restrictions */}
-          <div>
-            <h3 style={{ fontSize: '13px', fontWeight: 600, color: 'var(--text-primary)', marginBottom: '8px' }}>
-              Geographic & Remote Restrictions
-            </h3>
-            <div style={{ fontSize: '12.5px', color: 'var(--text-secondary)', display: 'flex', flexDirection: 'column', gap: '4px' }}>
+          {/* Remote, Geographic Restrictions & India Eligibility */}
+          <div
+            style={{
+              padding: '14px',
+              borderRadius: 'var(--radius-md)',
+              background: indiaEligible
+                ? 'rgba(16, 185, 129, 0.08)'
+                : indiaEval.status === 'explicitly_restricted_foreign'
+                ? 'rgba(244, 63, 94, 0.08)'
+                : 'rgba(245, 158, 11, 0.08)',
+              border: `1px solid ${
+                indiaEligible
+                  ? 'rgba(16, 185, 129, 0.3)'
+                  : indiaEval.status === 'explicitly_restricted_foreign'
+                  ? 'rgba(244, 63, 94, 0.3)'
+                  : 'rgba(245, 158, 11, 0.3)'
+              }`,
+            }}
+          >
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '8px' }}>
+              <h3 style={{ fontSize: '13px', fontWeight: 600, color: 'var(--text-primary)', margin: 0 }}>
+                Geographic & India Eligibility
+              </h3>
+              <span
+                className="job-pill"
+                style={{
+                  color: indiaEligible
+                    ? 'var(--accent-emerald)'
+                    : indiaEval.status === 'explicitly_restricted_foreign'
+                    ? 'var(--accent-rose)'
+                    : 'var(--accent-amber)',
+                  fontWeight: 600,
+                  fontSize: '11px',
+                }}
+              >
+                {indiaEval.label}
+              </span>
+            </div>
+
+            <div style={{ marginTop: '8px', fontSize: '12.5px', color: 'var(--text-secondary)', lineHeight: '1.4' }}>
+              <strong>Evidence:</strong> {indiaEval.evidence}
+            </div>
+
+            {indiaEval.uncertaintyNotes && (
+              <div style={{ marginTop: '6px', fontSize: '12px', color: 'var(--accent-amber)', fontStyle: 'italic' }}>
+                Note: {indiaEval.uncertaintyNotes}
+              </div>
+            )}
+
+            <div style={{ marginTop: '10px', paddingTop: '8px', borderTop: '1px solid var(--border-subtle)', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '6px', fontSize: '11.5px', color: 'var(--text-muted)' }}>
               <div>Work Arrangement: <strong style={{ color: 'var(--text-primary)' }}>{job.workArrangement.toUpperCase()}</strong></div>
-              <div>Remote Eligibility: <strong style={{ color: 'var(--text-primary)' }}>{job.remoteEligibility}</strong></div>
-              <div>Eligible Countries: <strong style={{ color: 'var(--text-primary)' }}>{job.allowedCountries.join(', ')}</strong></div>
-              <div>India Eligibility: <strong style={{ color: indiaEligible ? 'var(--accent-emerald)' : 'var(--accent-rose)' }}>{indiaEligible ? '✓ Confirmed Open to India Applicants' : '✗ Restricted (Not Open to India)'}</strong></div>
+              <div>Remote Scope: <strong style={{ color: 'var(--text-primary)' }}>{job.remoteEligibility}</strong></div>
+              <div>Permitted Countries: <strong style={{ color: 'var(--text-primary)' }}>{job.allowedCountries?.length ? job.allowedCountries.join(', ') : 'Unspecified'}</strong></div>
+              <div>Timezone Scope: <strong style={{ color: 'var(--text-primary)' }}>{job.allowedTimezones?.length ? job.allowedTimezones.join(', ') : 'Global / Flexible'}</strong></div>
             </div>
           </div>
 

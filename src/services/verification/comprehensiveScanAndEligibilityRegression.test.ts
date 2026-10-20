@@ -165,7 +165,15 @@ describe('JobRadar Comprehensive Scan & Eligibility Regression Suite', () => {
   it('9. enforces strict India eligibility rules across locations and remote scopes', () => {
     expect(isIndiaEligible({ location: 'Bengaluru, India', remoteEligibility: 'not_remote' })).toBe(true)
     expect(isIndiaEligible({ location: 'Hyderabad, India', remoteEligibility: 'not_remote' })).toBe(true)
-    expect(isIndiaEligible({ location: 'Worldwide (Remote)', remoteEligibility: 'open_worldwide' })).toBe(true)
+    // Never infer India eligibility merely because a job says "remote" without specific authorization
+    expect(isIndiaEligible({ location: 'Worldwide (Remote)', remoteEligibility: 'open_worldwide' })).toBe(false)
+    // Explicit evidence of India remote authorization
+    expect(isIndiaEligible({
+      location: 'Worldwide (Remote)',
+      remoteEligibility: 'open_worldwide',
+      allowedCountries: ['India'],
+      allowedTimezones: ['APAC (Asia Pacific and Indian Ocean)']
+    })).toBe(true)
     expect(isIndiaEligible({ location: 'India Only', remoteEligibility: 'india_only' })).toBe(true)
 
     // Restricted foreign regions must return false

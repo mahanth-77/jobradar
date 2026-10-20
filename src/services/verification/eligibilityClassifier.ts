@@ -22,79 +22,201 @@ export type StrictEligibilityLabel =
   | 'Closed/unavailable'
   | 'Manual review'
 
+export type IndiaEligibilityStatus =
+  | 'confirmed_india_onsite_hybrid'
+  | 'confirmed_india_remote'
+  | 'remote_authorization_unclear'
+  | 'explicitly_restricted_foreign'
+  | 'global_location_unknown'
+  | 'other_locations_manual_review'
+
+export interface IndiaEligibilityEvaluation {
+  status: IndiaEligibilityStatus
+  isIndiaEligible: boolean
+  label: string
+  evidence: string
+  uncertaintyNotes?: string
+}
+
+const INDIAN_LOCATIONS_REGEX =
+  /\b(?:india|bangalore|bengaluru|hyderabad|pune|gurgaon|gurugram|noida|chennai|mumbai|delhi|new\s*delhi|mohali|chandigarh|ahmedabad|kochi|cochin|kolkata|calcutta|thiruvananthapuram|trivandrum|indore|bhubaneswar|nagpur|jaipur|mysore|mysuru|coimbatore|karnataka|maharashtra|telangana|tamil\s*nadu|haryana|uttar\s*pradesh|kerala|west\s*bengal|gujarat|punjab|orissa|odisha|rajasthan|madhya\s*pradesh)\b/i
+
+const EXPLICIT_FOREIGN_RESTRICTION_REGEX =
+  /\b(?:us\s*only|usa\s*only|americas?\s*only|emea\s*only|europe\s*only|uk\s*only|north\s*america\s*only|canada\s*only|latam\s*only|united\s*states\s*only|us\s*citizen|green\s*card|(?:security|secret|top\s*secret)\s*clearance|itar|no\s*sponsorship|authorized\s*to\s*work\s*in\s*the\s*us|authorized\s*to\s*work\s*in\s*the\s*uk|authorized\s*to\s*work\s*in\s*canada)\b/i
+
+const NON_SPECIFIC_COUNTRY_TOKENS = new Set([
+  'unspecified',
+  'unknown',
+  'none',
+  '',
+  'worldwide',
+  'all countries',
+  'open worldwide',
+  'global',
+  'anywhere',
+])
+
+/**
+ * Fully evaluates India eligibility into 6 mutually exclusive categories:
+ * 1. confirmed_india_onsite_hybrid
+ * 2. confirmed_india_remote
+ * 3. remote_authorization_unclear
+ * 4. explicitly_restricted_foreign
+ * 5. global_location_unknown
+ * 6. other_locations_manual_review
+ *
+ * Enforces rule: Never infer India eligibility merely because a job says "remote".
+ * Treat country-specific remote restrictions and work authorization as first-class signals.
+ * Do not classify an unknown location as India-eligible.
+ */
+export function evaluateIndiaEligibility(job: {
+  location?: string
+  remoteEligibility?: string
+  allowedCountries?: string[]
+  allowedTimezones?: string[]
+  title?: string
+  description?: string
+  workArrangement?: string
+}): IndiaEligibilityEvaluation {
+  const loc = (job.location || '').trim()
+  const locLower = loc.toLowerCase()
+  const titleLower = (job.title || '').toLowerCase()
+  const descLower = (job.description || '').toLowerCase()
+  const remote = job.remoteEligibility || ''
+  const allowed = (job.allowedCountries || [])
+    .map(c => c.trim().toLowerCase())
+    .filter(c => !NON_SPECIFIC_COUNTRY_TOKENS.has(c))
+
+  const isIndianLocation = INDIAN_LOCATIONS_REGEX.test(locLower)
+  const isRemoteArrangement =
+    job.workArrangement === 'remote' ||
+    /\bremote\b/i.test(locLower) ||
+    remote === 'open_worldwide' ||
+    remote === 'india_only'
+
+  // 1. Explicit foreign country or work authorization restriction
+  const hasTextualForeignRestriction =
+    EXPLICIT_FOREIGN_RESTRICTION_REGEX.test(locLower) ||
+    EXPLICIT_FOREIGN_RESTRICTION_REGEX.test(titleLower) ||
+    EXPLICIT_FOREIGN_RESTRICTION_REGEX.test(descLower)
+
+  const foreignOnlyCountries = allowed.length > 0 && !allowed.includes('india')
+
+  if (
+    hasTextualForeignRestriction ||
+    foreignOnlyCountries ||
+    (remote === 'restricted_regions' && !allowed.includes('india'))
+  ) {
+    return {
+      status: 'explicitly_restricted_foreign',
+      isIndiaEligible: false,
+      label: 'Foreign restricted (Not India eligible)',
+      evidence: hasTextualForeignRestriction
+        ? `Explicit foreign country or work authorization restriction in posting text (${loc || 'Text'}).`
+        : `Restricted strictly to foreign jurisdiction(s): [${job.allowedCountries?.join(', ')}].`,
+      uncertaintyNotes:
+        'Candidates residing in India are not legally authorized without foreign residency/citizenship.',
+    }
+  }
+
+  // 2. Confirmed India on-site or hybrid
+  if (isIndianLocation) {
+    if (
+      isRemoteArrangement &&
+      (remote === 'india_only' ||
+        /\b(?:india\s*remote|remote[,\s-]+india|anywhere\s*in\s*india)\b/i.test(locLower))
+    ) {
+      return {
+        status: 'confirmed_india_remote',
+        isIndiaEligible: true,
+        label: 'Confirmed India remote',
+        evidence: `Explicitly confirmed India remote opportunity (${loc}).`,
+      }
+    }
+    return {
+      status: 'confirmed_india_onsite_hybrid',
+      isIndiaEligible: true,
+      label: 'Confirmed India on-site/hybrid',
+      evidence: `Office/work location verified in India: ${loc}.`,
+    }
+  }
+
+  // 3. Explicit India remote without Indian city in string
+  if (remote === 'india_only' || (allowed.includes('india') && isRemoteArrangement)) {
+    return {
+      status: 'confirmed_india_remote',
+      isIndiaEligible: true,
+      label: 'Confirmed India remote',
+      evidence: `Designated specifically for remote candidates in India.`,
+    }
+  }
+
+  // 4. Remote, but country/work-authorization eligibility unclear
+  if (isRemoteArrangement || remote === 'open_worldwide') {
+    // If it's a global remote role, check if allowedTimezones explicitly confirms APAC/IST
+    const hasApacOrIst = (job.allowedTimezones || []).some(tz =>
+      /\b(?:apac|asia|ist|indian\s*ocean|utc\+5|gmt\+5)\b/i.test(tz)
+    )
+    if (hasApacOrIst && allowed.includes('india')) {
+      return {
+        status: 'confirmed_india_remote',
+        isIndiaEligible: true,
+        label: 'Confirmed India remote (APAC aligned)',
+        evidence: `Open worldwide remote with confirmed APAC/IST timezone coverage.`,
+      }
+    }
+
+    return {
+      status: 'remote_authorization_unclear',
+      isIndiaEligible: false, // Rule: NEVER infer India eligibility merely because a job says "remote"
+      label: 'Remote — India authorization unconfirmed',
+      evidence: `Role is listed as remote (${loc || 'Remote'}), but specific Indian work authorization, payroll entity, or APAC timezone alignment is unconfirmed.`,
+      uncertaintyNotes:
+        'Employer offers remote work, but candidate must verify if cross-border hiring/contracting in India is supported.',
+    }
+  }
+
+  // 5. Global location eligibility unknown
+  if (
+    !loc ||
+    locLower === 'unspecified' ||
+    locLower === 'unknown' ||
+    locLower === 'multiple locations' ||
+    locLower === 'global'
+  ) {
+    return {
+      status: 'global_location_unknown',
+      isIndiaEligible: false,
+      label: 'Location unspecified (Unknown)',
+      evidence: `Location criteria omitted or unspecified in source listing.`,
+      uncertaintyNotes: 'Location was not published by employer; cannot confirm India availability.',
+    }
+  }
+
+  // 6. Other foreign on-site/hybrid locations requiring manual review
+  return {
+    status: 'other_locations_manual_review',
+    isIndiaEligible: false,
+    label: 'Foreign on-site / Manual review',
+    evidence: `International on-site location: ${loc}.`,
+    uncertaintyNotes: 'Requires candidate relocation or employer-sponsored visa.',
+  }
+}
+
 /**
  * Checks whether an opportunity is genuinely open to candidates residing in India.
- * Does not rely on loose substring matching alone; enforces strict country and timezone restrictions.
+ * Enforces strict verification against the 6-way India eligibility evaluation.
  */
 export function isIndiaEligible(job: {
   location?: string
   remoteEligibility?: string
   allowedCountries?: string[]
   allowedTimezones?: string[]
+  title?: string
+  description?: string
+  workArrangement?: string
 }): boolean {
-  const allowed = (job.allowedCountries || []).map(c => c.trim().toLowerCase())
-  const loc = (job.location || '').toLowerCase()
-  const remote = job.remoteEligibility || ''
-
-  // 1. Explicit country restrictions:
-  // If remoteEligibility is restricted_regions, India must be in allowedCountries
-  if (remote === 'restricted_regions') {
-    return allowed.some(c => c === 'india' || c.includes('india'))
-  }
-
-  if (allowed.length > 0) {
-    if (allowed.some(c => c === 'india' || c.includes('india'))) {
-      return true
-    }
-    // If countries are restricted to specific foreign locations (e.g. ['US', 'Canada'], ['United States'])
-    const hasOnlyForeignRestricted = allowed.every(
-      c => !['india', 'worldwide', 'all countries', 'open worldwide', 'global'].includes(c)
-    )
-    if (hasOnlyForeignRestricted) {
-      return false
-    }
-  }
-
-  // 2. Explicit India remote
-  if (remote === 'india_only') {
-    return true
-  }
-
-  // 3. Open worldwide remote
-  if (remote === 'open_worldwide') {
-    // Check if location or title restricts to specific countries outside India
-    if (
-      /\b(?:us\s*only|usa\s*only|americas?\s*only|emea\s*only|europe\s*only|uk\s*only|north\s*america\s*only|canada\s*only)\b/i.test(
-        loc
-      )
-    ) {
-      return false
-    }
-    // Check timezones if defined
-    if (job.allowedTimezones && job.allowedTimezones.length > 0) {
-      const hasApacOrIndia = job.allowedTimezones.some(tz =>
-        /\b(?:apac|asia|ist|indian\s*ocean|utc\+5|gmt\+5)\b/i.test(tz)
-      )
-      const tzAllAmerOrEmea = job.allowedTimezones.every(
-        tz =>
-          /\b(?:est|pst|cst|mst|amer|north\s*america|europe|uk)\b/i.test(tz) &&
-          !/\b(?:apac|asia|worldwide|global)\b/i.test(tz)
-      )
-      if (tzAllAmerOrEmea && !hasApacOrIndia) {
-        return false
-      }
-    }
-    return true
-  }
-
-  // 4. On-site or hybrid in India
-  const indianCitiesAndRegions =
-    /\b(?:india|bangalore|bengaluru|hyderabad|pune|gurgaon|gurugram|noida|chennai|mumbai|delhi|new\s*delhi|mohali|chandigarh|ahmedabad|kochi|kolkata)\b/i
-  if (indianCitiesAndRegions.test(loc)) {
-    return true
-  }
-
-  return false
+  return evaluateIndiaEligibility(job).isIndiaEligible
 }
 
 /**

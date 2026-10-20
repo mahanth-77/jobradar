@@ -58,13 +58,14 @@ jobs:
             public/data/latest-jobs.json
             public/data/latest-digest.json
             public/data/latest-digest.md
+            public/data/latest-manifest.json
           retention-days: 90
 
       - name: Commit & push updated snapshot feeds
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
-          git add public/data/latest-jobs.json public/data/latest-digest.json public/data/latest-digest.md
+          git add public/data/latest-jobs.json public/data/latest-digest.json public/data/latest-digest.md public/data/latest-manifest.json
           if git diff --staged --quiet; then
             echo "No data changes to commit."
           else
