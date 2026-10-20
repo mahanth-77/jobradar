@@ -6,6 +6,7 @@ import { generateDailyDigest, formatDigestAsMarkdown } from '../services/digest/
 import type { JobListing } from '../types/job'
 import type { DailyDigest } from '../types/digest'
 import type { DiscoverySyncReport } from '../services/connectors/discoveryEngine'
+import { classifyPrimaryEligibilityCategory } from '../services/verification/eligibilityClassifier'
 
 export interface ScanWorkerOptions {
   outputDir?: string
@@ -164,7 +165,7 @@ export async function executeScheduledDailyScan(
       description: job.description.length > 360 ? job.description.slice(0, 360).trim() + '...' : job.description,
     }))
 
-    // 5a. Mutually exclusive eligibility accounting
+    // 5a. Mutually exclusive eligibility accounting using shared contract
     let confirmedFresherNewGrad = 0
     let confirmed0to2Yoe = 0
     let relevantInternships = 0
@@ -173,54 +174,28 @@ export async function executeScheduledDailyScan(
     let manualReview = 0
 
     for (const job of activeJobs) {
-      if (job.eligibility?.isAmbiguous || job.experienceLabel === 'Manual review') {
-        manualReview++
-        continue
+      const category = classifyPrimaryEligibilityCategory(job)
+      switch (category) {
+        case 'confirmed_fresher_new_grad':
+          confirmedFresherNewGrad++
+          break
+        case 'confirmed_0_to_2_yoe':
+          confirmed0to2Yoe++
+          break
+        case 'eligible_internship':
+          relevantInternships++
+          break
+        case 'experience_not_specified':
+          experienceUnspecified++
+          break
+        case 'excluded_over_2_yoe':
+          excludedOver2Yoe++
+          break
+        case 'manual_review':
+        default:
+          manualReview++
+          break
       }
-      const isOver2 =
-        job.experienceLevel === 'experienced_3_plus_yoe' ||
-        (job.eligibility?.maxExperienceYearsRequired !== undefined && job.eligibility.maxExperienceYearsRequired > 2) ||
-        job.fresherCategory === 'not_fresher_eligible'
-      if (isOver2) {
-        excludedOver2Yoe++
-        continue
-      }
-      const isIntern =
-        job.employmentType === 'internship' ||
-        job.fresherCategory === 'eligible_internship' ||
-        /\b(?:intern|internship|co-op)\b/i.test(job.title || '')
-      if (isIntern) {
-        relevantInternships++
-        continue
-      }
-      const isFresher =
-        job.fresherCategory === 'confirmed_fresher_new_grad' ||
-        job.experienceLabel === 'Confirmed fresher/new-grad' ||
-        job.experienceLevel === '2026_graduate' ||
-        job.experienceLevel === 'fresher_0_yoe'
-      if (isFresher) {
-        confirmedFresherNewGrad++
-        continue
-      }
-      const is0to2 =
-        job.fresherCategory === 'confirmed_0_to_2_yoe' ||
-        job.experienceLevel === '0_to_1_yoe' ||
-        job.experienceLevel === '1_to_2_yoe' ||
-        job.experienceLabel === 'Early-career — experience required'
-      if (is0to2) {
-        confirmed0to2Yoe++
-        continue
-      }
-      const isUnspec =
-        job.isExperienceUnspecified ||
-        job.fresherCategory === 'experience_not_specified' ||
-        job.experienceLevel === 'experience_not_specified' ||
-        job.experienceLabel === 'Experience not specified'
-      if (isUnspec) {
-        experienceUnspecified++
-        continue
-      }
-      manualReview++
     }
 
     const targetEligibleFeedCount =

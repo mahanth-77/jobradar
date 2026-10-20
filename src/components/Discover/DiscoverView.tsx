@@ -18,6 +18,7 @@ import type {
 import {
   classifyJobFresherCategory,
   isIndiaEligible,
+  isTargetEligibleRole,
 } from '../../services/verification/eligibilityClassifier'
 import { JobCard } from './JobCard'
 import { JobDetailDrawer } from './JobDetailDrawer'
@@ -300,17 +301,16 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
 
       // Target Results Feed filter (Default: ON)
       // Enforces strict target criteria: freshers/2026 grads, 0-2 YOE, clearly labeled unspecified exp, and SWE internships
-      // Strictly excludes >2 YOE senior/lead roles and closed roles from cluttering the target feed
+      // Strictly excludes >2 YOE senior/lead roles, ambiguous/manual-review roles, and closed roles from default feed
       if (onlyTargetCriteria) {
-        // Respect explicit status filter if user clicked one
-        if (selectedStatuses.length === 0 && job.verificationStatus === 'Closed') {
-          return false
-        }
-        // Respect explicit experience filter or fresher category filter if user clicked one
-        if (selectedExperience.length === 0 && selectedFresherCategories.length === 0) {
-          if (job.experienceLevel === 'experienced_3_plus_yoe') return false
-          if (job.eligibility?.maxExperienceYearsRequired !== undefined && job.eligibility.maxExperienceYearsRequired > 2) return false
-          if (job.fresherCategory === 'not_fresher_eligible') return false
+        if (selectedStatuses.length === 0) {
+          // Default unconstrained view: strictly enforce unified target eligibility predicate
+          if (selectedExperience.length === 0 && selectedFresherCategories.length === 0) {
+            if (!isTargetEligibleRole(job)) return false
+          } else {
+            // User clicked specific experience or category chip; exclude closed
+            if (job.verificationStatus === 'Closed') return false
+          }
         }
       }
 

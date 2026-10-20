@@ -1,8 +1,12 @@
 import { describe, it, expect, vi } from 'vitest'
+import * as fs from 'node:fs'
+import * as path from 'node:path'
 import {
   evaluateCandidateEligibility,
   getStrictEligibilityLabel,
   isIndiaEligible,
+  classifyPrimaryEligibilityCategory,
+  isTargetEligibleRole,
 } from './eligibilityClassifier'
 import { verifyJobUrl, deriveVerificationStatus, getLinkActionDescriptor } from './urlVerifier'
 import { generateDailyDigest } from '../digest/digestGenerator'
@@ -352,4 +356,125 @@ describe('JobRadar — Release Gate & Eligibility Accuracy Regression Tests', ()
     const keyB = `${jobADuplicate.sourceId}::${jobADuplicate.sourceJobId}`
     expect(keyA).toBe(keyB)
   })
+
+  // Test 13: Target-feed count strictly equals the sum of its mutually exclusive category counts for the production snapshot
+  it('Regression 13: Target-feed count strictly equals the sum of its mutually exclusive category counts for the catalog snapshot', () => {
+    const jobsPath = path.resolve(process.cwd(), 'public', 'data', 'latest-jobs.json')
+    const manifestPath = path.resolve(process.cwd(), 'public', 'data', 'latest-manifest.json')
+
+    const jobs: JobListing[] = JSON.parse(fs.readFileSync(jobsPath, 'utf8'))
+    const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'))
+
+    const accounting = manifest.eligibilityAccounting
+    const sumCategories =
+      accounting.confirmedFresherNewGrad +
+      accounting.confirmed0to2Yoe +
+      accounting.relevantInternships +
+      accounting.experienceUnspecified
+
+    // 1. Manifest self-consistency
+    expect(accounting.targetEligibleFeedCount).toBe(sumCategories)
+    expect(accounting.invariantsVerified).toBe(true)
+
+    // 2. Active records reconciliation
+    const activeJobs = jobs.filter(j => j.verificationStatus !== 'Closed')
+    expect(activeJobs.length).toBe(manifest.activeVerifiedCount)
+
+    // 3. Independent evaluation using shared isTargetEligibleRole predicate
+    const targetRoles = activeJobs.filter(j => isTargetEligibleRole(j))
+    expect(targetRoles.length).toBe(accounting.targetEligibleFeedCount)
+
+    // 4. Check exhaustive and mutually exclusive partitioning
+    const categoryCounts: Record<string, number> = {
+      confirmed_fresher_new_grad: 0,
+      confirmed_0_to_2_yoe: 0,
+      eligible_internship: 0,
+      experience_not_specified: 0,
+      excluded_over_2_yoe: 0,
+      manual_review: 0,
+    }
+
+    for (const job of activeJobs) {
+      const cat = classifyPrimaryEligibilityCategory(job)
+      expect(categoryCounts).toHaveProperty(cat)
+      categoryCounts[cat]++
+    }
+
+    expect(categoryCounts.confirmed_fresher_new_grad).toBe(accounting.confirmedFresherNewGrad)
+    expect(categoryCounts.confirmed_0_to_2_yoe).toBe(accounting.confirmed0to2Yoe)
+    expect(categoryCounts.eligible_internship).toBe(accounting.relevantInternships)
+    expect(categoryCounts.experience_not_specified).toBe(accounting.experienceUnspecified)
+    expect(categoryCounts.excluded_over_2_yoe).toBe(accounting.excludedOver2Yoe)
+    expect(categoryCounts.manual_review).toBe(accounting.manualReview)
+
+    const totalActivePartitioned =
+      categoryCounts.confirmed_fresher_new_grad +
+      categoryCounts.confirmed_0_to_2_yoe +
+      categoryCounts.eligible_internship +
+      categoryCounts.experience_not_specified +
+      categoryCounts.excluded_over_2_yoe +
+      categoryCounts.manual_review
+
+    expect(totalActivePartitioned).toBe(activeJobs.length)
+  })
+
+  // Test 14: Equivalence of UI target feed predicate and generated feed contract
+  it('Regression 14: UI DiscoverView target filter logic and worker generated feed contract are equivalent', () => {
+    const jobsPath = path.resolve(process.cwd(), 'public', 'data', 'latest-jobs.json')
+    const jobs: JobListing[] = JSON.parse(fs.readFileSync(jobsPath, 'utf8'))
+    const activeJobs = jobs.filter(j => j.verificationStatus !== 'Closed')
+
+    // DiscoverView default target filter predicate
+    const uiFiltered = activeJobs.filter(j => isTargetEligibleRole(j))
+
+    // Worker feed generation contract
+    const workerFiltered = activeJobs.filter(j => {
+      const cat = classifyPrimaryEligibilityCategory(j)
+      return (
+        cat === 'confirmed_fresher_new_grad' ||
+        cat === 'confirmed_0_to_2_yoe' ||
+        cat === 'eligible_internship' ||
+        cat === 'experience_not_specified'
+      )
+    })
+
+    // Both must yield the exact same set of job IDs
+    const uiIds = uiFiltered.map(j => j.id).sort()
+    const workerIds = workerFiltered.map(j => j.id).sort()
+    expect(uiIds).toEqual(workerIds)
+    expect(uiIds.length).toBe(workerIds.length)
+  })
+
+  // Test 15: Ambiguous, conflicting, or manual-review jobs are strictly quarantined from the target feed
+  it('Regression 15: Ambiguous, conflicting, or manual-review jobs are strictly excluded from target eligibility', () => {
+    const ambiguousJob: Partial<JobListing> = {
+      id: 'test-ambiguous-1',
+      title: 'Full Stack Engineer',
+      experienceLevel: 'experience_not_specified',
+      experienceLabel: 'Manual review',
+      eligibility: {
+        isAmbiguous: true,
+        accepts2026Grads: false,
+        acceptsFreshers: false,
+        summary: 'Conflicting requirements',
+        sourceQuote: '3-8 years experience preferred',
+      },
+      verificationStatus: 'Verified',
+    }
+
+    expect(classifyPrimaryEligibilityCategory(ambiguousJob)).toBe('manual_review')
+    expect(isTargetEligibleRole(ambiguousJob)).toBe(false)
+
+    const unconfirmedManualReviewJob: Partial<JobListing> = {
+      id: 'test-manual-2',
+      title: 'Software Engineer',
+      experienceLevel: 'experience_not_specified',
+      experienceLabel: 'Manual review',
+      verificationStatus: 'Verified',
+    }
+
+    expect(classifyPrimaryEligibilityCategory(unconfirmedManualReviewJob)).toBe('manual_review')
+    expect(isTargetEligibleRole(unconfirmedManualReviewJob)).toBe(false)
+  })
 })
+

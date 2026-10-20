@@ -6,8 +6,10 @@
 **Deployment Preview:** [https://d7f4ce2c.jobradar-dql.pages.dev](https://d7f4ce2c.jobradar-dql.pages.dev)  
 **Live Production Manifest:** [https://jobradar-dql.pages.dev/data/latest-manifest.json](https://jobradar-dql.pages.dev/data/latest-manifest.json)  
 **Phase 2 Baseline Commit:** `281523e`  
+**Phase 3.1 Reconciliation Report:** [docs/phase-3.1-eligibility-reconciliation.md](file:///c:/Users/mahan/Downloads/jobradar/docs/phase-3.1-eligibility-reconciliation.md)
 
----
+> [!NOTE]
+> **Phase 3.1 Reconciliation:** The 1,191 figure in Section 1 derives from the Phase 2 snapshot (`281523e`, 4,111 active jobs), whereas the 1,141 figure in Section 2 derives from the fresh Phase 3 scan snapshot (`4884381`, 4,247 active jobs). In Phase 3.1, a single shared contract (`isTargetEligibleRole`) was implemented across the worker, UI (`DiscoverView.tsx`), and tests, bringing all target counts into exact 1,141 parity. See [docs/phase-3.1-eligibility-reconciliation.md](file:///c:/Users/mahan/Downloads/jobradar/docs/phase-3.1-eligibility-reconciliation.md) for full record-by-record reconciliation.
 
 ## 1. Root Cause of the 3,112 versus 1,191 Target-Feed Discrepancy
 

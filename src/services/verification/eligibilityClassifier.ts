@@ -512,3 +512,98 @@ export function classifyJobFresherCategory(job: Partial<JobListing>): FresherCat
   return res.fresherCategory
 }
 
+export type PrimaryEligibilityCategory =
+  | 'confirmed_fresher_new_grad'
+  | 'confirmed_0_to_2_yoe'
+  | 'eligible_internship'
+  | 'experience_not_specified'
+  | 'excluded_over_2_yoe'
+  | 'manual_review'
+  | 'closed_unavailable'
+
+/**
+ * Shared classification contract across worker, manifest, tests, and UI.
+ * Partitions every job into exactly one mutually exclusive and exhaustive category.
+ */
+export function classifyPrimaryEligibilityCategory(job: Partial<JobListing>): PrimaryEligibilityCategory {
+  // 1. Quarantined / Closed / Unreachable
+  if (
+    job.verificationStatus === 'Closed' ||
+    job.destinationType === 'unreachable' ||
+    job.applyDestinationType === 'unreachable'
+  ) {
+    return 'closed_unavailable'
+  }
+
+  // 2. Ambiguous / Manual Review (Never silently admit to target feed)
+  if (job.eligibility?.isAmbiguous || job.experienceLabel === 'Manual review') {
+    return 'manual_review'
+  }
+
+  // 3. Excluded >2 YOE (Senior, Lead, Architect, or explicit >2 YOE requirements)
+  const isOver2 =
+    job.experienceLevel === 'experienced_3_plus_yoe' ||
+    (job.eligibility?.maxExperienceYearsRequired !== undefined && job.eligibility.maxExperienceYearsRequired > 2) ||
+    job.fresherCategory === 'not_fresher_eligible'
+  if (isOver2) {
+    return 'excluded_over_2_yoe'
+  }
+
+  // 4. Relevant SWE Internships
+  const isIntern =
+    job.employmentType === 'internship' ||
+    job.fresherCategory === 'eligible_internship' ||
+    /\b(?:intern|internship|co-op)\b/i.test(job.title || '')
+  if (isIntern) {
+    return 'eligible_internship'
+  }
+
+  // 5. Confirmed Fresher / New-Grad
+  const isFresher =
+    job.fresherCategory === 'confirmed_fresher_new_grad' ||
+    job.experienceLabel === 'Confirmed fresher/new-grad' ||
+    job.experienceLevel === '2026_graduate' ||
+    job.experienceLevel === 'fresher_0_yoe'
+  if (isFresher) {
+    return 'confirmed_fresher_new_grad'
+  }
+
+  // 6. Confirmed 0-2 YOE (Early-career)
+  const is0to2 =
+    job.fresherCategory === 'confirmed_0_to_2_yoe' ||
+    job.experienceLevel === '0_to_1_yoe' ||
+    job.experienceLevel === '1_to_2_yoe' ||
+    job.experienceLabel === 'Early-career — experience required'
+  if (is0to2) {
+    return 'confirmed_0_to_2_yoe'
+  }
+
+  // 7. Experience Not Specified
+  const isUnspec =
+    job.isExperienceUnspecified ||
+    job.fresherCategory === 'experience_not_specified' ||
+    job.experienceLevel === 'experience_not_specified' ||
+    job.experienceLabel === 'Experience not specified'
+  if (isUnspec) {
+    return 'experience_not_specified'
+  }
+
+  // 8. Fallback to manual review (Never silently admit unknown active jobs)
+  return 'manual_review'
+}
+
+/**
+ * Shared predicate for whether a role qualifies for the entry-level target feed.
+ * Strictly checks that the role falls into one of the 4 mutually exclusive target categories.
+ */
+export function isTargetEligibleRole(job: Partial<JobListing>): boolean {
+  const category = classifyPrimaryEligibilityCategory(job)
+  return (
+    category === 'confirmed_fresher_new_grad' ||
+    category === 'confirmed_0_to_2_yoe' ||
+    category === 'eligible_internship' ||
+    category === 'experience_not_specified'
+  )
+}
+
+
