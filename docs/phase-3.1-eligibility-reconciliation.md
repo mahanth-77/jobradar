@@ -112,7 +112,22 @@ The following table provides the audited record-level breakdown of positions tha
 | 35 | `src-sr-boschgroup-744000155290644` | **Bosch** | IT Operations Engineer (Junior) - Enterprise Collaboration | `Verified` | `experience_not_specified` | `not_fresher_eligible` | `unspecified` | Regular/Full-Time | IT ops infrastructure role requiring enterprise administration background. Excluded from SWE target feed. |
 | 36 | `src-sr-boschgroup-744000155170829` | **Bosch** | [EMN] Mechanical Engineer Intern (6-month fulltime) | `Verified` | `experience_not_specified` | `not_fresher_eligible` | `unspecified` | Internship | Mechanical engineering role, non-software. Excluded from SWE target feed. |
 
-*(Note: Multi-location requisitions sharing identical posting IDs across different cities account for the full 44 unique descriptions and 61 catalog instances).*
+### Dimensional Breakdown & Clarification of Discrepancy Sets
+
+To maintain absolute mathematical clarity across all dimensions:
+1. **The Original UI Mismatch (22 Catalog Instances):**
+   - **Total Catalog Instances:** **22 records** ($1,163 - 1,141 = 22$)
+   - **Distinct Job IDs:** **17**
+   - **Distinct Requisition Descriptions:** **16**
+   - **Distinct Employers:** **6** (`Observe.AI`, `Snowflake`, `Stripe`, `Rubrik`, `Canonical`, `Bosch`)
+   - **Root Cause:** Omission of `job.experienceLabel === 'Manual review'` and `job.eligibility?.isAmbiguous` checks in `DiscoverView.tsx`.
+2. **The Non-Senior Loose Filter Mismatch (61 Catalog Instances):**
+   - **Total Catalog Instances:** **61 records** ($1,202 - 1,141 = 61$)
+   - **Distinct Job IDs:** **36 unique IDs** represented in the audit table
+   - **Distinct Employers:** **14**
+   - **Multi-Location Postings:** 5 requisition IDs (Snowflake #1, Snowflake #2, Stripe #1, Stripe #2, Rubrik #1) had multiple location instances in the catalog, explaining why 36 distinct IDs span 61 catalog instances.
+3. **The 39 Non-UI Discrepant Roles ($61 - 22 = 39$ Instances):**
+   - These 39 roles had non-senior experience levels (`0_to_1_yoe`, `1_to_2_yoe`, or unspecified) but were already filtered out by both the old UI and the strict classifier due to requiring $>2$ YOE in the job description (`maxExperienceYearsRequired > 2` or `fresherCategory === 'not_fresher_eligible'`). They were listed in the table above to demonstrate why a loose `non-senior` query yields 1,202 instead of the target 1,141.
 
 ---
 
