@@ -113,7 +113,14 @@ export const JobDetailDrawer: React.FC<JobDetailDrawerProps> = ({
                       : 'var(--accent-amber)',
                 }}
               >
-                {strictLabel}
+                {strictLabel === 'Experience not specified' ? (
+                  <span>
+                    <span>Experience not specified</span>
+                    <span style={{ opacity: 0.85, fontWeight: 400 }}> — fresher eligibility unconfirmed</span>
+                  </span>
+                ) : (
+                  strictLabel
+                )}
               </span>
             </div>
           </div>
@@ -306,7 +313,7 @@ export const JobDetailDrawer: React.FC<JobDetailDrawerProps> = ({
 
             {job.isExperienceUnspecified ? (
               <div style={{ marginTop: '8px', color: 'var(--accent-amber)', fontSize: '12.5px', lineHeight: '1.4' }}>
-                <strong style={{ display: 'block', textTransform: 'uppercase' }}>Warning: Experience not specified</strong>
+                <strong style={{ display: 'block', textTransform: 'uppercase' }}>Warning: Experience not specified — fresher eligibility unconfirmed</strong>
                 This listing does not explicitly cite minimum or maximum experience requirements in the employer posting. JobRadar does not silently assume qualification. Review the career page directly before applying.
               </div>
             ) : (

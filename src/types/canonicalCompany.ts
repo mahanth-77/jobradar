@@ -7,7 +7,10 @@ export type IntegrationStatus =
 
 export type CompanyVerificationStatus = 'Company verified' | 'Needs verification'
 export type CareersVerificationStatus = 'Careers page verified' | 'Needs verification'
-export type ScanningStatus = 'Automated scanning enabled' | 'Manual careers link only'
+export type ScanningStatus =
+  | 'Automated scanning enabled'
+  | 'Manual careers link only'
+  | 'Scan failed'
 
 export interface CanonicalCompanyRecord {
   id: string

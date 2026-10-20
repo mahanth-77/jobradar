@@ -54,6 +54,9 @@ export interface SmartRecruitersDetail {
   applyUrl?: string
 }
 
+// In-memory description detail cache to prevent redundant HTTP requests across scans
+const srDetailCache = new Map<string, SmartRecruitersDetail>()
+
 export interface SmartRecruitersListResponse {
   totalFound: number
   offset: number
@@ -300,30 +303,61 @@ export class SmartRecruitersJobBoardConnector implements IJobSourceConnector {
         return evalResult.isSoftwareEngineering
       })
 
-      // Fetch details for technical items in concurrent batches of 5
-      const BATCH_SIZE = 5
-      for (let i = 0; i < technicalItems.length; i += BATCH_SIZE) {
-        const batch = technicalItems.slice(i, i + BATCH_SIZE)
-        const detailPromises = batch.map(async item => {
-          let detail: SmartRecruitersDetail | null = null
-          try {
-            const detailUrl = `https://api.smartrecruiters.com/v1/companies/${this.companyIdentifier}/postings/${item.id}`
-            const detailRes = await this.fetchFn(detailUrl, {
-              signal: AbortSignal.timeout(8000),
-              headers: { Accept: 'application/json' },
-            })
-            if (detailRes.ok) {
-              detail = await detailRes.json()
+      // Prioritize fetching full descriptions for roles that are potential fresher/early-career/unspecified roles
+      const candidateDetailItems = technicalItems
+        .filter(item => !/\b(?:senior|sr\.?|principal|lead|director|head of|vp|architect|manager)\b/i.test(item.name))
+        .slice(0, 40)
+      const detailTargetIds = new Set(candidateDetailItems.map(i => i.id))
+
+      // Fetch details with in-memory caching and bounded concurrency
+      const detailResults = await (async () => {
+        const poolLimit = 8
+        const results: Array<{ item: SmartRecruitersItem; detail: SmartRecruitersDetail | null }> = new Array(technicalItems.length)
+        let curr = 0
+
+        const workers = Array.from({ length: Math.min(poolLimit, technicalItems.length) }, async () => {
+          while (curr < technicalItems.length) {
+            const idx = curr++
+            if (idx >= technicalItems.length) break
+            const item = technicalItems[idx]
+            
+            // If item is already cached, reuse it
+            if (srDetailCache.has(item.id)) {
+              results[idx] = { item, detail: srDetailCache.get(item.id)! }
+              continue
             }
-          } catch {
-            // Fall back to item metadata if detail call fails
+
+            // If item is senior or exceeds target detail limit, skip deep fetch to preserve speed
+            if (!detailTargetIds.has(item.id)) {
+              results[idx] = { item, detail: null }
+              continue
+            }
+
+            let detail: SmartRecruitersDetail | null = null
+            try {
+              const detailUrl = `https://api.smartrecruiters.com/v1/companies/${this.companyIdentifier}/postings/${item.id}`
+              const detailRes = await this.fetchFn(detailUrl, {
+                signal: AbortSignal.timeout(2500),
+                headers: { Accept: 'application/json' },
+              })
+              if (detailRes.ok) {
+                detail = await detailRes.json()
+                if (detail) {
+                  srDetailCache.set(item.id, detail)
+                }
+              }
+            } catch {
+              // Fall back to item metadata if detail call fails or times out
+            }
+            results[idx] = { item, detail }
           }
-          return { item, detail }
         })
 
-        const resolvedBatch = await Promise.all(detailPromises)
+        await Promise.all(workers)
+        return results
+      })()
 
-        for (const { item, detail } of resolvedBatch) {
+      for (const { item, detail } of detailResults) {
           try {
             // Construct full text for accurate eligibility classification
             const jobDesc = sanitizeHtmlContent(detail?.jobAd?.sections?.jobDescription?.text)
@@ -425,7 +459,6 @@ export class SmartRecruitersJobBoardConnector implements IJobSourceConnector {
             )
           }
         }
-      }
     } catch (err: unknown) {
       errors.push(
         `Failed to fetch listings from SmartRecruiters board '${this.companyIdentifier}': ${err instanceof Error ? err.message : String(err)}`

@@ -337,8 +337,30 @@ export const SourcesView: React.FC<SourcesViewProps> = ({
     )
   }
 
-  const renderIntegrationStatusBadge = (status: string) => {
-    if (status === 'LIVE_API') {
+  const renderScanStatusBadge = (rec: CanonicalCompanyRecord) => {
+    if (rec.scanningStatus === 'Scan failed' || rec.lastScanError) {
+      return (
+        <span
+          style={{
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '4px',
+            fontSize: '11px',
+            fontWeight: 700,
+            padding: '3px 8px',
+            borderRadius: '4px',
+            background: 'rgba(244, 63, 94, 0.15)',
+            color: '#f43f5e',
+            border: '1px solid rgba(244, 63, 94, 0.35)',
+          }}
+        >
+          <XCircle size={11} />
+          <span>Scan Failed</span>
+        </span>
+      )
+    }
+
+    if (rec.integrationStatus === 'LIVE_API') {
       return (
         <span
           style={{
@@ -354,11 +376,12 @@ export const SourcesView: React.FC<SourcesViewProps> = ({
             border: '1px solid rgba(16, 185, 129, 0.35)',
           }}
         >
-          <Radio size={10} className="pulse" />
-          <span>LIVE API</span>
+          <CheckCircle2 size={11} />
+          <span>Scan Succeeded</span>
         </span>
       )
     }
+
     return (
       <span
         style={{
@@ -374,8 +397,107 @@ export const SourcesView: React.FC<SourcesViewProps> = ({
           border: '1px solid rgba(99, 102, 241, 0.25)',
         }}
       >
-        <BookOpen size={10} />
-        <span>CAREERS LINK ONLY</span>
+        <BookOpen size={11} />
+        <span>Manual Portal Link</span>
+      </span>
+    )
+  }
+
+  const renderLastSuccessfulScanCell = (rec: CanonicalCompanyRecord) => {
+    if (!rec.lastSuccessfulScan) {
+      return (
+        <span style={{ fontSize: '11.5px', color: 'var(--text-muted)' }}>
+          Never (Manual link only)
+        </span>
+      )
+    }
+    const d = new Date(rec.lastSuccessfulScan)
+    return (
+      <div style={{ display: 'flex', flexDirection: 'column', gap: '2px', fontSize: '12px' }}>
+        <span style={{ color: 'var(--text-primary)', fontWeight: 500 }}>
+          {d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
+        </span>
+        <span style={{ fontSize: '10.5px', color: 'var(--text-muted)' }}>
+          {d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+        </span>
+      </div>
+    )
+  }
+
+  const renderEligibleSoftwareJobsCell = (rec: CanonicalCompanyRecord) => {
+    if (rec.scanningStatus === 'Scan failed' || rec.lastScanError) {
+      return (
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
+          <span style={{ color: 'var(--accent-rose)', fontWeight: 600, fontSize: '12px' }}>
+            Scan failed — unable to verify
+          </span>
+          <span style={{ fontSize: '10.5px', color: 'var(--text-muted)' }}>
+            See connector error details
+          </span>
+        </div>
+      )
+    }
+
+    if (rec.integrationStatus === 'CAREERS_LINK_ONLY') {
+      return (
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
+          <span style={{ color: 'var(--text-muted)', fontSize: '12px' }}>
+            Portal restricted (unsupported)
+          </span>
+          <span style={{ fontSize: '10.5px', color: 'var(--text-muted)' }}>
+            Manual portal link only
+          </span>
+        </div>
+      )
+    }
+
+    if (rec.strictlyEligiblePostings > 0) {
+      return (
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
+          <span style={{ color: '#10b981', fontWeight: 700, fontSize: '13px' }}>
+            {rec.strictlyEligiblePostings} eligible {rec.strictlyEligiblePostings === 1 ? 'role' : 'roles'}
+          </span>
+          <span style={{ fontSize: '10.5px', color: 'var(--text-muted)' }}>
+            {rec.relevantSWEPostings} total SWE ({rec.rawPostings} raw)
+          </span>
+        </div>
+      )
+    }
+
+    return (
+      <div style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
+        <span style={{ color: 'var(--text-secondary)', fontSize: '12px', fontWeight: 500 }}>
+          0 matching (≤2 YOE)
+        </span>
+        <span style={{ fontSize: '10.5px', color: 'var(--text-muted)' }}>
+          {rec.rawPostings > 0 ? `${rec.rawPostings} postings excluded (>2 YOE / non-SWE)` : '0 open on official ATS'}
+        </span>
+      </div>
+    )
+  }
+
+  const renderLimitationOrFailureCell = (rec: CanonicalCompanyRecord) => {
+    if (rec.lastScanError) {
+      return (
+        <div style={{ display: 'flex', alignItems: 'flex-start', gap: '6px', color: 'var(--accent-rose)', fontSize: '11.5px' }}>
+          <AlertTriangle size={13} style={{ flexShrink: 0, marginTop: '2px' }} />
+          <span><strong>Failure:</strong> {rec.lastScanError}</span>
+        </div>
+      )
+    }
+
+    if (rec.missingReason) {
+      return (
+        <div style={{ display: 'flex', alignItems: 'flex-start', gap: '6px', color: 'var(--text-muted)', fontSize: '11.5px' }}>
+          <Info size={13} style={{ flexShrink: 0, marginTop: '2px', color: '#94a3b8' }} />
+          <span>{rec.missingReason}</span>
+        </div>
+      )
+    }
+
+    return (
+      <span style={{ fontSize: '11.5px', color: '#10b981' }}>
+        ✓ Automated ATS connector active
       </span>
     )
   }
@@ -1178,12 +1300,13 @@ export const SourcesView: React.FC<SourcesViewProps> = ({
               <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: '13px' }}>
                 <thead>
                   <tr style={{ background: 'var(--bg-subtle, rgba(255,255,255,0.01))', borderBottom: '1px solid var(--border-color)', color: 'var(--text-muted)', fontSize: '12px' }}>
-                    <th style={{ padding: '12px 18px', fontWeight: 600, width: '22%' }}>Canonical Employer & Aliases</th>
-                    <th style={{ padding: '12px 14px', fontWeight: 600, width: '16%' }}>Original Category</th>
-                    <th style={{ padding: '12px 14px', fontWeight: 600, width: '14%' }}>ATS Provider</th>
-                    <th style={{ padding: '12px 14px', fontWeight: 600, width: '14%' }}>Integration Status</th>
-                    <th style={{ padding: '12px 14px', fontWeight: 600, width: '14%' }}>Live Open Roles</th>
-                    <th style={{ padding: '12px 18px', fontWeight: 600, width: '20%', textAlign: 'right' }}>Careers Page & Verification</th>
+                    <th style={{ padding: '12px 16px', fontWeight: 600, width: '22%' }}>Canonical Employer & Sector</th>
+                    <th style={{ padding: '12px 14px', fontWeight: 600, width: '13%' }}>Scan Status</th>
+                    <th style={{ padding: '12px 14px', fontWeight: 600, width: '13%' }}>Last Successful Scan</th>
+                    <th style={{ padding: '12px 14px', fontWeight: 600, width: '11%' }}>Jobs Discovered</th>
+                    <th style={{ padding: '12px 14px', fontWeight: 600, width: '16%' }}>Eligible Software Jobs</th>
+                    <th style={{ padding: '12px 14px', fontWeight: 600, width: '15%' }}>Technical Status & Error</th>
+                    <th style={{ padding: '12px 16px', fontWeight: 600, width: '10%', textAlign: 'right' }}>Careers Portal</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -1198,9 +1321,9 @@ export const SourcesView: React.FC<SourcesViewProps> = ({
                         className="source-row"
                       >
                         {/* Company & Aliases */}
-                        <td style={{ padding: '14px 18px' }}>
-                          <div style={{ display: 'flex', flexDirection: 'column', gap: '3px' }}>
-                            <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                        <td style={{ padding: '14px 16px' }}>
+                          <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
+                            <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
                               <span style={{ fontWeight: 700, color: 'var(--text-primary)', fontSize: '13.5px' }}>
                                 {rec.canonicalName}
                               </span>
@@ -1221,6 +1344,14 @@ export const SourcesView: React.FC<SourcesViewProps> = ({
                                 </span>
                               ))}
                             </div>
+                            <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                              {renderPlatformBadge(rec.atsProvider)}
+                              {rec.boardIdentifier && (
+                                <span style={{ fontSize: '10.5px', color: 'var(--text-muted)', fontFamily: 'monospace' }}>
+                                  /{rec.boardIdentifier}
+                                </span>
+                              )}
+                            </div>
                             {rec.aliases.length > 0 && (
                               <div style={{ fontSize: '11px', color: 'var(--text-muted)' }}>
                                 Aliases: {rec.aliases.join(', ')}
@@ -1229,90 +1360,61 @@ export const SourcesView: React.FC<SourcesViewProps> = ({
                           </div>
                         </td>
 
-                        {/* Original Category */}
+                        {/* Scan Status */}
                         <td style={{ padding: '14px 14px' }}>
-                          <div style={{ fontSize: '12px', color: 'var(--text-secondary)' }}>
-                            {rec.directoryCategories[0] || 'General Directory'}
-                          </div>
+                          {renderScanStatusBadge(rec)}
                         </td>
 
-                        {/* ATS Provider */}
+                        {/* Last Successful Scan */}
                         <td style={{ padding: '14px 14px' }}>
-                          <div style={{ display: 'flex', flexDirection: 'column', gap: '3px' }}>
-                            {renderPlatformBadge(rec.atsProvider)}
-                            {rec.boardIdentifier && (
-                              <span style={{ fontSize: '10.5px', color: 'var(--text-muted)', fontFamily: 'monospace' }}>
-                                /{rec.boardIdentifier}
+                          {renderLastSuccessfulScanCell(rec)}
+                        </td>
+
+                        {/* Jobs Discovered */}
+                        <td style={{ padding: '14px 14px' }}>
+                          <div style={{ display: 'flex', flexDirection: 'column', gap: '2px', fontSize: '12.5px' }}>
+                            <span style={{ fontWeight: 600, color: 'var(--text-primary)' }}>
+                              {rec.rawPostings} {rec.rawPostings === 1 ? 'record' : 'records'}
+                            </span>
+                            {rec.integrationStatus === 'LIVE_API' && (
+                              <span style={{ fontSize: '10.5px', color: 'var(--text-muted)' }}>
+                                Ingested
                               </span>
                             )}
                           </div>
                         </td>
 
-                        {/* Integration Status */}
+                        {/* Eligible Software Jobs */}
                         <td style={{ padding: '14px 14px' }}>
-                          <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
-                            {renderIntegrationStatusBadge(rec.integrationStatus)}
-                            {rec.missingReason && (
-                              <div
-                                style={{
-                                  fontSize: '11px',
-                                  color: 'var(--text-muted)',
-                                  lineHeight: '1.3',
-                                  display: 'flex',
-                                  alignItems: 'flex-start',
-                                  gap: '4px',
-                                }}
-                              >
-                                <Info size={11} style={{ flexShrink: 0, marginTop: '2px', color: '#94a3b8' }} />
-                                <span>{rec.missingReason}</span>
-                              </div>
-                            )}
-                          </div>
+                          {renderEligibleSoftwareJobsCell(rec)}
                         </td>
 
-                        {/* Live Postings */}
+                        {/* Technical Status & Error / Unsupported Limitation */}
                         <td style={{ padding: '14px 14px' }}>
-                          {rec.integrationStatus === 'LIVE_API' ? (
-                            <div style={{ display: 'flex', flexDirection: 'column', gap: '2px', fontSize: '12px' }}>
-                              <span style={{ fontWeight: 700, color: '#10b981' }}>
-                                {rec.relevantSWEPostings} open SWE
-                              </span>
-                              <span style={{ fontSize: '11px', color: 'var(--text-muted)' }}>
-                                {rec.strictlyEligiblePostings} fresher-eligible
-                              </span>
-                            </div>
-                          ) : (
-                            <span style={{ fontSize: '11.5px', color: 'var(--text-muted)' }}>
-                              Direct portal link
-                            </span>
-                          )}
+                          {renderLimitationOrFailureCell(rec)}
                         </td>
 
-                        {/* Careers Page & Verification */}
-                        <td style={{ padding: '14px 18px', textAlign: 'right' }}>
-                          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: '4px' }}>
-                            <a
-                              href={rec.careersUrl}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="btn btn-secondary"
-                              style={{
-                                padding: '5px 10px',
-                                fontSize: '11.5px',
-                                display: 'inline-flex',
-                                alignItems: 'center',
-                                gap: '5px',
-                                textDecoration: 'none',
-                              }}
-                              title="Open verified employer careers portal"
-                            >
-                              <ExternalLink size={12} />
-                              <span>Official Careers</span>
-                            </a>
-                            <span style={{ fontSize: '10.5px', color: 'var(--text-muted)' }}>
-                              Verified: Oct 2026
-                            </span>
-                          </div>
+                        {/* Careers Portal Button */}
+                        <td style={{ padding: '14px 16px', textAlign: 'right' }}>
+                          <a
+                            href={rec.careersUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="btn btn-secondary"
+                            style={{
+                              padding: '5px 10px',
+                              fontSize: '11.5px',
+                              display: 'inline-flex',
+                              alignItems: 'center',
+                              gap: '5px',
+                              textDecoration: 'none',
+                              whiteSpace: 'nowrap',
+                            }}
+                            title="Open verified employer careers portal"
+                          >
+                            <ExternalLink size={12} />
+                            <span>Careers</span>
+                          </a>
                         </td>
                       </tr>
                     )

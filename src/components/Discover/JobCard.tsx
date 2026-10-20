@@ -258,7 +258,8 @@ export const JobCard: React.FC<JobCardProps> = ({
           }
           return (
             <span className="pill-unspecified-warning" title="Experience requirement is missing or unclear in original posting. Never assume qualification.">
-              Experience not specified
+              <span>Experience not specified</span>
+              <span style={{ opacity: 0.85, fontWeight: 400 }}> — fresher eligibility unconfirmed</span>
             </span>
           )
         })()}

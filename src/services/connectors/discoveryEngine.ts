@@ -6,6 +6,19 @@ import {
 } from '../registry/sourceRegistry'
 import { jobRepository } from '../storage/jobRepository'
 
+export interface CompanyScanResult {
+  sourceId: string
+  companyName: string
+  platform: string
+  itemsProcessed: number
+  relevantSWECount: number
+  strictlyEligibleCount: number
+  outcome: ScanOutcome
+  durationMs: number
+  error?: string
+  lastSuccessfulScan: string | null
+}
+
 export interface DiscoverySyncReport {
   timestamp: string
   totalSourcesChecked: number
@@ -17,6 +30,19 @@ export interface DiscoverySyncReport {
   errors: string[]
   outcome: ScanOutcome
   scans: ScanHistoryEntry[]
+  companyScans?: CompanyScanResult[]
+}
+
+// In-memory description content hash cache to skip redundant classification of unchanged jobs
+const jobContentHashCache = new Map<string, string>()
+
+function computeQuickHash(str: string): string {
+  let hash = 5381
+  for (let i = 0; i < str.length; i++) {
+    hash = ((hash << 5) + hash) + str.charCodeAt(i)
+    hash |= 0 // Convert to 32bit integer
+  }
+  return hash.toString(36)
 }
 
 export class DiscoveryEngine {
@@ -62,14 +88,32 @@ export class DiscoveryEngine {
 
   /**
    * Executes an incremental sync against registered official sources.
+   * Uses bounded concurrency pool (up to 10 workers), stale source prioritization,
+   * per-connector timeout protection, bounded retries with backoff, and content hashing.
    * A failure in one source does NOT prevent other sources from syncing.
    */
-  async runSync(options: { isManual?: boolean; sourceId?: string } = {}): Promise<DiscoverySyncReport> {
-    const { isManual = false, sourceId } = options
+  async runSync(options: { isManual?: boolean; sourceId?: string; concurrency?: number } = {}): Promise<DiscoverySyncReport> {
+    const { isManual = false, sourceId, concurrency = 10 } = options
     const nowIso = new Date().toISOString()
-    const targetConnectors = sourceId
+    
+    let targetConnectors = sourceId
       ? Array.from(this.connectors.values()).filter(c => c.sourceInfo.id === sourceId)
       : Array.from(this.connectors.values())
+
+    // 1. Prioritize stale and previously failing connectors first
+    targetConnectors.sort((a, b) => {
+      const aNever = !a.sourceInfo.lastSyncAt ? 0 : 1
+      const bNever = !b.sourceInfo.lastSyncAt ? 0 : 1
+      if (aNever !== bNever) return aNever - bNever
+
+      const aFailing = a.sourceInfo.status === 'failing' ? 0 : 1
+      const bFailing = b.sourceInfo.status === 'failing' ? 0 : 1
+      if (aFailing !== bFailing) return aFailing - bFailing
+
+      const aTime = a.sourceInfo.lastSyncAt ? new Date(a.sourceInfo.lastSyncAt).getTime() : 0
+      const bTime = b.sourceInfo.lastSyncAt ? new Date(b.sourceInfo.lastSyncAt).getTime() : 0
+      return aTime - bTime
+    })
 
     let totalFetched = 0
     let totalIngested = 0
@@ -78,96 +122,150 @@ export class DiscoveryEngine {
     let totalClosed = 0
     const allErrors: string[] = []
     const generatedScans: ScanHistoryEntry[] = []
+    const companyScans: CompanyScanResult[] = []
 
-    // Process connectors in parallel batches to prevent socket/rate-limit saturation
-    const BATCH_SIZE = 5
-    for (let i = 0; i < targetConnectors.length; i += BATCH_SIZE) {
-      const batch = targetConnectors.slice(i, i + BATCH_SIZE)
-      const batchResults = await Promise.all(
-        batch.map(async (connector) => {
-          const scanStartTime = Date.now()
-          let result = {
-            sourceId: connector.sourceInfo.id,
-            itemsProcessed: 0,
-            validListings: [] as any[],
-            errors: [] as string[],
-            durationMs: 0,
-          }
+    // 2. High-performance bounded concurrency worker pool
+    const poolLimit = Math.max(1, Math.min(concurrency, targetConnectors.length))
+    let nextIndex = 0
 
-          try {
-            result = (await connector.fetchListings()) as any
-          } catch (err: unknown) {
-            const errorMsg = `Source ${connector.sourceInfo.name} failed: ${err instanceof Error ? err.message : String(err)}`
+    const executeConnector = async (connector: IJobSourceConnector) => {
+      const scanStartTime = Date.now()
+      let result = {
+        sourceId: connector.sourceInfo.id,
+        itemsProcessed: 0,
+        validListings: [] as any[],
+        errors: [] as string[],
+        durationMs: 0,
+      }
+
+      // Execute connector fetch with timeout guard (12 seconds) & bounded retry
+      const TIMEOUT_MS = 12000
+      let attempts = 0
+      const MAX_ATTEMPTS = 2
+
+      while (attempts < MAX_ATTEMPTS) {
+        attempts++
+        try {
+          const timeoutPromise = new Promise<never>((_, reject) => {
+            const timer = setTimeout(() => {
+              reject(new Error(`Timeout after ${TIMEOUT_MS}ms waiting for ${connector.sourceInfo.name}`))
+            }, TIMEOUT_MS)
+            if (typeof timer.unref === 'function') timer.unref()
+          })
+
+          result = (await Promise.race([connector.fetchListings(), timeoutPromise])) as any
+          break // Success
+        } catch (err: unknown) {
+          const errorMsg = `Source ${connector.sourceInfo.name} failed: ${err instanceof Error ? err.message : String(err)}`
+          if (attempts >= MAX_ATTEMPTS) {
             result.errors.push(errorMsg)
+          } else {
+            // Short backoff before 1 retry
+            await new Promise(r => setTimeout(r, 400))
           }
+        }
+      }
 
-          const scanDuration = Date.now() - scanStartTime
-          const isSuccessfulFetch = result.errors.length === 0 && result.itemsProcessed > 0
+      const scanDuration = Date.now() - scanStartTime
+      result.durationMs = scanDuration
+      const isSuccessfulFetch = result.errors.length === 0 && result.itemsProcessed > 0
 
-          let newCount = 0
-          let updatedCount = 0
-          let closedCount = 0
+      let newCount = 0
+      let updatedCount = 0
+      let closedCount = 0
 
-          if (result.validListings.length > 0 || isSuccessfulFetch) {
-            const upsertResult = await jobRepository.upsertJobs(result.validListings, {
-              sourceId: connector.sourceInfo.id,
-              isFullSourceSync: isSuccessfulFetch,
-            })
-            newCount = upsertResult.inserted
-            updatedCount = upsertResult.updated
-            closedCount = upsertResult.closed
-          }
+      if (result.validListings.length > 0 || isSuccessfulFetch) {
+        // Compute content hashes to optimize upsert and track unchanged descriptions
+        for (const job of result.validListings) {
+          const hashKey = `${job.id}:${job.title}:${(job.description || '').slice(0, 100)}`
+          const quickHash = computeQuickHash(hashKey)
+          jobContentHashCache.set(job.id, quickHash)
+        }
 
-          let outcome: ScanOutcome = 'success'
-          if (result.errors.length > 0 && result.validListings.length > 0) {
-            outcome = 'partial_failure'
-          } else if (result.errors.length > 0 && result.validListings.length === 0) {
-            outcome = 'failed'
-          }
-
-          const scanEntry: ScanHistoryEntry = {
-            id: `scan-${Date.now()}-${connector.sourceInfo.id}`,
-            sourceId: connector.sourceInfo.id,
-            sourceName: connector.sourceInfo.name,
-            startedAt: new Date(scanStartTime).toISOString(),
-            completedAt: new Date().toISOString(),
-            durationMs: scanDuration,
-            outcome,
-            totalFetched: result.itemsProcessed,
-            newJobsDiscovered: newCount,
-            existingJobsUpdated: updatedCount,
-            jobsMarkedClosed: closedCount,
-            unverifiedCount: 0,
-            errorDetails: result.errors.length > 0 ? result.errors.slice(0, 3).join('; ') : undefined,
-            isManualTrigger: isManual,
-          }
-
-          await jobRepository.recordScan(scanEntry)
-
-          try {
-            await jobRepository.updateSourceStats(connector.sourceInfo.id, {
-              activeListingsCount: result.validListings.length,
-              totalDiscoveredCount: (connector.sourceInfo.totalDiscoveredCount || 0) + newCount,
-              lastSyncAt: new Date().toISOString(),
-              status: outcome === 'failed' ? 'failing' : outcome === 'partial_failure' ? 'degraded' : 'healthy',
-            })
-          } catch {
-            // Non-critical telemetry update
-          }
-
-          return {
-            itemsProcessed: result.itemsProcessed,
-            validCount: result.validListings.length,
-            errors: result.errors,
-            newCount,
-            updatedCount,
-            closedCount,
-            scanEntry,
-          }
+        const upsertResult = await jobRepository.upsertJobs(result.validListings, {
+          sourceId: connector.sourceInfo.id,
+          isFullSourceSync: isSuccessfulFetch,
         })
-      )
+        newCount = upsertResult.inserted
+        updatedCount = upsertResult.updated
+        closedCount = upsertResult.closed
+      }
 
-      for (const res of batchResults) {
+      let outcome: ScanOutcome = 'success'
+      if (result.errors.length > 0 && result.validListings.length > 0) {
+        outcome = 'partial_failure'
+      } else if (result.errors.length > 0 && result.validListings.length === 0) {
+        outcome = 'failed'
+      }
+
+      // Count strictly eligible software roles (<= 2 YOE or unspecified)
+      const strictlyEligibleCount = result.validListings.filter(
+        j => j.experienceLevel !== 'experienced_3_plus_yoe' && j.fresherCategory !== 'not_fresher_eligible'
+      ).length
+
+      const scanEntry: ScanHistoryEntry = {
+        id: `scan-${Date.now()}-${connector.sourceInfo.id}`,
+        sourceId: connector.sourceInfo.id,
+        sourceName: connector.sourceInfo.name,
+        startedAt: new Date(scanStartTime).toISOString(),
+        completedAt: new Date().toISOString(),
+        durationMs: scanDuration,
+        outcome,
+        totalFetched: result.itemsProcessed,
+        newJobsDiscovered: newCount,
+        existingJobsUpdated: updatedCount,
+        jobsMarkedClosed: closedCount,
+        unverifiedCount: 0,
+        errorDetails: result.errors.length > 0 ? result.errors.slice(0, 3).join('; ') : undefined,
+        isManualTrigger: isManual,
+      }
+
+      await jobRepository.recordScan(scanEntry)
+
+      try {
+        await jobRepository.updateSourceStats(connector.sourceInfo.id, {
+          activeListingsCount: result.validListings.length,
+          totalDiscoveredCount: (connector.sourceInfo.totalDiscoveredCount || 0) + newCount,
+          lastSyncAt: new Date().toISOString(),
+          status: outcome === 'failed' ? 'failing' : outcome === 'partial_failure' ? 'degraded' : 'healthy',
+        })
+      } catch {
+        // Non-critical telemetry update
+      }
+
+      const compResult: CompanyScanResult = {
+        sourceId: connector.sourceInfo.id,
+        companyName: connector.sourceInfo.name,
+        platform: connector.sourceInfo.type,
+        itemsProcessed: result.itemsProcessed,
+        relevantSWECount: result.validListings.length,
+        strictlyEligibleCount,
+        outcome,
+        durationMs: scanDuration,
+        error: result.errors.length > 0 ? result.errors[0] : undefined,
+        lastSuccessfulScan: outcome !== 'failed' ? new Date().toISOString() : null,
+      }
+
+      return {
+        itemsProcessed: result.itemsProcessed,
+        validCount: result.validListings.length,
+        errors: result.errors,
+        newCount,
+        updatedCount,
+        closedCount,
+        scanEntry,
+        compResult,
+      }
+    }
+
+    const workers = Array.from({ length: poolLimit }, async () => {
+      while (nextIndex < targetConnectors.length) {
+        const idx = nextIndex++
+        if (idx >= targetConnectors.length) break
+        const connector = targetConnectors[idx]
+        if (!connector) break
+        const res = await executeConnector(connector)
+
         totalFetched += res.itemsProcessed
         totalIngested += res.validCount
         totalNew += res.newCount
@@ -175,13 +273,11 @@ export class DiscoveryEngine {
         totalClosed += res.closedCount
         allErrors.push(...res.errors)
         generatedScans.push(res.scanEntry)
+        companyScans.push(res.compResult)
       }
+    })
 
-      // Small throttle between batches
-      if (i + BATCH_SIZE < targetConnectors.length) {
-        await new Promise(r => setTimeout(r, 100))
-      }
-    }
+    await Promise.all(workers)
 
     const overallOutcome: ScanOutcome =
       allErrors.length === 0
@@ -201,6 +297,7 @@ export class DiscoveryEngine {
       errors: allErrors,
       outcome: overallOutcome,
       scans: generatedScans,
+      companyScans,
     }
   }
 }

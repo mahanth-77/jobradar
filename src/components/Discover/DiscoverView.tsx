@@ -79,6 +79,8 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
   const [onlyIndiaEligible, setOnlyIndiaEligible] = useState(false)
   const [onlyWorldwideRemote, setOnlyWorldwideRemote] = useState(false)
   const [only2026OrFresher, setOnly2026OrFresher] = useState(false)
+  const [onlyTargetCriteria, setOnlyTargetCriteria] = useState(true)
+  const [onlyJavaSpringBoot, setOnlyJavaSpringBoot] = useState(false)
   const [onlyExactJobPages, setOnlyExactJobPages] = useState(false)
   const [provenanceFilter, setProvenanceFilter] = useState<'all' | 'live' | 'sample'>('all')
   const [sortBy, setSortBy] = useState<'newest' | 'employer'>('newest')
@@ -177,6 +179,8 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
     setOnlyIndiaEligible(false)
     setOnlyWorldwideRemote(false)
     setOnly2026OrFresher(false)
+    setOnlyTargetCriteria(true)
+    setOnlyJavaSpringBoot(false)
     setOnlyExactJobPages(false)
     setProvenanceFilter('all')
     setCurrentPage(1)
@@ -193,6 +197,8 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
     onlyIndiaEligible ||
     onlyWorldwideRemote ||
     only2026OrFresher ||
+    onlyJavaSpringBoot ||
+    !onlyTargetCriteria ||
     onlyExactJobPages ||
     provenanceFilter !== 'all'
 
@@ -283,6 +289,31 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
         return false
       }
 
+      // Java / Spring Boot quick filter (matched by category, title, or tags)
+      if (onlyJavaSpringBoot) {
+        const isJava =
+          job.category === 'java_backend' ||
+          job.tags.some(t => /java|spring/i.test(t)) ||
+          /(?:java|spring\s*boot)/i.test(job.title)
+        if (!isJava) return false
+      }
+
+      // Target Results Feed filter (Default: ON)
+      // Enforces strict target criteria: freshers/2026 grads, 0-2 YOE, clearly labeled unspecified exp, and SWE internships
+      // Strictly excludes >2 YOE senior/lead roles and closed roles from cluttering the target feed
+      if (onlyTargetCriteria) {
+        // Respect explicit status filter if user clicked one
+        if (selectedStatuses.length === 0 && job.verificationStatus === 'Closed') {
+          return false
+        }
+        // Respect explicit experience filter or fresher category filter if user clicked one
+        if (selectedExperience.length === 0 && selectedFresherCategories.length === 0) {
+          if (job.experienceLevel === 'experienced_3_plus_yoe') return false
+          if (job.eligibility?.maxExperienceYearsRequired !== undefined && job.eligibility.maxExperienceYearsRequired > 2) return false
+          if (job.fresherCategory === 'not_fresher_eligible') return false
+        }
+      }
+
       return true
     }).sort((a, b) => {
       if (sortBy === 'newest') {
@@ -302,6 +333,8 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
     onlyIndiaEligible,
     onlyWorldwideRemote,
     only2026OrFresher,
+    onlyTargetCriteria,
+    onlyJavaSpringBoot,
     onlyExactJobPages,
     provenanceFilter,
     sortBy,
@@ -320,7 +353,15 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
         <div className="demo-banner-left">
           <AlertCircle size={16} />
           <span>
-            <strong>Data Integrity & Provenance Active:</strong> Showing {liveCount} Live Ingested API opportunities (Greenhouse official boards) and {sampleCount} Demonstration records. Live listings feature confirmed direct employer application URLs.
+            {onlyTargetCriteria ? (
+              <>
+                <strong>Target-Results Feed Active:</strong> Showing {filteredJobs.length} eligible software opportunities (0–2 YOE, 2026 graduates, SWE internships, and clearly labeled unconfirmed roles). Excluded closed and &gt;2 YOE roles.
+              </>
+            ) : (
+              <>
+                <strong>All Scanned Opportunities:</strong> Showing all {filteredJobs.length} software engineering records across all directory sources (including senior and closed requisitions).
+              </>
+            )}
           </span>
         </div>
         <span className="font-mono" style={{ fontSize: '11px', opacity: 0.8 }}>
@@ -514,16 +555,22 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
           </span>
           <button
             type="button"
-            className={`filter-pill-btn ${(selectedCategories.includes('java_backend') || searchQuery.toLowerCase() === 'java') ? 'active' : ''}`}
-            onClick={() => {
-              if (selectedCategories.includes('java_backend') || searchQuery.toLowerCase() === 'java') {
-                setSelectedCategories(prev => prev.filter(c => c !== 'java_backend'))
-                if (searchQuery.toLowerCase() === 'java') setSearchQuery('')
-              } else {
-                setSelectedCategories(prev => [...prev.filter(c => c !== 'java_backend'), 'java_backend'])
-                setSearchQuery('java')
-              }
+            className={`filter-pill-btn ${onlyTargetCriteria ? 'active' : ''}`}
+            onClick={() => setOnlyTargetCriteria(!onlyTargetCriteria)}
+            style={{
+              fontWeight: 700,
+              background: onlyTargetCriteria ? 'rgba(16, 185, 129, 0.15)' : 'var(--bg-card)',
+              borderColor: onlyTargetCriteria ? '#10b981' : 'var(--border-subtle)',
+              color: onlyTargetCriteria ? '#10b981' : 'var(--text-secondary)',
             }}
+            title="When active, excludes >2 YOE senior/lead roles and closed roles from cluttering the target feed"
+          >
+            🎯 Target Results (≤2 YOE & Unspecified)
+          </button>
+          <button
+            type="button"
+            className={`filter-pill-btn ${onlyJavaSpringBoot ? 'active' : ''}`}
+            onClick={() => setOnlyJavaSpringBoot(!onlyJavaSpringBoot)}
           >
             ☕ Java & Spring Boot
           </button>
