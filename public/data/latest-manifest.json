@@ -1,15 +1,19 @@
 {
-  "scanId": "scan-2026-10-20T06-20-57-188Z",
-  "catalogueVersion": "scan-2026-10-20T06-20-57-188Z",
-  "generatedAt": "2026-10-20T06:20:57.347Z",
-  "totalRecords": 6812,
-  "activeVerifiedCount": 4023,
-  "confirmedClosedCount": 2789,
+  "scanId": "scan-2026-10-20T08-29-39-371Z",
+  "catalogueVersion": "scan-2026-10-20T08-29-39-371Z",
+  "generatedAt": "2026-10-20T08:29:39.772Z",
+  "totalRecords": 6962,
+  "activeVerifiedCount": 4111,
+  "confirmedClosedCount": 2851,
   "unverifiedCount": 0,
   "directoryAccounting": {
     "totalCanonicalCompanies": 452,
-    "automatedScanningEnabled": 34,
-    "manualCareersLinkOnly": 418,
+    "automatedScanningEnabled": 49,
+    "automatedSuccess": 49,
+    "manualCareersLinkOnly": 372,
+    "blockedOrRestricted": 20,
+    "endpointUnavailable": 10,
+    "needsVerification": 1,
     "coveragePercentage": 100
   }
 }

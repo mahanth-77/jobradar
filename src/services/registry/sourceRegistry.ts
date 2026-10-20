@@ -4,8 +4,9 @@ import { GreenhouseJobBoardConnector } from '../connectors/greenhouseConnector'
 import { LeverJobBoardConnector } from '../connectors/leverConnector'
 import { AshbyJobBoardConnector } from '../connectors/ashbyConnector'
 import { SmartRecruitersJobBoardConnector } from '../connectors/smartRecruitersConnector'
+import { WorkdayConnector } from '../connectors/workdayConnector'
 
-export type ATSPlatform = 'greenhouse' | 'lever' | 'ashby' | 'smartrecruiters'
+export type ATSPlatform = 'greenhouse' | 'lever' | 'ashby' | 'smartrecruiters' | 'workday'
 
 export type EmployerCategory =
   | 'indian_tech'
@@ -19,6 +20,7 @@ export interface EmployerSourceDefinition {
   companyName: string
   platform: ATSPlatform
   boardToken: string
+  workdayConfig?: { tenant: string; host: string; site: string }
   careersUrl: string
   headquarters: string
   country: string
@@ -1238,6 +1240,249 @@ export const EMPLOYER_SOURCE_REGISTRY: EmployerSourceDefinition[] = [
     notes: 'Bosch Global Software Technologies (BGSW) software engineering, Java/Spring, and IoT development hubs across Bengaluru, Coimbatore, and Pune.',
     tier: 1,
   },
+  // ==========================================
+  // 5. VERIFIED WORKDAY ENTERPRISE FEEDS (PHASE 2)
+  // ==========================================
+  {
+    id: 'src-workday-nvidia',
+    companyName: 'NVIDIA',
+    platform: 'workday',
+    boardToken: 'nvidia:wd5:NVIDIAExternalCareerSite',
+    workdayConfig: { tenant: 'nvidia', host: 'wd5', site: 'NVIDIAExternalCareerSite' },
+    careersUrl: 'https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite',
+    headquarters: 'Santa Clara, CA / Bengaluru, India',
+    country: 'United States',
+    category: 'global_enterprise',
+    hiringInIndia: true,
+    remoteFriendly: true,
+    verifiedWorking: true,
+    notes: 'Global leader in accelerated computing, GPU architecture, AI systems, and software platforms.',
+    tier: 1,
+  },
+  {
+    id: 'src-workday-broadcom',
+    companyName: 'Broadcom',
+    platform: 'workday',
+    boardToken: 'broadcom:wd1:External_Career',
+    workdayConfig: { tenant: 'broadcom', host: 'wd1', site: 'External_Career' },
+    careersUrl: 'https://broadcom.wd1.myworkdayjobs.com/External_Career',
+    headquarters: 'San Jose, CA / Bengaluru, India',
+    country: 'United States',
+    category: 'global_enterprise',
+    hiringInIndia: true,
+    remoteFriendly: false,
+    verifiedWorking: true,
+    notes: 'Global infrastructure technology leader in semiconductor and enterprise software solutions.',
+    tier: 1,
+  },
+  {
+    id: 'src-workday-adobe',
+    companyName: 'Adobe',
+    platform: 'workday',
+    boardToken: 'adobe:wd5:external_experienced',
+    workdayConfig: { tenant: 'adobe', host: 'wd5', site: 'external_experienced' },
+    careersUrl: 'https://adobe.wd5.myworkdayjobs.com/external_experienced',
+    headquarters: 'San Jose, CA / Noida & Bengaluru, India',
+    country: 'United States',
+    category: 'global_enterprise',
+    hiringInIndia: true,
+    remoteFriendly: true,
+    verifiedWorking: true,
+    notes: 'Digital media and creativity cloud enterprise with major engineering operations in Noida and Bengaluru.',
+    tier: 1,
+  },
+  {
+    id: 'src-workday-workday',
+    companyName: 'Workday',
+    platform: 'workday',
+    boardToken: 'workday:wd5:Workday',
+    workdayConfig: { tenant: 'workday', host: 'wd5', site: 'Workday' },
+    careersUrl: 'https://workday.wd5.myworkdayjobs.com/Workday',
+    headquarters: 'Pleasanton, CA / Pune, India',
+    country: 'United States',
+    category: 'global_enterprise',
+    hiringInIndia: true,
+    remoteFriendly: true,
+    verifiedWorking: true,
+    notes: 'Enterprise cloud applications provider for finance and human resources.',
+    tier: 1,
+  },
+  {
+    id: 'src-workday-paypal',
+    companyName: 'PayPal',
+    platform: 'workday',
+    boardToken: 'paypal:wd1:jobs',
+    workdayConfig: { tenant: 'paypal', host: 'wd1', site: 'jobs' },
+    careersUrl: 'https://paypal.wd1.myworkdayjobs.com/jobs',
+    headquarters: 'San Jose, CA / Chennai & Bengaluru, India',
+    country: 'United States',
+    category: 'global_enterprise',
+    hiringInIndia: true,
+    remoteFriendly: true,
+    verifiedWorking: true,
+    notes: 'Global digital payments platform with major engineering centers in Chennai and Bengaluru.',
+    tier: 1,
+  },
+  {
+    id: 'src-workday-target',
+    companyName: 'Target',
+    platform: 'workday',
+    boardToken: 'target:wd5:targetcareers',
+    workdayConfig: { tenant: 'target', host: 'wd5', site: 'targetcareers' },
+    careersUrl: 'https://target.wd5.myworkdayjobs.com/targetcareers',
+    headquarters: 'Minneapolis, MN / Bengaluru, India',
+    country: 'United States',
+    category: 'global_enterprise',
+    hiringInIndia: true,
+    remoteFriendly: false,
+    verifiedWorking: true,
+    notes: 'Retail enterprise with Target India technology innovation accelerator in Bengaluru.',
+    tier: 1,
+  },
+  {
+    id: 'src-workday-redhat',
+    companyName: 'Red Hat',
+    platform: 'workday',
+    boardToken: 'redhat:wd5:jobs',
+    workdayConfig: { tenant: 'redhat', host: 'wd5', site: 'jobs' },
+    careersUrl: 'https://redhat.wd5.myworkdayjobs.com/jobs',
+    headquarters: 'Raleigh, NC / Pune & Bengaluru, India',
+    country: 'United States',
+    category: 'developer_infrastructure',
+    hiringInIndia: true,
+    remoteFriendly: true,
+    verifiedWorking: true,
+    notes: 'World leading provider of enterprise open source solutions including Linux and OpenShift.',
+    tier: 1,
+  },
+  {
+    id: 'src-workday-crowdstrike',
+    companyName: 'CrowdStrike',
+    platform: 'workday',
+    boardToken: 'crowdstrike:wd5:crowdstrikecareers',
+    workdayConfig: { tenant: 'crowdstrike', host: 'wd5', site: 'crowdstrikecareers' },
+    careersUrl: 'https://crowdstrike.wd5.myworkdayjobs.com/crowdstrikecareers',
+    headquarters: 'Austin, TX / Pune, India',
+    country: 'United States',
+    category: 'global_enterprise',
+    hiringInIndia: true,
+    remoteFriendly: true,
+    verifiedWorking: true,
+    notes: 'Global cybersecurity leader providing cloud-native endpoint and cloud workload protection.',
+    tier: 1,
+  },
+  {
+    id: 'src-workday-cadence',
+    companyName: 'Cadence Design Systems',
+    platform: 'workday',
+    boardToken: 'cadence:wd1:External_Careers',
+    workdayConfig: { tenant: 'cadence', host: 'wd1', site: 'External_Careers' },
+    careersUrl: 'https://cadence.wd1.myworkdayjobs.com/External_Careers',
+    headquarters: 'San Jose, CA / Noida & Bengaluru, India',
+    country: 'United States',
+    category: 'global_enterprise',
+    hiringInIndia: true,
+    remoteFriendly: false,
+    verifiedWorking: true,
+    notes: 'Computational software leader for electronic systems design and semiconductor EDA.',
+    tier: 1,
+  },
+  {
+    id: 'src-workday-mastercard',
+    companyName: 'Mastercard',
+    platform: 'workday',
+    boardToken: 'mastercard:wd1:CorporateCareers',
+    workdayConfig: { tenant: 'mastercard', host: 'wd1', site: 'CorporateCareers' },
+    careersUrl: 'https://mastercard.wd1.myworkdayjobs.com/CorporateCareers',
+    headquarters: 'Purchase, NY / Pune & Vadodara, India',
+    country: 'United States',
+    category: 'global_enterprise',
+    hiringInIndia: true,
+    remoteFriendly: false,
+    verifiedWorking: true,
+    notes: 'Global payments and technology company connecting consumers, financial institutions, and businesses.',
+    tier: 1,
+  },
+  {
+    id: 'src-workday-salesforce',
+    companyName: 'Salesforce',
+    platform: 'workday',
+    boardToken: 'salesforce:wd12:External_Career_Site',
+    workdayConfig: { tenant: 'salesforce', host: 'wd12', site: 'External_Career_Site' },
+    careersUrl: 'https://salesforce.wd12.myworkdayjobs.com/External_Career_Site',
+    headquarters: 'San Francisco, CA / Hyderabad & Bengaluru, India',
+    country: 'United States',
+    category: 'global_enterprise',
+    hiringInIndia: true,
+    remoteFriendly: true,
+    verifiedWorking: true,
+    notes: 'Global CRM and enterprise cloud platform with major engineering centers in Hyderabad and Bengaluru.',
+    tier: 1,
+  },
+  {
+    id: 'src-workday-hp-inc',
+    companyName: 'HP Inc.',
+    platform: 'workday',
+    boardToken: 'hp:wd5:ExternalCareerSite',
+    workdayConfig: { tenant: 'hp', host: 'wd5', site: 'ExternalCareerSite' },
+    careersUrl: 'https://hp.wd5.myworkdayjobs.com/ExternalCareerSite',
+    headquarters: 'Palo Alto, CA / Bengaluru, India',
+    country: 'United States',
+    category: 'global_enterprise',
+    hiringInIndia: true,
+    remoteFriendly: false,
+    verifiedWorking: true,
+    notes: 'Global technology company providing personal computing and printing solutions with software R&D centers in India.',
+    tier: 1,
+  },
+  {
+    id: 'src-workday-cisco',
+    companyName: 'Cisco',
+    platform: 'workday',
+    boardToken: 'cisco:wd5:Cisco_Careers',
+    workdayConfig: { tenant: 'cisco', host: 'wd5', site: 'Cisco_Careers' },
+    careersUrl: 'https://cisco.wd5.myworkdayjobs.com/Cisco_Careers',
+    headquarters: 'San Jose, CA / Bengaluru, India',
+    country: 'United States',
+    category: 'global_enterprise',
+    hiringInIndia: true,
+    remoteFriendly: true,
+    verifiedWorking: true,
+    notes: 'Worldwide technology leader in networking, cloud solutions, and enterprise security with massive Bengaluru campus.',
+    tier: 1,
+  },
+  {
+    id: 'src-workday-ebay',
+    companyName: 'eBay',
+    platform: 'workday',
+    boardToken: 'ebay:wd5:apply',
+    workdayConfig: { tenant: 'ebay', host: 'wd5', site: 'apply' },
+    careersUrl: 'https://ebay.wd5.myworkdayjobs.com/apply',
+    headquarters: 'San Jose, CA / Bengaluru, India',
+    country: 'United States',
+    category: 'global_enterprise',
+    hiringInIndia: true,
+    remoteFriendly: true,
+    verifiedWorking: true,
+    notes: 'Global commerce pioneer connecting millions of buyers and sellers with tech center in Bengaluru.',
+    tier: 1,
+  },
+  {
+    id: 'src-workday-micron',
+    companyName: 'Micron Technology',
+    platform: 'workday',
+    boardToken: 'micron:wd1:External',
+    workdayConfig: { tenant: 'micron', host: 'wd1', site: 'External' },
+    careersUrl: 'https://micron.wd1.myworkdayjobs.com/External',
+    headquarters: 'Boise, ID / Hyderabad & Bengaluru, India',
+    country: 'United States',
+    category: 'global_enterprise',
+    hiringInIndia: true,
+    remoteFriendly: false,
+    verifiedWorking: true,
+    notes: 'Global memory and storage solutions semiconductor leader with expanding R&D in Hyderabad and Bengaluru.',
+    tier: 1,
+  },
 ]
 
 /**
@@ -1258,6 +1503,9 @@ export function convertDefToJobSource(def: EmployerSourceDefinition): JobSource 
   } else if (def.platform === 'smartrecruiters') {
     baseUrl = `https://jobs.smartrecruiters.com/${def.boardToken}`
     docUrl = 'https://dev.smartrecruiters.com'
+  } else if (def.platform === 'workday') {
+    baseUrl = def.careersUrl
+    docUrl = 'https://community.workday.com'
   }
 
   return {
@@ -1297,6 +1545,20 @@ export function createConnectorForSource(
       return new AshbyJobBoardConnector(sourceInfo, def.boardToken, def.companyName, customFetch)
     case 'smartrecruiters':
       return new SmartRecruitersJobBoardConnector(sourceInfo, def.boardToken, def.companyName, customFetch)
+    case 'workday': {
+      const parts = def.boardToken.split(':')
+      const tenant = def.workdayConfig?.tenant || parts[0]
+      const host = def.workdayConfig?.host || parts[1] || 'wd5'
+      const site = def.workdayConfig?.site || parts[2] || 'External'
+      return new WorkdayConnector({
+        sourceInfo,
+        tenant,
+        host,
+        site,
+        employerName: def.companyName,
+        customFetch,
+      })
+    }
   }
 }
 
@@ -1316,6 +1578,9 @@ export async function validateCandidateSource(
   const fetchFn = customFetch || (typeof fetch !== 'undefined' ? fetch : globalThis.fetch)
   try {
     let url = ''
+    let isPost = false
+    let postBody = ''
+
     if (platform === 'greenhouse') {
       url = `https://boards-api.greenhouse.io/v1/boards/${boardToken}/jobs`
     } else if (platform === 'lever') {
@@ -1324,9 +1589,23 @@ export async function validateCandidateSource(
       url = `https://api.ashbyhq.com/posting-api/job-board/${boardToken}`
     } else if (platform === 'smartrecruiters') {
       url = `https://api.smartrecruiters.com/v1/companies/${boardToken}/postings?limit=1`
+    } else if (platform === 'workday') {
+      const [tenant, host, site] = boardToken.split(':')
+      url = `https://${tenant}.${host}.myworkdayjobs.com/wday/cxs/${tenant}/${site}/jobs`
+      isPost = true
+      postBody = JSON.stringify({ appliedFacets: {}, limit: 1, offset: 0, searchText: '' })
     }
 
-    const res = await fetchFn(url)
+    const res = await fetchFn(url, isPost ? {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36',
+        'Accept': 'application/json',
+      },
+      body: postBody,
+    } : undefined)
+
     if (!res.ok) {
       return { isValid: false, jobCount: 0, error: `HTTP ${res.status} ${res.statusText}` }
     }
@@ -1339,6 +1618,8 @@ export async function validateCandidateSource(
       count = Array.isArray(data.jobs) ? data.jobs.length : 0
     } else if (platform === 'smartrecruiters') {
       count = Array.isArray(data.content) ? (data.totalFound || data.content.length) : 0
+    } else if (platform === 'workday') {
+      count = typeof data.total === 'number' ? data.total : 0
     }
 
     return { isValid: true, jobCount: count }

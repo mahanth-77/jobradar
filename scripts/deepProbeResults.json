@@ -1,0 +1,3341 @@
+[
+  {
+    "canonicalName": "Google",
+    "url": "https://careers.google.com/jobs/results/",
+    "finalUrl": "https://www.google.com/about/careers/applications/jobs/results/",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Microsoft",
+    "url": "https://careers.microsoft.com/v2/global/en/home.html",
+    "finalUrl": "https://careers.microsoft.com/v2/global/en/home.html",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Amazon",
+    "url": "https://www.amazon.jobs/en/",
+    "finalUrl": "https://www.amazon.jobs/en/",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Apple",
+    "url": "https://jobs.apple.com/en-in/search",
+    "finalUrl": "https://jobs.apple.com/en-in/search?location=india-indc",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Meta",
+    "url": "https://www.metacareers.com/jobs",
+    "finalUrl": "https://www.metacareers.com/jobs",
+    "status": 400,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Netflix",
+    "url": "https://jobs.netflix.com/",
+    "finalUrl": "https://jobs.netflix.com/",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "NVIDIA",
+    "url": "https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite",
+    "finalUrl": "https://nvidia.wd5.myworkdayjobs.com/nvidiaexternalcareersite",
+    "status": 200,
+    "detectedPlatform": "workday",
+    "identifier": "nvidia:wd5:nvidiaexternalcareersite",
+    "notes": "Redirected to Workday ATS"
+  },
+  {
+    "canonicalName": "Qualcomm",
+    "url": "https://qualcomm.wd5.myworkdayjobs.com/External",
+    "finalUrl": "https://qualcomm.wd5.myworkdayjobs.com/external",
+    "status": 500,
+    "detectedPlatform": "workday",
+    "identifier": "qualcomm:wd5:external",
+    "notes": "Redirected to Workday ATS"
+  },
+  {
+    "canonicalName": "Intel",
+    "url": "https://jobs.intel.com/en",
+    "finalUrl": "https://intel.wd1.myworkdayjobs.com/external/page/6042070b79e01001f04fa9b468070000",
+    "status": 200,
+    "detectedPlatform": "workday",
+    "identifier": "intel:wd1:page",
+    "notes": "Redirected to Workday ATS"
+  },
+  {
+    "canonicalName": "AMD",
+    "url": "https://careers.amd.com/careers-home",
+    "finalUrl": "https://careers.amd.com/careers-home/jobs",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Broadcom",
+    "url": "https://broadcom.wd1.myworkdayjobs.com/External_Career",
+    "finalUrl": "https://broadcom.wd1.myworkdayjobs.com/external_career",
+    "status": 200,
+    "detectedPlatform": "workday",
+    "identifier": "broadcom:wd1:external_career",
+    "notes": "Redirected to Workday ATS"
+  },
+  {
+    "canonicalName": "Cisco",
+    "url": "https://jobs.cisco.com/jobs/SearchJobs",
+    "finalUrl": "https://careers.cisco.com/global/en",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "IBM",
+    "url": "https://www.ibm.com/careers/search",
+    "finalUrl": "https://www.ibm.com/careers/search",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Oracle",
+    "url": "https://www.oracle.com/corporate/careers/",
+    "finalUrl": "https://www.oracle.com/careers/",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Adobe",
+    "url": "https://adobe.wd5.myworkdayjobs.com/external_experienced",
+    "finalUrl": "https://adobe.wd5.myworkdayjobs.com/external_experienced",
+    "status": 200,
+    "detectedPlatform": "workday",
+    "identifier": "adobe:wd5:external_experienced",
+    "notes": "Redirected to Workday ATS"
+  },
+  {
+    "canonicalName": "Salesforce",
+    "url": "https://careers.salesforce.com/en/jobs/",
+    "finalUrl": "https://www.salesforce.com/company/careers/jobs/",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "SAP",
+    "url": "https://jobs.sap.com/",
+    "finalUrl": "https://jobs.sap.com/",
+    "status": 403,
+    "detectedPlatform": "sap_successfactors",
+    "notes": "SAP SuccessFactors portal"
+  },
+  {
+    "canonicalName": "Workday",
+    "url": "https://workday.wd5.myworkdayjobs.com/Workday",
+    "finalUrl": "https://workday.wd5.myworkdayjobs.com/workday",
+    "status": 200,
+    "detectedPlatform": "workday",
+    "identifier": "workday:wd5:workday",
+    "notes": "Redirected to Workday ATS"
+  },
+  {
+    "canonicalName": "Intuit",
+    "url": "https://jobs.intuit.com/",
+    "status": 0,
+    "detectedPlatform": "custom_portal",
+    "notes": "Fetch failed: This operation was aborted"
+  },
+  {
+    "canonicalName": "PayPal",
+    "url": "https://paypal.wd1.myworkdayjobs.com/jobs",
+    "finalUrl": "https://paypal.wd1.myworkdayjobs.com/jobs",
+    "status": 200,
+    "detectedPlatform": "workday",
+    "identifier": "paypal:wd1:jobs",
+    "notes": "Redirected to Workday ATS"
+  },
+  {
+    "canonicalName": "LinkedIn",
+    "url": "https://careers.linkedin.com/",
+    "finalUrl": "https://careers.linkedin.com/",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Uber",
+    "url": "https://www.uber.com/us/en/careers/list/",
+    "finalUrl": "https://jobs.uber.com/en/jobs/",
+    "status": 403,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Atlassian",
+    "url": "https://www.atlassian.com/company/careers/all-jobs",
+    "finalUrl": "https://www.atlassian.com/company/careers/all-jobs",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Booking.com",
+    "url": "https://jobs.booking.com/",
+    "finalUrl": "https://jobs.booking.com/booking/jobs",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Expedia Group",
+    "url": "https://careers.expediagroup.com/jobs/",
+    "finalUrl": "https://careers.expediagroup.com/jobs/",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Walmart Global Tech",
+    "url": "https://careers.walmart.com/technology",
+    "finalUrl": "https://careers.walmart.com/us/en/home/careers-areas/technology",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Target",
+    "url": "https://target.wd5.myworkdayjobs.com/targetcareers",
+    "finalUrl": "https://target.wd5.myworkdayjobs.com/targetcareers",
+    "status": 200,
+    "detectedPlatform": "workday",
+    "identifier": "target:wd5:targetcareers",
+    "notes": "Redirected to Workday ATS"
+  },
+  {
+    "canonicalName": "eBay",
+    "url": "https://jobs.ebayinc.com/",
+    "finalUrl": "https://careers.ebayinc.com/",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Dell Technologies",
+    "url": "https://jobs.dell.com/",
+    "finalUrl": "https://enterpriseplatform.dell.com/hcmui/candidateexperience/en/sites/careers",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Hewlett Packard Enterprise (HPE)",
+    "url": "https://careers.hpe.com/",
+    "finalUrl": "https://careers.hpe.com/us/en",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "HP Inc.",
+    "url": "https://jobs.hp.com/",
+    "finalUrl": "https://jobs.hp.com/",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Motorola Solutions",
+    "url": "https://www.motorolasolutions.com/en_us/about/careers.html",
+    "finalUrl": "https://www.motorolasolutions.com/en_us/about/careers.html",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Ericsson",
+    "url": "https://jobs.ericsson.com/",
+    "finalUrl": "https://jobs.ericsson.com/careers",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Nokia",
+    "url": "https://www.nokia.com/about-us/careers/",
+    "finalUrl": "https://www.nokia.com/careers/",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Samsung R&D",
+    "url": "https://www.samsung.com/in/aboutsamsung/careers/",
+    "finalUrl": "https://www.samsung.com/in/about-us/careers/",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Sony",
+    "url": "https://www.sony.com/en/SonyInfo/Careers/",
+    "finalUrl": "https://www.sony.com/en/sonyinfo/careers/",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Siemens",
+    "url": "https://www.siemens.com/global/en/company/jobs.html",
+    "finalUrl": "https://www.siemens.com/en-us/company/jobs/",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Philips",
+    "url": "https://www.careers.philips.com/",
+    "finalUrl": "https://www.careers.philips.com/in/en",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "GE HealthCare",
+    "url": "https://careers.gehealthcare.com/",
+    "finalUrl": "https://careers.gehealthcare.com/global/en",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Schneider Electric",
+    "url": "https://www.se.com/in/en/about-us/careers/",
+    "finalUrl": "https://www.se.com/in/en/about-us/careers/",
+    "status": 404,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Red Hat",
+    "url": "https://redhat.wd5.myworkdayjobs.com/jobs",
+    "finalUrl": "https://redhat.wd5.myworkdayjobs.com/jobs",
+    "status": 200,
+    "detectedPlatform": "workday",
+    "identifier": "redhat:wd5:jobs",
+    "notes": "Redirected to Workday ATS"
+  },
+  {
+    "canonicalName": "Akamai",
+    "url": "https://www.akamai.com/careers",
+    "finalUrl": "https://www.akamai.com/careers",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Confluent",
+    "url": "https://www.confluent.io/careers/",
+    "finalUrl": "https://careers.confluent.io/",
+    "status": 429,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Nutanix",
+    "url": "https://www.nutanix.com/company/careers",
+    "finalUrl": "https://careers.nutanix.com/",
+    "status": 403,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Cohesity",
+    "url": "https://www.cohesity.com/company/careers/",
+    "finalUrl": "https://www.cohesity.com/careers/",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Palo Alto Networks",
+    "url": "https://jobs.paloaltonetworks.com/en/",
+    "finalUrl": "https://jobs.paloaltonetworks.com/en/",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Fortinet",
+    "url": "https://www.fortinet.com/corporate/careers",
+    "finalUrl": "https://www.fortinet.com/corporate/careers",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "CrowdStrike",
+    "url": "https://crowdstrike.wd5.myworkdayjobs.com/crowdstrikecareers",
+    "finalUrl": "https://crowdstrike.wd5.myworkdayjobs.com/crowdstrikecareers",
+    "status": 200,
+    "detectedPlatform": "workday",
+    "identifier": "crowdstrike:wd5:crowdstrikecareers",
+    "notes": "Redirected to Workday ATS"
+  },
+  {
+    "canonicalName": "F5",
+    "url": "https://f5.wd5.myworkdayjobs.com/f5jobs",
+    "finalUrl": "https://f5.wd5.myworkdayjobs.com/f5jobs",
+    "status": 500,
+    "detectedPlatform": "workday",
+    "identifier": "f5:wd5:f5jobs",
+    "notes": "Redirected to Workday ATS"
+  },
+  {
+    "canonicalName": "Juniper Networks",
+    "url": "https://www.juniper.net/us/en/company/careers.html",
+    "finalUrl": "https://careers.hpe.com/juniper",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Autodesk",
+    "url": "https://www.autodesk.com/careers",
+    "finalUrl": "https://www.autodesk.com/careers/overview",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Synopsys",
+    "url": "https://synopsys.wd1.myworkdayjobs.com/SynopsysExternalCareersSite",
+    "finalUrl": "https://synopsys.wd1.myworkdayjobs.com/synopsysexternalcareerssite",
+    "status": 500,
+    "detectedPlatform": "workday",
+    "identifier": "synopsys:wd1:synopsysexternalcareerssite",
+    "notes": "Redirected to Workday ATS"
+  },
+  {
+    "canonicalName": "Cadence Design Systems",
+    "url": "https://cadence.wd1.myworkdayjobs.com/External_Careers",
+    "finalUrl": "https://cadence.wd1.myworkdayjobs.com/external_careers",
+    "status": 200,
+    "detectedPlatform": "workday",
+    "identifier": "cadence:wd1:external_careers",
+    "notes": "Redirected to Workday ATS"
+  },
+  {
+    "canonicalName": "Arm",
+    "url": "https://careers.arm.com/",
+    "finalUrl": "https://careers.arm.com/",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Micron Technology",
+    "url": "https://jobs.micron.com/",
+    "finalUrl": "https://micron.eightfold.ai/careers",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Seagate",
+    "url": "https://www.seagate.com/jobs/",
+    "status": 0,
+    "detectedPlatform": "workday",
+    "notes": "Fetch failed: fetch failed"
+  },
+  {
+    "canonicalName": "Texas Instruments",
+    "url": "https://careers.ti.com/",
+    "finalUrl": "https://careers.ti.com/en/sites/cx",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Applied Materials",
+    "url": "https://appliedmaterials.wd1.myworkdayjobs.com/Applied_Materials_Careers",
+    "finalUrl": "https://appliedmaterials.wd1.myworkdayjobs.com/applied_materials_careers",
+    "status": 500,
+    "detectedPlatform": "workday",
+    "identifier": "appliedmaterials:wd1:applied_materials_careers",
+    "notes": "Redirected to Workday ATS"
+  },
+  {
+    "canonicalName": "Lam Research",
+    "url": "https://careers.lamresearch.com/",
+    "finalUrl": "https://careers.lamresearch.com/careers",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "KLA",
+    "url": "https://careers.kla.com/",
+    "finalUrl": "https://www.kla.com/careers",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Teradyne",
+    "url": "https://jobs.teradyne.com/",
+    "finalUrl": "https://jobs.teradyne.com/",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Flipkart",
+    "url": "https://www.flipkartcareers.com/",
+    "finalUrl": "https://www.flipkartcareers.com/",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Myntra",
+    "url": "https://careers.myntra.com/",
+    "finalUrl": "https://careers.myntra.com/",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Snapdeal",
+    "url": "https://careers.snapdeal.com/",
+    "status": 0,
+    "detectedPlatform": "custom_portal",
+    "notes": "Fetch failed: fetch failed"
+  },
+  {
+    "canonicalName": "IndiaMART",
+    "url": "https://corporate.indiamart.com/careers/",
+    "finalUrl": "https://careers.indiamart.com/",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Info Edge",
+    "url": "https://www.infoedge.in/careers.html",
+    "finalUrl": "https://www.infoedge.in/careers.html",
+    "status": 404,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "OLX India",
+    "url": "https://careers.olxgroup.com/",
+    "finalUrl": "https://careers.olxgroup.com/",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Quikr",
+    "url": "https://www.quikr.com/jobs",
+    "finalUrl": "https://www.quikr.com/jobs",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Nykaa",
+    "url": "https://www.nykaa.com/careers",
+    "finalUrl": "https://www.nykaa.com/who_are_we",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "FirstCry",
+    "url": "https://www.firstcry.com/careers",
+    "finalUrl": "https://www.firstcry.com/careers",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Lenskart",
+    "url": "https://hiring.lenskart.com/",
+    "finalUrl": "https://ainterviews.com/job_board/lenskart_ho/",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "BigBasket",
+    "url": "https://www.bigbasket.com/careers/",
+    "finalUrl": "https://careers.bigbasket.com/",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Reliance Retail",
+    "url": "https://careers.relianceretail.com/",
+    "status": 0,
+    "detectedPlatform": "custom_portal",
+    "notes": "Fetch failed: fetch failed"
+  },
+  {
+    "canonicalName": "Blinkit",
+    "url": "https://blinkit.com/careers",
+    "finalUrl": "https://blinkit.com/careers",
+    "status": 403,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Zepto",
+    "url": "https://boards.greenhouse.io/zepto",
+    "finalUrl": "https://job-boards.greenhouse.io/zepto",
+    "status": 404,
+    "detectedPlatform": "greenhouse",
+    "identifier": "zepto",
+    "notes": "Redirected to Greenhouse ATS"
+  },
+  {
+    "canonicalName": "Zomato",
+    "url": "https://www.zomato.com/careers",
+    "finalUrl": "https://www.eternal.com/careers/",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Dream11",
+    "url": "https://www.dreamsports.group/careers/",
+    "finalUrl": "https://www.dreamsports.group/lifeatdreamsports",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Games24x7",
+    "url": "https://www.games24x7.com/careers",
+    "finalUrl": "https://www.games24x7.com/careers",
+    "status": 404,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "MPL",
+    "url": "https://about.mpl.live/careers/",
+    "status": 0,
+    "detectedPlatform": "custom_portal",
+    "notes": "Fetch failed: fetch failed"
+  },
+  {
+    "canonicalName": "Acko",
+    "url": "https://www.acko.com/careers/",
+    "finalUrl": "https://www.acko.com/careers/",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Policybazaar",
+    "url": "https://www.policybazaar.com/careers/",
+    "finalUrl": "https://www.policybazaar.com/careers/",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Paisabazaar",
+    "url": "https://www.paisabazaar.com/careers/",
+    "finalUrl": "https://www.paisabazaar.com/careers",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "NoBroker",
+    "url": "https://www.nobroker.in/careers",
+    "finalUrl": "https://www.nobroker.in/careers",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Urban Company",
+    "url": "https://www.urbancompany.com/careers",
+    "finalUrl": "https://www.urbancompany.com/careers",
+    "status": 404,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Cars24",
+    "url": "https://careers.cars24.com/",
+    "finalUrl": "https://careers.cars24.com/",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Spinny",
+    "url": "https://www.spinny.com/careers/",
+    "finalUrl": "https://www.spinny.com/careers/",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "CarDekho",
+    "url": "https://www.girnarsoft.com/careers.html",
+    "finalUrl": "https://www.girnarsoft.com/careers.html",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Porter",
+    "url": "https://porter.in/careers",
+    "finalUrl": "https://porter.in/careers",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Delhivery",
+    "url": "https://www.delhivery.com/careers",
+    "finalUrl": "https://www.delhivery.com/careers",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "BlackBuck",
+    "url": "https://www.blackbuck.com/careers",
+    "finalUrl": "https://www.blackbuck.com/careers",
+    "status": 502,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Shiprocket",
+    "url": "https://www.shiprocket.in/careers/",
+    "finalUrl": "https://www.shiprocket.in/careers/",
+    "status": 404,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "OfBusiness",
+    "url": "https://www.ofbusiness.com/careers",
+    "finalUrl": "https://www.ofbusiness.com/careers",
+    "status": 410,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Moglix",
+    "url": "https://careers.moglix.com/",
+    "status": 0,
+    "detectedPlatform": "custom_portal",
+    "notes": "Fetch failed: fetch failed"
+  },
+  {
+    "canonicalName": "Udaan",
+    "url": "https://udaan.com/careers",
+    "status": 0,
+    "detectedPlatform": "custom_portal",
+    "notes": "Fetch failed: This operation was aborted"
+  },
+  {
+    "canonicalName": "Infra.Market",
+    "url": "https://infra.market/careers",
+    "finalUrl": "https://infra.market/careers/",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Zetwerk",
+    "url": "https://www.zetwerk.com/careers/",
+    "finalUrl": "https://www.zetwerk.com/careers/",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Zoho",
+    "url": "https://www.zoho.com/careers/",
+    "finalUrl": "https://www.zoho.com/careers/",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Chargebee",
+    "url": "https://www.chargebee.com/careers/",
+    "finalUrl": "https://www.chargebee.com/company/careers/",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Postman",
+    "url": "https://boards.greenhouse.io/postman",
+    "finalUrl": "https://job-boards.greenhouse.io/postman",
+    "status": 404,
+    "detectedPlatform": "greenhouse",
+    "identifier": "postman",
+    "notes": "Redirected to Greenhouse ATS"
+  },
+  {
+    "canonicalName": "BrowserStack",
+    "url": "https://boards.greenhouse.io/browserstack",
+    "finalUrl": "https://job-boards.greenhouse.io/browserstack",
+    "status": 404,
+    "detectedPlatform": "greenhouse",
+    "identifier": "browserstack",
+    "notes": "Redirected to Greenhouse ATS"
+  },
+  {
+    "canonicalName": "Hasura",
+    "url": "https://hasura.io/careers/",
+    "finalUrl": "https://promptql.io/careers",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Whatfix",
+    "url": "https://whatfix.com/careers/",
+    "finalUrl": "https://whatfix.com/careers/",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Icertis",
+    "url": "https://www.icertis.com/careers/",
+    "finalUrl": "https://www.icertis.com/careers/",
+    "status": 301,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Innovaccer",
+    "url": "https://innovaccer.com/careers",
+    "finalUrl": "https://innovaccer.com/careers",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "LeadSquared",
+    "url": "https://www.leadsquared.com/careers/",
+    "finalUrl": "https://www.leadsquared.com/careers/",
+    "status": 403,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "MoEngage",
+    "url": "https://www.moengage.com/careers/",
+    "status": 0,
+    "detectedPlatform": "custom_portal",
+    "notes": "Fetch failed: This operation was aborted"
+  },
+  {
+    "canonicalName": "CleverTap",
+    "url": "https://jobs.lever.co/clevertap",
+    "finalUrl": "https://jobs.lever.co/clevertap",
+    "status": 404,
+    "detectedPlatform": "lever",
+    "identifier": "clevertap",
+    "notes": "Redirected to Lever ATS"
+  },
+  {
+    "canonicalName": "Amagi",
+    "url": "https://www.amagi.com/careers",
+    "finalUrl": "https://www.amagi.com/careers",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Uniphore",
+    "url": "https://www.uniphore.com/careers/",
+    "finalUrl": "https://www.uniphore.com/careers/",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Gupshup",
+    "url": "https://www.gupshup.io/careers",
+    "finalUrl": "https://www.gupshup.ai/careers",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Yellow.ai",
+    "url": "https://yellow.ai/careers/",
+    "finalUrl": "https://yellow.ai/careers/",
+    "status": 404,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Exotel",
+    "url": "https://exotel.com/careers/",
+    "finalUrl": "https://exotel.com/about-us/careers/",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Keka",
+    "url": "https://www.keka.com/careers",
+    "finalUrl": "https://www.keka.com/careers",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Darwinbox",
+    "url": "https://darwinbox.com/careers",
+    "finalUrl": "https://darwinbox.com/careers",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "PeopleStrong",
+    "url": "https://www.peoplestrong.com/careers/",
+    "finalUrl": "https://www.peoplestrong.com/careers/",
+    "status": 404,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "greytHR",
+    "url": "https://www.greythr.com/careers/",
+    "finalUrl": "https://greytip.greythr.com/hire/jobs/",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Kissflow",
+    "url": "https://kissflow.com/careers/",
+    "finalUrl": "https://careers.kissflow.com/",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Wingify",
+    "url": "https://wingify.com/careers/",
+    "finalUrl": "https://wingify.com/company/careers/",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Appsmith",
+    "url": "https://www.appsmith.com/careers",
+    "finalUrl": "https://www.appsmith.com/careers",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Facets.cloud",
+    "url": "https://facets.cloud/careers",
+    "finalUrl": "https://wellfound.com/company/facets-cloud",
+    "status": 403,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Newgen Software",
+    "url": "https://newgensoft.com/company/careers/",
+    "status": 0,
+    "detectedPlatform": "custom_portal",
+    "notes": "Fetch failed: fetch failed"
+  },
+  {
+    "canonicalName": "Ramco Systems",
+    "url": "https://www.ramco.com/careers",
+    "finalUrl": "https://www.ramco.com/careers",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Tally Solutions",
+    "url": "https://tallysolutions.com/careers/",
+    "finalUrl": "https://tallysolutions.com/careers/",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Perfios",
+    "url": "https://www.perfios.com/careers",
+    "finalUrl": "https://perfios.ai/careers/",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Signzy",
+    "url": "https://signzy.com/careers/",
+    "finalUrl": "https://www.signzy.com/careers",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Juspay",
+    "url": "https://juspay.in/careers",
+    "finalUrl": "https://juspay.io/careers",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Razorpay",
+    "url": "https://boards.greenhouse.io/razorpay",
+    "finalUrl": "https://job-boards.greenhouse.io/razorpay",
+    "status": 404,
+    "detectedPlatform": "greenhouse",
+    "identifier": "razorpay",
+    "notes": "Redirected to Greenhouse ATS"
+  },
+  {
+    "canonicalName": "Cashfree Payments",
+    "url": "https://www.cashfree.com/careers/",
+    "finalUrl": "https://www.cashfree.com/careers/",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Pine Labs",
+    "url": "https://www.pinelabs.com/careers",
+    "finalUrl": "https://www.pinelabs.com/careers",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "PayU",
+    "url": "https://corporate.payu.com/careers/",
+    "finalUrl": "https://corporate.payu.com/careers/",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "CCAvenue",
+    "url": "https://www.infibeam.ooo/careers",
+    "finalUrl": "https://avenuesai.com/careers",
+    "status": 404,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "BillDesk",
+    "url": "https://www.billdesk.com/careers",
+    "finalUrl": "https://www.billdesk.com/careers",
+    "status": 404,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "PhonePe",
+    "url": "https://www.phonepe.com/careers/",
+    "finalUrl": "https://www.phonepe.com/careers/",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Paytm",
+    "url": "https://paytm.com/careers/",
+    "finalUrl": "https://paytm.com/careers/",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "BharatPe",
+    "url": "https://bharatpe.com/careers",
+    "finalUrl": "https://bharatpe.com/careers",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Zerodha",
+    "url": "https://zerodha.com/careers",
+    "finalUrl": "https://careers.zerodha.com/",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Upstox",
+    "url": "https://upstox.com/careers/",
+    "finalUrl": "https://upstox.com/careers/",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Angel One",
+    "url": "https://www.angelone.in/careers",
+    "finalUrl": "https://www.angelone.in/careers",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Navi",
+    "url": "https://navi.com/careers",
+    "finalUrl": "https://navi.com/careers",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "slice",
+    "url": "https://sliceit.com/careers",
+    "finalUrl": "https://slice.bank.in/careers",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Jupiter",
+    "url": "https://jupiter.money/careers/",
+    "finalUrl": "https://jupiter.money/careers/",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Fi",
+    "url": "https://fi.money/careers",
+    "finalUrl": "https://fi.money/careers",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "INDmoney",
+    "url": "https://www.indmoney.com/careers",
+    "finalUrl": "https://www.indmoney.com/careers",
+    "status": 403,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "CoinSwitch",
+    "url": "https://coinswitch.co/careers",
+    "finalUrl": "https://coinswitch.co/careers",
+    "status": 404,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "CoinDCX",
+    "url": "https://coindcx.com/careers",
+    "finalUrl": "https://coindcx.com/careers",
+    "status": 403,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Jio Platforms",
+    "url": "https://careers.jio.com/",
+    "finalUrl": "https://careers.jio.com/",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Tata Digital",
+    "url": "https://www.tatadigital.com/careers",
+    "finalUrl": "https://www.tataneu.com/careers",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Tata Elxsi",
+    "url": "https://www.tataelxsi.com/careers",
+    "finalUrl": "https://www.tataelxsi.com/careers",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Tejas Networks",
+    "url": "https://www.tejasnetworks.com/careers.php",
+    "finalUrl": "https://www.tejasnetworks.com/careers/",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "C-DOT",
+    "url": "https://www.cdot.in/cdotweb/web/careers.php",
+    "finalUrl": "https://www.cdot.in/cdotweb/web/careers.php",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "MapmyIndia",
+    "url": "https://www.mapmyindia.com/careers/",
+    "finalUrl": "https://www.mapmyindia.com/careers/",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "ideaForge",
+    "url": "https://ideaforgetech.com/careers",
+    "finalUrl": "https://ideaforgetech.com/careers",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Ather Energy",
+    "url": "https://www.atherenergy.com/careers",
+    "finalUrl": "https://www.atherenergy.com/careers",
+    "status": 403,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Ola Electric",
+    "url": "https://www.olaelectric.com/careers",
+    "finalUrl": "https://www.olaelectric.com/careers",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Ola",
+    "url": "https://www.olacabs.com/careers",
+    "finalUrl": "https://www.olacabs.com/careers",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Rapido",
+    "url": "https://www.rapido.bike/Careers",
+    "finalUrl": "https://www.rapido.bike/careers",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Exponent Energy",
+    "url": "https://www.exponent.energy/careers",
+    "finalUrl": "https://www.exponent.energy/careers",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Ample",
+    "url": "https://ample.com/careers/",
+    "finalUrl": "https://ample.com/careers/",
+    "status": 404,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Skyroot Aerospace",
+    "url": "https://skyroot.in/careers/",
+    "finalUrl": "https://www.skyroot.in/careers",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Agnikul Cosmos",
+    "url": "https://agnikul.in/careers",
+    "finalUrl": "https://agnikul.in/careers/",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Pixxel",
+    "url": "https://www.pixxel.space/careers",
+    "finalUrl": "https://www.pixxel.space/careers",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Digantara",
+    "url": "https://digantara.com/careers",
+    "status": 0,
+    "detectedPlatform": "custom_portal",
+    "notes": "Fetch failed: This operation was aborted"
+  },
+  {
+    "canonicalName": "Krutrim",
+    "url": "https://www.olakrutrim.com/careers",
+    "finalUrl": "https://www.olakrutrim.com/careers",
+    "status": 404,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Qure.ai",
+    "url": "https://www.qure.ai/careers",
+    "finalUrl": "https://www.qure.ai/careers",
+    "status": 404,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Fractal Analytics",
+    "url": "https://fractal.ai/careers/",
+    "finalUrl": "https://fractal.wd1.myworkdayjobs.com/careers",
+    "status": 200,
+    "detectedPlatform": "workday",
+    "identifier": "fractal:wd1:careers",
+    "notes": "Redirected to Workday ATS"
+  },
+  {
+    "canonicalName": "Tredence",
+    "url": "https://www.tredence.com/careers",
+    "finalUrl": "https://www.tredence.com/careers/greatest-of-ai",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Mu Sigma",
+    "url": "https://www.mu-sigma.com/careers",
+    "finalUrl": "https://www.mu-sigma.com/career/",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "LatentView Analytics",
+    "url": "https://www.latentview.com/careers/",
+    "finalUrl": "https://www.latentview.com/careers/",
+    "status": 404,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Tiger Analytics",
+    "url": "https://www.tigeranalytics.com/careers/",
+    "finalUrl": "https://www.tigeranalytics.com/about-us/current-openings/",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Quantiphi",
+    "url": "https://quantiphi.com/careers/",
+    "finalUrl": "https://quantiphi.com/careers/",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "BookMyShow",
+    "url": "https://in.bookmyshow.com/careers",
+    "finalUrl": "https://in.bookmyshow.com/careers",
+    "status": 403,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "ShareChat",
+    "url": "https://careers.sharechat.com/",
+    "status": 0,
+    "detectedPlatform": "custom_portal",
+    "notes": "Fetch failed: fetch failed"
+  },
+  {
+    "canonicalName": "VerSe Innovation (Dailyhunt)",
+    "url": "https://verse.in/careers/",
+    "finalUrl": "https://verse.in/careers/",
+    "status": 404,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Gameskraft",
+    "url": "https://www.gameskraft.com/careers",
+    "finalUrl": "https://www.gameskraft.com/careers",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Nazara Technologies",
+    "url": "https://nazara.com/careers/",
+    "finalUrl": "https://nazara.com/careers/",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "MakeMyTrip",
+    "url": "https://careers.makemytrip.com/",
+    "finalUrl": "https://careers.makemytrip.com/",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "redBus",
+    "url": "https://www.redbus.in/careers",
+    "finalUrl": "https://www.redbus.in/careers/",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Yatra",
+    "url": "https://www.yatra.com/careers",
+    "finalUrl": "https://www.yatra.com/careers",
+    "status": 404,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "OYO",
+    "url": "https://careers.oyorooms.com/",
+    "status": 0,
+    "detectedPlatform": "custom_portal",
+    "notes": "Fetch failed: fetch failed"
+  },
+  {
+    "canonicalName": "Practo",
+    "url": "https://www.practo.com/company/careers",
+    "finalUrl": "https://practo.app.param.ai/jobs/",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "PharmEasy",
+    "url": "https://pharmeasy.in/careers",
+    "finalUrl": "https://pharmeasy.in/careers/",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Tata 1mg",
+    "url": "https://www.1mg.com/jobs",
+    "finalUrl": "https://www.1mg.com/jobs",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Healthify",
+    "url": "https://www.healthifyme.com/careers/",
+    "finalUrl": "https://www.healthifyme.com/careers/",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Cult.fit",
+    "url": "https://cult.fit/careers",
+    "finalUrl": "https://careers.cult.fit/cult/",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Licious",
+    "url": "https://www.licious.in/careers",
+    "finalUrl": "https://www.licious.in/careers",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Country Delight",
+    "url": "https://countrydelight.in/careers/",
+    "finalUrl": "https://countrydelight.in/careers/",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Fynd",
+    "url": "https://www.fynd.com/careers",
+    "finalUrl": "https://www.fynd.com/careers",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Pepperfry",
+    "url": "https://www.pepperfry.com/careers.html",
+    "finalUrl": "https://www.pepperfry.com/careers.html",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Wakefit",
+    "url": "https://www.wakefit.co/careers",
+    "finalUrl": "https://www.wakefit.co/careers",
+    "status": 403,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Goldman Sachs Engineering",
+    "url": "https://www.goldmansachs.com/careers/",
+    "finalUrl": "https://www.goldmansachs.com/careers/",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "JPMorgan Chase",
+    "url": "https://careers.jpmorgan.com/global/en/home",
+    "finalUrl": "https://www.jpmorganchase.com/careers",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Morgan Stanley",
+    "url": "https://www.morganstanley.com/people-opportunities/careers",
+    "finalUrl": "https://www.morganstanley.com/people-opportunities/careers",
+    "status": 404,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "American Express",
+    "url": "https://aexp.phenompeople.com/",
+    "status": 0,
+    "detectedPlatform": "custom_portal",
+    "notes": "Fetch failed: fetch failed"
+  },
+  {
+    "canonicalName": "Visa",
+    "url": "https://www.visa.co.in/careers.html",
+    "finalUrl": "https://www.visa.co.in/careers.html",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Mastercard",
+    "url": "https://mastercard.wd1.myworkdayjobs.com/CorporateCareers",
+    "finalUrl": "https://mastercard.wd1.myworkdayjobs.com/corporatecareers",
+    "status": 200,
+    "detectedPlatform": "workday",
+    "identifier": "mastercard:wd1:corporatecareers",
+    "notes": "Redirected to Workday ATS"
+  },
+  {
+    "canonicalName": "Bloomberg",
+    "url": "https://www.bloomberg.com/careers/",
+    "finalUrl": "https://www.bloomberg.com/careers/",
+    "status": 403,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Fidelity Investments",
+    "url": "https://jobs.fidelity.com/",
+    "finalUrl": "https://jobs.fidelity.com/",
+    "status": 403,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Nasdaq",
+    "url": "https://www.nasdaq.com/about/careers",
+    "finalUrl": "https://www.nasdaq.com/about/careers",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "S&P Global",
+    "url": "https://www.spglobal.com/en/careers/",
+    "finalUrl": "https://www.spglobal.com/en/careers/",
+    "status": 403,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Moody's",
+    "url": "https://careers.moodys.com/",
+    "finalUrl": "https://careers.moodys.com/en",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "MSCI",
+    "url": "https://careers.msci.com/",
+    "finalUrl": "https://careers.msci.com/",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "BlackRock",
+    "url": "https://careers.blackrock.com/",
+    "finalUrl": "https://careers.blackrock.com/",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "UBS",
+    "url": "https://jobs.ubs.com/",
+    "finalUrl": "https://jobs.ubs.com/",
+    "status": 403,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Deutsche Bank",
+    "url": "https://careers.db.com/",
+    "finalUrl": "https://careers.db.com/",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Barclays",
+    "url": "https://search.jobs.barclays/",
+    "finalUrl": "https://search.jobs.barclays/",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "HSBC",
+    "url": "https://www.hsbc.com/careers",
+    "finalUrl": "https://www.hsbc.com/careers",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Wells Fargo",
+    "url": "https://www.wellsfargojobs.com/",
+    "finalUrl": "https://www.wellsfargojobs.com/",
+    "status": 403,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Bank of America",
+    "url": "https://careers.bankofamerica.com/",
+    "finalUrl": "https://careers.bankofamerica.com/en-us",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Societe Generale",
+    "url": "https://careers.societegenerale.com/",
+    "finalUrl": "https://careers.societegenerale.com/",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "BNP Paribas",
+    "url": "https://group.bnpparibas/en/careers",
+    "finalUrl": "https://group.bnpparibas/en/careers",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Citi",
+    "url": "https://jobs.citi.com/",
+    "finalUrl": "https://jobs.citi.com/",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "State Street",
+    "url": "https://www.statestreet.com/careers",
+    "finalUrl": "https://careers.statestreet.com/global/en",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Northern Trust",
+    "url": "https://www.northerntrust.com/united-states/about-us/careers",
+    "finalUrl": "https://www.northerntrust.com/united-states/about-us/careers",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Broadridge",
+    "url": "https://www.broadridge.com/about/careers",
+    "finalUrl": "https://broadridge.wd5.myworkdayjobs.com/careers",
+    "status": 200,
+    "detectedPlatform": "workday",
+    "identifier": "broadridge:wd5:careers",
+    "notes": "Redirected to Workday ATS"
+  },
+  {
+    "canonicalName": "Fiserv",
+    "url": "https://www.careers.fiserv.com/",
+    "finalUrl": "https://careers.fiserv.com/us/en",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "FIS",
+    "url": "https://careers.fisglobal.com/",
+    "finalUrl": "https://careers.fisglobal.com/us/en",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Temenos",
+    "url": "https://www.temenos.com/about-us/careers/",
+    "finalUrl": "https://www.temenos.com/about-us/careers/",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Guidewire",
+    "url": "https://careers.guidewire.com/",
+    "finalUrl": "https://www.guidewire.com/about/careers",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Verisk",
+    "url": "https://careers.verisk.com/",
+    "status": 0,
+    "detectedPlatform": "custom_portal",
+    "notes": "Fetch failed: fetch failed"
+  },
+  {
+    "canonicalName": "Wolters Kluwer",
+    "url": "https://careers.wolterskluwer.com/",
+    "finalUrl": "https://careers.wolterskluwer.com/",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Thomson Reuters",
+    "url": "https://www.thomsonreuters.com/en/careers.html",
+    "finalUrl": "https://www.thomsonreuters.com/en/careers",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "RELX",
+    "url": "https://www.relx.com/careers",
+    "finalUrl": "https://www.relx.com/careers",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Elsevier",
+    "url": "https://www.elsevier.com/careers",
+    "finalUrl": "https://www.elsevier.com/about/careers",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Gartner",
+    "url": "https://jobs.gartner.com/",
+    "finalUrl": "https://jobs.gartner.com/",
+    "status": 403,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Morningstar",
+    "url": "https://www.morningstar.com/careers",
+    "finalUrl": "https://www.morningstar.com/careers",
+    "status": 202,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Nielsen",
+    "url": "https://www.nielsen.com/careers/",
+    "finalUrl": "https://www.nielsen.com/careers/",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Warner Bros. Discovery",
+    "url": "https://careers.wbd.com/",
+    "finalUrl": "https://careers.wbd.com/global/en",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Disney",
+    "url": "https://jobs.disneycareers.com/",
+    "finalUrl": "https://join.disneycareers.com/global/en",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Sony Interactive Entertainment",
+    "url": "https://www.playstation.com/en-us/corporate/playstation-careers/",
+    "finalUrl": "https://careers.playstation.com/",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Electronic Arts (EA)",
+    "url": "https://www.ea.com/careers",
+    "finalUrl": "https://www.ea.com/careers",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Ubisoft",
+    "url": "https://www.ubisoft.com/en-us/company/careers",
+    "finalUrl": "https://www.ubisoft.com/en-us/company/careers",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Zynga",
+    "url": "https://www.zynga.com/careers/",
+    "finalUrl": "https://www.zynga.com/jobs/careers/",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Unity",
+    "url": "https://boards.greenhouse.io/unity",
+    "finalUrl": "https://job-boards.greenhouse.io/unity",
+    "status": 404,
+    "detectedPlatform": "greenhouse",
+    "identifier": "unity",
+    "notes": "Redirected to Greenhouse ATS"
+  },
+  {
+    "canonicalName": "Take-Two Interactive",
+    "url": "https://www.take2games.com/careers",
+    "finalUrl": "https://careers.take2games.com/",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Dolby",
+    "url": "https://careers.dolby.com/",
+    "finalUrl": "https://careers.dolby.com/",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Harman",
+    "url": "https://jobs.harman.com/",
+    "status": 0,
+    "detectedPlatform": "custom_portal",
+    "notes": "Fetch failed: fetch failed"
+  },
+  {
+    "canonicalName": "Mercedes-Benz Research and Development India",
+    "url": "https://www.mbrdi.co.in/careers",
+    "finalUrl": "https://www.mbrdi.co.in/careers",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "BMW Group Technology Office India",
+    "url": "https://www.bmwgroup.jobs/in/en.html",
+    "finalUrl": "https://www.bmwgroup.jobs/in/en.html",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Volkswagen Group Technology Solutions",
+    "url": "https://www.vwits.in/careers/",
+    "finalUrl": "https://vwg-digitalsolutions.in/careers/",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Volvo Group",
+    "url": "https://www.volvogroup.com/en/careers.html",
+    "finalUrl": "https://www.volvogroup.com/en/careers.html",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Ford",
+    "url": "https://careers.ford.com/",
+    "finalUrl": "https://www.careers.ford.com/",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "General Motors",
+    "url": "https://search-careers.gm.com/",
+    "finalUrl": "https://search-careers.gm.com/",
+    "status": 403,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "John Deere",
+    "url": "https://www.deere.co.in/en/our-company/careers/",
+    "finalUrl": "https://www.deere.co.in/en/our-company/careers/",
+    "status": 404,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Caterpillar",
+    "url": "https://www.caterpillar.com/en/careers.html",
+    "finalUrl": "https://www.caterpillar.com/en/careers.html",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Honeywell",
+    "url": "https://careers.honeywell.com/",
+    "finalUrl": "https://careers.honeywell.com/en/sites/honeywell",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "ABB",
+    "url": "https://global.abb/group/en/careers",
+    "finalUrl": "https://careers.abb/global/en/home",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Emerson",
+    "url": "https://www.emerson.com/en-in/careers",
+    "finalUrl": "https://www.emerson.com/en/corporate/careers",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Rockwell Automation",
+    "url": "https://www.rockwellautomation.com/en-us/company/careers.html",
+    "finalUrl": "https://www.rockwellautomation.com/en-us/careers.html",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Airbus",
+    "url": "https://www.airbus.com/en/careers",
+    "finalUrl": "https://www.airbus.com/en/careers",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Boeing",
+    "url": "https://jobs.boeing.com/",
+    "finalUrl": "https://jobs.boeing.com/",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "RTX",
+    "url": "https://careers.rtx.com/",
+    "finalUrl": "https://careers.rtx.com/global/en",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Thales",
+    "url": "https://www.thalesgroup.com/en/career",
+    "finalUrl": "https://www.thalesgroup.com/en/career",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Lockheed Martin",
+    "url": "https://www.lockheedmartinjobs.com/",
+    "finalUrl": "https://www.lockheedmartinjobs.com/cgi-bin/ext_redir.pl",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Medtronic",
+    "url": "https://www.medtronic.com/in-en/about/careers.html",
+    "finalUrl": "https://www.medtronic.com/in-en/our-company/careers.html",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Siemens Healthineers",
+    "url": "https://www.siemens-healthineers.com/careers",
+    "finalUrl": "https://www.siemens-healthineers.com/careers",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Roche",
+    "url": "https://careers.roche.com/",
+    "finalUrl": "https://careers.roche.com/global/en",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "AstraZeneca",
+    "url": "https://careers.astrazeneca.com/",
+    "finalUrl": "https://careers.astrazeneca.com/",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Eli Lilly",
+    "url": "https://careers.lilly.com/",
+    "finalUrl": "https://careers.lilly.com/",
+    "status": 403,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Novo Nordisk",
+    "url": "https://www.novonordisk.com/careers.html",
+    "finalUrl": "https://www.novonordisk.com/careers.html",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "IQVIA",
+    "url": "https://jobs.iqvia.com/",
+    "finalUrl": "https://jobs.iqvia.com/en",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Optum",
+    "url": "https://careers.unitedhealthgroup.com/job-search-results/?brand=Optum",
+    "finalUrl": "https://careers.unitedhealthgroup.com/search-jobs",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "UnitedHealth Group",
+    "url": "https://careers.unitedhealthgroup.com/",
+    "finalUrl": "https://careers.unitedhealthgroup.com/search-jobs",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Thermo Fisher Scientific",
+    "url": "https://jobs.thermofisher.com/",
+    "finalUrl": "https://jobs.thermofisher.com/global/en",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Tata Consultancy Services (TCS)",
+    "url": "https://www.tcs.com/careers",
+    "finalUrl": "https://www.tcs.com/careers",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Infosys",
+    "url": "https://www.infosys.com/careers.html",
+    "finalUrl": "https://www.infosys.com/careers.html",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Wipro",
+    "url": "https://careers.wipro.com/",
+    "finalUrl": "https://careers.wipro.com/",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "HCLTech",
+    "url": "https://www.hcltech.com/careers",
+    "finalUrl": "https://careers.hcltech.com/",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Tech Mahindra",
+    "url": "https://careers.techmahindra.com/",
+    "finalUrl": "https://careers.techmahindra.com/",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Cognizant",
+    "url": "https://careers.cognizant.com/global-en/",
+    "finalUrl": "https://careers.cognizant.com/global-en/",
+    "status": 403,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Accenture",
+    "url": "https://www.accenture.com/in-en/careers",
+    "finalUrl": "https://www.accenture.com/in-en/careers",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Capgemini",
+    "url": "https://www.capgemini.com/in-en/careers/",
+    "finalUrl": "https://www.capgemini.com/in-en/careers/",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "IBM Consulting",
+    "url": "https://www.ibm.com/careers/search?field_keyword_08[0]=Consulting",
+    "finalUrl": "https://www.ibm.com/careers/search?field_keyword_08[0]=consulting",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "NTT DATA",
+    "url": "https://careers.services.global.ntt/",
+    "finalUrl": "https://careers.nttdata.com/global/en",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "DXC Technology",
+    "url": "https://careers.dxc.com/",
+    "finalUrl": "https://careers.dxc.com/",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "CGI",
+    "url": "https://www.cgi.com/en/careers",
+    "finalUrl": "https://www.cgi.com/en/careers",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "LTIMindtree",
+    "url": "https://www.ltimindtree.com/careers/",
+    "finalUrl": "https://www.ltm.com/careers",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Persistent Systems",
+    "url": "https://www.persistent.com/careers/",
+    "finalUrl": "https://careers.persistent.com/",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Mphasis",
+    "url": "https://careers.mphasis.com/",
+    "finalUrl": "https://careers.mphasis.com/home.html",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Hexaware Technologies",
+    "url": "https://jobs.hexaware.com/",
+    "finalUrl": "https://jobs.hexaware.com/",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Coforge",
+    "url": "https://www.coforge.com/careers",
+    "finalUrl": "https://careers.coforge.com/coforge/",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Birlasoft",
+    "url": "https://www.birlasoft.com/careers",
+    "finalUrl": "https://www.birlasoft.com/careers",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "L&T Technology Services (LTTS)",
+    "url": "https://careers.ltts.com/",
+    "status": 0,
+    "detectedPlatform": "custom_portal",
+    "notes": "Fetch failed: fetch failed"
+  },
+  {
+    "canonicalName": "KPIT Technologies",
+    "url": "https://www.kpit.com/careers/",
+    "finalUrl": "https://www.kpit.com/careers-overview/",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Cyient",
+    "url": "https://careers.cyient.com/",
+    "finalUrl": "https://careers.cyient.com/cyient/",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Sonata Software",
+    "url": "https://www.sonata-software.com/careers",
+    "finalUrl": "https://www.sonata-software.com/careers",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Zensar Technologies",
+    "url": "https://www.zensar.com/careers/",
+    "finalUrl": "https://www.zensar.com/careers",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "eClerx",
+    "url": "https://eclerx.com/careers/",
+    "finalUrl": "https://eclerx.com/careers/",
+    "status": 403,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Happiest Minds",
+    "url": "https://www.happiestminds.com/careers/",
+    "finalUrl": "https://www.happiestminds.com/",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Tata Technologies",
+    "url": "https://www.tatatechnologies.com/careers/",
+    "finalUrl": "https://www.tatatechnologies.com/in/careers/",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "UST",
+    "url": "https://www.ust.com/en/careers",
+    "finalUrl": "https://www.ust.com/en/careers",
+    "status": 403,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Virtusa",
+    "url": "https://www.virtusa.com/careers",
+    "finalUrl": "https://www.virtusa.com/careers",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "EPAM Systems",
+    "url": "https://www.epam.com/careers",
+    "finalUrl": "https://www.epam.com/careers",
+    "status": 403,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Globant",
+    "url": "https://career.globant.com/",
+    "finalUrl": "https://career.globant.com/",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Publicis Sapient",
+    "url": "https://careers.publicissapient.com/",
+    "finalUrl": "https://careers.publicissapient.com/",
+    "status": 200,
+    "detectedPlatform": "sap_successfactors",
+    "notes": "SAP SuccessFactors portal"
+  },
+  {
+    "canonicalName": "Nagarro",
+    "url": "https://www.nagarro.com/en/careers",
+    "finalUrl": "https://www.nagarro.com/en/careers",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Sopra Steria",
+    "url": "https://www.soprasteria.com/careers",
+    "finalUrl": "https://careers.soprasteria.com/",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Atos",
+    "url": "https://atos.net/en/careers",
+    "finalUrl": "https://atos.net/en/join-us",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Eviden",
+    "url": "https://eviden.com/careers/",
+    "finalUrl": "https://eviden.com/en/careers",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Kyndryl",
+    "url": "https://www.kyndryl.com/careers",
+    "finalUrl": "https://www.kyndryl.com/us/en/careers",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Perficient",
+    "url": "https://www.perficient.com/careers",
+    "finalUrl": "https://www.perficient.com/careers",
+    "status": 429,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Slalom",
+    "url": "https://www.slalom.com/us/en/careers",
+    "finalUrl": "https://www.slalom.com/us/en/careers",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Avanade",
+    "url": "https://www.avanade.com/careers",
+    "finalUrl": "https://www.avanade.com/en/404-error?url=/en/careers",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Alight Solutions",
+    "url": "https://careers.alight.com/",
+    "finalUrl": "https://careers.alight.com/us/en",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Genpact",
+    "url": "https://www.genpact.com/careers",
+    "finalUrl": "https://www.genpact.com/careers",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "EXL",
+    "url": "https://www.exlservice.com/careers",
+    "finalUrl": "https://www.exlservice.com/careers",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "WNS",
+    "url": "https://www.wns.com/careers",
+    "finalUrl": "https://www.wns.com/about-us/careers",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Concentrix",
+    "url": "https://jobs.concentrix.com/",
+    "finalUrl": "https://jobs.concentrix.com/",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Foundever",
+    "url": "https://jobs.foundever.com/",
+    "finalUrl": "https://jobs.foundever.com/",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Sutherland",
+    "url": "https://jobs.sutherlandglobal.com/",
+    "finalUrl": "https://jobs.sutherlandglobal.com/",
+    "status": 403,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Teleperformance",
+    "url": "https://www.teleperformance.com/en-us/careers/",
+    "finalUrl": "https://www.tp.com/en-us/careers/job-opportunities/",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Firstsource",
+    "url": "https://www.firstsource.com/careers/",
+    "finalUrl": "https://www.firstsource.com/careers",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Hinduja Global Solutions (HGS)",
+    "url": "https://hgs.cx/careers/",
+    "finalUrl": "https://hgs.com/careers/",
+    "status": 403,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Mastek",
+    "url": "https://www.mastek.com/careers/",
+    "finalUrl": "https://www.mastek.com/careers/",
+    "status": 403,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "R Systems",
+    "url": "https://www.rsystems.com/careers/",
+    "finalUrl": "https://www.rsystems.com/careers/",
+    "status": 404,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "3i Infotech",
+    "url": "https://www.3i-infotech.com/careers/",
+    "finalUrl": "https://www.3i-infotech.com/careers/",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Intellect Design Arena",
+    "url": "https://www.intellectdesign.com/careers/",
+    "finalUrl": "https://www.intellectdesign.com/careers/",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Datamatics",
+    "url": "https://www.datamatics.com/careers",
+    "finalUrl": "https://www.datamatics.com/careers",
+    "status": 404,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Cigniti Technologies",
+    "url": "https://www.cigniti.com/careers/",
+    "finalUrl": "https://www.cigniti.com/careers/",
+    "status": 404,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Qualitest",
+    "url": "https://qualitestgroup.com/careers/",
+    "status": 0,
+    "detectedPlatform": "custom_portal",
+    "notes": "Fetch failed: fetch failed"
+  },
+  {
+    "canonicalName": "GlobalLogic",
+    "url": "https://www.globallogic.com/careers/",
+    "finalUrl": "https://www.globallogic.com/careers/",
+    "status": 403,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "HARMAN Digital Transformation Solutions",
+    "url": "https://services.harman.com/about-us/careers",
+    "status": 0,
+    "detectedPlatform": "custom_portal",
+    "notes": "Fetch failed: fetch failed"
+  },
+  {
+    "canonicalName": "Quest Global",
+    "url": "https://www.quest-global.com/careers/",
+    "status": 0,
+    "detectedPlatform": "custom_portal",
+    "notes": "Fetch failed: This operation was aborted"
+  },
+  {
+    "canonicalName": "Akkodis",
+    "url": "https://www.akkodis.com/careers",
+    "finalUrl": "https://www.akkodis.com/en/careers",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Alten",
+    "url": "https://www.alten.com/careers/",
+    "finalUrl": "https://www.alten.com/careers/",
+    "status": 403,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Bertrandt",
+    "url": "https://www.bertrandt.com/en/careers",
+    "finalUrl": "https://www.bertrandt.com/en/careers",
+    "status": 404,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Deloitte",
+    "url": "https://jobsindia.deloitte.com/",
+    "status": 0,
+    "detectedPlatform": "custom_portal",
+    "notes": "Fetch failed: fetch failed"
+  },
+  {
+    "canonicalName": "PwC",
+    "url": "https://www.pwc.in/careers.html",
+    "finalUrl": "https://www.pwc.in/careers.html",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "EY",
+    "url": "https://www.ey.com/en_in/careers",
+    "finalUrl": "https://www.ey.com/en_in/careers",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "KPMG",
+    "url": "https://kpmg.com/in/en/home/careers.html",
+    "finalUrl": "https://kpmg.com/in/en/careers.html",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "McKinsey & Company",
+    "url": "https://www.mckinsey.com/careers/home",
+    "finalUrl": "https://www.mckinsey.com/careers/home",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Boston Consulting Group (BCG)",
+    "url": "https://careers.bcg.com/",
+    "finalUrl": "https://careers.bcg.com/global/en/",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Bain & Company",
+    "url": "https://www.bain.com/careers/",
+    "finalUrl": "https://www.bain.com/careers/",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Kearney",
+    "url": "https://www.kearney.com/careers",
+    "finalUrl": "https://www.kearney.com/careers",
+    "status": 403,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Oliver Wyman",
+    "url": "https://www.oliverwyman.com/careers.html",
+    "finalUrl": "https://www.oliverwyman.com/careers.html",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Roland Berger",
+    "url": "https://www.rolandberger.com/en/Join.html",
+    "finalUrl": "https://www.rolandberger.com/en/join.html",
+    "status": 300,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "ZS",
+    "url": "https://www.zs.com/careers",
+    "finalUrl": "https://www.zs.com/careers",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Protiviti",
+    "url": "https://www.protiviti.com/in-en/careers",
+    "finalUrl": "https://www.protiviti.com/in-en/careers",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Grant Thornton",
+    "url": "https://www.grantthornton.in/careers/",
+    "finalUrl": "https://www.grantthornton.in/careers/",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Alvarez & Marsal",
+    "url": "https://www.alvarezandmarsal.com/careers",
+    "finalUrl": "https://www.alvarezandmarsal.com/careers",
+    "status": 403,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Mercer",
+    "url": "https://careers.marshmclennan.com/global/en/mercer",
+    "finalUrl": "https://careers.marsh.com/global/en/people-and-investments",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Aon",
+    "url": "https://www.aon.com/careers",
+    "finalUrl": "https://jobs.aon.com/",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Willis Towers Watson",
+    "url": "https://careers.wtwco.com/",
+    "finalUrl": "https://careers.wtwco.com/",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "FTI Consulting",
+    "url": "https://www.fticonsulting.com/careers",
+    "finalUrl": "https://www.fticonsulting.com/careers",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Tietoevry",
+    "url": "https://www.tietoevry.com/en/careers/",
+    "finalUrl": "https://careers.tieto.com/",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Sasken Technologies",
+    "url": "https://www.sasken.com/careers/",
+    "finalUrl": "https://www.sasken.com/careers/",
+    "status": 404,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "eInfochips",
+    "url": "https://www.einfochips.com/careers/",
+    "status": 0,
+    "detectedPlatform": "custom_portal",
+    "notes": "Fetch failed: This operation was aborted"
+  },
+  {
+    "canonicalName": "VVDN Technologies",
+    "url": "https://www.vvdntech.com/careers",
+    "finalUrl": "https://www.vvdntech.com/careers",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "MosChip Technologies",
+    "url": "https://moschip.com/careers/",
+    "finalUrl": "https://moschip.com/careers/",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Tata Advanced Systems",
+    "url": "https://www.tataadvancedsystems.com/careers/",
+    "finalUrl": "https://www.tataadvancedsystems.com/public/careers",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Expleo",
+    "url": "https://expleo.com/global/en/careers/",
+    "finalUrl": "https://careers.expleo.com/en/",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Segula Technologies",
+    "url": "https://www.segulatechnologies.com/en/careers/",
+    "status": 0,
+    "detectedPlatform": "custom_portal",
+    "notes": "Fetch failed: fetch failed"
+  },
+  {
+    "canonicalName": "Aumovio",
+    "url": "https://aumovio.com/careers/",
+    "finalUrl": "https://www.aumovio.com/careers/",
+    "status": 404,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Encora",
+    "url": "https://www.encora.com/careers",
+    "finalUrl": "https://www.coforge.com/",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Tesco Bengaluru",
+    "url": "https://www.tescocareers.com/",
+    "status": 0,
+    "detectedPlatform": "custom_portal",
+    "notes": "Fetch failed: This operation was aborted"
+  },
+  {
+    "canonicalName": "Lowe's India",
+    "url": "https://lowes.co.in/careers",
+    "finalUrl": "https://lowes.co.in/careers",
+    "status": 404,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Home Depot",
+    "url": "https://careers.homedepot.com/",
+    "finalUrl": "https://careers.homedepot.com/",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Charles Schwab",
+    "url": "https://jobs.schwabjobs.com/",
+    "finalUrl": "https://www.schwabjobs.com/",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "BNY",
+    "url": "https://www.bny.com/corporate/global/en/careers.html",
+    "finalUrl": "https://www.bny.com/corporate/global/en/about-us/careers/work-with-us.html",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Swiss Re",
+    "url": "https://careers.swissre.com/",
+    "finalUrl": "https://careers.swissre.com/",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Munich Re",
+    "url": "https://www.munichre.com/en/company/careers.html",
+    "finalUrl": "https://www.munichre.com/en/company/careers.html",
+    "status": 404,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Allianz",
+    "url": "https://careers.allianz.com/",
+    "finalUrl": "https://careers.allianz.com/global/en",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "AXA",
+    "url": "https://www.axa.com/en/careers",
+    "finalUrl": "https://www.axa.com/en",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "MetLife",
+    "url": "https://jobs.metlife.com/",
+    "finalUrl": "https://www.metlifecareers.com/en_us/ml",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Prudential",
+    "url": "https://www.prudentialplc.com/en/careers",
+    "finalUrl": "https://www.prudentialplc.com/en/careers/overview/",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "AIG",
+    "url": "https://www.aig.com/careers",
+    "finalUrl": "https://www.aig.com/careers",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Continental",
+    "url": "https://www.continental.com/en/career/",
+    "finalUrl": "https://www.continental.com/en/career/",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "ZF",
+    "url": "https://www.zf.com/mobile/en/careers/careers.html",
+    "finalUrl": "https://www.zf.com/mobile/en/careers/careers.html",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Aptiv",
+    "url": "https://www.aptiv.com/careers",
+    "finalUrl": "https://www.aptiv.com/en/jobs",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Visteon",
+    "url": "https://www.visteon.com/careers/",
+    "finalUrl": "https://www.visteon.com/careers/",
+    "status": 403,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "GE Aerospace",
+    "url": "https://jobs.gecareers.com/aviation/global/en",
+    "status": 0,
+    "detectedPlatform": "workday",
+    "notes": "Fetch failed: fetch failed"
+  },
+  {
+    "canonicalName": "LG",
+    "url": "https://www.lg.com/in/about-lg/our-brand/careers/",
+    "finalUrl": "https://www.lg.com/in/about-lg/our-brand/careers/",
+    "status": 404,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Panasonic",
+    "url": "https://holdings.panasonic/global/corporate/careers.html",
+    "finalUrl": "https://holdings.panasonic/global/corporate/careers.html",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Novartis",
+    "url": "https://www.novartis.com/careers",
+    "finalUrl": "https://www.novartis.com/careers",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Pfizer",
+    "url": "https://www.pfizer.com/about/careers",
+    "finalUrl": "https://www.pfizer.com/about/careers",
+    "status": 403,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Sanofi",
+    "url": "https://www.sanofi.com/en/careers",
+    "finalUrl": "https://jobs.sanofi.com/en",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Johnson & Johnson",
+    "url": "https://www.careers.jnj.com/",
+    "finalUrl": "https://www.careers.jnj.com/",
+    "status": 403,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Setu",
+    "url": "https://setu.co/careers",
+    "finalUrl": "https://setu.co/careers",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "M2P Fintech",
+    "url": "https://m2pfintech.com/careers/",
+    "finalUrl": "https://careers.m2pfintech.com/",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Decentro",
+    "url": "https://decentro.tech/careers",
+    "finalUrl": "https://decentro.tech/careers",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "KreditBee",
+    "url": "https://www.kreditbee.in/careers",
+    "finalUrl": "https://www.kreditbee.in/careers",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Moneyview",
+    "url": "https://moneyview.in/careers",
+    "finalUrl": "https://moneyview.in/careers",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "InsuranceDekho",
+    "url": "https://www.insurancedekho.com/careers",
+    "finalUrl": "https://www.insurancedekho.com/",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Fibe",
+    "url": "https://www.fibe.in/careers/",
+    "finalUrl": "https://www.fibe.in/careers/",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "InCred",
+    "url": "https://www.incred.com/careers.html",
+    "finalUrl": "https://incred.com/careers.html",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Yubi",
+    "url": "https://www.go-yubi.com/careers/",
+    "finalUrl": "https://www.go-yubi.com/careers/",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Fam",
+    "url": "https://famapp.in/careers",
+    "finalUrl": "https://www.famapp.in/careers/",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Stable Money",
+    "url": "https://stablemoney.in/careers",
+    "finalUrl": "https://stablemoney.in/careers",
+    "status": 404,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Shadowfax",
+    "url": "https://www.shadowfax.in/careers",
+    "finalUrl": "https://www.shadowfax.in/careers",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "ElasticRun",
+    "url": "https://elastic.run/careers.html",
+    "finalUrl": "https://elastic.run/careers.html",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Mad Street Den",
+    "url": "https://www.madstreetden.com/careers/",
+    "finalUrl": "https://www.madstreetden.com/careers/",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Sequretek",
+    "url": "https://sequretek.com/careers/",
+    "finalUrl": "https://sequretek.com/careers/",
+    "status": 404,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Securonix",
+    "url": "https://www.securonix.com/careers/",
+    "finalUrl": "https://www.securonix.com/company/careers/",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "WinZO",
+    "url": "https://www.winzogames.com/careers",
+    "finalUrl": "https://www.winzogames.com/careers",
+    "status": 404,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "JetSynthesys",
+    "url": "https://www.jetsynthesys.com/careers/",
+    "finalUrl": "https://jetsynthesys.com/careers/",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Games2win",
+    "url": "https://www.games2win.com/careers/",
+    "finalUrl": "https://games2winmedia.com/our-games/",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "IKEA",
+    "url": "https://www.ikea.com/in/en/this-is-ikea/work-with-us/",
+    "finalUrl": "https://www.ikea.com/in/en/this-is-ikea/work-with-us/",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "HDFC Bank",
+    "url": "https://www.hdfcbank.com/personal/about-us/careers",
+    "finalUrl": "https://www.hdfc.bank.in/careers",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "ICICI Bank",
+    "url": "https://www.icicicareers.com/",
+    "finalUrl": "https://www.icicicareers.com/",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Axis Bank",
+    "url": "https://www.axisbank.com/careers",
+    "finalUrl": "https://www.axis.bank.in/careers",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Kotak Mahindra Bank",
+    "url": "https://www.kotak.com/en/careers.html",
+    "finalUrl": "https://www.kotak.bank.in/en/careers.html",
+    "status": 404,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "State Bank of India (SBI)",
+    "url": "https://sbi.co.in/web/careers",
+    "finalUrl": "https://sbi.bank.in/web/careers",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "IDFC FIRST Bank",
+    "url": "https://www.idfcfirstbank.com/careers",
+    "status": 0,
+    "detectedPlatform": "custom_portal",
+    "notes": "Fetch failed: fetch failed"
+  },
+  {
+    "canonicalName": "ICICI Lombard",
+    "url": "https://www.icicilombard.com/careers",
+    "finalUrl": "https://www.icicilombard.com/support/contact-us",
+    "status": 404,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "HDFC ERGO",
+    "url": "https://www.hdfcergo.com/careers",
+    "finalUrl": "https://www.hdfcergo.com/careers",
+    "status": 404,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Physics Wallah",
+    "url": "https://www.pw.live/careers",
+    "finalUrl": "https://www.pw.live/careers",
+    "status": 404,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Unacademy",
+    "url": "https://unacademy.com/careers",
+    "finalUrl": "https://unacademy.com/careers",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "upGrad",
+    "url": "https://www.upgrad.com/careers/",
+    "finalUrl": "https://www.upgrad.com/careers/",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Vedantu",
+    "url": "https://www.vedantu.com/careers",
+    "finalUrl": "https://courses.vedantu.com/career-page/",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "LEAD",
+    "url": "https://leadschool.in/careers/",
+    "status": 0,
+    "detectedPlatform": "custom_portal",
+    "notes": "Fetch failed: This operation was aborted"
+  },
+  {
+    "canonicalName": "Testbook",
+    "url": "https://testbook.com/careers",
+    "finalUrl": "https://testbook.com/careers",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Airtel",
+    "url": "https://www.airtel.in/careers/",
+    "finalUrl": "https://careers.airtel.com/",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "ReNew",
+    "url": "https://renew.com/careers",
+    "finalUrl": "https://www.renew.com/",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "Tata Power",
+    "url": "https://www.tatapower.com/careers/",
+    "finalUrl": "https://www.tatapower.com/error-pages/404",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "BEL",
+    "url": "https://bel-india.in/careers/",
+    "status": 0,
+    "detectedPlatform": "custom_portal",
+    "notes": "Fetch failed: fetch failed"
+  },
+  {
+    "canonicalName": "ECIL",
+    "url": "https://www.ecil.co.in/careers.html",
+    "finalUrl": "https://www.ecil.co.in/careers.html",
+    "status": 404,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "RailTel",
+    "url": "https://www.railtelindia.com/careers.html",
+    "status": 0,
+    "detectedPlatform": "custom_portal",
+    "notes": "Fetch failed: fetch failed"
+  },
+  {
+    "canonicalName": "NIC",
+    "url": "https://www.nic.in/recruitment/",
+    "finalUrl": "https://www.nic.gov.in/",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  },
+  {
+    "canonicalName": "C-DAC",
+    "url": "https://www.cdac.in/index.aspx?id=careers",
+    "finalUrl": "https://www.cdac.in/index.aspx?id=careers",
+    "status": 200,
+    "detectedPlatform": "custom_portal",
+    "notes": ""
+  }
+]

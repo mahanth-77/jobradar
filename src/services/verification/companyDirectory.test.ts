@@ -110,8 +110,8 @@ describe('Company Directory Comprehensive Audit & Verification', () => {
     }
 
     expect(companyVerifiedCount).toBe(452); // All confirmed real organizations
-    expect(automatedScanCount).toBe(34);   // Expanded to 34 companies with operational API connectors (including Bosch)
-    expect(manualLinkOnlyCount).toBe(418);  // Companies displayed with direct verified careers link
+    expect(automatedScanCount).toBe(49);   // Expanded to 49 companies with operational API connectors (including 15 Workday)
+    expect(manualLinkOnlyCount).toBe(403);  // Remaining manual portal link companies
   });
 
   it('marks unverified careers pages transparently', () => {

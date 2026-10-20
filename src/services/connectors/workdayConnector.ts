@@ -1,0 +1,353 @@
+import type {
+  JobListing,
+  WorkArrangement,
+  RemoteEligibility,
+  EmploymentType,
+} from '../../types/job'
+import type { JobSource } from '../../types/source'
+import type { IJobSourceConnector, ConnectorScanResult } from './types'
+import { sanitizeHtmlContent } from './greenhouseConnector'
+import { isSoftwareEngineeringRole } from '../verification/roleClassifier'
+import { evaluateCandidateEligibility } from '../verification/eligibilityClassifier'
+
+export interface WorkdayJobPostingSummary {
+  title: string
+  externalPath: string
+  locationsText?: string
+  postedOn?: string
+  bulletFields?: string[]
+  subStartDate?: string
+}
+
+export interface WorkdayApiResponse {
+  total: number
+  jobPostings: WorkdayJobPostingSummary[]
+}
+
+export interface WorkdayJobDetailResponse {
+  jobPostingInfo?: {
+    id?: string
+    title?: string
+    jobDescription?: string
+    location?: string
+    additionalLocations?: string[]
+    postedOn?: string
+    startDate?: string
+    timeType?: string
+    jobReqId?: string
+    country?: string
+    canApply?: boolean
+    externalUrl?: string
+  }
+}
+
+export interface WorkdayConnectorOptions {
+  tenant: string
+  host: string
+  site: string
+  employerName: string
+  sourceInfo: JobSource
+  customFetch?: typeof fetch
+  maxResults?: number
+}
+
+/**
+ * Parses Workday location strings into work arrangement, remote status, and allowed countries.
+ */
+export function parseWorkdayLocations(locationsText?: string, detailLocation?: string, additionalLocations?: string[]): {
+  workArrangement: WorkArrangement
+  remoteEligibility: RemoteEligibility
+  locationString: string
+  allowedCountries: string[]
+} {
+  const locSet = new Set<string>()
+  if (locationsText && locationsText !== '2 Locations' && locationsText !== 'Multiple Locations') {
+    locSet.add(locationsText)
+  }
+  if (detailLocation) locSet.add(detailLocation)
+  if (Array.isArray(additionalLocations)) {
+    for (const l of additionalLocations) {
+      if (l) locSet.add(l)
+    }
+  }
+
+  const allLocs = Array.from(locSet)
+  const combined = allLocs.join('; ') || 'Unspecified'
+  const lower = combined.toLowerCase()
+
+  const allowedCountries: string[] = []
+  const indiaKeywords = [
+    'india', 'bengaluru', 'bangalore', 'hyderabad', 'pune', 'mumbai',
+    'gurgaon', 'gurugram', 'noida', 'chennai', 'karnataka', 'delhi'
+  ]
+  const usKeywords = ['united states', 'usa', 'us', 'california', 'texas', 'washington', 'new york']
+
+  if (indiaKeywords.some(k => lower.includes(k))) allowedCountries.push('India')
+  if (usKeywords.some(k => lower.includes(k))) allowedCountries.push('United States')
+
+  let workArrangement: WorkArrangement = 'on_site'
+  let remoteEligibility: RemoteEligibility = 'not_remote'
+
+  if (lower.includes('remote') || lower.includes('virtual') || lower.includes('work from home')) {
+    if (lower.includes('hybrid')) {
+      workArrangement = 'hybrid'
+      remoteEligibility = 'not_remote'
+    } else {
+      workArrangement = 'remote'
+      remoteEligibility = allowedCountries.length === 1 && allowedCountries[0] === 'India'
+        ? 'india_only'
+        : allowedCountries.length > 0 ? 'restricted_regions' : 'open_worldwide'
+    }
+  } else if (lower.includes('hybrid')) {
+    workArrangement = 'hybrid'
+    remoteEligibility = 'not_remote'
+  }
+
+  return {
+    workArrangement,
+    remoteEligibility,
+    locationString: combined,
+    allowedCountries: allowedCountries.length > 0 ? allowedCountries : ['Unspecified'],
+  }
+}
+
+/**
+ * Normalizes Workday timeType string to JobRadar EmploymentType.
+ */
+export function normalizeWorkdayEmploymentType(title: string, _timeType?: string): EmploymentType {
+  const t = title.toLowerCase()
+  if (t.includes('intern') || t.includes('co-op') || t.includes('trainee')) return 'internship'
+  if (t.includes('graduate') || t.includes('university grad') || t.includes('apprentice') || t.includes('new grad')) return 'graduate_program'
+  return 'full_time'
+}
+
+/**
+ * Production connector for Workday unauthenticated public CXS APIs.
+ * Endpoint pattern: POST https://<tenant>.<host>.myworkdayjobs.com/wday/cxs/<tenant>/<site>/jobs
+ */
+export class WorkdayConnector implements IJobSourceConnector {
+  public readonly sourceInfo: JobSource
+  public readonly tenant: string
+  public readonly host: string
+  public readonly site: string
+  public readonly employerName: string
+  private readonly customFetch?: typeof fetch
+  private readonly maxResults: number
+
+  constructor(options: WorkdayConnectorOptions) {
+    this.sourceInfo = options.sourceInfo
+    this.tenant = options.tenant
+    this.host = options.host
+    this.site = options.site
+    this.employerName = options.employerName
+    this.customFetch = options.customFetch
+    this.maxResults = options.maxResults || 100
+  }
+
+  private get fetchFn(): typeof fetch {
+    return this.customFetch || (typeof fetch !== 'undefined' ? fetch : (globalThis.fetch as typeof fetch))
+  }
+
+  private get baseUrl(): string {
+    return `https://${this.tenant}.${this.host}.myworkdayjobs.com/wday/cxs/${this.tenant}/${this.site}`
+  }
+
+  async checkHealth(): Promise<{ healthy: boolean; message: string }> {
+    const url = `${this.baseUrl}/jobs`
+    try {
+      const res = await this.fetchFn(url, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36',
+          'Accept': 'application/json',
+        },
+        body: JSON.stringify({ appliedFacets: {}, limit: 1, offset: 0, searchText: '' }),
+      })
+      if (res.ok) {
+        return { healthy: true, message: `Workday CXS API reachable for ${this.employerName}` }
+      }
+      return { healthy: false, message: `Workday returned HTTP ${res.status} for ${this.tenant}` }
+    } catch (err: unknown) {
+      return {
+        healthy: false,
+        message: `Network error contacting Workday CXS: ${err instanceof Error ? err.message : String(err)}`,
+      }
+    }
+  }
+
+  async fetchListings(): Promise<ConnectorScanResult> {
+    const startTime = Date.now()
+    const url = `${this.baseUrl}/jobs`
+    const result: ConnectorScanResult = {
+      sourceId: this.sourceInfo.id,
+      itemsProcessed: 0,
+      validListings: [],
+      errors: [],
+      durationMs: 0,
+    }
+
+    try {
+      // Step 1: Query Workday CXS for software opportunities
+      const response = await this.fetchFn(url, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36',
+          'Accept': 'application/json',
+        },
+        body: JSON.stringify({
+          appliedFacets: {},
+          limit: Math.min(50, this.maxResults),
+          offset: 0,
+          searchText: 'software',
+        }),
+      })
+
+      if (!response.ok) {
+        result.errors.push(`Workday API returned HTTP ${response.status} ${response.statusText}`)
+        result.durationMs = Date.now() - startTime
+        return result
+      }
+
+      const payload = (await response.json()) as WorkdayApiResponse
+      if (!payload || !Array.isArray(payload.jobPostings)) {
+        result.errors.push(`Invalid Workday payload schema: missing jobPostings array`)
+        result.durationMs = Date.now() - startTime
+        return result
+      }
+
+      const postings = payload.jobPostings
+      result.itemsProcessed = postings.length
+
+      const nowIso = new Date().toISOString()
+
+      // Step 2: Process postings, applying role & eligibility classifiers
+      for (const item of postings) {
+        if (!item || !item.title || !item.externalPath) continue
+
+        // Quick title check for software engineering
+        const roleEval = isSoftwareEngineeringRole(item.title)
+        if (!roleEval.isSoftwareEngineering) {
+          continue
+        }
+
+        const category = roleEval.category === 'non_technical' ? 'software_engineer' : roleEval.category
+        const jobReqId = (item.bulletFields && item.bulletFields[0]) || item.externalPath.split('_').pop() || item.externalPath
+
+        // Optional description fetching for shortlisted SWE roles (max 10 detail requests to stay fast)
+        let description = ''
+        let detailLocation: string | undefined
+        let additionalLocations: string[] | undefined
+        let timeType: string | undefined
+
+        if (result.validListings.length < 10) {
+          try {
+            const detailUrl = `${this.baseUrl}${item.externalPath}`
+            const detailRes = await this.fetchFn(detailUrl, {
+              headers: {
+                'Accept': 'application/json',
+                'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36',
+              },
+            })
+            if (detailRes.ok) {
+              const detailJson = (await detailRes.json()) as WorkdayJobDetailResponse
+              if (detailJson.jobPostingInfo) {
+                const info = detailJson.jobPostingInfo
+                description = info.jobDescription ? sanitizeHtmlContent(info.jobDescription) : ''
+                detailLocation = info.location
+                additionalLocations = info.additionalLocations
+                timeType = info.timeType
+              }
+            }
+          } catch {
+            // Keep going if detail request fails
+          }
+        }
+
+        const { workArrangement, remoteEligibility, locationString, allowedCountries } =
+          parseWorkdayLocations(item.locationsText, detailLocation, additionalLocations)
+
+        const experienceCriteria = evaluateCandidateEligibility(item.title, description)
+        const employmentType =
+          normalizeWorkdayEmploymentType(item.title, timeType) === 'internship' || experienceCriteria.fresherCategory === 'eligible_internship'
+            ? 'internship'
+            : experienceCriteria.accepts2026 && experienceCriteria.maxExperienceYears === 0
+            ? 'graduate_program'
+            : 'full_time'
+
+        const publicJobPageUrl = `https://${this.tenant}.${this.host}.myworkdayjobs.com/en-US/${this.site}${item.externalPath}`
+        const directApplyUrl = `${publicJobPageUrl}/apply`
+
+        const tags: string[] = []
+        if (remoteEligibility === 'open_worldwide') tags.push('Worldwide Remote')
+        if (allowedCountries.includes('India')) tags.push('India Eligible')
+        if (experienceCriteria.accepts2026) tags.push('2026 Batch Eligible')
+        if (experienceCriteria.acceptsFreshers) tags.push('Fresher Eligible')
+        if (/(?:java|spring\s*boot|spring\s*framework)/i.test(`${item.title} ${description}`)) tags.push('Java / Spring')
+
+        const uniqueJobId = `job-workday-${this.tenant}-${jobReqId.replace(/[^a-zA-Z0-9-]/g, '_')}`
+
+        const listing: JobListing = {
+          id: uniqueJobId,
+          sourceId: this.sourceInfo.id,
+          sourceName: this.sourceInfo.name,
+          sourceJobId: String(jobReqId),
+          title: item.title.trim(),
+          employer: this.employerName,
+          description: description
+            ? (description.slice(0, 360).trim() + (description.length > 360 ? '...' : ''))
+            : `Software engineering opportunity at ${this.employerName}. View full qualifications on official Workday portal.`,
+          category,
+          experienceLevel: experienceCriteria.level,
+          experienceLabel: experienceCriteria.label,
+          isExperienceUnspecified: experienceCriteria.isUnspecified,
+          fresherCategory: experienceCriteria.fresherCategory,
+          eligibility: {
+            summary: experienceCriteria.summary,
+            sourceQuote: experienceCriteria.sourceQuote,
+            accepts2026Grads: experienceCriteria.accepts2026,
+            acceptsFreshers: experienceCriteria.acceptsFreshers,
+            maxExperienceYearsRequired: experienceCriteria.maxExperienceYears,
+          },
+          employmentType,
+          workArrangement,
+          remoteEligibility,
+          allowedCountries,
+          location: locationString,
+          originalSourceUrl: publicJobPageUrl,
+          employerApplyUrl: directApplyUrl,
+          destinationType: 'exact_job_page',
+          firstDiscoveredAt: nowIso,
+          lastCheckedAt: nowIso,
+          lastChangedAt: nowIso,
+          verificationStatus: 'Verified',
+          lastVerificationResult: `Discovered from verified public Workday CXS feed (${this.tenant}.${this.host}.myworkdayjobs.com). Evaluated experience: ${experienceCriteria.label}.`,
+          tags,
+          isSampleData: false,
+        }
+
+        result.validListings.push(listing)
+      }
+
+      result.durationMs = Date.now() - startTime
+      return result
+    } catch (err: unknown) {
+      result.errors.push(`Error executing Workday scan: ${err instanceof Error ? err.message : String(err)}`)
+      result.durationMs = Date.now() - startTime
+      return result
+    }
+  }
+
+  async verifyListing(_sourceJobId: string, originalUrl: string): Promise<{ isOpen: boolean; evidence?: string }> {
+    try {
+      const res = await this.fetchFn(originalUrl, { method: 'HEAD' })
+      if (res.status === 200) {
+        return { isOpen: true, evidence: 'Requisition active on public Workday careers portal' }
+      }
+      return { isOpen: false, evidence: `Workday returned HTTP ${res.status}` }
+    } catch (err: unknown) {
+      return { isOpen: false, evidence: `Connection error verifying listing: ${err instanceof Error ? err.message : String(err)}` }
+    }
+  }
+}

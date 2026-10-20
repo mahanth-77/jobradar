@@ -1,0 +1,156 @@
+[
+  {
+    "canonicalName": "NVIDIA",
+    "originalUrl": "https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite",
+    "tenant": "nvidia",
+    "host": "wd5",
+    "site": "NVIDIAExternalCareerSite",
+    "testedEndpoint": "https://nvidia.wd5.myworkdayjobs.com/wday/cxs/nvidia/NVIDIAExternalCareerSite/jobs",
+    "status": 200,
+    "totalJobs": 2000,
+    "success": true
+  },
+  {
+    "canonicalName": "Qualcomm",
+    "originalUrl": "https://qualcomm.wd5.myworkdayjobs.com/External",
+    "tenant": "qualcomm",
+    "host": "wd5",
+    "site": "External",
+    "testedEndpoint": "https://qualcomm.wd5.myworkdayjobs.com/wday/cxs/qualcomm/External/jobs",
+    "status": 422,
+    "totalJobs": 0,
+    "success": false
+  },
+  {
+    "canonicalName": "Broadcom",
+    "originalUrl": "https://broadcom.wd1.myworkdayjobs.com/External_Career",
+    "tenant": "broadcom",
+    "host": "wd1",
+    "site": "External_Career",
+    "testedEndpoint": "https://broadcom.wd1.myworkdayjobs.com/wday/cxs/broadcom/External_Career/jobs",
+    "status": 200,
+    "totalJobs": 359,
+    "success": true
+  },
+  {
+    "canonicalName": "Adobe",
+    "originalUrl": "https://adobe.wd5.myworkdayjobs.com/external_experienced",
+    "tenant": "adobe",
+    "host": "wd5",
+    "site": "external_experienced",
+    "testedEndpoint": "https://adobe.wd5.myworkdayjobs.com/wday/cxs/adobe/external_experienced/jobs",
+    "status": 200,
+    "totalJobs": 305,
+    "success": true
+  },
+  {
+    "canonicalName": "Workday",
+    "originalUrl": "https://workday.wd5.myworkdayjobs.com/Workday",
+    "tenant": "workday",
+    "host": "wd5",
+    "site": "Workday",
+    "testedEndpoint": "https://workday.wd5.myworkdayjobs.com/wday/cxs/workday/Workday/jobs",
+    "status": 200,
+    "totalJobs": 381,
+    "success": true
+  },
+  {
+    "canonicalName": "PayPal",
+    "originalUrl": "https://paypal.wd1.myworkdayjobs.com/jobs",
+    "tenant": "paypal",
+    "host": "wd1",
+    "site": "jobs",
+    "testedEndpoint": "https://paypal.wd1.myworkdayjobs.com/wday/cxs/paypal/jobs/jobs",
+    "status": 200,
+    "totalJobs": 338,
+    "success": true
+  },
+  {
+    "canonicalName": "Target",
+    "originalUrl": "https://target.wd5.myworkdayjobs.com/targetcareers",
+    "tenant": "target",
+    "host": "wd5",
+    "site": "targetcareers",
+    "testedEndpoint": "https://target.wd5.myworkdayjobs.com/wday/cxs/target/targetcareers/jobs",
+    "status": 200,
+    "totalJobs": 2000,
+    "success": true
+  },
+  {
+    "canonicalName": "Red Hat",
+    "originalUrl": "https://redhat.wd5.myworkdayjobs.com/jobs",
+    "tenant": "redhat",
+    "host": "wd5",
+    "site": "jobs",
+    "testedEndpoint": "https://redhat.wd5.myworkdayjobs.com/wday/cxs/redhat/jobs/jobs",
+    "status": 200,
+    "totalJobs": 173,
+    "success": true
+  },
+  {
+    "canonicalName": "CrowdStrike",
+    "originalUrl": "https://crowdstrike.wd5.myworkdayjobs.com/crowdstrikecareers",
+    "tenant": "crowdstrike",
+    "host": "wd5",
+    "site": "crowdstrikecareers",
+    "testedEndpoint": "https://crowdstrike.wd5.myworkdayjobs.com/wday/cxs/crowdstrike/crowdstrikecareers/jobs",
+    "status": 200,
+    "totalJobs": 351,
+    "success": true
+  },
+  {
+    "canonicalName": "F5",
+    "originalUrl": "https://f5.wd5.myworkdayjobs.com/f5jobs",
+    "tenant": "f5",
+    "host": "wd5",
+    "site": "f5jobs",
+    "testedEndpoint": "https://f5.wd5.myworkdayjobs.com/wday/cxs/f5/f5jobs/jobs",
+    "status": 422,
+    "totalJobs": 0,
+    "success": false
+  },
+  {
+    "canonicalName": "Synopsys",
+    "originalUrl": "https://synopsys.wd1.myworkdayjobs.com/SynopsysExternalCareersSite",
+    "tenant": "synopsys",
+    "host": "wd1",
+    "site": "SynopsysExternalCareersSite",
+    "testedEndpoint": "https://synopsys.wd1.myworkdayjobs.com/wday/cxs/synopsys/SynopsysExternalCareersSite/jobs",
+    "status": 422,
+    "totalJobs": 0,
+    "success": false
+  },
+  {
+    "canonicalName": "Cadence Design Systems",
+    "originalUrl": "https://cadence.wd1.myworkdayjobs.com/External_Careers",
+    "tenant": "cadence",
+    "host": "wd1",
+    "site": "External_Careers",
+    "testedEndpoint": "https://cadence.wd1.myworkdayjobs.com/wday/cxs/cadence/External_Careers/jobs",
+    "status": 200,
+    "totalJobs": 659,
+    "success": true
+  },
+  {
+    "canonicalName": "Applied Materials",
+    "originalUrl": "https://appliedmaterials.wd1.myworkdayjobs.com/Applied_Materials_Careers",
+    "tenant": "appliedmaterials",
+    "host": "wd1",
+    "site": "Applied_Materials_Careers",
+    "testedEndpoint": "https://appliedmaterials.wd1.myworkdayjobs.com/wday/cxs/appliedmaterials/Applied_Materials_Careers/jobs",
+    "status": 422,
+    "totalJobs": 0,
+    "success": false
+  },
+  {
+    "canonicalName": "Mastercard",
+    "originalUrl": "https://mastercard.wd1.myworkdayjobs.com/CorporateCareers",
+    "tenant": "mastercard",
+    "host": "wd1",
+    "site": "CorporateCareers",
+    "testedEndpoint": "https://mastercard.wd1.myworkdayjobs.com/wday/cxs/mastercard/CorporateCareers/jobs",
+    "status": 200,
+    "totalJobs": 1114,
+    "success": true
+  }
+]

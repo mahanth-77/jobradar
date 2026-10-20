@@ -12,7 +12,7 @@ describe('Employer Source Registry & Automated Discovery', () => {
   })
 
   it('validates that every employer has valid platform, tokens, and non-empty metadata', () => {
-    const validPlatforms = new Set(['greenhouse', 'lever', 'ashby', 'smartrecruiters'])
+    const validPlatforms = new Set(['greenhouse', 'lever', 'ashby', 'smartrecruiters', 'workday'])
     const seenIds = new Set<string>()
 
     for (const def of EMPLOYER_SOURCE_REGISTRY) {
@@ -41,6 +41,8 @@ describe('Employer Source Registry & Automated Discovery', () => {
     expect(companyNames).toContain('CRED')
     expect(companyNames).toContain('Canonical')
     expect(companyNames).toContain('GitLab')
+    expect(companyNames).toContain('NVIDIA')
+    expect(companyNames).toContain('Adobe')
   })
 
   it('converts registry definition to JobSource with legitimate public endpoints', () => {
@@ -59,16 +61,19 @@ describe('Employer Source Registry & Automated Discovery', () => {
     const leverDef = EMPLOYER_SOURCE_REGISTRY.find(r => r.platform === 'lever')!
     const ashbyDef = EMPLOYER_SOURCE_REGISTRY.find(r => r.platform === 'ashby')!
     const srDef = EMPLOYER_SOURCE_REGISTRY.find(r => r.platform === 'smartrecruiters')!
+    const wdDef = EMPLOYER_SOURCE_REGISTRY.find(r => r.platform === 'workday')!
 
     const ghConnector = createConnectorForSource(ghDef)
     const leverConnector = createConnectorForSource(leverDef)
     const ashbyConnector = createConnectorForSource(ashbyDef)
     const srConnector = createConnectorForSource(srDef)
+    const wdConnector = createConnectorForSource(wdDef)
 
     expect(ghConnector.sourceInfo.id).toBe(ghDef.id)
     expect(leverConnector.sourceInfo.id).toBe(leverDef.id)
     expect(ashbyConnector.sourceInfo.id).toBe(ashbyDef.id)
     expect(srConnector.sourceInfo.id).toBe(srDef.id)
+    expect(wdConnector.sourceInfo.id).toBe(wdDef.id)
   })
 
   it('validates candidate ATS board tokens live with simulated responses', async () => {

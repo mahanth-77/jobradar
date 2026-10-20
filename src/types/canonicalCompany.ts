@@ -1,9 +1,11 @@
 export type IntegrationStatus =
-  | 'LIVE_API'
-  | 'PARTIAL'
+  | 'AUTOMATED_SUCCESS'
+  | 'AUTOMATED_PARTIAL'
   | 'CAREERS_LINK_ONLY'
-  | 'UNAVAILABLE'
+  | 'BLOCKED_OR_RESTRICTED'
+  | 'ENDPOINT_UNAVAILABLE'
   | 'NEEDS_VERIFICATION'
+  | 'LIVE_API' // Backward compatibility alias
 
 export type CompanyVerificationStatus = 'Company verified' | 'Needs verification'
 export type CareersVerificationStatus = 'Careers page verified' | 'Needs verification'

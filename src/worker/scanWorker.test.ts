@@ -468,4 +468,54 @@ describe('scanWorker & Background Ingestion Hardening', () => {
     const checkedActive = await jobRepository.getJobById('src-gh-cloudsek-6115382004')
     expect(checkedActive?.verificationStatus).toBe('Verified')
   })
+
+  it('preserves the previous catalog when a subsequent scan fails or returns zero records', async () => {
+    // 1. Establish initial catalog on disk
+    const previousJob: JobListing = {
+      ...sampleJobA,
+      id: 'job-previous-safeguard',
+      title: 'Reliability Software Engineer',
+    }
+    const previousCatalog = [previousJob]
+    fs.writeFileSync(path.join(tempDir, 'latest-jobs.json'), JSON.stringify(previousCatalog), 'utf-8')
+
+    // 2. Mock a failed sync that returns 0 items and reports failure
+    vi.spyOn(discoveryEngine, 'runSync').mockResolvedValueOnce({
+      timestamp: '2026-10-20T12:00:00Z',
+      totalSourcesChecked: 1,
+      totalItemsFetched: 0,
+      validJobsIngested: 0,
+      newJobsAdded: 0,
+      existingJobsUpdated: 0,
+      jobsMarkedClosed: 0,
+      errors: ['Catastrophic network partition'],
+      outcome: 'failed',
+      scans: [],
+      companyScans: [
+        {
+          sourceId: 'src-test-a',
+          companyName: 'Provider Alpha',
+          platform: 'workday',
+          itemsProcessed: 0,
+          relevantSWECount: 0,
+          strictlyEligibleCount: 0,
+          outcome: 'failed',
+          durationMs: 50,
+          error: 'Connection reset',
+          lastSuccessfulScan: null,
+        },
+      ],
+    })
+
+    const result = await executeScheduledDailyScan({
+      outputDir: tempDir,
+    })
+
+    // Verify latest-jobs.json still preserves the previous catalog
+    const savedJobs = JSON.parse(fs.readFileSync(result.outputPaths.jobsJson!, 'utf-8')) as JobListing[]
+    expect(savedJobs.length).toBe(1)
+    expect(savedJobs[0].id).toBe('job-previous-safeguard')
+    expect(savedJobs[0].title).toBe('Reliability Software Engineer')
+  })
 })
+

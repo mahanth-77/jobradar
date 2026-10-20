@@ -34,19 +34,27 @@ describe('JobRadar Comprehensive Scan & Eligibility Regression Suite', () => {
 
   // 2. Connector coverage and failure reporting
   it('2. distinguishes scan failure from 0 matching jobs and never claims success on link alone', () => {
-    const manualCompanies = inventory.filter(c => c.integrationStatus === 'CAREERS_LINK_ONLY')
-    expect(manualCompanies.length).toBeGreaterThan(400)
+    const manualCompanies = inventory.filter(c => c.scanningStatus === 'Manual careers link only')
+    expect(manualCompanies.length).toBe(403)
     for (const comp of manualCompanies) {
       expect(comp.lastSuccessfulScan).toBeNull()
       expect(comp.missingReason).toBeTruthy()
     }
 
-    // Live connectors must have valid ATS engines
-    const liveCompanies = inventory.filter(c => c.integrationStatus === 'LIVE_API')
-    expect(liveCompanies.length).toBeGreaterThanOrEqual(30)
+    // Live connectors must have valid ATS engines (including newly added Workday)
+    const liveCompanies = inventory.filter(c => c.integrationStatus === 'AUTOMATED_SUCCESS' || c.integrationStatus === 'LIVE_API')
+    expect(liveCompanies.length).toBe(49)
     for (const comp of liveCompanies) {
-      expect(['greenhouse', 'lever', 'ashby', 'smartrecruiters']).toContain(comp.atsProvider)
+      expect(['greenhouse', 'lever', 'ashby', 'smartrecruiters', 'workday']).toContain(comp.atsProvider)
     }
+
+    // Verify presence of all 6 truthful statuses
+    const statuses = new Set(inventory.map(c => c.integrationStatus))
+    expect(statuses.has('AUTOMATED_SUCCESS')).toBe(true)
+    expect(statuses.has('CAREERS_LINK_ONLY')).toBe(true)
+    expect(statuses.has('BLOCKED_OR_RESTRICTED')).toBe(true)
+    expect(statuses.has('ENDPOINT_UNAVAILABLE')).toBe(true)
+    expect(statuses.has('NEEDS_VERIFICATION')).toBe(true)
   })
 
   // 3. Software role classification

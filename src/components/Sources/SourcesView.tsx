@@ -18,6 +18,8 @@ import {
   Info,
   Radio,
   BookOpen,
+  Lock,
+  AlertCircle,
 } from 'lucide-react'
 import type { JobSource, SourceHealthStatus } from '../../types/source'
 import type { JobListing } from '../../types/job'
@@ -227,7 +229,11 @@ export const SourcesView: React.FC<SourcesViewProps> = ({
       }
 
       if (directoryStatus !== 'all') {
-        if (rec.integrationStatus !== directoryStatus) {
+        if (directoryStatus === 'AUTOMATED_SUCCESS' || directoryStatus === 'LIVE_API') {
+          if (rec.integrationStatus !== 'AUTOMATED_SUCCESS' && rec.integrationStatus !== 'LIVE_API') {
+            return false
+          }
+        } else if (rec.integrationStatus !== directoryStatus) {
           return false
         }
       }
@@ -360,7 +366,7 @@ export const SourcesView: React.FC<SourcesViewProps> = ({
       )
     }
 
-    if (rec.integrationStatus === 'LIVE_API') {
+    if (rec.integrationStatus === 'AUTOMATED_SUCCESS' || rec.integrationStatus === 'LIVE_API') {
       return (
         <span
           style={{
@@ -377,7 +383,95 @@ export const SourcesView: React.FC<SourcesViewProps> = ({
           }}
         >
           <CheckCircle2 size={11} />
-          <span>Scan Succeeded</span>
+          <span>Automated Success</span>
+        </span>
+      )
+    }
+
+    if (rec.integrationStatus === 'AUTOMATED_PARTIAL') {
+      return (
+        <span
+          style={{
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '4px',
+            fontSize: '11px',
+            fontWeight: 700,
+            padding: '3px 8px',
+            borderRadius: '4px',
+            background: 'rgba(245, 158, 11, 0.15)',
+            color: '#f59e0b',
+            border: '1px solid rgba(245, 158, 11, 0.35)',
+          }}
+        >
+          <AlertTriangle size={11} />
+          <span>Automated Partial</span>
+        </span>
+      )
+    }
+
+    if (rec.integrationStatus === 'BLOCKED_OR_RESTRICTED') {
+      return (
+        <span
+          style={{
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '4px',
+            fontSize: '11px',
+            fontWeight: 600,
+            padding: '3px 8px',
+            borderRadius: '4px',
+            background: 'rgba(234, 88, 12, 0.15)',
+            color: '#ea580c',
+            border: '1px solid rgba(234, 88, 12, 0.35)',
+          }}
+        >
+          <Lock size={11} />
+          <span>Blocked / Restricted</span>
+        </span>
+      )
+    }
+
+    if (rec.integrationStatus === 'ENDPOINT_UNAVAILABLE') {
+      return (
+        <span
+          style={{
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '4px',
+            fontSize: '11px',
+            fontWeight: 600,
+            padding: '3px 8px',
+            borderRadius: '4px',
+            background: 'rgba(239, 68, 68, 0.12)',
+            color: '#ef4444',
+            border: '1px solid rgba(239, 68, 68, 0.3)',
+          }}
+        >
+          <XCircle size={11} />
+          <span>Endpoint Unavailable</span>
+        </span>
+      )
+    }
+
+    if (rec.integrationStatus === 'NEEDS_VERIFICATION') {
+      return (
+        <span
+          style={{
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '4px',
+            fontSize: '11px',
+            fontWeight: 600,
+            padding: '3px 8px',
+            borderRadius: '4px',
+            background: 'rgba(148, 163, 184, 0.15)',
+            color: '#94a3b8',
+            border: '1px solid rgba(148, 163, 184, 0.3)',
+          }}
+        >
+          <AlertCircle size={11} />
+          <span>Needs Verification</span>
         </span>
       )
     }
@@ -441,11 +535,50 @@ export const SourcesView: React.FC<SourcesViewProps> = ({
     if (rec.integrationStatus === 'CAREERS_LINK_ONLY') {
       return (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
-          <span style={{ color: 'var(--text-muted)', fontSize: '12px' }}>
-            Portal restricted (unsupported)
+          <span style={{ color: '#818cf8', fontSize: '12px', fontWeight: 500 }}>
+            Manual Portal Link
           </span>
           <span style={{ fontSize: '10.5px', color: 'var(--text-muted)' }}>
-            Manual portal link only
+            Direct applicant routing
+          </span>
+        </div>
+      )
+    }
+
+    if (rec.integrationStatus === 'BLOCKED_OR_RESTRICTED') {
+      return (
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
+          <span style={{ color: '#ea580c', fontSize: '12px', fontWeight: 500 }}>
+            Blocked / Restricted
+          </span>
+          <span style={{ fontSize: '10.5px', color: 'var(--text-muted)' }}>
+            Auth / Anti-bot protected
+          </span>
+        </div>
+      )
+    }
+
+    if (rec.integrationStatus === 'ENDPOINT_UNAVAILABLE') {
+      return (
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
+          <span style={{ color: '#ef4444', fontSize: '12px', fontWeight: 500 }}>
+            Endpoint Unavailable
+          </span>
+          <span style={{ fontSize: '10.5px', color: 'var(--text-muted)' }}>
+            Legacy ATS 404/422
+          </span>
+        </div>
+      )
+    }
+
+    if (rec.integrationStatus === 'NEEDS_VERIFICATION') {
+      return (
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
+          <span style={{ color: '#94a3b8', fontSize: '12px', fontWeight: 500 }}>
+            Needs Verification
+          </span>
+          <span style={{ fontSize: '10.5px', color: 'var(--text-muted)' }}>
+            Under review
           </span>
         </div>
       )
@@ -1120,13 +1253,13 @@ export const SourcesView: React.FC<SourcesViewProps> = ({
 
             <div className="card-kpi" style={{ padding: '16px', background: 'var(--bg-surface)', borderRadius: '10px', border: '1px solid var(--border-color)' }}>
               <div style={{ fontSize: '12px', color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: '6px' }}>
-                <Radio size={14} /> Live ATS Connectors
+                <Radio size={14} /> Automated Success
               </div>
               <div style={{ fontSize: '26px', fontWeight: 800, color: '#10b981', marginTop: '4px' }}>
-                {canonicalInventory.filter(c => c.integrationStatus === 'LIVE_API').length}
+                {canonicalInventory.filter(c => c.integrationStatus === 'AUTOMATED_SUCCESS' || c.integrationStatus === 'LIVE_API').length}
               </div>
               <div style={{ fontSize: '11.5px', color: '#10b981', marginTop: '2px' }}>
-                Automated daily scraping
+                Greenhouse, Lever, Ashby, SR, Workday
               </div>
             </div>
 
@@ -1138,19 +1271,31 @@ export const SourcesView: React.FC<SourcesViewProps> = ({
                 {canonicalInventory.filter(c => c.integrationStatus === 'CAREERS_LINK_ONLY').length}
               </div>
               <div style={{ fontSize: '11.5px', color: 'var(--text-muted)', marginTop: '2px' }}>
-                Workday, SAP, Taleo, Custom
+                Direct official candidate portals
               </div>
             </div>
 
             <div className="card-kpi" style={{ padding: '16px', background: 'var(--bg-surface)', borderRadius: '10px', border: '1px solid var(--border-color)' }}>
               <div style={{ fontSize: '12px', color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: '6px' }}>
-                <ShieldCheck size={14} /> Directory Coverage
+                <Lock size={14} /> Blocked / Restricted
               </div>
-              <div style={{ fontSize: '26px', fontWeight: 800, color: '#06b6d4', marginTop: '4px' }}>
-                100%
+              <div style={{ fontSize: '26px', fontWeight: 800, color: '#ea580c', marginTop: '4px' }}>
+                {canonicalInventory.filter(c => c.integrationStatus === 'BLOCKED_OR_RESTRICTED').length}
               </div>
-              <div style={{ fontSize: '11.5px', color: '#10b981', marginTop: '2px' }}>
-                Zero omitted companies
+              <div style={{ fontSize: '11.5px', color: '#ea580c', marginTop: '2px' }}>
+                Auth / Anti-bot protected
+              </div>
+            </div>
+
+            <div className="card-kpi" style={{ padding: '16px', background: 'var(--bg-surface)', borderRadius: '10px', border: '1px solid var(--border-color)' }}>
+              <div style={{ fontSize: '12px', color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                <XCircle size={14} /> Scanning Gap
+              </div>
+              <div style={{ fontSize: '26px', fontWeight: 800, color: '#ef4444', marginTop: '4px' }}>
+                {canonicalInventory.filter(c => c.integrationStatus === 'ENDPOINT_UNAVAILABLE' || c.integrationStatus === 'NEEDS_VERIFICATION').length}
+              </div>
+              <div style={{ fontSize: '11.5px', color: 'var(--text-muted)', marginTop: '2px' }}>
+                Unavailable / Needs check
               </div>
             </div>
           </div>
@@ -1200,13 +1345,13 @@ export const SourcesView: React.FC<SourcesViewProps> = ({
                 </button>
                 <button
                   onClick={() => {
-                    setDirectoryStatus('LIVE_API')
+                    setDirectoryStatus('AUTOMATED_SUCCESS')
                     setDirectoryPage(1)
                   }}
-                  className={`filter-chip ${directoryStatus === 'LIVE_API' ? 'active' : ''}`}
+                  className={`filter-chip ${directoryStatus === 'AUTOMATED_SUCCESS' || directoryStatus === 'LIVE_API' ? 'active' : ''}`}
                   style={{ fontSize: '12px', padding: '5px 12px', cursor: 'pointer' }}
                 >
-                  🟢 Live Scanners ({canonicalInventory.filter(c => c.integrationStatus === 'LIVE_API').length})
+                  🟢 Automated ({canonicalInventory.filter(c => c.integrationStatus === 'AUTOMATED_SUCCESS' || c.integrationStatus === 'LIVE_API').length})
                 </button>
                 <button
                   onClick={() => {
@@ -1216,7 +1361,37 @@ export const SourcesView: React.FC<SourcesViewProps> = ({
                   className={`filter-chip ${directoryStatus === 'CAREERS_LINK_ONLY' ? 'active' : ''}`}
                   style={{ fontSize: '12px', padding: '5px 12px', cursor: 'pointer' }}
                 >
-                  🟣 Careers Link Only ({canonicalInventory.filter(c => c.integrationStatus === 'CAREERS_LINK_ONLY').length})
+                  🟣 Manual Links ({canonicalInventory.filter(c => c.integrationStatus === 'CAREERS_LINK_ONLY').length})
+                </button>
+                <button
+                  onClick={() => {
+                    setDirectoryStatus('BLOCKED_OR_RESTRICTED')
+                    setDirectoryPage(1)
+                  }}
+                  className={`filter-chip ${directoryStatus === 'BLOCKED_OR_RESTRICTED' ? 'active' : ''}`}
+                  style={{ fontSize: '12px', padding: '5px 12px', cursor: 'pointer' }}
+                >
+                  🟠 Restricted ({canonicalInventory.filter(c => c.integrationStatus === 'BLOCKED_OR_RESTRICTED').length})
+                </button>
+                <button
+                  onClick={() => {
+                    setDirectoryStatus('ENDPOINT_UNAVAILABLE')
+                    setDirectoryPage(1)
+                  }}
+                  className={`filter-chip ${directoryStatus === 'ENDPOINT_UNAVAILABLE' ? 'active' : ''}`}
+                  style={{ fontSize: '12px', padding: '5px 12px', cursor: 'pointer' }}
+                >
+                  🔴 Unavailable ({canonicalInventory.filter(c => c.integrationStatus === 'ENDPOINT_UNAVAILABLE').length})
+                </button>
+                <button
+                  onClick={() => {
+                    setDirectoryStatus('NEEDS_VERIFICATION')
+                    setDirectoryPage(1)
+                  }}
+                  className={`filter-chip ${directoryStatus === 'NEEDS_VERIFICATION' ? 'active' : ''}`}
+                  style={{ fontSize: '12px', padding: '5px 12px', cursor: 'pointer' }}
+                >
+                  ⚪ Needs Check ({canonicalInventory.filter(c => c.integrationStatus === 'NEEDS_VERIFICATION').length})
                 </button>
               </div>
             </div>
@@ -1376,7 +1551,7 @@ export const SourcesView: React.FC<SourcesViewProps> = ({
                             <span style={{ fontWeight: 600, color: 'var(--text-primary)' }}>
                               {rec.rawPostings} {rec.rawPostings === 1 ? 'record' : 'records'}
                             </span>
-                            {rec.integrationStatus === 'LIVE_API' && (
+                            {(rec.integrationStatus === 'AUTOMATED_SUCCESS' || rec.integrationStatus === 'LIVE_API') && (
                               <span style={{ fontSize: '10.5px', color: 'var(--text-muted)' }}>
                                 Ingested
                               </span>
