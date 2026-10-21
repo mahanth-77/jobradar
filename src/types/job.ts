@@ -138,6 +138,7 @@ export interface JobListing {
   firstDiscoveredAt: string
   lastCheckedAt: string
   lastChangedAt: string
+  originalPostingDate?: string // ISO timestamp or raw date when provided by ATS feed
   
   // Verification lifecycle
   verificationStatus: VerificationStatus
@@ -162,6 +163,11 @@ export interface JobFilterState {
   verificationStatuses: VerificationStatus[]
   onlyIndiaEligible: boolean
   only2026OrFresher: boolean
+  only2026Graduates?: boolean
+  onlyConfirmedFreshers?: boolean
+  onlyZeroToTwoYoe?: boolean
+  onlyInternships?: boolean
+  onlyUnspecifiedExperience?: boolean
   onlyExactJobPages?: boolean
   postedWithinDays?: number
   sortBy: 'discovered_desc' | 'discovered_asc' | 'deadline_asc' | 'employer_asc'

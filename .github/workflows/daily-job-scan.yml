@@ -65,7 +65,7 @@ jobs:
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
-          git add public/data/latest-jobs.json public/data/latest-digest.json public/data/latest-digest.md public/data/latest-manifest.json
+          git add public/data/latest-jobs.json public/data/latest-digest.json public/data/latest-digest.md public/data/latest-manifest.json public/data/canonicalCompanyInventory.json src/data/canonicalCompanyInventory.json
           if git diff --staged --quiet; then
             echo "No data changes to commit."
           else

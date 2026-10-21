@@ -512,15 +512,22 @@ export function evaluateCandidateEligibility(
   if (statedMinYears !== undefined) {
     // Zero experience explicitly accepted (0 YOE / 0-1 YOE) -> Confirmed fresher
     if (statedMinYears === 0 && statedMaxYears !== undefined && statedMaxYears <= 1) {
+      const has2026Evidence =
+        !hasNegative2026Context &&
+        (/\b(?:2026\s*(?:and\s*2025\s*)?graduate|graduating\s*in\s*2026|class\s*of\s*2026|2026\s*batch|batch\s*(?:of\s*)?2026|2026\s*pass\s*out)\b/i.test(
+          content
+        ) ||
+          /\b(?:2026|class\s*of\s*2026|batch\s*(?:of\s*)?2026)\b/i.test(tLower))
+
       return {
-        level: 'fresher_0_yoe',
+        level: has2026Evidence ? '2026_graduate' : 'fresher_0_yoe',
         label: 'Confirmed fresher/new-grad',
         fresherCategory: 'confirmed_fresher_new_grad',
         isUnspecified: false,
         isAmbiguous: false,
         summary: `Explicitly accepts zero-experience fresher candidates (${statedMinYears}–${statedMaxYears} YOE).`,
         sourceQuote: yoeQuote,
-        accepts2026: true,
+        accepts2026: has2026Evidence,
         acceptsFreshers: true,
         maxExperienceYears: statedMaxYears,
       }
@@ -536,7 +543,7 @@ export function evaluateCandidateEligibility(
         isAmbiguous: false,
         summary: `Accepts entry-level engineers (${statedMinYears}–${statedMaxYears} YOE).`,
         sourceQuote: yoeQuote,
-        accepts2026: true,
+        accepts2026: false,
         acceptsFreshers: true,
         maxExperienceYears: statedMaxYears,
       }
@@ -570,15 +577,24 @@ export function evaluateCandidateEligibility(
       content
     )
   if (isNewGradTitle || isNewGradContent) {
+    const has2026Evidence =
+      !hasNegative2026Context &&
+      (/\b(?:2026\s*(?:and\s*2025\s*)?graduate|graduating\s*in\s*2026|class\s*of\s*2026|2026\s*batch|batch\s*(?:of\s*)?2026|2026\s*pass\s*out)\b/i.test(
+        content
+      ) ||
+        /\b(?:2026|class\s*of\s*2026|batch\s*(?:of\s*)?2026)\b/i.test(tLower))
+
     return {
-      level: '2026_graduate',
+      level: has2026Evidence ? '2026_graduate' : 'fresher_0_yoe',
       label: 'Confirmed fresher/new-grad',
       fresherCategory: 'confirmed_fresher_new_grad',
       isUnspecified: false,
       isAmbiguous: false,
-      summary: 'Targets university graduates and entry-level degree holders with zero prior experience required.',
+      summary: has2026Evidence
+        ? 'Explicitly targets 2026 graduating university students.'
+        : 'Targets university graduates and entry-level degree holders with zero prior experience required.',
       sourceQuote: `Explicit graduate role: "${t}".`,
-      accepts2026: true,
+      accepts2026: has2026Evidence,
       acceptsFreshers: true,
       maxExperienceYears: 1,
     }
@@ -598,7 +614,7 @@ export function evaluateCandidateEligibility(
       isAmbiguous: false,
       summary: 'Targets entry-level, junior, SDE I, and associate engineers (0–2 YOE). Prior experience or early career required.',
       sourceQuote: `Explicit entry-level title: "${t}".`,
-      accepts2026: true,
+      accepts2026: false,
       acceptsFreshers: true,
       maxExperienceYears: 2,
     }
@@ -748,5 +764,100 @@ export function isTargetEligibleRole(job: Partial<JobListing>): boolean {
     category === 'experience_not_specified'
   )
 }
+
+/**
+ * Predicate for 2026 Graduating Batch eligibility.
+ * Evaluates whether a role is open to candidates graduating in 2026.
+ *
+ * CRITICAL AUDIT RULE:
+ * A fresh-graduate label alone must NOT establish 2026 batch eligibility.
+ * Requires explicit evidence that the role accepts the 2026 graduating batch
+ * (e.g., explicit batch indicator, 2026 graduation year in title/text, or accepts2026Grads flag).
+ */
+export function is2026GradEligible(job: Partial<JobListing>): boolean {
+  if (job.verificationStatus === 'Closed') return false
+  if (job.experienceLevel === 'experienced_3_plus_yoe') return false
+  if (job.fresherCategory === 'not_fresher_eligible') return false
+
+  // 1. Explicitly flagged as accepting 2026 graduates in structured eligibility
+  if (job.eligibility?.accepts2026Grads === true) return true
+  if (job.experienceLevel === '2026_graduate') return true
+
+  // 2. Explicit textual evidence for 2026 batch in title, description, or quote
+  const t = (job.title || '').toLowerCase()
+  const d = (job.description || '').toLowerCase()
+  const q = (job.eligibility?.sourceQuote || '').toLowerCase()
+
+  const BATCH_2026_REGEX =
+    /\b(?:2026(?:\s*batch|\s*pass\s*out|\s*grad(?:uate)?|\s*class)?|class\s*of\s*2026|batch\s*(?:of\s*)?2026|graduating\s*(?:in\s*)?2026|summer\s*2026|spring\s*2026|fall\s*2026|winter\s*2026|intern[a-z]*\s*2026|2026\s*intern[a-z]*)\b/i
+
+  if (BATCH_2026_REGEX.test(t) || BATCH_2026_REGEX.test(d) || BATCH_2026_REGEX.test(q)) {
+    return true
+  }
+
+  // A fresh-graduate label alone must NOT establish 2026 batch eligibility.
+  return false
+}
+
+/**
+ * Predicate for Freshers with no full-time experience (0 YOE).
+ */
+export function isFresherEligible(job: Partial<JobListing>): boolean {
+  if (job.verificationStatus === 'Closed') return false
+  if (job.experienceLevel === 'experienced_3_plus_yoe') return false
+  if (job.fresherCategory === 'not_fresher_eligible') return false
+  if (job.fresherCategory === 'experience_not_specified') return false
+  if (job.isExperienceUnspecified) return false
+
+  if (job.fresherCategory === 'confirmed_fresher_new_grad') return true
+  if (job.experienceLevel === 'fresher_0_yoe' || job.experienceLevel === '2026_graduate') return true
+
+  return (
+    job.eligibility?.acceptsFreshers === true &&
+    (job.eligibility?.maxExperienceYearsRequired === undefined ||
+      job.eligibility.maxExperienceYearsRequired <= 1)
+  )
+}
+
+/**
+ * Predicate for early-career roles with 0–2 years of experience.
+ */
+export function is0To2YoeEligible(job: Partial<JobListing>): boolean {
+  if (job.verificationStatus === 'Closed') return false
+  const cat = job.fresherCategory || classifyJobFresherCategory(job)
+  return (
+    cat === 'confirmed_0_to_2_yoe' ||
+    job.experienceLevel === '0_to_1_yoe' ||
+    job.experienceLevel === '1_to_2_yoe'
+  )
+}
+
+/**
+ * Predicate for relevant software engineering internships.
+ */
+export function isInternshipEligible(job: Partial<JobListing>): boolean {
+  if (job.verificationStatus === 'Closed') return false
+  const cat = job.fresherCategory || classifyJobFresherCategory(job)
+  return (
+    cat === 'eligible_internship' ||
+    job.employmentType === 'internship' ||
+    job.category === 'internship_graduate_program' ||
+    /\b(?:intern|internship|co-op)\b/i.test(job.title || '')
+  )
+}
+
+/**
+ * Predicate for jobs whose experience requirements are omitted or not specified.
+ */
+export function isUnspecifiedExpEligible(job: Partial<JobListing>): boolean {
+  if (job.verificationStatus === 'Closed') return false
+  const cat = job.fresherCategory || classifyJobFresherCategory(job)
+  return (
+    cat === 'experience_not_specified' ||
+    job.isExperienceUnspecified === true ||
+    job.experienceLevel === 'experience_not_specified'
+  )
+}
+
 
 

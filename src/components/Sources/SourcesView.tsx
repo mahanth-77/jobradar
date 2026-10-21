@@ -773,7 +773,7 @@ export const SourcesView: React.FC<SourcesViewProps> = ({
                 {verifiedWorkingIntegrations}
               </div>
               <div style={{ fontSize: '11.5px', color: '#10b981', marginTop: '2px' }}>
-                100% verified ATS boards
+                {verifiedWorkingIntegrations} verified live ATS endpoints
               </div>
             </div>
 

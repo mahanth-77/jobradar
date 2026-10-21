@@ -19,6 +19,11 @@ import {
   classifyJobFresherCategory,
   isIndiaEligible,
   isTargetEligibleRole,
+  is2026GradEligible,
+  isFresherEligible,
+  is0To2YoeEligible,
+  isInternshipEligible,
+  isUnspecifiedExpEligible,
 } from '../../services/verification/eligibilityClassifier'
 import { JobCard } from './JobCard'
 import { JobDetailDrawer } from './JobDetailDrawer'
@@ -26,6 +31,7 @@ import { JobDetailDrawer } from './JobDetailDrawer'
 interface DiscoverViewProps {
   jobs: JobListing[]
   savedJobIds: string[]
+  initialSearchQuery?: string
   onToggleSave: (jobId: string) => void
   onTrackApplication: (jobId: string) => void
 }
@@ -67,10 +73,11 @@ const FRESHER_CATEGORY_OPTIONS: { id: FresherCategory; label: string }[] = [
 export const DiscoverView: React.FC<DiscoverViewProps> = ({
   jobs,
   savedJobIds,
+  initialSearchQuery = '',
   onToggleSave,
   onTrackApplication,
 }) => {
-  const [searchQuery, setSearchQuery] = useState('')
+  const [searchQuery, setSearchQuery] = useState(initialSearchQuery)
   const [selectedCategories, setSelectedCategories] = useState<JobCategory[]>([])
   const [selectedExperience, setSelectedExperience] = useState<ExperienceLevel[]>([])
   const [selectedFresherCategories, setSelectedFresherCategories] = useState<FresherCategory[]>([])
@@ -80,6 +87,11 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
   const [onlyIndiaEligible, setOnlyIndiaEligible] = useState(false)
   const [onlyWorldwideRemote, setOnlyWorldwideRemote] = useState(false)
   const [only2026OrFresher, setOnly2026OrFresher] = useState(false)
+  const [only2026Graduates, setOnly2026Graduates] = useState(false)
+  const [onlyFreshers, setOnlyFreshers] = useState(false)
+  const [only0To2Yoe, setOnly0To2Yoe] = useState(false)
+  const [onlyInternships, setOnlyInternships] = useState(false)
+  const [onlyUnspecified, setOnlyUnspecified] = useState(false)
   const [onlyTargetCriteria, setOnlyTargetCriteria] = useState(true)
   const [onlyJavaSpringBoot, setOnlyJavaSpringBoot] = useState(false)
   const [onlyExactJobPages, setOnlyExactJobPages] = useState(false)
@@ -87,6 +99,13 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
   const [sortBy, setSortBy] = useState<'newest' | 'employer'>('newest')
   const [currentPage, setCurrentPage] = useState(1)
   const PAGE_SIZE = 40
+
+  React.useEffect(() => {
+    if (initialSearchQuery) {
+      setSearchQuery(initialSearchQuery)
+      setCurrentPage(1)
+    }
+  }, [initialSearchQuery])
 
   const metrics = useMemo(() => {
     const activeSWE = jobs.filter(j => j.verificationStatus !== 'Closed')
@@ -100,6 +119,7 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
     let notFresher = 0
     let indiaExplicit = 0
     let worldwideRemoteIndia = 0
+    let graduates2026 = 0
 
     for (const job of baseRoles) {
       const cat = job.fresherCategory || classifyJobFresherCategory(job)
@@ -108,6 +128,10 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
       else if (cat === 'eligible_internship') eligibleInternships++
       else if (cat === 'experience_not_specified') unspecifiedExp++
       else if (cat === 'not_fresher_eligible') notFresher++
+
+      if (is2026GradEligible(job)) {
+        graduates2026++
+      }
 
       if (isIndiaEligible(job)) {
         indiaExplicit++
@@ -120,6 +144,7 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
 
     return {
       totalActiveSWE: baseRoles.length,
+      graduates2026,
       confirmedFresher,
       confirmed0to2,
       eligibleInternships,
@@ -183,6 +208,11 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
     setOnlyIndiaEligible(false)
     setOnlyWorldwideRemote(false)
     setOnly2026OrFresher(false)
+    setOnly2026Graduates(false)
+    setOnlyFreshers(false)
+    setOnly0To2Yoe(false)
+    setOnlyInternships(false)
+    setOnlyUnspecified(false)
     setOnlyTargetCriteria(true)
     setOnlyJavaSpringBoot(false)
     setOnlyExactJobPages(false)
@@ -201,6 +231,11 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
     onlyIndiaEligible ||
     onlyWorldwideRemote ||
     only2026OrFresher ||
+    only2026Graduates ||
+    onlyFreshers ||
+    only0To2Yoe ||
+    onlyInternships ||
+    onlyUnspecified ||
     onlyJavaSpringBoot ||
     !onlyTargetCriteria ||
     onlyExactJobPages ||
@@ -280,6 +315,31 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
         if (!isConfirmedFresher) return false
       }
 
+      // Discrete 2026 Graduates filter
+      if (only2026Graduates && !is2026GradEligible(job)) {
+        return false
+      }
+
+      // Discrete Freshers (0 YOE) filter
+      if (onlyFreshers && !isFresherEligible(job)) {
+        return false
+      }
+
+      // Discrete 0-2 YOE filter
+      if (only0To2Yoe && !is0To2YoeEligible(job)) {
+        return false
+      }
+
+      // Discrete Internships filter
+      if (onlyInternships && !isInternshipEligible(job)) {
+        return false
+      }
+
+      // Discrete Unspecified Experience filter
+      if (onlyUnspecified && !isUnspecifiedExpEligible(job)) {
+        return false
+      }
+
       // Exact direct job page filter shortcut
       if (onlyExactJobPages && job.destinationType !== 'exact_job_page') {
         return false
@@ -308,7 +368,7 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
       if (onlyTargetCriteria) {
         if (selectedStatuses.length === 0) {
           // Default unconstrained view: strictly enforce unified target eligibility predicate
-          if (selectedExperience.length === 0 && selectedFresherCategories.length === 0) {
+          if (selectedExperience.length === 0 && selectedFresherCategories.length === 0 && !only2026Graduates && !onlyFreshers && !only0To2Yoe && !onlyInternships && !onlyUnspecified) {
             if (!isTargetEligibleRole(job)) return false
           } else {
             // User clicked specific experience or category chip; exclude closed
@@ -336,6 +396,11 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
     onlyIndiaEligible,
     onlyWorldwideRemote,
     only2026OrFresher,
+    only2026Graduates,
+    onlyFreshers,
+    only0To2Yoe,
+    onlyInternships,
+    onlyUnspecified,
     onlyTargetCriteria,
     onlyJavaSpringBoot,
     onlyExactJobPages,
@@ -385,9 +450,14 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
         {/* 1. All Active SWE */}
         <button
           type="button"
-          className={`stat-card ${selectedFresherCategories.length === 0 && !onlyIndiaEligible && !onlyWorldwideRemote ? 'stat-card-active' : ''}`}
+          className={`stat-card ${selectedFresherCategories.length === 0 && !only2026Graduates && !onlyFreshers && !only0To2Yoe && !onlyInternships && !onlyUnspecified && !onlyIndiaEligible && !onlyWorldwideRemote ? 'stat-card-active' : ''}`}
           onClick={() => {
             setSelectedFresherCategories([])
+            setOnly2026Graduates(false)
+            setOnlyFreshers(false)
+            setOnly0To2Yoe(false)
+            setOnlyInternships(false)
+            setOnlyUnspecified(false)
             setOnlyIndiaEligible(false)
             setOnlyWorldwideRemote(false)
             setCurrentPage(1)
@@ -396,7 +466,7 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
             cursor: 'pointer',
             padding: '10px 12px',
             background: 'var(--bg-card)',
-            border: selectedFresherCategories.length === 0 && !onlyIndiaEligible && !onlyWorldwideRemote ? '1px solid var(--accent-cyan)' : '1px solid var(--border-subtle)',
+            border: selectedFresherCategories.length === 0 && !only2026Graduates && !onlyFreshers && !only0To2Yoe && !onlyInternships && !onlyUnspecified && !onlyIndiaEligible && !onlyWorldwideRemote ? '1px solid var(--accent-cyan)' : '1px solid var(--border-subtle)',
             borderRadius: '8px',
             textAlign: 'left',
           }}
@@ -406,73 +476,107 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
           <div style={{ fontSize: '10px', color: 'var(--text-muted)' }}>Verified open roles</div>
         </button>
 
-        {/* 2. Confirmed Fresher / New Grad */}
+        {/* 2. 2026 Batch Eligible */}
         <button
           type="button"
-          className={`stat-card ${selectedFresherCategories.includes('confirmed_fresher_new_grad') ? 'stat-card-active' : ''}`}
-          onClick={() => toggleFresherCategory('confirmed_fresher_new_grad')}
+          className={`stat-card ${only2026Graduates ? 'stat-card-active' : ''}`}
+          onClick={() => {
+            setOnly2026Graduates(!only2026Graduates)
+            setCurrentPage(1)
+          }}
           style={{
             cursor: 'pointer',
             padding: '10px 12px',
-            background: selectedFresherCategories.includes('confirmed_fresher_new_grad') ? 'rgba(56, 189, 248, 0.12)' : 'var(--bg-card)',
-            border: selectedFresherCategories.includes('confirmed_fresher_new_grad') ? '1px solid var(--accent-cyan)' : '1px solid var(--border-subtle)',
+            background: only2026Graduates ? 'rgba(56, 189, 248, 0.18)' : 'var(--bg-card)',
+            border: only2026Graduates ? '1px solid var(--accent-cyan)' : '1px solid var(--border-subtle)',
             borderRadius: '8px',
             textAlign: 'left',
           }}
         >
-          <div style={{ fontSize: '10.5px', color: 'var(--accent-cyan)', textTransform: 'uppercase', fontWeight: 600 }}>Confirmed fresher/new-grad</div>
+          <div style={{ fontSize: '10.5px', color: 'var(--accent-cyan)', textTransform: 'uppercase', fontWeight: 600 }}>🎓 2026 Batch Eligible</div>
+          <div style={{ fontSize: '18px', fontWeight: 700, color: 'var(--accent-cyan)', marginTop: '2px' }}>{metrics.graduates2026}</div>
+          <div style={{ fontSize: '10px', color: 'var(--text-muted)' }}>Class of 2026 / Campus</div>
+        </button>
+
+        {/* 3. Confirmed Fresher / New Grad */}
+        <button
+          type="button"
+          className={`stat-card ${selectedFresherCategories.includes('confirmed_fresher_new_grad') || onlyFreshers ? 'stat-card-active' : ''}`}
+          onClick={() => {
+            setOnlyFreshers(!onlyFreshers)
+            setCurrentPage(1)
+          }}
+          style={{
+            cursor: 'pointer',
+            padding: '10px 12px',
+            background: selectedFresherCategories.includes('confirmed_fresher_new_grad') || onlyFreshers ? 'rgba(56, 189, 248, 0.12)' : 'var(--bg-card)',
+            border: selectedFresherCategories.includes('confirmed_fresher_new_grad') || onlyFreshers ? '1px solid var(--accent-cyan)' : '1px solid var(--border-subtle)',
+            borderRadius: '8px',
+            textAlign: 'left',
+          }}
+        >
+          <div style={{ fontSize: '10.5px', color: 'var(--accent-cyan)', textTransform: 'uppercase', fontWeight: 600 }}>Confirmed fresher (0 YOE)</div>
           <div style={{ fontSize: '18px', fontWeight: 700, color: 'var(--accent-cyan)', marginTop: '2px' }}>{metrics.confirmedFresher}</div>
-          <div style={{ fontSize: '10px', color: 'var(--text-muted)' }}>2026 Batch / GET / 0 YOE</div>
+          <div style={{ fontSize: '10px', color: 'var(--text-muted)' }}>0 YOE / GET / Degree Holders</div>
         </button>
 
-        {/* 3. Early-career — experience required */}
+        {/* 4. Early-career — 0–2 YOE */}
         <button
           type="button"
-          className={`stat-card ${selectedFresherCategories.includes('confirmed_0_to_2_yoe') ? 'stat-card-active' : ''}`}
-          onClick={() => toggleFresherCategory('confirmed_0_to_2_yoe')}
+          className={`stat-card ${selectedFresherCategories.includes('confirmed_0_to_2_yoe') || only0To2Yoe ? 'stat-card-active' : ''}`}
+          onClick={() => {
+            setOnly0To2Yoe(!only0To2Yoe)
+            setCurrentPage(1)
+          }}
           style={{
             cursor: 'pointer',
             padding: '10px 12px',
-            background: selectedFresherCategories.includes('confirmed_0_to_2_yoe') ? 'rgba(16, 185, 129, 0.12)' : 'var(--bg-card)',
-            border: selectedFresherCategories.includes('confirmed_0_to_2_yoe') ? '1px solid var(--accent-emerald)' : '1px solid var(--border-subtle)',
+            background: selectedFresherCategories.includes('confirmed_0_to_2_yoe') || only0To2Yoe ? 'rgba(16, 185, 129, 0.12)' : 'var(--bg-card)',
+            border: selectedFresherCategories.includes('confirmed_0_to_2_yoe') || only0To2Yoe ? '1px solid var(--accent-emerald)' : '1px solid var(--border-subtle)',
             borderRadius: '8px',
             textAlign: 'left',
           }}
         >
-          <div style={{ fontSize: '10.5px', color: 'var(--accent-emerald)', textTransform: 'uppercase', fontWeight: 600 }}>Early-career — experience required</div>
+          <div style={{ fontSize: '10.5px', color: 'var(--accent-emerald)', textTransform: 'uppercase', fontWeight: 600 }}>Early-career (0–2 YOE)</div>
           <div style={{ fontSize: '18px', fontWeight: 700, color: 'var(--accent-emerald)', marginTop: '2px' }}>{metrics.confirmed0to2}</div>
-          <div style={{ fontSize: '10px', color: 'var(--text-muted)' }}>1+ YOE / Prior Exp Required</div>
+          <div style={{ fontSize: '10px', color: 'var(--text-muted)' }}>0–2 YOE / SDE I / Associate</div>
         </button>
 
-        {/* 4. Internship — enrollment required */}
+        {/* 5. Internship — enrollment required */}
         <button
           type="button"
-          className={`stat-card ${selectedFresherCategories.includes('eligible_internship') ? 'stat-card-active' : ''}`}
-          onClick={() => toggleFresherCategory('eligible_internship')}
+          className={`stat-card ${selectedFresherCategories.includes('eligible_internship') || onlyInternships ? 'stat-card-active' : ''}`}
+          onClick={() => {
+            setOnlyInternships(!onlyInternships)
+            setCurrentPage(1)
+          }}
           style={{
             cursor: 'pointer',
             padding: '10px 12px',
-            background: selectedFresherCategories.includes('eligible_internship') ? 'rgba(192, 132, 252, 0.12)' : 'var(--bg-card)',
-            border: selectedFresherCategories.includes('eligible_internship') ? '1px solid #c084fc' : '1px solid var(--border-subtle)',
+            background: selectedFresherCategories.includes('eligible_internship') || onlyInternships ? 'rgba(192, 132, 252, 0.12)' : 'var(--bg-card)',
+            border: selectedFresherCategories.includes('eligible_internship') || onlyInternships ? '1px solid #c084fc' : '1px solid var(--border-subtle)',
             borderRadius: '8px',
             textAlign: 'left',
           }}
         >
-          <div style={{ fontSize: '10.5px', color: '#c084fc', textTransform: 'uppercase', fontWeight: 600 }}>Internship — enrollment required</div>
+          <div style={{ fontSize: '10.5px', color: '#c084fc', textTransform: 'uppercase', fontWeight: 600 }}>SWE Internships</div>
           <div style={{ fontSize: '18px', fontWeight: 700, color: '#c084fc', marginTop: '2px' }}>{metrics.eligibleInternships}</div>
-          <div style={{ fontSize: '10px', color: 'var(--text-muted)' }}>Enrolled student status required</div>
+          <div style={{ fontSize: '10px', color: 'var(--text-muted)' }}>Enrolled student status</div>
         </button>
 
-        {/* 5. Experience not specified */}
+        {/* 6. Experience not specified */}
         <button
           type="button"
-          className={`stat-card ${selectedFresherCategories.includes('experience_not_specified') ? 'stat-card-active' : ''}`}
-          onClick={() => toggleFresherCategory('experience_not_specified')}
+          className={`stat-card ${selectedFresherCategories.includes('experience_not_specified') || onlyUnspecified ? 'stat-card-active' : ''}`}
+          onClick={() => {
+            setOnlyUnspecified(!onlyUnspecified)
+            setCurrentPage(1)
+          }}
           style={{
             cursor: 'pointer',
             padding: '10px 12px',
-            background: selectedFresherCategories.includes('experience_not_specified') ? 'rgba(245, 158, 11, 0.12)' : 'var(--bg-card)',
-            border: selectedFresherCategories.includes('experience_not_specified') ? '1px solid var(--accent-amber)' : '1px solid var(--border-subtle)',
+            background: selectedFresherCategories.includes('experience_not_specified') || onlyUnspecified ? 'rgba(245, 158, 11, 0.12)' : 'var(--bg-card)',
+            border: selectedFresherCategories.includes('experience_not_specified') || onlyUnspecified ? '1px solid var(--accent-amber)' : '1px solid var(--border-subtle)',
             borderRadius: '8px',
             textAlign: 'left',
           }}
@@ -482,7 +586,7 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
           <div style={{ fontSize: '10px', color: 'var(--text-muted)' }}>Omitted / Unspecified</div>
         </button>
 
-        {/* 6. Jobs Open in India */}
+        {/* 7. Jobs Open in India */}
         <button
           type="button"
           className={`stat-card ${onlyIndiaEligible ? 'stat-card-active' : ''}`}
@@ -504,7 +608,7 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
           <div style={{ fontSize: '10px', color: 'var(--text-muted)' }}>On-Site, Hybrid, Remote</div>
         </button>
 
-        {/* 7. Worldwide Remote Open to India */}
+        {/* 8. Worldwide Remote Open to India */}
         <button
           type="button"
           className={`stat-card ${onlyWorldwideRemote ? 'stat-card-active' : ''}`}
@@ -572,6 +676,62 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
           </button>
           <button
             type="button"
+            data-testid="filter-2026-graduates"
+            className={`filter-pill-btn ${only2026Graduates ? 'active' : ''}`}
+            onClick={() => {
+              setOnly2026Graduates(!only2026Graduates)
+              setCurrentPage(1)
+            }}
+            style={{
+              fontWeight: 600,
+              color: only2026Graduates ? 'var(--accent-cyan)' : undefined,
+              borderColor: only2026Graduates ? 'var(--accent-cyan)' : undefined,
+            }}
+          >
+            🎓 2026 Graduates ({metrics.graduates2026})
+          </button>
+          <button
+            type="button"
+            className={`filter-pill-btn ${onlyFreshers ? 'active' : ''}`}
+            onClick={() => {
+              setOnlyFreshers(!onlyFreshers)
+              setCurrentPage(1)
+            }}
+          >
+            🐣 Freshers (0 YOE) ({metrics.confirmedFresher})
+          </button>
+          <button
+            type="button"
+            className={`filter-pill-btn ${only0To2Yoe ? 'active' : ''}`}
+            onClick={() => {
+              setOnly0To2Yoe(!only0To2Yoe)
+              setCurrentPage(1)
+            }}
+          >
+            💼 0–2 YOE ({metrics.confirmed0to2})
+          </button>
+          <button
+            type="button"
+            className={`filter-pill-btn ${onlyInternships ? 'active' : ''}`}
+            onClick={() => {
+              setOnlyInternships(!onlyInternships)
+              setCurrentPage(1)
+            }}
+          >
+            🎒 Internships ({metrics.eligibleInternships})
+          </button>
+          <button
+            type="button"
+            className={`filter-pill-btn ${onlyUnspecified ? 'active' : ''}`}
+            onClick={() => {
+              setOnlyUnspecified(!onlyUnspecified)
+              setCurrentPage(1)
+            }}
+          >
+            ❓ Exp. Unspecified ({metrics.unspecifiedExp})
+          </button>
+          <button
+            type="button"
             className={`filter-pill-btn ${onlyJavaSpringBoot ? 'active' : ''}`}
             onClick={() => setOnlyJavaSpringBoot(!onlyJavaSpringBoot)}
           >
@@ -579,17 +739,10 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
           </button>
           <button
             type="button"
-            className={`filter-pill-btn ${selectedCategories.includes('backend_developer') ? 'active' : ''}`}
-            onClick={() => toggleCategory('backend_developer')}
-          >
-            ⚙ Backend Developer
-          </button>
-          <button
-            type="button"
             className={`filter-pill-btn ${onlyIndiaEligible ? 'active' : ''}`}
             onClick={() => setOnlyIndiaEligible(!onlyIndiaEligible)}
           >
-            🇮🇳 India & Worldwide Remote
+            🇮🇳 India & Remote
           </button>
           <button
             type="button"
@@ -604,20 +757,6 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
             onClick={() => setSelectedType(prev => (prev === 'full_time' ? 'all' : 'full_time'))}
           >
             🏢 Full-Time Roles
-          </button>
-          <button
-            type="button"
-            className={`filter-pill-btn ${selectedFresherCategories.includes('confirmed_0_to_2_yoe') ? 'active' : ''}`}
-            onClick={() => toggleFresherCategory('confirmed_0_to_2_yoe')}
-          >
-            ⚡ 0–2 YOE
-          </button>
-          <button
-            type="button"
-            className={`filter-pill-btn ${selectedCategories.includes('internship_graduate_program') ? 'active' : ''}`}
-            onClick={() => toggleCategory('internship_graduate_program')}
-          >
-            💼 Internships
           </button>
         </div>
         <div>

@@ -17,6 +17,7 @@ import {
   ChevronUp,
   Clock,
   Info,
+  GraduationCap,
 } from 'lucide-react'
 import type { JobListing } from '../../types/job'
 import { getLinkActionDescriptor } from '../../services/verification/urlVerifier'
@@ -137,6 +138,28 @@ export const JobDetailDrawer: React.FC<JobDetailDrawerProps> = ({
         </div>
 
         <div className="drawer-content">
+          {/* 2026 Batch Graduate Notice */}
+          {(job.eligibility?.accepts2026Grads || job.experienceLevel === '2026_graduate') && (
+            <div
+              style={{
+                padding: '10px 14px',
+                borderRadius: 'var(--radius-md)',
+                background: 'rgba(56, 189, 248, 0.12)',
+                border: '1px solid rgba(56, 189, 248, 0.35)',
+                color: 'var(--accent-cyan)',
+                fontSize: '12.5px',
+                display: 'flex',
+                alignItems: 'center',
+                gap: '8px',
+              }}
+            >
+              <GraduationCap size={16} style={{ flexShrink: 0 }} />
+              <span>
+                <strong>2026 Batch Eligible:</strong> Open to candidates graduating in the class of 2026 or fresh engineering graduates.
+              </span>
+            </div>
+          )}
+
           {/* Internship Enrollment Notice (Visible Before Applying) */}
           {(strictLabel === 'Internship — enrollment required' || job.employmentType === 'internship') && (
             <div

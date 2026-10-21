@@ -23,6 +23,7 @@ import { discoveryEngine } from './services/connectors/discoveryEngine'
 export function App() {
   const [activeTab, setActiveTab] = useState<ActiveTab>('discover')
   const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState(false)
+  const [discoverInitialQuery, setDiscoverInitialQuery] = useState('')
 
   // Data states
   const [jobs, setJobs] = useState<JobListing[]>([])
@@ -217,6 +218,7 @@ export function App() {
           <DiscoverView
             jobs={jobs}
             savedJobIds={savedJobIds}
+            initialSearchQuery={discoverInitialQuery}
             onToggleSave={handleToggleSave}
             onTrackApplication={handleTrackApplication}
           />
@@ -252,7 +254,8 @@ export function App() {
         {activeTab === 'companies' && (
           <CompanyDirectoryView
             jobs={jobs}
-            onSelectCompanyJobs={_companyName => {
+            onSelectCompanyJobs={companyName => {
+              setDiscoverInitialQuery(companyName)
               setActiveTab('discover')
             }}
           />

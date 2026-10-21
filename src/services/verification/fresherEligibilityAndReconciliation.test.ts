@@ -344,7 +344,8 @@ describe('JobRadar — Production Integrity and Fresher Job Discovery', () => {
       )
       expect(res.level).toBe('0_to_1_yoe')
       expect(res.acceptsFreshers).toBe(true)
-      expect(res.accepts2026).toBe(true)
+      // Phase 6A Rule: A fresh-graduate label alone must not establish 2026 batch eligibility
+      expect(res.accepts2026).toBe(false)
       expect(res.maxExperienceYears).toBe(2)
     })
   })

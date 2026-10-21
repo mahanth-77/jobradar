@@ -34,6 +34,8 @@
     "blockedOrRestricted": 20,
     "endpointUnavailable": 10,
     "needsVerification": 1,
-    "coveragePercentage": 100
+    "coveragePercentage": 10.8,
+    "automatedCoveragePercentage": 10.8,
+    "canonicalRegistryCoveragePercentage": 100
   }
 }

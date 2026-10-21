@@ -280,6 +280,12 @@ export const JobCard: React.FC<JobCardProps> = ({
           </span>
         )}
 
+        {(job.eligibility?.accepts2026Grads || job.experienceLevel === '2026_graduate') && (
+          <span className="job-pill" style={{ color: '#38bdf8', borderColor: 'rgba(56, 189, 248, 0.4)', background: 'rgba(56, 189, 248, 0.1)', fontWeight: 600 }}>
+            🎓 2026 Batch
+          </span>
+        )}
+
         {isIndiaEligible(job) && (
           <span className="job-pill" style={{ color: '#34d399', borderColor: 'rgba(52, 211, 153, 0.35)', background: 'rgba(52, 211, 153, 0.08)' }}>
             🇮🇳 India Eligible

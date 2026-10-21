@@ -149,4 +149,38 @@ describe('DiscoverView Component', () => {
     // Active jobs should be filtered out
     expect(screen.queryByText('Canonical')).not.toBeInTheDocument()
   })
+
+  it('filters specifically for 2026 Graduates when the dedicated 2026 Graduates filter is clicked', () => {
+    render(
+      <DiscoverView
+        jobs={DEMO_JOBS}
+        savedJobIds={[]}
+        onToggleSave={vi.fn()}
+        onTrackApplication={vi.fn()}
+      />
+    )
+
+    // Click the dedicated 2026 Graduates filter button
+    const grad2026Btn = screen.getByTestId('filter-2026-graduates')
+    fireEvent.click(grad2026Btn)
+
+    // Canonical is 2026 Graduate eligible in mock jobs
+    expect(screen.getByText('Canonical')).toBeInTheDocument()
+  })
+
+  it('pre-populates search query when initialSearchQuery prop is provided from Company Directory', () => {
+    render(
+      <DiscoverView
+        jobs={DEMO_JOBS}
+        savedJobIds={[]}
+        initialSearchQuery="GitLab"
+        onToggleSave={vi.fn()}
+        onTrackApplication={vi.fn()}
+      />
+    )
+
+    expect(screen.getByText('GitLab')).toBeInTheDocument()
+    expect(screen.queryByText('Canonical')).not.toBeInTheDocument()
+  })
 })
+

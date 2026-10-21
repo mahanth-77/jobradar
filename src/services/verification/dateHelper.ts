@@ -17,6 +17,22 @@ export function getJobPostingDateInfo(job: Partial<JobListing>): JobPostingDateI
   const meta = (job.rawMetadata || {}) as Record<string, unknown>
   const now = Date.now()
 
+  // 0. Explicit originalPostingDate on job model
+  if (job.originalPostingDate && typeof job.originalPostingDate === 'string') {
+    const d = new Date(job.originalPostingDate)
+    if (!isNaN(d.getTime())) {
+      const diffMs = now - d.getTime()
+      const ageDays = Math.max(0, Math.floor(diffMs / (1000 * 60 * 60 * 24)))
+      return {
+        postingDate: d.toLocaleDateString(),
+        ageDays,
+        source: 'ats_released_date',
+        displayLabel: ageDays === 0 ? 'Posted today' : `Posted ${ageDays}d ago`,
+        isKnown: true,
+      }
+    }
+  }
+
   // 1. SmartRecruiters releasedDate
   if (meta.releasedDate && typeof meta.releasedDate === 'string') {
     const d = new Date(meta.releasedDate)
