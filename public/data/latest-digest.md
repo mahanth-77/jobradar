@@ -1,251 +1,467 @@
 # JobRadar Daily Opportunity Digest
-**Scan ID:** `scan-2026-10-20T13-52-55-249Z` | **Generated At:** 2026-10-20T13:52:55.413Z | **Status:** PARTIAL_FAILURE
+**Scan ID:** `scan-2026-10-21T07-19-49-555Z` | **Generated At:** 2026-10-21T07:19:49.706Z | **Status:** PARTIAL_FAILURE
 
 ## Executive Summary
 | Metric | Count |
 | :--- | :--- |
-| Total Active Verified Jobs | **4247** |
-| Newly Discovered Listings | **+43** |
-| Materially Changed Listings | **101** |
-| Confirmed Closed Requisitions | **2768** |
-| Explicitly Eligible 2026 / Freshers | **243** |
-| India-Eligible Remote / Onsite Roles | **546** |
-| Unspecified Experience Roles | **877** |
-| Source Sync Failures | **16** |
+| Total Active Verified Jobs | **4517** |
+| Newly Discovered Listings | **+104** |
+| Materially Changed Listings | **108** |
+| Confirmed Closed Requisitions | **2645** |
+| Explicitly Eligible 2026 / Freshers | **264** |
+| India-Eligible Remote / Onsite Roles | **623** |
+| Unspecified Experience Roles | **895** |
+| Source Sync Failures | **15** |
 
 ## Source Audit & Pipeline Health
 | Source | Status | Fetched | Ingested | New | Closed | Notes |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| Atlan (ASHBY) | `success` | 7 | 7 | +0 | 0 | All listings verified |
-| Perplexity AI (ASHBY) | `success` | 133 | 133 | +2 | 0 | All listings verified |
+| Atlan (ASHBY) | `success` | 6 | 6 | +0 | 0 | All listings verified |
 | Groww (GREENHOUSE) | `success` | 10 | 10 | +0 | 0 | All listings verified |
-| Cursor (Anysphere) (ASHBY) | `success` | 133 | 133 | +0 | 0 | All listings verified |
-| InMobi (GREENHOUSE) | `success` | 80 | 80 | +0 | 0 | All listings verified |
-| OpenAI (ASHBY) | `success` | 807 | 807 | +0 | 0 | All listings verified |
-| LangChain (ASHBY) | `success` | 104 | 104 | +0 | 0 | All listings verified |
-| Linear (ASHBY) | `success` | 27 | 27 | +0 | 0 | All listings verified |
-| Cohere (ASHBY) | `success` | 116 | 116 | +0 | 0 | All listings verified |
-| Canonical (GREENHOUSE) | `success` | 309 | 309 | +0 | 0 | All listings verified |
-| Supabase (ASHBY) | `success` | 52 | 52 | +0 | 0 | All listings verified |
-| Resend (ASHBY) | `success` | 14 | 14 | +0 | 0 | All listings verified |
-| Modal Labs (ASHBY) | `success` | 43 | 43 | +0 | 0 | All listings verified |
-| GitLab (GREENHOUSE) | `success` | 231 | 231 | +1 | 0 | All listings verified |
-| Sentry (ASHBY) | `success` | 45 | 45 | +0 | 0 | All listings verified |
-| Browserbase (ASHBY) | `success` | 9 | 9 | +0 | 0 | All listings verified |
-| Replit (ASHBY) | `success` | 59 | 59 | +0 | 0 | All listings verified |
-| Rubrik (GREENHOUSE) | `success` | 140 | 140 | +1 | 0 | All listings verified |
-| Stripe (GREENHOUSE) | `success` | 727 | 727 | +3 | 0 | All listings verified |
 | CRED (LEVER) | `success` | 9 | 9 | +0 | 0 | All listings verified |
-| Anthropic (GREENHOUSE) | `success` | 668 | 668 | +0 | 0 | All listings verified |
-| Datadog (GREENHOUSE) | `success` | 432 | 432 | +0 | 0 | All listings verified |
-| Databricks (GREENHOUSE) | `success` | 900 | 900 | +0 | 0 | All listings verified |
-| Okta (GREENHOUSE) | `success` | 392 | 392 | +1 | 1 | All listings verified |
-| Cloudflare (GREENHOUSE) | `success` | 436 | 436 | +0 | 0 | All listings verified |
-| MongoDB (GREENHOUSE) | `success` | 397 | 397 | +0 | 0 | All listings verified |
-| Coinbase (GREENHOUSE) | `success` | 226 | 226 | +1 | 0 | All listings verified |
-| Ramp (ASHBY) | `success` | 169 | 169 | +1 | 0 | All listings verified |
-| Airbnb (GREENHOUSE) | `success` | 179 | 179 | +0 | 0 | All listings verified |
-| Brex (GREENHOUSE) | `success` | 261 | 261 | +0 | 0 | All listings verified |
-| Elastic (GREENHOUSE) | `success` | 376 | 376 | +0 | 3 | All listings verified |
-| Figma (GREENHOUSE) | `success` | 141 | 141 | +0 | 0 | All listings verified |
-| Samsara (GREENHOUSE) | `success` | 264 | 264 | +1 | 0 | All listings verified |
-| Reddit (GREENHOUSE) | `success` | 153 | 153 | +0 | 0 | All listings verified |
-| Pinterest (GREENHOUSE) | `success` | 155 | 155 | +0 | 0 | All listings verified |
-| Robinhood (GREENHOUSE) | `success` | 151 | 151 | +0 | 0 | All listings verified |
-| Twilio (GREENHOUSE) | `success` | 131 | 131 | +0 | 2 | All listings verified |
-| Instacart (GREENHOUSE) | `success` | 123 | 123 | +0 | 0 | All listings verified |
-| Coursera (GREENHOUSE) | `success` | 25 | 25 | +0 | 0 | All listings verified |
-| Gusto (GREENHOUSE) | `success` | 101 | 101 | +0 | 0 | All listings verified |
-| Vanta (ASHBY) | `success` | 85 | 85 | +0 | 0 | All listings verified |
-| Dropbox (GREENHOUSE) | `success` | 19 | 19 | +0 | 0 | All listings verified |
-| Cockroach Labs (GREENHOUSE) | `success` | 17 | 17 | +0 | 0 | All listings verified |
-| Druva (GREENHOUSE) | `success` | 33 | 33 | +0 | 0 | All listings verified |
-| Spotify (LEVER) | `success` | 81 | 81 | +0 | 1 | All listings verified |
-| Thoughtworks (GREENHOUSE) | `success` | 46 | 46 | +0 | 0 | All listings verified |
-| Duolingo (GREENHOUSE) | `success` | 63 | 63 | +0 | 0 | All listings verified |
-| Notion (ASHBY) | `success` | 135 | 135 | +3 | 0 | All listings verified |
-| Grafana Labs (GREENHOUSE) | `success` | 132 | 132 | +0 | 4 | All listings verified |
-| Snyk (ASHBY) | `success` | 27 | 27 | +0 | 0 | All listings verified |
-| PagerDuty (GREENHOUSE) | `success` | 58 | 58 | +0 | 0 | All listings verified |
-| Asana (GREENHOUSE) | `success` | 106 | 106 | +3 | 2 | All listings verified |
-| ElevenLabs (ASHBY) | `success` | 157 | 157 | +2 | 0 | All listings verified |
-| Netradyne (GREENHOUSE) | `success` | 29 | 29 | +0 | 0 | All listings verified |
-| Scale AI (GREENHOUSE) | `success` | 184 | 184 | +3 | 0 | All listings verified |
-| Snowflake (ASHBY) | `success` | 360 | 360 | +2 | 2 | All listings verified |
-| Sigmoid (GREENHOUSE) | `success` | 36 | 36 | +1 | 0 | All listings verified |
-| Rockstar Games (GREENHOUSE) | `success` | 25 | 25 | +0 | 0 | All listings verified |
-| Observe.AI (GREENHOUSE) | `success` | 9 | 9 | +0 | 0 | All listings verified |
-| Sarvam AI (ASHBY) | `success` | 42 | 42 | +0 | 0 | All listings verified |
-| CloudSEK (GREENHOUSE) | `success` | 15 | 15 | +0 | 0 | All listings verified |
-| Epic Games (GREENHOUSE) | `success` | 139 | 139 | +6 | 0 | All listings verified |
-| Affirm (GREENHOUSE) | `success` | 215 | 215 | +5 | 0 | All listings verified |
-| Zeta (LEVER) | `success` | 24 | 24 | +0 | 0 | All listings verified |
-| Pure Storage (GREENHOUSE) | `success` | 375 | 375 | +0 | 0 | All listings verified |
-| Zscaler (GREENHOUSE) | `success` | 361 | 361 | +0 | 0 | All listings verified |
-| Toyota Connected (GREENHOUSE) | `success` | 2 | 2 | +0 | 0 | All listings verified |
+| Perplexity AI (ASHBY) | `success` | 134 | 134 | +1 | 0 | All listings verified |
+| InMobi (GREENHOUSE) | `success` | 81 | 81 | +0 | 0 | All listings verified |
 | Meesho (LEVER) | `success` | 59 | 59 | +0 | 0 | All listings verified |
+| Rubrik (GREENHOUSE) | `success` | 142 | 142 | +0 | 0 | All listings verified |
+| Linear (ASHBY) | `success` | 29 | 29 | +1 | 0 | All listings verified |
+| LangChain (ASHBY) | `success` | 104 | 104 | +0 | 0 | All listings verified |
+| Sentry (ASHBY) | `success` | 45 | 45 | +0 | 0 | All listings verified |
+| Cursor (Anysphere) (ASHBY) | `success` | 134 | 134 | +0 | 0 | All listings verified |
+| Modal Labs (ASHBY) | `success` | 43 | 43 | +0 | 0 | All listings verified |
+| Browserbase (ASHBY) | `success` | 9 | 9 | +0 | 0 | All listings verified |
+| Canonical (GREENHOUSE) | `success` | 310 | 310 | +0 | 0 | All listings verified |
+| GitLab (GREENHOUSE) | `success` | 232 | 232 | +1 | 1 | All listings verified |
+| Resend (ASHBY) | `success` | 14 | 14 | +0 | 0 | All listings verified |
+| Supabase (ASHBY) | `success` | 55 | 55 | +0 | 0 | All listings verified |
+| Replit (ASHBY) | `success` | 54 | 54 | +0 | 4 | All listings verified |
+| Cohere (ASHBY) | `success` | 116 | 116 | +0 | 0 | All listings verified |
+| MongoDB (GREENHOUSE) | `success` | 395 | 395 | +3 | 0 | All listings verified |
+| Spotify (LEVER) | `success` | 81 | 81 | +0 | 0 | All listings verified |
+| Palantir (LEVER) | `success` | 306 | 306 | +2 | 0 | All listings verified |
+| Datadog (GREENHOUSE) | `success` | 434 | 434 | +1 | 1 | All listings verified |
+| Stripe (GREENHOUSE) | `success` | 732 | 732 | +6 | 1 | All listings verified |
+| OpenAI (ASHBY) | `success` | 808 | 808 | +2 | 1 | All listings verified |
+| Cloudflare (GREENHOUSE) | `success` | 438 | 438 | +1 | 0 | All listings verified |
+| Anthropic (GREENHOUSE) | `success` | 673 | 673 | +2 | 0 | All listings verified |
+| Coinbase (GREENHOUSE) | `success` | 230 | 230 | +3 | 1 | All listings verified |
+| Airbnb (GREENHOUSE) | `success` | 182 | 182 | +4 | 2 | All listings verified |
+| Ramp (ASHBY) | `success` | 169 | 169 | +1 | 1 | All listings verified |
+| Figma (GREENHOUSE) | `success` | 141 | 141 | +1 | 2 | All listings verified |
+| Brex (GREENHOUSE) | `success` | 263 | 263 | +0 | 0 | All listings verified |
+| Samsara (GREENHOUSE) | `success` | 285 | 285 | +0 | 2 | All listings verified |
+| Reddit (GREENHOUSE) | `success` | 155 | 155 | +4 | 0 | All listings verified |
+| Okta (GREENHOUSE) | `success` | 396 | 396 | +1 | 4 | All listings verified |
+| Databricks (GREENHOUSE) | `success` | 900 | 900 | +0 | 1 | All listings verified |
+| Pinterest (GREENHOUSE) | `success` | 157 | 157 | +1 | 0 | All listings verified |
+| Coursera (GREENHOUSE) | `success` | 28 | 28 | +0 | 0 | All listings verified |
+| Instacart (GREENHOUSE) | `success` | 125 | 125 | +2 | 0 | All listings verified |
+| Dropbox (GREENHOUSE) | `success` | 21 | 21 | +0 | 0 | All listings verified |
+| Duolingo (GREENHOUSE) | `success` | 62 | 62 | +0 | 0 | All listings verified |
+| Vanta (ASHBY) | `success` | 85 | 85 | +0 | 0 | All listings verified |
+| Cockroach Labs (GREENHOUSE) | `success` | 15 | 15 | +0 | 0 | All listings verified |
+| Elastic (GREENHOUSE) | `success` | 371 | 371 | +3 | 0 | All listings verified |
+| Robinhood (GREENHOUSE) | `success` | 156 | 156 | +1 | 0 | All listings verified |
+| Twilio (GREENHOUSE) | `success` | 132 | 132 | +4 | 1 | All listings verified |
+| Druva (GREENHOUSE) | `success` | 32 | 32 | +1 | 0 | All listings verified |
+| Thoughtworks (GREENHOUSE) | `success` | 42 | 42 | +1 | 0 | All listings verified |
+| Snyk (ASHBY) | `success` | 28 | 28 | +0 | 0 | All listings verified |
+| Gusto (GREENHOUSE) | `success` | 100 | 100 | +1 | 0 | All listings verified |
+| PagerDuty (GREENHOUSE) | `success` | 54 | 54 | +0 | 0 | All listings verified |
+| ElevenLabs (ASHBY) | `success` | 156 | 156 | +0 | 0 | All listings verified |
+| Asana (GREENHOUSE) | `success` | 104 | 104 | +0 | 0 | All listings verified |
+| Notion (ASHBY) | `success` | 135 | 135 | +2 | 0 | All listings verified |
+| Sigmoid (GREENHOUSE) | `success` | 36 | 36 | +0 | 0 | All listings verified |
+| Grafana Labs (GREENHOUSE) | `success` | 133 | 133 | +2 | 0 | All listings verified |
+| Netradyne (GREENHOUSE) | `success` | 28 | 28 | +0 | 0 | All listings verified |
+| Observe.AI (GREENHOUSE) | `success` | 9 | 9 | +0 | 0 | All listings verified |
 | Pocket FM (LEVER) | `success` | 9 | 9 | +0 | 0 | All listings verified |
-| Palantir (LEVER) | `success` | 309 | 309 | +7 | 11 | All listings verified |
-| ixigo (SMARTRECRUITERS) | `success` | 10 | 10 | +0 | 0 | All listings verified |
+| Affirm (GREENHOUSE) | `success` | 219 | 219 | +2 | 0 | All listings verified |
+| Rockstar Games (GREENHOUSE) | `success` | 25 | 25 | +0 | 0 | All listings verified |
+| Zeta (LEVER) | `success` | 24 | 24 | +1 | 0 | All listings verified |
 | Safe Security (LEVER) | `success` | 20 | 20 | +0 | 0 | All listings verified |
+| CloudSEK (GREENHOUSE) | `success` | 15 | 15 | +0 | 0 | All listings verified |
+| Scale AI (GREENHOUSE) | `success` | 178 | 178 | +8 | 1 | All listings verified |
+| Sarvam AI (ASHBY) | `success` | 42 | 42 | +0 | 0 | All listings verified |
+| Epic Games (GREENHOUSE) | `success` | 139 | 139 | +2 | 0 | All listings verified |
+| Toyota Connected (GREENHOUSE) | `success` | 2 | 2 | +0 | 0 | All listings verified |
+| Snowflake (ASHBY) | `success` | 361 | 361 | +3 | 0 | All listings verified |
+| Pure Storage (GREENHOUSE) | `success` | 375 | 375 | +2 | 1 | All listings verified |
+| Zscaler (GREENHOUSE) | `success` | 354 | 354 | +6 | 2 | All listings verified |
 | NVIDIA (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 400 on page 1 (offset: 0) |
 | Broadcom (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 400 on page 1 (offset: 0) |
-| Lendingkart (SMARTRECRUITERS) | `success` | 1 | 1 | +0 | 0 | All listings verified |
 | Adobe (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 400 on page 1 (offset: 0) |
-| Freshworks (SMARTRECRUITERS) | `success` | 125 | 125 | +3 | 0 | All listings verified |
+| ixigo (SMARTRECRUITERS) | `success` | 10 | 10 | +2 | 0 | All listings verified |
 | Workday (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 400 on page 1 (offset: 0) |
-| Target (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 400 on page 1 (offset: 0) |
 | PayPal (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 400 on page 1 (offset: 0) |
 | CrowdStrike (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 400 on page 1 (offset: 0) |
-| Cadence Design Systems (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 400 on page 1 (offset: 0) |
-| Mastercard (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 400 on page 1 (offset: 0) |
+| Target (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 400 on page 1 (offset: 0) |
 | Red Hat (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 400 on page 1 (offset: 0) |
-| Endava (SMARTRECRUITERS) | `success` | 111 | 111 | +1 | 0 | All listings verified |
 | Salesforce (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 400 on page 1 (offset: 0) |
-| HP Inc. (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 400 on page 1 (offset: 0) |
-| eBay (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 400 on page 1 (offset: 0) |
+| Mastercard (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 400 on page 1 (offset: 0) |
+| Cadence Design Systems (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 400 on page 1 (offset: 0) |
 | Cisco (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 400 on page 1 (offset: 0) |
-| Swiggy (SMARTRECRUITERS) | `success` | 193 | 193 | +0 | 0 | All listings verified |
+| Lendingkart (SMARTRECRUITERS) | `success` | 1 | 1 | +1 | 0 | All listings verified |
+| eBay (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 400 on page 1 (offset: 0) |
 | Micron Technology (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 400 on page 1 (offset: 0) |
-| Western Digital (SMARTRECRUITERS) | `success` | 322 | 322 | +2 | 2 | All listings verified |
-| ServiceNow (SMARTRECRUITERS) | `success` | 674 | 674 | +4 | 0 | All listings verified |
-| Bosch (SMARTRECRUITERS) | `failed` | 0 | 0 | +0 | 0 | Source Bosch (SMARTRECRUITERS) failed: Timeout after 12000ms waiting for Bosch (SMARTRECRUITERS) |
+| Freshworks (SMARTRECRUITERS) | `success` | 125 | 125 | +3 | 0 | All listings verified |
+| HP Inc. (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 400 on page 1 (offset: 0) |
+| Endava (SMARTRECRUITERS) | `success` | 113 | 113 | +2 | 1 | All listings verified |
+| Swiggy (SMARTRECRUITERS) | `success` | 197 | 197 | +0 | 0 | All listings verified |
+| Western Digital (SMARTRECRUITERS) | `success` | 337 | 337 | +4 | 0 | All listings verified |
+| ServiceNow (SMARTRECRUITERS) | `success` | 700 | 700 | +22 | 9 | All listings verified |
+| Bosch (SMARTRECRUITERS) | `success` | 1250 | 1250 | +37 | 0 | All listings verified |
 
-## Newly Discovered Opportunities (43)
-- **[Senior Staff IAM Software Engineer](https://jobs.smartrecruiters.com/servicenow/744000146839589)** — ServiceNow
-  - **Location:** Remote (Santa Clara, California, United States) (remote, restricted_regions)
+## Newly Discovered Opportunities (104)
+- **[SAP S/4 HANA ABAP FULL STACK Feb'26](https://jobs.smartrecruiters.com/boschgroup/744000107262005)** — Bosch
+  - **Location:** Bengaluru, KA, India (on_site, not_remote)
+  - **Experience:** Experience not specified | **2026 Eligible:** No
+- **[Full stack (Angular & C#)](https://jobs.smartrecruiters.com/boschgroup/744000138994758)** — Bosch
+  - **Location:** hosur road bangalore, India (on_site, not_remote)
+  - **Experience:** Experience not specified | **2026 Eligible:** No
+- **[SAP BTP Full Stack Developer](https://jobs.smartrecruiters.com/boschgroup/744000148199029)** — Bosch
+  - **Location:** bangalore, India (on_site, not_remote)
+  - **Experience:** Experience not specified | **2026 Eligible:** No
+- **[Full Stack with C# & Angular](https://jobs.smartrecruiters.com/boschgroup/744000154171898)** — Bosch
+  - **Location:** hosur road bangalore, India (on_site, not_remote)
+  - **Experience:** Experience not specified | **2026 Eligible:** No
+- **[Full Stack with C# & Angular](https://jobs.smartrecruiters.com/boschgroup/744000154173617)** — Bosch
+  - **Location:** hosur road bangalore, India (on_site, not_remote)
+  - **Experience:** Experience not specified | **2026 Eligible:** No
+- **[Full Stack with C# & Angular](https://jobs.smartrecruiters.com/boschgroup/744000154602988)** — Bosch
+  - **Location:** hosur road bangalore, India (on_site, not_remote)
+  - **Experience:** Experience not specified | **2026 Eligible:** No
+- **[Senior Hardware Design Engineer – Braking Systems](https://jobs.smartrecruiters.com/boschgroup/744000154885918)** — Bosch
+  - **Location:** coimbatore, India (on_site, not_remote)
   - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Senior Staff Platform Engineer - Federal](https://jobs.smartrecruiters.com/servicenow/744000154139499)** — ServiceNow
+- **[Research Engineer – Generative AI and Computer Vision](https://jobs.smartrecruiters.com/BoschGroup/744000155700095-research-engineer-generative-ai-and-computer-vision?oga=true)** — Bosch
+  - **Location:** bengaluru, India (on_site, not_remote)
+  - **Experience:** Early-career — experience required | **2026 Eligible:** No
+- **[Full Stack with C# & Angular, Pune](https://jobs.smartrecruiters.com/BoschGroup/744000155761408-full-stack-with-c-angular-pune?oga=true)** — Bosch
+  - **Location:** hosur road bangalore, India (on_site, not_remote)
+  - **Experience:** Early-career — experience required | **2026 Eligible:** No
+- **[IN_Bosch Rexroth India _ Field Service Engineer/ Executive(Hydraulic System)_Ahmedabad](https://jobs.smartrecruiters.com/BoschGroup/744000155905259-in-bosch-rexroth-india-field-service-engineer-executive-hydraulic-system-ahmedabad?oga=true)** — Bosch
+  - **Location:** Ahmedabad, GUJARAT, India (on_site, not_remote)
+  - **Experience:** Early-career — experience required | **2026 Eligible:** No
+- **[Software Engineer at Bosch Thermotechnology AB](https://jobs.smartrecruiters.com/BoschGroup/744000155923010-software-engineer-at-bosch-thermotechnology-ab?oga=true)** — Bosch
+  - **Location:** Tranås, Jönköpings län, SE (on_site, not_remote)
+  - **Experience:** Experience not specified | **2026 Eligible:** No
+- **[Stagiaire Développeur Full Stack F/H](https://jobs.smartrecruiters.com/BoschGroup/744000155947364-stagiaire-developpeur-full-stack-f-h?oga=true)** — Bosch
+  - **Location:** Vénissieux, Auvergne-Rhône-Alpes, FR (on_site, not_remote)
+  - **Experience:** Experience not specified | **2026 Eligible:** No
+- **[Electronic Supplier Quality Engineer](https://jobs.smartrecruiters.com/BoschGroup/744000156356979-electronic-supplier-quality-engineer?oga=true)** — Bosch
+  - **Location:** Celaya, Gto., MX (on_site, not_remote)
+  - **Experience:** Early-career — experience required | **2026 Eligible:** No
+- **[[Bosch HcP – Internship] Facility Maintenance Intern](https://jobs.smartrecruiters.com/BoschGroup/744000156460360--bosch-hcp-internship-facility-maintenance-intern?oga=true)** — Bosch
+  - **Location:** An Phuoc Commune, VN (on_site, not_remote)
+  - **Experience:** Internship — enrollment required | **2026 Eligible:** Yes
+- **[PE System Engineer/电力电子系统工程师_PS_RBCW](https://jobs.smartrecruiters.com/BoschGroup/744000156467890-pe-system-engineer-ps-rbcw?oga=true)** — Bosch
+  - **Location:** Wuxi, Jiangsu, CN (on_site, not_remote)
+  - **Experience:** Experience not specified | **2026 Eligible:** No
+- **[Termelési Minőségbiztosítási Mérnök I Production Quality Engineer](https://jobs.smartrecruiters.com/BoschGroup/744000156482671-termelesi-minosegbiztositasi-mernok-i-production-quality-engineer?oga=true)** — Bosch
+  - **Location:** Miskolc, HU (on_site, not_remote)
+  - **Experience:** Experience not specified | **2026 Eligible:** No
+- **[Data Analytics & AI Support Internship](https://jobs.smartrecruiters.com/BoschGroup/744000156505666-data-analytics-ai-support-internship?oga=true)** — Bosch
+  - **Location:** Beograd, RS (on_site, not_remote)
+  - **Experience:** Internship — enrollment required | **2026 Eligible:** Yes
+- **[Embedded Software Engineer – ADAS Functions Realization for Driving](https://jobs.smartrecruiters.com/BoschGroup/744000156518857-embedded-software-engineer-adas-functions-realization-for-driving?oga=true)** — Bosch
+  - **Location:** Cluj-Napoca, CJ, RO (on_site, not_remote)
+  - **Experience:** Experience not specified | **2026 Eligible:** No
+- **[Extracurricular Internship: AI-Assisted Software Engineering Intern (f/m/div.)](https://jobs.smartrecruiters.com/BoschGroup/744000156523049-extracurricular-internship-ai-assisted-software-engineering-intern-f-m-div-?oga=true)** — Bosch
+  - **Location:** Ovar, PT (on_site, not_remote)
+  - **Experience:** Internship — enrollment required | **2026 Eligible:** Yes
+- **[Internship in Electrical Engineering](https://jobs.smartrecruiters.com/BoschGroup/744000156529125-internship-in-electrical-engineering?oga=true)** — Bosch
+  - **Location:** Tranås, Jönköpings län, SE (on_site, not_remote)
+  - **Experience:** Internship — enrollment required | **2026 Eligible:** Yes
+- **[Calibration Process Optimization Intern (8 months/40 hours per week)](https://jobs.smartrecruiters.com/BoschGroup/744000156585075-calibration-process-optimization-intern-8-months-40-hours-per-week-?oga=true)** — Bosch
+  - **Location:** Farmington Hills, MI, United States (on_site, not_remote)
+  - **Experience:** Internship — enrollment required | **2026 Eligible:** Yes
+- **[Steering Virtual Testing Intern - VM](https://jobs.smartrecruiters.com/BoschGroup/744000156647809-steering-virtual-testing-intern-vm?oga=true)** — Bosch
+  - **Location:** Plymouth, MI, United States (on_site, not_remote)
+  - **Experience:** Internship — enrollment required | **2026 Eligible:** Yes
+- **[Driving Foundations Research Intern](https://jobs.smartrecruiters.com/BoschGroup/744000156648989-driving-foundations-research-intern?oga=true)** — Bosch
+  - **Location:** Sunnyvale, CA, United States (on_site, not_remote)
+  - **Experience:** Internship — enrollment required | **2026 Eligible:** Yes
+- **[[EPC] Senior Embedded Software Engineer (with Joining Bonus )](https://jobs.smartrecruiters.com/boschgroup/744000156705079)** — Bosch
+  - **Location:** Ho Chi Minh city, VN (on_site, not_remote)
+  - **Experience:** Early-career — experience required | **2026 Eligible:** No
+- **[CRM Junior Engineer with Devops](https://jobs.smartrecruiters.com/BoschGroup/744000156714729-crm-junior-engineer-with-devops?oga=true)** — Bosch
+  - **Location:** telengana, India (on_site, not_remote)
+  - **Experience:** Early-career — experience required | **2026 Eligible:** No
+- **[Senior Controls Software Engineer - MBD](https://jobs.smartrecruiters.com/boschgroup/744000156716745)** — Bosch
+  - **Location:** bangalore, India (on_site, not_remote)
+  - **Experience:** Early-career — experience required | **2026 Eligible:** No
+- **[[EMC] Embedded Android Automotive Developer (1 year contract)](https://jobs.smartrecruiters.com/BoschGroup/744000156720669--emc-embedded-android-automotive-developer-1-year-contract-?oga=true)** — Bosch
+  - **Location:** Ho Chi Minh, VN (on_site, not_remote)
+  - **Experience:** Early-career — experience required | **2026 Eligible:** No
+- **[[EMC] NEO SoC1 Embedded SW Engineer (QnX) (1 year contract)](https://jobs.smartrecruiters.com/BoschGroup/744000156720869--emc-neo-soc1-embedded-sw-engineer-qnx-1-year-contract-?oga=true)** — Bosch
+  - **Location:** Ho Chi Minh, VN (on_site, not_remote)
+  - **Experience:** Manual review | **2026 Eligible:** No
+- **[Cloud Platfrom Engineer ](https://jobs.smartrecruiters.com/BoschGroup/744000156721129-cloud-platfrom-engineer-?oga=true)** — Bosch
+  - **Location:** Cluj-Napoca, CJ, RO (on_site, not_remote)
+  - **Experience:** Early-career — experience required | **2026 Eligible:** No
+- **[[SX/EIT-MM] Embedded C++ Engineer (1-year contract)](https://jobs.smartrecruiters.com/BoschGroup/744000156722489--sx-eit-mm-embedded-c-engineer-1-year-contract-?oga=true)** — Bosch
+  - **Location:** Thành phố Hồ Chí Minh, Hồ Chí Minh, VN (on_site, not_remote)
+  - **Experience:** Early-career — experience required | **2026 Eligible:** No
+- **[Senior Staff IAM Software Engineer](https://jobs.smartrecruiters.com/servicenow/744000146839629)** — ServiceNow
+  - **Location:** Remote (Bangor, MAINE, United States) (remote, restricted_regions)
+  - **Experience:** Early-career — experience required | **2026 Eligible:** No
+- **[Staff Machine Learning Engineer, GAI Search Relevance - Moveworks](https://jobs.smartrecruiters.com/servicenow/744000146839729)** — ServiceNow
+  - **Location:** Mountain View, CALIFORNIA, United States (on_site, not_remote)
+  - **Experience:** Early-career — experience required | **2026 Eligible:** No
+- **[Sr Staff Software Engineer](https://jobs.smartrecruiters.com/servicenow/744000154170319)** — ServiceNow
+  - **Location:** San Diego, CALIFORNIA, United States (on_site, not_remote)
+  - **Experience:** Early-career — experience required | **2026 Eligible:** No
+- **[Sr Software Engineer](https://jobs.smartrecruiters.com/servicenow/744000155258741)** — ServiceNow
+  - **Location:** Dublin, IE (on_site, not_remote)
+  - **Experience:** Early-career — experience required | **2026 Eligible:** No
+- **[Technical Program Manager, Forward Deployed Engineering- Applied AI](https://jobs.smartrecruiters.com/servicenow/744000156297977)** — ServiceNow
+  - **Location:** Dublin, IE (on_site, not_remote)
+  - **Experience:** Early-career — experience required | **2026 Eligible:** No
+- **[Senior Staff Software Engineer, Integrations (Tech Lead) — Veza](https://jobs.smartrecruiters.com/servicenow/744000156390118)** — ServiceNow
   - **Location:** Santa Clara, CALIFORNIA, United States (on_site, not_remote)
   - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Staff Software Engineer - Infrastructure,Kubernetes](https://jobs.smartrecruiters.com/ServiceNow/744000155189989-staff-software-engineer-infrastructure-kubernetes?oga=true)** — ServiceNow
-  - **Location:** Hyderabad, India (on_site, not_remote)
+- **[Sr Software Engineer - Agent Identity Security - Veza](https://jobs.smartrecruiters.com/servicenow/744000156427199)** — ServiceNow
+  - **Location:** Santa Clara, CALIFORNIA, United States (on_site, not_remote)
   - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Senior Staff Machine Learning Engineer](https://jobs.smartrecruiters.com/servicenow/744000156267489)** — ServiceNow
-  - **Location:** Hyderabad, India (on_site, not_remote)
+- **[Staff Software Engineer, Agent Identity Security ](https://jobs.smartrecruiters.com/ServiceNow/744000156429589-staff-software-engineer-agent-identity-security-?oga=true)** — ServiceNow
+  - **Location:** Santa Clara, CALIFORNIA, United States (on_site, not_remote)
   - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Intern - Maintenance Engineer (Studying Master's Degree)](https://jobs.smartrecruiters.com/WesternDigital/744000137359058-intern-maintenance-engineer-studying-master-s-degree-?oga=true)** — Western Digital
+- **[Senior Software Engineer](https://jobs.smartrecruiters.com/servicenow/744000156437099)** — ServiceNow
+  - **Location:** San Diego, California, United States (on_site, not_remote)
+  - **Experience:** Early-career — experience required | **2026 Eligible:** No
+- **[Senior Staff Machine Learning Engineer](https://jobs.smartrecruiters.com/servicenow/744000156439909)** — ServiceNow
+  - **Location:** New York, NEW YORK, United States (on_site, not_remote)
+  - **Experience:** Early-career — experience required | **2026 Eligible:** No
+- **[Senior Staff Machine Learning Engineer](https://jobs.smartrecruiters.com/servicenow/744000156439404)** — ServiceNow
+  - **Location:** Santa Clara, CALIFORNIA, United States (on_site, not_remote)
+  - **Experience:** Early-career — experience required | **2026 Eligible:** No
+- **[Principal Machine Learning Engineer](https://jobs.smartrecruiters.com/servicenow/744000156440129)** — ServiceNow
+  - **Location:** Santa Clara, CALIFORNIA, United States (on_site, not_remote)
+  - **Experience:** Early-career — experience required | **2026 Eligible:** No
+- **[Principal Software Engineer](https://jobs.smartrecruiters.com/servicenow/744000156440592)** — ServiceNow
+  - **Location:** Santa Clara, CALIFORNIA, United States (on_site, not_remote)
+  - **Experience:** Early-career — experience required | **2026 Eligible:** No
+- **[Senior Staff AI-Native Software Engineer – Agentic Systems](https://jobs.smartrecruiters.com/servicenow/744000156441790)** — ServiceNow
+  - **Location:** San Francisco, CALIFORNIA, United States (on_site, not_remote)
+  - **Experience:** Early-career — experience required | **2026 Eligible:** No
+- **[Principal Machine Learning Engineer](https://jobs.smartrecruiters.com/servicenow/744000156454649)** — ServiceNow
+  - **Location:** Santa Clara, California, United States (on_site, not_remote)
+  - **Experience:** Early-career — experience required | **2026 Eligible:** No
+- **[Staff Machine Learning Engineer](https://jobs.smartrecruiters.com/ServiceNow/744000156574956-staff-machine-learning-engineer?oga=true)** — ServiceNow
+  - **Location:** Santa Clara, CALIFORNIA, United States (on_site, not_remote)
+  - **Experience:** Early-career — experience required | **2026 Eligible:** No
+- **[Senior ML Engineer ](https://jobs.smartrecruiters.com/servicenow/744000156579079)** — ServiceNow
+  - **Location:** Santa Clara, CALIFORNIA, United States (on_site, not_remote)
+  - **Experience:** Early-career — experience required | **2026 Eligible:** No
+- **[Staff Software Engineer, AI-Native Developer Platform](https://jobs.smartrecruiters.com/ServiceNow/744000156592815-staff-software-engineer-ai-native-developer-platform?oga=true)** — ServiceNow
+  - **Location:** Santa Clara, California, United States (on_site, not_remote)
+  - **Experience:** Early-career — experience required | **2026 Eligible:** No
+- **[Software Engineer - Federal](https://jobs.smartrecruiters.com/ServiceNow/744000156619374-software-engineer-federal?oga=true)** — ServiceNow
+  - **Location:** Santa Clara, CALIFORNIA, United States (on_site, not_remote)
+  - **Experience:** Early-career — experience required | **2026 Eligible:** No
+- **[Sr Software Engineer](https://jobs.smartrecruiters.com/servicenow/744000156660857)** — ServiceNow
+  - **Location:** Santa Clara, CALIFORNIA, United States (on_site, not_remote)
+  - **Experience:** Early-career — experience required | **2026 Eligible:** No
+- **[Staff Software Engineer - Moveworks](https://jobs.smartrecruiters.com/ServiceNow/744000156713569-staff-software-engineer-moveworks?oga=true)** — ServiceNow
+  - **Location:** Bangalore, Karnataka, India (on_site, not_remote)
+  - **Experience:** Early-career — experience required | **2026 Eligible:** No
+- **[Intern - Maintenance Engineer (Studying Master's Degree)](https://jobs.smartrecruiters.com/WesternDigital/744000137360008-intern-maintenance-engineer-studying-master-s-degree-?oga=true)** — Western Digital
   - **Location:** BangPa-in, PHRA NAKHON SI AYUTTHAYA, TH (on_site, not_remote)
   - **Experience:** Internship — enrollment required | **2026 Eligible:** Yes
-- **[Principal Full Stack Developer & Solutions Architect – AI, Data & Cloud](https://jobs.smartrecruiters.com/westerndigital/744000152498089)** — Western Digital
+- **[Director Firmware Engineering](https://jobs.smartrecruiters.com/westerndigital/744000156598550)** — Western Digital
   - **Location:** San Jose, CA, United States (on_site, not_remote)
   - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Senior DevOps Engineer](https://jobs.smartrecruiters.com/endava/744000156347499)** — Endava
-  - **Location:** Remote (Remote, United States) (remote, restricted_regions)
+- **[Full-Stack Engineer with .NET and Angular](https://jobs.smartrecruiters.com/Endava/744000156585149-full-stack-engineer-with-net-and-angular?oga=true)** — Endava
+  - **Location:** Warsaw, Mazovia, PL (on_site, not_remote)
   - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Staff Engineer - Full Stack](https://jobs.smartrecruiters.com/Freshworks/744000134600399-staff-engineer-full-stack?oga=true)** — Freshworks
-  - **Location:** Hyderabad, India (on_site, not_remote)
+- **[Backend Developer](https://jobs.smartrecruiters.com/Lendingkart/82097348-backend-developer?oga=true)** — Lendingkart
+  - **Location:** Bengaluru, India (on_site, not_remote)
+  - **Experience:** Manual review | **2026 Eligible:** No
+- **[Senior Software Engineer - Web](https://jobs.smartrecruiters.com/ixigo/744000150592889)** — ixigo
+  - **Location:** Gurugram, India (on_site, not_remote)
   - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Staff Engineer - Full Stack](https://jobs.smartrecruiters.com/Freshworks/744000154351019-staff-engineer-full-stack?oga=true)** — Freshworks
-  - **Location:** Chennai, India (on_site, not_remote)
+- **[Staff Site Reliability Engineer](https://job-boards.greenhouse.io/zscaler/jobs/5200278007#app)** — Zscaler
+  - **Location:** Crystal City, Virginia, USA (on_site, not_remote)
   - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Lead Software Engineer - Systems](https://jobs.smartrecruiters.com/freshworks/744000154405299)** — Freshworks
-  - **Location:** Chennai, India (on_site, not_remote)
+- **[Sr. Staff Software Development Engineer](https://job-boards.greenhouse.io/zscaler/jobs/5242467007#app)** — Zscaler
+  - **Location:** Remote - India (Remote India) (remote, india_only)
   - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Web Design Engineer](https://jobs.lever.co/palantir/a3eaa0ef-3378-495f-8308-edbd9a93d26c/apply)** — Palantir
-  - **Location:** New York, NY (hybrid, not_remote)
+- **[Sr. Site Reliability Engineer](https://job-boards.greenhouse.io/zscaler/jobs/5200385007#app)** — Zscaler
+  - **Location:** Crystal City, Virginia, USA (on_site, not_remote)
+  - **Experience:** Early-career — experience required | **2026 Eligible:** No
+- **[Principal Software Engineer - Intelligent Data Platform](https://job-boards.greenhouse.io/zscaler/jobs/5255854007#app)** — Zscaler
+  - **Location:** Santa Clara, California, USA (on_site, not_remote)
+  - **Experience:** Early-career — experience required | **2026 Eligible:** No
+- **[Site Reliability Engineer](https://job-boards.greenhouse.io/purestorage/jobs/8288873#app)** — Pure Storage
+  - **Location:** Prague, Czech Republic (on_site, not_remote)
   - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Software Engineer, New Grad - Query Engines](https://jobs.lever.co/palantir/90329118-d9b7-4b96-acdf-13377e3196ac/apply)** — Palantir
-  - **Location:** New York, NY (hybrid, not_remote)
-  - **Experience:** Confirmed fresher/new-grad | **2026 Eligible:** Yes
-- **[Software Engineer, New Grad - Query Engines](https://jobs.lever.co/palantir/0f7d1e01-1f74-4786-944d-910208d390fa/apply)** — Palantir
-  - **Location:** London, United Kingdom (hybrid, not_remote)
-  - **Experience:** Confirmed fresher/new-grad | **2026 Eligible:** Yes
-- **[Software Engineer, Internship - Query Engines](https://jobs.lever.co/palantir/da774f81-c98c-4dcf-9b9c-949fd7d90a13/apply)** — Palantir
-  - **Location:** New York, NY (on_site, not_remote)
-  - **Experience:** Internship — enrollment required | **2026 Eligible:** Yes
-- **[Software Engineer, Internship - Query Engines](https://jobs.lever.co/palantir/3e59369e-1392-42f2-8d03-86648e87e963/apply)** — Palantir
-  - **Location:** London, United Kingdom (on_site, not_remote)
-  - **Experience:** Internship — enrollment required | **2026 Eligible:** Yes
-- **[Site Reliability Operations Analyst - Commercial](https://jobs.lever.co/palantir/5174e95b-2e0a-46f8-8db7-e2c837a0ac94/apply)** — Palantir
-  - **Location:** New York, NY (hybrid, not_remote)
+- **[Data Engineering Solutions Specialist](https://jobs.ashbyhq.com/snowflake/ecd08904-f188-4336-bf8c-f75f97df1a02/application)** — Snowflake
+  - **Location:** US, Remote (remote, restricted_regions)
+  - **Experience:** Early-career — experience required | **2026 Eligible:** No
+- **[Field Engineer, Data Engine](https://job-boards.greenhouse.io/scaleai/jobs/4518690005#app)** — Scale AI
+  - **Location:** Colorado Springs, CO; Omaha, NE; St. Louis, MO; Washington, DC (on_site, not_remote)
   - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Analytics Lead, Full Stack (Collections & Recoveries)](https://job-boards.greenhouse.io/affirm/jobs/7979912003#app)** — Affirm
-  - **Location:** Remote Canada (remote, restricted_regions)
-  - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Analytics Lead, Full Stack](https://job-boards.greenhouse.io/affirm/jobs/7872398003#app)** — Affirm
-  - **Location:** Remote US (remote, restricted_regions)
-  - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Analytics Lead, Full Stack](https://job-boards.greenhouse.io/affirm/jobs/8003170003#app)** — Affirm
-  - **Location:** Remote Canada (remote, restricted_regions)
-  - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Analytics Lead, Full Stack](https://job-boards.greenhouse.io/affirm/jobs/7799329003#app)** — Affirm
-  - **Location:** Remote UK (remote, restricted_regions)
-  - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Senior Full Stack Engineer](https://epicgames.com/careers/jobs/6132491004?gh_jid=6132491004#app)** — Epic Games
-  - **Location:** BLANK,BLANK,Multiple Locations (on_site, not_remote)
-  - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Gameplay Programmer Intern](https://epicgames.com/careers/jobs/6152263004?gh_jid=6152263004#app)** — Epic Games
-  - **Location:** Cary,North Carolina,United States (on_site, not_remote)
-  - **Experience:** Internship — enrollment required | **2026 Eligible:** Yes
-- **[Frontend Programmer Intern](https://epicgames.com/careers/jobs/6173862004?gh_jid=6173862004#app)** — Epic Games
-  - **Location:** Cary,North Carolina,United States (on_site, not_remote)
-  - **Experience:** Internship — enrollment required | **2026 Eligible:** Yes
-- **[Engine Programmer Intern](https://epicgames.com/careers/jobs/6202659004?gh_jid=6202659004#app)** — Epic Games
-  - **Location:** Cary,North Carolina,United States (on_site, not_remote)
-  - **Experience:** Internship — enrollment required | **2026 Eligible:** Yes
-- **[Technical Lead (Full Stack)](https://job-boards.greenhouse.io/sigmoid/jobs/8047928002#app)** — Sigmoid
-  - **Location:** Bengaluru, Karnataka, India (hybrid, not_remote)
-  - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Senior Full Stack Engineer, App Runtime](https://jobs.ashbyhq.com/snowflake/6159ff6c-30b3-44c2-9128-934c72318e0b/application)** — Snowflake
-  - **Location:** CA-Ontario-Toronto (on_site, not_remote)
-  - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Staff Software Development - Full Stack](https://jobs.ashbyhq.com/snowflake/46834516-7f0d-4b7d-be43-39c2852a9c83/application)** — Snowflake
-  - **Location:** US-CA-Dublin (on_site, not_remote)
-  - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Team Lead, ARC Software Engineering Team](https://job-boards.greenhouse.io/scaleai/jobs/4717701005#app)** — Scale AI
+- **[Engineering Manager, Frontier AI Infrastructure - Public Sector](https://job-boards.greenhouse.io/scaleai/jobs/4732365005#app)** — Scale AI
   - **Location:** Washington, DC (on_site, not_remote)
   - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Senior Infrastructure Software Engineer, Apps Platform](https://job-boards.greenhouse.io/scaleai/jobs/4729979005#app)** — Scale AI
-  - **Location:** London, UK (on_site, not_remote)
+- **[Engineering Manager, Customer Platform (GenAI)](https://job-boards.greenhouse.io/scaleai/jobs/4733702005#app)** — Scale AI
+  - **Location:** San Francisco, CA; New York, NY (on_site, not_remote)
   - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Infrastructure Software Engineer, Apps Platform](https://job-boards.greenhouse.io/scaleai/jobs/4745021005#app)** — Scale AI
-  - **Location:** London, UK (on_site, not_remote)
+- **[DevOps Engineer, Infrastructure & Security](https://job-boards.greenhouse.io/scaleai/jobs/4674863005#app)** — Scale AI
+  - **Location:** Washington, DC (on_site, not_remote)
   - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Staff Software Engineer, AI Teammates](https://www.asana.com/jobs/apply/8237744?gh_jid=8237744#app)** — Asana
+- **[Applied AI Engineer, Global Public Sector](https://job-boards.greenhouse.io/scaleai/jobs/4413992005#app)** — Scale AI
+  - **Location:** Doha, Qatar; London, UK (on_site, not_remote)
+  - **Experience:** Early-career — experience required | **2026 Eligible:** No
+- **[Cloud Network Engineer II](https://jobs.lever.co/zeta/dad16204-8051-4517-9e50-966f329045b5/apply)** — Zeta
+  - **Location:** Hyderabad (on_site, not_remote)
+  - **Experience:** Early-career — experience required | **2026 Eligible:** No
+- **[Senior Software Engineer, Backend (Identity Data)](https://job-boards.greenhouse.io/affirm/jobs/8017505003#app)** — Affirm
+  - **Location:** Remote Canada (remote, restricted_regions)
+  - **Experience:** Early-career — experience required | **2026 Eligible:** No
+- **[Senior Software Engineer, Backend (Identity Data)](https://job-boards.greenhouse.io/affirm/jobs/8017503003#app)** — Affirm
+  - **Location:** Remote US (remote, restricted_regions)
+  - **Experience:** Early-career — experience required | **2026 Eligible:** No
+- **[Senior Full-Stack Engineer - Grafana Analytics| NASA | (Remote, USA)](https://job-boards.greenhouse.io/grafanalabs/jobs/6228094004#app)** — Grafana Labs
+  - **Location:** United States (Remote) (remote, restricted_regions)
+  - **Experience:** Early-career — experience required | **2026 Eligible:** No
+- **[Software Engineer, Mobile Core (Android)](https://jobs.ashbyhq.com/notion/d82a0b31-59b8-4699-ae8d-6fb3fe47518c/application)** — Notion
+  - **Location:** Remote (San Francisco, California) (remote, restricted_regions)
+  - **Experience:** Experience not specified | **2026 Eligible:** No
+- **[Data and AI Engineer Director | Market Lead](https://www.thoughtworks.com/careers/jobs/8210552?gh_jid=8210552#app)** — Thoughtworks
+  - **Location:** London, United Kingdom (on_site, not_remote)
+  - **Experience:** Early-career — experience required | **2026 Eligible:** No
+- **[Staff Mobile Software Engineer (P4)](https://job-boards.greenhouse.io/twilio/jobs/8067027#app)** — Twilio
+  - **Location:** Remote - US (remote, restricted_regions)
+  - **Experience:** Early-career — experience required | **2026 Eligible:** No
+- **[Senior Analytics Engineer](https://job-boards.greenhouse.io/twilio/jobs/8044650#app)** — Twilio
+  - **Location:** Remote - US (remote, restricted_regions)
+  - **Experience:** Early-career — experience required | **2026 Eligible:** No
+- **[Staff iOS Engineer, Trading Tools](https://boards.greenhouse.io/robinhood/jobs/8302220?t=gh_src=&gh_jid=8302220#app)** — Robinhood
+  - **Location:** New York, NY (on_site, not_remote)
+  - **Experience:** Early-career — experience required | **2026 Eligible:** No
+- **[Tech Lead, Web Development - Full Stack](https://jobs.elastic.co/jobs?gh_jid=8285465&gh_jid=8285465#app)** — Elastic
+  - **Location:** United States (on_site, not_remote)
+  - **Experience:** Early-career — experience required | **2026 Eligible:** No
+- **[Software Engineer II (Networking) - Platform Infra](https://jobs.elastic.co/jobs?gh_jid=8303806&gh_jid=8303806#app)** — Elastic
+  - **Location:** United States (on_site, not_remote)
+  - **Experience:** Early-career — experience required | **2026 Eligible:** No
+- **[Senior Software Engineer II - Enterprise Foundations](https://instacart.careers/job/?gh_jid=8304279#app)** — Instacart
+  - **Location:** United States - Remote (remote, restricted_regions)
+  - **Experience:** Early-career — experience required | **2026 Eligible:** No
+- **[Senior Software Engineer - Ads Manager](https://instacart.careers/job/?gh_jid=8304487#app)** — Instacart
+  - **Location:** Canada - Remote (ON, AB, BC, or NS Only) (remote, restricted_regions)
+  - **Experience:** Early-career — experience required | **2026 Eligible:** No
+- **[Senior Software Engineer, Web Platform](https://job-boards.greenhouse.io/reddit/jobs/8303798#app)** — Reddit
+  - **Location:** Remote - United States (remote, restricted_regions)
+  - **Experience:** Early-career — experience required | **2026 Eligible:** No
+- **[Senior Machine Learning Engineer, Ads ML Efficiency](https://job-boards.greenhouse.io/reddit/jobs/8304463#app)** — Reddit
+  - **Location:** Remote - United States (remote, restricted_regions)
+  - **Experience:** Early-career — experience required | **2026 Eligible:** No
+- **[Senior Software Engineer, Users Foundation](https://careers.airbnb.com/positions/8304030?gh_jid=8304030#app)** — Airbnb
+  - **Location:** United States (on_site, not_remote)
+  - **Experience:** Early-career — experience required | **2026 Eligible:** No
+- **[Senior Software Engineer, Tech Foundations](https://careers.airbnb.com/positions/8209244?gh_jid=8209244#app)** — Airbnb
+  - **Location:** San Francisco, CA (on_site, not_remote)
+  - **Experience:** Early-career — experience required | **2026 Eligible:** No
+- **[Senior Software Engineer,  Cloud Experience](https://careers.airbnb.com/positions/7763610?gh_jid=7763610#app)** — Airbnb
+  - **Location:** United States (on_site, not_remote)
+  - **Experience:** Early-career — experience required | **2026 Eligible:** No
+- **[Machine Learning Engineer, Assistance Engineering](https://careers.airbnb.com/positions/7826337?gh_jid=7826337#app)** — Airbnb
+  - **Location:** Remote-USA (remote, restricted_regions)
+  - **Experience:** Experience not specified | **2026 Eligible:** No
+- **[Staff Software Engineer, Developer Infrastructure](https://www.coinbase.com/careers/positions/8233500?gh_jid=8233500#app)** — Coinbase
+  - **Location:** Remote - USA (remote, restricted_regions)
+  - **Experience:** Early-career — experience required | **2026 Eligible:** No
+- **[Senior Software Engineer](https://www.coinbase.com/careers/positions/8304034?gh_jid=8304034#app)** — Coinbase
+  - **Location:** Remote - USA (remote, restricted_regions)
+  - **Experience:** Early-career — experience required | **2026 Eligible:** No
+- **[Staff+ Software Engineer, Platform Safety](https://job-boards.greenhouse.io/anthropic/jobs/5458794008#app)** — Anthropic
+  - **Location:** San Francisco, CA | New York City, NY (on_site, not_remote)
+  - **Experience:** Early-career — experience required | **2026 Eligible:** No
+- **[Applied AI Engineer, Startups (Mandarin-speaking)](https://jobs.ashbyhq.com/openai/502fcf97-75b2-4e54-9957-a29cee8eb1ca/application)** — OpenAI
+  - **Location:** Remote (Singapore) (remote, restricted_regions)
+  - **Experience:** Early-career — experience required | **2026 Eligible:** No
+- **[Staff Software Engineer, Radar](https://stripe.com/jobs/search?gh_jid=8287912#app)** — Stripe
+  - **Location:** San Francisco, Seattle (on_site, not_remote)
+  - **Experience:** Early-career — experience required | **2026 Eligible:** No
+- **[Staff Software Engineer, IAM Control Plane](https://stripe.com/jobs/search?gh_jid=8163540#app)** — Stripe
   - **Location:** San Francisco (on_site, not_remote)
   - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Software Engineer, Developer Platform](https://jobs.ashbyhq.com/notion/8c0bf773-e536-45c9-9a6c-8ee478148cc8/application)** — Notion
-  - **Location:** Remote (San Francisco, California, New York, New York) (remote, restricted_regions)
+- **[Staff Product Manager, Mobile](https://stripe.com/jobs/search?gh_jid=8140438#app)** — Stripe
+  - **Location:** New York City, Toronto, Chicago, or Remote (remote, restricted_regions)
   - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Engineering Manager, Mobile AI](https://jobs.ashbyhq.com/notion/3979a6f5-2abb-447b-bd3a-0565b06bae24/application)** — Notion
-  - **Location:** Remote (New York, New York) (remote, restricted_regions)
-  - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Software Engineer, AI Connections (Developer Platform)](https://jobs.ashbyhq.com/notion/1fc309c8-da20-4ff2-84c7-8b863ece2b0a/application)** — Notion
-  - **Location:** Remote (San Francisco, California, New York, New York) (remote, restricted_regions)
-  - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Senior AI Data & Analytics Engineer II](https://www.samsara.com/company/careers/roles/8281491?gh_jid=8281491#app)** — Samsara
-  - **Location:** Remote - MA (remote, restricted_regions)
-  - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Senior Backend Engineer | Token Spend Management](https://jobs.ashbyhq.com/ramp/b7514711-8a29-4bd2-a97a-967be14e336f/application)** — Ramp
-  - **Location:** New York, NY (HQ), Remote (Canada), Remote (US) (remote, restricted_regions)
-  - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Software Engineer, Payin](https://stripe.com/jobs/search?gh_jid=8185012#app)** — Stripe
-  - **Location:** Bengaluru (hybrid, not_remote)
-  - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Full Stack Engineer, Enterprise & Ecosystem](https://stripe.com/jobs/search?gh_jid=8118929#app)** — Stripe
+- **[Full Stack Engineer, Link](https://stripe.com/jobs/search?gh_jid=6447175#app)** — Stripe
+  - **Location:** Toronto (on_site, not_remote)
+  - **Experience:** Manual review | **2026 Eligible:** No
+- **[Frontend Engineer, Data Product Experiences](https://stripe.com/jobs/search?gh_jid=8194606#app)** — Stripe
   - **Location:** N/A (on_site, not_remote)
   - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Full Stack Engineer, Bridge](https://stripe.com/jobs/search?gh_jid=8142764#app)** — Stripe
-  - **Location:** San Francisco, NYC (on_site, not_remote)
+- **[Backend / API Engineer, Radar](https://stripe.com/jobs/search?gh_jid=8301379#app)** — Stripe
+  - **Location:** Toronto (on_site, not_remote)
   - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Engineering Manager Polaris Platform](https://www.rubrik.com/company/careers/departments/job.8161018?gh_jid=8161018#app)** — Rubrik
-  - **Location:** Bengaluru (hybrid, not_remote)
+- **[Staff Software Engineer - Watchdog Anomaly Detection](https://careers.datadoghq.com/detail/8304107/?gh_jid=8304107#app)** — Datadog
+  - **Location:** New York, New York, USA (on_site, not_remote)
   - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Cloud Platform Engineer](https://job-boards.greenhouse.io/gitlab/jobs/8889193002#app)** — GitLab
-  - **Location:** Remote, Canada; Remote, United States (remote, restricted_regions)
+- **[Site Reliability Operations Analyst - US Government](https://jobs.lever.co/palantir/38758e88-5884-4a11-98ac-d23cab51bc7a/apply)** — Palantir
+  - **Location:** Washington, D.C. (on_site, not_remote)
+  - **Experience:** Experience not specified | **2026 Eligible:** No
+- **[Site Reliability Operations Analyst - UK Government](https://jobs.lever.co/palantir/98bbe55b-f591-4272-a486-d82404d2c576/apply)** — Palantir
+  - **Location:** London, United Kingdom (hybrid, not_remote)
+  - **Experience:** Experience not specified | **2026 Eligible:** No
+- **[Senior Software Engineer, Query](https://www.mongodb.com/careers/job/?gh_jid=8300245#app)** — MongoDB
+  - **Location:** Dublin, Ireland (on_site, not_remote)
   - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Member of Technical Staff (Backend Software Engineer, Search Crawler)](https://jobs.ashbyhq.com/perplexity/94ccf41e-d3e1-41aa-9569-c3bcbffc4184/application)** — Perplexity AI
-  - **Location:** Belgrade, London, Berlin (on_site, not_remote)
+- **[Senior Software Engineer](https://www.mongodb.com/careers/job/?gh_jid=8300359#app)** — MongoDB
+  - **Location:** New York City (on_site, not_remote)
   - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Member of Technical Staff (Software Engineer, Monetization)](https://jobs.ashbyhq.com/perplexity/043d6a58-87a1-4e3c-bf47-4dc351b94cf4/application)** — Perplexity AI
-  - **Location:** San Francisco, New York City (on_site, not_remote)
+- **[Manager, Client Platform Engineering](https://www.mongodb.com/careers/job/?gh_jid=8300746#app)** — MongoDB
+  - **Location:** Palo Alto; San Francisco (on_site, not_remote)
+  - **Experience:** Early-career — experience required | **2026 Eligible:** No
+- **[Backend Engineer (Ruby), Create: Change Record](https://job-boards.greenhouse.io/gitlab/jobs/8891301002#app)** — GitLab
+  - **Location:** Remote, Poland; Remote, United Kingdom (remote, restricted_regions)
+  - **Experience:** Experience not specified | **2026 Eligible:** No
+- **[Software Engineer, Enterprise Knowledge Platform](https://jobs.ashbyhq.com/perplexity/0113c03a-69d0-489d-bd11-451d11a9f64b/application)** — Perplexity AI
+  - **Location:** San Francisco, Palo Alto, Seattle, New York City (on_site, not_remote)
   - **Experience:** Early-career — experience required | **2026 Eligible:** No
 
-## 2026 Graduate & Fresher Opportunities (243)
+## 2026 Graduate & Fresher Opportunities (264)
+- **[[Bosch HcP – Internship] Facility Maintenance Intern](https://jobs.smartrecruiters.com/BoschGroup/744000156460360--bosch-hcp-internship-facility-maintenance-intern?oga=true)** — Bosch
+  - **Location:** An Phuoc Commune, VN | **Source:** Bosch (SMARTRECRUITERS)
+  - **Experience:** Internship — enrollment required
+- **[Data Analytics & AI Support Internship](https://jobs.smartrecruiters.com/BoschGroup/744000156505666-data-analytics-ai-support-internship?oga=true)** — Bosch
+  - **Location:** Beograd, RS | **Source:** Bosch (SMARTRECRUITERS)
+  - **Experience:** Internship — enrollment required
+- **[Extracurricular Internship: AI-Assisted Software Engineering Intern (f/m/div.)](https://jobs.smartrecruiters.com/BoschGroup/744000156523049-extracurricular-internship-ai-assisted-software-engineering-intern-f-m-div-?oga=true)** — Bosch
+  - **Location:** Ovar, PT | **Source:** Bosch (SMARTRECRUITERS)
+  - **Experience:** Internship — enrollment required
+- **[Internship in Electrical Engineering](https://jobs.smartrecruiters.com/BoschGroup/744000156529125-internship-in-electrical-engineering?oga=true)** — Bosch
+  - **Location:** Tranås, Jönköpings län, SE | **Source:** Bosch (SMARTRECRUITERS)
+  - **Experience:** Internship — enrollment required
+- **[Calibration Process Optimization Intern (8 months/40 hours per week)](https://jobs.smartrecruiters.com/BoschGroup/744000156585075-calibration-process-optimization-intern-8-months-40-hours-per-week-?oga=true)** — Bosch
+  - **Location:** Farmington Hills, MI, United States | **Source:** Bosch (SMARTRECRUITERS)
+  - **Experience:** Internship — enrollment required
+- **[Steering Virtual Testing Intern - VM](https://jobs.smartrecruiters.com/BoschGroup/744000156647809-steering-virtual-testing-intern-vm?oga=true)** — Bosch
+  - **Location:** Plymouth, MI, United States | **Source:** Bosch (SMARTRECRUITERS)
+  - **Experience:** Internship — enrollment required
+- **[Driving Foundations Research Intern](https://jobs.smartrecruiters.com/BoschGroup/744000156648989-driving-foundations-research-intern?oga=true)** — Bosch
+  - **Location:** Sunnyvale, CA, United States | **Source:** Bosch (SMARTRECRUITERS)
+  - **Experience:** Internship — enrollment required
 - **[Intern - Maintenance Engineer (Studying Master's Degree)](https://jobs.smartrecruiters.com/WesternDigital/744000137359058-intern-maintenance-engineer-studying-master-s-degree-?oga=true)** — Western Digital
   - **Location:** BangPa-in, PHRA NAKHON SI AYUTTHAYA, TH | **Source:** Western Digital (SMARTRECRUITERS)
   - **Experience:** Internship — enrollment required
+- **[Intern - Maintenance Engineer (Studying Master's Degree)](https://jobs.smartrecruiters.com/WesternDigital/744000137360008-intern-maintenance-engineer-studying-master-s-degree-?oga=true)** — Western Digital
+  - **Location:** BangPa-in, PHRA NAKHON SI AYUTTHAYA, TH | **Source:** Western Digital (SMARTRECRUITERS)
+  - **Experience:** Internship — enrollment required
+- **[Gameplay Programmer Intern](https://epicgames.com/careers/jobs/6152263004?gh_jid=6152263004#app)** — Epic Games
+  - **Location:** Cary,North Carolina,United States | **Source:** Epic Games (GREENHOUSE)
+  - **Experience:** Internship — enrollment required
+- **[Engine Programmer Intern](https://epicgames.com/careers/jobs/6202659004?gh_jid=6202659004#app)** — Epic Games
+  - **Location:** Cary,North Carolina,United States | **Source:** Epic Games (GREENHOUSE)
+  - **Experience:** Internship — enrollment required
+- **[Data Engineer Intern (2027)](https://boards.greenhouse.io/figma/jobs/6178851004?gh_jid=6178851004#app)** — Figma
+  - **Location:** San Francisco, CA • New York, NY | **Source:** Figma (GREENHOUSE)
+  - **Experience:** Internship — enrollment required
 - **[Software Engineer, New Grad - Query Engines](https://jobs.lever.co/palantir/90329118-d9b7-4b96-acdf-13377e3196ac/apply)** — Palantir
   - **Location:** New York, NY | **Source:** Palantir (LEVER)
   - **Experience:** Confirmed fresher/new-grad
@@ -258,17 +474,8 @@
 - **[Software Engineer, Internship - Query Engines](https://jobs.lever.co/palantir/3e59369e-1392-42f2-8d03-86648e87e963/apply)** — Palantir
   - **Location:** London, United Kingdom | **Source:** Palantir (LEVER)
   - **Experience:** Internship — enrollment required
-- **[Gameplay Programmer Intern](https://epicgames.com/careers/jobs/6152263004?gh_jid=6152263004#app)** — Epic Games
-  - **Location:** Cary,North Carolina,United States | **Source:** Epic Games (GREENHOUSE)
-  - **Experience:** Internship — enrollment required
-- **[Frontend Programmer Intern](https://epicgames.com/careers/jobs/6173862004?gh_jid=6173862004#app)** — Epic Games
-  - **Location:** Cary,North Carolina,United States | **Source:** Epic Games (GREENHOUSE)
-  - **Experience:** Internship — enrollment required
-- **[Engine Programmer Intern](https://epicgames.com/careers/jobs/6202659004?gh_jid=6202659004#app)** — Epic Games
-  - **Location:** Cary,North Carolina,United States | **Source:** Epic Games (GREENHOUSE)
-  - **Experience:** Internship — enrollment required
-- **[Engine Programmer Intern](https://epicgames.com/careers/jobs/6147283004?gh_jid=6147283004#app)** — Epic Games
-  - **Location:** London,England,United Kingdom | **Source:** Epic Games (GREENHOUSE)
+- **[Software Engineer, Internship - Query Engines](https://jobs.lever.co/palantir/3e59369e-1392-42f2-8d03-86648e87e963/apply)** — Palantir
+  - **Location:** London, United Kingdom | **Source:** Palantir (LEVER)
   - **Experience:** Internship — enrollment required
 - **[Software Engineer, Early Career](https://jobs.ashbyhq.com/notion/297b4ece-765f-4eea-b1b8-46057cb6501f/application)** — Notion
   - **Location:** San Francisco, California | **Source:** Notion (ASHBY)
@@ -276,8 +483,11 @@
 - **[Software Engineer, Early Career (AI)](https://jobs.ashbyhq.com/notion/85947779-6b87-466a-98bc-30a640448c28/application)** — Notion
   - **Location:** Remote (San Francisco, California) | **Source:** Notion (ASHBY)
   - **Experience:** Confirmed fresher/new-grad
-- **[Data Engineer Intern (2027)](https://boards.greenhouse.io/figma/jobs/6178851004?gh_jid=6178851004#app)** — Figma
-  - **Location:** San Francisco, CA • New York, NY | **Source:** Figma (GREENHOUSE)
+- **[Software Engineer, Early Career (AI)](https://jobs.ashbyhq.com/notion/85947779-6b87-466a-98bc-30a640448c28/application)** — Notion
+  - **Location:** Remote (San Francisco, California) | **Source:** Notion (ASHBY)
+  - **Experience:** Confirmed fresher/new-grad
+- **[Software Engineering Intern (Summer 2027)](https://job-boards.greenhouse.io/scaleai/jobs/4730845005#app)** — Scale AI
+  - **Location:** San Francisco, CA | **Source:** Scale AI (GREENHOUSE)
   - **Experience:** Internship — enrollment required
 - **[Software Engineering Intern (Summer 2027)](https://job-boards.greenhouse.io/scaleai/jobs/4730845005#app)** — Scale AI
   - **Location:** San Francisco, CA | **Source:** Scale AI (GREENHOUSE)
@@ -291,8 +501,11 @@
 - **[Software Engineering Intern (Summer 2027)](https://job-boards.greenhouse.io/scaleai/jobs/4730834005#app)** — Scale AI
   - **Location:** Doha, Qatar | **Source:** Scale AI (GREENHOUSE)
   - **Experience:** Internship — enrollment required
-- **[Web Engineer Intern](https://epicgames.com/careers/jobs/6174265004?gh_jid=6174265004#app)** — Epic Games
-  - **Location:** Novi Sad,Vojvodina,Serbia | **Source:** Epic Games (GREENHOUSE)
+- **[Web Engineer Intern](https://epicgames.com/careers/jobs/6163851004?gh_jid=6163851004#app)** — Epic Games
+  - **Location:** London,England,United Kingdom | **Source:** Epic Games (GREENHOUSE)
+  - **Experience:** Internship — enrollment required
+- **[UI Programmer Intern](https://epicgames.com/careers/jobs/6183401004?gh_jid=6183401004#app)** — Epic Games
+  - **Location:** Cary,North Carolina,United States | **Source:** Epic Games (GREENHOUSE)
   - **Experience:** Internship — enrollment required
 - **[Web Engineer Intern](https://epicgames.com/careers/jobs/6163851004?gh_jid=6163851004#app)** — Epic Games
   - **Location:** London,England,United Kingdom | **Source:** Epic Games (GREENHOUSE)
@@ -312,13 +525,10 @@
 - **[Tools Programmer Intern](https://epicgames.com/careers/jobs/6200355004?gh_jid=6200355004#app)** — Epic Games
   - **Location:** Cary,North Carolina,United States | **Source:** Epic Games (GREENHOUSE)
   - **Experience:** Internship — enrollment required
-- **[Technical Product Management Intern](https://epicgames.com/careers/jobs/6178818004?gh_jid=6178818004#app)** — Epic Games
+- **[Tools Programmer Intern](https://epicgames.com/careers/jobs/6147167004?gh_jid=6147167004#app)** — Epic Games
   - **Location:** Cary,North Carolina,United States | **Source:** Epic Games (GREENHOUSE)
   - **Experience:** Internship — enrollment required
 - **[Technical Product Management Intern](https://epicgames.com/careers/jobs/6178818004?gh_jid=6178818004#app)** — Epic Games
-  - **Location:** Cary,North Carolina,United States | **Source:** Epic Games (GREENHOUSE)
-  - **Experience:** Internship — enrollment required
-- **[SDET Intern](https://epicgames.com/careers/jobs/6219626004?gh_jid=6219626004#app)** — Epic Games
   - **Location:** Cary,North Carolina,United States | **Source:** Epic Games (GREENHOUSE)
   - **Experience:** Internship — enrollment required
 - **[SDET Intern](https://epicgames.com/careers/jobs/6219626004?gh_jid=6219626004#app)** — Epic Games
@@ -336,8 +546,8 @@
 - **[Software Engineer Intern (Summer 2027)](https://job-boards.greenhouse.io/purestorage/jobs/8249749#app)** — Pure Storage
   - **Location:** Santa Clara, California | **Source:** Pure Storage (GREENHOUSE)
   - **Experience:** Internship — enrollment required
-- **[Software Engineer Intern - Berlin (2027)](https://jobs.ashbyhq.com/snowflake/ab028e3c-c1cf-4455-8915-8e4e6b0cc9e8/application)** — Snowflake
-  - **Location:** DE-Berlin-Trion Building | **Source:** Snowflake (ASHBY)
+- **[Software Engineer Intern (Summer 2027)](https://job-boards.greenhouse.io/purestorage/jobs/8249749#app)** — Pure Storage
+  - **Location:** Santa Clara, California | **Source:** Pure Storage (GREENHOUSE)
   - **Experience:** Internship — enrollment required
 - **[Software Engineer Intern - Berlin (2027)](https://jobs.ashbyhq.com/snowflake/ab028e3c-c1cf-4455-8915-8e4e6b0cc9e8/application)** — Snowflake
   - **Location:** DE-Berlin-Trion Building | **Source:** Snowflake (ASHBY)
@@ -363,7 +573,13 @@
 - **[Software Engineer Intern, Mobile (Winter 2027)](https://jobs.ashbyhq.com/notion/2b587e66-deac-421a-a824-9415ba78b5a7/application)** — Notion
   - **Location:** Remote (San Francisco, California, New York, New York) | **Source:** Notion (ASHBY)
   - **Experience:** Internship — enrollment required
+- **[Software Engineer Intern, Mobile (Winter 2027)](https://jobs.ashbyhq.com/notion/2b587e66-deac-421a-a824-9415ba78b5a7/application)** — Notion
+  - **Location:** Remote (San Francisco, California, New York, New York) | **Source:** Notion (ASHBY)
+  - **Experience:** Internship — enrollment required
 - **[Software Engineer Intern (Summer 2027)](https://jobs.ashbyhq.com/notion/3fba1c39-c5cb-47d7-9ad2-1cec4d7e9d0c/application)** — Notion
+  - **Location:** Remote (San Francisco, California, New York, New York) | **Source:** Notion (ASHBY)
+  - **Experience:** Internship — enrollment required
+- **[Software Engineer Intern (Winter 2027)](https://jobs.ashbyhq.com/notion/e66c6658-9e65-4c58-8db2-844628b6e8f8/application)** — Notion
   - **Location:** Remote (San Francisco, California, New York, New York) | **Source:** Notion (ASHBY)
   - **Experience:** Internship — enrollment required
 - **[Software Engineer Intern (Winter 2027)](https://jobs.ashbyhq.com/notion/e66c6658-9e65-4c58-8db2-844628b6e8f8/application)** — Notion
@@ -372,17 +588,14 @@
 - **[Software Engineer, New Grad (Dec 2026)](https://jobs.ashbyhq.com/notion/e32799d2-8ef8-4803-8189-c72514afa816/application)** — Notion
   - **Location:** Remote (San Francisco, California) | **Source:** Notion (ASHBY)
   - **Experience:** Confirmed fresher/new-grad
-- **[Software Engineer, New Grad (Dec 2026)](https://jobs.ashbyhq.com/notion/e32799d2-8ef8-4803-8189-c72514afa816/application)** — Notion
-  - **Location:** Remote (San Francisco, California) | **Source:** Notion (ASHBY)
-  - **Experience:** Confirmed fresher/new-grad
 - **[Year at Palantir - Software Engineer, Internship](https://jobs.lever.co/palantir/655f9937-a4ce-4e7d-80e2-a6659af07329/apply)** — Palantir
   - **Location:** New York, NY | **Source:** Palantir (LEVER)
   - **Experience:** Internship — enrollment required
-- **[Year at Palantir - Forward Deployed Software Engineer, Internship - USG](https://jobs.lever.co/palantir/5c7bb70c-83ea-43e7-8055-0c8f319f4333/apply)** — Palantir
+- **[Year at Palantir - Forward Deployed Software Engineer, Internship - Commercial](https://jobs.lever.co/palantir/e6789b17-62fb-4226-a079-f8c17ff19e2d/apply)** — Palantir
   - **Location:** New York, NY | **Source:** Palantir (LEVER)
   - **Experience:** Internship — enrollment required
-- **[Year at Palantir - Forward Deployed Software Engineer, Internship - USG](https://jobs.lever.co/palantir/5c4c65c5-77da-4d36-856c-4ade87631019/apply)** — Palantir
-  - **Location:** Washington, D.C. | **Source:** Palantir (LEVER)
+- **[Year at Palantir - Forward Deployed Software Engineer, Internship - Commercial](https://jobs.lever.co/palantir/75cc1c09-8ebd-44c8-b3bc-d122cd1fecb3/apply)** — Palantir
+  - **Location:** Chicago, IL | **Source:** Palantir (LEVER)
   - **Experience:** Internship — enrollment required
 - **[Year at Palantir - Forward Deployed Software Engineer, Internship - Commercial](https://jobs.lever.co/palantir/e6789b17-62fb-4226-a079-f8c17ff19e2d/apply)** — Palantir
   - **Location:** New York, NY | **Source:** Palantir (LEVER)
@@ -426,11 +639,11 @@
 - **[Software Engineer, New Grad - Defense](https://jobs.lever.co/palantir/0a838e66-1ab0-4fc4-b4d3-4671c0352278/apply)** — Palantir
   - **Location:** New York, NY | **Source:** Palantir (LEVER)
   - **Experience:** Confirmed fresher/new-grad
-- **[Software Engineer, New Grad](https://jobs.lever.co/palantir/d372c805-d0cd-4a10-9522-fbecc78d6f3e/apply)** — Palantir
-  - **Location:** London, United Kingdom | **Source:** Palantir (LEVER)
+- **[Software Engineer, New Grad - Defense](https://jobs.lever.co/palantir/18d901fc-93bb-4d18-9f04-c72031e20d79/apply)** — Palantir
+  - **Location:** Washington, D.C. | **Source:** Palantir (LEVER)
   - **Experience:** Confirmed fresher/new-grad
-- **[Software Engineer, New Grad](https://jobs.lever.co/palantir/c34b424e-caf2-455a-b104-ae1096ccca29/apply)** — Palantir
-  - **Location:** Denver, CO | **Source:** Palantir (LEVER)
+- **[Software Engineer, New Grad - Defense](https://jobs.lever.co/palantir/0a838e66-1ab0-4fc4-b4d3-4671c0352278/apply)** — Palantir
+  - **Location:** New York, NY | **Source:** Palantir (LEVER)
   - **Experience:** Confirmed fresher/new-grad
 - **[Software Engineer, New Grad](https://jobs.lever.co/palantir/94984771-0704-446c-88c6-91ce748f6d92/apply)** — Palantir
   - **Location:** New York, NY | **Source:** Palantir (LEVER)
@@ -591,6 +804,9 @@
 - **[University Grad Software Engineer 2027 (USA)](https://www.pinterestcareers.com/jobs/?gh_jid=7838591#app)** — Pinterest
   - **Location:** San Francisco, CA, US; Remote, US | **Source:** Pinterest (GREENHOUSE)
   - **Experience:** Confirmed fresher/new-grad
+- **[University Grad Software Engineer 2027 (USA)](https://www.pinterestcareers.com/jobs/?gh_jid=7838591#app)** — Pinterest
+  - **Location:** San Francisco, CA, US; Remote, US | **Source:** Pinterest (GREENHOUSE)
+  - **Experience:** Confirmed fresher/new-grad
 - **[University Grad Machine Learning Engineer 2027 (Zurich)](https://www.pinterestcareers.com/jobs/?gh_jid=8267930#app)** — Pinterest
   - **Location:** Zurich, CH | **Source:** Pinterest (GREENHOUSE)
   - **Experience:** Confirmed fresher/new-grad
@@ -662,9 +878,6 @@
   - **Experience:** Internship — enrollment required
 - **[2027 - Software Engineer Intern, Dublin - 6 Month Internship](https://www.mongodb.com/careers/job/?gh_jid=8258279#app)** — MongoDB
   - **Location:** Dublin | **Source:** MongoDB (GREENHOUSE)
-  - **Experience:** Internship — enrollment required
-- **[Software Engineering Intern (2027 Start) - Winter](https://databricks.com/company/careers/open-positions/job?gh_jid=8732364002#app)** — Databricks
-  - **Location:** Bellevue, Washington; Mountain View, California; San Francisco, California | **Source:** Databricks (GREENHOUSE)
   - **Experience:** Internship — enrollment required
 - **[Software Engineering Intern (2027 Start) - London](https://databricks.com/company/careers/open-positions/job?gh_jid=8847738002#app)** — Databricks
   - **Location:** London, United Kingdom | **Source:** Databricks (GREENHOUSE)
@@ -756,9 +969,9 @@
 - **[Software Engineer, Intern](https://stripe.com/jobs/search?gh_jid=8130883#app)** — Stripe
   - **Location:** Singapore | **Source:** Stripe (GREENHOUSE)
   - **Experience:** Internship — enrollment required
-- **[Software Engineer, Early Career — Immediate Start](https://stripe.com/jobs/search?gh_jid=8212508#app)** — Stripe
-  - **Location:** San Francisco, Seattle, New York | **Source:** Stripe (GREENHOUSE)
-  - **Experience:** Confirmed fresher/new-grad
+- **[Software Engineer, Intern](https://stripe.com/jobs/search?gh_jid=8130867#app)** — Stripe
+  - **Location:** London | **Source:** Stripe (GREENHOUSE)
+  - **Experience:** Internship — enrollment required
 - **[Software Engineer, Early Career — Immediate Start](https://stripe.com/jobs/search?gh_jid=8212517#app)** — Stripe
   - **Location:** Toronto | **Source:** Stripe (GREENHOUSE)
   - **Experience:** Confirmed fresher/new-grad
@@ -801,6 +1014,15 @@
 - **[Intern - Data Analytics](https://jobs.smartrecruiters.com/WesternDigital/744000156226285-intern-data-analytics?oga=true)** — Western Digital
   - **Location:** Biñan City, LAGUNA, PH | **Source:** Western Digital (SMARTRECRUITERS)
   - **Experience:** Internship — enrollment required
+- **[Intern - Data Analytics](https://jobs.smartrecruiters.com/WesternDigital/744000156226285-intern-data-analytics?oga=true)** — Western Digital
+  - **Location:** Biñan City, LAGUNA, PH | **Source:** Western Digital (SMARTRECRUITERS)
+  - **Experience:** Internship — enrollment required
+- **[Spring Co-op - Recording Electronics Data Analytics & Optimization](https://jobs.smartrecruiters.com/WesternDigital/744000155109379-spring-co-op-recording-electronics-data-analytics-optimization?oga=true)** — Western Digital
+  - **Location:** Rochester, MN, United States | **Source:** Western Digital (SMARTRECRUITERS)
+  - **Experience:** Internship — enrollment required
+- **[Winter 2027 Intern/Co-op Development Engineer ](https://jobs.smartrecruiters.com/WesternDigital/744000152261929-winter-2027-intern-co-op-development-engineer-?oga=true)** — Western Digital
+  - **Location:** Rochester, MN, United States | **Source:** Western Digital (SMARTRECRUITERS)
+  - **Experience:** Internship — enrollment required
 - **[Winter 2027 Intern/Co-op Development Engineer ](https://jobs.smartrecruiters.com/WesternDigital/744000152261929-winter-2027-intern-co-op-development-engineer-?oga=true)** — Western Digital
   - **Location:** Rochester, MN, United States | **Source:** Western Digital (SMARTRECRUITERS)
   - **Experience:** Internship — enrollment required
@@ -809,6 +1031,9 @@
   - **Experience:** Internship — enrollment required
 - **[Spring 2027 Co-Op - AI Systems Strategy](https://jobs.smartrecruiters.com/WesternDigital/744000149367234-spring-2027-co-op-ai-systems-strategy?oga=true)** — Western Digital
   - **Location:** Rochester, MN, United States | **Source:** Western Digital (SMARTRECRUITERS)
+  - **Experience:** Internship — enrollment required
+- **[Intern - Technologist, Hardware Development Engineering (Studying Ph.D Degree)](https://jobs.smartrecruiters.com/WesternDigital/744000149229769-intern-technologist-hardware-development-engineering-studying-ph-d-degree-?oga=true)** — Western Digital
+  - **Location:** BangPa-in, PHRA NAKHON SI AYUTTHAYA, TH | **Source:** Western Digital (SMARTRECRUITERS)
   - **Experience:** Internship — enrollment required
 - **[Intern - Technologist, Hardware Development Engineering (Studying Ph.D Degree)](https://jobs.smartrecruiters.com/WesternDigital/744000149229769-intern-technologist-hardware-development-engineering-studying-ph-d-degree-?oga=true)** — Western Digital
   - **Location:** BangPa-in, PHRA NAKHON SI AYUTTHAYA, TH | **Source:** Western Digital (SMARTRECRUITERS)
@@ -825,6 +1050,9 @@
 - **[Intern - Maintenance Engineer (Studying Bachelor or Master's Degree)](https://jobs.smartrecruiters.com/WesternDigital/744000148418653-intern-maintenance-engineer-studying-bachelor-or-master-s-degree-?oga=true)** — Western Digital
   - **Location:** BangPa-in, PHRA NAKHON SI AYUTTHAYA, TH | **Source:** Western Digital (SMARTRECRUITERS)
   - **Experience:** Internship — enrollment required
+- **[Summer/Fall 2027 Co-Op: Channel Integration](https://jobs.smartrecruiters.com/WesternDigital/744000149106240-summer-fall-2027-co-op-channel-integration?oga=true)** — Western Digital
+  - **Location:** Rochester, MN, United States | **Source:** Western Digital (SMARTRECRUITERS)
+  - **Experience:** Internship — enrollment required
 - **[Intern - Maintenance Engineer (Studying Bachelor or Master's Degree)](https://jobs.smartrecruiters.com/WesternDigital/744000148418919-intern-maintenance-engineer-studying-bachelor-or-master-s-degree-?oga=true)** — Western Digital
   - **Location:** BangPa-in, PHRA NAKHON SI AYUTTHAYA, TH | **Source:** Western Digital (SMARTRECRUITERS)
   - **Experience:** Internship — enrollment required
@@ -834,8 +1062,17 @@
 - **[Intern - Maintenance Engineer (Studying Bachelor or Master's Degree)](https://jobs.smartrecruiters.com/WesternDigital/744000148418712-intern-maintenance-engineer-studying-bachelor-or-master-s-degree-?oga=true)** — Western Digital
   - **Location:** BangPa-in, PHRA NAKHON SI AYUTTHAYA, TH | **Source:** Western Digital (SMARTRECRUITERS)
   - **Experience:** Internship — enrollment required
+- **[Intern - Maintenance Engineer (Studying Bachelor or Master's Degree)](https://jobs.smartrecruiters.com/WesternDigital/744000148418712-intern-maintenance-engineer-studying-bachelor-or-master-s-degree-?oga=true)** — Western Digital
+  - **Location:** BangPa-in, PHRA NAKHON SI AYUTTHAYA, TH | **Source:** Western Digital (SMARTRECRUITERS)
+  - **Experience:** Internship — enrollment required
 - **[Intern - Process Engineer](https://jobs.smartrecruiters.com/WesternDigital/744000145431699-intern-process-engineer?oga=true)** — Western Digital
   - **Location:** Pasir Gudang, MY | **Source:** Western Digital (SMARTRECRUITERS)
+  - **Experience:** Internship — enrollment required
+- **[Intern - Process Engineer](https://jobs.smartrecruiters.com/WesternDigital/744000145431699-intern-process-engineer?oga=true)** — Western Digital
+  - **Location:** Pasir Gudang, MY | **Source:** Western Digital (SMARTRECRUITERS)
+  - **Experience:** Internship — enrollment required
+- **[Intern - AI Information Technology (Studying Master's and Bachelor Degree) ](https://jobs.smartrecruiters.com/WesternDigital/744000145156358-intern-ai-information-technology-studying-master-s-and-bachelor-degree-?oga=true)** — Western Digital
+  - **Location:** BangPa-in, PHRA NAKHON SI AYUTTHAYA, TH | **Source:** Western Digital (SMARTRECRUITERS)
   - **Experience:** Internship — enrollment required
 - **[Intern - AI Information Technology (Studying Master's and Bachelor Degree) ](https://jobs.smartrecruiters.com/WesternDigital/744000145156358-intern-ai-information-technology-studying-master-s-and-bachelor-degree-?oga=true)** — Western Digital
   - **Location:** BangPa-in, PHRA NAKHON SI AYUTTHAYA, TH | **Source:** Western Digital (SMARTRECRUITERS)
@@ -852,6 +1089,9 @@
 - **[Intern, Firmware Engineering](https://jobs.smartrecruiters.com/WesternDigital/744000141840819-intern-firmware-engineering?oga=true)** — Western Digital
   - **Location:** Petaling Jaya, Selangor, MY | **Source:** Western Digital (SMARTRECRUITERS)
   - **Experience:** Internship — enrollment required
+- **[Internship - Software Engineering](https://jobs.smartrecruiters.com/WesternDigital/744000142050119-internship-software-engineering?oga=true)** — Western Digital
+  - **Location:** Petaling Jaya, Selangor, MY | **Source:** Western Digital (SMARTRECRUITERS)
+  - **Experience:** Internship — enrollment required
 - **[Intern - Data Science](https://jobs.smartrecruiters.com/WesternDigital/744000141229015-intern-data-science?oga=true)** — Western Digital
   - **Location:** Bayan Lepas, Penang, MY | **Source:** Western Digital (SMARTRECRUITERS)
   - **Experience:** Internship — enrollment required
@@ -861,11 +1101,11 @@
 - **[Summer 2027 Intern - Hardware Engineering](https://jobs.smartrecruiters.com/WesternDigital/744000140949875-summer-2027-intern-hardware-engineering?oga=true)** — Western Digital
   - **Location:** San Jose, CA, United States | **Source:** Western Digital (SMARTRECRUITERS)
   - **Experience:** Internship — enrollment required
+- **[Summer 2027 Intern - Hardware Engineering](https://jobs.smartrecruiters.com/WesternDigital/744000140949875-summer-2027-intern-hardware-engineering?oga=true)** — Western Digital
+  - **Location:** San Jose, CA, United States | **Source:** Western Digital (SMARTRECRUITERS)
+  - **Experience:** Internship — enrollment required
 - **[Fall 2026 PhD Intern - Hardware Development Engineering](https://jobs.smartrecruiters.com/WesternDigital/744000138191379-fall-2026-phd-intern-hardware-development-engineering?oga=true)** — Western Digital
   - **Location:** Fremont, CA, United States | **Source:** Western Digital (SMARTRECRUITERS)
-  - **Experience:** Internship — enrollment required
-- **[Intern - Maintenance Engineer (Studying Master's Degree)](https://jobs.smartrecruiters.com/WesternDigital/744000137358938-intern-maintenance-engineer-studying-master-s-degree-?oga=true)** — Western Digital
-  - **Location:** BangPa-in, PHRA NAKHON SI AYUTTHAYA, TH | **Source:** Western Digital (SMARTRECRUITERS)
   - **Experience:** Internship — enrollment required
 - **[Intern - Automation Development Engineer (Studying Master's Degree)](https://jobs.smartrecruiters.com/WesternDigital/744000136959345-intern-automation-development-engineer-studying-master-s-degree-?oga=true)** — Western Digital
   - **Location:** BangPa-in, PHRA NAKHON SI AYUTTHAYA, TH | **Source:** Western Digital (SMARTRECRUITERS)
@@ -876,14 +1116,20 @@
 - **[Intern - Automation Development Engineer (Studying Master's Degree)](https://jobs.smartrecruiters.com/WesternDigital/744000136954658-intern-automation-development-engineer-studying-master-s-degree-?oga=true)** — Western Digital
   - **Location:** BangPa-in, PHRA NAKHON SI AYUTTHAYA, TH | **Source:** Western Digital (SMARTRECRUITERS)
   - **Experience:** Internship — enrollment required
-- **[Intern - Automation Development Engineer (Studying Master's Degree)](https://jobs.smartrecruiters.com/WesternDigital/744000136954658-intern-automation-development-engineer-studying-master-s-degree-?oga=true)** — Western Digital
+- **[Intern - Maintenance Technician (นักศึกษาฝึกงาน ผู้ช่วยช่างซ่อมบำรุง) Start in January 2027](https://jobs.smartrecruiters.com/WesternDigital/744000135237229-intern-maintenance-technician-start-in-january-2027?oga=true)** — Western Digital
   - **Location:** BangPa-in, PHRA NAKHON SI AYUTTHAYA, TH | **Source:** Western Digital (SMARTRECRUITERS)
   - **Experience:** Internship — enrollment required
-- **[Intern - Maintenance Technician (นักศึกษาฝึกงาน ผู้ช่วยช่างซ่อมบำรุง) Start in January 2027](https://jobs.smartrecruiters.com/WesternDigital/744000135237229-intern-maintenance-technician-start-in-january-2027?oga=true)** — Western Digital
+- **[Intern - Maintenance Engineer (Studying Master's Degree)](https://jobs.smartrecruiters.com/WesternDigital/744000137358938-intern-maintenance-engineer-studying-master-s-degree-?oga=true)** — Western Digital
+  - **Location:** BangPa-in, PHRA NAKHON SI AYUTTHAYA, TH | **Source:** Western Digital (SMARTRECRUITERS)
+  - **Experience:** Internship — enrollment required
+- **[Intern - Automation Development Engineer (Studying Master's Degree)](https://jobs.smartrecruiters.com/WesternDigital/744000136954658-intern-automation-development-engineer-studying-master-s-degree-?oga=true)** — Western Digital
   - **Location:** BangPa-in, PHRA NAKHON SI AYUTTHAYA, TH | **Source:** Western Digital (SMARTRECRUITERS)
   - **Experience:** Internship — enrollment required
 - **[Intern - Maintenance Technician (นักศึกษาฝึกงาน ผู้ช่วยช่างซ่อมบำรุง) Start in January 2027](https://jobs.smartrecruiters.com/WesternDigital/744000134646509-intern-maintenance-technician-start-in-january-2027?oga=true)** — Western Digital
   - **Location:** BangPa-in, PHRA NAKHON SI AYUTTHAYA, TH | **Source:** Western Digital (SMARTRECRUITERS)
+  - **Experience:** Internship — enrollment required
+- **[Internship - Software Development (Embedded)](https://jobs.smartrecruiters.com/WesternDigital/744000134410659-internship-software-development-embedded-?oga=true)** — Western Digital
+  - **Location:** Petaling Jaya, Selangor, MY | **Source:** Western Digital (SMARTRECRUITERS)
   - **Experience:** Internship — enrollment required
 - **[Internship - Software Development (Embedded)](https://jobs.smartrecruiters.com/WesternDigital/744000134410659-internship-software-development-embedded-?oga=true)** — Western Digital
   - **Location:** Petaling Jaya, Selangor, MY | **Source:** Western Digital (SMARTRECRUITERS)
@@ -897,14 +1143,23 @@
 - **[Software Engineering Co-Op - Spring 2027](https://jobs.smartrecruiters.com/BoschGroup/744000156311682-software-engineering-co-op-spring-2027?oga=true)** — Bosch
   - **Location:** Fountain Inn, SC, United States | **Source:** Bosch (SMARTRECRUITERS)
   - **Experience:** Internship — enrollment required
-- **[Software Engineering Co-Op - Spring 2027](https://jobs.smartrecruiters.com/BoschGroup/744000156311682-software-engineering-co-op-spring-2027?oga=true)** — Bosch
-  - **Location:** Fountain Inn, SC, United States | **Source:** Bosch (SMARTRECRUITERS)
+- **[Internship in Modeling and Simulation of Heat Pump Systems](https://jobs.smartrecruiters.com/BoschGroup/744000155976242-internship-in-modeling-and-simulation-of-heat-pump-systems?oga=true)** — Bosch
+  - **Location:** Wernau (Neckar), BW, DE | **Source:** Bosch (SMARTRECRUITERS)
   - **Experience:** Internship — enrollment required
 - **[Paid Internship – IT Help Desk Support (Fleet & LAN) (f/m)](https://jobs.smartrecruiters.com/BoschGroup/744000156292194-paid-internship-it-help-desk-support-fleet-lan-f-m-?oga=true)** — Bosch
   - **Location:** Mirków, Województwo dolnośląskie, PL | **Source:** Bosch (SMARTRECRUITERS)
   - **Experience:** Internship — enrollment required
-- **[Internship in Modeling and Simulation of Heat Pump Systems](https://jobs.smartrecruiters.com/BoschGroup/744000155976242-internship-in-modeling-and-simulation-of-heat-pump-systems?oga=true)** — Bosch
-  - **Location:** Wernau (Neckar), BW, DE | **Source:** Bosch (SMARTRECRUITERS)
+- **[IoT Engineer Intern (Jakarta)](https://jobs.smartrecruiters.com/boschgroup/744000155438299)** — Bosch
+  - **Location:** South Jakarta, DKI Jakarta, ID | **Source:** Bosch (SMARTRECRUITERS)
+  - **Experience:** Internship — enrollment required
+- **[IoT Engineer Intern (Batam)](https://jobs.smartrecruiters.com/boschgroup/744000155438229)** — Bosch
+  - **Location:** Batam, ID | **Source:** Bosch (SMARTRECRUITERS)
+  - **Experience:** Internship — enrollment required
+- **[IT Support Intern](https://jobs.smartrecruiters.com/boschgroup/744000155433589)** — Bosch
+  - **Location:** South Jakarta, DKI Jakarta, ID | **Source:** Bosch (SMARTRECRUITERS)
+  - **Experience:** Internship — enrollment required
+- **[IT Operations and Support Intern](https://jobs.smartrecruiters.com/boschgroup/744000155427793)** — Bosch
+  - **Location:** Beograd, RS | **Source:** Bosch (SMARTRECRUITERS)
   - **Experience:** Internship — enrollment required
 - **[Extracurricular Internship: Gateway Firmware Engineer (f/m/div.)](https://jobs.smartrecruiters.com/BoschGroup/744000155702622-extracurricular-internship-gateway-firmware-engineer-f-m-div-?oga=true)** — Bosch
   - **Location:** Aveiro, PT | **Source:** Bosch (SMARTRECRUITERS)
@@ -912,20 +1167,14 @@
 - **[[FCM] Receptionist/Admin Intern](https://jobs.smartrecruiters.com/BoschGroup/744000155688019--fcm-receptionist-admin-intern?oga=true)** — Bosch
   - **Location:** Hanoi, VN | **Source:** Bosch (SMARTRECRUITERS)
   - **Experience:** Internship — enrollment required
-- **[Extracurricular Internship: Gateway Firmware Engineer (f/m/div.)](https://jobs.smartrecruiters.com/BoschGroup/744000155702622-extracurricular-internship-gateway-firmware-engineer-f-m-div-?oga=true)** — Bosch
-  - **Location:** Aveiro, PT | **Source:** Bosch (SMARTRECRUITERS)
-  - **Experience:** Internship — enrollment required
-- **[IoT Engineer Intern (Jakarta)](https://jobs.smartrecruiters.com/BoschGroup/744000155438299-iot-engineer-intern-jakarta-?oga=true)** — Bosch
-  - **Location:** South Jakarta, DKI Jakarta, ID | **Source:** Bosch (SMARTRECRUITERS)
+- **[[SX/BSV-VN] Embedded Test Engineer Intern](https://jobs.smartrecruiters.com/boschgroup/744000155409889)** — Bosch
+  - **Location:** Ha Noi, VN | **Source:** Bosch (SMARTRECRUITERS)
   - **Experience:** Internship — enrollment required
 - **[IoT Engineer Intern (Batam)](https://jobs.smartrecruiters.com/BoschGroup/744000155438229-iot-engineer-intern-batam-?oga=true)** — Bosch
   - **Location:** Batam, ID | **Source:** Bosch (SMARTRECRUITERS)
   - **Experience:** Internship — enrollment required
 - **[IT Support Intern](https://jobs.smartrecruiters.com/BoschGroup/744000155433589-it-support-intern?oga=true)** — Bosch
   - **Location:** South Jakarta, DKI Jakarta, ID | **Source:** Bosch (SMARTRECRUITERS)
-  - **Experience:** Internship — enrollment required
-- **[IT Operations and Support Intern](https://jobs.smartrecruiters.com/BoschGroup/744000155427793-it-operations-and-support-intern?oga=true)** — Bosch
-  - **Location:** Beograd, RS | **Source:** Bosch (SMARTRECRUITERS)
   - **Experience:** Internship — enrollment required
 - **[IT Operations and Support Intern](https://jobs.smartrecruiters.com/BoschGroup/744000155427793-it-operations-and-support-intern?oga=true)** — Bosch
   - **Location:** Beograd, RS | **Source:** Bosch (SMARTRECRUITERS)
@@ -940,9 +1189,6 @@
   - **Location:** Ho Chi Minh, VN | **Source:** Bosch (SMARTRECRUITERS)
   - **Experience:** Internship — enrollment required
 - **[ERP/IT Intern- Summer 2027](https://jobs.smartrecruiters.com/boschgroup/744000155101377)** — Bosch
-  - **Location:** Lincolnshire, IL, United States | **Source:** Bosch (SMARTRECRUITERS)
-  - **Experience:** Internship — enrollment required
-- **[Health, Safety, & Environment Intern - Summer 2027](https://jobs.smartrecruiters.com/boschgroup/744000155098837)** — Bosch
   - **Location:** Lincolnshire, IL, United States | **Source:** Bosch (SMARTRECRUITERS)
   - **Experience:** Internship — enrollment required
 - **[Extracurricular Internship: Product Information Management (f/m/div.)](https://jobs.smartrecruiters.com/boschgroup/744000155070999)** — Bosch
@@ -973,31 +1219,109 @@
   - **Location:** Sunnyvale, CA, United States | **Source:** Bosch (SMARTRECRUITERS)
   - **Experience:** Internship — enrollment required
 
-## India-Eligible Roles (Remote & On-Site) (546)
-- **[Staff Software Engineer - Infrastructure,Kubernetes](https://jobs.smartrecruiters.com/ServiceNow/744000155189989-staff-software-engineer-infrastructure-kubernetes?oga=true)** — ServiceNow (Hyderabad, India)
+## India-Eligible Roles (Remote & On-Site) (623)
+- **[SAP S/4 HANA ABAP FULL STACK Feb'26](https://jobs.smartrecruiters.com/boschgroup/744000107262005)** — Bosch (Bengaluru, KA, India)
   - **Arrangement:** on_site | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/ServiceNow/744000155189989-staff-software-engineer-infrastructure-kubernetes?oga=true)
+  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/boschgroup/744000107262005)
+- **[Full stack (Angular & C#)](https://jobs.smartrecruiters.com/boschgroup/744000138994758)** — Bosch (hosur road bangalore, India)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/boschgroup/744000138994758)
+- **[SAP BTP Full Stack Developer](https://jobs.smartrecruiters.com/boschgroup/744000148199029)** — Bosch (bangalore, India)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/boschgroup/744000148199029)
+- **[2026 EGM Ethernet Validation Engineer for SDV project in Braking System](https://jobs.smartrecruiters.com/boschgroup/744000150077901)** — Bosch (coimbatore, India)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/boschgroup/744000150077901)
+- **[Sr.Data Engineering](https://jobs.smartrecruiters.com/boschgroup/744000152321998)** — Bosch (bengaluru, India)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/boschgroup/744000152321998)
+- **[Quality Engineer](https://jobs.smartrecruiters.com/boschgroup/744000152329808)** — Bosch (hosur road bangalore, India)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/boschgroup/744000152329808)
+- **[Infrastructure, Automation & Integration Engineer](https://jobs.smartrecruiters.com/boschgroup/744000153674539)** — Bosch (hosur road bangalore, India)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/boschgroup/744000153674539)
+- **[Java Lead Developer](https://jobs.smartrecruiters.com/boschgroup/744000153836008)** — Bosch (telengana, India)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/boschgroup/744000153836008)
+- **[Full Stack with C# & Angular](https://jobs.smartrecruiters.com/boschgroup/744000154171898)** — Bosch (hosur road bangalore, India)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/boschgroup/744000154171898)
+- **[Full Stack with C# & Angular](https://jobs.smartrecruiters.com/boschgroup/744000154173617)** — Bosch (hosur road bangalore, India)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/boschgroup/744000154173617)
+- **[Java Full Stack with Java & Angular](https://jobs.smartrecruiters.com/boschgroup/744000154173553)** — Bosch (hosur road bangalore, India)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/boschgroup/744000154173553)
+- **[Full Stack with C# & Angular](https://jobs.smartrecruiters.com/boschgroup/744000154602988)** — Bosch (hosur road bangalore, India)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/boschgroup/744000154602988)
+- **[Automotive Systems Diagnostic and troubleshooting Engineer](https://jobs.smartrecruiters.com/boschgroup/744000154649239)** — Bosch (bangalore, India)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/boschgroup/744000154649239)
+- **[Senior Hardware Design Engineer – Braking Systems](https://jobs.smartrecruiters.com/boschgroup/744000154885918)** — Bosch (coimbatore, India)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/boschgroup/744000154885918)
+- **[Research Engineer – Generative AI and Computer Vision](https://jobs.smartrecruiters.com/BoschGroup/744000155700095-research-engineer-generative-ai-and-computer-vision?oga=true)** — Bosch (bengaluru, India)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/BoschGroup/744000155700095-research-engineer-generative-ai-and-computer-vision?oga=true)
+- **[Full Stack with C# & Angular, Pune](https://jobs.smartrecruiters.com/BoschGroup/744000155761408-full-stack-with-c-angular-pune?oga=true)** — Bosch (hosur road bangalore, India)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/BoschGroup/744000155761408-full-stack-with-c-angular-pune?oga=true)
+- **[IN_Bosch Rexroth India _ Field Service Engineer/ Executive(Hydraulic System)_Ahmedabad](https://jobs.smartrecruiters.com/BoschGroup/744000155905259-in-bosch-rexroth-india-field-service-engineer-executive-hydraulic-system-ahmedabad?oga=true)** — Bosch (Ahmedabad, GUJARAT, India)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/BoschGroup/744000155905259-in-bosch-rexroth-india-field-service-engineer-executive-hydraulic-system-ahmedabad?oga=true)
+- **[CRM Junior Engineer with Devops](https://jobs.smartrecruiters.com/BoschGroup/744000156714729-crm-junior-engineer-with-devops?oga=true)** — Bosch (telengana, India)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/BoschGroup/744000156714729-crm-junior-engineer-with-devops?oga=true)
+- **[Senior Controls Software Engineer - MBD](https://jobs.smartrecruiters.com/boschgroup/744000156716745)** — Bosch (bangalore, India)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/boschgroup/744000156716745)
 - **[Senior Staff Machine Learning Engineer](https://jobs.smartrecruiters.com/servicenow/744000156267489)** — ServiceNow (Hyderabad, India)
   - **Arrangement:** on_site | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/servicenow/744000156267489)
-- **[Staff Engineer - Full Stack](https://jobs.smartrecruiters.com/Freshworks/744000134600399-staff-engineer-full-stack?oga=true)** — Freshworks (Hyderabad, India)
+- **[Staff Software Engineer - Moveworks](https://jobs.smartrecruiters.com/ServiceNow/744000156713569-staff-software-engineer-moveworks?oga=true)** — ServiceNow (Bangalore, Karnataka, India)
   - **Arrangement:** on_site | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/Freshworks/744000134600399-staff-engineer-full-stack?oga=true)
+  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/ServiceNow/744000156713569-staff-software-engineer-moveworks?oga=true)
 - **[Staff Engineer - Full Stack](https://jobs.smartrecruiters.com/Freshworks/744000154351019-staff-engineer-full-stack?oga=true)** — Freshworks (Chennai, India)
   - **Arrangement:** on_site | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/Freshworks/744000154351019-staff-engineer-full-stack?oga=true)
 - **[Lead Software Engineer - Systems](https://jobs.smartrecruiters.com/freshworks/744000154405299)** — Freshworks (Chennai, India)
   - **Arrangement:** on_site | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/freshworks/744000154405299)
-- **[Technical Lead (Full Stack)](https://job-boards.greenhouse.io/sigmoid/jobs/8047928002#app)** — Sigmoid (Bengaluru, Karnataka, India)
+- **[Backend Developer](https://jobs.smartrecruiters.com/Lendingkart/82097348-backend-developer?oga=true)** — Lendingkart (Bengaluru, India)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/Lendingkart/82097348-backend-developer?oga=true)
+- **[Senior Devops Engineer](https://jobs.smartrecruiters.com/ixigo/744000144746809)** — ixigo (Gurugram, India)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/ixigo/744000144746809)
+- **[Senior Software Engineer - Web](https://jobs.smartrecruiters.com/ixigo/744000150592889)** — ixigo (Gurugram, India)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/ixigo/744000150592889)
+- **[Sr. Staff Software Development Engineer](https://job-boards.greenhouse.io/zscaler/jobs/5242467007#app)** — Zscaler (Remote - India (Remote India))
+  - **Arrangement:** remote | **Remote Scope:** india_only
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/zscaler/jobs/5242467007#app)
+- **[Cloud Native Escalation Engineer](https://job-boards.greenhouse.io/purestorage/jobs/8239156#app)** — Pure Storage (Bangalore, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/sigmoid/jobs/8047928002#app)
-- **[Software Engineer, Payin](https://stripe.com/jobs/search?gh_jid=8185012#app)** — Stripe (Bengaluru)
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/purestorage/jobs/8239156#app)
+- **[Cloud Network Engineer II](https://jobs.lever.co/zeta/dad16204-8051-4517-9e50-966f329045b5/apply)** — Zeta (Hyderabad)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.lever.co/zeta/dad16204-8051-4517-9e50-966f329045b5/apply)
+- **[Senior Staff Software Engineer](https://www.druva.com/why-druva/explore/careers/jobs/8660270002/?gh_jid=8660270002#app)** — Druva (Pune, Maharashtra, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://stripe.com/jobs/search?gh_jid=8185012#app)
-- **[Engineering Manager Polaris Platform](https://www.rubrik.com/company/careers/departments/job.8161018?gh_jid=8161018#app)** — Rubrik (Bengaluru)
-  - **Arrangement:** hybrid | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://www.rubrik.com/company/careers/departments/job.8161018?gh_jid=8161018#app)
+  - **Direct Apply:** [Official Posting](https://www.druva.com/why-druva/explore/careers/jobs/8660270002/?gh_jid=8660270002#app)
+- **[Staff Software Engineer - Infrastructure,Kubernetes](https://jobs.smartrecruiters.com/ServiceNow/744000155189989-staff-software-engineer-infrastructure-kubernetes?oga=true)** — ServiceNow (Hyderabad, India)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/ServiceNow/744000155189989-staff-software-engineer-infrastructure-kubernetes?oga=true)
+- **[Staff Software Engineer - Infrastructure,Kubernetes](https://jobs.smartrecruiters.com/ServiceNow/744000155189989-staff-software-engineer-infrastructure-kubernetes?oga=true)** — ServiceNow (Hyderabad, India)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/ServiceNow/744000155189989-staff-software-engineer-infrastructure-kubernetes?oga=true)
+- **[Staff Engineer - Full Stack](https://jobs.smartrecruiters.com/Freshworks/744000134600399-staff-engineer-full-stack?oga=true)** — Freshworks (Hyderabad, India)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/Freshworks/744000134600399-staff-engineer-full-stack?oga=true)
+- **[Staff Engineer - Full Stack](https://jobs.smartrecruiters.com/Freshworks/744000134600399-staff-engineer-full-stack?oga=true)** — Freshworks (Hyderabad, India)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/Freshworks/744000134600399-staff-engineer-full-stack?oga=true)
 - **[Azure Big Data Engineer](https://jobs.smartrecruiters.com/boschgroup/743999962813213)** — Bosch (Bengaluru, KA, India)
   - **Arrangement:** on_site | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/boschgroup/743999962813213)
@@ -1112,6 +1436,9 @@
 - **[Embedded SW engineer - EPT2](https://jobs.smartrecruiters.com/boschgroup/744000148197169)** — Bosch (bangalore, India)
   - **Arrangement:** on_site | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/boschgroup/744000148197169)
+- **[Linux Infrastructure Automation Engineer (Ansible)](https://jobs.smartrecruiters.com/boschgroup/744000135413208)** — Bosch (bangalore, India)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/boschgroup/744000135413208)
 - **[Senior Machine learning Engineer](https://jobs.smartrecruiters.com/boschgroup/744000148212740)** — Bosch (bangalore, India)
   - **Arrangement:** on_site | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/boschgroup/744000148212740)
@@ -1133,15 +1460,24 @@
 - **[Applied Computer Vision Engineer - Data Driven Development](https://jobs.smartrecruiters.com/boschgroup/744000150051588)** — Bosch (bangalore, India)
   - **Arrangement:** on_site | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/boschgroup/744000150051588)
-- **[2026 EGM Ethernet Validation Engineer for SDV project in Braking System](https://jobs.smartrecruiters.com/boschgroup/744000150077901)** — Bosch (coimbatore, India)
+- **[Research Engineer – Neuro-Symbolic AI (Knowledge Graphs) & Multimodal Assistant Systems](https://jobs.smartrecruiters.com/boschgroup/744000139912519)** — Bosch (bengaluru, India)
   - **Arrangement:** on_site | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/boschgroup/744000150077901)
-- **[Sr.Data Engineering](https://jobs.smartrecruiters.com/boschgroup/744000152321998)** — Bosch (bengaluru, India)
+  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/boschgroup/744000139912519)
+- **[Research Engineer – Generative AI and Computer Vision](https://jobs.smartrecruiters.com/boschgroup/744000139912639)** — Bosch (bengaluru, India)
   - **Arrangement:** on_site | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/boschgroup/744000152321998)
-- **[Quality Engineer](https://jobs.smartrecruiters.com/boschgroup/744000152329808)** — Bosch (hosur road bangalore, India)
+  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/boschgroup/744000139912639)
+- **[Java Backend Developer](https://jobs.smartrecruiters.com/boschgroup/744000140668268)** — Bosch (bangalore, India)
   - **Arrangement:** on_site | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/boschgroup/744000152329808)
+  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/boschgroup/744000140668268)
+- **[Senior Hyper Automation (RPA, AI, ML) Developer/Engineer](https://jobs.smartrecruiters.com/boschgroup/744000141220836)** — Bosch (pune, India)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/boschgroup/744000141220836)
+- **[Senior Hyper Automation (RPA, AI, ML) Developer/Engineer](https://jobs.smartrecruiters.com/boschgroup/744000141220071)** — Bosch (pune, India)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/boschgroup/744000141220071)
+- **[BMS System Test/Validation Engineer for BESS domain](https://jobs.smartrecruiters.com/boschgroup/744000141325969)** — Bosch (bangalore, India)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/boschgroup/744000141325969)
 - **[Software Developer](https://jobs.smartrecruiters.com/boschgroup/744000152431390)** — Bosch (hosur road bangalore, India)
   - **Arrangement:** on_site | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/boschgroup/744000152431390)
@@ -1154,24 +1490,99 @@
 - **[Software Developer](https://jobs.smartrecruiters.com/boschgroup/744000153372859)** — Bosch (hosur road bangalore, India)
   - **Arrangement:** on_site | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/boschgroup/744000153372859)
-- **[Infrastructure, Automation & Integration Engineer](https://jobs.smartrecruiters.com/boschgroup/744000153674539)** — Bosch (hosur road bangalore, India)
+- **[Test Automation Engineer](https://jobs.smartrecruiters.com/boschgroup/744000145334448)** — Bosch (hosur road bangalore, India)
   - **Arrangement:** on_site | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/boschgroup/744000153674539)
+  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/boschgroup/744000145334448)
+- **[Embedded C++ & PLC Automation Engineer-EPS1](https://jobs.smartrecruiters.com/boschgroup/744000145453179)** — Bosch (bangalore, India)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/boschgroup/744000145453179)
 - **[Sr. Controls Software Engineer - MBD](https://jobs.smartrecruiters.com/boschgroup/744000153835798)** — Bosch (bangalore, India)
   - **Arrangement:** on_site | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/boschgroup/744000153835798)
-- **[Java Lead Developer](https://jobs.smartrecruiters.com/boschgroup/744000153836008)** — Bosch (telengana, India)
+- **[IN_RBIC_PLC & Industry automation engineer](https://jobs.smartrecruiters.com/boschgroup/744000146144792)** — Bosch (Kurli, MH, India)
   - **Arrangement:** on_site | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/boschgroup/744000153836008)
+  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/boschgroup/744000146144792)
+- **[SAP Test Automation Engineer](https://jobs.smartrecruiters.com/boschgroup/744000146412449)** — Bosch (hosur road bangalore, India)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/boschgroup/744000146412449)
 - **[Azure Migration and DevOps Consultant](https://jobs.smartrecruiters.com/boschgroup/744000154010709)** — Bosch (bangalore, India)
   - **Arrangement:** on_site | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/boschgroup/744000154010709)
 - **[Java Full Stack with Java & Angular](https://jobs.smartrecruiters.com/boschgroup/744000154170834)** — Bosch (hosur road bangalore, India)
   - **Arrangement:** on_site | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/boschgroup/744000154170834)
-- **[Java Full Stack with Java & Angular](https://jobs.smartrecruiters.com/boschgroup/744000154173553)** — Bosch (hosur road bangalore, India)
+- **[Senior Software Engineer (Python) - Automation & Developer Platforms](https://jobs.smartrecruiters.com/boschgroup/744000146954098)** — Bosch (bangalore, India)
   - **Arrangement:** on_site | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/boschgroup/744000154173553)
+  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/boschgroup/744000146954098)
+- **[Data Engineer - Splunk and Azure](https://jobs.smartrecruiters.com/boschgroup/744000147147508)** — Bosch (bangalore, India)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/boschgroup/744000147147508)
+- **[Dot Net Software Developer for CAD Systems](https://jobs.smartrecruiters.com/boschgroup/744000147158801)** — Bosch (bangalore, India)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/boschgroup/744000147158801)
+- **[Senior Mobile APP (IOS/AOS) Developer](https://jobs.smartrecruiters.com/boschgroup/744000147203758)** — Bosch (coimbatore, India)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/boschgroup/744000147203758)
+- **[Research Engineer:  AI/ML enhanced control engineering](https://jobs.smartrecruiters.com/boschgroup/744000154399049)** — Bosch (bengaluru, India)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/boschgroup/744000154399049)
+- **[Java Full Stack with Java & Angular](https://jobs.smartrecruiters.com/boschgroup/744000154601353)** — Bosch (hosur road bangalore, India)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/boschgroup/744000154601353)
+- **[Sr.Data Engineer](https://jobs.smartrecruiters.com/boschgroup/744000148191341)** — Bosch (bengaluru, India)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/boschgroup/744000148191341)
+- **[Automotive Diagnostic and troubleshooting Engineer for EV & HEV Systems](https://jobs.smartrecruiters.com/boschgroup/744000154603648)** — Bosch (bangalore, India)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/boschgroup/744000154603648)
+- **[Embedded SW engineer - EPT2](https://jobs.smartrecruiters.com/boschgroup/744000148197019)** — Bosch (bangalore, India)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/boschgroup/744000148197019)
+- **[Embedded SW engineer - EPT2](https://jobs.smartrecruiters.com/boschgroup/744000148197169)** — Bosch (bangalore, India)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/boschgroup/744000148197169)
+- **[Automotive Systems Diagnostic and troubleshooting Engineer](https://jobs.smartrecruiters.com/boschgroup/744000154656049)** — Bosch (bangalore, India)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/boschgroup/744000154656049)
+- **[Senior Hardware Design Engineer – Braking Systems](https://jobs.smartrecruiters.com/boschgroup/744000154885728)** — Bosch (coimbatore, India)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/boschgroup/744000154885728)
+- **[Senior Hardware Design Engineer – Braking Systems](https://jobs.smartrecruiters.com/boschgroup/744000154885878)** — Bosch (coimbatore, India)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/boschgroup/744000154885878)
+- **[Assistant Manager / Sr. Engineer: System Engineer for DNOx System](https://jobs.smartrecruiters.com/boschgroup/744000149234389)** — Bosch (Bengaluru, KA, India)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/boschgroup/744000149234389)
+- **[Control Software Test Engineer - Python](https://jobs.smartrecruiters.com/boschgroup/744000149509658)** — Bosch (bangalore, India)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/boschgroup/744000149509658)
+- **[Senior Hyper Automation (RPA, AI, ML) Developer/Engineer](https://jobs.smartrecruiters.com/boschgroup/744000150019740)** — Bosch (bangalore, India)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/boschgroup/744000150019740)
+- **[Applied Computer Vision Engineer - Data Driven Development](https://jobs.smartrecruiters.com/boschgroup/744000150051588)** — Bosch (bangalore, India)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/boschgroup/744000150051588)
+- **[Software Developer](https://jobs.smartrecruiters.com/boschgroup/744000152431390)** — Bosch (hosur road bangalore, India)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/boschgroup/744000152431390)
+- **[Lead Hardware Engineer – Inverter and Motor Control Systems Hardware Design Engineer](https://jobs.smartrecruiters.com/boschgroup/744000152847518)** — Bosch (Bangalore, India)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/boschgroup/744000152847518)
+- **[2026_MS_EMT1_VM_Senior VS Code Extension Developer (TypeScript | DevOps | CI/CD | Kubernetes)](https://jobs.smartrecruiters.com/boschgroup/744000153229468)** — Bosch (bangalore, India)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/boschgroup/744000153229468)
+- **[Software Developer](https://jobs.smartrecruiters.com/boschgroup/744000153372859)** — Bosch (hosur road bangalore, India)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/boschgroup/744000153372859)
+- **[Sr. Controls Software Engineer - MBD](https://jobs.smartrecruiters.com/boschgroup/744000153835798)** — Bosch (bangalore, India)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/boschgroup/744000153835798)
+- **[Azure Migration and DevOps Consultant](https://jobs.smartrecruiters.com/boschgroup/744000154010709)** — Bosch (bangalore, India)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/boschgroup/744000154010709)
+- **[Java Full Stack with Java & Angular](https://jobs.smartrecruiters.com/boschgroup/744000154170834)** — Bosch (hosur road bangalore, India)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/boschgroup/744000154170834)
 - **[Research Engineer:  AI/ML enhanced control engineering](https://jobs.smartrecruiters.com/boschgroup/744000154399049)** — Bosch (bengaluru, India)
   - **Arrangement:** on_site | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/boschgroup/744000154399049)
@@ -1181,9 +1592,6 @@
 - **[Automotive Diagnostic and troubleshooting Engineer for EV & HEV Systems](https://jobs.smartrecruiters.com/boschgroup/744000154603648)** — Bosch (bangalore, India)
   - **Arrangement:** on_site | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/boschgroup/744000154603648)
-- **[Automotive Systems Diagnostic and troubleshooting Engineer](https://jobs.smartrecruiters.com/boschgroup/744000154649239)** — Bosch (bangalore, India)
-  - **Arrangement:** on_site | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/boschgroup/744000154649239)
 - **[Automotive Systems Diagnostic and troubleshooting Engineer](https://jobs.smartrecruiters.com/boschgroup/744000154656049)** — Bosch (bangalore, India)
   - **Arrangement:** on_site | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/boschgroup/744000154656049)
@@ -1202,15 +1610,18 @@
 - **[Lead Software Engineer - Site Reliability](https://jobs.smartrecruiters.com/freshworks/744000151772990)** — Freshworks (Hyderabad, TS, India)
   - **Arrangement:** on_site | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/freshworks/744000151772990)
+- **[Lead Software Engineer - Site Reliability](https://jobs.smartrecruiters.com/freshworks/744000151772990)** — Freshworks (Hyderabad, TS, India)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/freshworks/744000151772990)
 - **[Principal Engineer - Systems](https://jobs.smartrecruiters.com/freshworks/744000151400943)** — Freshworks (Hyderabad, India)
   - **Arrangement:** on_site | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/freshworks/744000151400943)
 - **[Lead Software Engineer - Site Reliability](https://jobs.smartrecruiters.com/freshworks/744000151772990)** — Freshworks (Hyderabad, TS, India)
   - **Arrangement:** on_site | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/freshworks/744000151772990)
-- **[Senior Devops Engineer](https://jobs.smartrecruiters.com/ixigo/744000144746809)** — ixigo (Gurugram, India)
-  - **Arrangement:** on_site | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/ixigo/744000144746809)
+- **[Deputy Manager, AI & Platform Engineer](https://job-boards.greenhouse.io/zscaler/jobs/5081527007#app)** — Zscaler (Mohali, IND)
+  - **Arrangement:** hybrid | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/zscaler/jobs/5081527007#app)
 - **[Deputy Manager, AI & Platform Engineer](https://job-boards.greenhouse.io/zscaler/jobs/5081527007#app)** — Zscaler (Mohali, IND)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/zscaler/jobs/5081527007#app)
@@ -1229,9 +1640,6 @@
 - **[Software Development Engineer II](https://job-boards.greenhouse.io/sigmoid/jobs/4808098002#app)** — Sigmoid (Bengaluru, Karnataka, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/sigmoid/jobs/4808098002#app)
-- **[Learning & Development Partner – Data Engineering Business](https://job-boards.greenhouse.io/sigmoid/jobs/8675405002#app)** — Sigmoid (Bengaluru, Karnataka, India)
-  - **Arrangement:** hybrid | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/sigmoid/jobs/8675405002#app)
 - **[Full Stack Software Development Engineer II](https://job-boards.greenhouse.io/sigmoid/jobs/8741978002#app)** — Sigmoid (Bengaluru, Karnataka, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/sigmoid/jobs/8741978002#app)
@@ -1250,27 +1658,30 @@
 - **[Product Support Engineer III - Cloud](https://job-boards.greenhouse.io/zscaler/jobs/5210019007#app)** — Zscaler (Mohali, IND)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/zscaler/jobs/5210019007#app)
+- **[Senior Manager, Software Development Engineering](https://job-boards.greenhouse.io/zscaler/jobs/4946624007#app)** — Zscaler (Bangalore, IND)
+  - **Arrangement:** hybrid | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/zscaler/jobs/4946624007#app)
+- **[Product Support Engineer III - Cloud](https://job-boards.greenhouse.io/zscaler/jobs/5210019007#app)** — Zscaler (Mohali, IND)
+  - **Arrangement:** hybrid | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/zscaler/jobs/5210019007#app)
+- **[Principal Software Development Engineer - Rust](https://job-boards.greenhouse.io/zscaler/jobs/4989978007#app)** — Zscaler (Bangalore, IND)
+  - **Arrangement:** hybrid | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/zscaler/jobs/4989978007#app)
+- **[Principal Software Development Engineer - Rust](https://job-boards.greenhouse.io/zscaler/jobs/4989978007#app)** — Zscaler (Bangalore, IND)
+  - **Arrangement:** hybrid | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/zscaler/jobs/4989978007#app)
 - **[Principal Software Development Engineer - Rust](https://job-boards.greenhouse.io/zscaler/jobs/4989978007#app)** — Zscaler (Bangalore, IND)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/zscaler/jobs/4989978007#app)
 - **[Escalation Engineer - Cloud](https://job-boards.greenhouse.io/zscaler/jobs/5195925007#app)** — Zscaler (Mohali, IND)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/zscaler/jobs/5195925007#app)
-- **[Principal Software Development Engineer - Rust](https://job-boards.greenhouse.io/zscaler/jobs/4989978007#app)** — Zscaler (Bangalore, IND)
-  - **Arrangement:** hybrid | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/zscaler/jobs/4989978007#app)
 - **[Escalation Engineer - Cloud](https://job-boards.greenhouse.io/zscaler/jobs/5195925007#app)** — Zscaler (Mohali, IND)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/zscaler/jobs/5195925007#app)
 - **[Member of Technical Staff, Backend Engineering (Go, Kubernetes) - Portworx Enterprise](https://job-boards.greenhouse.io/purestorage/jobs/8300135#app)** — Pure Storage (Bangalore, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/purestorage/jobs/8300135#app)
-- **[Cloud Native Technical Services Engineer](https://job-boards.greenhouse.io/purestorage/jobs/8108379#app)** — Pure Storage (Bangalore, India)
-  - **Arrangement:** hybrid | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/purestorage/jobs/8108379#app)
-- **[Cloud Native Escalation Engineer](https://job-boards.greenhouse.io/purestorage/jobs/8239156#app)** — Pure Storage (Bangalore, India)
-  - **Arrangement:** hybrid | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/purestorage/jobs/8239156#app)
 - **[Member of Technical Staff, Backend Engineering (Go, Kubernetes) - Portworx Enterprise](https://job-boards.greenhouse.io/purestorage/jobs/8300135#app)** — Pure Storage (Bangalore, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/purestorage/jobs/8300135#app)
@@ -1367,12 +1778,6 @@
 - **[ML Ops Engineer, Chanakya](https://jobs.ashbyhq.com/sarvam/e7f783e8-6378-4158-97d5-48a397a91698/application)** — Sarvam AI (Delhi)
   - **Arrangement:** on_site | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://jobs.ashbyhq.com/sarvam/e7f783e8-6378-4158-97d5-48a397a91698/application)
-- **[Senior DevOps Engineer](https://www.netradyne.com/company/careers?gh_jid=4692391005#app)** — Netradyne (Bengaluru, Karnataka, India)
-  - **Arrangement:** hybrid | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://www.netradyne.com/company/careers?gh_jid=4692391005#app)
-- **[Senior Staff Machine Learning Engineer](https://www.netradyne.com/company/careers?gh_jid=4739224005#app)** — Netradyne (Bengaluru, Karnataka, India)
-  - **Arrangement:** hybrid | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://www.netradyne.com/company/careers?gh_jid=4739224005#app)
 - **[SDET, Portworx](https://job-boards.greenhouse.io/purestorage/jobs/8130085#app)** — Pure Storage (Bangalore, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/purestorage/jobs/8130085#app)
@@ -1382,9 +1787,6 @@
 - **[Member of Technical Staff- Quality Engineer](https://job-boards.greenhouse.io/purestorage/jobs/8190560#app)** — Pure Storage (Bangalore, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/purestorage/jobs/8190560#app)
-- **[Member of Technical Staff - Platform Engineering](https://job-boards.greenhouse.io/purestorage/jobs/8276105#app)** — Pure Storage (Bangalore, India)
-  - **Arrangement:** hybrid | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/purestorage/jobs/8276105#app)
 - **[Member of Technical Staff, Kernel](https://job-boards.greenhouse.io/purestorage/jobs/8049018#app)** — Pure Storage (Bangalore, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/purestorage/jobs/8049018#app)
@@ -1397,21 +1799,21 @@
 - **[Member of Technical Staff - Platform Engineering](https://job-boards.greenhouse.io/purestorage/jobs/8276105#app)** — Pure Storage (Bangalore, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/purestorage/jobs/8276105#app)
+- **[Member of Technical Staff - Platform Engineering](https://job-boards.greenhouse.io/purestorage/jobs/8276105#app)** — Pure Storage (Bangalore, India)
+  - **Arrangement:** hybrid | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/purestorage/jobs/8276105#app)
 - **[Member of Technical Staff, Kernel](https://job-boards.greenhouse.io/purestorage/jobs/8207255#app)** — Pure Storage (Bangalore, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/purestorage/jobs/8207255#app)
-- **[Member of Technical Staff - Fullstack](https://job-boards.greenhouse.io/purestorage/jobs/8212843#app)** — Pure Storage (Bangalore, India)
-  - **Arrangement:** hybrid | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/purestorage/jobs/8212843#app)
 - **[Member of Technical Staff - DevOps](https://job-boards.greenhouse.io/purestorage/jobs/8210546#app)** — Pure Storage (Bangalore, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/purestorage/jobs/8210546#app)
 - **[Member of Technical Staff, Kernel](https://job-boards.greenhouse.io/purestorage/jobs/8207176#app)** — Pure Storage (Bangalore, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/purestorage/jobs/8207176#app)
-- **[Member of Technical Staff, Kernel](https://job-boards.greenhouse.io/purestorage/jobs/8207184#app)** — Pure Storage (Bangalore, India)
+- **[Member of Technical Staff, Kernel](https://job-boards.greenhouse.io/purestorage/jobs/8207176#app)** — Pure Storage (Bangalore, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/purestorage/jobs/8207184#app)
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/purestorage/jobs/8207176#app)
 - **[Member of Technical Staff, Kernel](https://job-boards.greenhouse.io/purestorage/jobs/8207184#app)** — Pure Storage (Bangalore, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/purestorage/jobs/8207184#app)
@@ -1421,9 +1823,9 @@
 - **[Member of Technical Staff - Fullstack](https://job-boards.greenhouse.io/purestorage/jobs/8212843#app)** — Pure Storage (Bangalore, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/purestorage/jobs/8212843#app)
-- **[Engineering Manager, Kernel](https://job-boards.greenhouse.io/purestorage/jobs/8207138#app)** — Pure Storage (Bangalore, India)
+- **[Member of Technical Staff - Fullstack](https://job-boards.greenhouse.io/purestorage/jobs/8212843#app)** — Pure Storage (Bangalore, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/purestorage/jobs/8207138#app)
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/purestorage/jobs/8212843#app)
 - **[Staff Software Development Engineer - Python Automation + Networking](https://job-boards.greenhouse.io/zscaler/jobs/5228175007#app)** — Zscaler (Bangalore, IND; Hyderabad, IND)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/zscaler/jobs/5228175007#app)
@@ -1439,21 +1841,27 @@
 - **[Staff Software Development Engineer](https://job-boards.greenhouse.io/zscaler/jobs/5228181007#app)** — Zscaler (Bangalore, IND)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/zscaler/jobs/5228181007#app)
+- **[Staff Software Development Engineer - Java/Go + Distributed Systems](https://job-boards.greenhouse.io/zscaler/jobs/5242480007#app)** — Zscaler (Bangalore, IND; Hyderabad, IND)
+  - **Arrangement:** hybrid | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/zscaler/jobs/5242480007#app)
 - **[Staff Software Development Engineer](https://job-boards.greenhouse.io/zscaler/jobs/5209074007#app)** — Zscaler (Bangalore, IND)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/zscaler/jobs/5209074007#app)
-- **[Staff Software Development Engineer](https://job-boards.greenhouse.io/zscaler/jobs/5224804007#app)** — Zscaler (Bangalore, IND)
+- **[Staff Software Development Engineer](https://job-boards.greenhouse.io/zscaler/jobs/5209653007#app)** — Zscaler (Bangalore, IND)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/zscaler/jobs/5224804007#app)
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/zscaler/jobs/5209653007#app)
 - **[Staff Software Development Engineer](https://job-boards.greenhouse.io/zscaler/jobs/5055356007#app)** — Zscaler (Bangalore, IND)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/zscaler/jobs/5055356007#app)
 - **[Staff Software Development Engineer](https://job-boards.greenhouse.io/zscaler/jobs/5224804007#app)** — Zscaler (Bangalore, IND)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/zscaler/jobs/5224804007#app)
-- **[Staff Site Reliability Engineer (Linux/Network troubleshooting/Scripting)](https://job-boards.greenhouse.io/zscaler/jobs/5177389007#app)** — Zscaler (Bangalore, IND)
+- **[Staff Software Development Engineer](https://job-boards.greenhouse.io/zscaler/jobs/5224804007#app)** — Zscaler (Bangalore, IND)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/zscaler/jobs/5177389007#app)
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/zscaler/jobs/5224804007#app)
+- **[Staff Software Development Engineer](https://job-boards.greenhouse.io/zscaler/jobs/5055356007#app)** — Zscaler (Bangalore, IND)
+  - **Arrangement:** hybrid | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/zscaler/jobs/5055356007#app)
 - **[Staff Software Development Engineer - AI Engineer](https://job-boards.greenhouse.io/zscaler/jobs/5173177007#app)** — Zscaler (Mohali, IND)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/zscaler/jobs/5173177007#app)
@@ -1466,9 +1874,18 @@
 - **[Sr. Staff Software Development Engineer - Golang + Control Plane](https://job-boards.greenhouse.io/zscaler/jobs/5100839007#app)** — Zscaler (Bangalore, IND)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/zscaler/jobs/5100839007#app)
+- **[Staff Site Reliability Engineer (Linux/Network troubleshooting/Scripting)](https://job-boards.greenhouse.io/zscaler/jobs/5177389007#app)** — Zscaler (Bangalore, IND)
+  - **Arrangement:** hybrid | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/zscaler/jobs/5177389007#app)
 - **[Sr. Staff Software Development Engineer (Backend Dev - C/C++)](https://job-boards.greenhouse.io/zscaler/jobs/5215314007#app)** — Zscaler (Bangalore, IND)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/zscaler/jobs/5215314007#app)
+- **[Staff Software Development Engineer](https://job-boards.greenhouse.io/zscaler/jobs/5255850007#app)** — Zscaler (Mohali, IND)
+  - **Arrangement:** hybrid | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/zscaler/jobs/5255850007#app)
+- **[Staff Site Reliability Engineer (Linux/Network troubleshooting/Scripting)](https://job-boards.greenhouse.io/zscaler/jobs/5177389007#app)** — Zscaler (Bangalore, IND)
+  - **Arrangement:** hybrid | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/zscaler/jobs/5177389007#app)
 - **[Sr. Staff Software Development Engineer](https://job-boards.greenhouse.io/zscaler/jobs/5253927007#app)** — Zscaler (Bangalore, IND)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/zscaler/jobs/5253927007#app)
@@ -1499,48 +1916,45 @@
 - **[Sr. Staff Software Development Engineer](https://job-boards.greenhouse.io/zscaler/jobs/5253929007#app)** — Zscaler (Bangalore, IND)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/zscaler/jobs/5253929007#app)
-- **[Senior Manager, Software Development Engineering (Backend - Java)](https://job-boards.greenhouse.io/zscaler/jobs/5189381007#app)** — Zscaler (Bangalore, IND)
+- **[Sr. Software Development Engineer](https://job-boards.greenhouse.io/zscaler/jobs/5233062007#app)** — Zscaler (Bangalore, IND)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/zscaler/jobs/5189381007#app)
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/zscaler/jobs/5233062007#app)
 - **[Senior Staff Site Reliability Engineer- Golang](https://job-boards.greenhouse.io/zscaler/jobs/5174334007#app)** — Zscaler (Bangalore, IND)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/zscaler/jobs/5174334007#app)
 - **[Sr. Staff Software Development Engineer](https://job-boards.greenhouse.io/zscaler/jobs/5253929007#app)** — Zscaler (Bangalore, IND)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/zscaler/jobs/5253929007#app)
-- **[Sr. Software Development Engineer](https://job-boards.greenhouse.io/zscaler/jobs/5233062007#app)** — Zscaler (Bangalore, IND)
-  - **Arrangement:** hybrid | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/zscaler/jobs/5233062007#app)
 - **[Senior Staff Software Development Engineer - Rust + Windows/ Networking + (C/C++)](https://job-boards.greenhouse.io/zscaler/jobs/5210725007#app)** — Zscaler (Bangalore, IND)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/zscaler/jobs/5210725007#app)
-- **[Principal Software Development Engineer - Rust](https://job-boards.greenhouse.io/zscaler/jobs/5043560007#app)** — Zscaler (Bangalore, IND)
+- **[Senior Staff Software Development Engineer - Rust + Windows/ Networking + (C/C++)](https://job-boards.greenhouse.io/zscaler/jobs/5210725007#app)** — Zscaler (Bangalore, IND)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/zscaler/jobs/5043560007#app)
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/zscaler/jobs/5210725007#app)
 - **[Principal Software Development Engineer - Agentic Systems](https://job-boards.greenhouse.io/zscaler/jobs/5233066007#app)** — Zscaler (Bangalore, IND)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/zscaler/jobs/5233066007#app)
-- **[Principal Software Development Engineer - Rust](https://job-boards.greenhouse.io/zscaler/jobs/5043560007#app)** — Zscaler (Bangalore, IND)
+- **[Principal Software Development Engineer - Agentic Systems](https://job-boards.greenhouse.io/zscaler/jobs/5233066007#app)** — Zscaler (Bangalore, IND)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/zscaler/jobs/5043560007#app)
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/zscaler/jobs/5233066007#app)
 - **[Principal Software Development Engineer - Golang/Python + Networking](https://job-boards.greenhouse.io/zscaler/jobs/5208411007#app)** — Zscaler (Bangalore, IND)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/zscaler/jobs/5208411007#app)
 - **[Principal Software Development Engineer - Rust](https://job-boards.greenhouse.io/zscaler/jobs/5043560007#app)** — Zscaler (Bangalore, IND)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/zscaler/jobs/5043560007#app)
-- **[Engineering Manager - Control Plane + Distributed Systems](https://job-boards.greenhouse.io/zscaler/jobs/5242477007#app)** — Zscaler (Hyderabad, IND)
+- **[Principal Software Development Engineer - Rust](https://job-boards.greenhouse.io/zscaler/jobs/5043560007#app)** — Zscaler (Bangalore, IND)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/zscaler/jobs/5242477007#app)
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/zscaler/jobs/5043560007#app)
 - **[Engineering Manager - Control Plane + Distributed Systems](https://job-boards.greenhouse.io/zscaler/jobs/5242477007#app)** — Zscaler (Hyderabad, IND)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/zscaler/jobs/5242477007#app)
 - **[Director, Site Reliability Engineering (Production Engineering)](https://job-boards.greenhouse.io/zscaler/jobs/5237915007#app)** — Zscaler (Bangalore, IND)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/zscaler/jobs/5237915007#app)
-- **[Engineering Manager - Control Plane + Distributed Systems](https://job-boards.greenhouse.io/zscaler/jobs/5242477007#app)** — Zscaler (Hyderabad, IND)
+- **[Director, Site Reliability Engineering (Production Engineering)](https://job-boards.greenhouse.io/zscaler/jobs/5237915007#app)** — Zscaler (Bangalore, IND)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/zscaler/jobs/5242477007#app)
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/zscaler/jobs/5237915007#app)
 - **[Staff Software Engineer, Frontier Security Team](https://jobs.ashbyhq.com/snowflake/3e9ea665-ca48-4c87-9d1b-27ea8e2f7daf/application)** — Snowflake (Remote, India)
   - **Arrangement:** remote | **Remote Scope:** india_only
   - **Direct Apply:** [Official Posting](https://jobs.ashbyhq.com/snowflake/3e9ea665-ca48-4c87-9d1b-27ea8e2f7daf/application)
@@ -1562,9 +1976,9 @@
 - **[Senior Staff Software Engineer](https://www.druva.com/why-druva/explore/careers/jobs/8598308002/?gh_jid=8598308002#app)** — Druva (Pune, Maharashtra, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.druva.com/why-druva/explore/careers/jobs/8598308002/?gh_jid=8598308002#app)
-- **[Senior Staff Software Engineer](https://www.druva.com/why-druva/explore/careers/jobs/8660270002/?gh_jid=8660270002#app)** — Druva (Pune, Maharashtra, India)
+- **[Senior Staff Software Engineer](https://www.druva.com/why-druva/explore/careers/jobs/8598308002/?gh_jid=8598308002#app)** — Druva (Pune, Maharashtra, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://www.druva.com/why-druva/explore/careers/jobs/8660270002/?gh_jid=8660270002#app)
+  - **Direct Apply:** [Official Posting](https://www.druva.com/why-druva/explore/careers/jobs/8598308002/?gh_jid=8598308002#app)
 - **[Senior Staff Software Engineer](https://www.druva.com/why-druva/explore/careers/jobs/8640266002/?gh_jid=8640266002#app)** — Druva (Pune, Maharashtra, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.druva.com/why-druva/explore/careers/jobs/8640266002/?gh_jid=8640266002#app)
@@ -1574,12 +1988,27 @@
 - **[Senior Staff Software Engineer](https://www.druva.com/why-druva/explore/careers/jobs/8720275002/?gh_jid=8720275002#app)** — Druva (Hyderabad, Andhra Pradesh, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.druva.com/why-druva/explore/careers/jobs/8720275002/?gh_jid=8720275002#app)
+- **[Senior Staff Software Engineer](https://www.druva.com/why-druva/explore/careers/jobs/8720275002/?gh_jid=8720275002#app)** — Druva (Hyderabad, Andhra Pradesh, India)
+  - **Arrangement:** hybrid | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://www.druva.com/why-druva/explore/careers/jobs/8720275002/?gh_jid=8720275002#app)
 - **[Software Development Engineer III DevOps](https://jobs.lever.co/meesho/60e0d986-abe8-42ee-b172-0d9aecb307b7/apply)** — Meesho (Bangalore, Karnataka)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://jobs.lever.co/meesho/60e0d986-abe8-42ee-b172-0d9aecb307b7/apply)
+- **[Software Development Engineer III Data](https://jobs.lever.co/meesho/7bb1de7e-8756-412b-8c71-0ba40863edc8/apply)** — Meesho (Bangalore, Karnataka)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.lever.co/meesho/7bb1de7e-8756-412b-8c71-0ba40863edc8/apply)
+- **[Security Architect - AI-Powered Security Engineering](https://jobs.lever.co/meesho/f2de8c5f-1636-428d-aaea-af1400142975/apply)** — Meesho (Bangalore, Karnataka)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.lever.co/meesho/f2de8c5f-1636-428d-aaea-af1400142975/apply)
 - **[Engineering Manager- Platform](https://jobs.lever.co/meesho/c428c9f1-d06c-47a3-aa61-7bd445401816/apply)** — Meesho (Bangalore, Karnataka)
   - **Arrangement:** on_site | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://jobs.lever.co/meesho/c428c9f1-d06c-47a3-aa61-7bd445401816/apply)
+- **[Engineering Manager – AI Engineering](https://jobs.lever.co/meesho/a1cc7ad9-a233-4ba6-b53b-e56116f6ac27/apply)** — Meesho (Bangalore, Karnataka)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.lever.co/meesho/a1cc7ad9-a233-4ba6-b53b-e56116f6ac27/apply)
+- **[Engineering Manager -Backend](https://jobs.lever.co/meesho/cb16706c-296f-4567-a41f-86206a54ee29/apply)** — Meesho (Bangalore, Karnataka)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.lever.co/meesho/cb16706c-296f-4567-a41f-86206a54ee29/apply)
 - **[Senior Software Engineer, Backend & Infrastructure](https://job-boards.greenhouse.io/coursera/jobs/6126490004#app)** — Coursera (India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/coursera/jobs/6126490004#app)
@@ -1589,15 +2018,21 @@
 - **[Staff Machine Learning Engineer (L4)](https://job-boards.greenhouse.io/twilio/jobs/8258593#app)** — Twilio (Remote - India (Remote India))
   - **Arrangement:** remote | **Remote Scope:** india_only
   - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/twilio/jobs/8258593#app)
-- **[Staff Machine Learning Engineer (L4)](https://job-boards.greenhouse.io/twilio/jobs/8258593#app)** — Twilio (Remote - India (Remote India))
+- **[Senior Manager, Software Engineering (L5)](https://job-boards.greenhouse.io/twilio/jobs/8267554#app)** — Twilio (Remote - India (Remote India))
   - **Arrangement:** remote | **Remote Scope:** india_only
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/twilio/jobs/8258593#app)
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/twilio/jobs/8267554#app)
 - **[Senior Manager, Software Engineering (L5)](https://job-boards.greenhouse.io/twilio/jobs/8267554#app)** — Twilio (Remote - India (Remote India))
   - **Arrangement:** remote | **Remote Scope:** india_only
   - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/twilio/jobs/8267554#app)
 - **[Principal, Machine Learning Engineer (L5)](https://job-boards.greenhouse.io/twilio/jobs/8258597#app)** — Twilio (Remote - India (Remote India))
   - **Arrangement:** remote | **Remote Scope:** india_only
   - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/twilio/jobs/8258597#app)
+- **[Principal, Machine Learning Engineer (L5)](https://job-boards.greenhouse.io/twilio/jobs/8258597#app)** — Twilio (Remote - India (Remote India))
+  - **Arrangement:** remote | **Remote Scope:** india_only
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/twilio/jobs/8258597#app)
+- **[Machine Learning Engineer (L3)](https://job-boards.greenhouse.io/twilio/jobs/8258587#app)** — Twilio (Remote - India (Remote India))
+  - **Arrangement:** remote | **Remote Scope:** india_only
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/twilio/jobs/8258587#app)
 - **[Machine Learning Engineer (L3)](https://job-boards.greenhouse.io/twilio/jobs/8258587#app)** — Twilio (Remote - India (Remote India))
   - **Arrangement:** remote | **Remote Scope:** india_only
   - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/twilio/jobs/8258587#app)
@@ -1631,6 +2066,15 @@
 - **[Staff Site Reliability Engineer](https://www.mongodb.com/careers/job/?gh_jid=8051387#app)** — MongoDB (Gurugram)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.mongodb.com/careers/job/?gh_jid=8051387#app)
+- **[Staff Site Reliability Engineer](https://www.mongodb.com/careers/job/?gh_jid=8051387#app)** — MongoDB (Gurugram)
+  - **Arrangement:** hybrid | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://www.mongodb.com/careers/job/?gh_jid=8051387#app)
+- **[Staff Engineer - Business Systems (Integrations)](https://www.mongodb.com/careers/job/?gh_jid=7778981#app)** — MongoDB (Gurugram)
+  - **Arrangement:** hybrid | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://www.mongodb.com/careers/job/?gh_jid=7778981#app)
+- **[Staff Engineer - Business Systems](https://www.mongodb.com/careers/job/?gh_jid=8122748#app)** — MongoDB (Gurugram)
+  - **Arrangement:** hybrid | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://www.mongodb.com/careers/job/?gh_jid=8122748#app)
 - **[Staff Engineer - Business Systems (Integrations)](https://www.mongodb.com/careers/job/?gh_jid=7778981#app)** — MongoDB (Gurugram)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.mongodb.com/careers/job/?gh_jid=7778981#app)
@@ -1673,9 +2117,18 @@
 - **[Senior Software Engineer](https://www.mongodb.com/careers/job/?gh_jid=8178900#app)** — MongoDB (Bengaluru)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.mongodb.com/careers/job/?gh_jid=8178900#app)
+- **[Senior Software Engineer](https://www.mongodb.com/careers/job/?gh_jid=8178900#app)** — MongoDB (Bengaluru)
+  - **Arrangement:** hybrid | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://www.mongodb.com/careers/job/?gh_jid=8178900#app)
 - **[Senior Site Reliability Engineer](https://www.mongodb.com/careers/job/?gh_jid=8051379#app)** — MongoDB (Gurugram)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.mongodb.com/careers/job/?gh_jid=8051379#app)
+- **[Senior Site Reliability Engineer](https://www.mongodb.com/careers/job/?gh_jid=8051379#app)** — MongoDB (Gurugram)
+  - **Arrangement:** hybrid | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://www.mongodb.com/careers/job/?gh_jid=8051379#app)
+- **[Senior Engineer - Business Systems (Integrations)](https://www.mongodb.com/careers/job/?gh_jid=7778978#app)** — MongoDB (Gurugram)
+  - **Arrangement:** hybrid | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://www.mongodb.com/careers/job/?gh_jid=7778978#app)
 - **[Senior Engineer - Business Systems (Integrations)](https://www.mongodb.com/careers/job/?gh_jid=7778978#app)** — MongoDB (Gurugram)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.mongodb.com/careers/job/?gh_jid=7778978#app)
@@ -1769,6 +2222,9 @@
 - **[Staff Site Reliability Engineer](https://www.okta.com/company/careers/opportunity/8255902?gh_jid=8255902#app)** — Okta (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.okta.com/company/careers/opportunity/8255902?gh_jid=8255902#app)
+- **[Staff Site Reliability Engineer](https://www.okta.com/company/careers/opportunity/8255902?gh_jid=8255902#app)** — Okta (Bengaluru, India)
+  - **Arrangement:** hybrid | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://www.okta.com/company/careers/opportunity/8255902?gh_jid=8255902#app)
 - **[Staff Site Reliability Engineer](https://www.okta.com/company/careers/opportunity/8242975?gh_jid=8242975#app)** — Okta (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.okta.com/company/careers/opportunity/8242975?gh_jid=8242975#app)
@@ -1778,9 +2234,6 @@
 - **[Staff Site Reliability Engineer](https://www.okta.com/company/careers/opportunity/8242975?gh_jid=8242975#app)** — Okta (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.okta.com/company/careers/opportunity/8242975?gh_jid=8242975#app)
-- **[Staff FullStack Engineer - Backend Focused (Java & React/Typescript)](https://www.okta.com/company/careers/opportunity/7929542?gh_jid=7929542#app)** — Okta (Bengaluru, India)
-  - **Arrangement:** hybrid | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://www.okta.com/company/careers/opportunity/7929542?gh_jid=7929542#app)
 - **[Staff FullStack Engineer - Backend Focused (Java & React/Typescript)](https://www.okta.com/company/careers/opportunity/7929542?gh_jid=7929542#app)** — Okta (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.okta.com/company/careers/opportunity/7929542?gh_jid=7929542#app)
@@ -1796,6 +2249,9 @@
 - **[Software Backend Architect](https://www.okta.com/company/careers/opportunity/7233212?gh_jid=7233212#app)** — Okta (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.okta.com/company/careers/opportunity/7233212?gh_jid=7233212#app)
+- **[Software Backend Architect](https://www.okta.com/company/careers/opportunity/7233212?gh_jid=7233212#app)** — Okta (Bengaluru, India)
+  - **Arrangement:** hybrid | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://www.okta.com/company/careers/opportunity/7233212?gh_jid=7233212#app)
 - **[Software Architect, Java Backend](https://www.okta.com/company/careers/opportunity/7882676?gh_jid=7882676#app)** — Okta (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.okta.com/company/careers/opportunity/7882676?gh_jid=7882676#app)
@@ -1805,12 +2261,6 @@
 - **[Software Architect, Java Backend](https://www.okta.com/company/careers/opportunity/7882676?gh_jid=7882676#app)** — Okta (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.okta.com/company/careers/opportunity/7882676?gh_jid=7882676#app)
-- **[Senior UI Software Engineer](https://www.okta.com/company/careers/opportunity/7902410?gh_jid=7902410#app)** — Okta (Bengaluru, India)
-  - **Arrangement:** hybrid | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://www.okta.com/company/careers/opportunity/7902410?gh_jid=7902410#app)
-- **[Senior UI Software Engineer](https://www.okta.com/company/careers/opportunity/7902410?gh_jid=7902410#app)** — Okta (Bengaluru, India)
-  - **Arrangement:** hybrid | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://www.okta.com/company/careers/opportunity/7902410?gh_jid=7902410#app)
 - **[Senior Software Engineer, Workflows (Fullstack Javascript Engineer)](https://www.okta.com/company/careers/opportunity/5772061?gh_jid=5772061#app)** — Okta (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://www.okta.com/company/careers/opportunity/5772061?gh_jid=5772061#app)
@@ -2105,9 +2555,6 @@
 - **[Software Engineer, Stripe Data Pipeline](https://stripe.com/jobs/search?gh_jid=8209970#app)** — Stripe (Bangalore)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://stripe.com/jobs/search?gh_jid=8209970#app)
-- **[Software Engineer, Stripe Data Pipeline](https://stripe.com/jobs/search?gh_jid=8209970#app)** — Stripe (Bangalore)
-  - **Arrangement:** hybrid | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://stripe.com/jobs/search?gh_jid=8209970#app)
 - **[Software Engineer, Internal Systems](https://stripe.com/jobs/search?gh_jid=7543868#app)** — Stripe (Bengaluru, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://stripe.com/jobs/search?gh_jid=7543868#app)
@@ -2201,9 +2648,6 @@
 - **[Staff Frontend Engineer](https://job-boards.greenhouse.io/gitlab/jobs/8826965002#app)** — GitLab (Bangalore, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/gitlab/jobs/8826965002#app)
-- **[Staff Frontend Engineer](https://job-boards.greenhouse.io/gitlab/jobs/8826965002#app)** — GitLab (Bangalore, India)
-  - **Arrangement:** hybrid | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/gitlab/jobs/8826965002#app)
 - **[Staff Backend Engineer, India](https://job-boards.greenhouse.io/gitlab/jobs/8775136002#app)** — GitLab (Bangalore, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/gitlab/jobs/8775136002#app)
@@ -2237,6 +2681,9 @@
 - **[People Systems Engineer](https://job-boards.greenhouse.io/gitlab/jobs/8861748002#app)** — GitLab (Bangalore, India; Remote, Poland (Remote India))
   - **Arrangement:** remote | **Remote Scope:** india_only
   - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/gitlab/jobs/8861748002#app)
+- **[Intermediate Backend Engineer, India](https://job-boards.greenhouse.io/gitlab/jobs/8775507002#app)** — GitLab (Bangalore, India)
+  - **Arrangement:** hybrid | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/gitlab/jobs/8775507002#app)
 - **[Intermediate Backend Engineer, India](https://job-boards.greenhouse.io/gitlab/jobs/8775507002#app)** — GitLab (Bangalore, India)
   - **Arrangement:** hybrid | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/gitlab/jobs/8775507002#app)
@@ -2342,24 +2789,12 @@
 - **[Devices & IOT Field Engineering Manager (Americas)](https://job-boards.greenhouse.io/canonical/jobs/3756791#app)** — Canonical (Home based - Worldwide)
   - **Arrangement:** remote | **Remote Scope:** open_worldwide
   - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/3756791#app)
-- **[Cloud Support Engineer](https://job-boards.greenhouse.io/canonical/jobs/2456563#app)** — Canonical (Home based - Worldwide)
-  - **Arrangement:** remote | **Remote Scope:** open_worldwide
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/2456563#app)
-- **[Cloud Field Engineering Manager](https://job-boards.greenhouse.io/canonical/jobs/7410479#app)** — Canonical (Home based - Worldwide)
-  - **Arrangement:** remote | **Remote Scope:** open_worldwide
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/7410479#app)
 - **[Cloud Field Engineer](https://job-boards.greenhouse.io/canonical/jobs/6132532#app)** — Canonical (Home based - Worldwide)
   - **Arrangement:** remote | **Remote Scope:** open_worldwide
   - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/6132532#app)
-- **[Cloud Engineering Manager](https://job-boards.greenhouse.io/canonical/jobs/4676649#app)** — Canonical (Home based - Worldwide)
-  - **Arrangement:** remote | **Remote Scope:** open_worldwide
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/canonical/jobs/4676649#app)
 - **[Staff Software Engineer](https://jobs.smartrecruiters.com/ServiceNow/744000155718559-staff-software-engineer?oga=true)** — ServiceNow (Hyderabad, Telangana, India)
   - **Arrangement:** on_site | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/ServiceNow/744000155718559-staff-software-engineer?oga=true)
-- **[Staff Software Engineer](https://jobs.smartrecruiters.com/ServiceNow/744000155034688-staff-software-engineer?oga=true)** — ServiceNow (Hyderabad, India)
-  - **Arrangement:** on_site | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/ServiceNow/744000155034688-staff-software-engineer?oga=true)
 - **[Staff Software Engineer](https://jobs.smartrecruiters.com/ServiceNow/744000155034688-staff-software-engineer?oga=true)** — ServiceNow (Hyderabad, India)
   - **Arrangement:** on_site | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/ServiceNow/744000155034688-staff-software-engineer?oga=true)
@@ -2372,9 +2807,6 @@
 - **[Senior Staff Machine Learning Engineer- Voice AI](https://jobs.smartrecruiters.com/servicenow/744000154608984)** — ServiceNow (Hyderabad, India)
   - **Arrangement:** on_site | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/servicenow/744000154608984)
-- **[Staff Machine Learning Engineer- Voice AI](https://jobs.smartrecruiters.com/ServiceNow/744000154606933-staff-machine-learning-engineer-voice-ai?oga=true)** — ServiceNow (Hyderabad, India)
-  - **Arrangement:** on_site | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/ServiceNow/744000154606933-staff-machine-learning-engineer-voice-ai?oga=true)
 - **[Staff Software Engineer](https://jobs.smartrecruiters.com/ServiceNow/744000154608719-staff-software-engineer?oga=true)** — ServiceNow (Hyderabad, India)
   - **Arrangement:** on_site | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/ServiceNow/744000154608719-staff-software-engineer?oga=true)
@@ -2384,9 +2816,12 @@
 - **[Principal Software Engineer - AI Native UX](https://jobs.smartrecruiters.com/servicenow/744000154360190)** — ServiceNow (Hyderabad, India)
   - **Arrangement:** on_site | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/servicenow/744000154360190)
-- **[Staff Software Engineer- Fullstack](https://jobs.smartrecruiters.com/ServiceNow/744000153679913-staff-software-engineer-fullstack?oga=true)** — ServiceNow (Hyderabad, India)
+- **[Senior Staff Machine Learning Engineer- Voice AI](https://jobs.smartrecruiters.com/servicenow/744000154608984)** — ServiceNow (Hyderabad, India)
   - **Arrangement:** on_site | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/ServiceNow/744000153679913-staff-software-engineer-fullstack?oga=true)
+  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/servicenow/744000154608984)
+- **[Staff Software Engineer- Fullstack](https://jobs.smartrecruiters.com/servicenow/744000153679913)** — ServiceNow (Hyderabad, India)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/servicenow/744000153679913)
 - **[Sr Staff Software Engineer](https://jobs.smartrecruiters.com/servicenow/744000153476294)** — ServiceNow (Hyderabad, India)
   - **Arrangement:** on_site | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/servicenow/744000153476294)
@@ -2411,9 +2846,6 @@
 - **[Sr Staff Software Engineer](https://jobs.smartrecruiters.com/servicenow/744000150988929)** — ServiceNow (Hyderabad, India)
   - **Arrangement:** on_site | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/servicenow/744000150988929)
-- **[Principal Software Engineer](https://jobs.smartrecruiters.com/servicenow/744000150950989)** — ServiceNow (Hyderabad, India)
-  - **Arrangement:** on_site | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/servicenow/744000150950989)
 - **[Senior Staff Data Platform Software Engineer (Java Distributed Systems & Kafka)](https://jobs.smartrecruiters.com/servicenow/744000150942129)** — ServiceNow (Hyderabad, India)
   - **Arrangement:** on_site | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/servicenow/744000150942129)
@@ -2423,6 +2855,33 @@
 - **[Principal Software Engineer](https://jobs.smartrecruiters.com/servicenow/744000150950989)** — ServiceNow (Hyderabad, India)
   - **Arrangement:** on_site | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/servicenow/744000150950989)
+- **[Sr Staff Software Engineer](https://jobs.smartrecruiters.com/servicenow/744000150343074)** — ServiceNow (Hyderabad, Telangana, India)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/servicenow/744000150343074)
+- **[Senior Software AIML Engineer](https://jobs.smartrecruiters.com/servicenow/744000150304369)** — ServiceNow (Hyderabad, India)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/servicenow/744000150304369)
+- **[Staff Software AIML Engineer](https://jobs.smartrecruiters.com/servicenow/744000150302770)** — ServiceNow (Hyderabad, India)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/servicenow/744000150302770)
+- **[Principal Software Engineer - Moveworks](https://jobs.smartrecruiters.com/servicenow/744000150009950)** — ServiceNow (Bangalore, Karnataka, India)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/servicenow/744000150009950)
+- **[Sr Staff Software Engineer](https://jobs.smartrecruiters.com/servicenow/744000150988929)** — ServiceNow (Hyderabad, India)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/servicenow/744000150988929)
+- **[Principal Software Engineer](https://jobs.smartrecruiters.com/servicenow/744000150950989)** — ServiceNow (Hyderabad, India)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/servicenow/744000150950989)
+- **[Sr Software Engineer - Kubernetes](https://jobs.smartrecruiters.com/servicenow/744000149918201)** — ServiceNow (Hyderabad, India)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/servicenow/744000149918201)
+- **[Senior Staff Software Engineer, Moveworks](https://jobs.smartrecruiters.com/servicenow/744000149800849)** — ServiceNow (Bangalore, Karnataka, India)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/servicenow/744000149800849)
+- **[Staff Software Engineer (Armis)](https://jobs.smartrecruiters.com/servicenow/744000149777009)** — ServiceNow (Bangalore, India)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/servicenow/744000149777009)
 - **[Sr Staff Software Engineer](https://jobs.smartrecruiters.com/servicenow/744000150343074)** — ServiceNow (Hyderabad, Telangana, India)
   - **Arrangement:** on_site | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/servicenow/744000150343074)
@@ -2462,6 +2921,9 @@
 - **[Lead Software Engineer - Full Stack](https://jobs.smartrecruiters.com/freshworks/744000150608630)** — Freshworks (Chennai, India)
   - **Arrangement:** on_site | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/freshworks/744000150608630)
+- **[Lead Software Engineer - Full Stack](https://jobs.smartrecruiters.com/freshworks/744000150608630)** — Freshworks (Chennai, India)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/freshworks/744000150608630)
 - **[Senior Staff Engineer - Systems](https://jobs.smartrecruiters.com/freshworks/744000150937764)** — Freshworks (Chennai, TN, India)
   - **Arrangement:** on_site | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/freshworks/744000150937764)
@@ -2471,63 +2933,48 @@
 - **[Lead Software Engineer - Full Stack](https://jobs.smartrecruiters.com/freshworks/744000137424679)** — Freshworks (Hyderabad, India)
   - **Arrangement:** on_site | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/freshworks/744000137424679)
-- **[Lead Software Engineer - Full Stack](https://jobs.smartrecruiters.com/freshworks/744000137424679)** — Freshworks (Hyderabad, India)
-  - **Arrangement:** on_site | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/freshworks/744000137424679)
 - **[Lead Software Engineer - Full Stack](https://jobs.smartrecruiters.com/Freshworks/744000137424679-lead-software-engineer-full-stack?oga=true)** — Freshworks (Hyderabad, India)
   - **Arrangement:** on_site | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/Freshworks/744000137424679-lead-software-engineer-full-stack?oga=true)
 - **[Senior Software Developer - Backend](https://jobs.smartrecruiters.com/ixigo/744000156277867)** — ixigo (Gurugram, India)
   - **Arrangement:** on_site | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/ixigo/744000156277867)
-- **[Senior Software Engineer - Android](https://jobs.smartrecruiters.com/ixigo/744000155667589)** — ixigo (Gurugram, India)
-  - **Arrangement:** on_site | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/ixigo/744000155667589)
 - **[Principal Engineer - Backend](https://jobs.smartrecruiters.com/ixigo/744000155221159)** — ixigo (Gurugram, India)
   - **Arrangement:** on_site | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/ixigo/744000155221159)
 - **[Full Stack Java Senior Developer / Developer](https://jobs.smartrecruiters.com/endava/744000152855600)** — Endava (Pune, MH, India)
   - **Arrangement:** on_site | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/endava/744000152855600)
-- **[Full Stack Java Senior Developer / Developer](https://jobs.smartrecruiters.com/endava/744000152855600)** — Endava (Pune, MH, India)
+- **[Senior DevOps Engineer](https://jobs.smartrecruiters.com/servicenow/744000144691979)** — ServiceNow (Bangalore, Karnataka, India)
   - **Arrangement:** on_site | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/endava/744000152855600)
+  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/servicenow/744000144691979)
 - **[Senior DevOps Engineer](https://jobs.smartrecruiters.com/servicenow/744000144691979)** — ServiceNow (Bangalore, Karnataka, India)
   - **Arrangement:** on_site | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/servicenow/744000144691979)
 - **[Sr Staff Software Engineer - Moveworks](https://jobs.smartrecruiters.com/servicenow/744000137360949)** — ServiceNow (Bangalore, Karnataka, India)
   - **Arrangement:** on_site | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/servicenow/744000137360949)
-- **[Sr Staff Software Engineer - Moveworks](https://jobs.smartrecruiters.com/ServiceNow/744000137360949-sr-staff-software-engineer-moveworks?oga=true)** — ServiceNow (Bangalore, Karnataka, India)
+- **[Embedded C++ & PLC Automation Engineer-EPS1](https://jobs.smartrecruiters.com/BoschGroup/744000156280749-embedded-c-plc-automation-engineer-eps1?oga=true)** — Bosch (bangalore, India)
   - **Arrangement:** on_site | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/ServiceNow/744000137360949-sr-staff-software-engineer-moveworks?oga=true)
+  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/BoschGroup/744000156280749-embedded-c-plc-automation-engineer-eps1?oga=true)
+- **[PLC Automation Engineer-ECF2](https://jobs.smartrecruiters.com/BoschGroup/744000155960139-plc-automation-engineer-ecf2?oga=true)** — Bosch (bengaluru, India)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/BoschGroup/744000155960139-plc-automation-engineer-ecf2?oga=true)
 - **[Embedded C++ & PLC Automation Engineer-EPS1](https://jobs.smartrecruiters.com/BoschGroup/744000156280749-embedded-c-plc-automation-engineer-eps1?oga=true)** — Bosch (bangalore, India)
   - **Arrangement:** on_site | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/BoschGroup/744000156280749-embedded-c-plc-automation-engineer-eps1?oga=true)
 - **[Embedded C++ & PLC Automation Engineer-EPS1](https://jobs.smartrecruiters.com/BoschGroup/744000156280749-embedded-c-plc-automation-engineer-eps1?oga=true)** — Bosch (bangalore, India)
   - **Arrangement:** on_site | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/BoschGroup/744000156280749-embedded-c-plc-automation-engineer-eps1?oga=true)
-- **[Build & Artifact_Engineer_EPS1](https://jobs.smartrecruiters.com/BoschGroup/744000156230140-build-artifact-engineer-eps1?oga=true)** — Bosch (hosur road bangalore, India)
-  - **Arrangement:** on_site | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/BoschGroup/744000156230140-build-artifact-engineer-eps1?oga=true)
-- **[PLC Automation Engineer-ECF2](https://jobs.smartrecruiters.com/BoschGroup/744000155960139-plc-automation-engineer-ecf2?oga=true)** — Bosch (bengaluru, India)
-  - **Arrangement:** on_site | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/BoschGroup/744000155960139-plc-automation-engineer-ecf2?oga=true)
-- **[PLC Automation Engineer-ECF2](https://jobs.smartrecruiters.com/BoschGroup/744000155960139-plc-automation-engineer-ecf2?oga=true)** — Bosch (bengaluru, India)
-  - **Arrangement:** on_site | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/BoschGroup/744000155960139-plc-automation-engineer-ecf2?oga=true)
-- **[IN_RBAI_Senior Engineer - Maintenance Shift Leader (Charcon)](https://jobs.smartrecruiters.com/BoschGroup/744000155952001-in-rbai-senior-engineer-maintenance-shift-leader-charcon-?oga=true)** — Bosch (Bengaluru, KA, India)
-  - **Arrangement:** on_site | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/BoschGroup/744000155952001-in-rbai-senior-engineer-maintenance-shift-leader-charcon-?oga=true)
-- **[Senior Data Scientist – AI, Data Engineering & Intelligent Automation](https://jobs.smartrecruiters.com/boschgroup/744000155824479)** — Bosch (bangalore, India)
-  - **Arrangement:** on_site | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/boschgroup/744000155824479)
 - **[Senior Data Scientist – AI, Data Engineering & Intelligent Automation](https://jobs.smartrecruiters.com/boschgroup/744000155823818)** — Bosch (bangalore, India)
   - **Arrangement:** on_site | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/boschgroup/744000155823818)
-- **[Senior Data Scientist – AI, Data Engineering & Intelligent Automation](https://jobs.smartrecruiters.com/BoschGroup/744000155824479-senior-data-scientist-ai-data-engineering-intelligent-automation?oga=true)** — Bosch (bangalore, India)
+- **[Senior Data Scientist – AI, Data Engineering & Intelligent Automation](https://jobs.smartrecruiters.com/boschgroup/744000155824479)** — Bosch (bangalore, India)
   - **Arrangement:** on_site | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/BoschGroup/744000155824479-senior-data-scientist-ai-data-engineering-intelligent-automation?oga=true)
+  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/boschgroup/744000155824479)
+- **[Build & Artifact_Engineer_EPS1](https://jobs.smartrecruiters.com/BoschGroup/744000156230140-build-artifact-engineer-eps1?oga=true)** — Bosch (hosur road bangalore, India)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/BoschGroup/744000156230140-build-artifact-engineer-eps1?oga=true)
 - **[Java Full Stack with Java & Angular, Pune](https://jobs.smartrecruiters.com/BoschGroup/744000155761606-java-full-stack-with-java-angular-pune?oga=true)** — Bosch (hosur road bangalore, India)
   - **Arrangement:** on_site | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/BoschGroup/744000155761606-java-full-stack-with-java-angular-pune?oga=true)
@@ -2540,18 +2987,33 @@
 - **[Sr. Engineer AUTOSAR BSW developer RC5x - EDC3](https://jobs.smartrecruiters.com/boschgroup/744000155664645)** — Bosch (bangalore, India)
   - **Arrangement:** on_site | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/boschgroup/744000155664645)
-- **[Lead Hardware Engineer](https://jobs.smartrecruiters.com/BoschGroup/744000155670148-lead-hardware-engineer?oga=true)** — Bosch (coimbatore, India)
+- **[PLC Automation Engineer-ECF2](https://jobs.smartrecruiters.com/BoschGroup/744000155960139-plc-automation-engineer-ecf2?oga=true)** — Bosch (bengaluru, India)
   - **Arrangement:** on_site | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/BoschGroup/744000155670148-lead-hardware-engineer?oga=true)
-- **[Full Stack Software Developer with AI expertise, Pune](https://jobs.smartrecruiters.com/BoschGroup/744000155451389-full-stack-software-developer-with-ai-expertise-pune?oga=true)** — Bosch (hosur road bangalore, India)
+  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/BoschGroup/744000155960139-plc-automation-engineer-ecf2?oga=true)
+- **[Full Stack Software Developer with AI expertise, Pune](https://jobs.smartrecruiters.com/boschgroup/744000155451389)** — Bosch (hosur road bangalore, India)
   - **Arrangement:** on_site | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/BoschGroup/744000155451389-full-stack-software-developer-with-ai-expertise-pune?oga=true)
-- **[HiL Test Engineer](https://jobs.smartrecruiters.com/BoschGroup/744000155454876-hil-test-engineer?oga=true)** — Bosch (bangalore, India)
+  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/boschgroup/744000155451389)
+- **[Senior Data Scientist – AI, Data Engineering & Intelligent Automation](https://jobs.smartrecruiters.com/BoschGroup/744000155824479-senior-data-scientist-ai-data-engineering-intelligent-automation?oga=true)** — Bosch (bangalore, India)
   - **Arrangement:** on_site | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/BoschGroup/744000155454876-hil-test-engineer?oga=true)
+  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/BoschGroup/744000155824479-senior-data-scientist-ai-data-engineering-intelligent-automation?oga=true)
 - **[Cloud Architect MS Azure - DevOps](https://jobs.smartrecruiters.com/boschgroup/744000155427568)** — Bosch (bangalore, India)
   - **Arrangement:** on_site | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/boschgroup/744000155427568)
+- **[Senior Software Engineer (Python) - Automation & Developer Platforms](https://jobs.smartrecruiters.com/boschgroup/744000155704714)** — Bosch (bangalore, India)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/boschgroup/744000155704714)
+- **[Sr. Engineer AUTOSAR BSW developer RC5x - EDC3](https://jobs.smartrecruiters.com/boschgroup/744000155664645)** — Bosch (bangalore, India)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/boschgroup/744000155664645)
+- **[Lead Hardware Engineer](https://jobs.smartrecruiters.com/BoschGroup/744000155670148-lead-hardware-engineer?oga=true)** — Bosch (coimbatore, India)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/BoschGroup/744000155670148-lead-hardware-engineer?oga=true)
+- **[HiL Test Engineer](https://jobs.smartrecruiters.com/BoschGroup/744000155454876-hil-test-engineer?oga=true)** — Bosch (bangalore, India)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/BoschGroup/744000155454876-hil-test-engineer?oga=true)
+- **[Senior Data Scientist – AI, Data Engineering & Intelligent Automation](https://jobs.smartrecruiters.com/boschgroup/744000155167930)** — Bosch (bangalore, India)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/boschgroup/744000155167930)
 - **[Test Engineer](https://jobs.smartrecruiters.com/BoschGroup/744000155423158-test-engineer?oga=true)** — Bosch (bengaluru, India)
   - **Arrangement:** on_site | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/BoschGroup/744000155423158-test-engineer?oga=true)
@@ -2561,21 +3023,36 @@
 - **[Test Engineer -MBD/MiL/SiL](https://jobs.smartrecruiters.com/BoschGroup/744000155420099-test-engineer-mbd-mil-sil?oga=true)** — Bosch (bengaluru, India)
   - **Arrangement:** on_site | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/BoschGroup/744000155420099-test-engineer-mbd-mil-sil?oga=true)
-- **[Senior Data Scientist – AI, Data Engineering & Intelligent Automation](https://jobs.smartrecruiters.com/boschgroup/744000155167930)** — Bosch (bangalore, India)
+- **[Senior System Test Engineer](https://jobs.smartrecruiters.com/boschgroup/744000155091588)** — Bosch (bangalore, India)
   - **Arrangement:** on_site | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/boschgroup/744000155167930)
+  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/boschgroup/744000155091588)
 - **[Senior System Test Engineer](https://jobs.smartrecruiters.com/boschgroup/744000155091668)** — Bosch (bangalore, India)
   - **Arrangement:** on_site | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/boschgroup/744000155091668)
+- **[Audio techstack: Automotive Android and QNX developer](https://jobs.smartrecruiters.com/boschgroup/744000155034608)** — Bosch (bangalore, India)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/boschgroup/744000155034608)
+- **[Senior Data Scientist – AI, Data Engineering & Intelligent Automation](https://jobs.smartrecruiters.com/boschgroup/744000155167930)** — Bosch (bangalore, India)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/boschgroup/744000155167930)
+- **[Embedded Engineer - Model based developer](https://jobs.smartrecruiters.com/boschgroup/744000154989118)** — Bosch (bangalore, India)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/boschgroup/744000154989118)
+- **[Automotive Diagnostic and troubleshooting Engineer for EV & HEV Systems - BAN](https://jobs.smartrecruiters.com/boschgroup/744000154990583)** — Bosch (bangalore, India)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/boschgroup/744000154990583)
+- **[DevOps/MLOps Specialist](https://jobs.smartrecruiters.com/boschgroup/744000154982800)** — Bosch (bengaluru, India)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/boschgroup/744000154982800)
 - **[Senior System Test Engineer](https://jobs.smartrecruiters.com/boschgroup/744000155091588)** — Bosch (bangalore, India)
   - **Arrangement:** on_site | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/boschgroup/744000155091588)
 - **[Senior System Test Engineer](https://jobs.smartrecruiters.com/BoschGroup/744000155091668-senior-system-test-engineer?oga=true)** — Bosch (bangalore, India)
   - **Arrangement:** on_site | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/BoschGroup/744000155091668-senior-system-test-engineer?oga=true)
-- **[Audio techstack: Automotive Android and QNX developer](https://jobs.smartrecruiters.com/boschgroup/744000155034608)** — Bosch (bangalore, India)
+- **[Solution Manager - Custom Web & Mobile Solutions, Bosch Digital India](https://jobs.smartrecruiters.com/boschgroup/744000154931829)** — Bosch (bengaluru, India)
   - **Arrangement:** on_site | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/boschgroup/744000155034608)
+  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/boschgroup/744000154931829)
 - **[Automotive Diagnostic and troubleshooting Engineer for EV & HEV Systems - BAN](https://jobs.smartrecruiters.com/boschgroup/744000154990583)** — Bosch (bangalore, India)
   - **Arrangement:** on_site | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/boschgroup/744000154990583)
@@ -2585,12 +3062,12 @@
 - **[Automotive Diagnostic and troubleshooting Engineer for EV & HEV Systems - BAN](https://jobs.smartrecruiters.com/BoschGroup/744000154990583-automotive-diagnostic-and-troubleshooting-engineer-for-ev-hev-systems-ban?oga=true)** — Bosch (bangalore, India)
   - **Arrangement:** on_site | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/BoschGroup/744000154990583-automotive-diagnostic-and-troubleshooting-engineer-for-ev-hev-systems-ban?oga=true)
-- **[Model Based Development Engineer](https://jobs.smartrecruiters.com/BoschGroup/744000154989438-model-based-development-engineer?oga=true)** — Bosch (bangalore, India)
+- **[Senior Software Developer – .NET / Full-Stack Applications - Braking Systems applications](https://jobs.smartrecruiters.com/boschgroup/744000154886288)** — Bosch (coimbatore, India)
   - **Arrangement:** on_site | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/BoschGroup/744000154989438-model-based-development-engineer?oga=true)
-- **[DevOps/MLOps Specialist](https://jobs.smartrecruiters.com/boschgroup/744000154982800)** — Bosch (bengaluru, India)
+  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/boschgroup/744000154886288)
+- **[Senior Hardware Functional Safety Engineer – Braking Systems](https://jobs.smartrecruiters.com/boschgroup/744000154886248)** — Bosch (coimbatore, India)
   - **Arrangement:** on_site | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/boschgroup/744000154982800)
+  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/boschgroup/744000154886248)
 - **[Test Engineer -MBD/MiL/SiL](https://jobs.smartrecruiters.com/BoschGroup/744000154985628-test-engineer-mbd-mil-sil?oga=true)** — Bosch (bengaluru, India)
   - **Arrangement:** on_site | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/BoschGroup/744000154985628-test-engineer-mbd-mil-sil?oga=true)
@@ -2613,116 +3090,123 @@
   - **Arrangement:** on_site | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/BoschGroup/744000154886248-senior-hardware-functional-safety-engineer-braking-systems?oga=true)
 
-## Roles with Unspecified Experience Criteria (877)
+## Roles with Unspecified Experience Criteria (895)
 *Note: JobRadar strictly separates roles whose postings do not state minimum or maximum years of experience.*
-- **[Web Design Engineer](https://jobs.lever.co/palantir/a3eaa0ef-3378-495f-8308-edbd9a93d26c/apply)** — Palantir (New York, NY) [Experience not specified]
-- **[Site Reliability Operations Analyst - US Government](https://jobs.lever.co/palantir/7d91ca36-1e23-4603-b0f1-82a835e27d3f/apply)** — Palantir (New York, NY) [Experience not specified]
-- **[Site Reliability Operations Analyst - Commercial](https://jobs.lever.co/palantir/5174e95b-2e0a-46f8-8db7-e2c837a0ac94/apply)** — Palantir (New York, NY) [Experience not specified]
-- **[Forward Deployed Engineer - Software Engineer - USA](https://jobs.ashbyhq.com/elevenlabs/6c4c57c1-ec72-42ba-af3a-eb7aebbde2e6/application)** — ElevenLabs (Remote (San Francisco, United States, New York)) [Experience not specified]
-- **[Full-Stack Engineer (Backend Leaning)](https://jobs.ashbyhq.com/elevenlabs/c7d59014-b918-4c15-ae33-79f5c9f2cf9f/application)** — ElevenLabs (Remote (United Kingdom, Dublin, United States, New York, Sofia, Germany, Portugal, Poland, Madrid, Boston, Amsterdam, Bulgaria)) [Experience not specified]
-- **[Azure Big Data Engineer](https://jobs.smartrecruiters.com/boschgroup/743999962813213)** — Bosch (Bengaluru, KA, India) [Experience not specified]
-- **[Linux Infrastructure Automation Engineer (Ansible)](https://jobs.smartrecruiters.com/boschgroup/744000135413208)** — Bosch (bangalore, India) [Experience not specified]
-- **[VM Brakes - ASW Algorithm Software Developer [Indian OEM]](https://jobs.smartrecruiters.com/boschgroup/744000138989578)** — Bosch (coimbatore, India) [Experience not specified]
-- **[SW Developer - Frontend & Backend (Core Java & Angular)](https://jobs.smartrecruiters.com/boschgroup/744000138992861)** — Bosch (hosur road bangalore, India) [Experience not specified]
-- **[Research Engineer – Neuro-Symbolic AI (Knowledge Graphs) & Multimodal Assistant Systems](https://jobs.smartrecruiters.com/boschgroup/744000139912519)** — Bosch (bengaluru, India) [Experience not specified]
-- *...and 867 more unspecified experience roles.*
+- **[SAP S/4 HANA ABAP FULL STACK Feb'26](https://jobs.smartrecruiters.com/boschgroup/744000107262005)** — Bosch (Bengaluru, KA, India) [Experience not specified]
+- **[Full stack (Angular & C#)](https://jobs.smartrecruiters.com/boschgroup/744000138994758)** — Bosch (hosur road bangalore, India) [Experience not specified]
+- **[SAP BTP Full Stack Developer](https://jobs.smartrecruiters.com/boschgroup/744000148199029)** — Bosch (bangalore, India) [Experience not specified]
+- **[2026 EGM Ethernet Validation Engineer for SDV project in Braking System](https://jobs.smartrecruiters.com/boschgroup/744000150077901)** — Bosch (coimbatore, India) [Experience not specified]
+- **[Quality Engineer](https://jobs.smartrecruiters.com/boschgroup/744000152329808)** — Bosch (hosur road bangalore, India) [Experience not specified]
+- **[Infrastructure, Automation & Integration Engineer](https://jobs.smartrecruiters.com/boschgroup/744000153674539)** — Bosch (hosur road bangalore, India) [Experience not specified]
+- **[Full Stack with C# & Angular](https://jobs.smartrecruiters.com/boschgroup/744000154171898)** — Bosch (hosur road bangalore, India) [Experience not specified]
+- **[Full Stack with C# & Angular](https://jobs.smartrecruiters.com/boschgroup/744000154173617)** — Bosch (hosur road bangalore, India) [Experience not specified]
+- **[Java Full Stack with Java & Angular](https://jobs.smartrecruiters.com/boschgroup/744000154173553)** — Bosch (hosur road bangalore, India) [Experience not specified]
+- **[Full Stack with C# & Angular](https://jobs.smartrecruiters.com/boschgroup/744000154602988)** — Bosch (hosur road bangalore, India) [Experience not specified]
+- *...and 885 more unspecified experience roles.*
 
-## Materially Changed Job Listings (101)
+## Materially Changed Job Listings (108)
+- **[Backend / API Engineer, Radar](https://stripe.com/jobs/search?gh_jid=8301253#app)** — Stripe: Location changed from "N/A" to "San Francisco, Seattle, New York"
 - **[Software Engineer - Model API Platform](https://jobs.ashbyhq.com/sarvam/0371342b-5cb8-487b-9310-4d0eb5b37f47/application)** — Sarvam AI: Experience reclassified from Experience not specified to Early-career — experience required
 - **[ML Engineer (Training Infra), Foundational Models](https://jobs.ashbyhq.com/sarvam/e9fb1269-fc4b-4879-aa35-0b75a8c83611/application)** — Sarvam AI: Experience reclassified from Experience not specified to Early-career — experience required
 - **[Full-Stack Engineer (Frontend-Leaning) - CreativeMusic](https://jobs.ashbyhq.com/elevenlabs/38bac641-02de-414d-96f3-d0adb603cb89/application)** — ElevenLabs: Location changed from "Remote, New York, Poland, Sweden, United Kingdom, Netherlands, France" to "Remote (United Kingdom)"
 - **[Full-Stack Engineer (Frontend-Leaning) - CreativeMusic](https://jobs.ashbyhq.com/elevenlabs/38bac641-02de-414d-96f3-d0adb603cb89/application)** — ElevenLabs: Location changed from "Remote, New York, Poland, Sweden, United Kingdom, Netherlands, France" to "Remote (United Kingdom)"
-- **[UI Programmer](https://epicgames.com/careers/jobs/5838212004?gh_jid=5838212004#app)** — Epic Games: Experience reclassified from Experience not specified to Early-career — experience required
-- **[Technical Product Management Intern](https://epicgames.com/careers/jobs/6178818004?gh_jid=6178818004#app)** — Epic Games: Experience reclassified from Internship — enrollment required to Internship — enrollment required; 2026 Grad eligibility changed to Eligible
-- **[Technical Product Management Intern](https://epicgames.com/careers/jobs/6178818004?gh_jid=6178818004#app)** — Epic Games: Experience reclassified from Internship — enrollment required to Internship — enrollment required; 2026 Grad eligibility changed to Eligible
 - **[Software Engineer - SnowCommand](https://jobs.ashbyhq.com/snowflake/49aa16eb-c429-4e80-9b80-bd5c6cd12721/application)** — Snowflake: Experience reclassified from Experience not specified to Early-career — experience required
 - **[Software Engineer - SnowCommand](https://jobs.ashbyhq.com/snowflake/49aa16eb-c429-4e80-9b80-bd5c6cd12721/application)** — Snowflake: Experience reclassified from Experience not specified to Early-career — experience required
-- **[Software Engineer, Robotics](https://job-boards.greenhouse.io/scaleai/jobs/4612282005#app)** — Scale AI: Experience reclassified from Experience not specified to Early-career — experience required
-- **[Software Engineer, Enterprise AI](https://job-boards.greenhouse.io/scaleai/jobs/4513943005#app)** — Scale AI: Experience reclassified from Experience not specified to Early-career — experience required
+- **[Machine Learning Engineer, Public Sector](https://job-boards.greenhouse.io/scaleai/jobs/4631848005#app)** — Scale AI: Experience reclassified from Experience not specified to Early-career — experience required
+- **[Infrastructure Software Engineer, Enterprise GenAI](https://job-boards.greenhouse.io/scaleai/jobs/4665557005#app)** — Scale AI: Experience reclassified from Experience not specified to Early-career — experience required
 - **[Infrastructure Software Engineer, Enterprise GenAI](https://job-boards.greenhouse.io/scaleai/jobs/4665557005#app)** — Scale AI: Experience reclassified from Experience not specified to Early-career — experience required
 - **[Machine Learning Engineer, Public Sector](https://job-boards.greenhouse.io/scaleai/jobs/4631848005#app)** — Scale AI: Experience reclassified from Experience not specified to Early-career — experience required
 - **[Infrastructure Software Engineer, Enterprise GenAI](https://job-boards.greenhouse.io/scaleai/jobs/4665557005#app)** — Scale AI: Experience reclassified from Experience not specified to Early-career — experience required
-- **[Forward Deployed Software Engineer, Public Sector](https://job-boards.greenhouse.io/scaleai/jobs/4481921005#app)** — Scale AI: Experience reclassified from Experience not specified to Early-career — experience required
 - **[Creative Strategist,  Mobile](https://jobs.ashbyhq.com/elevenlabs/5da4bb46-0bac-4e35-8731-9e182ad02bee/application)** — ElevenLabs: Experience reclassified from Experience not specified to Early-career — experience required
 - **[Creative Strategist,  Mobile](https://jobs.ashbyhq.com/elevenlabs/5da4bb46-0bac-4e35-8731-9e182ad02bee/application)** — ElevenLabs: Experience reclassified from Experience not specified to Early-career — experience required
 - **[Backend Software Engineer](https://www.asana.com/jobs/apply/7964297?gh_jid=7964297#app)** — Asana: Experience reclassified from Experience not specified to Early-career — experience required
 - **[Infrastructure Engineer Consultant](https://www.thoughtworks.com/careers/jobs/8200473?gh_jid=8200473#app)** — Thoughtworks: Experience reclassified from Experience not specified to Early-career — experience required
-- **[Staff+ Software Engineer, Memory & Search](https://job-boards.greenhouse.io/anthropic/jobs/5456453008#app)** — Anthropic: Title changed from "Software Engineer, Memory & Search" to "Staff+ Software Engineer, Memory & Search"; Experience reclassified from Experience not specified to Early-career — experience required
-- **[Staff+ Software Engineer, Memory & Search](https://job-boards.greenhouse.io/anthropic/jobs/5456453008#app)** — Anthropic: Title changed from "Software Engineer, Memory & Search" to "Staff+ Software Engineer, Memory & Search"; Experience reclassified from Experience not specified to Early-career — experience required
 - **[Software Engineer, Web3 Backend](https://boards.greenhouse.io/robinhood/jobs/8258307?t=gh_src=&gh_jid=8258307#app)** — Robinhood: Experience reclassified from Experience not specified to Early-career — experience required
 - **[iOS Engineer, Government Products](https://boards.greenhouse.io/robinhood/jobs/6674980?t=gh_src=&gh_jid=6674980#app)** — Robinhood: Experience reclassified from Experience not specified to Early-career — experience required
 - **[iOS Developer, International](https://boards.greenhouse.io/robinhood/jobs/8246088?t=gh_src=&gh_jid=8246088#app)** — Robinhood: Experience reclassified from Experience not specified to Early-career — experience required
 - **[Full Stack Software Engineer, Credit Cards & Banking](https://boards.greenhouse.io/robinhood/jobs/8008723?t=gh_src=&gh_jid=8008723#app)** — Robinhood: Experience reclassified from Experience not specified to Early-career — experience required
 - **[Software Engineer - AI Platforms](https://boards.greenhouse.io/figma/jobs/5691886004?gh_jid=5691886004#app)** — Figma: Experience reclassified from Experience not specified to Early-career — experience required
-- **[Data Platform Engineer](https://boards.greenhouse.io/figma/jobs/6201407004?gh_jid=6201407004#app)** — Figma: Experience reclassified from Experience not specified to Early-career — experience required
+- **[Senior Software Engineer II, DevEx](https://www.samsara.com/company/careers/roles/8237134?gh_jid=8237134#app)** — Samsara: Location changed from "Remote - NYC" to "Remote - US"
+- **[Operations Engineer, BizTech](https://careers.airbnb.com/positions/8074955?gh_jid=8074955#app)** — Airbnb: Experience reclassified from Experience not specified to Early-career — experience required
+- **[Mobile Software Engineer, Tech Foundations](https://careers.airbnb.com/positions/8189374?gh_jid=8189374#app)** — Airbnb: Experience reclassified from Experience not specified to Early-career — experience required
 - **[Threat Intelligence Platform Engineer](https://www.coinbase.com/careers/positions/8177619?gh_jid=8177619#app)** — Coinbase: Experience reclassified from Experience not specified to Early-career — experience required
-- **[Associate Technical Services Engineer (Cloud)](https://www.mongodb.com/careers/job/?gh_jid=8239148#app)** — MongoDB: Title changed from "Associate Technical Services Engineer II (Cloud)" to "Associate Technical Services Engineer (Cloud)"; Experience reclassified from Early-career — experience required to Early-career — experience required
-- **[Associate Technical Services Engineer (Cloud)](https://www.mongodb.com/careers/job/?gh_jid=8223199#app)** — MongoDB: Title changed from "Associate Technical Services Engineer II (Cloud)" to "Associate Technical Services Engineer (Cloud)"; Experience reclassified from Early-career — experience required to Early-career — experience required
+- **[Threat Intelligence Platform Engineer](https://www.coinbase.com/careers/positions/8177619?gh_jid=8177619#app)** — Coinbase: Experience reclassified from Experience not specified to Early-career — experience required
+- **[Software Engineer, Security Platform](https://www.coinbase.com/careers/positions/8165441?gh_jid=8165441#app)** — Coinbase: Experience reclassified from Experience not specified to Early-career — experience required
+- **[Software Engineer- Money Movement](https://www.coinbase.com/careers/positions/8177946?gh_jid=8177946#app)** — Coinbase: Experience reclassified from Experience not specified to Early-career — experience required
+- **[Software Engineer, Enterprise Apps](https://www.coinbase.com/careers/positions/8279479?gh_jid=8279479#app)** — Coinbase: Experience reclassified from Experience not specified to Early-career — experience required
+- **[Software Engineer, EAA](https://www.coinbase.com/careers/positions/8100066?gh_jid=8100066#app)** — Coinbase: Experience reclassified from Experience not specified to Early-career — experience required
+- **[Software Engineer, CDP - Stablecoin](https://www.coinbase.com/careers/positions/8234278?gh_jid=8234278#app)** — Coinbase: Experience reclassified from Experience not specified to Early-career — experience required
+- **[Software Engineer, CDP - Payment Acceptance](https://www.coinbase.com/careers/positions/8164730?gh_jid=8164730#app)** — Coinbase: Experience reclassified from Experience not specified to Early-career — experience required
+- **[Software Engineer, CDP - Foundations](https://www.coinbase.com/careers/positions/8241522?gh_jid=8241522#app)** — Coinbase: Experience reclassified from Experience not specified to Early-career — experience required
+- **[Software Engineer, Blockchain Platform Nodes](https://www.coinbase.com/careers/positions/8105437?gh_jid=8105437#app)** — Coinbase: Experience reclassified from Experience not specified to Early-career — experience required
+- **[Software Engineer](https://www.coinbase.com/careers/positions/8003605?gh_jid=8003605#app)** — Coinbase: Experience reclassified from Experience not specified to Early-career — experience required
 - **[Software Engineer - Backend](https://databricks.com/company/careers/open-positions/job?gh_jid=8029666002#app)** — Databricks: Experience reclassified from Experience not specified to Early-career — experience required
 - **[PhD GenAI Research Scientist Intern](https://databricks.com/company/careers/open-positions/job?gh_jid=7011263002#app)** — Databricks: Experience reclassified from Internship — enrollment required to Internship — enrollment required; 2026 Grad eligibility changed to Eligible
 - **[AI Engineer - FDE (Forward Deployed Engineer)](https://databricks.com/company/careers/open-positions/job?gh_jid=8574655002#app)** — Databricks: Experience reclassified from Experience not specified to Early-career — experience required
 - **[Vulnerability Defense Software Engineer, Cloudforce One](https://boards.greenhouse.io/cloudflare/jobs/8245503?gh_jid=8245503#app)** — Cloudflare: Experience reclassified from Experience not specified to Early-career — experience required
 - **[Threat Intelligence Software Engineer, Cloudforce One](https://boards.greenhouse.io/cloudflare/jobs/7309174?gh_jid=7309174#app)** — Cloudflare: Experience reclassified from Experience not specified to Early-career — experience required
+- **[Threat Intelligence Software Engineer, Cloudforce One](https://boards.greenhouse.io/cloudflare/jobs/7309174?gh_jid=7309174#app)** — Cloudflare: Experience reclassified from Experience not specified to Early-career — experience required
 - **[System Engineer - Network Systems](https://boards.greenhouse.io/cloudflare/jobs/8207864?gh_jid=8207864#app)** — Cloudflare: Experience reclassified from Experience not specified to Early-career — experience required
+- **[Staff Software Engineer, Link - Consumer Identity](https://stripe.com/jobs/search?gh_jid=8142952#app)** — Stripe: Title changed from "Staff Software Engineer, Link - Bank Connections" to "Staff Software Engineer, Link - Consumer Identity"
 - **[Software Engineer, Secrets Infrastructure](https://stripe.com/jobs/search?gh_jid=7396679#app)** — Stripe: Experience reclassified from Experience not specified to Early-career — experience required
-- **[Software Engineer, Data Orchestration](https://stripe.com/jobs/search?gh_jid=7230670#app)** — Stripe: Experience reclassified from Experience not specified to Early-career — experience required
-- **[Machine Learning Engineer](https://stripe.com/jobs/search?gh_jid=8014859#app)** — Stripe: Experience reclassified from Experience not specified to Early-career — experience required
-- **[Machine Learning Engineer](https://stripe.com/jobs/search?gh_jid=8014859#app)** — Stripe: Experience reclassified from Experience not specified to Early-career — experience required
-- **[Infrastructure Engineer, Privy](https://stripe.com/jobs/search?gh_jid=7462961#app)** — Stripe: Experience reclassified from Experience not specified to Early-career — experience required
-- **[Infrastructure Engineer, Privy](https://stripe.com/jobs/search?gh_jid=7462961#app)** — Stripe: Experience reclassified from Experience not specified to Early-career — experience required
-- **[Full Stack Engineer, Support Experience (Greater China Support)](https://stripe.com/jobs/search?gh_jid=8039548#app)** — Stripe: Experience reclassified from Closed/unavailable to Early-career — experience required
 - **[Full Stack Engineer, Money Movement](https://stripe.com/jobs/search?gh_jid=8226261#app)** — Stripe: Experience reclassified from Closed/unavailable to Early-career — experience required
-- **[Full Stack Engineer, Money as a Service](https://stripe.com/jobs/search?gh_jid=6606581#app)** — Stripe: Experience reclassified from Closed/unavailable to Early-career — experience required
+- **[Full Stack Engineer, Money Movement](https://stripe.com/jobs/search?gh_jid=8226261#app)** — Stripe: Experience reclassified from Closed/unavailable to Early-career — experience required
 - **[Full Stack Engineer, Enterprise Engineering](https://stripe.com/jobs/search?gh_jid=8214618#app)** — Stripe: Experience reclassified from Closed/unavailable to Early-career — experience required
 - **[Full Stack Engineer, Enterprise Engineering](https://stripe.com/jobs/search?gh_jid=8214616#app)** — Stripe: Experience reclassified from Closed/unavailable to Early-career — experience required
+- **[Full Stack Engineer, Builder Experience](https://stripe.com/jobs/search?gh_jid=8206731#app)** — Stripe: Experience reclassified from Closed/unavailable to Early-career — experience required
 - **[Full Stack Engineer, Builder Experience](https://stripe.com/jobs/search?gh_jid=8206731#app)** — Stripe: Experience reclassified from Closed/unavailable to Early-career — experience required
 - **[IT Systems Engineer](https://jobs.ashbyhq.com/langchain/6f50988c-8e95-4a68-aeea-a94872651ff7/application)** — LangChain: Experience reclassified from Experience not specified to Early-career — experience required
 - **[FullStack Engineer,  AI Observability & Evals Platform (LangSmith)](https://jobs.ashbyhq.com/langchain/ddf92275-1cc3-49c0-9f25-e8ded43b07f6/application)** — LangChain: Experience reclassified from Experience not specified to Early-career — experience required
 - **[Analytics Engineer](https://jobs.ashbyhq.com/langchain/e10513d4-1b8d-492f-a6af-94bdae366a1a/application)** — LangChain: Experience reclassified from Experience not specified to Early-career — experience required
+- **[Mobile Product Designer](https://jobs.ashbyhq.com/linear/eac7f181-d658-4943-9430-51bae2bcd110/application)** — Linear: Experience reclassified from Experience not specified to Early-career — experience required
+- **[Software Engineer, Education](https://job-boards.greenhouse.io/anthropic/jobs/5389305008#app)** — Anthropic: Experience reclassified from Experience not specified to Early-career — experience required
+- **[Software Engineer, Business Technology](https://job-boards.greenhouse.io/anthropic/jobs/5400160008#app)** — Anthropic: Experience reclassified from Experience not specified to Early-career — experience required
 - **[Software Engineer, Education](https://job-boards.greenhouse.io/anthropic/jobs/5389305008#app)** — Anthropic: Experience reclassified from Experience not specified to Early-career — experience required
 - **[Software Engineer, Business Technology](https://job-boards.greenhouse.io/anthropic/jobs/5400160008#app)** — Anthropic: Experience reclassified from Experience not specified to Early-career — experience required
 - **[Software Engineer, Beneficial Deployments](https://job-boards.greenhouse.io/anthropic/jobs/4942024008#app)** — Anthropic: Experience reclassified from Experience not specified to Early-career — experience required
-- **[Security Software Engineer, Detection & Response Platform](https://job-boards.greenhouse.io/anthropic/jobs/4595463008#app)** — Anthropic: Experience reclassified from Experience not specified to Early-career — experience required
-- **[Security Software Engineer, Detection & Response Platform](https://job-boards.greenhouse.io/anthropic/jobs/4595463008#app)** — Anthropic: Experience reclassified from Experience not specified to Early-career — experience required
+- **[Model Performance Software Engineer, Claude Code](https://job-boards.greenhouse.io/anthropic/jobs/5098025008#app)** — Anthropic: Experience reclassified from Experience not specified to Early-career — experience required
 - **[Model Performance Software Engineer, Claude Code](https://job-boards.greenhouse.io/anthropic/jobs/5098025008#app)** — Anthropic: Experience reclassified from Experience not specified to Early-career — experience required
 - **[ML/Research Engineer, Safeguards](https://job-boards.greenhouse.io/anthropic/jobs/4949336008#app)** — Anthropic: Experience reclassified from Experience not specified to Early-career — experience required
 - **[IT Systems Engineer, M&A](https://job-boards.greenhouse.io/anthropic/jobs/5450479008#app)** — Anthropic: Experience reclassified from Experience not specified to Early-career — experience required
+- **[IT Systems Engineer, M&A](https://job-boards.greenhouse.io/anthropic/jobs/5450479008#app)** — Anthropic: Experience reclassified from Experience not specified to Early-career — experience required
 - **[IT Systems Engineer, Client Platform Engineer, macOS](https://job-boards.greenhouse.io/anthropic/jobs/5445625008#app)** — Anthropic: Experience reclassified from Experience not specified to Early-career — experience required
-- **[Full Stack Engineer, Education Labs](https://job-boards.greenhouse.io/anthropic/jobs/5097186008#app)** — Anthropic: Experience reclassified from Experience not specified to Early-career — experience required
-- **[Data Engineer, Billing & Payments](https://job-boards.greenhouse.io/anthropic/jobs/5450099008#app)** — Anthropic: Experience reclassified from Experience not specified to Early-career — experience required
-- **[Data Engineer, Billing & Payments](https://job-boards.greenhouse.io/anthropic/jobs/5450099008#app)** — Anthropic: Experience reclassified from Experience not specified to Early-career — experience required
-- **[Data Center Controls Engineer](https://job-boards.greenhouse.io/anthropic/jobs/5107890008#app)** — Anthropic: Experience reclassified from Closed/unavailable to Early-career — experience required
-- **[Data Center Controls Engineer](https://job-boards.greenhouse.io/anthropic/jobs/5107890008#app)** — Anthropic: Experience reclassified from Closed/unavailable to Early-career — experience required
-- **[AV Engineer, Platform & Automation](https://job-boards.greenhouse.io/anthropic/jobs/5383714008#app)** — Anthropic: Experience reclassified from Closed/unavailable to Early-career — experience required
-- **[AV Engineer, Platform & Automation](https://job-boards.greenhouse.io/anthropic/jobs/5383714008#app)** — Anthropic: Experience reclassified from Closed/unavailable to Early-career — experience required
-- **[Applied AI Engineer](https://job-boards.greenhouse.io/anthropic/jobs/5390799008#app)** — Anthropic: Experience reclassified from Experience not specified to Early-career — experience required
-- **[Applied AI Engineer](https://job-boards.greenhouse.io/anthropic/jobs/5390799008#app)** — Anthropic: Experience reclassified from Experience not specified to Early-career — experience required
-- **[Software Engineer- SaaS O365](https://www.rubrik.com/company/careers/departments/job.8256407?gh_jid=8256407#app)** — Rubrik: Experience reclassified from Experience not specified to Early-career — experience required; 2026 Grad eligibility changed to Eligible
-- **[Software Engineer - SaaS Data Protection](https://www.rubrik.com/company/careers/departments/job.8157246?gh_jid=8157246#app)** — Rubrik: Experience reclassified from Experience not specified to Early-career — experience required
-- **[Software Engineer - Reliability (US Citizen)](https://www.rubrik.com/company/careers/departments/job.8177762?gh_jid=8177762#app)** — Rubrik: Experience reclassified from Experience not specified to Early-career — experience required
-- **[Software Engineer - Product Platform Security](https://www.rubrik.com/company/careers/departments/job.8243737?gh_jid=8243737#app)** — Rubrik: Experience reclassified from Experience not specified to Early-career — experience required; 2026 Grad eligibility changed to Eligible
+- **[Applied AI Engineer, Enterprise](https://job-boards.greenhouse.io/anthropic/jobs/5057647008#app)** — Anthropic: Title changed from "Applied AI Engineer, Enterprise Tech" to "Applied AI Engineer, Enterprise"
+- **[Staff Software Engineer - Reliability (US Citizen  OR Green Card Only)](https://www.rubrik.com/company/careers/departments/job.7918690?gh_jid=7918690#app)** — Rubrik: Title changed from "Staff Software Engineer - Reliability (US Citizen Only)" to "Staff Software Engineer - Reliability (US Citizen  OR Green Card Only)"
 - **[Software Engineer, Atlas Distributed Systems](https://www.rubrik.com/company/careers/departments/job.8122613?gh_jid=8122613#app)** — Rubrik: Experience reclassified from Experience not specified to Early-career — experience required
 - **[Partner Applied AI Engineer - LATAM](https://jobs.ashbyhq.com/openai/e808f3eb-f1bc-42ed-bf0c-12e339cabc92/application)** — OpenAI: Experience reclassified from Experience not specified to Early-career — experience required
 - **[Machine Learning Engineer, Growth](https://jobs.ashbyhq.com/openai/70042d81-4db6-4c5c-bdb2-76c133ee2917/application)** — OpenAI: Experience reclassified from Experience not specified to Early-career — experience required
-- **[Product Engineer, Full Stack - Agents](https://jobs.ashbyhq.com/openai/5ed99d32-eed1-4679-b7b4-037de073e57c/application)** — OpenAI: Experience reclassified from Closed/unavailable to Early-career — experience required
-- **[Full Stack Engineer, Enterprise Expansions](https://jobs.ashbyhq.com/openai/d1c6cb87-a44d-4d04-92a8-dc40eccd090e/application)** — OpenAI: Experience reclassified from Closed/unavailable to Early-career — experience required
-- **[Backend Engineer (Ruby), Plan: Spec-Driven Development](https://job-boards.greenhouse.io/gitlab/jobs/8749950002#app)** — GitLab: Title changed from "Intermediate-Senior Backend Engineer (Ruby), Plan: Spec-Driven Development" to "Backend Engineer (Ruby), Plan: Spec-Driven Development"; Experience reclassified from Early-career — experience required to Experience not specified
+- **[Software Engineer, Enterprise Controls](https://jobs.ashbyhq.com/openai/88164d12-c8ed-4b62-ae26-dcb6f1cc8482/application)** — OpenAI: Experience reclassified from Experience not specified to Early-career — experience required
+- **[Software Engineer, Product Infrastructure - Agent Runtime](https://jobs.ashbyhq.com/openai/5ed99d32-eed1-4679-b7b4-037de073e57c/application)** — OpenAI: Title changed from "Product Engineer, Full Stack - Agents" to "Software Engineer, Product Infrastructure - Agent Runtime"
+- **[Software Engineer, Developer Productivity - Inference Runtime](https://jobs.ashbyhq.com/openai/9d48e2e6-41a9-4a90-8b3b-6cc960e95c2f/application)** — OpenAI: Title changed from "Software Engineer, Productivity - Inference Runtime" to "Software Engineer, Developer Productivity - Inference Runtime"
+- **[Backend Engineer (Ruby), Plan: Spec-Driven Development](https://job-boards.greenhouse.io/gitlab/jobs/8682860002#app)** — GitLab: Title changed from "Intermediate-Senior Backend Engineer (Ruby), Plan: Spec-Driven Development" to "Backend Engineer (Ruby), Plan: Spec-Driven Development"; Experience reclassified from Early-career — experience required to Experience not specified
 - **[Distinguished Engineer, Core DevOps](https://job-boards.greenhouse.io/gitlab/jobs/8831350002#app)** — GitLab: Experience reclassified from Experience not specified to Early-career — experience required
+- **[Spring Co-op - Recording Electronics Data Analytics & Optimization](https://jobs.smartrecruiters.com/WesternDigital/744000155109379-spring-co-op-recording-electronics-data-analytics-optimization?oga=true)** — Western Digital: Experience reclassified from Internship — enrollment required to Internship — enrollment required; 2026 Grad eligibility changed to Eligible
+- **[Winter 2027 Intern/Co-op Development Engineer ](https://jobs.smartrecruiters.com/WesternDigital/744000152261929-winter-2027-intern-co-op-development-engineer-?oga=true)** — Western Digital: Experience reclassified from Internship — enrollment required to Internship — enrollment required; 2026 Grad eligibility changed to Eligible
 - **[Winter 2027 Intern/Co-op Development Engineer ](https://jobs.smartrecruiters.com/WesternDigital/744000152261929-winter-2027-intern-co-op-development-engineer-?oga=true)** — Western Digital: Experience reclassified from Internship — enrollment required to Internship — enrollment required; 2026 Grad eligibility changed to Eligible
 - **[Electrical Supplier Quality Engineer](https://jobs.smartrecruiters.com/WesternDigital/744000151725678-electrical-supplier-quality-engineer?oga=true)** — Western Digital: Experience reclassified from Experience not specified to Early-career — experience required
+- **[Electrical Supplier Quality Engineer](https://jobs.smartrecruiters.com/WesternDigital/744000151725678-electrical-supplier-quality-engineer?oga=true)** — Western Digital: Experience reclassified from Experience not specified to Early-career — experience required
+- **[Intern - Maintenance Engineer (Studying Bachelor or Master's Degree)](https://jobs.smartrecruiters.com/WesternDigital/744000148418712-intern-maintenance-engineer-studying-bachelor-or-master-s-degree-?oga=true)** — Western Digital: Experience reclassified from Internship — enrollment required to Internship — enrollment required; 2026 Grad eligibility changed to Eligible
 - **[Intern - Maintenance Engineer (Studying Bachelor or Master's Degree)](https://jobs.smartrecruiters.com/WesternDigital/744000148418712-intern-maintenance-engineer-studying-bachelor-or-master-s-degree-?oga=true)** — Western Digital: Experience reclassified from Internship — enrollment required to Internship — enrollment required; 2026 Grad eligibility changed to Eligible
 - **[Intern - Process Engineer](https://jobs.smartrecruiters.com/WesternDigital/744000145431699-intern-process-engineer?oga=true)** — Western Digital: Experience reclassified from Internship — enrollment required to Internship — enrollment required; 2026 Grad eligibility changed to Eligible
+- **[Intern - Process Engineer](https://jobs.smartrecruiters.com/WesternDigital/744000145431699-intern-process-engineer?oga=true)** — Western Digital: Experience reclassified from Internship — enrollment required to Internship — enrollment required; 2026 Grad eligibility changed to Eligible
+- **[Intern - AI Information Technology (Studying Master's and Bachelor Degree) ](https://jobs.smartrecruiters.com/WesternDigital/744000145156358-intern-ai-information-technology-studying-master-s-and-bachelor-degree-?oga=true)** — Western Digital: Experience reclassified from Internship — enrollment required to Internship — enrollment required; 2026 Grad eligibility changed to Eligible
 - **[Intern - AI Information Technology (Studying Master's and Bachelor Degree) ](https://jobs.smartrecruiters.com/WesternDigital/744000145156358-intern-ai-information-technology-studying-master-s-and-bachelor-degree-?oga=true)** — Western Digital: Experience reclassified from Internship — enrollment required to Internship — enrollment required; 2026 Grad eligibility changed to Eligible
 - **[Software Engineer (Apps) ](https://jobs.smartrecruiters.com/WesternDigital/744000142878952-software-engineer-apps-?oga=true)** — Western Digital: Experience reclassified from Experience not specified to Early-career — experience required; 2026 Grad eligibility changed to Eligible
-- **[HDD Firmware Validation Engineer - FIT and Script Development](https://jobs.smartrecruiters.com/WesternDigital/744000141630949-hdd-firmware-validation-engineer-fit-and-script-development?oga=true)** — Western Digital: Experience reclassified from Experience not specified to Early-career — experience required
+- **[Software Engineer (Apps) ](https://jobs.smartrecruiters.com/WesternDigital/744000142878952-software-engineer-apps-?oga=true)** — Western Digital: Experience reclassified from Experience not specified to Early-career — experience required; 2026 Grad eligibility changed to Eligible
 - **[Summer 2027 Intern - Hardware Engineering](https://jobs.smartrecruiters.com/WesternDigital/744000140949875-summer-2027-intern-hardware-engineering?oga=true)** — Western Digital: Experience reclassified from Internship — enrollment required to Internship — enrollment required; 2026 Grad eligibility changed to Eligible
-- **[Software Engineer](https://jobs.smartrecruiters.com/WesternDigital/744000138717897-software-engineer?oga=true)** — Western Digital: Experience reclassified from Experience not specified to Early-career — experience required; 2026 Grad eligibility changed to Eligible
+- **[Summer 2027 Intern - Hardware Engineering](https://jobs.smartrecruiters.com/WesternDigital/744000140949875-summer-2027-intern-hardware-engineering?oga=true)** — Western Digital: Experience reclassified from Internship — enrollment required to Internship — enrollment required; 2026 Grad eligibility changed to Eligible
 - **[Engineer, Data Analytics Engineering](https://jobs.smartrecruiters.com/WesternDigital/744000135170340-engineer-data-analytics-engineering?oga=true)** — Western Digital: Experience reclassified from Experience not specified to Early-career — experience required
+- **[Engineer, Data Analytics Engineering](https://jobs.smartrecruiters.com/WesternDigital/744000135170340-engineer-data-analytics-engineering?oga=true)** — Western Digital: Experience reclassified from Experience not specified to Early-career — experience required
+- **[Internship - Software Development (Embedded)](https://jobs.smartrecruiters.com/WesternDigital/744000134410659-internship-software-development-embedded-?oga=true)** — Western Digital: Experience reclassified from Internship — enrollment required to Internship — enrollment required; 2026 Grad eligibility changed to Eligible
 - **[Internship - Software Development (Embedded)](https://jobs.smartrecruiters.com/WesternDigital/744000134410659-internship-software-development-embedded-?oga=true)** — Western Digital: Experience reclassified from Internship — enrollment required to Internship — enrollment required; 2026 Grad eligibility changed to Eligible
 - **[Internship - Software Development (Embedded)](https://jobs.smartrecruiters.com/WesternDigital/744000134410659-internship-software-development-embedded-?oga=true)** — Western Digital: Experience reclassified from Internship — enrollment required to Internship — enrollment required; 2026 Grad eligibility changed to Eligible
 - **[Embedded C++ & PLC Automation Engineer-EPS1](https://jobs.smartrecruiters.com/BoschGroup/744000156280749-embedded-c-plc-automation-engineer-eps1?oga=true)** — Bosch: Experience reclassified from Experience not specified to Early-career — experience required
 - **[[EHV] Embedded Software Engineer - Basic Software (BSW)](https://jobs.smartrecruiters.com/BoschGroup/744000156236004--ehv-embedded-software-engineer-basic-software-bsw-?oga=true)** — Bosch: Experience reclassified from Experience not specified to Early-career — experience required
 - **[PLC Automation Engineer-ECF2](https://jobs.smartrecruiters.com/BoschGroup/744000155960139-plc-automation-engineer-ecf2?oga=true)** — Bosch: Experience reclassified from Experience not specified to Early-career — experience required
+- **[Embedded C++ & PLC Automation Engineer-EPS1](https://jobs.smartrecruiters.com/BoschGroup/744000156280749-embedded-c-plc-automation-engineer-eps1?oga=true)** — Bosch: Experience reclassified from Experience not specified to Early-career — experience required
+- **[[EHV] Embedded Software Engineer - Basic Software (BSW)](https://jobs.smartrecruiters.com/BoschGroup/744000156236004--ehv-embedded-software-engineer-basic-software-bsw-?oga=true)** — Bosch: Experience reclassified from Experience not specified to Early-career — experience required
+- **[Full Stack Software Developer with AI expertise, Pune](https://jobs.smartrecruiters.com/boschgroup/744000155451389)** — Bosch: Experience reclassified from Early-career — experience required to Experience not specified
+- **[IT Support Intern](https://jobs.smartrecruiters.com/boschgroup/744000155433589)** — Bosch: Experience reclassified from Internship — enrollment required to Internship — enrollment required; 2026 Grad eligibility changed to Eligible
 - **[[FCM] Receptionist/Admin Intern](https://jobs.smartrecruiters.com/BoschGroup/744000155688019--fcm-receptionist-admin-intern?oga=true)** — Bosch: Experience reclassified from Internship — enrollment required to Internship — enrollment required; 2026 Grad eligibility changed to Eligible
 - **[IT Support Intern](https://jobs.smartrecruiters.com/BoschGroup/744000155433589-it-support-intern?oga=true)** — Bosch: Experience reclassified from Internship — enrollment required to Internship — enrollment required; 2026 Grad eligibility changed to Eligible
 - **[ERP/IT Intern- Summer 2027](https://jobs.smartrecruiters.com/boschgroup/744000155101377)** — Bosch: Experience reclassified from Internship — enrollment required to Internship — enrollment required; 2026 Grad eligibility changed to Eligible
@@ -2730,30 +3214,30 @@
 - **[Undergraduate Placement Year 2027 - AI Business Solutions Intern](https://jobs.smartrecruiters.com/boschgroup/744000154992819)** — Bosch: Experience reclassified from Internship — enrollment required to Internship — enrollment required; 2026 Grad eligibility changed to Eligible
 - **[Robotics Research Intern](https://jobs.smartrecruiters.com/boschgroup/744000154911489)** — Bosch: Experience reclassified from Internship — enrollment required to Internship — enrollment required; 2026 Grad eligibility changed to Eligible
 
-## Confirmed Closed Listings (2768)
+## Confirmed Closed Listings (2645)
+- **Senior DevOps Engineer** (Endava) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Associate Software Engineer, Core Infrastructure - Moveworks** (ServiceNow) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Staff Software Engineer, Agentic Systems - Moveworks** (ServiceNow) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Staff Software Engineer, Agentic Systems - Moveworks** (ServiceNow) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior AI Agent Engineer | Moveworks** (ServiceNow) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **AI Solutions Engineer, People & Culture** (Zscaler) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Software Engineer (L2) Messaging Channels Team** (Twilio) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Staff Engineer** (Safe Security) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Engineering Manager** (Safe Security) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Strategic Deployment Engineer, Chanakya** (Sarvam AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Graphics Engineer** (Epic Games) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Hardware Debug and Validation Engineer** (Pure Storage) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Site Reliability Engineer** (Pure Storage) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Sr. Staff SWE, Provisioning Platform** (Zscaler) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Principal Software Development Engineer (Control-Plane)** (Zscaler) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Machine Learning Engineer** (Zscaler) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Chief of Staff, Public Sector Engineering & Security** (Scale AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Incident Response Engineer** (Snowflake) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Solution Engineer** (Snowflake) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Software Engineer, Data Transformation** (Snowflake) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Senior Software Engineer, Data Transformation** (Snowflake) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Senior Solutions Engineer** (Snowflake) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Solution Engineer - Insurance & Asset Management** (Snowflake) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Senior Frontier Agents Engineer (Forward Deployed Engineering)** (Scale AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Infrastructure Security Engineer, Public Sector** (Scale AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Compliance Engineer** (ElevenLabs) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Software Engineer, Platform Reliability** (Asana) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Software Engineer, Site Reliability** (Asana) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Forward Deployed Engineer, India** (Notion) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Staff Backend Engineer - Grafana Enterprise | US | Remote** (Grafana Labs) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Staff Backend Engineer - Grafana Enterprise | Canada | Remote** (Grafana Labs) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Staff Backend Engineer - Grafana Enterprise | US | Remote** (Grafana Labs) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Staff Backend Engineer - Grafana Enterprise | Canada | Remote** (Grafana Labs) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Solutions Engineer | Central US | Remote** (Grafana Labs) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
@@ -2761,11 +3245,9 @@
 - **Senior Solutions Engineer | Tokyo, Japan | Remote** (Grafana Labs) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Solutions Engineer, Partner | US | Remote** (Grafana Labs) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Solutions Engineer | Netherlands | Remote** (Grafana Labs) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Senior Solutions Engineer | France | Arabic Speaker | Remote** (Grafana Labs) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Solutions Engineer | Canada | Remote** (Grafana Labs) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Director, Solutions Engineering | Americas | Remote** (Grafana Labs) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Business Value Engineer | UK | Remote** (Grafana Labs) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Senior Business Value Engineer | Germany | Remote** (Grafana Labs) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Staff Engineer, Product Security** (Druva) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Identity Security Engineer** (Palantir) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Identity Security Engineer** (Palantir) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
@@ -2816,16 +3298,10 @@
 - **Principal Partner Solutions Architect** (Cockroach Labs) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Member of Technical Staff (Senior - Specialized Indexing)** (Cockroach Labs) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Manager, Technical Support (APAC)** (Cockroach Labs) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Staff Software Engineer, Time and Scheduling** (Gusto) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Staff Software Engineer, Payroll Platform** (Gusto) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Staff Software Engineer, HR Experience** (Gusto) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Staff Software Engineer, HR Experience** (Gusto) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Senior Staff Engineer, Expansion Experiences** (Gusto) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Manager - Developer Productivity, AI Tools** (Gusto) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **IT Internal Controls** (Gusto) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Finance Intern (Summer 2027)** (Gusto) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Channel Partnerships Manager, Investor Ecosystems (VC & PE)** (Gusto) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Senior Software Engineer II, Marketing Enablement & Technology** (Instacart) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Software Engineer II, Marketing Enablement & Technology** (Instacart) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Sales Engineer** (Instacart) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Sales Engineer** (Instacart) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
@@ -2899,15 +3375,9 @@
 - **Account Executive, Early Stage - UK&I** (Vanta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Technical Support Engineer 2** (Twilio) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Technical Support Engineer 2** (Twilio) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Technical Support Engineer 2** (Twilio) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Technical Support Engineer 2** (Twilio) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Technical Support Engineer 2** (Twilio) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Technical Support Engineer** (Twilio) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Sr Architect - Emerging Technologies** (Twilio) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Software Engineer L2 - Cloud Infrastructure** (Twilio) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Software Engineer** (Twilio) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Security Engineer, Incident Response** (Twilio) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Senior Presales Engineer** (Twilio) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Presales Engineer** (Twilio) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Network Engineer** (Twilio) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior International Payroll Analyst** (Twilio) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
@@ -2916,21 +3386,18 @@
 - **Senior Engineering Manager (L5)** (Twilio) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Security Engineer, Incident Response** (Twilio) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Security Engineer, Incident Response** (Twilio) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Principal Software Engineer** (Twilio) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Principal Presales Product Specialist** (Twilio) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Principal Presales Engineer, Product Specialist** (Twilio) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Principal Presales Engineer, ISV HLS** (Twilio) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Principal Presales Engineer - ISV** (Twilio) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Principal Presales Engineer** (Twilio) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Principal Engineer (L5)** (Twilio) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Principal Engineer** (Twilio) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Presales Engineer (German Speaking)** (Twilio) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Presales Engineer** (Twilio) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Presales Engineer** (Twilio) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Presales Engineer** (Twilio) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Presales Architect** (Twilio) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Machine Learning Engineer** (Twilio) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Global Security Operations Center Operator** (Twilio) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Technical Program Manager II, Infrastructure (Capacity & Efficiency)** (Pinterest) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Staff Product Manager, Content-to-Discovery Infrastructure** (Pinterest) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Staff Data Scientist, Trust and Safety** (Pinterest) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Staff Data Scientist, Notifications** (Pinterest) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
@@ -2952,7 +3419,6 @@
 - **Master's Machine Learning Internship 2027 (USA)** (Pinterest) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Manager II, Machine Learning Engineering-Content Foundation** (Pinterest) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Manager II, Engineering, Ads Serving Infrastructure** (Pinterest) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Staff PM, International Growth & Expansion** (Robinhood) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Security Engineer, Detection & Response** (Robinhood) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior PM, International Trading** (Robinhood) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Engineering Manager - Agent Experience** (Robinhood) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
@@ -2963,22 +3429,22 @@
 - **Engineering Manager, International** (Robinhood) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Security Scientist** (Figma) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Product Manager, Developer Platform** (Figma) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Manager, Software Engineering - Growth Platform** (Figma) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Manager, Software Engineering - Data Platform** (Figma) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Manager, Security Operations** (Figma) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Manager, Design - Systems & Infrastructure** (Figma) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Forward Deployed Engineer** (Figma) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Director, People Partners - Product, Design & Engineering** (Figma) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Director, Data Science** (Figma) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Director, Business Systems** (Figma) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Data Scientist** (Figma) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Senior Business Engineer - Ads** (Reddit) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Principal UX Engineer, Ads** (Reddit) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **International Payroll Analyst** (Reddit) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **International Payroll Analyst** (Reddit) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Staff Software Engineer** (Samsara) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Staff Software Engineer** (Samsara) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Staff Application Security Engineer** (Samsara) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Staff Application Security Engineer** (Samsara) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Staff Application Security Engineer** (Samsara) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Staff Application Security Engineer** (Samsara) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Sr Offensive AI Security Engineer II** (Samsara) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Sr. Content Developer** (Samsara) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Solutions Integration Engineer IV** (Samsara) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Security Operations Engineer I** (Samsara) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
@@ -3018,13 +3484,8 @@
 - **Associate Sales Engineer, SE Desk - Northeast** (Samsara) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Associate Sales Engineer, SE Desk - Mid West** (Samsara) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Associate Sales Engineer, SE Desk (French Bilingual)** (Samsara) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **AI Engineer, Customer Success** (Samsara) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **AI Architect - GTM Systems** (Samsara) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **AI Architect - GTM Systems** (Samsara) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Account Development Representative Intern - Phoenix** (Samsara) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Senior Manager, Technical Program Management (Data, Reliability & Developer Experience)** (Airbnb) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Senior Business Solutions Engineer, BizTech(LegalTech)** (Airbnb) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Engineering Manager, Tech Foundations** (Airbnb) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Engineering Manager, Payments** (Airbnb) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Staff Application Security Engineer** (Brex) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Security Operations Engineer** (Brex) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Security Operations Engineer** (Brex) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
@@ -3047,17 +3508,10 @@
 - **Data Scientist II, Applied ML** (Brex) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Data Scientist II, Applied ML** (Brex) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Data Engineer** (Brex) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Data Engineer** (Brex) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Technical Program Manager, Knowledge Systems** (Coinbase) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Tax Operations Intern** (Coinbase) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Tax Information Reporting Intern** (Coinbase) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Strategic Finance Intern** (Coinbase) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Sr. Systems Analyst, Finance, Enterprise Apps** (Coinbase) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Sr. Staff Technical Risk Architect, Unified Trading** (Coinbase) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Sr. Staff Technical Architect, Unified Trading** (Coinbase) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Senior Threat Intelligence Engineer** (Coinbase) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Senior Software Engineer, Core AI Infrastructure** (Coinbase) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Network Engineer** (Coinbase) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior IT Automation Engineer** (Coinbase) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Internal Communications Manager, People** (Coinbase) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Engineering Manager** (Coinbase) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Analyst, Compliance Technology** (Coinbase) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
@@ -3197,6 +3651,7 @@
 - **Technical Consultant, Mid-Market** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Procurement Solutions Architect** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Solutions Consultant, Mid-Market** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Software Engineer, Core Product** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Partner Consultant, Accounting** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Lead Recruiter | Design** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Customer Activation Manager | Strategic Enterprise** (Ramp) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
@@ -3234,11 +3689,6 @@
 - **Technical Services Engineer** (MongoDB) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Technical Services Engineer** (MongoDB) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Technical Services Engineer** (MongoDB) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Technical Services Engineer** (MongoDB) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Technical Services Engineer** (MongoDB) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Technical Services Engineer** (MongoDB) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Staff Product Manager - Internal AI** (MongoDB) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Staff Engineer, Observability** (MongoDB) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Staff Engineer, Atlas Agent Engine** (MongoDB) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Staff Engineer, Atlas Agent Engine** (MongoDB) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Staff Engineer** (MongoDB) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
@@ -3247,9 +3697,6 @@
 - **Solutions Architect / Sr. Solutions Architect (Pre-Sales)** (MongoDB) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Solutions Architect, German speaker** (MongoDB) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Solutions Architect - French or Spanish Speaking** (MongoDB) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Solutions Architect** (MongoDB) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Solutions Architect** (MongoDB) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Solutions Architect** (MongoDB) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Solutions Architect** (MongoDB) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Solutions Architect** (MongoDB) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Solutions Architect** (MongoDB) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
@@ -3271,10 +3718,6 @@
 - **Senior Solutions Architect** (MongoDB) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Solutions Architect** (MongoDB) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Solutions Architect** (MongoDB) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Senior Solutions Architect** (MongoDB) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Senior Solutions Architect** (MongoDB) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Senior Solutions Architect** (MongoDB) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Senior Site Reliability Engineer, Fabric** (MongoDB) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Salesforce Engineer** (MongoDB) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Salesforce Engineer** (MongoDB) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Sales Compensation Engineer** (MongoDB) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
@@ -3290,7 +3733,6 @@
 - **Senior Engineering Manager, Atlas Agent Engine** (MongoDB) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Engineer - GTM Tech** (MongoDB) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Engineer - GTM Tech** (MongoDB) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Senior Engineer - Enterprise Architecture** (MongoDB) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Consulting Engineer** (MongoDB) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Consulting Engineer** (MongoDB) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Consulting Engineer** (MongoDB) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
@@ -3305,7 +3747,6 @@
 - **Manager, Technical Services Engineering (Support)** (MongoDB) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Manager, Technical Services Engineering** (MongoDB) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Manager, Solutions Architecture (Pre-Sales)** (MongoDB) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Manager, Solutions Architecture** (MongoDB) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Manager / Senior Manager, Solution Architecture** (MongoDB) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Manager, Engineering** (MongoDB) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Lead Salesforce Engineer** (MongoDB) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
@@ -3322,12 +3763,10 @@
 - **Advisory Solutions Architect** (MongoDB) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Advisory Solutions Architect** (MongoDB) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **UX Engineer** (Elastic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Sr. Solutions Architect - Strategic East (Presales)** (Elastic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Sr. Solutions Architect, Enterprise East (Presales)** (Elastic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Sr. Customer Architect** (Elastic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Sr. Business Systems Analyst** (Elastic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Sr. Application Engineer - Xactly** (Elastic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Solutions Architect - Search Specialist** (Elastic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Software Engineer I - AI Observability** (Elastic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Software Engineer I - AI Observability** (Elastic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Software Engineer I - AI Observability** (Elastic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
@@ -3346,7 +3785,6 @@
 - **Senior Solution Architect (pre-sales)** (Elastic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Solution Architect, Mumbai** (Elastic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Solution Architect - Enterprise** (Elastic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Senior Solution Architect** (Elastic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Salesforce Engineer** (Elastic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Product Manager - Self service cloud** (Elastic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Product Manager - Self service cloud** (Elastic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
@@ -3356,7 +3794,6 @@
 - **Senior Product Manager - Self service cloud** (Elastic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Partner Solutions Architect - ASEAN** (Elastic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Partner Solutions Architect** (Elastic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Senior Network Security Engineer | Zero Trust Architecture** (Elastic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Field Engineering Manager - Japan** (Elastic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Developer Advocate** (Elastic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Developer Advocate** (Elastic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
@@ -3371,10 +3808,6 @@
 - **Senior Customer Architect** (Elastic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Security Sales Executive** (Elastic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Principal Solutions Architect, Security Specialist** (Elastic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Principal Solutions Architect, Security Specialist** (Elastic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Principal Security Compliance Analyst - Public Sector - InfoSec** (Elastic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Principal Consulting Architect - Observability/Security - ANZ** (Elastic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Principal AI Ecosystem Architect - OpenAI/Anthropic** (Elastic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Principal AI Ecosystem Architect - OpenAI/Anthropic** (Elastic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Partner Solutions Architect - Public Sector** (Elastic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Partner Solutions Architect - Public Sector** (Elastic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
@@ -3383,8 +3816,6 @@
 - **Partner Solution Architect - LATAM (Portuguese/Spanish/English-speaking)** (Elastic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Okta Identity Engineer** (Elastic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Marketing AI Engineer** (Elastic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Manager, Salesforce Revenue Cloud** (Elastic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Elastic Consulting Architect - Public Sector** (Elastic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Customer Architect** (Elastic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Consulting Architect - Security/SIEM (Canberra)** (Elastic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Consulting Architect - Security (EMEA / Public Sector eligible )** (Elastic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
@@ -3395,11 +3826,14 @@
 - **Staff Product Security Engineer, Reviews** (Okta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Staff Product Security Engineer, PSIRT** (Okta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Staff Product Marketing Manager, Security** (Okta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Staff Backend Software Engineer, SecureAI** (Okta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Staff Backend Software Engineer, SecureAI** (Okta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Sr. Product Manager - Agentic Security** (Okta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Sr. Product Manager - Agentic Security** (Okta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Solutions Engineer, Okta (Enterprise)** (Okta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Solutions Engineer, Okta** (Okta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Software Engineer, Professional Services R&D** (Okta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior UI Software Engineer** (Okta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior UI Software Engineer** (Okta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Solutions Engineer, UK&I** (Okta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Software Engineer in Test** (Okta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Software Engineer, Device Identity ( Toronto)** (Okta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
@@ -3655,6 +4089,7 @@
 - **Solutions Architect** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Solutions Architect** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Solutions Architect** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Software Engineering Intern (2027 Start) - Winter** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Specialist Solutions Architect (SSA - Cloud Infrastructure)** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Specialist Solutions Architect (AI/ML)** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Solutions Engineer - Benelux Geo** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
@@ -3800,20 +4235,15 @@
 - **Delivery Solutions Architect** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Delivery Solutions Architect** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Delivery Solutions Architect** (Databricks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Vice President, Cloudflare One GTM** (Cloudflare) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Technical Support Engineer, Zero Trust** (Cloudflare) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Specialist Solutions Engineer, Cloudflare One** (Cloudflare) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Senior Solutions Engineer, Cloudflare One (SASE/SSE)** (Cloudflare) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Professional Services Engineer** (Cloudflare) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Product Security Engineer** (Cloudflare) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Product Manager, Email Security** (Cloudflare) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Product Manager, Cloudflare Workers** (Cloudflare) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Senior Partner Engineer** (Cloudflare) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Oracle Fusion Engineer** (Cloudflare) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Network Hardware Engineer** (Cloudflare) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Network Engineer** (Cloudflare) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Named Customer Engineer, UKI** (Cloudflare) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Senior Manager, Solutions Architecture, AI & Developer Platform** (Cloudflare) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Forward Deployed Engineer** (Cloudflare) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Forward Deployed Engineer** (Cloudflare) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Forward Deployed Engineer** (Cloudflare) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
@@ -3823,8 +4253,6 @@
 - **Senior Engineering Manager - Workers KV** (Cloudflare) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Engineering Manager, Observability** (Cloudflare) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Engineering Manager — Network Connectivity** (Cloudflare) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Senior Engineering Manager - Fintech** (Cloudflare) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Senior Design Engineer** (Cloudflare) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Customer Engineer, Vietnam** (Cloudflare) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Customer Engineer, Turkey** (Cloudflare) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Customer Engineer, Territory - Philadelphia, PA** (Cloudflare) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
@@ -3860,7 +4288,6 @@
 - **Senior Customer Engineer - Madrid based** (Cloudflare) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Customer Engineer, Japan** (Cloudflare) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Customer Engineer,Indonesia** (Cloudflare) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Senior Customer Engineer, Enterprise Commercial - San Francisco Bay, CA** (Cloudflare) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Customer Engineer, Digital Native Business (Singapore)** (Cloudflare) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Customer Engineer, Digital Native Business, Indonesia** (Cloudflare) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Cloudflare One GTM Specialist** (Cloudflare) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
@@ -3870,10 +4297,8 @@
 - **Response Engineer - Cloudflare Managed Defense Center (CMDC)** (Cloudflare) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Rack Integration Operations Engineer** (Cloudflare) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Product Security Engineer** (Cloudflare) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Principal Solutions Architect - SAARC** (Cloudflare) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Principal Presales Customer Engineer (based in Canberra)** (Cloudflare) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Principal Partner  Engineer, SAARC (Based in Bangalore)** (Cloudflare) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Principal Partner Engineer, APAC** (Cloudflare) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Principal Data Scientist, Detection** (Cloudflare) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Principal Customer Engineer -Majors, France** (Cloudflare) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Principal Customer Engineer, Majors** (Cloudflare) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
@@ -3897,10 +4322,8 @@
 - **Forward Deployed Engineer (FDE)** (Cloudflare) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Enterprise Systems Developer- Order to Cash** (Cloudflare) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Engineering Manager, Cloudflare Network Interconnect** (Cloudflare) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Engineering Manager, Browser Run** (Cloudflare) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Digital Presales Customer Engineer** (Cloudflare) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Digital Customer Engineer - Swedish or Russian Speaker** (Cloudflare) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Developer GTM Strategy Manager, Technical Programs** (Cloudflare) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Customer Solutions Strategy Lead** (Cloudflare) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Customer Solutions Engineer** (Cloudflare) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Customer Engineer, Turkish Speaking** (Cloudflare) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
@@ -3986,6 +4409,7 @@
 - **Manager I, Engineering - Security Libraries** (Datadog) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Manager I, Engineering - Husky** (Datadog) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Manager I, Engineering - Anomaly Detection** (Datadog) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Manager I, Engineering - AI Platform - Evaluation & Annotation** (Datadog) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Manager, Commercial Sales Engineering (Sao Paulo)** (Datadog) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Incident and Escalations Manager 3 - US-West** (Datadog) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Incident and Escalation Manager, EMEA** (Datadog) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
@@ -4026,10 +4450,7 @@
 - **Commercial Sales Engineer 2 (AMER - West)** (Datadog) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Commercial Sales Engineer** (Datadog) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Commercial & Mid-Market Sales Engineer** (Datadog) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Commercial & Mid-Market Sales Engineer** (Datadog) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Commercial & Mid-Market Sales Engineer** (Datadog) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Commercial & Mid-Market Sales Engineer** (Datadog) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Technical Solutions Engineer** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Staff Software Engineer, Issuing** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Staff Engineer, Core Infrastructure** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Specialist Solutions Architecture, Link** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Specialist Solutions Architect, Tax** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
@@ -4046,9 +4467,6 @@
 - **Solutions Architect, Metronome (Startups)** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Solutions Architect, Metronome (AI Native)** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Solutions Architect, (Italian fluency)** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Solutions Architect (India)** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Solutions Architect (Greater China)** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Solutions Architect, Enterprise, UK** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Mechanical and Industrial Design Engineer** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Seller Systems Team Lead (Night Shift)** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Security Incident Response Manager, Abuse Operations** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
@@ -4067,11 +4485,8 @@
 - **PhD Data Scientist, Intern** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **PhD Data Scientist, Intern** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **People Operations Systems Administrator** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Partner Solutions Engineer, Ecosystem** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Partner Solutions Architecture Manager** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Partner Solutions Architect - LatAm** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Partner Development Manager, International Bank Partnerships** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Manager, Solutions Architecture - Platforms (Chicago)** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Internal Audit - Treasury** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Internal Audit - Regulatory Lead, EMEA** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Internal Auditor - APAC Regulatory & Financial Operations** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
@@ -4083,14 +4498,9 @@
 - **Integration Engineer, Professional Services** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Integration Engineer, Metronome** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Integration Engineer, Metronome** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Integration Engineer (Metronome)** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Integration Engineer (Chicago)** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Head of Specialist Solutions Architecture, Revenue (AMER)** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Head of Platforms Solutions Architecture** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Full Stack Engineer, Money Movement** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Full Stack Engineer, Enterprise Engineering** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Full Stack Engineer, Enterprise Engineering** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Full Stack Engineer, Builder Experience** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Fraud Architect** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Forward Deployed Security Engineer** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Financial Data Analyst Intern, Technical Operations** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
@@ -4108,7 +4518,6 @@
 - **Engineering Manager, Billing Products** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Engineering Manager, Accounting Products** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Design Engineer, Expansion** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Data Analyst, Intern** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Abuse Research Engineer** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Content Lead** (Browserbase) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Business Recruiter** (Browserbase) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
@@ -4176,8 +4585,10 @@
 - **Support Specialist** (Replit) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Security Engineer - Incident Response** (Replit) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Head of Corporate Development** (Replit) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Engineering Manager, Site Reliability Engineering** (Replit) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Support Engineer I (NYC, Weekend Shift)** (Replit) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Commercial Counsel** (Replit) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Staff Software Engineer, Identity & Authorization** (Replit) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Product Partnerships Manager, Consumer/SMB** (Replit) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Premium Support Engineer (Singapore, Weekend)** (Replit) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Premium Support Engineer (London, Weekend)** (Replit) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
@@ -4214,9 +4625,11 @@
 - **Cloud Security Lead** (Replit) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Data Scientist, Enterprise** (Replit) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior/Product Marketing Manager** (Replit) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Staff Infrastructure Engineer** (Replit) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Brand Copy Lead** (Replit) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Product Engineer, New Products** (Replit) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Software Engineer, Growth** (Replit) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Software Engineer, Mobile** (Replit) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Staff Software Engineer, Product** (Replit) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Design Engineer** (Replit) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Product Manager - Auth** (Supabase) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
@@ -4536,7 +4949,6 @@
 - **Account Executive, Growth** (Linear) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Analytics Engineer** (Linear) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Deal Desk** (Linear) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Production Designer** (Linear) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Implementation Manager** (Linear) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Product Marketing Manager** (Linear) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Product Marketing Manager** (Linear) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
@@ -4547,7 +4959,6 @@
 - **Solutions Engineer, Europe** (Linear) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Customer Success Manager, Growth** (Linear) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Principal Product Designer** (Linear) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Senior / Staff Product Designer** (Linear) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Account Executive, Startups** (Linear) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Product Support Specialist, Pacific/Mountain Time** (Linear) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Product Manager** (Linear) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
@@ -4555,20 +4966,16 @@
 - **Product Engineer** (Linear) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Strategic Finance Lead - GTM** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Member of Technical Staff (Search Crawler Analyst)** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Enterprise Sales Manager** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Product Manager, Platform** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Engineering Manager (Enterprise)** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Global Workplace Business Operations Lead** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Global Mobility Lead** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Sr. Workplace Coordinator** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Payroll Analyst** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Enterprise Customer Support Specialist** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Sales Leader, Sales Development, Enterprise** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Member of Technical Staff, AI Products (Early Career - Industry)** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Perplexity Research Fellowship** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Virtual Events Manager** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Product Manager, SMB Growth** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Product Manager, AI Capabilities** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Member of Technical Staff (TPM, Inference)** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Strategic Finance Lead - AI** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Strategic Finance Lead - Compute** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
@@ -4610,12 +5017,8 @@
 - **Governance, Risk & Compliance Analyst** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Commercial Counsel/Senior Counsel** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Member of Technical Staff (AI Researcher)** (Perplexity AI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Warehouse and Logistics Manager - North America** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Warehouse and Logistics Manager - International** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **User Experience Researcher, Platform** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Threat Intelligence Engineer** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior/Staff Security Engineer, Detection & Response** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Senior Manager, Finance Systems - Treasury** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Security Technology Deployment Specialist** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Security Risk & Compliance, Data Centers & Compute** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Security Risk & Compliance, Agent Security** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
@@ -4639,7 +5042,6 @@
 - **Research Engineer, Production Model Post-Training** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Research Engineer, Pretraining Scaling** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Research Engineer, Pretraining** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Research Engineer, Post-Training Model Evaluations** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Research Engineer, Machine Learning (RL Velocity)** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Research Engineer, Machine Learning (RL Velocity)** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Research Engineer, Machine Learning (Reinforcement Learning)** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
@@ -4648,7 +5050,6 @@
 - **Research Engineer, Knowledge Team** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Research Engineer, Interpretability** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Research Engineer, Cybersecurity RL (Reinforcement Learning)** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Research Engineer, Computer Use** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Research Engineer, Chip Design RL (Reinforcement Learning)** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Red Team Engineer, Safeguards** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Recruiting Analytics Data Engineer** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
@@ -4656,11 +5057,7 @@
 - **Product Manager, Multi-Cloud Growth - Google** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Product Manager, Cybersecurity** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Product Engineer, Computer Use** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Product Engineer - Manufacturing Operations** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Product Designer, Growth** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Product Designer, Claude Developer Platform** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Policy Communications Manager, Responsible Scaling, Security, and Governance** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Platform Hardware Security** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Performance Engineer, Inference Engine** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Performance Engineer, GPU** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Performance Engineer** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
@@ -4671,14 +5068,11 @@
 - **Manager of Applied AI Architecture, Startups** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Manager of Applied AI Architecture, Commercial** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Manager, Forward Deployed Engineering** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Manager, Corporate Network Engineering** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Manager Applied AI Architecture, Healthcare & Life Sciences** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Manager Applied AI Architecture, Financial Services** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Manager, Applied AI Architecture, Enterprise Tech** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Manager, Applied AI Architects - Digital Natives, EMEA** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Manager, Applied AI Architect** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **[London] Applied AI Architect, Partnerships** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Life Sciences Operator, Lead** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **IT Support Engineer, Executive Support** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **IT Support Engineer** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **IT Support Engineer** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
@@ -4767,7 +5161,6 @@
 - **Join Our Engineering Talent Community** (Rubrik) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Global Solutions Architect - Cloud** (Rubrik) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Global Solutions Architect** (Rubrik) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Customer Success Engineer/ Sr Customer Success Engineer** (Rubrik) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Researcher, Safety - Frontier Assurance** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Enablement Lead, Knowledge Work** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Infrastructure Communications Lead** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
@@ -4785,10 +5178,8 @@
 - **Deployment Lead, FDE - SF** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Internal Communications Lead,  Enterprise & Growth** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Legal Contract Manager, Public Sector** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Account Director, Large Enterprise** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Forward Deployed Engineer - London** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Product Manager, Financial Services** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Full Stack Software Engineer, Sales Platform** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Dedicated Support Engineer - London** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Integrated Marketing Manager, Hardware** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **People Technology Analyst, Workday PATT & Benefits** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
@@ -4803,11 +5194,7 @@
 - **Manager, Applied AI Architect (India)** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Vendor Security Technical Program Manager** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Strategic Sourcing Leader, Professional Services** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Content Studio Lead** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Product Designer, Consumer Verticals** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Growth Lead, Japan** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Growth Lead, France** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Strategic Delivery Lead, Federal Civilian & State and Local Government** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Technical Program Manager, People Innovation Labs** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Integrated Marketing Manager, AI Impact** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Model Policy Manager, National Security** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
@@ -4817,25 +5204,20 @@
 - **Web Strategist Lead** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Enterprise Field Marketer** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Cyber Enablement Lead, Gov** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Senior Counsel, Product** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Wireless Regulatory Engineer - SAR** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Research Lead, Policy Communications** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Strategic Delivery Lead, Cyber** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Client Partner, Ads Solutions (Spanish Speaking)** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Engineering Manager, Rosalind Workbench** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Global Account Director, International Organisations, ME & LATAM** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Technical Recruiter** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Dedicated Support Engineer - Singapore** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Technical Recruiter** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Deal Lead, Special Situations** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **M&A Finance Integration Lead** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Dedicated Support Engineer - Tokyo** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Dedicated Support Engineer - Dublin** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **B2B Marketing Lead, ANZ** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Applied Risk Standards Architect** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Product Manager, Technology Vertical** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Head of Sourcing Enablement & Delivery** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Account Director, Digital Natives | MENA** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Research Program Manager, Frontier Assurance** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Partner Solutions Engineer, Ads Solutions - San Francisco** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Pricing Strategist, GTM** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
@@ -5122,6 +5504,7 @@
 - **Senior Manager, Financial Reporting** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Software Engineer,  ML Systems & Training Architecture** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Forward Deployed Security Engineer** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Software Engineer - Research Platform, Consumer Devices** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Tech Lead, Deployment & Operations — Custom Infrastructure** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Data Scientist, Safety** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **APAC Vendor Lead, Ads - Sydney** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
@@ -5324,8 +5707,6 @@
 - **Backend Engineer - Platform Security** (Spotify) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Threat Research Engineer** (GitLab) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Support Engineer, U.S. Government Support** (GitLab) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Staff Security Researcher** (GitLab) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Sr. Manager, Solutions Architect SME** (GitLab) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Support Engineer** (GitLab) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Support Engineer** (GitLab) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Solutions Architect- Sydney** (GitLab) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
@@ -5361,6 +5742,7 @@
 - **Customer Success Engineer, LATAM (Spanish, Portugese)** (GitLab) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Customer Success Architect, Japan** (GitLab) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Customer Success Architect** (GitLab) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Backend Engineer, Create: Repository Management** (GitLab) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **UX Designer - Developer experience** (Canonical) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **UX Designer - Design systems** (Canonical) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Usability Engineer - User Science** (Canonical) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
@@ -5436,25 +5818,16 @@
 - **Engineering Manager** (Canonical) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Embedded Linux Consultant - Japan** (Canonical) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Dedicated Linux Desktop & Devices Support Engineer, Singapore** (Canonical) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Containerization & Virtualisation Engineer** (Canonical) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Community Engineer (multiple roles and seniority levels)** (Canonical) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Cloud Solutions Architect - Alliances** (Canonical) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Cloud Professional Services Manager** (Canonical) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Cloud Alliances Business Development Lead** (Canonical) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Associate Linux Support Engineer** (Canonical) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Alliances Field Engineer** (Canonical) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Graduate Software Engineer, Open Source and Linux, Canonical Ubuntu** (Canonical) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Intermediate Backend Engineer, India** (GitLab) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Staff Machine Learning Engineer** (ServiceNow) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Machine Learning Engineer** (ServiceNow) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Engineer, Maintenance Engineering ** (Western Digital) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Supervisor, Manufacturing Engineering** (Western Digital) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Intern - Manufacturing Engineer** (Western Digital) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Engineer, Product Design Engineering (New Graduate / 0-2 Years Experience)** (Western Digital) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Staff Engineer, Engineering** (Western Digital) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Principal RFIC Design Engineer** (Western Digital) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Shift Engineer, Manufacturing Engineering** (Western Digital) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Staff Engineer, Manufacturing Equipment Engineering** (Western Digital) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Engineer, Manufacturing Engineering** (Western Digital) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Testing Engineering, Manufacturing (AI)** (Western Digital) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Staff Engineer, Hardware Development Engineering** (Western Digital) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Staff Mechanical Engineer (Fresh Graduates) - ATE** (Western Digital) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Staff Testing Engineer (Fresh Graduates) - ATE** (Western Digital) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
@@ -5463,22 +5836,14 @@
 - **Senior Equipment Engineer ** (Western Digital) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Equipment Engineer ** (Western Digital) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Technician 5, Engineering (Sputter Target Management Technician)** (Western Digital) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Engineer, Analytical & Characterization Engineering** (Western Digital) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Principal Process Engineer — Advanced Semiconductor Device Development** (Western Digital) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Supervisor, Manufacturing Engineering** (Western Digital) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **テストコードエンジニア_ Senior Engineer, Test Engineering** (Western Digital) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- ** Senior Engineer, Manufacturing Engineering** (Western Digital) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Engineer, Manufacturing Engineering** (Western Digital) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Equipment Engineer, Manufacturing Engineering _Sarawak** (Western Digital) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Robotics Automation Engineer, Manufacturing Engineering** (Western Digital) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Engineer, Manufacturing Equipment Engineering** (Western Digital) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Automation & Tooling Engineer** (Western Digital) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Automation & Tooling Engineer** (Western Digital) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Technologist, Contamination Control Engineering** (Western Digital) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Technician 3, Engineering ** (Western Digital) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Senior Engineer, Applications Engineering (APC)** (Western Digital) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Senior Equipment Engineer ** (Western Digital) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Senior Equipment Engineer ** (Western Digital) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Equipment Engineer ** (Western Digital) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Equipment Engineer ** (Western Digital) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Process Engineer, Plasma (m/f/d)** (Western Digital) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
@@ -5488,32 +5853,27 @@
 - **Staff Engineer - Vacuum Coating Equipment Design ** (Western Digital) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Manager 5, Program Management Engineering** (Western Digital) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Manager 3, Program Management Engineering** (Western Digital) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Senior Engineer, Manufacturing Equipment Engineering** (Western Digital) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Servo Control Engineer** (Western Digital) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Engineer/Chemist — Chemical Laboratory** (Western Digital) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Senior Mac Engineer** (Western Digital) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Hardware Engineer** (Western Digital) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Reliability Integration and Failure Analysis Engineer ** (Western Digital) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Engineer - Quality Assurance Engineering** (Western Digital) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Principal Engineer, Equipment Engineering** (Western Digital) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Test & Characterization Staff Engineer** (Western Digital) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Principal Software Engineer** (ServiceNow) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Staff Security Engineer, Security Operations - Moveworks ** (ServiceNow) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Staff Software Engineer** (ServiceNow) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Agentic Search Infrastructure Engineer - Moveworks** (ServiceNow) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Agentic Search Infrastructure Engineer - Moveworks** (ServiceNow) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 
-## Source Failures and Warnings (16)
+## Source Failures and Warnings (15)
 - **NVIDIA (WORKDAY)** (`src-workday-nvidia`): Workday API returned HTTP 400 on page 1 (offset: 0)
 - **Broadcom (WORKDAY)** (`src-workday-broadcom`): Workday API returned HTTP 400 on page 1 (offset: 0)
 - **Adobe (WORKDAY)** (`src-workday-adobe`): Workday API returned HTTP 400 on page 1 (offset: 0)
 - **Workday (WORKDAY)** (`src-workday-workday`): Workday API returned HTTP 400 on page 1 (offset: 0)
-- **Target (WORKDAY)** (`src-workday-target`): Workday API returned HTTP 400 on page 1 (offset: 0)
 - **PayPal (WORKDAY)** (`src-workday-paypal`): Workday API returned HTTP 400 on page 1 (offset: 0)
 - **CrowdStrike (WORKDAY)** (`src-workday-crowdstrike`): Workday API returned HTTP 400 on page 1 (offset: 0)
-- **Cadence Design Systems (WORKDAY)** (`src-workday-cadence`): Workday API returned HTTP 400 on page 1 (offset: 0)
-- **Mastercard (WORKDAY)** (`src-workday-mastercard`): Workday API returned HTTP 400 on page 1 (offset: 0)
+- **Target (WORKDAY)** (`src-workday-target`): Workday API returned HTTP 400 on page 1 (offset: 0)
 - **Red Hat (WORKDAY)** (`src-workday-redhat`): Workday API returned HTTP 400 on page 1 (offset: 0)
 - **Salesforce (WORKDAY)** (`src-workday-salesforce`): Workday API returned HTTP 400 on page 1 (offset: 0)
-- **HP Inc. (WORKDAY)** (`src-workday-hp-inc`): Workday API returned HTTP 400 on page 1 (offset: 0)
-- **eBay (WORKDAY)** (`src-workday-ebay`): Workday API returned HTTP 400 on page 1 (offset: 0)
+- **Mastercard (WORKDAY)** (`src-workday-mastercard`): Workday API returned HTTP 400 on page 1 (offset: 0)
+- **Cadence Design Systems (WORKDAY)** (`src-workday-cadence`): Workday API returned HTTP 400 on page 1 (offset: 0)
 - **Cisco (WORKDAY)** (`src-workday-cisco`): Workday API returned HTTP 400 on page 1 (offset: 0)
+- **eBay (WORKDAY)** (`src-workday-ebay`): Workday API returned HTTP 400 on page 1 (offset: 0)
 - **Micron Technology (WORKDAY)** (`src-workday-micron`): Workday API returned HTTP 400 on page 1 (offset: 0)
-- **Bosch (SMARTRECRUITERS)** (`src-sr-bosch`): Source Bosch (SMARTRECRUITERS) failed: Timeout after 12000ms waiting for Bosch (SMARTRECRUITERS)
+- **HP Inc. (WORKDAY)** (`src-workday-hp-inc`): Workday API returned HTTP 400 on page 1 (offset: 0)
