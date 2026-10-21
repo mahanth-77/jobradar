@@ -39,6 +39,59 @@ export interface IndiaEligibilityEvaluation {
   uncertaintyNotes?: string
 }
 
+export const EXPLICIT_2026_BATCH_REGEX =
+  /(?:\bclass\s*of\s*2026\b|\bbatch\s*(?:of\s*)?2026\b|\b2026\s*batch\b|\b2026\s*batch\s*eligible\b|\bgraduating\s*(?:in\s*|by\s*|between\s*[^.,;\n]*?and\s*)?2026\b|\bcompleting\s*(?:degrees?|studies)?\s*(?:in\s*)?2026\b|\bgraduation\s*(?:year|date)?\s*[:–—]?\s*(?:in\s*)?2026\b|\b2026\s*(?:pass\s*out|passing\s*out)\b|\b(?:december\s*2025\s*(?:or|to|[-–—])\s*(?:may|june|july|august|december)?\s*2026)\s*graduat|\b(?:2025\s*(?:and|[-–—/]|or)\s*2026|2026\s*(?:and|[-–—/]|or)\s*2025)\s*(?:new\s*)?grad(?:uate)?s?|\b2026\s*(?:new\s*)?grad(?:uate)?s?|\b(?:new\s*grad(?:uate)?|campus\s*hire)\s*\([^)]*2026[^)]*\)|\b(?:summer|fall|winter|spring)\s*2026\s*intern(?:ship)?|\b2026\s*(?:summer|fall|winter|spring)\s*intern(?:ship)?|\b2026\s*intern(?:ship)?|\bintern(?:ship)?\s*[-–—:]?\s*2026|\bintern[a-z]*\s*[-–—:]?\s*[^.,;\n]{0,20}\b2026\b|\b2026\b[^.,;\n]{0,20}\bintern[a-z]*\b|\bdec(?:ember)?\s*2026\b)/i
+
+export const FALSE_POSITIVE_2026_PATTERNS = [
+  /\b(?:fiscal|fy|q[1-4]|financial\s*year)\s*(?:2026|26)\b/i,
+  /\bclosing\s*fiscal\s*2026\b/i,
+  /\brevenue\s*(?:in|for)?\s*2026\b/i,
+  /\b(?:will\s*close|closing\s*date|window\s*(?:will\s*)?close|applications?\s*close)\s*(?:on|by)?\s*[^.,;\n]{0,30}\b2026\b/i,
+  /\b(?:start|join|apply)\s*(?:before|by|on)?\s*[^.,;\n]{0,30}\b2026\b/i,
+  /\bposted\s*(?:on|in)?\s*[^.,;\n]{0,20}\b2026\b/i,
+  /\bdeadline\s*[:–—]?\s*[^.,;\n]{0,30}\b2026\b/i,
+  /\bin\s*2026,\s*we\s*launched\b/i,
+  /\bby\s*2026,\s*we\s*(?:aim|plan|expect|target)\b/i,
+  /\b2026\s+egm\b/i,
+  /\b2026\s*(?:ms|vm)\b/i,
+  /(?:©|copyright|\(c\))\s*2026\b/i,
+]
+
+export const OTHER_BATCH_RESTRICTION_REGEX =
+  /\b(?:class\s*of\s*2027|batch\s*(?:of\s*)?2027|2027\s*batch|graduating\s*(?:in\s*)?2027|2027\s*grad(?:uate)?|2027\s*intern|intern(?:ship)?\s*[-–—:]?\s*2027|summer\s*2027|2027\s*only|class\s*of\s*2024|batch\s*(?:of\s*)?2024|2024\s*batch|graduating\s*(?:in\s*)?2024|2024\s*grad(?:uate)?)\b/i
+
+export function hasExplicit2026CohortEvidence(text: string): boolean {
+  if (!text) return false
+
+  // Negative 2026 phrasing (e.g. "not accepting 2026 graduates")
+  const hasNegative2026Context =
+    /\b(?:not\s*(?:open\s*to|accepting|eligible)\s*(?:for\s*)?2026|not\s*2026|excluding\s*2026|no\s*2026\s*grads?)\b/i.test(
+      text
+    )
+  if (hasNegative2026Context) return false
+
+  const hasOtherBatch = OTHER_BATCH_RESTRICTION_REGEX.test(text)
+  const match = text.match(EXPLICIT_2026_BATCH_REGEX)
+  if (!match) return false
+
+  const idx = match.index || 0
+  const snippet = text.slice(Math.max(0, idx - 40), Math.min(text.length, idx + 80)).replace(/\s+/g, ' ')
+  for (const fp of FALSE_POSITIVE_2026_PATTERNS) {
+    if (fp.test(snippet)) return false
+  }
+
+  if (/\b(?:not\s*(?:open\s*to|accepting|eligible)\s*(?:for\s*)?2026|not\s*2026|excluding\s*2026|no\s*2026\s*grads?)\b/i.test(snippet)) {
+    return false
+  }
+
+  // If other batch is restricted (e.g. 2027 only), only accept if 2026 is explicitly jointly included (e.g. 2025 and 2026)
+  if (hasOtherBatch && !/\b(?:2026\s*(?:and|or)\s*2027|2027\s*(?:and|or)\s*2026|2025\s*(?:and|or)\s*2026|2026\s*(?:and|or)\s*2025)\b/i.test(text)) {
+    return false
+  }
+
+  return true
+}
+
 const INDIAN_LOCATIONS_REGEX =
   /\b(?:india|bangalore|bengaluru|hyderabad|pune|gurgaon|gurugram|noida|chennai|mumbai|delhi|new\s*delhi|mohali|chandigarh|ahmedabad|kochi|cochin|kolkata|calcutta|thiruvananthapuram|trivandrum|indore|bhubaneswar|nagpur|jaipur|mysore|mysuru|coimbatore|karnataka|maharashtra|telangana|tamil\s*nadu|haryana|uttar\s*pradesh|kerala|west\s*bengal|gujarat|punjab|orissa|odisha|rajasthan|madhya\s*pradesh)\b/i
 
@@ -427,16 +480,12 @@ export function evaluateCandidateEligibility(
   }
 
   // 4. BATCH SPECIFICITY & GRADUATION CHECKS
-  const hasNegative2026Context =
-    /\b(?:not\s*(?:open\s*to|accepting|eligible)\s*(?:for\s*)?2026|not\s*2026|excluding\s*2026|no\s*2026\s*grads?)\b/i.test(
-      content
-    )
-
   // Explicit 2027 Only Restriction Check
-  const grad2027Match = plainTextContent.match(
-    /(?:2027\s*graduate|graduating\s*in\s*2027|class\s*of\s*2027|2027\s*batch|2027\s*only)/i
-  )
-  if (grad2027Match && (!tLower.includes('2026') || hasNegative2026Context) && (!content.includes('2026') || hasNegative2026Context)) {
+  const has2027Restriction = OTHER_BATCH_RESTRICTION_REGEX.test(tLower) || OTHER_BATCH_RESTRICTION_REGEX.test(content)
+  const hasExplicit2026 = hasExplicit2026CohortEvidence(`${t} ${content}`)
+
+  if (has2027Restriction && !hasExplicit2026) {
+    const grad2027Match = plainTextContent.match(OTHER_BATCH_RESTRICTION_REGEX)
     const qIndex = grad2027Match ? grad2027Match.index || 0 : 0
     const quote = plainTextContent.slice(Math.max(0, qIndex - 25), qIndex + 120).replace(/\s+/g, ' ').trim()
     return {
@@ -445,21 +494,16 @@ export function evaluateCandidateEligibility(
       fresherCategory: 'not_fresher_eligible',
       isUnspecified: false,
       isAmbiguous: true,
-      summary: 'Targets 2027 batch students exclusively. 2026 graduating batch candidates are ineligible.',
-      sourceQuote: quote,
+      summary: 'Targets other graduating batch students exclusively. 2026 graduating batch candidates are ineligible.',
+      sourceQuote: quote || `Batch restriction in posting: "${t}".`,
       accepts2026: false,
       acceptsFreshers: false,
       maxExperienceYears: 0,
     }
   }
 
-  // Explicit 2026 Batch
-  const grad2026Match = !hasNegative2026Context && plainTextContent.match(
-    /(?:2026\s*(?:and\s*2025\s*)?graduate|graduating\s*in\s*2026|class\s*of\s*2026|2026\s*batch)/i
-  )
-  if (grad2026Match || (!hasNegative2026Context && tLower.includes('graduate') && tLower.includes('2026'))) {
-    const qIndex = grad2026Match ? grad2026Match.index || 0 : 0
-    const quote = plainTextContent.slice(Math.max(0, qIndex - 25), qIndex + 120).replace(/\s+/g, ' ').trim()
+  // Explicit 2026 Batch Program (Non-internship graduate programs)
+  if (hasExplicit2026 && !isInternship) {
     return {
       level: '2026_graduate',
       label: 'Confirmed fresher/new-grad',
@@ -467,7 +511,7 @@ export function evaluateCandidateEligibility(
       isUnspecified: false,
       isAmbiguous: false,
       summary: 'Explicitly targets 2026 graduating university students.',
-      sourceQuote: quote || 'Graduate software engineering program accepting 2026 graduates.',
+      sourceQuote: `Explicit 2026 graduating batch evidence: "${t}".`,
       accepts2026: true,
       acceptsFreshers: true,
       maxExperienceYears: 0,
@@ -494,15 +538,21 @@ export function evaluateCandidateEligibility(
       }
     }
 
+    const has2026Evidence = hasExplicit2026CohortEvidence(`${t} ${content}`)
+
     return {
-      level: '2026_graduate',
+      level: has2026Evidence ? '2026_graduate' : 'fresher_0_yoe',
       label: 'Internship — enrollment required',
       fresherCategory: 'eligible_internship',
       isUnspecified: false,
       isAmbiguous: false,
-      summary: 'Software engineering internship program. Requires active university student enrollment.',
-      sourceQuote: 'Student internship program requiring active student enrollment.',
-      accepts2026: true,
+      summary: has2026Evidence
+        ? 'Software engineering internship program explicitly accepting 2026 graduating batch students.'
+        : 'Software engineering internship program. Requires active university student enrollment.',
+      sourceQuote: has2026Evidence
+        ? `Explicit 2026 internship evidence: "${t}".`
+        : 'Student internship program requiring active student enrollment.',
+      accepts2026: has2026Evidence,
       acceptsFreshers: true,
       maxExperienceYears: 0,
     }
@@ -512,12 +562,7 @@ export function evaluateCandidateEligibility(
   if (statedMinYears !== undefined) {
     // Zero experience explicitly accepted (0 YOE / 0-1 YOE) -> Confirmed fresher
     if (statedMinYears === 0 && statedMaxYears !== undefined && statedMaxYears <= 1) {
-      const has2026Evidence =
-        !hasNegative2026Context &&
-        (/\b(?:2026\s*(?:and\s*2025\s*)?graduate|graduating\s*in\s*2026|class\s*of\s*2026|2026\s*batch|batch\s*(?:of\s*)?2026|2026\s*pass\s*out)\b/i.test(
-          content
-        ) ||
-          /\b(?:2026|class\s*of\s*2026|batch\s*(?:of\s*)?2026)\b/i.test(tLower))
+      const has2026Evidence = hasExplicit2026CohortEvidence(`${t} ${content}`)
 
       return {
         level: has2026Evidence ? '2026_graduate' : 'fresher_0_yoe',
@@ -577,12 +622,7 @@ export function evaluateCandidateEligibility(
       content
     )
   if (isNewGradTitle || isNewGradContent) {
-    const has2026Evidence =
-      !hasNegative2026Context &&
-      (/\b(?:2026\s*(?:and\s*2025\s*)?graduate|graduating\s*in\s*2026|class\s*of\s*2026|2026\s*batch|batch\s*(?:of\s*)?2026|2026\s*pass\s*out)\b/i.test(
-        content
-      ) ||
-        /\b(?:2026|class\s*of\s*2026|batch\s*(?:of\s*)?2026)\b/i.test(tLower))
+    const has2026Evidence = hasExplicit2026CohortEvidence(`${t} ${content}`)
 
     return {
       level: has2026Evidence ? '2026_graduate' : 'fresher_0_yoe',
@@ -776,27 +816,28 @@ export function isTargetEligibleRole(job: Partial<JobListing>): boolean {
  */
 export function is2026GradEligible(job: Partial<JobListing>): boolean {
   if (job.verificationStatus === 'Closed') return false
+  if (job.destinationType === 'unreachable' || job.applyDestinationType === 'unreachable') return false
   if (job.experienceLevel === 'experienced_3_plus_yoe') return false
   if (job.fresherCategory === 'not_fresher_eligible') return false
 
-  // 1. Explicitly flagged as accepting 2026 graduates in structured eligibility
-  if (job.eligibility?.accepts2026Grads === true) return true
-  if (job.experienceLevel === '2026_graduate') return true
+  // Senior/Lead or >2 YOE roles cannot be 2026 graduate eligible
+  const title = job.title || ''
+  const titleLower = title.toLowerCase()
+  const isIntern = job.employmentType === 'internship' || /\b(?:intern|internship|co-op)\b/i.test(titleLower)
+  const isSeniorOrLead =
+    !isIntern &&
+    (/\b(?:senior|sr\.?|staff|principal|distinguished|fellow|chief|lead|director|head of|vp|vice\s+president|architect|manager)\b/i.test(titleLower) ||
+      /\b(?:sde|swe|sdet|software\s+(?:development\s+)?engineer|developer|systems?\s+engineer|test\s+engineer|qa\s+engineer|engineer)\s*[-–—]?\s*(?:ii|iii|iv|v|2|3|4|5)\b/i.test(titleLower) ||
+      /\b(?:level|lvl|l)[-\s]*(?:2|3|4|5|6)\b/i.test(titleLower))
 
-  // 2. Explicit textual evidence for 2026 batch in title, description, or quote
-  const t = (job.title || '').toLowerCase()
-  const d = (job.description || '').toLowerCase()
-  const q = (job.eligibility?.sourceQuote || '').toLowerCase()
-
-  const BATCH_2026_REGEX =
-    /\b(?:2026(?:\s*batch|\s*pass\s*out|\s*grad(?:uate)?|\s*class)?|class\s*of\s*2026|batch\s*(?:of\s*)?2026|graduating\s*(?:in\s*)?2026|summer\s*2026|spring\s*2026|fall\s*2026|winter\s*2026|intern[a-z]*\s*2026|2026\s*intern[a-z]*)\b/i
-
-  if (BATCH_2026_REGEX.test(t) || BATCH_2026_REGEX.test(d) || BATCH_2026_REGEX.test(q)) {
-    return true
+  if (isSeniorOrLead) return false
+  if (job.eligibility?.maxExperienceYearsRequired !== undefined && job.eligibility.maxExperienceYearsRequired > 2) {
+    return false
   }
 
-  // A fresh-graduate label alone must NOT establish 2026 batch eligibility.
-  return false
+  // Must have explicit 2026 cohort evidence in title, description, or verified sourceQuote
+  const fullText = `${title} ${job.description || ''} ${job.eligibility?.sourceQuote || ''} ${job.eligibility?.summary || ''} ${job.experienceLabel || ''}`
+  return hasExplicit2026CohortEvidence(fullText)
 }
 
 /**

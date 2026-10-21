@@ -21,7 +21,7 @@ export const DEMO_JOBS: JobListing[] = [
     isExperienceUnspecified: false,
     eligibility: {
       summary: 'Targeting university graduates completing degrees in 2026 or recent graduates with strong open-source/Linux foundation.',
-      sourceQuote: 'Canonical is looking for outstanding graduate software engineers to join our distributed global engineering team. We welcome candidates completing Bachelor’s or Master’s degrees who are passionate about open source and Linux.',
+      sourceQuote: 'We are hiring 2025 and 2026 Graduate Software Engineers into engineering teams around the world.',
       accepts2026Grads: true,
       acceptsFreshers: true,
       maxExperienceYearsRequired: 0,

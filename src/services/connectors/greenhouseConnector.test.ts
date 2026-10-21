@@ -312,4 +312,39 @@ describe('Greenhouse Job Board Connector & Verification Pipeline', () => {
     expect(report.validJobsIngested).toBeGreaterThan(0)
     expect(report.errors.length).toBe(1)
   })
+
+  it('instantiates and validates newly automated representative employer Sony Interactive Entertainment', async () => {
+    const mockSieFetch = vi.fn().mockResolvedValue({
+      ok: true,
+      json: async () => ({
+        jobs: [
+          {
+            id: 991234,
+            title: 'Associate Game Engine Programmer',
+            updated_at: '2026-10-19T08:00:00Z',
+            location: { name: 'San Mateo, CA / Remote' },
+            absolute_url: 'https://job-boards.greenhouse.io/siei/jobs/991234',
+            content: '<p>PlayStation engine programming for recent graduates with C++ and graphics fundamentals.</p>',
+          },
+        ],
+      }),
+    })
+
+    const sieDef = {
+      ...TEST_SOURCE,
+      id: 'src-gh-sony-sie',
+      name: 'Sony Interactive Entertainment (GREENHOUSE)',
+    }
+    const sieConnector = new GreenhouseJobBoardConnector(
+      sieDef,
+      'siei',
+      mockSieFetch as any,
+      'Sony Interactive Entertainment'
+    )
+    const sieResult = await sieConnector.fetchListings()
+    expect(sieResult.errors).toHaveLength(0)
+    expect(sieResult.validListings.length).toBe(1)
+    expect(sieResult.validListings[0].employer).toBe('Sony Interactive Entertainment')
+    expect(sieResult.validListings[0].id).toBe('src-gh-sony-sie-991234')
+  })
 })

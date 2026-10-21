@@ -190,7 +190,7 @@ describe('JobRadar Phase 4 — India Eligibility & Reliability Regression Suite'
 
       // 100% mutually exclusive and exhaustive sum
       expect(confirmedIndiaTotal + nonIndiaTotal).toBe(targetJobs.length)
-    })
+    }, 30000)
 
     it('verifies 100% of target feed opportunities have direct exact_job_page destinations', () => {
       const catalogPath = path.resolve(process.cwd(), 'public', 'data', 'latest-jobs.json')

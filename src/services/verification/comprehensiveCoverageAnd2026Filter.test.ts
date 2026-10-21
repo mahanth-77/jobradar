@@ -258,8 +258,8 @@ describe('Complete Company Coverage & 2026 Batch Eligibility Verification', () =
         c => c.integrationStatus === 'NEEDS_VERIFICATION'
       ).length
 
-      expect(automated).toBe(49)
-      expect(careersOnly).toBe(372)
+      expect(automated).toBe(91)
+      expect(careersOnly).toBe(330)
       expect(blocked).toBe(20)
       expect(unavailable).toBe(10)
       expect(needsVerification).toBe(1)
@@ -270,14 +270,14 @@ describe('Complete Company Coverage & 2026 Batch Eligibility Verification', () =
       expect(sum).toBe(canonicalInventory.length)
     })
 
-    it('verifies honest automated coverage calculation (10.8%) vs canonical coverage (100%)', () => {
+    it('verifies honest automated coverage calculation (20.1%) vs canonical coverage (100%)', () => {
       const total = canonicalInventory.length
       const automated = canonicalInventory.filter(
         c => c.scanningStatus === 'Automated scanning enabled'
       ).length
 
       const automatedCoveragePct = Math.round((automated / total) * 1000) / 10
-      expect(automatedCoveragePct).toBe(10.8)
+      expect(automatedCoveragePct).toBe(20.1)
 
       // Registry tracking coverage: all 452 companies have verified profiles & official URLs
       const verifiedProfiles = canonicalInventory.filter(
@@ -293,11 +293,11 @@ describe('Complete Company Coverage & 2026 Batch Eligibility Verification', () =
         atsMap.set(c.atsProvider, (atsMap.get(c.atsProvider) || 0) + 1)
       }
 
-      expect(atsMap.get('custom_portal')).toBe(343)
-      expect(atsMap.get('workday')).toBe(62)
-      expect(atsMap.get('greenhouse')).toBe(25)
-      expect(atsMap.get('smartrecruiters')).toBe(10)
-      expect(atsMap.get('lever')).toBe(6)
+      expect(atsMap.get('custom_portal')).toBe(319)
+      expect(atsMap.get('workday')).toBe(82)
+      expect(atsMap.get('greenhouse')).toBe(26)
+      expect(atsMap.get('smartrecruiters')).toBe(12)
+      expect(atsMap.get('lever')).toBe(7)
       expect(atsMap.get('ashby')).toBe(2)
       expect(atsMap.get('sap_successfactors')).toBe(3)
       expect(atsMap.get('oracle_cloud')).toBe(1)

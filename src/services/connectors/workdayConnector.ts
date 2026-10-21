@@ -196,8 +196,8 @@ export class WorkdayConnector implements IJobSourceConnector {
 
     try {
       // Step 1: Query Workday CXS for software opportunities with bounded multi-page pagination
-      const PAGE_SIZE = 50
-      const MAX_PAGES = 3 // Bounded to 3 pages (up to 150 items) for fast, reliable scanning
+      const PAGE_SIZE = 20
+      const MAX_PAGES = 5 // Bounded to 5 pages (up to 100 items) conforming with Workday CXS 20-item cap
       let offset = 0
       let page = 0
       let totalAvailable = Infinity

@@ -428,7 +428,7 @@ export const CompanyDirectoryView: React.FC<CompanyDirectoryViewProps> = ({
             </span>
           </div>
           <span className="font-mono" style={{ fontSize: '11px', color: 'var(--text-muted)' }}>
-            49 Auto + 372 Direct + 20 Protected + 10 Offline + 1 Recheck = 452 Total
+            {totalAutomatedSuccess} Auto + {totalCareersLinkOnly} Direct + {totalBlockedOrRestricted} Protected + {totalEndpointUnavailable} Offline + {totalNeedsVerification} Recheck = {totalCanonicalCount} Total
           </span>
         </div>
       </div>
@@ -782,11 +782,11 @@ export const CompanyDirectoryView: React.FC<CompanyDirectoryViewProps> = ({
             }}
           >
             <option value="all">All Integration Statuses</option>
-            <option value="AUTOMATED_SUCCESS">Automated Live API (49)</option>
-            <option value="CAREERS_LINK_ONLY">Direct Manual Link (372)</option>
-            <option value="BLOCKED_OR_RESTRICTED">Anti-Bot / WAF Protected (20)</option>
-            <option value="ENDPOINT_UNAVAILABLE">Endpoint Offline (10)</option>
-            <option value="NEEDS_VERIFICATION">Needs Verification (1)</option>
+            <option value="AUTOMATED_SUCCESS">Automated Live API ({totalAutomatedSuccess})</option>
+            <option value="CAREERS_LINK_ONLY">Direct Manual Link ({totalCareersLinkOnly})</option>
+            <option value="BLOCKED_OR_RESTRICTED">Anti-Bot / WAF Protected ({totalBlockedOrRestricted})</option>
+            <option value="ENDPOINT_UNAVAILABLE">Endpoint Offline ({totalEndpointUnavailable})</option>
+            <option value="NEEDS_VERIFICATION">Needs Verification ({totalNeedsVerification})</option>
           </select>
 
           {/* Live Jobs Filter */}

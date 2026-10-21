@@ -7,6 +7,7 @@ import {
   isIndiaEligible,
   classifyPrimaryEligibilityCategory,
   isTargetEligibleRole,
+  is2026GradEligible,
 } from './eligibilityClassifier'
 import { verifyJobUrl, deriveVerificationStatus, getLinkActionDescriptor } from './urlVerifier'
 import { generateDailyDigest } from '../digest/digestGenerator'
@@ -476,5 +477,163 @@ describe('JobRadar — Release Gate & Eligibility Accuracy Regression Tests', ()
     expect(classifyPrimaryEligibilityCategory(unconfirmedManualReviewJob)).toBe('manual_review')
     expect(isTargetEligibleRole(unconfirmedManualReviewJob)).toBe(false)
   })
+
+  // Test 16: Mathematical reconciliation between target feed count and orthogonal cross-cutting cohorts
+  it('Regression 16: Mathematical reconciliation between target feed count and orthogonal cross-cutting cohorts', () => {
+    const manifestPath = path.resolve(process.cwd(), 'public', 'data', 'latest-manifest.json')
+    const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'))
+    const accounting = manifest.eligibilityAccounting
+
+    // 1. Target feed is the exact sum of the 4 mutually exclusive primary categories
+    const primarySum =
+      accounting.confirmedFresherNewGrad +
+      accounting.confirmed0to2Yoe +
+      accounting.relevantInternships +
+      accounting.experienceUnspecified
+
+    expect(accounting.targetEligibleFeedCount).toBe(primarySum)
+
+    // 2. Cross-cutting cohorts exist orthogonally and do NOT represent a disjoint 5th bucket
+    if (accounting.crossCuttingCohorts) {
+      const cohort2026 = accounting.crossCuttingCohorts.confirmed2026Batch
+      // If a narrative table naively adds the 2026 cohort to the 4 primary categories:
+      const naiveNarrativeSum = primarySum + cohort2026
+      expect(naiveNarrativeSum - accounting.targetEligibleFeedCount).toBe(cohort2026)
+    }
+
+    // 3. Exhaustive partition of active records
+    expect(
+      accounting.targetEligibleFeedCount + accounting.excludedOver2Yoe + accounting.manualReview
+    ).toBe(manifest.activeVerifiedCount)
+
+    // 4. Exhaustive partition of all records (active + closed)
+    expect(manifest.activeVerifiedCount + manifest.confirmedClosedCount).toBe(manifest.totalRecords)
+  })
+
+  // Test 17: 2026 Batch False-Positive Prevention Suite (Phase 7.2 Release Gate)
+  it('Regression 17: Strictly prevents false-positive 2026 graduate classifications', () => {
+    // 1. Generic graduate roles without a specified eligible batch
+    const genericGradEval = evaluateCandidateEligibility(
+      'Graduate Software Engineer',
+      'We welcome recent university graduates to join our cloud platform engineering team in Dublin.'
+    )
+    expect(genericGradEval.acceptsFreshers).toBe(true)
+    expect(genericGradEval.accepts2026).toBe(false)
+    const genericGradJob: Partial<JobListing> = {
+      title: 'Graduate Software Engineer',
+      description: 'We welcome recent university graduates to join our cloud platform engineering team in Dublin.',
+      verificationStatus: 'Verified',
+      fresherCategory: genericGradEval.fresherCategory,
+      experienceLevel: genericGradEval.level,
+    }
+    expect(is2026GradEligible(genericGradJob)).toBe(false)
+
+    // 2. Graduate roles restricted to other graduation years (e.g. 2027 or 2024)
+    const restricted2027Job: Partial<JobListing> = {
+      title: 'Software Development Engineering Intern - 2027 - London',
+      description: 'Must be graduating in 2027. Early careers internship.',
+      verificationStatus: 'Verified',
+    }
+    expect(is2026GradEligible(restricted2027Job)).toBe(false)
+
+    const restricted2024Job: Partial<JobListing> = {
+      title: 'Associate Software Engineer (2024 Batch)',
+      description: 'Open strictly to 2024 pass out batch graduates.',
+      verificationStatus: 'Verified',
+    }
+    expect(is2026GradEligible(restricted2024Job)).toBe(false)
+
+    // 3. Roles requiring experience inconsistent with fresher eligibility (e.g. 4+ YOE with 2026 bonus/deadline)
+    const experienced2026BonusJob: Partial<JobListing> = {
+      title: 'Embedded Software Engineer (4+ years experience with joining bonus)',
+      description: 'Join BGSV by 31 December 2026 and receive a joining bonus. Requires 4+ years of C++ experience.',
+      verificationStatus: 'Verified',
+      experienceLevel: 'experienced_3_plus_yoe',
+      fresherCategory: 'not_fresher_eligible',
+    }
+    expect(is2026GradEligible(experienced2026BonusJob)).toBe(false)
+
+    const seniorStaffJob: Partial<JobListing> = {
+      title: 'Senior Staff Engineer, GPU RTL Firmware (2026)',
+      description: 'Lead GPU RTL microarchitecture team. Minimum 8 years experience.',
+      verificationStatus: 'Verified',
+    }
+    expect(is2026GradEligible(seniorStaffJob)).toBe(false)
+
+    // 4. Internships that do not explicitly accept the relevant cohort
+    const genericInternJob: Partial<JobListing> = {
+      title: 'Firmware Design - Summer Internship',
+      description: 'Join our audio hardware engineering team for a 12-week summer internship in Lysaker.',
+      verificationStatus: 'Verified',
+      employmentType: 'internship',
+      fresherCategory: 'eligible_internship',
+    }
+    expect(is2026GradEligible(genericInternJob)).toBe(false)
+
+    // 5. Jobs whose source page is missing or inaccessible
+    const unreachableSourceJob: Partial<JobListing> = {
+      title: 'Software Engineer, New Grad (Dec 2026)',
+      description: 'Software Engineer, New Grad (Dec 2026)',
+      verificationStatus: 'Verified',
+      destinationType: 'unreachable',
+    }
+    expect(is2026GradEligible(unreachableSourceJob)).toBe(false)
+
+    const closedRequisitionJob: Partial<JobListing> = {
+      title: 'Software Engineer, New Grad (Dec 2026)',
+      description: 'Software Engineer, New Grad (Dec 2026)',
+      verificationStatus: 'Closed',
+    }
+    expect(is2026GradEligible(closedRequisitionJob)).toBe(false)
+
+    // 6. Corporate boilerplates containing 2026 (fiscal years, closing deadlines, product history)
+    const fiscalYearJob: Partial<JobListing> = {
+      title: 'System Software Engineer, Cloud',
+      description: 'Pure Storage is closing fiscal 2026 with $3.7 billion in revenue.',
+      verificationStatus: 'Verified',
+    }
+    expect(is2026GradEligible(fiscalYearJob)).toBe(false)
+
+    const closingDeadlineJob: Partial<JobListing> = {
+      title: 'Prin Software Engineer',
+      description: 'This requisition opening will close on - 20 Nov 2026.',
+      verificationStatus: 'Verified',
+    }
+    expect(is2026GradEligible(closingDeadlineJob)).toBe(false)
+
+    const productHistoryJob: Partial<JobListing> = {
+      title: 'Software Engineer, Model Platform',
+      description: 'In 2026, we launched Computer, the defining product for the future of work.',
+      verificationStatus: 'Verified',
+    }
+    expect(is2026GradEligible(productHistoryJob)).toBe(false)
+
+    // 7. POSITIVE TEST: Genuine confirmed 2026 batch roles MUST pass
+    const genuine2026Job1: Partial<JobListing> = {
+      title: 'Software Engineer, New Grad (Dec 2026)',
+      description: 'Notion is hiring Software Engineer, New Grad (Dec 2026) for our collaborative AI workspace.',
+      verificationStatus: 'Verified',
+      destinationType: 'exact_job_page',
+    }
+    expect(is2026GradEligible(genuine2026Job1)).toBe(true)
+
+    const genuine2026Job2: Partial<JobListing> = {
+      title: 'Graduate Software Engineer, Open Source and Linux, Canonical Ubuntu',
+      description: 'We are hiring 2025 and 2026 Graduate Software Engineers into engineering teams around the world.',
+      verificationStatus: 'Verified',
+      destinationType: 'exact_job_page',
+    }
+    expect(is2026GradEligible(genuine2026Job2)).toBe(true)
+
+    const genuine2026Job3: Partial<JobListing> = {
+      title: 'Software Engineer Intern - Berlin (2026)',
+      description: 'At Snowflake, we are powering the era of the agentic enterprise.',
+      verificationStatus: 'Verified',
+      destinationType: 'exact_job_page',
+    }
+    expect(is2026GradEligible(genuine2026Job3)).toBe(true)
+  })
 })
+
+
 

@@ -218,4 +218,57 @@ describe('SmartRecruitersJobBoardConnector', () => {
     // Deduplication ensures item is processed once despite being in both feeds
     expect(scanResult.validListings.length).toBe(1)
   })
+
+  it('instantiates and validates newly automated representative employers Nielsen and Sopra Steria', async () => {
+    const mockFetch = vi.fn().mockImplementation(() => {
+      return Promise.resolve({
+        ok: true,
+        json: async () => ({
+          totalFound: 1,
+          content: [
+            {
+              id: 'role-123',
+              name: 'Graduate Software Developer',
+              releasedDate: '2026-10-18T10:00:00Z',
+              location: { city: 'Noida', country: 'in' },
+              department: { label: 'Software Engineering' },
+            },
+          ],
+        }),
+      })
+    })
+
+    const nielsenDef = {
+      ...dummySource,
+      id: 'src-sr-nielsen',
+      name: 'Nielsen (SMARTRECRUITERS)',
+    }
+    const nielsenConnector = new SmartRecruitersJobBoardConnector(
+      nielsenDef,
+      'TheNielsenCompany',
+      'Nielsen',
+      mockFetch as any
+    )
+    const nielsenResult = await nielsenConnector.fetchListings()
+    expect(nielsenResult.errors).toHaveLength(0)
+    expect(nielsenResult.validListings.length).toBe(1)
+    expect(nielsenResult.validListings[0].employer).toBe('Nielsen')
+    expect(nielsenResult.validListings[0].location).toContain('Noida')
+
+    const sopraDef = {
+      ...dummySource,
+      id: 'src-sr-sopra-steria',
+      name: 'Sopra Steria (SMARTRECRUITERS)',
+    }
+    const sopraConnector = new SmartRecruitersJobBoardConnector(
+      sopraDef,
+      'SopraSteria1',
+      'Sopra Steria',
+      mockFetch as any
+    )
+    const sopraResult = await sopraConnector.fetchListings()
+    expect(sopraResult.errors).toHaveLength(0)
+    expect(sopraResult.validListings.length).toBe(1)
+    expect(sopraResult.validListings[0].employer).toBe('Sopra Steria')
+  })
 })

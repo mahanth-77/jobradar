@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest'
+import { describe, it, expect, vi } from 'vitest'
 import {
   WorkdayConnector,
   parseWorkdayLocations,
@@ -256,6 +256,81 @@ describe('WorkdayConnector', () => {
     expect(result.itemsProcessed).toBe(2)
     expect(requestedOffsets).toEqual([0, 1, 2])
     expect(result.validListings).toHaveLength(2)
+  })
+
+  it('instantiates and validates newly automated representative Workday employers Intel, Broadridge, and KLA', async () => {
+    const mockWorkdayFetch = vi.fn().mockImplementation((_url: string, opts?: any) => {
+      if (opts?.method === 'POST') {
+        return Promise.resolve({
+          ok: true,
+          json: async () => ({
+            total: 1,
+            jobPostings: [
+              {
+                title: 'Software Engineer - AI Tools',
+                externalPath: '/job/Bengaluru/Software-Engineer-AI-Tools_JR998877',
+                locationsText: 'Bengaluru, Karnataka, India',
+                bulletFields: ['JR998877'],
+              },
+            ],
+          }),
+        })
+      }
+      return Promise.resolve({
+        ok: true,
+        json: async () => ({
+          jobPostingInfo: {
+            title: 'Software Engineer - AI Tools',
+            jobDescription: '<p>Open to recent graduates with strong Python and C++ fundamentals.</p>',
+            location: 'Bengaluru, Karnataka, India',
+          },
+        }),
+      })
+    })
+
+    // Intel test
+    const intelConnector = new WorkdayConnector({
+      sourceInfo: { ...dummySource, id: 'src-wd-intel', name: 'Intel (WORKDAY)' },
+      tenant: 'intel',
+      host: 'wd1',
+      site: 'External',
+      employerName: 'Intel',
+      customFetch: mockWorkdayFetch as unknown as typeof fetch,
+    })
+    const intelResult = await intelConnector.fetchListings()
+    expect(intelResult.errors).toHaveLength(0)
+    expect(intelResult.validListings.length).toBe(1)
+    expect(intelResult.validListings[0].employer).toBe('Intel')
+    expect(intelResult.validListings[0].location).toContain('Bengaluru')
+    expect(intelResult.validListings[0].id).toContain('job-workday-intel')
+
+    // Broadridge test
+    const broadridgeConnector = new WorkdayConnector({
+      sourceInfo: { ...dummySource, id: 'src-wd-broadridge', name: 'Broadridge (WORKDAY)' },
+      tenant: 'broadridge',
+      host: 'wd5',
+      site: 'Careers',
+      employerName: 'Broadridge',
+      customFetch: mockWorkdayFetch as unknown as typeof fetch,
+    })
+    const broadridgeResult = await broadridgeConnector.fetchListings()
+    expect(broadridgeResult.errors).toHaveLength(0)
+    expect(broadridgeResult.validListings.length).toBe(1)
+    expect(broadridgeResult.validListings[0].employer).toBe('Broadridge')
+
+    // KLA test
+    const klaConnector = new WorkdayConnector({
+      sourceInfo: { ...dummySource, id: 'src-wd-kla', name: 'KLA (WORKDAY)' },
+      tenant: 'kla',
+      host: 'wd1',
+      site: 'Search',
+      employerName: 'KLA',
+      customFetch: mockWorkdayFetch as unknown as typeof fetch,
+    })
+    const klaResult = await klaConnector.fetchListings()
+    expect(klaResult.errors).toHaveLength(0)
+    expect(klaResult.validListings.length).toBe(1)
+    expect(klaResult.validListings[0].employer).toBe('KLA')
   })
 })
 
