@@ -332,6 +332,16 @@ export async function executeScheduledDailyScan(
   }
 }
 
+// Protect against transient Node.js Undici socket reset assertions
+process.on('uncaughtException', (err: any) => {
+  if (err && (err.code === 'ERR_ASSERTION' || err.name === 'AssertionError') && String(err.stack).includes('undici')) {
+    console.warn(`[JobRadar Worker] Handled transient Node.js undici socket assertion:`, err.message)
+    return
+  }
+  console.error(`[JobRadar Worker] Fatal uncaught exception:`, err)
+  process.exit(1)
+})
+
 // CLI Execution entrypoint
 const isDirectExecution =
   process.argv[1] &&

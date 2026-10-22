@@ -139,7 +139,7 @@ export class DiscoveryEngine {
       }
 
       // Execute connector fetch with timeout guard (12 seconds) & bounded retry
-      const TIMEOUT_MS = 12000
+      const TIMEOUT_MS = 30000
       let attempts = 0
       const MAX_ATTEMPTS = 2
 

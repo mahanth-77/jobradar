@@ -1,5 +1,6 @@
 import type {
   JobListing,
+  JobCategory,
   WorkArrangement,
   RemoteEligibility,
   EmploymentType,
@@ -141,7 +142,7 @@ export class WorkdayConnector implements IJobSourceConnector {
     this.site = options.site
     this.employerName = options.employerName
     this.customFetch = options.customFetch
-    this.maxResults = options.maxResults || 100
+    this.maxResults = options.maxResults || 500
   }
 
   private get fetchFn(): typeof fetch {
@@ -195,9 +196,9 @@ export class WorkdayConnector implements IJobSourceConnector {
     }
 
     try {
-      // Step 1: Query Workday CXS for software opportunities with bounded multi-page pagination
+      // Step 1: Query Workday CXS for software opportunities with deep multi-page pagination
       const PAGE_SIZE = 20
-      const MAX_PAGES = 5 // Bounded to 5 pages (up to 100 items) conforming with Workday CXS 20-item cap
+      const MAX_PAGES = 25 // Up to 500 items per employer — balances coverage with latency/rate limits
       let offset = 0
       let page = 0
       let totalAvailable = Infinity
@@ -232,7 +233,9 @@ export class WorkdayConnector implements IJobSourceConnector {
           break
         }
 
-        totalAvailable = typeof payload.total === 'number' ? payload.total : 0
+        if (typeof payload.total === 'number' && payload.total > 0) {
+          totalAvailable = payload.total
+        }
         if (payload.jobPostings.length === 0) {
           break
         }
@@ -249,7 +252,16 @@ export class WorkdayConnector implements IJobSourceConnector {
 
       const nowIso = new Date().toISOString()
 
-      // Step 2: Process postings, applying role & eligibility classifiers
+      // Step 2: Filter and prioritize postings for SWE roles
+      interface SweItemCandidate {
+        item: WorkdayJobPostingSummary
+        category: JobCategory
+        jobReqId: string
+        priorityScore: number
+      }
+
+      const candidateList: SweItemCandidate[] = []
+
       for (const item of postings) {
         if (!item || !item.title || !item.externalPath) continue
 
@@ -262,35 +274,71 @@ export class WorkdayConnector implements IJobSourceConnector {
         const category = roleEval.category === 'non_technical' ? 'software_engineer' : roleEval.category
         const jobReqId = (item.bulletFields && item.bulletFields[0]) || item.externalPath.split('_').pop() || item.externalPath
 
-        // Optional description fetching for shortlisted SWE roles (max 10 detail requests to stay fast)
-        let description = ''
-        let detailLocation: string | undefined
-        let additionalLocations: string[] | undefined
-        let timeType: string | undefined
+        // Priority calculation: India/remote locations and early career keywords get top priority for detail fetching
+        const locLower = (item.locationsText || '').toLowerCase()
+        const titleLower = item.title.toLowerCase()
+        let priorityScore = 0
 
-        if (result.validListings.length < 10) {
-          try {
-            const detailUrl = `${this.baseUrl}${item.externalPath}`
-            const detailRes = await this.fetchFn(detailUrl, {
-              headers: {
-                'Accept': 'application/json',
-                'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36',
-              },
-            })
-            if (detailRes.ok) {
-              const detailJson = (await detailRes.json()) as WorkdayJobDetailResponse
-              if (detailJson.jobPostingInfo) {
-                const info = detailJson.jobPostingInfo
-                description = info.jobDescription ? sanitizeHtmlContent(info.jobDescription) : ''
-                detailLocation = info.location
-                additionalLocations = info.additionalLocations
-                timeType = info.timeType
-              }
-            }
-          } catch {
-            // Keep going if detail request fails
-          }
+        const isIndia = ['india', 'bengaluru', 'bangalore', 'hyderabad', 'pune', 'mumbai', 'gurgaon', 'gurugram', 'noida', 'chennai'].some(k => locLower.includes(k))
+        if (isIndia) priorityScore += 100
+        if (locLower.includes('remote') || locLower.includes('virtual')) priorityScore += 50
+        if (titleLower.includes('intern') || titleLower.includes('graduate') || titleLower.includes('trainee') || titleLower.includes('fresher') || titleLower.includes('junior') || titleLower.includes('associate') || titleLower.includes('entry')) {
+          priorityScore += 30
         }
+
+        candidateList.push({ item, category, jobReqId, priorityScore })
+      }
+
+      // Sort candidate list by priority score descending so India/early-career roles get details first
+      candidateList.sort((a, b) => b.priorityScore - a.priorityScore)
+
+      // Fetch full description for top 50 prioritized candidates using bounded concurrency (batch of 5)
+      const detailMap = new Map<string, { description: string; detailLocation?: string; additionalLocations?: string[]; timeType?: string }>()
+      const itemsToFetch = candidateList.slice(0, 50)
+      const BATCH_SIZE = 5
+
+      for (let i = 0; i < itemsToFetch.length; i += BATCH_SIZE) {
+        const batch = itemsToFetch.slice(i, i + BATCH_SIZE)
+        await Promise.all(
+          batch.map(async (cand) => {
+            try {
+              const detailUrl = `${this.baseUrl}${cand.item.externalPath}`
+              const detailRes = await this.fetchFn(detailUrl, {
+                headers: {
+                  'Accept': 'application/json',
+                  'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36',
+                },
+              })
+              if (detailRes.ok) {
+                const detailJson = (await detailRes.json()) as WorkdayJobDetailResponse
+                if (detailJson.jobPostingInfo) {
+                  const info = detailJson.jobPostingInfo
+                  detailMap.set(cand.item.externalPath, {
+                    description: info.jobDescription ? sanitizeHtmlContent(info.jobDescription) : '',
+                    detailLocation: info.location,
+                    additionalLocations: info.additionalLocations,
+                    timeType: info.timeType,
+                  })
+                }
+              }
+            } catch {
+              // Gracefully handle detail request failure
+            }
+          })
+        )
+      }
+
+      // Step 3: Construct JobListing records
+      for (const cand of candidateList) {
+        const item = cand.item
+        const category = cand.category
+        const jobReqId = cand.jobReqId
+        const detail = detailMap.get(item.externalPath)
+
+        const description = detail?.description || ''
+        const detailLocation = detail?.detailLocation
+        const additionalLocations = detail?.additionalLocations
+        const timeType = detail?.timeType
 
         const { workArrangement, remoteEligibility, locationString, allowedCountries } =
           parseWorkdayLocations(item.locationsText, detailLocation, additionalLocations)
