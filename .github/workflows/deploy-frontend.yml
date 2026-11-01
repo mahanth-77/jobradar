@@ -32,6 +32,8 @@ jobs:
 
       - name: Build production bundle
         run: npm run build
+        env:
+          VITE_REMOTE_FEED_BASE_URL: https://raw.githubusercontent.com/mahanth-77/jobradar/master/public/data
 
       - name: Deploy to Cloudflare Pages
         uses: cloudflare/wrangler-action@v3
