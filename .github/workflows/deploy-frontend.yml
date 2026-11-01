@@ -4,8 +4,6 @@ on:
   push:
     branches:
       - master
-    paths-ignore:
-      - 'public/data/**'
   workflow_dispatch:
 
 concurrency:
@@ -19,7 +17,6 @@ jobs:
   deploy:
     name: Build & Deploy to Cloudflare Pages
     runs-on: ubuntu-latest
-    if: "!contains(github.event.head_commit.message, '[skip ci]')"
     steps:
       - name: Check out repository
         uses: actions/checkout@v4

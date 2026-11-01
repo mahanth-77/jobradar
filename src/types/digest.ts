@@ -1,3 +1,4 @@
+
 import type { ScanOutcome } from './scan'
 
 export interface JobDigestItem {
@@ -43,6 +44,25 @@ export interface DigestSummaryCounts {
   sourceFailuresCount: number
 }
 
+export interface DirectoryHealthSummary {
+  totalCanonicalCompanies: number
+  automatedCompanies: number
+  automatedSuccesses: number
+  automatedPartialFailures: number
+  automatedFailures: number
+  careersLinkOnly: number
+  blockedOrRestricted: number
+  endpointUnavailable: number
+  needsVerification: number
+  supplementalAutomatedSources: number
+  nonSuccessfulAutomatedSources: {
+    companyName: string
+    sourceId?: string
+    status: string
+    reason: string
+  }[]
+}
+
 export interface DailyDigest {
   scanId: string
   generatedAt: string
@@ -62,4 +82,5 @@ export interface DailyDigest {
     sourceName: string
     error: string
   }[]
+  directoryHealth?: DirectoryHealthSummary
 }

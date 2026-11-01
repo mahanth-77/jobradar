@@ -41,15 +41,15 @@ export const TopNavbar: React.FC<TopNavbarProps> = ({
 
   const handleManualScan = async () => {
     setIsScanning(true)
-    setScanMessage({ text: 'Ingesting from Greenhouse API...' })
+    setScanMessage({ text: 'Running local diagnostic scan...' })
     try {
       const res = await onTriggerManualScan()
       if (res.outcome === 'failed') {
-        setScanMessage({ text: 'API Ingestion Failed', isError: true })
+        setScanMessage({ text: 'Local diagnostic scan failed', isError: true })
       } else if (res.newJobsAdded > 0) {
-        setScanMessage({ text: `Ingested +${res.newJobsAdded} new jobs` })
+        setScanMessage({ text: `Local check found +${res.newJobsAdded} jobs` })
       } else {
-        setScanMessage({ text: `Synced ${res.validJobsIngested} verified jobs` })
+        setScanMessage({ text: `Local check reviewed ${res.validJobsIngested} jobs` })
       }
       setTimeout(() => setScanMessage(null), 4000)
     } catch {
@@ -91,7 +91,7 @@ export const TopNavbar: React.FC<TopNavbarProps> = ({
           onClick={handleManualScan}
           disabled={isScanning}
           id="trigger-scan-btn"
-          title="Manually trigger live ingestion check against official Greenhouse public API"
+          title="Runs a local diagnostic only. The shared public feed is published by the daily GitHub Actions scan."
         >
           {isScanning ? (
             <>
@@ -110,7 +110,7 @@ export const TopNavbar: React.FC<TopNavbarProps> = ({
           ) : (
             <>
               <RefreshCw size={14} />
-              <span>Sync Live Sources</span>
+              <span>Run Local Check</span>
             </>
           )}
         </button>

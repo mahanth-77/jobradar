@@ -76,3 +76,13 @@ jobs:
             fi
             echo "Feeds successfully committed and published to repository default branch."
           fi
+
+      - name: Build production bundle with the refreshed feed
+        run: npm run build
+
+      - name: Deploy refreshed feed to Cloudflare Pages
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy dist --project-name jobradar --branch master

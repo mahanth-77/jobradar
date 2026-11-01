@@ -345,6 +345,9 @@ describe('scanWorker & Background Ingestion Hardening', () => {
     expect(parsedManifest.scanMetrics.newJobsAdded).toBe(1)
     expect(parsedManifest.eligibilityAccounting).toBeDefined()
     expect(parsedManifest.eligibilityAccounting.invariantsVerified).toBe(true)
+    expect(parsedManifest.directoryAccounting).toBeDefined()
+    expect(parsedManifest.directoryAccounting.totalCanonicalCompanies).toBe(452)
+    expect(parsedDigest.directoryHealth).toEqual(parsedManifest.directoryAccounting)
     expect(
       parsedManifest.eligibilityAccounting.targetEligibleFeedCount +
         parsedManifest.eligibilityAccounting.excludedOver2Yoe +

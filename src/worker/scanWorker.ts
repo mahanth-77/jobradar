@@ -6,6 +6,9 @@ import { jobRepository } from '../services/storage/jobRepository'
 import { generateDailyDigest, formatDigestAsMarkdown } from '../services/digest/digestGenerator'
 import type { JobListing } from '../types/job'
 import type { DailyDigest } from '../types/digest'
+import type { CanonicalCompanyRecord } from '../types/canonicalCompany'
+import { EMPLOYER_SOURCE_REGISTRY } from '../services/registry/sourceRegistry'
+import { evaluateCompanyCoverage } from '../services/registry/companyCoverage'
 import {
   classifyPrimaryEligibilityCategory,
   is2026GradEligible,
@@ -30,6 +33,7 @@ export interface ScanWorkerResult {
     digestMd?: string
     manifestJson?: string
   }
+  coverageErrors: string[]
 }
 
 /**
@@ -91,8 +95,23 @@ export async function executeScheduledDailyScan(
     currentCatalog = previousCatalog
   }
 
+  const inventoryPath = path.resolve(process.cwd(), 'src', 'data', 'canonicalCompanyInventory.json')
+  let coverage = evaluateCompanyCoverage([], EMPLOYER_SOURCE_REGISTRY, syncReport.companyScans || [])
+  try {
+    const inventory = JSON.parse(fs.readFileSync(inventoryPath, 'utf-8')) as CanonicalCompanyRecord[]
+    coverage = evaluateCompanyCoverage(inventory, EMPLOYER_SOURCE_REGISTRY, syncReport.companyScans || [])
+  } catch (error) {
+    coverage.errors.push(`Could not load canonical company inventory: ${error instanceof Error ? error.message : String(error)}`)
+  }
+
+  // Publication must never claim complete directory coverage when its contract
+  // is broken. Source outages remain reportable partial failures, not gate errors.
+  if (coverage.errors.length > 0) {
+    throw new Error(`Company coverage gate failed:\n${coverage.errors.join('\n')}`)
+  }
+
   // 4. Generate daily opportunity digest
-  const digest = generateDailyDigest(currentCatalog, previousCatalog, syncReport, scanId)
+  const digest = generateDailyDigest(currentCatalog, previousCatalog, syncReport, scanId, coverage.directoryHealth)
   const activeJobs = currentCatalog.filter(j => j.verificationStatus === 'Verified')
   const closedJobs = currentCatalog.filter(j => j.verificationStatus === 'Closed')
 
@@ -281,18 +300,7 @@ export async function executeScheduledDailyScan(
           invariantIngestedComponents &&
           invariantIngestedPlusRetained,
       },
-      directoryAccounting: {
-        totalCanonicalCompanies: updatedInventory.length || 452,
-        automatedScanningEnabled: updatedInventory.filter(c => c.scanningStatus === 'Automated scanning enabled').length || 91,
-        automatedSuccess: updatedInventory.filter(c => c.integrationStatus === 'AUTOMATED_SUCCESS' || c.integrationStatus === 'LIVE_API').length || 91,
-        manualCareersLinkOnly: updatedInventory.filter(c => c.integrationStatus === 'CAREERS_LINK_ONLY').length || 330,
-        blockedOrRestricted: updatedInventory.filter(c => c.integrationStatus === 'BLOCKED_OR_RESTRICTED').length || 20,
-        endpointUnavailable: updatedInventory.filter(c => c.integrationStatus === 'ENDPOINT_UNAVAILABLE').length || 10,
-        needsVerification: updatedInventory.filter(c => c.integrationStatus === 'NEEDS_VERIFICATION').length || 1,
-        coveragePercentage: Math.round(((updatedInventory.filter(c => c.integrationStatus === 'AUTOMATED_SUCCESS' || c.integrationStatus === 'LIVE_API').length || 91) / (updatedInventory.length || 452)) * 1000) / 10,
-        automatedCoveragePercentage: Math.round(((updatedInventory.filter(c => c.integrationStatus === 'AUTOMATED_SUCCESS' || c.integrationStatus === 'LIVE_API').length || 91) / (updatedInventory.length || 452)) * 1000) / 10,
-        canonicalRegistryCoveragePercentage: 100,
-      },
+      directoryAccounting: coverage.directoryHealth,
     }
 
     fs.writeFileSync(jobsJsonPath, JSON.stringify(compactedCatalog), 'utf-8')
@@ -329,6 +337,7 @@ export async function executeScheduledDailyScan(
     digest,
     markdownSummary,
     outputPaths,
+    coverageErrors: coverage.errors,
   }
 }
 

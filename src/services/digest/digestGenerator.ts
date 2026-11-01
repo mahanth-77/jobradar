@@ -1,6 +1,6 @@
 import type { JobListing } from '../../types/job'
 import type { DiscoverySyncReport } from '../connectors/discoveryEngine'
-import type { DailyDigest, JobDigestItem, DigestSourceSummary } from '../../types/digest'
+import type { DailyDigest, JobDigestItem, DigestSourceSummary, DirectoryHealthSummary } from '../../types/digest'
 import { getStrictEligibilityLabel, isIndiaEligible } from '../verification/eligibilityClassifier'
 
 export function toJobDigestItem(job: JobListing, extra?: { changeSummary?: string; closureEvidence?: string }): JobDigestItem {
@@ -29,7 +29,8 @@ export function generateDailyDigest(
   currentCatalog: JobListing[],
   previousCatalog: JobListing[],
   syncReport: DiscoverySyncReport,
-  scanId: string = `digest-${new Date().toISOString().replace(/[:.]/g, '-')}`
+  scanId: string = `digest-${new Date().toISOString().replace(/[:.]/g, '-')}`,
+  directoryHealth?: DirectoryHealthSummary
 ): DailyDigest {
   const previousMap = new Map<string, JobListing>()
   for (const prev of previousCatalog) {
@@ -158,6 +159,7 @@ export function generateDailyDigest(
     unspecifiedExperienceRoles,
     indiaEligibleRoles,
     sourceFailures,
+    directoryHealth,
   }
 }
 
@@ -167,6 +169,28 @@ export function formatDigestAsMarkdown(digest: DailyDigest): string {
   lines.push(`# JobRadar Daily Opportunity Digest`)
   lines.push(`**Scan ID:** \`${digest.scanId}\` | **Generated At:** ${digest.generatedAt} | **Status:** ${digest.overallOutcome.toUpperCase()}`)
   lines.push(``)
+
+  if (digest.directoryHealth) {
+    const health = digest.directoryHealth
+    lines.push(`## Company Directory Coverage`)
+    lines.push(`| Metric | Count |`)
+    lines.push(`| :--- | :--- |`)
+    lines.push(`| Canonical companies | **${health.totalCanonicalCompanies}** |`)
+    lines.push(`| Automated directory companies | **${health.automatedCompanies}** |`)
+    lines.push(`| Successful automated scans | **${health.automatedSuccesses}** |`)
+    lines.push(`| Partial / failed automated scans | **${health.automatedPartialFailures + health.automatedFailures}** |`)
+    lines.push(`| Official link-only / restricted companies | **${health.careersLinkOnly + health.blockedOrRestricted}** |`)
+    lines.push(`| Endpoint unavailable / verification needed | **${health.endpointUnavailable + health.needsVerification}** |`)
+    lines.push(`| Supplemental automated sources | **${health.supplementalAutomatedSources}** |`)
+    lines.push(``)
+    if (health.nonSuccessfulAutomatedSources.length > 0) {
+      lines.push(`### Automated Source Warnings`)
+      for (const source of health.nonSuccessfulAutomatedSources) {
+        lines.push(`- **${source.companyName}**${source.sourceId ? ` (\`${source.sourceId}\`)` : ''}: ${source.status} — ${source.reason}`)
+      }
+      lines.push(``)
+    }
+  }
 
   lines.push(`## Executive Summary`)
   lines.push(`| Metric | Count |`)
