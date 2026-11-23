@@ -33,6 +33,29 @@ export interface EmployerSourceDefinition {
 }
 
 /**
+ * Returns source IDs that appear more than once. Empty when the registry is unique.
+ * Does not choose a winner; callers must reject conflicts explicitly.
+ */
+export function findDuplicateSourceIds(registry: EmployerSourceDefinition[]): string[] {
+  const counts = new Map<string, number>()
+  for (const source of registry) {
+    counts.set(source.id, (counts.get(source.id) || 0) + 1)
+  }
+  return [...counts.entries()].filter(([, count]) => count > 1).map(([id]) => id).sort()
+}
+
+/**
+ * Rejects a registry that contains conflicting duplicate source IDs.
+ * Throws rather than selecting the first or last definition.
+ */
+export function assertUniqueSourceIds(registry: EmployerSourceDefinition[]): void {
+  const duplicates = findDuplicateSourceIds(registry)
+  if (duplicates.length > 0) {
+    throw new Error(`Conflicting duplicate source IDs in registry: ${duplicates.join(', ')}`)
+  }
+}
+
+/**
  * Curated registry of verified legitimate public ATS job boards across
  * Greenhouse, Lever, and Ashby. Every single entry has been verified to return
  * valid JSON payloads without requiring paid credentials or scraping.

@@ -23,6 +23,17 @@ describe('scanWorker & Background Ingestion Hardening', () => {
     } catch {
       // ignore
     }
+    // Worker persistence updates the source inventory as a side effect.
+    // Restore it so parallel coverage tests read the committed catalog.
+    const inventoryPath = path.resolve(process.cwd(), 'src', 'data', 'canonicalCompanyInventory.json')
+    try {
+      fs.copyFileSync(
+        path.resolve(process.cwd(), 'public', 'data', 'canonicalCompanyInventory.json'),
+        inventoryPath
+      )
+    } catch {
+      // ignore if the committed public copy is unavailable
+    }
   })
 
   const mockSourceA: JobSource = {
@@ -164,11 +175,39 @@ describe('scanWorker & Background Ingestion Hardening', () => {
     expect(report.validJobsIngested).toBe(1)
     expect(report.errors.length).toBeGreaterThan(0)
     expect(report.errors[0]).toContain('Provider Alpha 500')
+    const alphaScan = report.companyScans?.find(scan => scan.sourceId === mockSourceA.id)
+    expect(alphaScan?.platform).toBe('official_api')
+    expect(alphaScan?.atsPlatform).toBeUndefined()
 
     // Confirm Provider Beta job was successfully ingested into repository
     const storedJob = await jobRepository.getJobById(sampleJobB.id)
     expect(storedJob).not.toBeNull()
     expect(storedJob?.title).toBe('Staff Platform Engineer')
+  })
+
+  it('records the registered ATS platform separately from the connector source type', async () => {
+    const engine = new DiscoveryEngine()
+    engine.clearConnectors()
+
+    const registeredConnector: IJobSourceConnector = {
+      sourceInfo: { ...mockSourceA, id: 'src-wd-bank-of-america', type: 'official_api' },
+      checkHealth: async () => ({ healthy: true, message: 'OK' }),
+      fetchListings: async (): Promise<ConnectorScanResult> => ({
+        sourceId: 'src-wd-bank-of-america',
+        itemsProcessed: 1,
+        validListings: [],
+        errors: [],
+        durationMs: 10,
+      }),
+      verifyListing: async () => ({ isOpen: true }),
+    }
+
+    engine.registerConnector('src-wd-bank-of-america', registeredConnector)
+    const report = await engine.runSync()
+    const scanResult = report.companyScans?.find(scan => scan.sourceId === 'src-wd-bank-of-america')
+
+    expect(scanResult?.platform).toBe('official_api')
+    expect(scanResult?.atsPlatform).toBe('workday')
   })
 
   it('never marks jobs closed on incomplete/partial syncs or fetch errors', async () => {
@@ -532,11 +571,14 @@ describe('scanWorker & Background Ingestion Hardening', () => {
       errors: ['Catastrophic network partition'],
       outcome: 'failed',
       scans: [],
+      // A failed scan from a verified supplemental source must coexist with
+      // last-known-good preservation without updating canonical inventory metrics.
       companyScans: [
         {
-          sourceId: 'src-test-a',
-          companyName: 'Provider Alpha',
-          platform: 'workday',
+          sourceId: 'src-ashby-atlan',
+          companyName: 'Atlan (ASHBY)',
+          platform: 'official_api',
+          atsPlatform: 'ashby',
           itemsProcessed: 0,
           relevantSWECount: 0,
           strictlyEligibleCount: 0,

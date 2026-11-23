@@ -4,12 +4,16 @@ import {
   EMPLOYER_SOURCE_REGISTRY,
   createConnectorForSource,
 } from '../registry/sourceRegistry'
+import type { ATSPlatform } from '../registry/sourceRegistry'
 import { jobRepository } from '../storage/jobRepository'
 
 export interface CompanyScanResult {
   sourceId: string
   companyName: string
+  /** Connector source type (e.g. official_api). Not the ATS platform. */
   platform: string
+  /** Registered ATS platform from the source definition. Absent for injected non-registry connectors. */
+  atsPlatform?: ATSPlatform
   itemsProcessed: number
   relevantSWECount: number
   strictlyEligibleCount: number
@@ -233,10 +237,15 @@ export class DiscoveryEngine {
         // Non-critical telemetry update
       }
 
+      const registeredSource = EMPLOYER_SOURCE_REGISTRY.find(def => def.id === connector.sourceInfo.id)
       const compResult: CompanyScanResult = {
         sourceId: connector.sourceInfo.id,
+        // Display name may include a platform suffix (e.g. "Bank of America (WORKDAY)").
+        // Canonical attribution is resolved from sourceId, not this string.
         companyName: connector.sourceInfo.name,
+        // Preserve existing source-type semantics. ATS platform is separate.
         platform: connector.sourceInfo.type,
+        atsPlatform: registeredSource?.platform,
         itemsProcessed: result.itemsProcessed,
         relevantSWECount: result.validListings.length,
         strictlyEligibleCount,

@@ -12,6 +12,7 @@ export type CareersVerificationStatus = 'Careers page verified' | 'Needs verific
 export type ScanningStatus =
   | 'Automated scanning enabled'
   | 'Manual careers link only'
+  | 'Partial scan failure'
   | 'Scan failed'
 
 export interface CanonicalCompanyRecord {

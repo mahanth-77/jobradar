@@ -8,7 +8,7 @@ import type { JobListing } from '../types/job'
 import type { DailyDigest } from '../types/digest'
 import type { CanonicalCompanyRecord } from '../types/canonicalCompany'
 import { EMPLOYER_SOURCE_REGISTRY } from '../services/registry/sourceRegistry'
-import { evaluateCompanyCoverage } from '../services/registry/companyCoverage'
+import { applyScanMetricsToInventory, evaluateCompanyCoverage } from '../services/registry/companyCoverage'
 import {
   classifyPrimaryEligibilityCategory,
   is2026GradEligible,
@@ -137,43 +137,25 @@ export async function executeScheduledDailyScan(
     const srcInventoryPath = path.resolve(process.cwd(), 'src', 'data', 'canonicalCompanyInventory.json')
 
     // 5b. Update and persist canonical company inventory with live scan metrics
-    let updatedInventory: any[] = []
     try {
       const invPathToRead = fs.existsSync(srcInventoryPath) ? srcInventoryPath : inventoryJsonPath
       if (fs.existsSync(invPathToRead)) {
         const rawInv = fs.readFileSync(invPathToRead, 'utf-8')
-        const currentInventory = JSON.parse(rawInv) as any[]
+        const currentInventory = JSON.parse(rawInv) as CanonicalCompanyRecord[]
+        const updatedInventory = applyScanMetricsToInventory(
+          currentInventory,
+          EMPLOYER_SOURCE_REGISTRY,
+          syncReport.companyScans || [],
+          syncReport.timestamp
+        )
 
-        // Build lookup map from companyScans
-        const scanResultMap = new Map<string, any>()
-        for (const cs of syncReport.companyScans || []) {
-          scanResultMap.set(cs.companyName.toLowerCase().trim(), cs)
-          scanResultMap.set(cs.sourceId.toLowerCase().trim(), cs)
-        }
-
-        updatedInventory = currentInventory.map(comp => {
-          const normName = comp.canonicalName.toLowerCase().trim()
-          const matchedScan = scanResultMap.get(normName) || (comp.boardIdentifier ? scanResultMap.get(comp.boardIdentifier.toLowerCase().trim()) : undefined)
-
-          if (matchedScan && comp.scanningStatus !== 'Manual careers link only') {
-            const isFailed = matchedScan.outcome === 'failed'
-            const isPartial = matchedScan.outcome === 'partial'
-            return {
-              ...comp,
-              scanningStatus: isFailed ? 'Scan failed' : 'Automated scanning enabled',
-              integrationStatus: isFailed ? comp.integrationStatus : isPartial ? 'AUTOMATED_PARTIAL' : 'AUTOMATED_SUCCESS',
-              lastSuccessfulScan: !isFailed ? syncReport.timestamp : comp.lastSuccessfulScan,
-              lastScanError: matchedScan.error || null,
-              rawPostings: matchedScan.itemsProcessed,
-              relevantSWEPostings: matchedScan.relevantSWECount,
-              strictlyEligiblePostings: matchedScan.strictlyEligibleCount,
-            }
-          }
-          return comp
-        })
-
-        fs.writeFileSync(srcInventoryPath, JSON.stringify(updatedInventory, null, 2), 'utf-8')
         fs.writeFileSync(inventoryJsonPath, JSON.stringify(updatedInventory, null, 2), 'utf-8')
+        // Only rewrite the source inventory when publishing to the default data
+        // directory. Custom output directories (tests, dry local runs) must not
+        // mutate the committed catalog.
+        if (!options.outputDir) {
+          fs.writeFileSync(srcInventoryPath, JSON.stringify(updatedInventory, null, 2), 'utf-8')
+        }
         console.log(`[JobRadar Worker] Updated canonical company inventory (${updatedInventory.length} companies)`)
       }
     } catch (invErr) {
