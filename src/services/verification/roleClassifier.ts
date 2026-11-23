@@ -22,28 +22,27 @@ export interface RoleClassificationResult {
   reason: string
 }
 
-// Patterns that identify NON-technical, non-engineering functions.
-// Even if these postings include words like "intern", "graduate", or "developer",
-// they must be strictly excluded from the engineering catalog.
-const NON_ENGINEERING_TITLE_PATTERNS = [
-  // Sales & Business Development
+// Absolute business-function exclusions. These are never overridden by a
+// software token in the title or by description text.
+const ABSOLUTE_BUSINESS_TITLE_PATTERNS = [
   /\b(?:sales|account executive|account manager|business development|bdr|sdr|pre-sales|presales|revenue|commercial lead|sales enablement)\b/i,
-  // HR & Recruiting
   /\b(?:hr|human resources|recruiter|recruiting|talent acquisition|people partner|people operations|people ops|sourcer|workplace experience)\b/i,
-  // Marketing & Communications
   /\b(?:marketing|brand|communications|pr lead|copywriter|content creator|social media|growth marketer|seo specialist|creative director)\b/i,
-  // Legal & Compliance
   /\b(?:legal|counsel|attorney|paralegal|compliance officer|contract manager|regulatory)\b/i,
-  // Finance, Accounting & Tax
   /\b(?:finance|accountant|accounting|payroll|tax analyst|billing operations|accounts payable|accounts receivable|controller)\b/i,
-  // Customer Support & Operations (Non-engineering)
   /\b(?:customer support|support specialist|customer success manager|customer experience associate|executive assistant|office manager|facilities)\b/i,
-  // Procurement, Supply Chain & Logistics
   /\b(?:procurement|purchasing|sourcing|buyer|supply chain|logistics|inventory|materials management)\b/i,
-  // Non-Software Engineering Disciplines (Mechanical, Manufacturing, Civil, Chemical, Plant, Lab Operations)
-  /\b(?:mechanical|civil|chemical|industrial|manufacturing|automotive\s+body|chassis|powertrain|plant|ehs|environmental|waste\s+management|lab\s+operations)\b/i,
   /\b(?:administration\s+engineer|administrative\s+engineer)\b/i,
+  /\b(?:quality inspector|quality control|manufacturing quality|manual inspection)\b/i,
 ]
+
+// Discipline exclusions. Overridden only by an explicit software-engineering title.
+const DISCIPLINE_TITLE_PATTERNS = [
+  /\b(?:mechanical|civil|chemical|industrial|manufacturing|automotive\s+body|chassis|powertrain|plant|ehs|environmental|waste\s+management|lab\s+operations)\b/i,
+]
+
+const EXPLICIT_SOFTWARE_TITLE =
+  /\b(?:software(?:\s+(?:engineer|developer|engineering|architect|development))?|sde|swe|programmer)\b/i
 
 // Non-engineering department patterns
 const NON_ENGINEERING_DEPT_PATTERNS = [
@@ -60,15 +59,27 @@ export function isSoftwareEngineeringRole(
   const dLower = (departmentName || '').trim().toLowerCase()
   const descSample = (descriptionText || '').slice(0, 500).toLowerCase()
 
-  // 1. Strict Exclusion Check: Check if title is explicitly in a non-engineering discipline
-  for (const pattern of NON_ENGINEERING_TITLE_PATTERNS) {
+  // 1. Absolute business exclusions. A software token or description cannot override these.
+  for (const pattern of ABSOLUTE_BUSINESS_TITLE_PATTERNS) {
     if (pattern.test(tLower)) {
-      // Edge-case exception: "Sales Engineer" or "Solutions Engineer" with heavy coding
-      // However, per product spec, sales/business dev positions must be excluded from strict SE catalog
       return {
         isSoftwareEngineering: false,
         category: 'non_technical',
-        reason: `Excluded non-engineering discipline matching pattern: ${pattern.source}`,
+        reason: `Excluded business function matching pattern: ${pattern.source}`,
+      }
+    }
+  }
+
+  // 2. Discipline exclusions, unless the title explicitly identifies software engineering.
+  const hasExplicitSoftwareTitle = EXPLICIT_SOFTWARE_TITLE.test(tLower)
+  if (!hasExplicitSoftwareTitle) {
+    for (const pattern of DISCIPLINE_TITLE_PATTERNS) {
+      if (pattern.test(tLower)) {
+        return {
+          isSoftwareEngineering: false,
+          category: 'non_technical',
+          reason: `Excluded non-software engineering discipline matching pattern: ${pattern.source}`,
+        }
       }
     }
   }
@@ -155,13 +166,67 @@ export function isSoftwareEngineeringRole(
     }
   }
 
-  // SDET / QA Automation
-  const isQA = /\b(?:sdet|qa automation|quality engineer|test automation|automation engineer|software test engineer)\b/i.test(tLower)
+  // SDET / QA / software test engineering. Narrow: not manufacturing QC or support.
+  const isQA = /\b(?:sdet|qa automation|quality engineer|quality assurance engineer|qa engineer|test automation|automation engineer|software test engineer|test engineer)\b/i.test(tLower)
   if (isQA) {
     return {
       isSoftwareEngineering: true,
       category: 'sdet_qa_automation',
-      reason: 'SDET / Quality Assurance Automation engineering role.',
+      reason: 'SDET / Quality Assurance / software test engineering role.',
+    }
+  }
+
+  // Non-software security titles. Narrow: does not reject an explicit software/application security title.
+  const isNonSoftwareSecurityTitle =
+    /\b(?:physical|corporate|facilities)\s+security\b/i.test(tLower) ||
+    /\bloss prevention(?:\s+security)?\b/i.test(tLower)
+  const hasSoftwareSecurityEvidence =
+    /\b(?:software|application|appsec|product security|cybersecurity|information security)\b/i.test(tLower)
+  if (isNonSoftwareSecurityTitle && !hasSoftwareSecurityEvidence) {
+    return {
+      isSoftwareEngineering: false,
+      category: 'non_technical',
+      reason: 'Excluded non-software security title.',
+    }
+  }
+
+  // Application / software security engineering
+  const isSecurity = /\b(?:application security|appsec|software security|product security|security engineer|cybersecurity engineer|information security engineer)\b/i.test(tLower)
+  if (isSecurity) {
+    return {
+      isSoftwareEngineering: true,
+      category: 'software_engineer',
+      reason: 'Application or software security engineering role.',
+    }
+  }
+
+  // Database engineering
+  const isDatabase = /\b(?:database|db)\s+(?:engineer|developer)\b/i.test(tLower) || /\bdatabase infrastructure engineer\b/i.test(tLower)
+  if (isDatabase) {
+    return {
+      isSoftwareEngineering: true,
+      category: 'software_engineer',
+      reason: 'Database software engineering role.',
+    }
+  }
+
+  // Member of Technical Staff, founding engineer, software architect, distinguished engineer
+  const isSpecialistSwe = /\b(?:member of technical staff|mts|founding(?:\s+software)?\s+engineer|(?:software|application)\s+architect|distinguished(?:\s+software)?\s+engineer)\b/i.test(tLower)
+  if (isSpecialistSwe) {
+    return {
+      isSoftwareEngineering: true,
+      category: 'software_engineer',
+      reason: 'Specialist software engineering title.',
+    }
+  }
+
+  // Language-specific software engineers (Java is handled above)
+  const isLanguageEngineer = /\b(?:python|golang|rust|kotlin|scala|ruby|typescript|javascript|c\+\+|c#)\s+(?:engineer|developer)\b/i.test(tLower) || /\bgo\s+(?:engineer|developer)\b/i.test(tLower)
+  if (isLanguageEngineer) {
+    return {
+      isSoftwareEngineering: true,
+      category: 'software_engineer',
+      reason: 'Language-specific software engineering role.',
     }
   }
 
