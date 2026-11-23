@@ -609,5 +609,65 @@ describe('WorkdayConnector', () => {
     expect(result.itemsProcessed).toBe(1)
     expect(result.retrievalIncomplete).toBe(true)
   })
+
+  it('sends an empty Workday searchText so titles without software can be retrieved', async () => {
+    let body: { searchText?: string } = {}
+    const connector = new WorkdayConnector({
+      sourceInfo: dummySource,
+      tenant: 'adobe',
+      host: 'wd5',
+      site: 'external',
+      employerName: 'Adobe',
+      customFetch: (async (_url: string, init?: RequestInit) => {
+        if (init?.body) body = JSON.parse(String(init.body))
+        return page(['Backend Engineer'], 1)
+      }) as unknown as typeof fetch,
+    })
+    const result = await connector.fetchListings()
+    expect(body.searchText).toBe('')
+    expect(result.validListings.map(job => job.title)).toContain('Backend Engineer')
+  })
+
+  it('accepts genuine software titles that do not contain the word software', async () => {
+    const connector = new WorkdayConnector({
+      sourceInfo: dummySource,
+      tenant: 'adobe',
+      host: 'wd5',
+      site: 'external',
+      employerName: 'Adobe',
+      customFetch: (async () => page([
+        'Backend Engineer',
+        'Application Security Engineer',
+        'Database Engineer',
+        'Sales Engineer',
+      ], 4)) as unknown as typeof fetch,
+    })
+    const result = await connector.fetchListings()
+    const titles = result.validListings.map(job => job.title)
+    expect(titles).toContain('Backend Engineer')
+    expect(titles).toContain('Application Security Engineer')
+    expect(titles).toContain('Database Engineer')
+    expect(titles).not.toContain('Sales Engineer')
+  })
+
+  it('keeps a Workday result above the 500-result cap incomplete', async () => {
+    let call = 0
+    const connector = new WorkdayConnector({
+      sourceInfo: dummySource,
+      tenant: 'adobe',
+      host: 'wd5',
+      site: 'external',
+      employerName: 'Adobe',
+      maxResults: 500,
+      customFetch: (async () => {
+        call++
+        return page(Array.from({ length: 20 }, (_, i) => `Software Engineer ${call}-${i}`), 501)
+      }) as unknown as typeof fetch,
+    })
+    const result = await connector.fetchListings()
+    expect(result.retrievalIncomplete).toBe(true)
+    expect(result.itemsProcessed).toBe(500)
+    expect(result.validListings.length).toBeGreaterThan(0)
+  })
 })
 

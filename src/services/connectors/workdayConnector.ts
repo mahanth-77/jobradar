@@ -220,7 +220,7 @@ export class WorkdayConnector implements IJobSourceConnector {
             appliedFacets: {},
             limit: fetchLimit,
             offset,
-            searchText: 'software',
+            searchText: '',
           }),
         })
 
