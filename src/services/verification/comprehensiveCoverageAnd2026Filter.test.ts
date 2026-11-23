@@ -258,10 +258,10 @@ describe('Complete Company Coverage & 2026 Batch Eligibility Verification', () =
         c => c.integrationStatus === 'NEEDS_VERIFICATION'
       ).length
 
-      expect(automated).toBe(91)
+      expect(automated).toBe(96)
       expect(careersOnly).toBe(330)
       expect(blocked).toBe(20)
-      expect(unavailable).toBe(10)
+      expect(unavailable).toBe(5)
       expect(needsVerification).toBe(1)
 
       // Total invariant sum check: must equal 452 exactly
@@ -270,14 +270,14 @@ describe('Complete Company Coverage & 2026 Batch Eligibility Verification', () =
       expect(sum).toBe(canonicalInventory.length)
     })
 
-    it('verifies honest automated coverage calculation (20.1%) vs canonical coverage (100%)', () => {
+    it('verifies honest automated coverage calculation (21.2%) vs canonical coverage (100%)', () => {
       const total = canonicalInventory.length
       const automated = canonicalInventory.filter(
         c => c.scanningStatus === 'Automated scanning enabled'
       ).length
 
       const automatedCoveragePct = Math.round((automated / total) * 1000) / 10
-      expect(automatedCoveragePct).toBe(20.1)
+      expect(automatedCoveragePct).toBe(21.2)
 
       // Registry tracking coverage: all 452 companies have verified profiles & official URLs
       const verifiedProfiles = canonicalInventory.filter(
@@ -294,8 +294,8 @@ describe('Complete Company Coverage & 2026 Batch Eligibility Verification', () =
       }
 
       expect(atsMap.get('custom_portal')).toBe(319)
-      expect(atsMap.get('workday')).toBe(82)
-      expect(atsMap.get('greenhouse')).toBe(26)
+      expect(atsMap.get('workday')).toBe(85)
+      expect(atsMap.get('greenhouse')).toBe(23)
       expect(atsMap.get('smartrecruiters')).toBe(12)
       expect(atsMap.get('lever')).toBe(7)
       expect(atsMap.get('ashby')).toBe(2)
