@@ -146,11 +146,11 @@ export const Sidebar: React.FC<SidebarProps> = ({
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '6px' }}>
           <GraduationCap size={15} color="var(--accent-cyan)" />
           <span style={{ fontSize: '11px', fontWeight: 600, color: 'var(--text-primary)', textTransform: 'uppercase', letterSpacing: '0.4px' }}>
-            Target Candidate
+            Discovery scope
           </span>
         </div>
         <div style={{ fontSize: '12px', color: 'var(--text-secondary)', lineHeight: '1.4' }}>
-          <strong>2026 Graduate</strong> · Fresher / 0–2 YOE
+          <strong>All experience levels</strong> · Software engineering
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: '4px', marginTop: '6px', fontSize: '11px', color: 'var(--text-muted)' }}>
           <MapPin size={12} />
