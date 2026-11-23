@@ -20,6 +20,8 @@ export interface ConnectorScanResult {
   validListings: Partial<JobListing>[]
   errors: string[]
   durationMs: number
+  /** True when a safety cap stopped retrieval before the provider confirmed completeness. */
+  retrievalIncomplete?: boolean
 }
 
 /**

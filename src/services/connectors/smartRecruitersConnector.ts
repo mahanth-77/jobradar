@@ -208,17 +208,20 @@ export class SmartRecruitersJobBoardConnector implements IJobSourceConnector {
   private readonly companyIdentifier: string
   private readonly companyName: string
   private readonly fetchFn: typeof fetch
+  private readonly maxPages: number
 
   constructor(
     sourceInfo: JobSource,
     companyIdentifier: string,
     companyName?: string,
-    customFetch?: typeof fetch
+    customFetch?: typeof fetch,
+    maxPages: number = 7
   ) {
     this.sourceInfo = sourceInfo
     this.companyIdentifier = companyIdentifier.trim()
     this.companyName = companyName || sourceInfo.name.replace(/\s*\([A-Z]+\)$/, '')
     this.fetchFn = customFetch || (typeof fetch !== 'undefined' ? fetch : globalThis.fetch)
+    this.maxPages = maxPages
   }
 
   async checkHealth(): Promise<{ healthy: boolean; message: string }> {
@@ -252,6 +255,7 @@ export class SmartRecruitersJobBoardConnector implements IJobSourceConnector {
     const validListings: Partial<JobListing>[] = []
     const errors: string[] = []
     let itemsProcessed = 0
+    let retrievalIncomplete = false
 
     try {
       const allItemsMap = new Map<string, SmartRecruitersItem>()
@@ -267,10 +271,12 @@ export class SmartRecruitersJobBoardConnector implements IJobSourceConnector {
 
       for (const baseQuery of queryEndpoints) {
         let offset = 0
-        let total = Infinity
-        const MAX_PAGES = 7 // Read up to 700 postings per query endpoint
+        let maxTotal: number | null = null
+        let contradictoryTotal = false
+        const pageCap = this.maxPages * limit
+        const queryIds = new Set<string>()
 
-        while (offset < total && offset < MAX_PAGES * limit) {
+        while ((maxTotal === null || offset < maxTotal) && offset < pageCap) {
           const url = `${baseQuery}&offset=${offset}`
           const res = await this.fetchFn(url, {
             signal: AbortSignal.timeout(15000),
@@ -281,15 +287,40 @@ export class SmartRecruitersJobBoardConnector implements IJobSourceConnector {
             break
           }
           const pageData: SmartRecruitersListResponse = await res.json()
-          total = pageData.totalFound || 0
+          const reportedTotal = pageData.totalFound
+          const validTotal = typeof reportedTotal === 'number' && Number.isFinite(reportedTotal) && reportedTotal >= 0
+          if (!validTotal) {
+            if (maxTotal !== null) contradictoryTotal = true
+          } else if (maxTotal !== null && reportedTotal < maxTotal) {
+            contradictoryTotal = true
+          } else {
+            maxTotal = maxTotal === null ? reportedTotal : Math.max(maxTotal, reportedTotal)
+          }
           const items = pageData.content || []
           if (items.length === 0) break
 
           for (const item of items) {
             allItemsMap.set(item.id, item)
+            queryIds.add(item.id)
           }
           offset += items.length
           if (items.length < limit) break
+        }
+
+        const uniqueCount = queryIds.size
+        const confirmedEmpty = maxTotal === 0 && uniqueCount === 0
+        const providerSaysMore = maxTotal !== null && uniqueCount < maxTotal
+        const missingMetadata = maxTotal === null && !confirmedEmpty
+        if (!confirmedEmpty && (providerSaysMore || contradictoryTotal || missingMetadata)) {
+          retrievalIncomplete = true
+          const reason = contradictoryTotal
+            ? 'provider totals are contradictory or became invalid'
+            : providerSaysMore
+              ? `provider total ${maxTotal} exceeds unique retrieved ${uniqueCount}`
+              : 'provider total is missing or invalid'
+          errors.push(
+            `SmartRecruiters retrieval is incomplete (${reason} for ${baseQuery}). Jobs absent from this response will not be closed.`
+          )
         }
       }
 
@@ -471,6 +502,7 @@ export class SmartRecruitersJobBoardConnector implements IJobSourceConnector {
       validListings,
       errors,
       durationMs: Date.now() - startTime,
+      retrievalIncomplete,
     }
   }
 

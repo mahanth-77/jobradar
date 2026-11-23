@@ -201,10 +201,12 @@ export class WorkdayConnector implements IJobSourceConnector {
       const MAX_PAGES = 25 // Up to 500 items per employer — balances coverage with latency/rate limits
       let offset = 0
       let page = 0
-      let totalAvailable = Infinity
+      let maxTotal: number | null = null
+      let contradictoryTotal = false
       const postings: WorkdayJobPostingSummary[] = []
+      const seenPaths = new Set<string>()
 
-      while (offset < totalAvailable && page < MAX_PAGES && postings.length < this.maxResults) {
+      while ((maxTotal === null || offset < maxTotal) && page < MAX_PAGES && postings.length < this.maxResults) {
         page++
         const fetchLimit = Math.min(PAGE_SIZE, this.maxResults - postings.length)
         const response = await this.fetchFn(url, {
@@ -233,22 +235,48 @@ export class WorkdayConnector implements IJobSourceConnector {
           break
         }
 
-        if (typeof payload.total === 'number' && payload.total > 0) {
-          totalAvailable = payload.total
+        const reportedTotal = payload.total
+        const validTotal = typeof reportedTotal === 'number' && Number.isFinite(reportedTotal) && reportedTotal >= 0
+        if (!validTotal) {
+          if (maxTotal !== null) contradictoryTotal = true
+        } else if (maxTotal !== null && reportedTotal < maxTotal) {
+          contradictoryTotal = true
+        } else {
+          maxTotal = maxTotal === null ? reportedTotal : Math.max(maxTotal, reportedTotal)
         }
         if (payload.jobPostings.length === 0) {
           break
         }
 
-        postings.push(...payload.jobPostings)
+        for (const posting of payload.jobPostings) {
+          const key = posting?.externalPath
+          if (key && seenPaths.has(key)) continue
+          if (key) seenPaths.add(key)
+          postings.push(posting)
+        }
         offset += payload.jobPostings.length
 
-        if (offset >= totalAvailable) {
+        if (maxTotal !== null && offset >= maxTotal) {
           break
         }
       }
 
       result.itemsProcessed = postings.length
+      const uniqueCount = seenPaths.size
+      const confirmedEmpty = maxTotal === 0 && uniqueCount === 0
+      const providerSaysMore = maxTotal !== null && uniqueCount < maxTotal
+      const missingMetadata = maxTotal === null && !confirmedEmpty
+      if (!confirmedEmpty && (providerSaysMore || contradictoryTotal || missingMetadata)) {
+        result.retrievalIncomplete = true
+        const reason = contradictoryTotal
+          ? 'provider totals are contradictory or became invalid'
+          : providerSaysMore
+            ? `provider total ${maxTotal} exceeds unique retrieved ${uniqueCount}`
+            : 'provider total is missing or invalid'
+        result.errors.push(
+          `Workday retrieval is incomplete (${reason}). Jobs absent from this response will not be closed.`
+        )
+      }
 
       const nowIso = new Date().toISOString()
 
