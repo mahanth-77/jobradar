@@ -2,6 +2,7 @@ import { describe, it, expect, vi } from 'vitest'
 import { render, screen, fireEvent } from '@testing-library/react'
 import { DiscoverView } from './DiscoverView'
 import { DEMO_JOBS } from '../../data/mockJobs'
+import type { JobListing } from '../../types/job'
 
 describe('DiscoverView Component', () => {
   it('renders all demo jobs initially and displays the count', () => {
@@ -181,6 +182,154 @@ describe('DiscoverView Component', () => {
 
     expect(screen.getByText('GitLab')).toBeInTheDocument()
     expect(screen.queryByText('Canonical')).not.toBeInTheDocument()
+  })
+})
+
+const softwareJob = (overrides: Partial<JobListing>): JobListing => ({
+  id: overrides.id || 'job-stage1',
+  sourceJobId: overrides.sourceJobId || 'src-1',
+  title: overrides.title || 'Software Engineer',
+  employer: overrides.employer || 'Example',
+  description: overrides.description || 'Software engineering role.',
+  category: overrides.category || 'software_engineer',
+  experienceLevel: overrides.experienceLevel || 'experience_not_specified',
+  experienceLabel: overrides.experienceLabel || 'Experience not specified',
+  isExperienceUnspecified: overrides.isExperienceUnspecified ?? true,
+  eligibility: overrides.eligibility || {
+    summary: 'Experience not stated.',
+    sourceQuote: 'No experience requirement stated.',
+    accepts2026Grads: false,
+    acceptsFreshers: false,
+  },
+  fresherCategory: overrides.fresherCategory,
+  employmentType: overrides.employmentType || 'full_time',
+  workArrangement: overrides.workArrangement || 'remote',
+  location: overrides.location || 'Bengaluru',
+  remoteEligibility: overrides.remoteEligibility || 'india_only',
+  allowedCountries: overrides.allowedCountries || ['India'],
+  originalSourceUrl: overrides.originalSourceUrl || 'https://example.com/jobs/1',
+  employerApplyUrl: overrides.employerApplyUrl || 'https://example.com/jobs/1',
+  destinationType: overrides.destinationType || 'exact_job_page',
+  sourceName: overrides.sourceName || 'Example',
+  sourceId: overrides.sourceId || 'src-example',
+  isSampleData: overrides.isSampleData ?? false,
+  firstDiscoveredAt: overrides.firstDiscoveredAt || '2026-11-23T00:00:00.000Z',
+  lastCheckedAt: overrides.lastCheckedAt || '2026-11-23T00:00:00.000Z',
+  lastChangedAt: overrides.lastChangedAt || '2026-11-23T00:00:00.000Z',
+  verificationStatus: overrides.verificationStatus || 'Verified',
+  lastVerificationResult: overrides.lastVerificationResult || 'Confirmed active',
+  tags: overrides.tags || ['Software'],
+})
+
+describe('DiscoverView default all-experience feed', () => {
+  const senior = softwareJob({
+    id: 'job-senior',
+    title: 'Senior Backend Engineer',
+    employer: 'SeniorCorp',
+    experienceLevel: 'experienced_3_plus_yoe',
+    experienceLabel: 'Excluded >2 YOE',
+    isExperienceUnspecified: false,
+    fresherCategory: 'not_fresher_eligible',
+    eligibility: {
+      summary: 'Requires 5+ years.',
+      sourceQuote: '5+ years of backend experience.',
+      accepts2026Grads: false,
+      acceptsFreshers: false,
+      maxExperienceYearsRequired: 5,
+    },
+  })
+  const staff = softwareJob({
+    id: 'job-staff',
+    title: 'Staff Software Engineer',
+    employer: 'StaffCorp',
+    experienceLevel: 'experienced_3_plus_yoe',
+    experienceLabel: 'Excluded >2 YOE',
+    isExperienceUnspecified: false,
+    fresherCategory: 'not_fresher_eligible',
+  })
+  const unknown = softwareJob({
+    id: 'job-unknown',
+    title: 'Software Engineer',
+    employer: 'UnknownCorp',
+    experienceLevel: 'experience_not_specified',
+    fresherCategory: 'experience_not_specified',
+  })
+  const manual = softwareJob({
+    id: 'job-manual',
+    title: 'Software Engineer, New Grad',
+    employer: 'ManualCorp',
+    experienceLevel: 'experienced_3_plus_yoe',
+    experienceLabel: 'Manual review',
+    isExperienceUnspecified: false,
+    fresherCategory: 'not_fresher_eligible',
+    eligibility: {
+      summary: 'Title says new grad but description requires 4 years.',
+      sourceQuote: '4+ years required.',
+      accepts2026Grads: false,
+      acceptsFreshers: false,
+      maxExperienceYearsRequired: 4,
+      isAmbiguous: true,
+    },
+  })
+  const early = softwareJob({
+    id: 'job-early',
+    title: 'Graduate Software Engineer',
+    employer: 'EarlyCorp',
+    experienceLevel: '2026_graduate',
+    experienceLabel: '2026 Batch Eligible',
+    isExperienceUnspecified: false,
+    fresherCategory: 'confirmed_fresher_new_grad',
+    eligibility: {
+      summary: '2026 graduates.',
+      sourceQuote: '2026 graduates welcome.',
+      accepts2026Grads: true,
+      acceptsFreshers: true,
+      maxExperienceYearsRequired: 0,
+    },
+  })
+  const jobs = [senior, staff, unknown, manual, early]
+
+  const renderFeed = () => render(
+    <DiscoverView
+      jobs={jobs}
+      savedJobIds={[]}
+      onToggleSave={vi.fn()}
+      onTrackApplication={vi.fn()}
+    />
+  )
+
+  it('shows senior, staff, unknown-experience, and manual-review software jobs by default', () => {
+    renderFeed()
+    expect(screen.getByText('SeniorCorp')).toBeInTheDocument()
+    expect(screen.getByText('StaffCorp')).toBeInTheDocument()
+    expect(screen.getByText('UnknownCorp')).toBeInTheDocument()
+    expect(screen.getByText('ManualCorp')).toBeInTheDocument()
+    expect(screen.getByText('EarlyCorp')).toBeInTheDocument()
+    expect(screen.getByText(/All software jobs/i)).toBeInTheDocument()
+  })
+
+  it('applies the existing early-career predicate when Early-career jobs only is turned on', () => {
+    renderFeed()
+    fireEvent.click(screen.getByTestId('filter-early-career-only'))
+    expect(screen.getByText('EarlyCorp')).toBeInTheDocument()
+    expect(screen.getByText('UnknownCorp')).toBeInTheDocument()
+    expect(screen.queryByText('SeniorCorp')).not.toBeInTheDocument()
+    expect(screen.queryByText('StaffCorp')).not.toBeInTheDocument()
+    expect(screen.queryByText('ManualCorp')).not.toBeInTheDocument()
+    expect(screen.getByTestId('filter-early-career-only')).toHaveClass('active')
+    expect(screen.getByText(/Senior and manual-review roles are hidden/i)).toBeInTheDocument()
+  })
+
+  it('restores all relevant software jobs when the early-career filter is turned off', () => {
+    renderFeed()
+    const toggle = screen.getByTestId('filter-early-career-only')
+    fireEvent.click(toggle)
+    fireEvent.click(toggle)
+    expect(screen.getByText('SeniorCorp')).toBeInTheDocument()
+    expect(screen.getByText('StaffCorp')).toBeInTheDocument()
+    expect(screen.getByText('UnknownCorp')).toBeInTheDocument()
+    expect(screen.getByText('ManualCorp')).toBeInTheDocument()
+    expect(screen.getByText('EarlyCorp')).toBeInTheDocument()
   })
 })
 

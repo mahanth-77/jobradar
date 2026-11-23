@@ -92,7 +92,7 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
   const [only0To2Yoe, setOnly0To2Yoe] = useState(false)
   const [onlyInternships, setOnlyInternships] = useState(false)
   const [onlyUnspecified, setOnlyUnspecified] = useState(false)
-  const [onlyTargetCriteria, setOnlyTargetCriteria] = useState(true)
+  const [onlyTargetCriteria, setOnlyTargetCriteria] = useState(false)
   const [onlyJavaSpringBoot, setOnlyJavaSpringBoot] = useState(false)
   const [onlyExactJobPages, setOnlyExactJobPages] = useState(false)
   const [provenanceFilter, setProvenanceFilter] = useState<'all' | 'live' | 'sample'>('all')
@@ -213,7 +213,7 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
     setOnly0To2Yoe(false)
     setOnlyInternships(false)
     setOnlyUnspecified(false)
-    setOnlyTargetCriteria(true)
+    setOnlyTargetCriteria(false)
     setOnlyJavaSpringBoot(false)
     setOnlyExactJobPages(false)
     setProvenanceFilter('all')
@@ -237,7 +237,7 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
     onlyInternships ||
     onlyUnspecified ||
     onlyJavaSpringBoot ||
-    !onlyTargetCriteria ||
+    onlyTargetCriteria ||
     onlyExactJobPages ||
     provenanceFilter !== 'all'
 
@@ -362,9 +362,8 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
         if (!isJava) return false
       }
 
-      // Target Results Feed filter (Default: ON)
-      // Enforces strict target criteria: freshers/2026 grads, 0-2 YOE, clearly labeled unspecified exp, and SWE internships
-      // Strictly excludes >2 YOE senior/lead roles, ambiguous/manual-review roles, and closed roles from default feed
+      // Optional early-career filter. Off by default so Discover shows all
+      // relevant software jobs regardless of experience or graduation year.
       if (onlyTargetCriteria) {
         if (selectedStatuses.length === 0) {
           // Default unconstrained view: strictly enforce unified target eligibility predicate
@@ -423,11 +422,11 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
           <span>
             {onlyTargetCriteria ? (
               <>
-                <strong>Target-Results Feed Active:</strong> Showing {filteredJobs.length} eligible software opportunities (0–2 YOE, 2026 graduates, SWE internships, and clearly labeled unconfirmed roles). Excluded closed and &gt;2 YOE roles.
+                <strong>Early-career jobs only:</strong> Showing {filteredJobs.length} software opportunities that match the early-career filter (0–2 YOE, 2026 graduates, SWE internships, and experience-not-specified roles). Senior and manual-review roles are hidden while this filter is on.
               </>
             ) : (
               <>
-                <strong>All Scanned Opportunities:</strong> Showing all {filteredJobs.length} software engineering records across all directory sources (including senior and closed requisitions).
+                <strong>All software jobs:</strong> Showing {filteredJobs.length} software engineering records across all experience levels, graduation years, and seniority. Experience is a filter, not a default exclusion.
               </>
             )}
           </span>
@@ -663,16 +662,20 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
           <button
             type="button"
             className={`filter-pill-btn ${onlyTargetCriteria ? 'active' : ''}`}
-            onClick={() => setOnlyTargetCriteria(!onlyTargetCriteria)}
+            onClick={() => {
+              setOnlyTargetCriteria(!onlyTargetCriteria)
+              setCurrentPage(1)
+            }}
             style={{
               fontWeight: 700,
               background: onlyTargetCriteria ? 'rgba(16, 185, 129, 0.15)' : 'var(--bg-card)',
               borderColor: onlyTargetCriteria ? '#10b981' : 'var(--border-subtle)',
               color: onlyTargetCriteria ? '#10b981' : 'var(--text-secondary)',
             }}
-            title="When active, excludes >2 YOE senior/lead roles and closed roles from cluttering the target feed"
+            title="Optional filter. Shows only early-career software jobs: 0–2 YOE, 2026 graduates, internships, and experience-not-specified roles."
+            data-testid="filter-early-career-only"
           >
-            🎯 Target Results (≤2 YOE & Unspecified)
+            Early-career jobs only
           </button>
           <button
             type="button"

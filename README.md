@@ -1,14 +1,15 @@
-# JobRadar — Personal Developer Job Discovery Application
+# JobRadar — Software Engineering Job Discovery
 
-> A high-integrity, personal job-discovery application built for software engineering students (2026 graduates and candidates with 0–2 years of experience).
+> An India-focused software engineering job discovery platform. It finds relevant software jobs across all experience levels and graduation years. Experience and graduation year are metadata and optional filters, not ingestion exclusions.
 
 ---
 
 ## 1. Product Mission & Engineering Principles
 
-JobRadar solves signal-to-noise ratio in early-career software hiring:
+JobRadar reduces noise in software engineering job search without hiding legitimate roles:
 - **Zero Fabrication**: Never fabricate a job, salary, eligibility condition, deadline, or application URL.
-- **Strict Experience Verification**: Jobs matching 2026 graduates or 0–2 YOE are labeled with explicit source evidence. Jobs with missing or unclear requirements are strictly labeled as **`Experience not specified`** and highlighted with a caution alert—never assumed qualified.
+- **All experience levels**: Internships, graduate programmes, fresher, junior, mid-level, senior, staff, principal, and architect software roles are all in scope. Missing experience is labeled **`Experience not specified`**, never assumed to be fresher.
+- **Optional early-career filter**: 2026 graduates and 0–2 YOE roles can be isolated with an explicit filter. That filter is off by default.
 - **Geographic & Remote Accuracy**: Distinguishes India-based on-site/hybrid, Remote (Restricted to India), and Remote (Worldwide Eligible). Never claims a remote job is available to Indian applicants unless authoritative source evidence exists.
 - **Preserve Provenance**: Direct links to canonical source pages and employer-controlled application portals. No tracking wrappers or affiliate reroutes.
 - **Failure Isolation**: Upstream source timeouts or rate limits do not cause jobs to be marked as closed. Sources are monitored independently.
@@ -129,7 +130,7 @@ npm run build
 - [x] Discover Jobs view with interactive multi-dimensional filters:
   - Search query (title, employer, skills, location).
   - Job categories (SDE, Java Backend, Full-Stack, Frontend, DevOps, SDET, Internships).
-  - Experience levels (2026 Batch, Fresher, 0–1 YOE, 1–2 YOE, and strictly `Experience not specified`).
+  - Experience levels (all levels, including 2026 batch, fresher, 0–2 YOE, 3+ YOE, and `Experience not specified`).
   - Remote eligibility (India Only, Open Worldwide, On-site/Hybrid).
   - Freshness / sorting (Newest, Employer).
 - [x] Detail drawer with verbatim eligibility evidence quotes and raw JSON metadata toggle.
