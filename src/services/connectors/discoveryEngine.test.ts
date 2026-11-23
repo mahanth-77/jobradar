@@ -1,0 +1,120 @@
+import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { DiscoveryEngine } from './discoveryEngine'
+import { SmartRecruitersJobBoardConnector } from './smartRecruitersConnector'
+import { jobRepository } from '../storage/jobRepository'
+import type { IJobSourceConnector } from './types'
+import type { JobSource } from '../../types/source'
+
+const source: JobSource = {
+  id: 'src-incomplete-test',
+  name: 'Incomplete Test',
+  type: 'official_api',
+  baseUrl: 'https://example.com',
+  status: 'healthy',
+  lastSyncAt: null,
+  syncCadenceHours: 24,
+  activeListingsCount: 0,
+  totalDiscoveredCount: 0,
+  failureCountConsecutive: 0,
+  isPermitted: true,
+  requiresAuth: false,
+  notes: 'test',
+}
+
+const listing = (sourceJobId: string) => ({
+  id: `job-${sourceJobId}`,
+  sourceJobId,
+  title: 'Software Engineer',
+  employer: 'TestCo',
+  description: 'Software role',
+  category: 'software_engineer' as const,
+  experienceLevel: 'experience_not_specified' as const,
+  experienceLabel: 'Experience not specified',
+  isExperienceUnspecified: true,
+  eligibility: { summary: 'none', sourceQuote: 'none', accepts2026Grads: false, acceptsFreshers: false },
+  employmentType: 'full_time' as const,
+  workArrangement: 'remote' as const,
+  location: 'Bengaluru',
+  remoteEligibility: 'india_only' as const,
+  allowedCountries: ['India'],
+  originalSourceUrl: `https://example.com/${sourceJobId}`,
+  employerApplyUrl: `https://example.com/${sourceJobId}`,
+  destinationType: 'exact_job_page' as const,
+  sourceName: 'TestCo',
+  sourceId: source.id,
+  isSampleData: false,
+  firstDiscoveredAt: '2026-11-01T00:00:00.000Z',
+  lastCheckedAt: '2026-11-01T00:00:00.000Z',
+  lastChangedAt: '2026-11-01T00:00:00.000Z',
+  verificationStatus: 'Verified' as const,
+  lastVerificationResult: 'active',
+  tags: ['Software'],
+})
+
+describe('DiscoveryEngine incomplete retrieval', () => {
+  beforeEach(() => {
+    localStorage.clear()
+  })
+
+  it('upserts retrieved listings from an incomplete scan without closing previously known jobs', async () => {
+    await jobRepository.upsertJobs(
+      [listing('existing')],
+      { sourceId: source.id, isFullSourceSync: true }
+    )
+
+    const connector: IJobSourceConnector = {
+      sourceInfo: source,
+      checkHealth: async () => ({ healthy: true, message: 'ok' }),
+      fetchListings: async () => ({
+        sourceId: source.id,
+        itemsProcessed: 1,
+        validListings: [listing('retrieved')],
+        errors: ['stopped at safety cap'],
+        durationMs: 1,
+        retrievalIncomplete: true,
+      }),
+      verifyListing: async () => ({ isOpen: true, evidence: 'ok' }),
+    }
+
+    const engine = new DiscoveryEngine()
+    engine.clearConnectors()
+    engine.registerConnector(source.id, connector)
+
+    const report = await engine.runSync({ sourceId: source.id })
+    expect(report.companyScans?.[0]?.outcome).toBe('partial_failure')
+    expect(report.jobsMarkedClosed).toBe(0)
+
+    const jobs = await jobRepository.getJobs()
+    expect(jobs.find(job => job.sourceJobId === 'existing')?.verificationStatus).toBe('Verified')
+    expect(jobs.find(job => job.sourceJobId === 'retrieved')).toBeDefined()
+  })
+
+  it('does not close known jobs when a real SmartRecruiters connector returns an incomplete page', async () => {
+    const sourceId = 'src-sr-freshworks'
+    await jobRepository.upsertJobs(
+      [{ ...listing('existing'), sourceId }],
+      { sourceId, isFullSourceSync: true }
+    )
+    const fetchFn = vi.fn().mockResolvedValue({
+      ok: true,
+      json: async () => ({ content: [{ id: 'retrieved', name: 'Software Engineer', location: { city: 'Bengaluru', country: 'in' }, department: { label: 'Engineering' } }] }),
+    })
+    const connector = new SmartRecruitersJobBoardConnector(
+      { ...source, id: sourceId, name: 'Freshworks' },
+      'freshworks',
+      'Freshworks',
+      fetchFn as any,
+      1
+    )
+    const engine = new DiscoveryEngine()
+    engine.clearConnectors()
+    engine.registerConnector(sourceId, connector)
+
+    const report = await engine.runSync({ sourceId })
+    expect(report.companyScans?.[0]?.outcome).toBe('partial_failure')
+    expect(report.jobsMarkedClosed).toBe(0)
+    const jobs = await jobRepository.getJobs()
+    expect(jobs.find(job => job.sourceJobId === 'existing')?.verificationStatus).toBe('Verified')
+    expect(jobs.find(job => job.sourceJobId === 'retrieved')).toBeDefined()
+  })
+})

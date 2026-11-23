@@ -252,10 +252,73 @@ describe('WorkdayConnector', () => {
     })
 
     const result = await connector.fetchListings()
-    expect(result.errors).toHaveLength(0)
+    expect(result.retrievalIncomplete).toBe(true)
+    expect(result.errors.some(error => error.includes('exceeds unique retrieved'))).toBe(true)
     expect(result.itemsProcessed).toBe(2)
     expect(requestedOffsets).toEqual([0, 1, 2])
     expect(result.validListings).toHaveLength(2)
+  })
+
+  const page = (titles: string[], total: number) =>
+    new Response(
+      JSON.stringify({
+        total,
+        jobPostings: titles.map((title, i) => ({
+          title,
+          externalPath: `/job/${title.replace(/\s+/g, '-')}-${i}`,
+          locationsText: 'Bengaluru, India',
+        })),
+      }),
+      { status: 200, headers: { 'Content-Type': 'application/json' } }
+    )
+
+  it('does not mark a below-cap Workday scan incomplete', async () => {
+    const connector = new WorkdayConnector({
+      sourceInfo: dummySource,
+      tenant: 'adobe',
+      host: 'wd5',
+      site: 'external',
+      employerName: 'Adobe',
+      maxResults: 10,
+      customFetch: (async () => page(['Software Engineer'], 1)) as unknown as typeof fetch,
+    })
+    const result = await connector.fetchListings()
+    expect(result.retrievalIncomplete).not.toBe(true)
+    expect(result.errors).toHaveLength(0)
+    expect(result.itemsProcessed).toBe(1)
+  })
+
+  it('treats a Workday scan exactly at the cap as complete when the provider total matches', async () => {
+    const connector = new WorkdayConnector({
+      sourceInfo: dummySource,
+      tenant: 'adobe',
+      host: 'wd5',
+      site: 'external',
+      employerName: 'Adobe',
+      maxResults: 2,
+      customFetch: (async () => page(['Software Engineer', 'Backend Engineer'], 2)) as unknown as typeof fetch,
+    })
+    const result = await connector.fetchListings()
+    expect(result.retrievalIncomplete).not.toBe(true)
+    expect(result.errors).toHaveLength(0)
+    expect(result.itemsProcessed).toBe(2)
+  })
+
+  it('marks a Workday scan incomplete when the provider total exceeds the safety cap', async () => {
+    const connector = new WorkdayConnector({
+      sourceInfo: dummySource,
+      tenant: 'adobe',
+      host: 'wd5',
+      site: 'external',
+      employerName: 'Adobe',
+      maxResults: 2,
+      customFetch: (async () => page(['Software Engineer', 'Backend Engineer'], 5)) as unknown as typeof fetch,
+    })
+    const result = await connector.fetchListings()
+    expect(result.retrievalIncomplete).toBe(true)
+    expect(result.errors.some(error => error.includes('exceeds unique retrieved'))).toBe(true)
+    expect(result.itemsProcessed).toBe(2)
+    expect(result.validListings.length).toBeGreaterThan(0)
   })
 
   it('instantiates and validates newly automated representative Workday employers Intel, Broadridge, and KLA', async () => {
@@ -331,6 +394,220 @@ describe('WorkdayConnector', () => {
     expect(klaResult.errors).toHaveLength(0)
     expect(klaResult.validListings.length).toBe(1)
     expect(klaResult.validListings[0].employer).toBe('KLA')
+  })
+
+  it('marks a Workday scan incomplete when the provider total is missing at the safety cap', async () => {
+    const connector = new WorkdayConnector({
+      sourceInfo: dummySource,
+      tenant: 'adobe',
+      host: 'wd5',
+      site: 'external',
+      employerName: 'Adobe',
+      maxResults: 2,
+      customFetch: (async () =>
+        new Response(
+          JSON.stringify({
+            jobPostings: [
+              { title: 'Software Engineer', externalPath: '/job/a', locationsText: 'Bengaluru' },
+              { title: 'Backend Engineer', externalPath: '/job/b', locationsText: 'Bengaluru' },
+            ],
+          }),
+          { status: 200, headers: { 'Content-Type': 'application/json' } }
+        )) as unknown as typeof fetch,
+    })
+    const result = await connector.fetchListings()
+    expect(result.retrievalIncomplete).toBe(true)
+    expect(result.itemsProcessed).toBe(2)
+    expect(result.validListings.length).toBeGreaterThan(0)
+  })
+
+  it('treats a genuine empty Workday board as complete', async () => {
+    const connector = new WorkdayConnector({
+      sourceInfo: dummySource,
+      tenant: 'adobe',
+      host: 'wd5',
+      site: 'external',
+      employerName: 'Adobe',
+      maxResults: 10,
+      customFetch: (async () => page([], 0)) as unknown as typeof fetch,
+    })
+    const result = await connector.fetchListings()
+    expect(result.retrievalIncomplete).not.toBe(true)
+    expect(result.errors).toHaveLength(0)
+    expect(result.itemsProcessed).toBe(0)
+  })
+
+  it('marks a short Workday page incomplete when total exceeds the retrieved count', async () => {
+    let calls = 0
+    const connector = new WorkdayConnector({
+      sourceInfo: dummySource,
+      tenant: 'adobe',
+      host: 'wd5',
+      site: 'external',
+      employerName: 'Adobe',
+      maxResults: 10,
+      customFetch: (async () => {
+        calls++
+        return calls === 1 ? page(['Software Engineer'], 5) : page([], 5)
+      }) as unknown as typeof fetch,
+    })
+    const result = await connector.fetchListings()
+    expect(result.retrievalIncomplete).toBe(true)
+    expect(result.itemsProcessed).toBe(1)
+    expect(result.validListings.length).toBe(1)
+  })
+
+  it('marks an empty Workday page incomplete when total exceeds the retrieved count', async () => {
+    let calls = 0
+    const connector = new WorkdayConnector({
+      sourceInfo: dummySource,
+      tenant: 'adobe',
+      host: 'wd5',
+      site: 'external',
+      employerName: 'Adobe',
+      maxResults: 10,
+      customFetch: (async () => {
+        calls++
+        return calls === 1 ? page(['Software Engineer'], 5) : page([], 5)
+      }) as unknown as typeof fetch,
+    })
+    const result = await connector.fetchListings()
+    expect(result.retrievalIncomplete).toBe(true)
+    expect(result.itemsProcessed).toBe(1)
+    expect(result.validListings.length).toBe(1)
+  })
+
+  it('treats a short Workday page as complete when total equals the retrieved count', async () => {
+    const connector = new WorkdayConnector({
+      sourceInfo: dummySource,
+      tenant: 'adobe',
+      host: 'wd5',
+      site: 'external',
+      employerName: 'Adobe',
+      maxResults: 10,
+      customFetch: (async () => page(['Software Engineer', 'Backend Engineer'], 2)) as unknown as typeof fetch,
+    })
+    const result = await connector.fetchListings()
+    expect(result.retrievalIncomplete).not.toBe(true)
+    expect(result.errors).toHaveLength(0)
+    expect(result.itemsProcessed).toBe(2)
+  })
+
+  it('marks a short Workday page incomplete when total is missing', async () => {
+    const connector = new WorkdayConnector({
+      sourceInfo: dummySource,
+      tenant: 'adobe',
+      host: 'wd5',
+      site: 'external',
+      employerName: 'Adobe',
+      maxResults: 10,
+      customFetch: (async () =>
+        new Response(JSON.stringify({ jobPostings: [{ title: 'Software Engineer', externalPath: '/a', locationsText: 'Bengaluru' }] }), { status: 200 })) as unknown as typeof fetch,
+    })
+    const result = await connector.fetchListings()
+    expect(result.retrievalIncomplete).toBe(true)
+    expect(result.validListings.length).toBe(1)
+  })
+
+  it('marks an empty Workday page incomplete when total is missing', async () => {
+    const connector = new WorkdayConnector({
+      sourceInfo: dummySource,
+      tenant: 'adobe',
+      host: 'wd5',
+      site: 'external',
+      employerName: 'Adobe',
+      maxResults: 10,
+      customFetch: (async () => new Response(JSON.stringify({ jobPostings: [] }), { status: 200 })) as unknown as typeof fetch,
+    })
+    const result = await connector.fetchListings()
+    expect(result.retrievalIncomplete).toBe(true)
+  })
+
+  it('does not let a smaller later Workday total erase an earlier larger total', async () => {
+    let calls = 0
+    const connector = new WorkdayConnector({
+      sourceInfo: dummySource,
+      tenant: 'adobe',
+      host: 'wd5',
+      site: 'external',
+      employerName: 'Adobe',
+      maxResults: 10,
+      customFetch: (async () => {
+        calls++
+        const payload = calls === 1
+          ? { total: 5, jobPostings: [{ title: 'Software Engineer', externalPath: '/a', locationsText: 'Bengaluru' }] }
+          : { total: 1, jobPostings: [] }
+        return new Response(JSON.stringify(payload), { status: 200 })
+      }) as unknown as typeof fetch,
+    })
+    const result = await connector.fetchListings()
+    expect(result.retrievalIncomplete).toBe(true)
+    expect(result.itemsProcessed).toBe(1)
+  })
+
+  it('uses a larger later Workday total when judging completeness', async () => {
+    let calls = 0
+    const connector = new WorkdayConnector({
+      sourceInfo: dummySource,
+      tenant: 'adobe',
+      host: 'wd5',
+      site: 'external',
+      employerName: 'Adobe',
+      maxResults: 10,
+      customFetch: (async () => {
+        calls++
+        const payload = calls === 1
+          ? { total: 1, jobPostings: [{ title: 'Software Engineer', externalPath: '/a', locationsText: 'Bengaluru' }, { title: 'Backend Engineer', externalPath: '/b', locationsText: 'Bengaluru' }] }
+          : { total: 2, jobPostings: [] }
+        return new Response(JSON.stringify(payload), { status: 200 })
+      }) as unknown as typeof fetch,
+    })
+    const result = await connector.fetchListings()
+    expect(result.retrievalIncomplete).not.toBe(true)
+    expect(result.itemsProcessed).toBe(2)
+  })
+
+  it('marks a Workday scan incomplete when a valid total is followed by an invalid total', async () => {
+    let calls = 0
+    const connector = new WorkdayConnector({
+      sourceInfo: dummySource,
+      tenant: 'adobe',
+      host: 'wd5',
+      site: 'external',
+      employerName: 'Adobe',
+      maxResults: 10,
+      customFetch: (async () => {
+        calls++
+        const payload = calls === 1
+          ? { total: 3, jobPostings: [{ title: 'Software Engineer', externalPath: '/a', locationsText: 'Bengaluru' }] }
+          : { total: 'bad', jobPostings: [] }
+        return new Response(JSON.stringify(payload), { status: 200 })
+      }) as unknown as typeof fetch,
+    })
+    const result = await connector.fetchListings()
+    expect(result.retrievalIncomplete).toBe(true)
+  })
+
+  it('dedupes Workday postings by externalPath when judging completeness', async () => {
+    const connector = new WorkdayConnector({
+      sourceInfo: dummySource,
+      tenant: 'adobe',
+      host: 'wd5',
+      site: 'external',
+      employerName: 'Adobe',
+      maxResults: 10,
+      customFetch: (async () =>
+        new Response(JSON.stringify({
+          total: 2,
+          jobPostings: [
+            { title: 'Software Engineer', externalPath: '/same', locationsText: 'Bengaluru' },
+            { title: 'Software Engineer', externalPath: '/same', locationsText: 'Bengaluru' },
+          ],
+        }), { status: 200 })) as unknown as typeof fetch,
+    })
+    const result = await connector.fetchListings()
+    expect(result.itemsProcessed).toBe(1)
+    expect(result.retrievalIncomplete).toBe(true)
   })
 })
 

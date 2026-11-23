@@ -140,6 +140,7 @@ export class DiscoveryEngine {
         validListings: [] as any[],
         errors: [] as string[],
         durationMs: 0,
+        retrievalIncomplete: false,
       }
 
       // Execute connector fetch with timeout guard (12 seconds) & bounded retry
@@ -172,7 +173,10 @@ export class DiscoveryEngine {
 
       const scanDuration = Date.now() - scanStartTime
       result.durationMs = scanDuration
-      const isSuccessfulFetch = result.errors.length === 0 && result.itemsProcessed > 0
+      const isSuccessfulFetch =
+        result.errors.length === 0 &&
+        result.itemsProcessed > 0 &&
+        result.retrievalIncomplete !== true
 
       let newCount = 0
       let updatedCount = 0
@@ -196,7 +200,7 @@ export class DiscoveryEngine {
       }
 
       let outcome: ScanOutcome = 'success'
-      if (result.errors.length > 0 && result.validListings.length > 0) {
+      if ((result.errors.length > 0 || result.retrievalIncomplete) && result.validListings.length > 0) {
         outcome = 'partial_failure'
       } else if (result.errors.length > 0 && result.validListings.length === 0) {
         outcome = 'failed'
