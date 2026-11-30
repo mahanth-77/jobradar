@@ -295,7 +295,7 @@ describe('Complete Company Coverage & 2026 Batch Eligibility Verification', () =
 
       expect(atsMap.get('custom_portal')).toBe(319)
       expect(atsMap.get('workday')).toBe(86)
-      expect(atsMap.get('greenhouse')).toBe(23)
+      expect(atsMap.get('greenhouse')).toBe(22)
       expect(atsMap.get('smartrecruiters')).toBe(12)
       expect(atsMap.get('lever')).toBe(7)
       expect(atsMap.get('ashby')).toBe(2)
