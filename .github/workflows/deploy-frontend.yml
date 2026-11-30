@@ -6,6 +6,10 @@ on:
       - master
     paths:
       - 'src/**'
+      - '!src/**/*.test.*'
+      - '!src/**/*.spec.*'
+      - '!src/**/__tests__/**'
+      - '!src/**/test/**'
       - 'public/favicon.svg'
       - 'public/icons.svg'
       - 'index.html'
