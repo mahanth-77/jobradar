@@ -13,7 +13,7 @@ describe('daily publication workflow', () => {
     expect(workflow).toContain('workflow_dispatch:')
     expect(workflow).toContain('npm run scan')
     expect(workflow).toContain('npm run build')
-    expect(workflow).toContain('cloudflare/wrangler-action@9681c2997648301493e78cacbfb790a9f19c833f')
+    expect(workflow).toContain('cloudflare/wrangler-action@da0e0dfe58b7a431659754fdf3f186c529afbe65')
     expect(workflow).toContain('pages deploy dist --project-name jobradar --branch master')
   })
 
