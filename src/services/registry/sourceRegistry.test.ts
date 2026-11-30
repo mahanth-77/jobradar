@@ -11,6 +11,23 @@ describe('Employer Source Registry & Automated Discovery', () => {
     expect(EMPLOYER_SOURCE_REGISTRY.length).toBeGreaterThanOrEqual(40)
   })
 
+  it('uses verified current ATS metadata for Browserbase and quarantines the stale Thoughtworks board', () => {
+    const browserbase = EMPLOYER_SOURCE_REGISTRY.find(r => r.id === 'src-ashby-browserbase')!
+    expect(browserbase.platform).toBe('greenhouse')
+    expect(browserbase.boardToken).toBe('browserbaseinc')
+    expect(browserbase.remoteFriendly).toBe(false)
+
+    const thoughtworks = EMPLOYER_SOURCE_REGISTRY.find(r => r.id === 'src-gh-thoughtworks')!
+    expect(thoughtworks.verifiedWorking).toBe(false)
+  })
+
+  it('limits Sony Workday source metadata to its verified Europe board', () => {
+    const sony = EMPLOYER_SOURCE_REGISTRY.find(r => r.id === 'src-wd-sony')!
+    expect(sony.boardToken).toBe('sonyglobal:wd1:Sony_Europe_Careers')
+    expect(sony.country).toBe('Europe')
+    expect(sony.hiringInIndia).toBe(false)
+  })
+
   it('validates that every employer has valid platform, tokens, and non-empty metadata', () => {
     const validPlatforms = new Set(['greenhouse', 'lever', 'ashby', 'smartrecruiters', 'workday'])
     const seenIds = new Set<string>()
