@@ -23,4 +23,13 @@ describe('daily publication workflow', () => {
     expect(workflow).not.toContain("'public/data/**'")
     expect(workflow).not.toContain("contains(github.event.head_commit.message, '[skip ci]')")
   })
+
+  it('limits automatic frontend deployments to application and build inputs', () => {
+    const workflow = fs.readFileSync(deploymentPath, 'utf-8')
+
+    expect(workflow).toContain("      - 'src/**'")
+    expect(workflow).toContain("      - 'public/**'")
+    expect(workflow).toContain("      - 'package-lock.json'")
+    expect(workflow).toContain('  workflow_dispatch:')
+  })
 })
