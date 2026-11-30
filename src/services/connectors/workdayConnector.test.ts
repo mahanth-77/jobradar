@@ -696,6 +696,30 @@ describe('WorkdayConnector', () => {
     expect(result.retrievalIncomplete).not.toBe(true)
     expect(result.validListings.map(job => job.title)).toContain('Software Engineer')
   })
+  it('bounds retries when Workday continues returning HTTP 429', async () => {
+    let calls = 0
+    const connector = new WorkdayConnector({
+      sourceInfo: dummySource,
+      tenant: 'adobe',
+      host: 'wd5',
+      site: 'external',
+      employerName: 'Adobe',
+      maxResults: 10,
+      customFetch: (async () => {
+        calls++
+        return new Response('rate limited', {
+          status: 429,
+          headers: { 'Retry-After': '0' },
+        })
+      }) as unknown as typeof fetch,
+    })
+
+    const result = await connector.fetchListings()
+    expect(calls).toBe(4)
+    expect(result.errors).toContain('Workday API returned HTTP 429 on page 1 (offset: 0)')
+    expect(result.validListings).toHaveLength(0)
+  })
+
 
 })
 

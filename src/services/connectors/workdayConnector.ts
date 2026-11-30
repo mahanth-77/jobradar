@@ -127,6 +127,7 @@ const WORKDAY_MIN_REQUEST_INTERVAL_MS = 250
 const workdayRequestQueue: Array<() => void> = []
 let activeWorkdayRequests = 0
 let lastWorkdayRequestStartedAt = 0
+let workdayCooldownUntil = 0
 let workdayQueueTimer: ReturnType<typeof setTimeout> | undefined
 
 function drainWorkdayRequestQueue(): void {
@@ -135,7 +136,8 @@ function drainWorkdayRequestQueue(): void {
   while (activeWorkdayRequests < WORKDAY_MAX_CONCURRENT_REQUESTS && workdayRequestQueue.length > 0) {
     const waitMs = Math.max(
       0,
-      lastWorkdayRequestStartedAt + WORKDAY_MIN_REQUEST_INTERVAL_MS - Date.now()
+      lastWorkdayRequestStartedAt + WORKDAY_MIN_REQUEST_INTERVAL_MS - Date.now(),
+      workdayCooldownUntil - Date.now()
     )
     if (waitMs > 0) {
       workdayQueueTimer = setTimeout(() => {
@@ -153,12 +155,15 @@ function drainWorkdayRequestQueue(): void {
   }
 }
 
-function scheduleWorkdayRequest<T>(request: () => Promise<T>): Promise<T> {
+function scheduleWorkdayRequest<T>(request: () => Promise<T>, onResponse?: (value: T) => void): Promise<T> {
   return new Promise<T>((resolve, reject) => {
     workdayRequestQueue.push(() => {
       void Promise.resolve()
         .then(request)
-        .then(resolve, reject)
+        .then(value => {
+          onResponse?.(value)
+          resolve(value)
+        }, reject)
         .finally(() => {
           activeWorkdayRequests--
           drainWorkdayRequestQueue()
@@ -168,9 +173,6 @@ function scheduleWorkdayRequest<T>(request: () => Promise<T>): Promise<T> {
   })
 }
 
-function delay(ms: number): Promise<void> {
-  return new Promise(resolve => setTimeout(resolve, ms))
-}
 
 /**
  * Production connector for Workday unauthenticated public CXS APIs.
@@ -203,27 +205,32 @@ export class WorkdayConnector implements IJobSourceConnector {
     const maxRetries = 3
 
     for (let attempt = 0; ; attempt++) {
-      const response = await scheduleWorkdayRequest(() => this.fetchFn(input, init))
-      if (response.status !== 429 || attempt >= maxRetries) return response
+      const response = await scheduleWorkdayRequest(
+        () => this.fetchFn(input, init),
+        value => {
+          if (!(value instanceof Response) || value.status !== 429) return
 
-      const retryAfter = response.headers.get('Retry-After')
-      let retryDelayMs: number | null = null
-      if (retryAfter) {
-        const seconds = Number(retryAfter)
-        if (Number.isFinite(seconds) && seconds >= 0) {
-          retryDelayMs = seconds * 1000
-        } else {
-          const retryAt = Date.parse(retryAfter)
-          if (Number.isFinite(retryAt)) retryDelayMs = Math.max(0, retryAt - Date.now())
+          const retryAfter = value.headers.get('Retry-After')
+          let retryDelayMs: number | null = null
+          if (retryAfter) {
+            const seconds = Number(retryAfter)
+            if (Number.isFinite(seconds) && seconds >= 0) {
+              retryDelayMs = seconds * 1000
+            } else {
+              const retryAt = Date.parse(retryAfter)
+              if (Number.isFinite(retryAt)) retryDelayMs = Math.max(0, retryAt - Date.now())
+            }
+          }
+
+          // Apply a shared cooldown before releasing the queue slot so other
+          // company connectors stop sending requests while Workday is rate-limiting.
+          const backoffMs = Math.min(30_000, 1_000 * 2 ** attempt)
+          const cooldownMs = Math.min(30_000, retryDelayMs ?? backoffMs) + Math.floor(Math.random() * 250)
+          workdayCooldownUntil = Math.max(workdayCooldownUntil, Date.now() + cooldownMs)
         }
-      }
-
-      // Respect provider guidance; otherwise use capped exponential backoff.
-      // Small jitter prevents multiple company connectors retrying in lockstep.
-      const backoffMs = Math.min(30_000, 1_000 * 2 ** attempt)
+      )
+      if (response.status !== 429 || attempt >= maxRetries) return response
       if (response.body) await response.body.cancel().catch(() => undefined)
-      const waitMs = Math.min(30_000, retryDelayMs ?? backoffMs) + Math.floor(Math.random() * 250)
-      await delay(waitMs)
     }
   }
 
