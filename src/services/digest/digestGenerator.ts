@@ -176,6 +176,9 @@ export function formatDigestAsMarkdown(digest: DailyDigest): string {
 
   lines.push(`# JobRadar Daily Opportunity Digest`)
   lines.push(`**Scan ID:** \`${digest.scanId}\` | **Generated At:** ${digest.generatedAt} | **Status:** ${digest.overallOutcome.toUpperCase()}`)
+  if ([digest.newlyDiscoveredJobs, digest.eligible2026Freshers, digest.indiaEligibleRoles, digest.unspecifiedExperienceRoles, digest.materiallyChangedJobs, digest.confirmedClosedJobs, digest.sourceFailures].some(items => items.length > MAX_MARKDOWN_ITEMS_PER_SECTION)) {
+    lines.push(`*Long sections show at most ${MAX_MARKDOWN_ITEMS_PER_SECTION} entries. Complete records remain available in latest-digest.json and latest-jobs.json.*`)
+  }
   lines.push(``)
 
   if (digest.directoryHealth) {
