@@ -826,7 +826,8 @@ describe('WorkdayConnector', () => {
       site: 'external',
       employerName: 'Adobe',
       maxResults: 10,
-      customFetch: (async () => {
+      customFetch: (async (input: string | URL | Request) => {
+        if (!String(input).endsWith('/jobs')) return new Response('{}', { status: 200 })
         calls++
         if (calls === 1) {
           return new Response('rate limited', {
@@ -834,7 +835,7 @@ describe('WorkdayConnector', () => {
             headers: { 'Retry-After': new Date(Date.now() + 1_100).toUTCString() },
           })
         }
-        return page(['Software Engineer'], 1)
+        return new Response(JSON.stringify({ total: 0, jobPostings: [] }), { status: 200 })
       }) as unknown as typeof fetch,
     })
 
@@ -854,6 +855,10 @@ describe('WorkdayConnector', () => {
     let thirdConnectorCalls = 0
     let firstRateLimitAt = 0
     let thirdConnectorStartedAt = 0
+    let signalFirstStarted!: () => void
+    let signalSecondStarted!: () => void
+    const firstStarted = new Promise<void>(resolve => { signalFirstStarted = resolve })
+    const secondStarted = new Promise<void>(resolve => { signalSecondStarted = resolve })
     let releaseSecond!: (response: Response) => void
 
     const firstConnector = new WorkdayConnector({
@@ -864,6 +869,7 @@ describe('WorkdayConnector', () => {
       employerName: 'Adobe',
       customFetch: (async () => {
         firstConnectorCalls++
+        signalFirstStarted()
         if (firstConnectorCalls === 1) {
           firstRateLimitAt = Date.now()
           return new Response('rate limited', {
@@ -880,9 +886,10 @@ describe('WorkdayConnector', () => {
       host: 'wd1',
       site: 'external',
       employerName: 'Broadcom',
-      customFetch: (() => new Promise<Response>(resolve => {
-        releaseSecond = resolve
-      })) as unknown as typeof fetch,
+      customFetch: (() => {
+        signalSecondStarted()
+        return new Promise<Response>(resolve => { releaseSecond = resolve })
+      }) as unknown as typeof fetch,
     })
     const thirdConnector = new WorkdayConnector({
       sourceInfo: dummySource,
@@ -901,7 +908,7 @@ describe('WorkdayConnector', () => {
       const firstPromise = firstConnector.checkHealth()
       const secondPromise = secondConnector.checkHealth()
       const thirdPromise = thirdConnector.checkHealth()
-      await Promise.resolve()
+      await Promise.all([firstStarted, secondStarted])
       await Promise.resolve()
       await Promise.resolve()
 
