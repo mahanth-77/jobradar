@@ -235,7 +235,7 @@ export class WorkdayConnector implements IJobSourceConnector {
           // Apply a shared cooldown before releasing the queue slot so other
           // company connectors stop sending requests while Workday is rate-limiting.
           const backoffMs = Math.min(30_000, 1_000 * 2 ** attempt)
-          const cooldownMs = Math.min(30_000, retryDelayMs ?? backoffMs) + Math.floor(Math.random() * 250)
+          const cooldownMs = (retryDelayMs ?? backoffMs) + Math.floor(Math.random() * 250)
           workdayCooldownUntil = Math.max(workdayCooldownUntil, Date.now() + cooldownMs)
         },
         this.requestMinIntervalMs
