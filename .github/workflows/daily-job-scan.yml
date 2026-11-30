@@ -11,35 +11,35 @@ on:
         required: false
         default: 'Manual diagnostic check'
 
-# Ensure only one scan runs at a time to prevent race conditions
 concurrency:
   group: jobradar-daily-scan
   cancel-in-progress: false
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
-  scheduled-scan:
-    name: Run Live Job Ingestion & Daily Digest
+  scanner:
+    name: Scan and produce feeds
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
-      contents: write
-
+      contents: read
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        # v4.4.0
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           fetch-depth: 1
 
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        # v4.4.0
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: 22
-          cache: 'npm'
+          cache: npm
 
-      - name: Install dependencies reproducibly
+      - name: Install dependencies
         run: npm ci
 
       - name: Run verification test suite
@@ -50,41 +50,143 @@ jobs:
         env:
           NODE_ENV: production
 
-      - name: Upload Daily Opportunity Digest & Feeds
-        uses: actions/upload-artifact@v4
+      - name: Verify required output files exist
+        run: |
+          set -euo pipefail
+          for f in \
+            public/data/latest-jobs.json \
+            public/data/latest-digest.json \
+            public/data/latest-digest.md \
+            public/data/latest-manifest.json \
+            public/data/canonicalCompanyInventory.json \
+            src/data/canonicalCompanyInventory.json; do
+            if [ ! -f "$f" ]; then
+              echo "::error::Missing required output: $f"
+              exit 1
+            fi
+          done
+
+      - name: Upload scan artifact
+        # v4.6.2
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: daily-opportunity-digest
+          name: daily-scan-feeds
           path: |
             public/data/latest-jobs.json
             public/data/latest-digest.json
             public/data/latest-digest.md
             public/data/latest-manifest.json
-          retention-days: 90
+            public/data/canonicalCompanyInventory.json
+            src/data/canonicalCompanyInventory.json
+          retention-days: 7
+          if-no-files-found: error
 
-      - name: Commit & push updated snapshot feeds
+  publisher:
+    name: Validate and publish feeds
+    needs: scanner
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - name: Check out default branch
+        # v4.4.0
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: master
+          fetch-depth: 1
+
+      - name: Download scan artifact from this run
+        # v4.3.0
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: daily-scan-feeds
+          path: /tmp/scan-artifact
+
+      - name: Set up Node.js
+        # v4.4.0
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      # Validation must complete before any repository file is overwritten.
+      - name: Validate artifact
         run: |
-          git config --global user.name "github-actions[bot]"
-          git config --global user.email "github-actions[bot]@users.noreply.github.com"
-          git add public/data/latest-jobs.json public/data/latest-digest.json public/data/latest-digest.md public/data/latest-manifest.json public/data/canonicalCompanyInventory.json src/data/canonicalCompanyInventory.json
+          npx tsx -e "
+          import { validateArtifactDirectory } from './src/worker/artifactValidator.ts';
+          const result = validateArtifactDirectory('/tmp/scan-artifact');
+          if (!result.ok) {
+            console.error('Artifact validation failed:');
+            for (const e of result.errors) console.error(' -', e);
+            process.exit(1);
+          }
+          console.log('Artifact validation passed');
+          "
+
+      - name: Copy validated files
+        run: |
+          set -euo pipefail
+          mkdir -p public/data src/data
+          cp /tmp/scan-artifact/public/data/latest-jobs.json public/data/
+          cp /tmp/scan-artifact/public/data/latest-digest.json public/data/
+          cp /tmp/scan-artifact/public/data/latest-digest.md public/data/
+          cp /tmp/scan-artifact/public/data/latest-manifest.json public/data/
+          cp /tmp/scan-artifact/public/data/canonicalCompanyInventory.json public/data/
+          cp /tmp/scan-artifact/src/data/canonicalCompanyInventory.json src/data/
+
+      # Data commit is independent of deployment. A failed deploy does not revert the commit.
+      # To retry deployment only, re-run the failed job after the data commit is present on master.
+      - name: Commit and push if changed
+        id: publish
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add \
+            public/data/latest-jobs.json \
+            public/data/latest-digest.json \
+            public/data/latest-digest.md \
+            public/data/latest-manifest.json \
+            public/data/canonicalCompanyInventory.json \
+            src/data/canonicalCompanyInventory.json
           if git diff --staged --quiet; then
-            echo "No data changes to commit."
-          else
-            git commit -m "chore(data): automated daily job scan [skip ci]"
-            if ! git push origin HEAD; then
-              echo "::error::Failed to publish updated feeds to repository default branch. Check GITHUB_TOKEN write permissions."
-              exit 1
-            fi
-            echo "Feeds successfully committed and published to repository default branch."
+            echo "No changes to publish."
+            echo "published=false" >> "$GITHUB_OUTPUT"
+            exit 0
           fi
+          git commit -m "chore(data): automated daily job scan [skip ci]"
+          git pull --rebase origin master
+          git push origin HEAD:master
+          echo "published=true" >> "$GITHUB_OUTPUT"
 
       - name: Build production bundle with the refreshed feed
+        id: build
+        continue-on-error: true
         run: npm run build
         env:
           VITE_REMOTE_FEED_BASE_URL: https://raw.githubusercontent.com/mahanth-77/jobradar/master/public/data
 
       - name: Deploy refreshed feed to Cloudflare Pages
-        uses: cloudflare/wrangler-action@v3
+        id: deploy
+        if: steps.build.outcome == 'success'
+        continue-on-error: true
+        # v3.9.0
+        uses: cloudflare/wrangler-action@9681c2997648301493e78cacbfb790a9f19c833f
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           command: pages deploy dist --project-name jobradar --branch master
+
+      - name: Report deployment status
+        if: always()
+        run: |
+          set -euo pipefail
+          if [ "${{ steps.build.outcome }}" != "success" ] || [ "${{ steps.deploy.outcome }}" != "success" ]; then
+            echo "::error::Data commit succeeded or was unchanged, but build or deployment failed. Re-run the publisher job to retry deployment. Do not revert the data commit."
+            exit 1
+          fi
+          echo "Build and deployment succeeded."
