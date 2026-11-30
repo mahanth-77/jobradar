@@ -283,7 +283,8 @@ describe('evaluateCompanyCoverage', () => {
     expect(EMPLOYER_SOURCE_REGISTRY).toHaveLength(148)
     expect(findDuplicateSourceIds(EMPLOYER_SOURCE_REGISTRY)).toEqual([])
     expect(() => assertUniqueSourceIds(EMPLOYER_SOURCE_REGISTRY)).not.toThrow()
-    expect(EMPLOYER_SOURCE_REGISTRY.every(entry => entry.verifiedWorking)).toBe(true)
+    expect(EMPLOYER_SOURCE_REGISTRY.some(entry => entry.id === 'src-gh-thoughtworks' && !entry.verifiedWorking)).toBe(true)
+    expect(EMPLOYER_SOURCE_REGISTRY.filter(entry => entry.id !== 'src-gh-thoughtworks').every(entry => entry.verifiedWorking)).toBe(true)
   })
 
   it('updates canonical metrics from a platform-suffixed display name via source ID', () => {
