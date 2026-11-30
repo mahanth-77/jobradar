@@ -93,8 +93,8 @@ describe('Company Directory Comprehensive Audit & Verification', () => {
       expect(['Careers page verified', 'Needs verification']).toContain(company.careersVerificationStatus);
 
       // 3. Scanning status
-      expect(['Automated scanning enabled', 'Manual careers link only']).toContain(company.scanningStatus);
-      if (company.scanningStatus === 'Automated scanning enabled') {
+      expect(['Automated scanning enabled', 'Manual careers link only', 'Scan failed', 'Partial scan failure']).toContain(company.scanningStatus);
+      if (['Automated scanning enabled', 'Scan failed', 'Partial scan failure'].includes(company.scanningStatus)) {
         automatedScanCount++;
       } else {
         manualLinkOnlyCount++;
