@@ -7,7 +7,7 @@ const MAX_MARKDOWN_ITEMS_PER_SECTION = 100
 const MAX_MARKDOWN_TEXT_LENGTH = 500
 
 function boundedText(value: string, maxLength = MAX_MARKDOWN_TEXT_LENGTH): string {
-  const normalized = String(value ?? '').replace(/\\s+/g, ' ').trim()
+  const normalized = String(value ?? '').replace(/\s+/g, ' ').trim()
   return normalized.length > maxLength ? `${normalized.slice(0, maxLength - 1)}…` : normalized
 }
 
