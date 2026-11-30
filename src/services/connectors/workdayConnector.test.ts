@@ -567,6 +567,40 @@ describe('WorkdayConnector', () => {
     expect(result.itemsProcessed).toBe(2)
   })
 
+  it('ignores zero totals returned by Workday after the first page', async () => {
+    const requestedOffsets: number[] = []
+    const connector = new WorkdayConnector({
+      sourceInfo: dummySource,
+      tenant: 'adobe',
+      host: 'wd5',
+      site: 'external',
+      employerName: 'Adobe',
+      maxResults: 10,
+      customFetch: (async (_url: string | URL | Request, init?: RequestInit) => {
+        const body = init?.body ? JSON.parse(String(init.body)) as { offset?: number } : {}
+        if (!String(_url).endsWith('/jobs')) return new Response('{}', { status: 200 })
+        const offset = body.offset ?? 0
+        requestedOffsets.push(offset)
+        const payload = {
+          total: offset === 0 ? 3 : 0,
+          jobPostings: [{
+            title: 'Software Engineer',
+            externalPath: `/job/engineer-${offset}`,
+            locationsText: 'Bengaluru, India',
+          }],
+        }
+        return new Response(JSON.stringify(payload), {
+          status: 200,
+          headers: { 'Content-Type': 'application/json' },
+        })
+      }) as unknown as typeof fetch,
+    })
+    const result = await connector.fetchListings()
+    expect(requestedOffsets).toEqual([0, 1, 2])
+    expect(result.itemsProcessed).toBe(3)
+    expect(result.retrievalIncomplete).not.toBe(true)
+  })
+
   it('marks a Workday scan incomplete when a valid total is followed by an invalid total', async () => {
     let calls = 0
     const connector = new WorkdayConnector({
