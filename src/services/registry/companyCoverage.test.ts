@@ -1,8 +1,9 @@
 import { describe, expect, it } from 'vitest'
 import type { CanonicalCompanyRecord } from '../../types/canonicalCompany'
+import canonicalInventory from '../../data/canonicalCompanyInventory.json'
 import type { CompanyScanResult } from '../connectors/discoveryEngine'
 import type { EmployerSourceDefinition } from './sourceRegistry'
-import { evaluateCompanyCoverage, applyScanMetricsToInventory } from './companyCoverage'
+import { evaluateCompanyCoverage, applyScanMetricsToInventory, resolveScanAttribution } from './companyCoverage'
 import { EMPLOYER_SOURCE_REGISTRY, assertUniqueSourceIds, findDuplicateSourceIds } from './sourceRegistry'
 
 const company = (overrides: Partial<CanonicalCompanyRecord> = {}): CanonicalCompanyRecord => ({
@@ -277,6 +278,17 @@ describe('evaluateCompanyCoverage', () => {
     expect(result.errors).toContain('Conflicting duplicate source ID in registry: src-alpha')
     expect(result.errors.some(error => error.includes('conflicting duplicate source ID'))).toBe(true)
     expect(result.directoryHealth.automatedSuccesses).toBe(0)
+  })
+
+  it('keeps Browserbase supplemental until it is deliberately added to the canonical directory', () => {
+    const attribution = resolveScanAttribution(
+      scan({ sourceId: 'src-ashby-browserbase', companyName: 'Browserbase' }),
+      EMPLOYER_SOURCE_REGISTRY,
+      canonicalInventory as unknown as CanonicalCompanyRecord[]
+    )
+    expect(canonicalInventory).toHaveLength(452)
+    expect(EMPLOYER_SOURCE_REGISTRY.find(entry => entry.id === 'src-ashby-browserbase')?.verifiedWorking).toBe(true)
+    expect(attribution.kind).toBe('supplemental')
   })
 
   it('keeps the live registry unique and verified sources representable', () => {
