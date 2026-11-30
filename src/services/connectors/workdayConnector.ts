@@ -339,9 +339,9 @@ export class WorkdayConnector implements IJobSourceConnector {
             contradictoryTotal = true
             totalDiagnostics.push(`page=${page}, offset=${offset}, reportedTotal=${String(reportedTotal)}, baselineTotal=${maxTotal}`)
           }
-        } else if (reportedTotal === 0 && payload.jobPostings.length > 0) {
-          // A zero total paired with actual postings is not a trustworthy empty-board signal.
-          // Treat it as missing metadata and continue pagination until a positive total or empty page.
+        } else if (reportedTotal === 0 && (payload.jobPostings.length > 0 || postings.length > 0)) {
+          // A zero total paired with postings already observed is not a trustworthy empty-board signal.
+          // Keep it as missing metadata; only a genuinely empty first response confirms an empty board.
         } else if (maxTotal !== null && maxTotal > 0 && reportedTotal === 0) {
           // Workday commonly reports the real total on page one, then 0 on later pages.
           // Treat that later zero as omitted metadata, not evidence that the board shrank.
