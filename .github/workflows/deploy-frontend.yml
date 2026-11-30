@@ -8,6 +8,7 @@ on:
       - 'src/**'
       - '!src/**/*.test.*'
       - '!src/**/*.spec.*'
+      - '!src/data/canonicalCompanyInventory.json'
       - '!src/**/__tests__/**'
       - '!src/**/test/**'
       - 'public/favicon.svg'
