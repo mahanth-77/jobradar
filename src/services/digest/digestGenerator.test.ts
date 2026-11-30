@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { generateDailyDigest, formatDigestAsMarkdown } from './digestGenerator'
+import { generateDailyDigest, formatDigestAsMarkdown, formatDigestForGitHubStepSummary } from './digestGenerator'
 import type { JobListing } from '../../types/job'
 import type { DiscoverySyncReport } from '../connectors/discoveryEngine'
 
@@ -180,5 +180,43 @@ describe('digestGenerator', () => {
 
     // Confirm closed job is present in confirmedClosedJobs
     expect(digest.confirmedClosedJobs.some(j => j.id === 'src-gh-cloudsek-6222340004')).toBe(true)
+  })
+
+  it('bounds Markdown report sections while preserving complete digest arrays and counts', () => {
+    const manyJobs = Array.from({ length: 150 }, (_, index) => ({
+      ...baseJob,
+      id: `digest-large-${index}`,
+      sourceJobId: `digest-large-${index}`,
+      title: `Graduate Software Engineer ${index}`,
+    }))
+    const digest = generateDailyDigest(manyJobs, [], mockSyncReport, 'large-digest')
+    const markdown = formatDigestAsMarkdown(digest)
+
+    expect(digest.newlyDiscoveredJobs).toHaveLength(150)
+    expect(digest.eligible2026Freshers).toHaveLength(150)
+    expect(digest.indiaEligibleRoles).toHaveLength(150)
+    expect(digest.summaryCounts.newlyDiscoveredCount).toBe(150)
+    expect(markdown).toContain('Long sections show at most 100 entries')
+    expect(markdown.length).toBeLessThan(500_000)
+  })
+
+  it('keeps the GitHub step summary small even with very long source errors', () => {
+    const digest = generateDailyDigest([], [], {
+      ...mockSyncReport,
+      outcome: 'partial_failure',
+      scans: Array.from({ length: 150 }, (_, index) => ({
+        ...mockSyncReport.scans[0],
+        id: `scan-${index}`,
+        sourceId: `source-${index}`,
+        sourceName: `Source ${index}`,
+        outcome: 'failed' as const,
+        errorDetails: 'connector error '.repeat(1000),
+      })),
+    }, 'large-summary')
+    const summary = formatDigestForGitHubStepSummary(digest)
+
+    expect(summary.length).toBeLessThan(10_000)
+    expect(summary).toContain('Source failures (first 10)')
+    expect(summary).toContain('additional failures')
   })
 })
