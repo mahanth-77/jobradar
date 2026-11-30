@@ -28,6 +28,8 @@ describe('daily publication workflow', () => {
     const workflow = fs.readFileSync(deploymentPath, 'utf-8')
 
     expect(workflow).toContain("      - 'src/**'")
+    expect(workflow).toContain("      - '!src/**/*.test.*'")
+    expect(workflow).toContain("      - '!src/**/*.spec.*'")
     expect(workflow).toContain("      - 'public/favicon.svg'")
     expect(workflow).toContain("      - 'public/icons.svg'")
     expect(workflow).toContain("      - 'package-lock.json'")
