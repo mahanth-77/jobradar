@@ -14,8 +14,8 @@ Experience level and graduation year are metadata and optional filters. They are
 |--------|------:|
 | Canonical companies | 452 |
 | Source registry entries | 148 |
-| Companies with automated integrations configured | 103 |
-| Companies without automated integrations | 349 |
+| Companies with automated integrations configured | 102 |
+| Companies without automated integrations | 350 |
 
 **Important:** A configured automated integration means a public endpoint has been registered and the connector can attempt to scan it. It does not mean a successful production scan has completed, that every company currently has open jobs, or that the full job board was retrieved. Many Workday boards exceed the connector's retrieval limit.
 
@@ -102,7 +102,7 @@ See [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) for contributor workflows.
 
 The production site is deployed to Cloudflare Pages from the `master` branch via the `deploy-frontend.yml` workflow. The daily scan workflow (`daily-job-scan.yml`) runs tests, executes the scan worker, and commits updated feed snapshots back to the repository.
 
-Phase 2 company integrations currently live on the `fix/coverage-gate-attribution` branch and are not yet merged into `master`. Production therefore does not yet include the most recent automated sources.
+The `master` branch is the canonical release branch. Ongoing source verification, connector reliability work, and additional employer discovery are tracked through GitHub issues and pull requests. Merged frontend changes deploy through the frontend workflow; refreshed job feeds are published by the daily scan workflow.
 
 ## Known limitations
 
