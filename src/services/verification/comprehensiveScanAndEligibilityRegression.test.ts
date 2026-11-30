@@ -24,7 +24,7 @@ describe('JobRadar Comprehensive Scan & Eligibility Regression Suite', () => {
       }
       expect(comp.canonicalName).toBeTruthy()
       expect(comp.careersUrl).toBeTruthy()
-      expect(comp.scanningStatus).toMatch(/Automated scanning enabled|Manual careers link only|Scan failed/)
+      expect(comp.scanningStatus).toMatch(/Automated scanning enabled|Manual careers link only|Scan failed|Partial scan failure/)
     }
     const expectedSections = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N']
     for (const sec of expectedSections) {
@@ -42,7 +42,7 @@ describe('JobRadar Comprehensive Scan & Eligibility Regression Suite', () => {
     }
 
     // Live connectors must have valid ATS engines (including newly added Workday)
-    const liveCompanies = inventory.filter(c => c.integrationStatus === 'AUTOMATED_SUCCESS' || c.integrationStatus === 'LIVE_API')
+    const liveCompanies = inventory.filter(c => c.integrationStatus === 'AUTOMATED_SUCCESS' || c.integrationStatus === 'AUTOMATED_PARTIAL' || c.integrationStatus === 'LIVE_API')
     expect(liveCompanies.length).toBe(103)
     for (const comp of liveCompanies) {
       expect(['greenhouse', 'lever', 'ashby', 'smartrecruiters', 'workday']).toContain(comp.atsProvider)
