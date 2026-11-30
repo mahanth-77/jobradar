@@ -35,6 +35,8 @@ Each connector implements a common interface and returns structured postings wit
 
 An automated integration is recorded when a source is added to the registry and the corresponding inventory record is updated to `AUTOMATED_SUCCESS`. This configuration step does not imply that a production scan has succeeded.
 
+Browserbase is currently a verified supplemental source: it is registered and scanned, but it is not one of the 452 canonical directory companies. Its scan is therefore reported in supplemental-source metrics and does not increase canonical coverage. Add it to the canonical inventory only through a separately reviewed directory expansion.
+
 ## Attribution
 
 `resolveScanAttribution` (in the company coverage module) maps a scan result to a canonical company. It rejects:
