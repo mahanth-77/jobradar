@@ -1,0 +1,63 @@
+name: Suggest a company or careers source
+description: Suggest a software engineering employer missing from JobRadar
+title: "[Company source]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Suggesting a company is welcome even when you cannot find its public ATS endpoint. Maintainers will verify the source before adding automated scanning. Do not submit credentials, private data, or links that require login.
+  - type: input
+    id: company
+    attributes:
+      label: Company name
+      placeholder: Example Company
+    validations:
+      required: true
+  - type: input
+    id: careers_url
+    attributes:
+      label: Official careers page
+      description: Use the company's own domain where possible.
+      placeholder: https://company.example/careers
+    validations:
+      required: true
+  - type: input
+    id: jobs_url
+    attributes:
+      label: Public job board or ATS URL (if known)
+      description: Leave blank if you only found the official careers page.
+      placeholder: https://company.example/jobs
+    validations:
+      required: false
+  - type: input
+    id: ats
+    attributes:
+      label: ATS provider (if known)
+      placeholder: Greenhouse, Lever, Workday, Ashby, SmartRecruiters, custom, unknown
+    validations:
+      required: false
+  - type: input
+    id: region
+    attributes:
+      label: Hiring regions
+      placeholder: India, United States, Remote, Global
+    validations:
+      required: false
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence that the company hires software engineering roles
+      description: Link to relevant public job listings or describe what you found.
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I checked that this company is not already in JobRadar's directory.
+          required: true
+        - label: These links are public and do not require authentication.
+          required: true
+        - label: I have not used or included credentials, private data, or bypassed access controls.
+          required: true
