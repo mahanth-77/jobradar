@@ -12,7 +12,7 @@ export const APPROVED_FILES = [
 
 export const SIZE_LIMITS: Record<string, number> = {
   'public/data/latest-jobs.json': 50 * 1024 * 1024,
-  'public/data/latest-digest.json': 5 * 1024 * 1024,
+  'public/data/latest-digest.json': 16 * 1024 * 1024,
   'public/data/latest-digest.md': 2 * 1024 * 1024,
   'public/data/latest-manifest.json': 1 * 1024 * 1024,
   'public/data/canonicalCompanyInventory.json': 5 * 1024 * 1024,
