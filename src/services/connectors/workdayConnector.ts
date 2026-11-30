@@ -122,6 +122,56 @@ export function normalizeWorkdayEmploymentType(title: string, _timeType?: string
   return 'full_time'
 }
 
+const WORKDAY_MAX_CONCURRENT_REQUESTS = 2
+const WORKDAY_MIN_REQUEST_INTERVAL_MS = 250
+const workdayRequestQueue: Array<() => void> = []
+let activeWorkdayRequests = 0
+let lastWorkdayRequestStartedAt = 0
+let workdayQueueTimer: ReturnType<typeof setTimeout> | undefined
+
+function drainWorkdayRequestQueue(): void {
+  if (workdayQueueTimer) return
+
+  while (activeWorkdayRequests < WORKDAY_MAX_CONCURRENT_REQUESTS && workdayRequestQueue.length > 0) {
+    const waitMs = Math.max(
+      0,
+      lastWorkdayRequestStartedAt + WORKDAY_MIN_REQUEST_INTERVAL_MS - Date.now()
+    )
+    if (waitMs > 0) {
+      workdayQueueTimer = setTimeout(() => {
+        workdayQueueTimer = undefined
+        drainWorkdayRequestQueue()
+      }, waitMs)
+      return
+    }
+
+    const run = workdayRequestQueue.shift()
+    if (!run) return
+    activeWorkdayRequests++
+    lastWorkdayRequestStartedAt = Date.now()
+    run()
+  }
+}
+
+function scheduleWorkdayRequest<T>(request: () => Promise<T>): Promise<T> {
+  return new Promise<T>((resolve, reject) => {
+    workdayRequestQueue.push(() => {
+      void Promise.resolve()
+        .then(request)
+        .then(resolve, reject)
+        .finally(() => {
+          activeWorkdayRequests--
+          drainWorkdayRequestQueue()
+        })
+    })
+    drainWorkdayRequestQueue()
+  })
+}
+
+function delay(ms: number): Promise<void> {
+  return new Promise(resolve => setTimeout(resolve, ms))
+}
+
 /**
  * Production connector for Workday unauthenticated public CXS APIs.
  * Endpoint pattern: POST https://<tenant>.<host>.myworkdayjobs.com/wday/cxs/<tenant>/<site>/jobs
@@ -149,6 +199,33 @@ export class WorkdayConnector implements IJobSourceConnector {
     return this.customFetch || (typeof fetch !== 'undefined' ? fetch : (globalThis.fetch as typeof fetch))
   }
 
+  private async fetchWithRateLimit(input: RequestInfo | URL, init?: RequestInit): Promise<Response> {
+    const maxRetries = 3
+
+    for (let attempt = 0; ; attempt++) {
+      const response = await scheduleWorkdayRequest(() => this.fetchFn(input, init))
+      if (response.status !== 429 || attempt >= maxRetries) return response
+
+      const retryAfter = response.headers.get('Retry-After')
+      let retryDelayMs: number | null = null
+      if (retryAfter) {
+        const seconds = Number(retryAfter)
+        if (Number.isFinite(seconds) && seconds >= 0) {
+          retryDelayMs = seconds * 1000
+        } else {
+          const retryAt = Date.parse(retryAfter)
+          if (Number.isFinite(retryAt)) retryDelayMs = Math.max(0, retryAt - Date.now())
+        }
+      }
+
+      // Respect provider guidance; otherwise use capped exponential backoff.
+      // Small jitter prevents multiple company connectors retrying in lockstep.
+      const backoffMs = Math.min(30_000, 1_000 * 2 ** attempt)
+      const waitMs = Math.min(30_000, retryDelayMs ?? backoffMs) + Math.floor(Math.random() * 250)
+      await delay(waitMs)
+    }
+  }
+
   private get baseUrl(): string {
     return `https://${this.tenant}.${this.host}.myworkdayjobs.com/wday/cxs/${this.tenant}/${this.site}`
   }
@@ -156,7 +233,7 @@ export class WorkdayConnector implements IJobSourceConnector {
   async checkHealth(): Promise<{ healthy: boolean; message: string }> {
     const url = `${this.baseUrl}/jobs`
     try {
-      const res = await this.fetchFn(url, {
+      const res = await this.fetchWithRateLimit(url, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -209,7 +286,7 @@ export class WorkdayConnector implements IJobSourceConnector {
       while ((maxTotal === null || offset < maxTotal) && page < MAX_PAGES && postings.length < this.maxResults) {
         page++
         const fetchLimit = Math.min(PAGE_SIZE, this.maxResults - postings.length)
-        const response = await this.fetchFn(url, {
+        const response = await this.fetchWithRateLimit(url, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
@@ -331,7 +408,7 @@ export class WorkdayConnector implements IJobSourceConnector {
           batch.map(async (cand) => {
             try {
               const detailUrl = `${this.baseUrl}${cand.item.externalPath}`
-              const detailRes = await this.fetchFn(detailUrl, {
+              const detailRes = await this.fetchWithRateLimit(detailUrl, {
                 headers: {
                   'Accept': 'application/json',
                   'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36',
