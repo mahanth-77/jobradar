@@ -30,6 +30,7 @@ jobs:
         # v4.4.0
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
+          persist-credentials: false
           fetch-depth: 1
 
       - name: Set up Node.js
@@ -93,6 +94,7 @@ jobs:
         # v4.4.0
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
+          persist-credentials: false
           ref: master
           fetch-depth: 1
 
@@ -142,6 +144,8 @@ jobs:
       # To retry deployment only, re-run the failed job after the data commit is present on master.
       - name: Commit and push if changed
         id: publish
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
@@ -159,8 +163,10 @@ jobs:
             exit 0
           fi
           git commit -m "chore(data): automated daily job scan [skip ci]"
-          git pull --rebase origin master
-          git push origin HEAD:master
+          AUTH_HEADER="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          git -c http.https://github.com/.extraheader="$AUTH_HEADER" pull --rebase origin master
+          git -c http.https://github.com/.extraheader="$AUTH_HEADER" push origin HEAD:master
+          unset AUTH_HEADER
           echo "published=true" >> "$GITHUB_OUTPUT"
 
       - name: Build production bundle with the refreshed feed
