@@ -543,6 +543,7 @@ describe('WorkdayConnector', () => {
     const result = await connector.fetchListings()
     expect(result.retrievalIncomplete).toBe(true)
     expect(result.itemsProcessed).toBe(1)
+    expect(result.errors.join(' ')).toContain('page=2, offset=1, reportedTotal=1, baselineTotal=5')
   })
 
   it('uses a larger later Workday total when judging completeness', async () => {
