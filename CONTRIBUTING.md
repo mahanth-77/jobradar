@@ -42,7 +42,8 @@ Follow this pattern when practical.
 
 ## Connector and company contributions
 
-- Only add companies with a verified public, unauthenticated endpoint that matches an existing connector.
+- To suggest a missing employer, open a **Suggest a company or careers source** issue. An official careers page is enough for a suggestion; maintainers will verify whether a public job endpoint exists.
+- For a pull request that adds automated scanning, include evidence for a verified public, unauthenticated endpoint that matches an existing connector.
 - Do not fabricate endpoints, job counts, or first-party evidence.
 - Do not weaken the Workday 500-job cap or incomplete-scan safeguards.
 - Keep both inventory JSON copies byte-identical.
