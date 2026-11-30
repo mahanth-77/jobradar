@@ -215,7 +215,7 @@ export class SmartRecruitersJobBoardConnector implements IJobSourceConnector {
     companyIdentifier: string,
     companyName?: string,
     customFetch?: typeof fetch,
-    maxPages: number = 7
+    maxPages: number = 60
   ) {
     this.sourceInfo = sourceInfo
     this.companyIdentifier = companyIdentifier.trim()
