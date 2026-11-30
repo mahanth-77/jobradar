@@ -1,7 +1,6 @@
 name: Suggest a company or careers source
 description: Suggest a software engineering employer missing from JobRadar
 title: "[Company source]: "
-labels: ["company-source"]
 body:
   - type: markdown
     attributes:
