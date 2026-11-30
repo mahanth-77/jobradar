@@ -1633,6 +1633,22 @@ export const EMPLOYER_SOURCE_REGISTRY: EmployerSourceDefinition[] = [
     notes: 'Health technology. Official careers guidance names philips.wd3.myworkdayjobs.com/jobs-and-careers as a legitimate apply site. Public board exceeds the 500-job retrieval cap.',
     tier: 1,
   },
+  {
+    id: 'src-workday-cohesity',
+    companyName: 'Cohesity',
+    platform: 'workday',
+    boardToken: 'cohesity:wd5:Cohesity_Careers',
+    workdayConfig: { tenant: 'cohesity', host: 'wd5', site: 'Cohesity_Careers' },
+    careersUrl: 'https://www.cohesity.com/company/careers/',
+    headquarters: 'San Jose, CA',
+    country: 'United States',
+    category: 'global_enterprise',
+    hiringInIndia: true,
+    remoteFriendly: true,
+    verifiedWorking: true,
+    notes: 'AI-powered data security and management. Official careers page links to cohesity.wd5.myworkdayjobs.com/Cohesity_Careers. Public board is under the 500-job retrieval cap.',
+    tier: 1,
+  },
   // ==========================================
   // PHASE 7: NEWLY EXPANDED AUTOMATED CANONICAL CONNECTORS (32 EMPLOYERS)
   // ==========================================
