@@ -335,6 +335,9 @@ export class WorkdayConnector implements IJobSourceConnector {
         const validTotal = typeof reportedTotal === 'number' && Number.isFinite(reportedTotal) && reportedTotal >= 0
         if (!validTotal) {
           if (maxTotal !== null) contradictoryTotal = true
+        } else if (maxTotal !== null && maxTotal > 0 && reportedTotal === 0) {
+          // Workday commonly reports the real total on page one, then 0 on later pages.
+          // Treat that later zero as omitted metadata, not evidence that the board shrank.
         } else if (maxTotal !== null && reportedTotal < maxTotal) {
           contradictoryTotal = true
         } else {
