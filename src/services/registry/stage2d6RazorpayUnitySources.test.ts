@@ -135,13 +135,13 @@ describe('Stage 2D.6 — Razorpay Greenhouse and Unity Workday sources', () => {
     expect(f5.integrationStatus).toBe('AUTOMATED_SUCCESS')
     expect(f5.atsProvider).toBe('workday')
 
-    for (const name of ['Qualcomm', 'Zepto', 'CleverTap', 'Applied Materials', 'Airbus', 'Fi']) {
+    for (const name of ['Qualcomm', 'Zepto', 'CleverTap', 'Applied Materials', 'Fi']) {
       const record = byName.get(name)
       expect(record, name).toBeDefined()
       expect(record!.integrationStatus).not.toBe('AUTOMATED_SUCCESS')
       expect(record!.scanningStatus).toBe('Manual careers link only')
     }
 
-    expect(canonicalInventory.filter(c => c.integrationStatus === 'AUTOMATED_SUCCESS')).toHaveLength(96)
+    expect(canonicalInventory.filter(c => c.integrationStatus === 'AUTOMATED_SUCCESS')).toHaveLength(99)
   })
 })

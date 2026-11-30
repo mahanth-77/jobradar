@@ -280,7 +280,7 @@ describe('evaluateCompanyCoverage', () => {
   })
 
   it('keeps the live registry unique and verified sources representable', () => {
-    expect(EMPLOYER_SOURCE_REGISTRY).toHaveLength(141)
+    expect(EMPLOYER_SOURCE_REGISTRY).toHaveLength(144)
     expect(findDuplicateSourceIds(EMPLOYER_SOURCE_REGISTRY)).toEqual([])
     expect(() => assertUniqueSourceIds(EMPLOYER_SOURCE_REGISTRY)).not.toThrow()
     expect(EMPLOYER_SOURCE_REGISTRY.every(entry => entry.verifiedWorking)).toBe(true)
