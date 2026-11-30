@@ -56,9 +56,9 @@ export function assertUniqueSourceIds(registry: EmployerSourceDefinition[]): voi
 }
 
 /**
- * Curated registry of verified legitimate public ATS job boards across
- * Greenhouse, Lever, and Ashby. Every single entry has been verified to return
- * valid JSON payloads without requiring paid credentials or scraping.
+ * Curated registry of official ATS sources. Only entries marked verifiedWorking
+ * are instantiated by the discovery engine; unverified entries remain recorded
+ * for provenance while they are quarantined from automated scans.
  */
 export const EMPLOYER_SOURCE_REGISTRY: EmployerSourceDefinition[] = [
   // ==========================================
