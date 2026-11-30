@@ -299,6 +299,7 @@ export class WorkdayConnector implements IJobSourceConnector {
       let page = 0
       let maxTotal: number | null = null
       let contradictoryTotal = false
+      const totalDiagnostics: string[] = []
       const postings: WorkdayJobPostingSummary[] = []
       const seenPaths = new Set<string>()
 
@@ -334,12 +335,16 @@ export class WorkdayConnector implements IJobSourceConnector {
         const reportedTotal = payload.total
         const validTotal = typeof reportedTotal === 'number' && Number.isFinite(reportedTotal) && reportedTotal >= 0
         if (!validTotal) {
-          if (maxTotal !== null) contradictoryTotal = true
+          if (maxTotal !== null) {
+            contradictoryTotal = true
+            totalDiagnostics.push(`page=${page}, offset=${offset}, reportedTotal=${String(reportedTotal)}, baselineTotal=${maxTotal}`)
+          }
         } else if (maxTotal !== null && maxTotal > 0 && reportedTotal === 0) {
           // Workday commonly reports the real total on page one, then 0 on later pages.
           // Treat that later zero as omitted metadata, not evidence that the board shrank.
         } else if (maxTotal !== null && reportedTotal < maxTotal) {
           contradictoryTotal = true
+          totalDiagnostics.push(`page=${page}, offset=${offset}, reportedTotal=${reportedTotal}, baselineTotal=${maxTotal}`)
         } else {
           maxTotal = maxTotal === null ? reportedTotal : Math.max(maxTotal, reportedTotal)
         }
@@ -372,8 +377,11 @@ export class WorkdayConnector implements IJobSourceConnector {
           : providerSaysMore
             ? `provider total ${maxTotal} exceeds unique retrieved ${uniqueCount}`
             : 'provider total is missing or invalid'
+        const diagnosticSuffix = totalDiagnostics.length > 0
+          ? `; total diagnostics: ${totalDiagnostics.join('; ')}`
+          : ''
         result.errors.push(
-          `Workday retrieval is incomplete (${reason}). Jobs absent from this response will not be closed.`
+          `Workday retrieval is incomplete (${reason}${diagnosticSuffix}). Jobs absent from this response will not be closed.`
         )
       }
 
