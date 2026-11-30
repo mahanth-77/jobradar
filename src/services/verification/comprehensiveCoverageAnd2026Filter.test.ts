@@ -258,8 +258,8 @@ describe('Complete Company Coverage & 2026 Batch Eligibility Verification', () =
         c => c.integrationStatus === 'NEEDS_VERIFICATION'
       ).length
 
-      expect(automated).toBe(99)
-      expect(careersOnly).toBe(327)
+      expect(automated).toBe(100)
+      expect(careersOnly).toBe(326)
       expect(blocked).toBe(20)
       expect(unavailable).toBe(5)
       expect(needsVerification).toBe(1)
@@ -277,7 +277,7 @@ describe('Complete Company Coverage & 2026 Batch Eligibility Verification', () =
       ).length
 
       const automatedCoveragePct = Math.round((automated / total) * 1000) / 10
-      expect(automatedCoveragePct).toBe(21.9)
+      expect(automatedCoveragePct).toBe(22.1)
 
       // Registry tracking coverage: all 452 companies have verified profiles & official URLs
       const verifiedProfiles = canonicalInventory.filter(
@@ -293,8 +293,8 @@ describe('Complete Company Coverage & 2026 Batch Eligibility Verification', () =
         atsMap.set(c.atsProvider, (atsMap.get(c.atsProvider) || 0) + 1)
       }
 
-      expect(atsMap.get('custom_portal')).toBe(319)
-      expect(atsMap.get('workday')).toBe(85)
+      expect(atsMap.get('custom_portal')).toBe(318)
+      expect(atsMap.get('workday')).toBe(86)
       expect(atsMap.get('greenhouse')).toBe(23)
       expect(atsMap.get('smartrecruiters')).toBe(12)
       expect(atsMap.get('lever')).toBe(7)

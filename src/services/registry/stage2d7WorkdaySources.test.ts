@@ -133,6 +133,6 @@ describe('Stage 2D.7.1 — Airbus, IQVIA and Philips Workday sources', () => {
       expect(record!.scanningStatus).toBe('Manual careers link only')
     }
 
-    expect(canonicalInventory.filter(c => c.integrationStatus === 'AUTOMATED_SUCCESS')).toHaveLength(99)
+    expect(canonicalInventory.filter(c => c.integrationStatus === 'AUTOMATED_SUCCESS')).toHaveLength(100)
   })
 })
