@@ -455,4 +455,41 @@ describe('SmartRecruitersJobBoardConnector', () => {
     expect(result.itemsProcessed).toBe(1)
     expect(result.retrievalIncomplete).toBe(true)
   })
+
+  it('retrieves SmartRecruiters boards with more than seven pages using the default page budget', async () => {
+    const total = 800
+    const fetchFn = vi.fn().mockImplementation((input: string | URL | Request) => {
+      const url = String(input)
+      if (url.includes('/postings?')) {
+        const parsed = new URL(url)
+        const offset = Number(parsed.searchParams.get('offset') || 0)
+        const content = Array.from(
+          { length: Math.min(100, total - offset) },
+          (_, index) => srItem(`large-${offset + index}`, 'Software Engineer')
+        )
+        return Promise.resolve({
+          ok: true,
+          json: async () => ({ totalFound: total, offset, limit: 100, content }),
+        })
+      }
+      return Promise.resolve({
+        ok: true,
+        json: async () => ({ id: 'detail', name: 'Software Engineer', active: true }),
+      })
+    })
+
+    const connector = new SmartRecruitersJobBoardConnector(
+      dummySource,
+      'freshworks',
+      'Freshworks',
+      fetchFn as any
+    )
+    const result = await connector.fetchListings()
+
+    expect(fetchFn.mock.calls.filter(([input]) => String(input).includes('/postings?'))).toHaveLength(8)
+    expect(result.retrievalIncomplete).not.toBe(true)
+    expect(result.errors).toHaveLength(0)
+    expect(result.itemsProcessed).toBe(total)
+  })
+
 })
