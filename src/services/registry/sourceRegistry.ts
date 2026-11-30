@@ -1649,6 +1649,22 @@ export const EMPLOYER_SOURCE_REGISTRY: EmployerSourceDefinition[] = [
     notes: 'AI-powered data security and management. Official careers page links to cohesity.wd5.myworkdayjobs.com/Cohesity_Careers. Public board is under the 500-job retrieval cap.',
     tier: 1,
   },
+  {
+    id: 'src-workday-hpe',
+    companyName: 'Hewlett Packard Enterprise (HPE)',
+    platform: 'workday',
+    boardToken: 'hpe:wd5:Jobsathpe',
+    workdayConfig: { tenant: 'hpe', host: 'wd5', site: 'Jobsathpe' },
+    careersUrl: 'https://careers.hpe.com/',
+    headquarters: 'Spring, TX',
+    country: 'United States',
+    category: 'global_enterprise',
+    hiringInIndia: true,
+    remoteFriendly: true,
+    verifiedWorking: true,
+    notes: 'Edge-to-cloud company. Official careers.hpe.com search page embeds apply links to hpe.wd5.myworkdayjobs.com/Jobsathpe. Public board exceeds the 500-job retrieval cap.',
+    tier: 1,
+  },
   // ==========================================
   // PHASE 7: NEWLY EXPANDED AUTOMATED CANONICAL CONNECTORS (32 EMPLOYERS)
   // ==========================================
