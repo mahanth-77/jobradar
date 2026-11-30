@@ -221,6 +221,7 @@ export class WorkdayConnector implements IJobSourceConnector {
       // Respect provider guidance; otherwise use capped exponential backoff.
       // Small jitter prevents multiple company connectors retrying in lockstep.
       const backoffMs = Math.min(30_000, 1_000 * 2 ** attempt)
+      if (response.body) await response.body.cancel().catch(() => undefined)
       const waitMs = Math.min(30_000, retryDelayMs ?? backoffMs) + Math.floor(Math.random() * 250)
       await delay(waitMs)
     }
@@ -521,7 +522,7 @@ export class WorkdayConnector implements IJobSourceConnector {
 
   async verifyListing(_sourceJobId: string, originalUrl: string): Promise<{ isOpen: boolean; evidence?: string }> {
     try {
-      const res = await this.fetchFn(originalUrl, { method: 'HEAD' })
+      const res = await this.fetchWithRateLimit(originalUrl, { method: 'HEAD' })
       if (res.status === 200) {
         return { isOpen: true, evidence: 'Requisition active on public Workday careers portal' }
       }
