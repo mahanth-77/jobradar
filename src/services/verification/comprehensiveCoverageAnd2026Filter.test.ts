@@ -270,7 +270,7 @@ describe('Complete Company Coverage & 2026 Batch Eligibility Verification', () =
       expect(sum).toBe(canonicalInventory.length)
     })
 
-    it('verifies honest automated coverage calculation (21.2%) vs canonical coverage (100%)', () => {
+    it('verifies honest automated coverage calculation (22.6%) vs canonical coverage (100%)', () => {
       const total = canonicalInventory.length
       const automated = canonicalInventory.filter(
         c => ['Automated scanning enabled', 'Scan failed', 'Partial scan failure'].includes(c.scanningStatus)
