@@ -1,45 +1,443 @@
 {
-  "scanId": "scan-2026-11-01T08-56-35-378Z",
-  "catalogueVersion": "scan-2026-11-01T08-56-35-378Z",
-  "generatedAt": "2026-11-01T08:56:35.883Z",
-  "totalRecords": 17372,
-  "activeVerifiedCount": 15296,
-  "confirmedClosedCount": 2076,
+  "scanId": "scan-2026-11-30T17-53-06-082Z",
+  "catalogueVersion": "scan-2026-11-30T17-53-06-082Z",
+  "generatedAt": "2026-11-30T17:53:06.639Z",
+  "totalRecords": 18944,
+  "activeVerifiedCount": 15731,
+  "confirmedClosedCount": 3213,
   "unverifiedCount": 0,
   "scanMetrics": {
-    "rawSourceItemsFetched": 25599,
-    "validJobsIngestedThisScan": 7290,
-    "newJobsAdded": 347,
-    "existingJobsUpdated": 4759,
-    "unchangedJobsReverified": 2184,
-    "jobsMarkedClosedThisScan": 52,
-    "recordsRetainedFromPreviousScans": 10082
+    "rawSourceItemsFetched": 16766,
+    "validJobsIngestedThisScan": 4005,
+    "newJobsAdded": 1572,
+    "existingJobsUpdated": 2272,
+    "unchangedJobsReverified": 161,
+    "jobsMarkedClosedThisScan": 1428,
+    "recordsRetainedFromPreviousScans": 14939
   },
   "eligibilityAccounting": {
-    "targetEligibleFeedCount": 4351,
-    "confirmedFresherNewGrad": 109,
-    "confirmed0to2Yoe": 272,
-    "relevantInternships": 567,
-    "experienceUnspecified": 3403,
-    "excludedOver2Yoe": 10764,
-    "manualReview": 181,
-    "confirmedClosed": 2076,
+    "targetEligibleFeedCount": 4594,
+    "confirmedFresherNewGrad": 100,
+    "confirmed0to2Yoe": 266,
+    "relevantInternships": 599,
+    "experienceUnspecified": 3629,
+    "excludedOver2Yoe": 10944,
+    "manualReview": 193,
+    "confirmedClosed": 3213,
     "crossCuttingCohorts": {
-      "confirmed2026Batch": 12,
-      "indiaEligible": 2584
+      "confirmed2026Batch": 9,
+      "indiaEligible": 2682
     },
     "invariantsVerified": true
   },
   "directoryAccounting": {
     "totalCanonicalCompanies": 452,
-    "automatedScanningEnabled": 91,
-    "automatedSuccess": 91,
-    "manualCareersLinkOnly": 330,
+    "automatedCompanies": 103,
+    "automatedSuccesses": 37,
+    "automatedPartialFailures": 8,
+    "automatedFailures": 58,
+    "careersLinkOnly": 323,
     "blockedOrRestricted": 20,
-    "endpointUnavailable": 10,
+    "endpointUnavailable": 5,
     "needsVerification": 1,
-    "coveragePercentage": 20.1,
-    "automatedCoveragePercentage": 20.1,
-    "canonicalRegistryCoveragePercentage": 100
+    "supplementalAutomatedSources": 45,
+    "nonSuccessfulAutomatedSources": [
+      {
+        "companyName": "Thoughtworks",
+        "sourceId": "src-gh-thoughtworks",
+        "status": "failed",
+        "reason": "Failed to fetch Greenhouse board \"thoughtworks\": HTTP 404 Not Found from Greenhouse API"
+      },
+      {
+        "companyName": "Broadcom",
+        "sourceId": "src-workday-broadcom",
+        "status": "failed",
+        "reason": "Workday API returned HTTP 429 on page 1 (offset: 0)"
+      },
+      {
+        "companyName": "NVIDIA",
+        "sourceId": "src-workday-nvidia",
+        "status": "failed",
+        "reason": "Workday API returned HTTP 429 on page 1 (offset: 0)"
+      },
+      {
+        "companyName": "Workday",
+        "sourceId": "src-workday-workday",
+        "status": "failed",
+        "reason": "Workday API returned HTTP 429 on page 1 (offset: 0)"
+      },
+      {
+        "companyName": "Adobe",
+        "sourceId": "src-workday-adobe",
+        "status": "failed",
+        "reason": "Workday API returned HTTP 429 on page 1 (offset: 0)"
+      },
+      {
+        "companyName": "PayPal",
+        "sourceId": "src-workday-paypal",
+        "status": "failed",
+        "reason": "Workday API returned HTTP 429 on page 1 (offset: 0)"
+      },
+      {
+        "companyName": "Target",
+        "sourceId": "src-workday-target",
+        "status": "failed",
+        "reason": "Workday API returned HTTP 429 on page 1 (offset: 0)"
+      },
+      {
+        "companyName": "Red Hat",
+        "sourceId": "src-workday-redhat",
+        "status": "failed",
+        "reason": "Workday API returned HTTP 429 on page 1 (offset: 0)"
+      },
+      {
+        "companyName": "CrowdStrike",
+        "sourceId": "src-workday-crowdstrike",
+        "status": "failed",
+        "reason": "Workday API returned HTTP 429 on page 1 (offset: 0)"
+      },
+      {
+        "companyName": "Cadence Design Systems",
+        "sourceId": "src-workday-cadence",
+        "status": "failed",
+        "reason": "Workday API returned HTTP 429 on page 1 (offset: 0)"
+      },
+      {
+        "companyName": "Mastercard",
+        "sourceId": "src-workday-mastercard",
+        "status": "failed",
+        "reason": "Workday API returned HTTP 429 on page 1 (offset: 0)"
+      },
+      {
+        "companyName": "Cisco",
+        "sourceId": "src-workday-cisco",
+        "status": "failed",
+        "reason": "Workday API returned HTTP 429 on page 1 (offset: 0)"
+      },
+      {
+        "companyName": "HP Inc.",
+        "sourceId": "src-workday-hp-inc",
+        "status": "failed",
+        "reason": "Workday API returned HTTP 429 on page 1 (offset: 0)"
+      },
+      {
+        "companyName": "eBay",
+        "sourceId": "src-workday-ebay",
+        "status": "failed",
+        "reason": "Workday API returned HTTP 429 on page 1 (offset: 0)"
+      },
+      {
+        "companyName": "Postman",
+        "sourceId": "src-workday-postman",
+        "status": "failed",
+        "reason": "Workday API returned HTTP 429 on page 1 (offset: 0)"
+      },
+      {
+        "companyName": "Micron Technology",
+        "sourceId": "src-workday-micron",
+        "status": "failed",
+        "reason": "Workday API returned HTTP 429 on page 1 (offset: 0)"
+      },
+      {
+        "companyName": "F5",
+        "sourceId": "src-workday-f5",
+        "status": "failed",
+        "reason": "Workday API returned HTTP 429 on page 1 (offset: 0)"
+      },
+      {
+        "companyName": "Unity",
+        "sourceId": "src-workday-unity",
+        "status": "failed",
+        "reason": "Workday API returned HTTP 429 on page 1 (offset: 0)"
+      },
+      {
+        "companyName": "IQVIA",
+        "sourceId": "src-workday-iqvia",
+        "status": "failed",
+        "reason": "Workday API returned HTTP 429 on page 1 (offset: 0)"
+      },
+      {
+        "companyName": "Cohesity",
+        "sourceId": "src-workday-cohesity",
+        "status": "failed",
+        "reason": "Workday API returned HTTP 429 on page 1 (offset: 0)"
+      },
+      {
+        "companyName": "Hewlett Packard Enterprise (HPE)",
+        "sourceId": "src-workday-hpe",
+        "status": "failed",
+        "reason": "Workday API returned HTTP 429 on page 1 (offset: 0)"
+      },
+      {
+        "companyName": "Thermo Fisher Scientific",
+        "sourceId": "src-workday-thermo-fisher",
+        "status": "failed",
+        "reason": "Workday API returned HTTP 429 on page 1 (offset: 0)"
+      },
+      {
+        "companyName": "BrowserStack",
+        "sourceId": "src-workday-browserstack",
+        "status": "failed",
+        "reason": "Workday API returned HTTP 429 on page 1 (offset: 0)"
+      },
+      {
+        "companyName": "Airbus",
+        "sourceId": "src-workday-airbus",
+        "status": "failed",
+        "reason": "Workday API returned HTTP 429 on page 1 (offset: 0)"
+      },
+      {
+        "companyName": "GE HealthCare",
+        "sourceId": "src-workday-ge-healthcare",
+        "status": "failed",
+        "reason": "Workday API returned HTTP 429 on page 1 (offset: 0)"
+      },
+      {
+        "companyName": "Intel",
+        "sourceId": "src-wd-intel",
+        "status": "failed",
+        "reason": "Workday API returned HTTP 429 on page 1 (offset: 0)"
+      },
+      {
+        "companyName": "Philips",
+        "sourceId": "src-workday-philips",
+        "status": "failed",
+        "reason": "Workday API returned HTTP 429 on page 1 (offset: 0)"
+      },
+      {
+        "companyName": "Broadridge",
+        "sourceId": "src-wd-broadridge",
+        "status": "failed",
+        "reason": "Workday API returned HTTP 429 on page 1 (offset: 0)"
+      },
+      {
+        "companyName": "Fractal Analytics",
+        "sourceId": "src-wd-fractal-analytics",
+        "status": "failed",
+        "reason": "Workday API returned HTTP 429 on page 1 (offset: 0)"
+      },
+      {
+        "companyName": "Autodesk",
+        "sourceId": "src-wd-autodesk",
+        "status": "failed",
+        "reason": "Workday API returned HTTP 429 on page 1 (offset: 0)"
+      },
+      {
+        "companyName": "Fiserv",
+        "sourceId": "src-wd-fiserv",
+        "status": "failed",
+        "reason": "Workday API returned HTTP 429 on page 1 (offset: 0)"
+      },
+      {
+        "companyName": "Motorola Solutions",
+        "sourceId": "src-wd-motorola-solutions",
+        "status": "failed",
+        "reason": "Workday API returned HTTP 429 on page 1 (offset: 0)"
+      },
+      {
+        "companyName": "KLA",
+        "sourceId": "src-wd-kla",
+        "status": "failed",
+        "reason": "Workday API returned HTTP 429 on page 1 (offset: 0)"
+      },
+      {
+        "companyName": "Nasdaq",
+        "sourceId": "src-wd-nasdaq",
+        "status": "failed",
+        "reason": "Workday API returned HTTP 429 on page 1 (offset: 0)"
+      },
+      {
+        "companyName": "Mercer",
+        "sourceId": "src-wd-mercer",
+        "status": "failed",
+        "reason": "Workday API returned HTTP 429 on page 1 (offset: 0)"
+      },
+      {
+        "companyName": "Thales",
+        "sourceId": "src-wd-thales",
+        "status": "failed",
+        "reason": "Workday API returned HTTP 429 on page 1 (offset: 0)"
+      },
+      {
+        "companyName": "AstraZeneca",
+        "sourceId": "src-wd-astrazeneca",
+        "status": "failed",
+        "reason": "Workday API returned HTTP 429 on page 1 (offset: 0)"
+      },
+      {
+        "companyName": "Roche",
+        "sourceId": "src-wd-roche",
+        "status": "failed",
+        "reason": "Workday API returned HTTP 429 on page 1 (offset: 0)"
+      },
+      {
+        "companyName": "Thomson Reuters",
+        "sourceId": "src-wd-thomson-reuters",
+        "status": "failed",
+        "reason": "Workday API returned HTTP 429 on page 1 (offset: 0)"
+      },
+      {
+        "companyName": "Rockwell Automation",
+        "sourceId": "src-wd-rockwell-automation",
+        "status": "failed",
+        "reason": "Workday API returned HTTP 429 on page 1 (offset: 0)"
+      },
+      {
+        "companyName": "Boeing",
+        "sourceId": "src-wd-boeing",
+        "status": "failed",
+        "reason": "Workday API returned HTTP 429 on page 1 (offset: 0)"
+      },
+      {
+        "companyName": "Medtronic",
+        "sourceId": "src-wd-medtronic",
+        "status": "failed",
+        "reason": "Workday API returned HTTP 429 on page 1 (offset: 0)"
+      },
+      {
+        "companyName": "Kyndryl",
+        "sourceId": "src-wd-kyndryl",
+        "status": "failed",
+        "reason": "Workday API returned HTTP 429 on page 1 (offset: 0)"
+      },
+      {
+        "companyName": "Palo Alto Networks",
+        "sourceId": "src-wd-palo-alto-networks",
+        "status": "failed",
+        "reason": "Workday API returned HTTP 429 on page 1 (offset: 0)"
+      },
+      {
+        "companyName": "Quantiphi",
+        "sourceId": "src-wd-quantiphi",
+        "status": "failed",
+        "reason": "Workday API returned HTTP 429 on page 1 (offset: 0)"
+      },
+      {
+        "companyName": "Siemens Healthineers",
+        "sourceId": "src-wd-siemens-healthineers",
+        "status": "failed",
+        "reason": "Workday API returned HTTP 429 on page 1 (offset: 0)"
+      },
+      {
+        "companyName": "Elsevier",
+        "sourceId": "src-wd-elsevier",
+        "status": "failed",
+        "reason": "Workday API returned HTTP 429 on page 1 (offset: 0)"
+      },
+      {
+        "companyName": "Wolters Kluwer",
+        "sourceId": "src-wd-wolters-kluwer",
+        "status": "failed",
+        "reason": "Workday API returned HTTP 429 on page 1 (offset: 0)"
+      },
+      {
+        "companyName": "Temenos",
+        "sourceId": "src-wd-temenos",
+        "status": "failed",
+        "reason": "Workday API returned HTTP 429 on page 1 (offset: 0)"
+      },
+      {
+        "companyName": "Prudential",
+        "sourceId": "src-wd-prudential",
+        "status": "failed",
+        "reason": "Workday API returned HTTP 429 on page 1 (offset: 0)"
+      },
+      {
+        "companyName": "Bank of America",
+        "sourceId": "src-wd-bank-of-america",
+        "status": "failed",
+        "reason": "Workday API returned HTTP 429 on page 2 (offset: 20)"
+      },
+      {
+        "companyName": "ServiceNow",
+        "sourceId": "src-sr-servicenow",
+        "status": "partial_failure",
+        "reason": "SmartRecruiters retrieval is incomplete (provider total 965 exceeds unique retrieved 700 for https://api.smartrecruiters.com/v1/companies/servicenow/postings?limit=100). Jobs absent from this response will not be closed."
+      },
+      {
+        "companyName": "Barclays",
+        "sourceId": "src-wd-barclays",
+        "status": "failed",
+        "reason": "Workday API returned HTTP 429 on page 1 (offset: 0)"
+      },
+      {
+        "companyName": "Salesforce",
+        "sourceId": "src-workday-salesforce",
+        "status": "partial_failure",
+        "reason": "Workday API returned HTTP 429 on page 6 (offset: 100)"
+      },
+      {
+        "companyName": "Citi",
+        "sourceId": "src-wd-citi",
+        "status": "failed",
+        "reason": "Workday API returned HTTP 429 on page 1 (offset: 0)"
+      },
+      {
+        "companyName": "Expedia Group",
+        "sourceId": "src-wd-expedia-group",
+        "status": "partial_failure",
+        "reason": "Workday API returned HTTP 429 on page 4 (offset: 60)"
+      },
+      {
+        "companyName": "Samsung R&D",
+        "sourceId": "src-wd-samsung",
+        "status": "failed",
+        "reason": "Workday API returned HTTP 429 on page 1 (offset: 0)"
+      },
+      {
+        "companyName": "Sopra Steria",
+        "sourceId": "src-sr-sopra-steria",
+        "status": "partial_failure",
+        "reason": "SmartRecruiters retrieval is incomplete (provider total 2126 exceeds unique retrieved 700 for https://api.smartrecruiters.com/v1/companies/SopraSteria1/postings?limit=100). Jobs absent from this response will not be closed."
+      },
+      {
+        "companyName": "Sanofi",
+        "sourceId": "src-wd-sanofi",
+        "status": "failed",
+        "reason": "Workday API returned HTTP 429 on page 1 (offset: 0)"
+      },
+      {
+        "companyName": "Genpact",
+        "sourceId": "src-wd-genpact",
+        "status": "partial_failure",
+        "reason": "Workday API returned HTTP 429 on page 6 (offset: 100)"
+      },
+      {
+        "companyName": "Bosch",
+        "sourceId": "src-sr-bosch",
+        "status": "partial_failure",
+        "reason": "SmartRecruiters retrieval is incomplete (provider total 5196 exceeds unique retrieved 700 for https://api.smartrecruiters.com/v1/companies/boschgroup/postings?limit=100). Jobs absent from this response will not be closed."
+      },
+      {
+        "companyName": "Pfizer",
+        "sourceId": "src-wd-pfizer",
+        "status": "failed",
+        "reason": "Workday API returned HTTP 429 on page 2 (offset: 20)"
+      },
+      {
+        "companyName": "Concentrix",
+        "sourceId": "src-wd-concentrix",
+        "status": "failed",
+        "reason": "Workday API returned HTTP 429 on page 2 (offset: 20)"
+      },
+      {
+        "companyName": "Sony",
+        "sourceId": "src-wd-sony",
+        "status": "partial_failure",
+        "reason": "Workday retrieval is incomplete (provider totals are contradictory or became invalid). Jobs absent from this response will not be closed."
+      },
+      {
+        "companyName": "AIG",
+        "sourceId": "src-wd-aig",
+        "status": "failed",
+        "reason": "Workday API returned HTTP 429 on page 3 (offset: 40)"
+      },
+      {
+        "companyName": "Northern Trust",
+        "sourceId": "src-wd-northern-trust",
+        "status": "partial_failure",
+        "reason": "Workday API returned HTTP 429 on page 3 (offset: 40)"
+      }
+    ]
   }
 }
