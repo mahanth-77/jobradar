@@ -815,9 +815,9 @@ describe('WorkdayConnector', () => {
   })
 
 
+
   it('honors an HTTP-date Retry-After value', async () => {
-    vi.useFakeTimers()
-    vi.setSystemTime(new Date('2026-12-01T00:00:00.000Z'))
+    const randomSpy = vi.spyOn(Math, 'random').mockReturnValue(0)
     let calls = 0
     const connector = new WorkdayConnector({
       sourceInfo: dummySource,
@@ -831,7 +831,7 @@ describe('WorkdayConnector', () => {
         if (calls === 1) {
           return new Response('rate limited', {
             status: 429,
-            headers: { 'Retry-After': new Date(Date.now() + 2_000).toUTCString() },
+            headers: { 'Retry-After': new Date(Date.now() + 1_100).toUTCString() },
           })
         }
         return page(['Software Engineer'], 1)
@@ -839,22 +839,21 @@ describe('WorkdayConnector', () => {
     })
 
     try {
-      const resultPromise = connector.fetchListings()
-      await vi.advanceTimersByTimeAsync(2_250)
-      const result = await resultPromise
+      const result = await connector.fetchListings()
       expect(calls).toBe(2)
       expect(result.errors).toHaveLength(0)
       expect(result.retrievalIncomplete).not.toBe(true)
     } finally {
-      vi.useRealTimers()
+      randomSpy.mockRestore()
     }
   })
 
   it('shares Retry-After cooldown across concurrent Workday connector instances', async () => {
-    vi.useFakeTimers()
-    vi.setSystemTime(new Date('2026-12-01T00:00:00.000Z'))
+    const randomSpy = vi.spyOn(Math, 'random').mockReturnValue(0)
     let firstConnectorCalls = 0
     let thirdConnectorCalls = 0
+    let firstRateLimitAt = 0
+    let thirdConnectorStartedAt = 0
     let releaseSecond!: (response: Response) => void
 
     const firstConnector = new WorkdayConnector({
@@ -866,9 +865,10 @@ describe('WorkdayConnector', () => {
       customFetch: (async () => {
         firstConnectorCalls++
         if (firstConnectorCalls === 1) {
+          firstRateLimitAt = Date.now()
           return new Response('rate limited', {
             status: 429,
-            headers: { 'Retry-After': '2' },
+            headers: { 'Retry-After': '0.08' },
           })
         }
         return new Response(JSON.stringify({ total: 0, jobPostings: [] }), { status: 200 })
@@ -892,6 +892,7 @@ describe('WorkdayConnector', () => {
       employerName: 'Salesforce',
       customFetch: (async () => {
         thirdConnectorCalls++
+        thirdConnectorStartedAt = Date.now()
         return new Response(JSON.stringify({ total: 0, jobPostings: [] }), { status: 200 })
       }) as unknown as typeof fetch,
     })
@@ -908,25 +909,22 @@ describe('WorkdayConnector', () => {
       expect(thirdConnectorCalls).toBe(0)
 
       releaseSecond(new Response(JSON.stringify({ total: 0, jobPostings: [] }), { status: 200 }))
-      await Promise.resolve()
-      await vi.advanceTimersByTimeAsync(2_250)
-
       const [firstHealth, secondHealth, thirdHealth] = await Promise.all([
         firstPromise,
         secondPromise,
         thirdPromise,
       ])
+
       expect(firstHealth.healthy).toBe(true)
       expect(secondHealth.healthy).toBe(true)
       expect(thirdHealth.healthy).toBe(true)
       expect(firstConnectorCalls).toBe(2)
       expect(thirdConnectorCalls).toBe(1)
+      expect(thirdConnectorStartedAt - firstRateLimitAt).toBeGreaterThanOrEqual(75)
     } finally {
       releaseSecond?.(new Response(JSON.stringify({ total: 0, jobPostings: [] }), { status: 200 }))
-      vi.useRealTimers()
+      randomSpy.mockRestore()
     }
   })
 
-
 })
-
