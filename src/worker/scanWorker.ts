@@ -3,7 +3,7 @@ import * as path from 'node:path'
 import { discoveryEngine } from '../services/connectors/discoveryEngine'
 import type { DiscoverySyncReport } from '../services/connectors/discoveryEngine'
 import { jobRepository } from '../services/storage/jobRepository'
-import { generateDailyDigest, formatDigestAsMarkdown } from '../services/digest/digestGenerator'
+import { generateDailyDigest, formatDigestAsMarkdown, formatDigestForGitHubStepSummary } from '../services/digest/digestGenerator'
 import type { JobListing } from '../types/job'
 import type { DailyDigest } from '../types/digest'
 import type { CanonicalCompanyRecord } from '../types/canonicalCompany'
@@ -286,7 +286,7 @@ export async function executeScheduledDailyScan(
     }
 
     fs.writeFileSync(jobsJsonPath, JSON.stringify(compactedCatalog), 'utf-8')
-    fs.writeFileSync(digestJsonPath, JSON.stringify(digest, null, 2), 'utf-8')
+    fs.writeFileSync(digestJsonPath, JSON.stringify(digest), 'utf-8')
     fs.writeFileSync(digestMdPath, markdownSummary, 'utf-8')
     fs.writeFileSync(manifestJsonPath, JSON.stringify(manifest, null, 2), 'utf-8')
 
@@ -304,7 +304,7 @@ export async function executeScheduledDailyScan(
     const githubSummaryFile = process.env.GITHUB_STEP_SUMMARY
     if (githubSummaryFile) {
       try {
-        fs.appendFileSync(githubSummaryFile, `\n\n${markdownSummary}\n`, 'utf-8')
+        fs.appendFileSync(githubSummaryFile, `\n${formatDigestForGitHubStepSummary(digest)}`, 'utf-8')
         console.log(`[JobRadar Worker] Appended report to GITHUB_STEP_SUMMARY`)
       } catch (summaryErr) {
         console.warn(`[JobRadar Worker] Could not write to GITHUB_STEP_SUMMARY:`, summaryErr)
