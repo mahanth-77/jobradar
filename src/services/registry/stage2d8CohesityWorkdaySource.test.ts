@@ -96,15 +96,15 @@ describe('Stage 2D.8.2 — Cohesity Workday source', () => {
     expect(unity.integrationStatus).toBe('AUTOMATED_SUCCESS')
     expect(unity.atsProvider).toBe('workday')
 
-    for (const name of ['Qualcomm', 'Zepto', 'CleverTap', 'Applied Materials', 'Hewlett Packard Enterprise (HPE)', 'Fi']) {
+    for (const name of ['Qualcomm', 'Zepto', 'CleverTap', 'Applied Materials', 'Fi']) {
       const record = byName.get(name)
       expect(record, name).toBeDefined()
       expect(record!.integrationStatus).not.toBe('AUTOMATED_SUCCESS')
       expect(record!.scanningStatus).toBe('Manual careers link only')
     }
 
-    expect(canonicalInventory.filter(c => c.integrationStatus === 'AUTOMATED_SUCCESS')).toHaveLength(100)
-    expect(EMPLOYER_SOURCE_REGISTRY).toHaveLength(145)
+    expect(canonicalInventory.filter(c => c.integrationStatus === 'AUTOMATED_SUCCESS')).toHaveLength(101)
+    expect(EMPLOYER_SOURCE_REGISTRY).toHaveLength(146)
   })
 
   it('keeps the source and public inventory JSON copies byte-identical', () => {

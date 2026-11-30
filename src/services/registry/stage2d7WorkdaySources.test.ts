@@ -126,13 +126,13 @@ describe('Stage 2D.7.1 — Airbus, IQVIA and Philips Workday sources', () => {
     expect(razorpay.integrationStatus).toBe('AUTOMATED_SUCCESS')
     expect(razorpay.atsProvider).toBe('greenhouse')
 
-    for (const name of ['Qualcomm', 'Zepto', 'CleverTap', 'Applied Materials', 'Hewlett Packard Enterprise (HPE)', 'Fi']) {
+    for (const name of ['Qualcomm', 'Zepto', 'CleverTap', 'Applied Materials', 'Fi']) {
       const record = byName.get(name)
       expect(record, name).toBeDefined()
       expect(record!.integrationStatus).not.toBe('AUTOMATED_SUCCESS')
       expect(record!.scanningStatus).toBe('Manual careers link only')
     }
 
-    expect(canonicalInventory.filter(c => c.integrationStatus === 'AUTOMATED_SUCCESS')).toHaveLength(100)
+    expect(canonicalInventory.filter(c => c.integrationStatus === 'AUTOMATED_SUCCESS')).toHaveLength(101)
   })
 })

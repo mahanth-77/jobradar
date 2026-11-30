@@ -951,17 +951,17 @@
     "careersUrl": "https://careers.hpe.com/",
     "companyVerificationStatus": "Company verified",
     "careersVerificationStatus": "Careers page verified",
-    "scanningStatus": "Manual careers link only",
+    "scanningStatus": "Automated scanning enabled",
     "verificationEvidence": "Publicly listed edge-to-cloud company (NYSE: HPE).",
     "atsProvider": "workday",
-    "integrationStatus": "CAREERS_LINK_ONLY",
+    "integrationStatus": "AUTOMATED_SUCCESS",
     "lastSuccessfulScan": null,
     "lastSuccessfulVerification": "2026-10-19T07:32:00.000Z",
     "rawPostings": 0,
     "relevantSWEPostings": 0,
     "strictlyEligiblePostings": 0,
     "lastScanError": null,
-    "missingReason": "Workday enterprise ATS."
+    "missingReason": null
   },
   {
     "id": "comp-hp-inc-",
