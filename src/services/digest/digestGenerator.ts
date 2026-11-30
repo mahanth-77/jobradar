@@ -3,6 +3,14 @@ import type { DiscoverySyncReport } from '../connectors/discoveryEngine'
 import type { DailyDigest, JobDigestItem, DigestSourceSummary, DirectoryHealthSummary } from '../../types/digest'
 import { getStrictEligibilityLabel, isIndiaEligible } from '../verification/eligibilityClassifier'
 
+const MAX_MARKDOWN_ITEMS_PER_SECTION = 100
+const MAX_MARKDOWN_TEXT_LENGTH = 500
+
+function boundedText(value: string, maxLength = MAX_MARKDOWN_TEXT_LENGTH): string {
+  const normalized = String(value ?? '').replace(/\\s+/g, ' ').trim()
+  return normalized.length > maxLength ? `${normalized.slice(0, maxLength - 1)}…` : normalized
+}
+
 export function toJobDigestItem(job: JobListing, extra?: { changeSummary?: string; closureEvidence?: string }): JobDigestItem {
   return {
     id: job.id,
@@ -185,7 +193,7 @@ export function formatDigestAsMarkdown(digest: DailyDigest): string {
     lines.push(``)
     if (health.nonSuccessfulAutomatedSources.length > 0) {
       lines.push(`### Automated Source Warnings`)
-      for (const source of health.nonSuccessfulAutomatedSources) {
+      for (const source of health.nonSuccessfulAutomatedSources.slice(0, MAX_MARKDOWN_ITEMS_PER_SECTION)) {
         lines.push(`- **${source.companyName}**${source.sourceId ? ` (\`${source.sourceId}\`)` : ''}: ${source.status} — ${source.reason}`)
       }
       lines.push(``)
@@ -210,7 +218,7 @@ export function formatDigestAsMarkdown(digest: DailyDigest): string {
   lines.push(`| Source | Status | Fetched | Ingested | New | Closed | Notes |`)
   lines.push(`| :--- | :--- | :--- | :--- | :--- | :--- | :--- |`)
   for (const s of digest.sourcesAudited) {
-    const errorNote = s.errors.length > 0 ? s.errors.join('; ') : 'All listings verified'
+    const errorNote = s.errors.length > 0 ? boundedText(s.errors.join('; '), 240) : 'All listings verified'
     lines.push(`| ${s.sourceName} | \`${s.outcome}\` | ${s.itemsFetched} | ${s.validJobsIngested} | +${s.newJobsAdded} | ${s.jobsMarkedClosed} | ${errorNote} |`)
   }
   lines.push(``)
@@ -220,8 +228,8 @@ export function formatDigestAsMarkdown(digest: DailyDigest): string {
   if (digest.newlyDiscoveredJobs.length === 0) {
     lines.push(`*No new jobs discovered since the previous successful scan.*`)
   } else {
-    for (const j of digest.newlyDiscoveredJobs) {
-      lines.push(`- **[${j.title}](${j.applyUrl})** — ${j.employer}`)
+    for (const j of digest.newlyDiscoveredJobs.slice(0, MAX_MARKDOWN_ITEMS_PER_SECTION)) {
+      lines.push(`- **[${boundedText(j.title, 180)}](${j.applyUrl})** — ${boundedText(j.employer, 120)}`)
       lines.push(`  - **Location:** ${j.location} (${j.workArrangement}, ${j.remoteEligibility})`)
       lines.push(`  - **Experience:** ${j.experienceLabel} | **2026 Eligible:** ${j.accepts2026Grads ? 'Yes' : 'No'}`)
     }
@@ -233,7 +241,7 @@ export function formatDigestAsMarkdown(digest: DailyDigest): string {
   if (digest.eligible2026Freshers.length === 0) {
     lines.push(`*No active listings currently flagged with explicit 2026 graduate/fresher eligibility.*`)
   } else {
-    for (const j of digest.eligible2026Freshers) {
+    for (const j of digest.eligible2026Freshers.slice(0, MAX_MARKDOWN_ITEMS_PER_SECTION)) {
       lines.push(`- **[${j.title}](${j.applyUrl})** — ${j.employer}`)
       lines.push(`  - **Location:** ${j.location} | **Source:** ${j.sourceName}`)
       lines.push(`  - **Experience:** ${j.experienceLabel}`)
@@ -246,8 +254,8 @@ export function formatDigestAsMarkdown(digest: DailyDigest): string {
   if (digest.indiaEligibleRoles.length === 0) {
     lines.push(`*No India-eligible roles detected in this catalog.*`)
   } else {
-    for (const j of digest.indiaEligibleRoles) {
-      lines.push(`- **[${j.title}](${j.applyUrl})** — ${j.employer} (${j.location})`)
+    for (const j of digest.indiaEligibleRoles.slice(0, MAX_MARKDOWN_ITEMS_PER_SECTION)) {
+      lines.push(`- **[${boundedText(j.title, 180)}](${j.applyUrl})** — ${boundedText(j.employer, 120)} (${boundedText(j.location, 160)})`)
       lines.push(`  - **Arrangement:** ${j.workArrangement} | **Remote Scope:** ${j.remoteEligibility}`)
       lines.push(`  - **Direct Apply:** [Official Posting](${j.applyUrl})`)
     }
@@ -260,11 +268,11 @@ export function formatDigestAsMarkdown(digest: DailyDigest): string {
   if (digest.unspecifiedExperienceRoles.length === 0) {
     lines.push(`*None.*`)
   } else {
-    for (const j of digest.unspecifiedExperienceRoles.slice(0, 10)) {
+    for (const j of digest.unspecifiedExperienceRoles.slice(0, MAX_MARKDOWN_ITEMS_PER_SECTION)) {
       lines.push(`- **[${j.title}](${j.applyUrl})** — ${j.employer} (${j.location}) [${j.experienceLabel}]`)
     }
-    if (digest.unspecifiedExperienceRoles.length > 10) {
-      lines.push(`- *...and ${digest.unspecifiedExperienceRoles.length - 10} more unspecified experience roles.*`)
+    if (digest.unspecifiedExperienceRoles.length > MAX_MARKDOWN_ITEMS_PER_SECTION) {
+      lines.push(`- *...and ${digest.unspecifiedExperienceRoles.length - MAX_MARKDOWN_ITEMS_PER_SECTION} more unspecified experience roles.*`)
     }
   }
   lines.push(``)
@@ -272,8 +280,8 @@ export function formatDigestAsMarkdown(digest: DailyDigest): string {
   // Material Changes
   if (digest.materiallyChangedJobs.length > 0) {
     lines.push(`## Materially Changed Job Listings (${digest.materiallyChangedJobs.length})`)
-    for (const j of digest.materiallyChangedJobs) {
-      lines.push(`- **[${j.title}](${j.applyUrl})** — ${j.employer}: ${j.changeSummary}`)
+    for (const j of digest.materiallyChangedJobs.slice(0, MAX_MARKDOWN_ITEMS_PER_SECTION)) {
+      lines.push(`- **[${boundedText(j.title, 180)}](${j.applyUrl})** — ${boundedText(j.employer, 120)}: ${boundedText(j.changeSummary || '', 240)}`)
     }
     lines.push(``)
   }
@@ -281,8 +289,8 @@ export function formatDigestAsMarkdown(digest: DailyDigest): string {
   // Confirmed Closed
   if (digest.confirmedClosedJobs.length > 0) {
     lines.push(`## Confirmed Closed Listings (${digest.confirmedClosedJobs.length})`)
-    for (const j of digest.confirmedClosedJobs) {
-      lines.push(`- **${j.title}** (${j.employer}) — *Evidence: ${j.closureEvidence || 'Absent during full synchronization'}*`)
+    for (const j of digest.confirmedClosedJobs.slice(0, MAX_MARKDOWN_ITEMS_PER_SECTION)) {
+      lines.push(`- **${boundedText(j.title, 180)}** (${boundedText(j.employer, 120)}) — *Evidence: ${boundedText(j.closureEvidence || 'Absent during full synchronization', 240)}*`)
     }
     lines.push(``)
   }
@@ -290,11 +298,36 @@ export function formatDigestAsMarkdown(digest: DailyDigest): string {
   // Source Failures
   if (digest.sourceFailures.length > 0) {
     lines.push(`## Source Failures and Warnings (${digest.sourceFailures.length})`)
-    for (const f of digest.sourceFailures) {
+    for (const f of digest.sourceFailures.slice(0, MAX_MARKDOWN_ITEMS_PER_SECTION)) {
       lines.push(`- **${f.sourceName}** (\`${f.sourceId}\`): ${f.error}`)
     }
     lines.push(``)
   }
 
   return lines.join('\n')
+}
+
+/** A deliberately small CI summary; the full report remains in latest-digest.md. */
+export function formatDigestForGitHubStepSummary(digest: DailyDigest): string {
+  const lines = [
+    '# JobRadar Daily Scan',
+    '',
+    `- **Outcome:** ${digest.overallOutcome}`,
+    `- **Scan:** ${digest.scanId}`,
+    `- **Active verified jobs:** ${digest.summaryCounts.totalActiveJobs}`,
+    `- **New / changed / closed:** ${digest.summaryCounts.newlyDiscoveredCount} / ${digest.summaryCounts.materiallyChangedCount} / ${digest.summaryCounts.confirmedClosedCount}`,
+    `- **India-eligible / 2026 fresher:** ${digest.summaryCounts.indiaEligibleCount} / ${digest.summaryCounts.eligible2026FreshersCount}`,
+    `- **Source failures:** ${digest.summaryCounts.sourceFailuresCount}`,
+  ]
+  if (digest.directoryHealth) {
+    lines.push(`- **Canonical companies:** ${digest.directoryHealth.totalCanonicalCompanies}; automated: ${digest.directoryHealth.automatedCompanies}; successful: ${digest.directoryHealth.automatedSuccesses}`)
+  }
+  if (digest.sourceFailures.length > 0) {
+    lines.push('', '## Source failures (first 10)')
+    for (const failure of digest.sourceFailures.slice(0, 10)) {
+      lines.push(`- ${boundedText(failure.sourceName, 100)} (${boundedText(failure.sourceId, 100)}): ${boundedText(failure.error, 200)}`)
+    }
+    if (digest.sourceFailures.length > 10) lines.push(`- ${digest.sourceFailures.length - 10} additional failures are listed in latest-digest.md / latest-digest.json.`)
+  }
+  return lines.join('\\n') + '\\n'
 }
