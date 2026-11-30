@@ -142,6 +142,6 @@ describe('Stage 2D.6 — Razorpay Greenhouse and Unity Workday sources', () => {
       expect(record!.scanningStatus).toBe('Manual careers link only')
     }
 
-    expect(canonicalInventory.filter(c => c.integrationStatus === 'AUTOMATED_SUCCESS')).toHaveLength(101)
+    expect(canonicalInventory.filter(c => c.integrationStatus === 'AUTOMATED_SUCCESS')).toHaveLength(103)
   })
 })
