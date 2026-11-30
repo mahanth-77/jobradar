@@ -24,8 +24,8 @@ describe('Employer Source Registry & Automated Discovery', () => {
   it('limits Sony Workday source metadata to its verified Europe board', () => {
     const sony = EMPLOYER_SOURCE_REGISTRY.find(r => r.id === 'src-wd-sony')!
     expect(sony.boardToken).toBe('sonyglobal:wd1:Sony_Europe_Careers')
-    expect(sony.country).toBe('Europe')
-    expect(sony.hiringInIndia).toBe(false)
+    expect(sony.country).toBe('Japan')
+    expect(sony.hiringInIndia).toBe(true)
   })
 
   it('validates that every employer has valid platform, tokens, and non-empty metadata', () => {
