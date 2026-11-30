@@ -815,5 +815,123 @@ describe('WorkdayConnector', () => {
   })
 
 
-})
 
+  it('honors an HTTP-date Retry-After value', async () => {
+    const randomSpy = vi.spyOn(Math, 'random').mockReturnValue(0)
+    let calls = 0
+    const connector = new WorkdayConnector({
+      sourceInfo: dummySource,
+      tenant: 'adobe',
+      host: 'wd5',
+      site: 'external',
+      employerName: 'Adobe',
+      maxResults: 10,
+      customFetch: (async (input: string | URL | Request) => {
+        if (!String(input).endsWith('/jobs')) return new Response('{}', { status: 200 })
+        calls++
+        if (calls === 1) {
+          return new Response('rate limited', {
+            status: 429,
+            headers: { 'Retry-After': new Date(Date.now() + 1_100).toUTCString() },
+          })
+        }
+        return new Response(JSON.stringify({ total: 0, jobPostings: [] }), { status: 200 })
+      }) as unknown as typeof fetch,
+    })
+
+    try {
+      const result = await connector.fetchListings()
+      expect(calls).toBe(2)
+      expect(result.errors).toHaveLength(0)
+      expect(result.retrievalIncomplete).not.toBe(true)
+    } finally {
+      randomSpy.mockRestore()
+    }
+  })
+
+  it('shares Retry-After cooldown across concurrent Workday connector instances', async () => {
+    const randomSpy = vi.spyOn(Math, 'random').mockReturnValue(0)
+    let firstConnectorCalls = 0
+    let thirdConnectorCalls = 0
+    let firstRateLimitAt = 0
+    let thirdConnectorStartedAt = 0
+    let signalFirstStarted!: () => void
+    let signalSecondStarted!: () => void
+    const firstStarted = new Promise<void>(resolve => { signalFirstStarted = resolve })
+    const secondStarted = new Promise<void>(resolve => { signalSecondStarted = resolve })
+    let releaseSecond!: (response: Response) => void
+
+    const firstConnector = new WorkdayConnector({
+      sourceInfo: dummySource,
+      tenant: 'adobe',
+      host: 'wd5',
+      site: 'external',
+      employerName: 'Adobe',
+      customFetch: (async () => {
+        firstConnectorCalls++
+        signalFirstStarted()
+        if (firstConnectorCalls === 1) {
+          firstRateLimitAt = Date.now()
+          return new Response('rate limited', {
+            status: 429,
+            headers: { 'Retry-After': '0.08' },
+          })
+        }
+        return new Response(JSON.stringify({ total: 0, jobPostings: [] }), { status: 200 })
+      }) as unknown as typeof fetch,
+    })
+    const secondConnector = new WorkdayConnector({
+      sourceInfo: dummySource,
+      tenant: 'broadcom',
+      host: 'wd1',
+      site: 'external',
+      employerName: 'Broadcom',
+      customFetch: (() => {
+        signalSecondStarted()
+        return new Promise<Response>(resolve => { releaseSecond = resolve })
+      }) as unknown as typeof fetch,
+    })
+    const thirdConnector = new WorkdayConnector({
+      sourceInfo: dummySource,
+      tenant: 'salesforce',
+      host: 'wd12',
+      site: 'external',
+      employerName: 'Salesforce',
+      customFetch: (async () => {
+        thirdConnectorCalls++
+        thirdConnectorStartedAt = Date.now()
+        return new Response(JSON.stringify({ total: 0, jobPostings: [] }), { status: 200 })
+      }) as unknown as typeof fetch,
+    })
+
+    try {
+      const firstPromise = firstConnector.checkHealth()
+      const secondPromise = secondConnector.checkHealth()
+      const thirdPromise = thirdConnector.checkHealth()
+      await Promise.all([firstStarted, secondStarted])
+      await Promise.resolve()
+      await Promise.resolve()
+
+      expect(firstConnectorCalls).toBe(1)
+      expect(thirdConnectorCalls).toBe(0)
+
+      releaseSecond(new Response(JSON.stringify({ total: 0, jobPostings: [] }), { status: 200 }))
+      const [firstHealth, secondHealth, thirdHealth] = await Promise.all([
+        firstPromise,
+        secondPromise,
+        thirdPromise,
+      ])
+
+      expect(firstHealth.healthy).toBe(true)
+      expect(secondHealth.healthy).toBe(true)
+      expect(thirdHealth.healthy).toBe(true)
+      expect(firstConnectorCalls).toBe(2)
+      expect(thirdConnectorCalls).toBe(1)
+      expect(thirdConnectorStartedAt - firstRateLimitAt).toBeGreaterThanOrEqual(75)
+    } finally {
+      releaseSecond?.(new Response(JSON.stringify({ total: 0, jobPostings: [] }), { status: 200 }))
+      randomSpy.mockRestore()
+    }
+  })
+
+})
