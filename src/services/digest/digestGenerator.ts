@@ -194,7 +194,7 @@ export function formatDigestAsMarkdown(digest: DailyDigest): string {
     if (health.nonSuccessfulAutomatedSources.length > 0) {
       lines.push(`### Automated Source Warnings`)
       for (const source of health.nonSuccessfulAutomatedSources.slice(0, MAX_MARKDOWN_ITEMS_PER_SECTION)) {
-        lines.push(`- **${source.companyName}**${source.sourceId ? ` (\`${source.sourceId}\`)` : ''}: ${source.status} — ${source.reason}`)
+        lines.push(`- **${boundedText(source.companyName, 120)}**${source.sourceId ? ` (\`${boundedText(source.sourceId, 120)}\`)` : ''}: ${boundedText(source.status, 100)} — ${boundedText(source.reason)}`)
       }
       lines.push(``)
     }
@@ -299,12 +299,12 @@ export function formatDigestAsMarkdown(digest: DailyDigest): string {
   if (digest.sourceFailures.length > 0) {
     lines.push(`## Source Failures and Warnings (${digest.sourceFailures.length})`)
     for (const f of digest.sourceFailures.slice(0, MAX_MARKDOWN_ITEMS_PER_SECTION)) {
-      lines.push(`- **${f.sourceName}** (\`${f.sourceId}\`): ${f.error}`)
+      lines.push(`- **${boundedText(f.sourceName, 120)}** (\`${boundedText(f.sourceId, 120)}\`): ${boundedText(f.error)}`)
     }
     lines.push(``)
   }
 
-  return lines.join('\n')
+  return lines.join('\n') + '\n'
 }
 
 /** A deliberately small CI summary; the full report remains in latest-digest.md. */
@@ -329,5 +329,5 @@ export function formatDigestForGitHubStepSummary(digest: DailyDigest): string {
     }
     if (digest.sourceFailures.length > 10) lines.push(`- ${digest.sourceFailures.length - 10} additional failures are listed in latest-digest.md / latest-digest.json.`)
   }
-  return lines.join('\\n') + '\\n'
+  return lines.join('\n') + '\n'
 }
