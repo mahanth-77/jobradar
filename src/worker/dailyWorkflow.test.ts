@@ -30,6 +30,7 @@ describe('daily publication workflow', () => {
     expect(workflow).toContain("      - 'src/**'")
     expect(workflow).toContain("      - '!src/**/*.test.*'")
     expect(workflow).toContain("      - '!src/**/*.spec.*'")
+    expect(workflow).toContain("      - '!src/data/canonicalCompanyInventory.json'")
     expect(workflow).toContain("      - 'public/favicon.svg'")
     expect(workflow).toContain("      - 'public/icons.svg'")
     expect(workflow).toContain("      - 'package-lock.json'")
