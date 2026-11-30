@@ -145,7 +145,7 @@ export class DiscoveryEngine {
       }
 
       // Execute connector fetch with timeout guard (12 seconds) & bounded retry
-      const TIMEOUT_MS = registeredSource?.platform === 'workday' ? 120_000 : 30_000
+      const TIMEOUT_MS = registeredSource?.platform === 'workday' ? 120_000 : registeredSource?.platform === 'smartrecruiters' ? 90_000 : 30_000
       let attempts = 0
       const MAX_ATTEMPTS = 2
 
