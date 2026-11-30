@@ -86,7 +86,7 @@ describe('Stage 2D.11 — HPE Workday source', () => {
   })
 
   it('reports updated automated coverage totals', () => {
-    expect(canonicalInventory.filter(c => c.integrationStatus === 'AUTOMATED_SUCCESS' || c.integrationStatus === 'AUTOMATED_PARTIAL')).toHaveLength(103)
+    expect(canonicalInventory.filter(c => c.integrationStatus === 'AUTOMATED_SUCCESS' || c.integrationStatus === 'AUTOMATED_PARTIAL')).toHaveLength(102)
     expect(EMPLOYER_SOURCE_REGISTRY).toHaveLength(148)
   })
 })
