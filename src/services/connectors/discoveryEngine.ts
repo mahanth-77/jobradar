@@ -133,6 +133,7 @@ export class DiscoveryEngine {
     let nextIndex = 0
 
     const executeConnector = async (connector: IJobSourceConnector) => {
+      const registeredSource = EMPLOYER_SOURCE_REGISTRY.find(def => def.id === connector.sourceInfo.id)
       const scanStartTime = Date.now()
       let result = {
         sourceId: connector.sourceInfo.id,
@@ -144,7 +145,7 @@ export class DiscoveryEngine {
       }
 
       // Execute connector fetch with timeout guard (12 seconds) & bounded retry
-      const TIMEOUT_MS = 30000
+      const TIMEOUT_MS = registeredSource?.platform === 'workday' ? 120_000 : 30_000
       let attempts = 0
       const MAX_ATTEMPTS = 2
 
@@ -241,7 +242,6 @@ export class DiscoveryEngine {
         // Non-critical telemetry update
       }
 
-      const registeredSource = EMPLOYER_SOURCE_REGISTRY.find(def => def.id === connector.sourceInfo.id)
       const compResult: CompanyScanResult = {
         sourceId: connector.sourceInfo.id,
         // Display name may include a platform suffix (e.g. "Bank of America (WORKDAY)").

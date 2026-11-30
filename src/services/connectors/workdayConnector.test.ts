@@ -670,7 +670,7 @@ describe('WorkdayConnector', () => {
     expect(result.validListings.length).toBeGreaterThan(0)
   })
   it('retries Workday page requests after HTTP 429 and recovers without marking the scan incomplete', async () => {
-    let calls = 0
+    let listingCalls = 0
     const connector = new WorkdayConnector({
       sourceInfo: dummySource,
       tenant: 'adobe',
@@ -678,9 +678,9 @@ describe('WorkdayConnector', () => {
       site: 'external',
       employerName: 'Adobe',
       maxResults: 10,
-      customFetch: (async () => {
-        calls++
-        if (calls === 1) {
+      customFetch: (async (input: string | URL | Request) => {
+        if (String(input).endsWith('/jobs')) listingCalls++
+        if (listingCalls === 1) {
           return new Response('rate limited', {
             status: 429,
             headers: { 'Retry-After': '0' },
@@ -691,7 +691,7 @@ describe('WorkdayConnector', () => {
     })
 
     const result = await connector.fetchListings()
-    expect(calls).toBe(2)
+    expect(listingCalls).toBe(2)
     expect(result.errors).toHaveLength(0)
     expect(result.retrievalIncomplete).not.toBe(true)
     expect(result.validListings.map(job => job.title)).toContain('Software Engineer')

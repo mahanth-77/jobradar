@@ -50,6 +50,8 @@ export interface WorkdayConnectorOptions {
   sourceInfo: JobSource
   customFetch?: typeof fetch
   maxResults?: number
+  /** Minimum delay between scheduled requests; defaults to zero for injected fetches and 250 ms for native fetch. */
+  requestMinIntervalMs?: number
 }
 
 /**
@@ -124,7 +126,7 @@ export function normalizeWorkdayEmploymentType(title: string, _timeType?: string
 
 const WORKDAY_MAX_CONCURRENT_REQUESTS = 2
 const WORKDAY_MIN_REQUEST_INTERVAL_MS = 250
-const workdayRequestQueue: Array<() => void> = []
+const workdayRequestQueue: Array<{ run: () => void; minIntervalMs: number }> = []
 let activeWorkdayRequests = 0
 let lastWorkdayRequestStartedAt = 0
 let workdayCooldownUntil = 0
@@ -134,9 +136,11 @@ function drainWorkdayRequestQueue(): void {
   if (workdayQueueTimer) return
 
   while (activeWorkdayRequests < WORKDAY_MAX_CONCURRENT_REQUESTS && workdayRequestQueue.length > 0) {
+    const nextRequest = workdayRequestQueue[0]
+    const minIntervalMs = nextRequest?.minIntervalMs ?? WORKDAY_MIN_REQUEST_INTERVAL_MS
     const waitMs = Math.max(
       0,
-      lastWorkdayRequestStartedAt + WORKDAY_MIN_REQUEST_INTERVAL_MS - Date.now(),
+      lastWorkdayRequestStartedAt + minIntervalMs - Date.now(),
       workdayCooldownUntil - Date.now()
     )
     if (waitMs > 0) {
@@ -147,17 +151,21 @@ function drainWorkdayRequestQueue(): void {
       return
     }
 
-    const run = workdayRequestQueue.shift()
-    if (!run) return
+    const queuedRequest = workdayRequestQueue.shift()
+    if (!queuedRequest) return
     activeWorkdayRequests++
     lastWorkdayRequestStartedAt = Date.now()
-    run()
+    queuedRequest.run()
   }
 }
 
-function scheduleWorkdayRequest<T>(request: () => Promise<T>, onResponse?: (value: T) => void): Promise<T> {
+function scheduleWorkdayRequest<T>(
+  request: () => Promise<T>,
+  onResponse?: (value: T) => void,
+  minIntervalMs = WORKDAY_MIN_REQUEST_INTERVAL_MS
+): Promise<T> {
   return new Promise<T>((resolve, reject) => {
-    workdayRequestQueue.push(() => {
+    workdayRequestQueue.push({ minIntervalMs, run: () => {
       void Promise.resolve()
         .then(request)
         .then(value => {
@@ -168,7 +176,7 @@ function scheduleWorkdayRequest<T>(request: () => Promise<T>, onResponse?: (valu
           activeWorkdayRequests--
           drainWorkdayRequestQueue()
         })
-    })
+    } })
     drainWorkdayRequestQueue()
   })
 }
@@ -186,6 +194,7 @@ export class WorkdayConnector implements IJobSourceConnector {
   public readonly employerName: string
   private readonly customFetch?: typeof fetch
   private readonly maxResults: number
+  private readonly requestMinIntervalMs: number
 
   constructor(options: WorkdayConnectorOptions) {
     this.sourceInfo = options.sourceInfo
@@ -195,6 +204,7 @@ export class WorkdayConnector implements IJobSourceConnector {
     this.employerName = options.employerName
     this.customFetch = options.customFetch
     this.maxResults = options.maxResults || 500
+    this.requestMinIntervalMs = options.requestMinIntervalMs ?? (options.customFetch ? 0 : WORKDAY_MIN_REQUEST_INTERVAL_MS)
   }
 
   private get fetchFn(): typeof fetch {
@@ -227,7 +237,8 @@ export class WorkdayConnector implements IJobSourceConnector {
           const backoffMs = Math.min(30_000, 1_000 * 2 ** attempt)
           const cooldownMs = Math.min(30_000, retryDelayMs ?? backoffMs) + Math.floor(Math.random() * 250)
           workdayCooldownUntil = Math.max(workdayCooldownUntil, Date.now() + cooldownMs)
-        }
+        },
+        this.requestMinIntervalMs
       )
       if (response.status !== 429 || attempt >= maxRetries) return response
       if (response.body) await response.body.cancel().catch(() => undefined)
