@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { DiscoveryEngine } from './discoveryEngine'
 import { SmartRecruitersJobBoardConnector } from './smartRecruitersConnector'
-import { createConnectorForSource, EMPLOYER_SOURCE_REGISTRY } from '../registry/sourceRegistry'
+import { convertDefToJobSource, createConnectorForSource, EMPLOYER_SOURCE_REGISTRY } from '../registry/sourceRegistry'
 import { jobRepository } from '../storage/jobRepository'
 import type { IJobSourceConnector } from './types'
 import type { JobSource } from '../../types/source'
@@ -55,6 +55,37 @@ const listing = (sourceJobId: string) => ({
 describe('DiscoveryEngine incomplete retrieval', () => {
   beforeEach(() => {
     localStorage.clear()
+  })
+
+  it('does not retry a Workday source after its queue-inclusive attempt deadline expires', async () => {
+    const workdayDef = EMPLOYER_SOURCE_REGISTRY.find(def => def.platform === 'workday')
+    if (!workdayDef) throw new Error('Expected a verified Workday fixture')
+    const fetchListings = vi.fn((_since?: Date, signal?: AbortSignal) =>
+      new Promise<never>((_resolve, reject) => {
+        signal?.addEventListener('abort', () => reject(signal.reason), { once: true })
+      })
+    )
+    const connector: IJobSourceConnector = {
+      sourceInfo: convertDefToJobSource(workdayDef),
+      checkHealth: async () => ({ healthy: false, message: 'not used' }),
+      fetchListings,
+      verifyListing: async () => ({ isOpen: true, evidence: 'not used' }),
+    }
+    const engine = new DiscoveryEngine()
+    engine.clearConnectors()
+    engine.registerConnector(workdayDef.id, connector)
+
+    vi.useFakeTimers()
+    try {
+      const sync = engine.runSync({ sourceId: workdayDef.id })
+      await vi.advanceTimersByTimeAsync(120_000)
+      const report = await sync
+
+      expect(fetchListings).toHaveBeenCalledTimes(1)
+      expect(report.companyScans?.[0]?.outcome).toBe('failed')
+    } finally {
+      vi.useRealTimers()
+    }
   })
 
   it('upserts retrieved listings from an incomplete scan without closing previously known jobs', async () => {
