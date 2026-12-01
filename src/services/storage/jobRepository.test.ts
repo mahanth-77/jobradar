@@ -103,6 +103,37 @@ describe('LocalJobRepository', () => {
     tags: ['Software'],
   })
 
+  it('preserves a failed source job when a healthy source inserts and updates in one batch', async () => {
+    const failedSourceJob = { ...listing('job-failed', 'failed'), sourceId: 'src-failed' }
+    const existing = listing('job-existing', 'existing')
+    await repo.loadRemoteCatalog([failedSourceJob, existing])
+
+    const newJob = listing('job-new', 'new')
+    const update = { ...existing, title: 'Senior Software Engineer' }
+    const result = await repo.upsertJobs([newJob, update], { sourceId: existing.sourceId, isFullSourceSync: true })
+
+    const jobs = await repo.getJobs()
+    expect(jobs.map(job => job.id)).toEqual([newJob.id, failedSourceJob.id, existing.id])
+    expect(jobs[1]).toEqual(failedSourceJob)
+    expect(jobs[2]).toMatchObject({ id: existing.id, title: update.title, verificationStatus: 'Verified' })
+    expect(result).toEqual({ inserted: 1, updated: 1, unchanged: 0, closed: 0 })
+  })
+
+  it('matches an earlier insert by source key after another insert and keeps new jobs first', async () => {
+    const existing = listing('job-existing', 'existing')
+    await repo.loadRemoteCatalog([existing])
+
+    const first = listing('job-first', 'first')
+    const second = listing('job-second', 'second')
+    const update = { ...first, id: 'job-first-updated', title: 'Staff Software Engineer' }
+    const result = await repo.upsertJobs([first, second, update])
+
+    const jobs = await repo.getJobs()
+    expect(jobs.map(job => job.id)).toEqual([second.id, update.id, existing.id])
+    expect(jobs[1].title).toBe(update.title)
+    expect(result).toEqual({ inserted: 2, updated: 1, unchanged: 0, closed: 0 })
+  })
+
   it('does not close jobs absent from an incomplete scan', async () => {
     await repo.upsertJobs([listing('job-a', 'a'), listing('job-b', 'b')], { sourceId: 'src-cap', isFullSourceSync: true })
     const partial = await repo.upsertJobs([listing('job-a', 'a')], { sourceId: 'src-cap', isFullSourceSync: false })
