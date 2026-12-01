@@ -13,11 +13,11 @@ Experience level and graduation year are metadata and optional filters. They are
 | Metric | Count |
 |--------|------:|
 | Canonical companies | 452 |
-| Source registry entries | 147 |
+| Source registry entries | 148 |
 | Companies with automated integrations configured | 102 |
 | Companies without automated integrations | 350 |
 
-**Snapshot:** The company counts above match the committed production manifest generated on 2026-12-01 (`public/data/latest-manifest.json`). Refresh these figures when the manifest changes; do not treat this table as a live counter.
+**Snapshot:** The directory and automation counts above are based on the committed production manifest generated on 2026-12-01 (`public/data/latest-manifest.json`) and the source registry. The registry contains 148 entries: 147 are marked `verifiedWorking: true`, and one is unverified and excluded from scanning. The production run audited 147 sources (102 canonical automated sources and 45 supplemental sources). Refresh these figures when the registry or manifest changes; do not treat this table as a live counter.
 
 **Important:** A configured automated integration means a public endpoint has been registered and the connector can attempt to scan it. It does not mean a successful production scan has completed, that every company currently has open jobs, or that the full job board was retrieved. The latest manifest separately reports **39 successful and 63 failed canonical automated scans** (102 total). It also records 45 supplemental automated sources, of which 44 succeeded and one failed. Across all 147 audited sources, 83 succeeded and 64 failed; the overall scan outcome was `partial_failure`. Many Workday boards are currently failing with HTTP 429. Many Workday boards also exceed the connector's retrieval limit.
 
