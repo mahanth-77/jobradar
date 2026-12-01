@@ -482,8 +482,7 @@ describe('SmartRecruitersJobBoardConnector', () => {
     expect(result.retrievalIncomplete).toBe(true)
   })
 
-  it('retrieves SmartRecruiters boards with more than seven pages using the default page budget', async () => {
-    const total = 800
+  it.each([800, 5196])('retrieves all %i SmartRecruiters postings within the default page budget', async (total) => {
     const fetchFn = vi.fn().mockImplementation((input: string | URL | Request) => {
       const url = String(input)
       if (url.includes('/postings?')) {
@@ -512,7 +511,7 @@ describe('SmartRecruitersJobBoardConnector', () => {
     )
     const result = await connector.fetchListings()
 
-    expect(fetchFn.mock.calls.filter(([input]) => String(input).includes('/postings?'))).toHaveLength(8)
+    expect(fetchFn.mock.calls.filter(([input]) => String(input).includes('/postings?'))).toHaveLength(Math.ceil(total / 100))
     expect(result.retrievalIncomplete).not.toBe(true)
     expect(result.errors).toHaveLength(0)
     expect(result.itemsProcessed).toBe(total)
