@@ -187,7 +187,11 @@ export class DiscoveryEngine {
           break // Success
         } catch (err: unknown) {
           const errorMsg = `Source ${connector.sourceInfo.name} failed: ${err instanceof Error ? err.message : String(err)}`
-          if (attempts >= MAX_ATTEMPTS) {
+          // A Workday attempt deadline includes time spent in the shared request queue.
+          // Retrying immediately after that deadline would enqueue the same work behind
+          // the same active cooldown and consume another full attempt budget.
+          const workdayDeadlineExpired = registeredSource?.platform === 'workday' && controller.signal.aborted
+          if (attempts >= MAX_ATTEMPTS || workdayDeadlineExpired) {
             result.errors.push(errorMsg)
           } else {
             // Short backoff before 1 retry
