@@ -279,6 +279,96 @@ describe('SmartRecruitersJobBoardConnector', () => {
     department: { label: 'Engineering' },
   })
 
+  it('stops pagination and preserves the first page when the next page is cancelled', async () => {
+    const controller = new AbortController()
+    const offsets: string[] = []
+    let activeSignal: AbortSignal | null | undefined
+    const fetchFn: typeof fetch = async (input, init) => {
+      const offset = new URL(String(input)).searchParams.get('offset')
+      if (offset === null) throw new Error('Unexpected detail request')
+      offsets.push(offset)
+      if (offset === '0') {
+        return Response.json({
+          totalFound: 300,
+          content: Array.from({ length: 100 }, (_, i) => srItem(`abort-page-${i}`, 'Senior Software Engineer')),
+        })
+      }
+
+      activeSignal = init?.signal
+      controller.abort(new Error('page deadline'))
+      activeSignal?.throwIfAborted()
+      return Response.json({
+        totalFound: 300,
+        content: Array.from({ length: 100 }, (_, i) => srItem(`late-page-${i}`, 'Senior Software Engineer')),
+      })
+    }
+    const connector = new SmartRecruitersJobBoardConnector(dummySource, 'freshworks', 'Freshworks', fetchFn)
+    const result = await connector.fetchListings(undefined, controller.signal)
+
+    expect(activeSignal?.aborted).toBe(true)
+    expect(offsets).toEqual(['0', '100'])
+    expect(result.retrievalIncomplete).toBe(true)
+    expect(result.errors.join(' ')).toContain('page deadline')
+    expect(result.itemsProcessed).toBe(100)
+    expect(result.validListings).toHaveLength(100)
+  })
+
+  it.each([1, 10])('settles active detail requests and skips queued work after cancelling a board with %i postings', async count => {
+    const controller = new AbortController()
+    const detailSignals: AbortSignal[] = []
+    let settled = 0
+    const fetchFn: typeof fetch = async (input, init) => {
+      if (new URL(String(input)).searchParams.has('offset')) {
+        return Response.json({
+          totalFound: count,
+          content: Array.from({ length: count }, (_, i) => srItem(`abort-detail-${count}-${i}`, 'Software Engineer')),
+        })
+      }
+
+      const detailSignal = init?.signal
+      if (!detailSignal) throw new Error('Missing request signal')
+      detailSignals.push(detailSignal)
+      if (detailSignals.length === Math.min(count, 8)) {
+        queueMicrotask(() => controller.abort(new Error('detail deadline')))
+      }
+      try {
+        if (controller.signal.aborted) return Response.json({})
+        return await new Promise<Response>((resolve, reject) => {
+          controller.signal.addEventListener('abort', () => {
+            if (detailSignal.aborted) reject(detailSignal.reason)
+            else resolve(Response.json({}))
+          }, { once: true })
+        })
+      } finally {
+        settled++
+      }
+    }
+    const connector = new SmartRecruitersJobBoardConnector(dummySource, 'freshworks', 'Freshworks', fetchFn)
+    const result = await connector.fetchListings(undefined, controller.signal)
+
+    expect(detailSignals).toHaveLength(Math.min(count, 8))
+    expect(detailSignals.every(detailSignal => detailSignal.aborted)).toBe(true)
+    expect(settled).toBe(detailSignals.length)
+    expect(result.retrievalIncomplete).toBe(true)
+    expect(result.errors.join(' ')).toContain('detail deadline')
+    expect(result.validListings).toHaveLength(count)
+  })
+
+  it('uses listing metadata after an ordinary detail failure without making the scan incomplete', async () => {
+    const fetchFn = vi.fn<typeof fetch>()
+      .mockResolvedValueOnce(Response.json({
+        totalFound: 1, content: [srItem('detail-failure-fallback', 'Software Engineer')],
+      }))
+      .mockRejectedValueOnce(new Error('detail transport failed'))
+    const connector = new SmartRecruitersJobBoardConnector(dummySource, 'freshworks', 'Freshworks', fetchFn)
+    const result = await connector.fetchListings(undefined, new AbortController().signal)
+
+    expect(fetchFn).toHaveBeenCalledTimes(2)
+    expect(result.retrievalIncomplete).toBe(false)
+    expect(result.errors).toEqual([])
+    expect(result.validListings[0]?.sourceJobId).toBe('detail-failure-fallback')
+  })
+
   it('does not mark a below-cap SmartRecruiters scan incomplete', async () => {
     const fetchFn = vi.fn().mockResolvedValue({
       ok: true,
