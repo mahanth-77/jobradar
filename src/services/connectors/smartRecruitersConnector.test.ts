@@ -398,6 +398,32 @@ describe('SmartRecruitersJobBoardConnector', () => {
     expect(result.itemsProcessed).toBe(0)
   })
 
+  it.each([
+    { firstTotal: 0, nextTotal: 0, hasNextPosting: false, expectedCount: 100, incomplete: true },
+    { firstTotal: 0, nextTotal: 101, hasNextPosting: true, expectedCount: 101, incomplete: false },
+    { firstTotal: 0, nextTotal: 100, hasNextPosting: true, expectedCount: 101, incomplete: true },
+    { firstTotal: 101, nextTotal: 0, hasNextPosting: true, expectedCount: 101, incomplete: true },
+  ])('checks completeness after SmartRecruiters totals of $firstTotal then $nextTotal', async ({
+    firstTotal, nextTotal, hasNextPosting, expectedCount, incomplete,
+  }) => {
+    const offsets: string[] = []
+    const fetchFn = vi.fn(async (input: RequestInfo | URL) => {
+      const offset = new URL(String(input)).searchParams.get('offset')
+      if (offset === null) return new Response(null, { status: 404 })
+      offsets.push(offset)
+      return Response.json(offset === '0'
+        ? { totalFound: firstTotal, content: fullPage('zero-total') }
+        : { totalFound: nextTotal, content: hasNextPosting ? [srItem('next', 'Software Engineer')] : [] })
+    })
+    const connector = new SmartRecruitersJobBoardConnector(dummySource, 'freshworks', 'Freshworks', fetchFn, 2)
+    const result = await connector.fetchListings()
+
+    expect(offsets).toEqual(['0', '100'])
+    expect(result.itemsProcessed).toBe(expectedCount)
+    expect(Boolean(result.retrievalIncomplete)).toBe(incomplete)
+    expect(result.errors).toHaveLength(incomplete ? 1 : 0)
+  })
+
   it('marks a short SmartRecruiters page incomplete when totalFound is missing', async () => {
     const fetchFn = vi.fn().mockResolvedValue({
       ok: true,

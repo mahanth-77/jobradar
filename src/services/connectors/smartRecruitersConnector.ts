@@ -273,6 +273,7 @@ export class SmartRecruitersJobBoardConnector implements IJobSourceConnector {
         let offset = 0
         let maxTotal: number | null = null
         let contradictoryTotal = false
+        let sawZeroWithPostings = false
         const pageCap = this.maxPages * limit
         const queryIds = new Set<string>()
 
@@ -287,16 +288,26 @@ export class SmartRecruitersJobBoardConnector implements IJobSourceConnector {
             break
           }
           const pageData: SmartRecruitersListResponse = await res.json()
+          if (!Array.isArray(pageData?.content)) {
+            retrievalIncomplete = true
+            errors.push(
+              `SmartRecruiters retrieval is incomplete (malformed response: content must be an array for ${baseQuery} at offset ${offset}). Jobs absent from this response will not be closed.`
+            )
+            break
+          }
+          const items = pageData.content
           const reportedTotal = pageData.totalFound
           const validTotal = typeof reportedTotal === 'number' && Number.isFinite(reportedTotal) && reportedTotal >= 0
-          if (!validTotal) {
+          // A zero total is only credible before any postings have been seen.
+          const zeroWithPostings = reportedTotal === 0 && (items.length > 0 || offset > 0)
+          sawZeroWithPostings ||= zeroWithPostings
+          if (!validTotal || zeroWithPostings) {
             if (maxTotal !== null) contradictoryTotal = true
           } else if (maxTotal !== null && reportedTotal < maxTotal) {
             contradictoryTotal = true
           } else {
             maxTotal = maxTotal === null ? reportedTotal : Math.max(maxTotal, reportedTotal)
           }
-          const items = pageData.content || []
           if (items.length === 0) break
 
           for (const item of items) {
@@ -310,6 +321,9 @@ export class SmartRecruitersJobBoardConnector implements IJobSourceConnector {
         const uniqueCount = queryIds.size
         const confirmedEmpty = maxTotal === 0 && uniqueCount === 0
         const providerSaysMore = maxTotal !== null && uniqueCount < maxTotal
+        if (sawZeroWithPostings && maxTotal !== null && uniqueCount > maxTotal) {
+          contradictoryTotal = true
+        }
         const missingMetadata = maxTotal === null && !confirmedEmpty
         if (!confirmedEmpty && (providerSaysMore || contradictoryTotal || missingMetadata)) {
           retrievalIncomplete = true
