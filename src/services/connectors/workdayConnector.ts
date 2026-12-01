@@ -273,7 +273,7 @@ export class WorkdayConnector implements IJobSourceConnector {
   }
 
   private async fetchWithRateLimit(input: RequestInfo | URL, init?: RequestInit, kind?: WorkdayRequestKind): Promise<Response> {
-    const maxRetries = 3
+    const maxRetries = 1
     const counters = kind && this.measurement?.requests[kind]
 
     for (let attempt = 0; ; attempt++) {
