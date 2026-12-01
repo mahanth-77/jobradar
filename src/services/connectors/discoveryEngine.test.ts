@@ -137,28 +137,19 @@ describe('DiscoveryEngine incomplete retrieval', () => {
       const url = String(input)
       if (url.includes('/postings?')) {
         if (!url.includes('country=in')) {
-          return {
-            ok: true,
-            json: async () => ({ totalFound: 0, content: null }),
-          } as Response
+          return Response.json({ totalFound: 0, content: null })
         }
-        return {
-          ok: true,
-          json: async () => ({
-            totalFound: 1,
-            content: [{
-              id: regionalJobId,
-              name: 'Software Engineer',
-              location: { city: 'Bengaluru', country: 'in' },
-              department: { label: 'Engineering' },
-            }],
-          }),
-        } as Response
+        return Response.json({
+          totalFound: 1,
+          content: [{
+            id: regionalJobId,
+            name: 'Software Engineer',
+            location: { city: 'Bengaluru', country: 'in' },
+            department: { label: 'Engineering' },
+          }],
+        })
       }
-      return {
-        ok: true,
-        json: async () => ({ id: regionalJobId, name: 'Software Engineer', active: true }),
-      } as Response
+      return Response.json({ id: regionalJobId, name: 'Software Engineer', active: true })
     })
     const connector = new SmartRecruitersJobBoardConnector(
       indiaSource,
