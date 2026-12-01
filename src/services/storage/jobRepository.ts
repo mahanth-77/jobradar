@@ -1,3 +1,4 @@
+import { sameJobRequisition } from './jobIdentity'
 import type { JobListing, JobFilterState } from '../../types/job'
 import type { JobApplication, ApplicationStage, CandidatePreferences } from '../../types/application'
 import type { JobSource } from '../../types/source'
@@ -332,6 +333,9 @@ export class LocalJobRepository implements IJobRepository {
 
       if (existingIndex !== undefined) {
         const existing = jobs[existingIndex]
+        if (!sameJobRequisition(existing, newJob)) {
+          throw new Error(`Conflicting job identity for ${newJob.id}`)
+        }
         const hasMeaningfulChange =
           existing.title !== newJob.title ||
           existing.description !== newJob.description ||

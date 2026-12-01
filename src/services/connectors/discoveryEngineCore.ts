@@ -1,3 +1,4 @@
+import { auditJobIdentities, reconcileJobIdentities } from '../storage/jobIdentity'
 import type { ScanHistoryEntry, ScanOutcome } from '../../types/scan'
 import type { IJobSourceConnector } from './types'
 import {
@@ -195,6 +196,15 @@ export class DiscoveryEngine {
           }
         } finally {
           clearTimeout(timer)
+        }
+      }
+
+      if (!workdayMeasurement) {
+        result.validListings = reconcileJobIdentities(result.validListings)
+        const identities = auditJobIdentities(result.validListings)
+        if (identities.repeatedIdGroups || identities.repeatedSourceKeyGroups) {
+          result.errors.push('Connector returned conflicting job identities')
+          result.validListings = []
         }
       }
 

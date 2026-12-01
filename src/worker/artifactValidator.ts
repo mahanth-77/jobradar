@@ -1,3 +1,4 @@
+import { auditJobIdentities } from '../services/storage/jobIdentity'
 import * as fs from 'node:fs'
 import * as path from 'node:path'
 import type { JobListing } from '../types/job'
@@ -169,6 +170,10 @@ function validateSnapshot(files: Map<string, unknown>, context: PublicationConte
 
   const jobs = files.get('public/data/latest-jobs.json')
   if (!validateJobs(jobs, manifest.scanId, errors)) return
+  const identities = auditJobIdentities(jobs)
+  if (identities.repeatedIdGroups || identities.repeatedSourceKeyGroups) {
+    errors.push(`Duplicate or conflicting job identities: ${JSON.stringify(identities)}`)
+  }
   const active = jobs.filter(job => job.verificationStatus === 'Verified')
   const closedCount = jobs.length - active.length
   if (manifest.totalRecords !== jobs.length || manifest.activeVerifiedCount !== active.length ||

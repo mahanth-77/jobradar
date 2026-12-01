@@ -607,7 +607,7 @@ describe('scanWorker & Background Ingestion Hardening', () => {
       id: 'job-previous-safeguard',
       title: 'Reliability Software Engineer',
     }
-    const previousCatalog = [previousJob]
+    const previousCatalog = [previousJob, { ...previousJob }]
     fs.writeFileSync(path.join(tempDir, 'latest-jobs.json'), JSON.stringify(previousCatalog), 'utf-8')
 
     // 2. Mock a failed sync that returns 0 items and reports failure

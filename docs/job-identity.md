@@ -1,0 +1,11 @@
+# Job identity and duplicate feeds
+
+Issue #37 compared the exact feed from the December 1 daily scan (run 46679597906, artifact 15506825551) with publication commit `16022cc6595a908d08615aa509ca684dc2d3ca52`. The job file matched byte-for-byte. Its SHA-256 is `be171563af8da9e6149352d18c1a91284f0b022621f14ee78af33d660d63c0e2`.
+
+Workday listing bullets can contain location labels, and the final underscore-separated fragment of a path is not always a requisition ID. The connector uses a recognized requisition suffix from the official posting path when available and keeps numeric variant suffixes intact. Otherwise it uses the full case-sensitive posting path. Workday job IDs include the registered source ID. This can change previously published Workday IDs.
+
+The daily worker reconciles historical rows before seeding the repository. Reconciliation requires both the same registered source and requisition key and matching URL evidence. SmartRecruiters numeric requisition IDs allow company casing and trailing title slugs to vary. Ashby UUID routes allow board and ID casing variants. Greenhouse job routes allow either supported Greenhouse host when both board and numeric ID match. Lever routes retain the host, board, and ID. Other providers require the exact URL. URL normalization is used to compare evidence. The selected row retains its original URL.
+
+For proven representations, the newest checked row wins, then the most recently changed row. A tied verified row takes precedence over a closed row. A final stable comparison breaks equivalent timestamp ties. Reconciliation preserves different sources and conflicting URL evidence. An ambiguous historical catalog stops the daily scan before retrieval. An ambiguous connector batch reports failure with no source closures, and an incompatible stored identity cannot be overwritten. The publisher rejects duplicate generated IDs or source/requisition keys and reports their counts.
+
+An offline replay of the captured artifact took 19,573 rows and 11,124 distinct IDs to 11,197 rows and 11,197 distinct IDs. Repeated-ID groups fell from 5,167 to zero, and groups with differing titles or URLs fell from 193 to zero after separating Workday identities and reconciling proven representations. This replay made no provider requests and changed no production data.

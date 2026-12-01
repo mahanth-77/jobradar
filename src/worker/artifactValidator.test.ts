@@ -311,6 +311,15 @@ describe('artifactValidator', () => {
     expect(result.errors.some(e => e.includes('Missing or empty job id'))).toBe(true)
   })
 
+  it.each(['id', 'sourceJobId'])('rejects repeated %s with conflicting evidence before staging', field => {
+    makeValidArtifact(tmp)
+    editJson(tmp, APPROVED_FILES[0], jobs => {
+      jobs[1][field] = jobs[0][field]
+      jobs[1].originalSourceUrl = 'https://example.com/conflicting-job'
+    })
+    expect(stage(tmp).errors.join(' ')).toContain('Duplicate or conflicting job identities')
+  })
+
   it('rejects malformed job records even when their identity and counts match', () => {
     makeValidArtifact(tmp)
     editJson(tmp, APPROVED_FILES[0], jobs => { jobs[0].tags = {} })

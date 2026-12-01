@@ -1,3 +1,4 @@
+import { workdayJobIdentity } from '../storage/jobIdentity'
 import type {
   JobListing,
   JobCategory,
@@ -465,7 +466,6 @@ export class WorkdayConnector implements IJobSourceConnector {
       interface SweItemCandidate {
         item: WorkdayJobPostingSummary
         category: JobCategory
-        jobReqId: string
         priorityScore: number
       }
 
@@ -481,7 +481,6 @@ export class WorkdayConnector implements IJobSourceConnector {
         }
 
         const category = roleEval.category === 'non_technical' ? 'software_engineer' : roleEval.category
-        const jobReqId = (item.bulletFields && item.bulletFields[0]) || item.externalPath.split('_').pop() || item.externalPath
 
         // Priority calculation: India/remote locations and early career keywords get top priority for detail fetching
         const locLower = (item.locationsText || '').toLowerCase()
@@ -495,7 +494,7 @@ export class WorkdayConnector implements IJobSourceConnector {
           priorityScore += 30
         }
 
-        candidateList.push({ item, category, jobReqId, priorityScore })
+        candidateList.push({ item, category, priorityScore })
       }
 
       // Sort candidate list by priority score descending so India/early-career roles get details first
@@ -545,7 +544,6 @@ export class WorkdayConnector implements IJobSourceConnector {
       for (const cand of candidateList) {
         const item = cand.item
         const category = cand.category
-        const jobReqId = cand.jobReqId
         const detail = detailMap.get(item.externalPath)
 
         const description = detail?.description || ''
@@ -574,13 +572,13 @@ export class WorkdayConnector implements IJobSourceConnector {
         if (experienceCriteria.acceptsFreshers) tags.push('Fresher Eligible')
         if (/(?:java|spring\s*boot|spring\s*framework)/i.test(`${item.title} ${description}`)) tags.push('Java / Spring')
 
-        const uniqueJobId = `job-workday-${this.tenant}-${jobReqId.replace(/[^a-zA-Z0-9-]/g, '_')}`
+        const identity = workdayJobIdentity(this.sourceInfo.id, publicJobPageUrl)
+        if (!identity) throw new Error('Invalid Workday posting URL')
 
         const listing: JobListing = {
-          id: uniqueJobId,
+          ...identity,
           sourceId: this.sourceInfo.id,
           sourceName: this.sourceInfo.name,
-          sourceJobId: String(jobReqId),
           title: item.title.trim(),
           employer: this.employerName,
           description: description
