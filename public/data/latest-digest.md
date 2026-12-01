@@ -1,5 +1,5 @@
 # JobRadar Daily Opportunity Digest
-**Scan ID:** `scan-2026-12-01T16-13-00-680Z` | **Generated At:** 2026-12-01T16:13:01.344Z | **Status:** PARTIAL_FAILURE
+**Scan ID:** `scan-2026-12-01T18-55-49-067Z` | **Generated At:** 2026-12-01T18:55:49.378Z | **Status:** PARTIAL_FAILURE
 *Long sections show at most 100 entries. Complete records remain available in latest-digest.json and latest-jobs.json.*
 
 ## Company Directory Coverage
@@ -7,8 +7,8 @@
 | :--- | :--- |
 | Canonical companies | **452** |
 | Automated directory companies | **102** |
-| Successful automated scans | **39** |
-| Partial / failed automated scans | **63** |
+| Successful automated scans | **41** |
+| Partial / failed automated scans | **61** |
 | Official link-only / restricted companies | **344** |
 | Endpoint unavailable / verification needed | **6** |
 | Supplemental automated sources | **45** |
@@ -16,238 +16,254 @@
 ### Automated Source Warnings
 - **NVIDIA** (`src-workday-nvidia`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
 - **Broadcom** (`src-workday-broadcom`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
-- **Adobe** (`src-workday-adobe`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
 - **Workday** (`src-workday-workday`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
-- **PayPal** (`src-workday-paypal`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
-- **Target** (`src-workday-target`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
-- **Salesforce** (`src-workday-salesforce`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
-- **eBay** (`src-workday-ebay`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
 - **Red Hat** (`src-workday-redhat`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
-- **Cadence Design Systems** (`src-workday-cadence`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
-- **CrowdStrike** (`src-workday-crowdstrike`): failed — Source CrowdStrike (WORKDAY) failed: Timeout after 120000ms waiting for CrowdStrike (WORKDAY)
-- **Mastercard** (`src-workday-mastercard`): failed — Source Mastercard (WORKDAY) failed: Timeout after 120000ms waiting for Mastercard (WORKDAY)
-- **BrowserStack** (`src-workday-browserstack`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
-- **F5** (`src-workday-f5`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
+- **CrowdStrike** (`src-workday-crowdstrike`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
+- **Mastercard** (`src-workday-mastercard`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
 - **HP Inc.** (`src-workday-hp-inc`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
-- **Unity** (`src-workday-unity`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
-- **Cisco** (`src-workday-cisco`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
 - **Micron Technology** (`src-workday-micron`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
-- **Postman** (`src-workday-postman`): failed — Source Postman (WORKDAY) failed: Timeout after 120000ms waiting for Postman (WORKDAY)
-- **Philips** (`src-workday-philips`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
-- **Hewlett Packard Enterprise (HPE)** (`src-workday-hpe`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
-- **Thermo Fisher Scientific** (`src-workday-thermo-fisher`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
-- **GE HealthCare** (`src-workday-ge-healthcare`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
+- **Cadence Design Systems** (`src-workday-cadence`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
+- **Salesforce** (`src-workday-salesforce`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
+- **Adobe** (`src-workday-adobe`): failed — Source Adobe (WORKDAY) failed: Timeout after 120000ms waiting for Adobe (WORKDAY)
+- **PayPal** (`src-workday-paypal`): failed — Source PayPal (WORKDAY) failed: Timeout after 120000ms waiting for PayPal (WORKDAY)
+- **Target** (`src-workday-target`): failed — Source Target (WORKDAY) failed: Timeout after 120000ms waiting for Target (WORKDAY)
+- **BrowserStack** (`src-workday-browserstack`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
+- **Unity** (`src-workday-unity`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
+- **Cisco** (`src-workday-cisco`): failed — Source Cisco (WORKDAY) failed: Timeout after 120000ms waiting for Cisco (WORKDAY)
+- **eBay** (`src-workday-ebay`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
+- **IQVIA** (`src-workday-iqvia`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
 - **Airbus** (`src-workday-airbus`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
+- **Philips** (`src-workday-philips`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
+- **Cohesity** (`src-workday-cohesity`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
+- **Postman** (`src-workday-postman`): failed — Source Postman (WORKDAY) failed: Timeout after 120000ms waiting for Postman (WORKDAY)
+- **Hewlett Packard Enterprise (HPE)** (`src-workday-hpe`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
+- **F5** (`src-workday-f5`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
+- **GE HealthCare** (`src-workday-ge-healthcare`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
+- **Intel** (`src-wd-intel`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
 - **Broadridge** (`src-wd-broadridge`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
 - **Fractal Analytics** (`src-wd-fractal-analytics`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
-- **IQVIA** (`src-workday-iqvia`): failed — Source IQVIA (WORKDAY) failed: Timeout after 120000ms waiting for IQVIA (WORKDAY)
-- **Cohesity** (`src-workday-cohesity`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
 - **AstraZeneca** (`src-wd-astrazeneca`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
-- **Motorola Solutions** (`src-wd-motorola-solutions`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
-- **KLA** (`src-wd-kla`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
-- **Intel** (`src-wd-intel`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
-- **Mercer** (`src-wd-mercer`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
-- **Autodesk** (`src-wd-autodesk`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
-- **Nasdaq** (`src-wd-nasdaq`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
-- **Fiserv** (`src-wd-fiserv`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
-- **Boeing** (`src-wd-boeing`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
-- **Rockwell Automation** (`src-wd-rockwell-automation`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
+- **Thermo Fisher Scientific** (`src-workday-thermo-fisher`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
 - **Roche** (`src-wd-roche`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
 - **Thales** (`src-wd-thales`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
-- **Kyndryl** (`src-wd-kyndryl`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
-- **Thomson Reuters** (`src-wd-thomson-reuters`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
-- **Quantiphi** (`src-wd-quantiphi`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
-- **Elsevier** (`src-wd-elsevier`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
+- **Nasdaq** (`src-wd-nasdaq`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
+- **Fiserv** (`src-wd-fiserv`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
+- **Motorola Solutions** (`src-wd-motorola-solutions`): failed — Source Motorola Solutions (WORKDAY) failed: Timeout after 120000ms waiting for Motorola Solutions (WORKDAY)
+- **Rockwell Automation** (`src-wd-rockwell-automation`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
 - **Siemens Healthineers** (`src-wd-siemens-healthineers`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
-- **Uniphore** (`src-wd-uniphore`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
 - **Medtronic** (`src-wd-medtronic`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
-- **Temenos** (`src-wd-temenos`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
 - **Wolters Kluwer** (`src-wd-wolters-kluwer`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
-- **Prudential** (`src-wd-prudential`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
+- **KLA** (`src-wd-kla`): failed — Source KLA (WORKDAY) failed: Timeout after 120000ms waiting for KLA (WORKDAY)
+- **Mercer** (`src-wd-mercer`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
+- **Thomson Reuters** (`src-wd-thomson-reuters`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
+- **Boeing** (`src-wd-boeing`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
 - **Palo Alto Networks** (`src-wd-palo-alto-networks`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
-- **Bank of America** (`src-wd-bank-of-america`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
-- **Expedia Group** (`src-wd-expedia-group`): failed — Source Expedia Group (WORKDAY) failed: Timeout after 120000ms waiting for Expedia Group (WORKDAY)
-- **Barclays** (`src-wd-barclays`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
-- **Citi** (`src-wd-citi`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
-- **Sony** (`src-wd-sony`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
-- **Samsung R&D** (`src-wd-samsung`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
+- **Expedia Group** (`src-wd-expedia-group`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
+- **Elsevier** (`src-wd-elsevier`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
 - **Genpact** (`src-wd-genpact`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
-- **Sanofi** (`src-wd-sanofi`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
-- **AIG** (`src-wd-aig`): failed — Workday API returned HTTP 429 on page 2 (offset: 20)
-- **Concentrix** (`src-wd-concentrix`): failed — Workday API returned HTTP 429 on page 2 (offset: 20)
-- **Northern Trust** (`src-wd-northern-trust`): failed — Source Northern Trust (WORKDAY) failed: Timeout after 120000ms waiting for Northern Trust (WORKDAY)
+- **AIG** (`src-wd-aig`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
+- **Barclays** (`src-wd-barclays`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
+- **Northern Trust** (`src-wd-northern-trust`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
+- **Concentrix** (`src-wd-concentrix`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
+- **Quantiphi** (`src-wd-quantiphi`): failed — Source Quantiphi (WORKDAY) failed: Timeout after 120000ms waiting for Quantiphi (WORKDAY)
+- **Samsung R&D** (`src-wd-samsung`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
+- **Temenos** (`src-wd-temenos`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
+- **Uniphore** (`src-wd-uniphore`): failed — Source Uniphore (WORKDAY) failed: Timeout after 120000ms waiting for Uniphore (WORKDAY)
+- **Prudential** (`src-wd-prudential`): failed — Source Prudential (WORKDAY) failed: Timeout after 120000ms waiting for Prudential (WORKDAY)
+- **Sony** (`src-wd-sony`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
 - **Pfizer** (`src-wd-pfizer`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
+- **Bank of America** (`src-wd-bank-of-america`): failed — Source Bank of America (WORKDAY) failed: Timeout after 120000ms waiting for Bank of America (WORKDAY)
+- **Sanofi** (`src-wd-sanofi`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
+- **Citi** (`src-wd-citi`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
 
 ## Executive Summary
 | Metric | Count |
 | :--- | :--- |
-| Total Active Verified Jobs | **8717** |
-| Newly Discovered Listings | **+2** |
-| Materially Changed Listings | **1** |
-| Confirmed Closed Requisitions | **2482** |
+| Total Active Verified Jobs | **8724** |
+| Newly Discovered Listings | **+8** |
+| Materially Changed Listings | **7** |
+| Confirmed Closed Requisitions | **2483** |
 | Explicitly Eligible 2026 / Freshers | **442** |
-| India-Eligible Remote / Onsite Roles | **1391** |
-| Unspecified Experience Roles | **2344** |
-| Source Sync Failures | **64** |
+| India-Eligible Remote / Onsite Roles | **1392** |
+| Unspecified Experience Roles | **2346** |
+| Source Sync Failures | **62** |
 
 ## Source Audit & Pipeline Health
 | Source | Status | Fetched | Ingested | New | Closed | Notes |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| Groww (GREENHOUSE) | `success` | 9 | 9 | +0 | 0 | All listings verified |
 | Atlan (ASHBY) | `success` | 8 | 8 | +0 | 0 | All listings verified |
+| Groww (GREENHOUSE) | `success` | 9 | 9 | +0 | 0 | All listings verified |
 | Cursor (Anysphere) (ASHBY) | `failed` | 0 | 0 | +0 | 0 | Ashby API returned HTTP 404 Not Found |
 | InMobi (GREENHOUSE) | `success` | 65 | 65 | +0 | 0 | All listings verified |
 | Perplexity AI (ASHBY) | `success` | 148 | 148 | +0 | 0 | All listings verified |
 | CRED (LEVER) | `success` | 12 | 12 | +0 | 0 | All listings verified |
 | Linear (ASHBY) | `success` | 30 | 30 | +0 | 0 | All listings verified |
-| Sentry (ASHBY) | `success` | 40 | 40 | +0 | 0 | All listings verified |
-| Rubrik (GREENHOUSE) | `success` | 234 | 234 | +0 | 0 | All listings verified |
-| Supabase (ASHBY) | `success` | 82 | 82 | +0 | 0 | All listings verified |
 | LangChain (ASHBY) | `success` | 101 | 101 | +0 | 0 | All listings verified |
+| Supabase (ASHBY) | `success` | 82 | 82 | +0 | 0 | All listings verified |
+| Rubrik (GREENHOUSE) | `success` | 233 | 233 | +0 | 0 | All listings verified |
+| Sentry (ASHBY) | `success` | 40 | 40 | +0 | 0 | All listings verified |
+| Modal Labs (ASHBY) | `success` | 52 | 52 | +0 | 0 | All listings verified |
 | Resend (ASHBY) | `success` | 11 | 11 | +0 | 0 | All listings verified |
 | Browserbase (GREENHOUSE) | `success` | 15 | 15 | +0 | 0 | All listings verified |
-| Canonical (GREENHOUSE) | `success` | 318 | 318 | +0 | 0 | All listings verified |
-| Modal Labs (ASHBY) | `success` | 52 | 52 | +0 | 0 | All listings verified |
-| Cohere (ASHBY) | `success` | 121 | 121 | +0 | 0 | All listings verified |
+| Cohere (ASHBY) | `success` | 120 | 120 | +0 | 0 | All listings verified |
 | Replit (ASHBY) | `success` | 39 | 39 | +0 | 0 | All listings verified |
-| GitLab (GREENHOUSE) | `success` | 240 | 240 | +0 | 0 | All listings verified |
-| Meesho (LEVER) | `success` | 65 | 65 | +0 | 0 | All listings verified |
-| Datadog (GREENHOUSE) | `success` | 389 | 389 | +0 | 0 | All listings verified |
-| MongoDB (GREENHOUSE) | `success` | 422 | 422 | +0 | 0 | All listings verified |
-| Spotify (LEVER) | `success` | 103 | 103 | +0 | 0 | All listings verified |
-| Anthropic (GREENHOUSE) | `success` | 631 | 631 | +0 | 0 | All listings verified |
+| GitLab (GREENHOUSE) | `success` | 243 | 243 | +0 | 0 | All listings verified |
+| Canonical (GREENHOUSE) | `success` | 318 | 318 | +0 | 0 | All listings verified |
+| Datadog (GREENHOUSE) | `success` | 387 | 387 | +0 | 0 | All listings verified |
+| MongoDB (GREENHOUSE) | `success` | 425 | 425 | +0 | 0 | All listings verified |
 | Stripe (GREENHOUSE) | `success` | 766 | 766 | +0 | 0 | All listings verified |
-| OpenAI (ASHBY) | `success` | 858 | 858 | +0 | 0 | All listings verified |
-| Elastic (GREENHOUSE) | `success` | 364 | 364 | +0 | 0 | All listings verified |
-| Coinbase (GREENHOUSE) | `success` | 251 | 251 | +0 | 0 | All listings verified |
+| OpenAI (ASHBY) | `success` | 860 | 860 | +0 | 0 | All listings verified |
+| Anthropic (GREENHOUSE) | `success` | 640 | 640 | +0 | 0 | All listings verified |
+| Meesho (LEVER) | `success` | 65 | 65 | +0 | 0 | All listings verified |
+| Spotify (LEVER) | `success` | 103 | 103 | +0 | 0 | All listings verified |
 | Palantir (LEVER) | `success` | 299 | 299 | +0 | 0 | All listings verified |
-| Cloudflare (GREENHOUSE) | `success` | 538 | 538 | +0 | 0 | All listings verified |
-| Okta (GREENHOUSE) | `success` | 362 | 362 | +1 | 0 | All listings verified |
+| Cloudflare (GREENHOUSE) | `success` | 535 | 535 | +1 | 0 | All listings verified |
+| Coinbase (GREENHOUSE) | `success` | 251 | 251 | +0 | 0 | All listings verified |
+| Databricks (GREENHOUSE) | `success` | 887 | 887 | +0 | 0 | All listings verified |
+| Airbnb (GREENHOUSE) | `success` | 194 | 194 | +2 | 3 | All listings verified |
 | Ramp (ASHBY) | `success` | 181 | 181 | +0 | 0 | All listings verified |
-| Airbnb (GREENHOUSE) | `success` | 191 | 191 | +0 | 0 | All listings verified |
-| Figma (GREENHOUSE) | `success` | 138 | 138 | +0 | 0 | All listings verified |
+| Okta (GREENHOUSE) | `success` | 367 | 367 | +1 | 0 | All listings verified |
+| Figma (GREENHOUSE) | `success` | 137 | 137 | +0 | 0 | All listings verified |
 | Brex (GREENHOUSE) | `success` | 271 | 271 | +0 | 0 | All listings verified |
-| Samsara (GREENHOUSE) | `success` | 302 | 302 | +0 | 0 | All listings verified |
-| Reddit (GREENHOUSE) | `success` | 150 | 150 | +0 | 0 | All listings verified |
-| Vanta (ASHBY) | `success` | 60 | 60 | +0 | 0 | All listings verified |
-| Coursera (GREENHOUSE) | `success` | 35 | 35 | +0 | 0 | All listings verified |
-| Pinterest (GREENHOUSE) | `success` | 158 | 158 | +0 | 0 | All listings verified |
-| Duolingo (GREENHOUSE) | `success` | 54 | 54 | +0 | 0 | All listings verified |
-| Gusto (GREENHOUSE) | `success` | 84 | 84 | +0 | 0 | All listings verified |
 | Instacart (GREENHOUSE) | `success` | 94 | 94 | +0 | 0 | All listings verified |
-| Twilio (GREENHOUSE) | `success` | 114 | 114 | +0 | 0 | All listings verified |
-| Cockroach Labs (GREENHOUSE) | `success` | 9 | 9 | +0 | 0 | All listings verified |
-| Druva (GREENHOUSE) | `success` | 18 | 18 | +0 | 0 | All listings verified |
-| Robinhood (GREENHOUSE) | `success` | 178 | 178 | +0 | 0 | All listings verified |
-| Snyk (ASHBY) | `success` | 29 | 29 | +0 | 0 | All listings verified |
+| Reddit (GREENHOUSE) | `success` | 150 | 150 | +0 | 0 | All listings verified |
+| Pinterest (GREENHOUSE) | `success` | 157 | 157 | +0 | 0 | All listings verified |
+| Twilio (GREENHOUSE) | `success` | 112 | 112 | +0 | 0 | All listings verified |
+| Elastic (GREENHOUSE) | `success` | 364 | 364 | +0 | 0 | All listings verified |
+| Gusto (GREENHOUSE) | `success` | 81 | 81 | +0 | 0 | All listings verified |
+| Cockroach Labs (GREENHOUSE) | `success` | 8 | 8 | +0 | 0 | All listings verified |
+| Vanta (ASHBY) | `success` | 60 | 60 | +0 | 0 | All listings verified |
+| Druva (GREENHOUSE) | `success` | 17 | 17 | +0 | 0 | All listings verified |
+| Coursera (GREENHOUSE) | `success` | 34 | 34 | +0 | 0 | All listings verified |
+| Duolingo (GREENHOUSE) | `success` | 54 | 54 | +0 | 0 | All listings verified |
+| Samsara (GREENHOUSE) | `success` | 303 | 303 | +0 | 0 | All listings verified |
+| Robinhood (GREENHOUSE) | `success` | 179 | 179 | +0 | 0 | All listings verified |
 | Dropbox (GREENHOUSE) | `success` | 53 | 53 | +0 | 0 | All listings verified |
-| ElevenLabs (ASHBY) | `success` | 108 | 108 | +0 | 0 | All listings verified |
+| Snyk (ASHBY) | `success` | 29 | 29 | +0 | 0 | All listings verified |
 | PagerDuty (GREENHOUSE) | `success` | 48 | 48 | +0 | 0 | All listings verified |
-| Asana (GREENHOUSE) | `success` | 104 | 104 | +0 | 0 | All listings verified |
-| Grafana Labs (GREENHOUSE) | `success` | 134 | 134 | +0 | 0 | All listings verified |
-| Notion (ASHBY) | `success` | 176 | 176 | +0 | 0 | All listings verified |
-| Sigmoid (GREENHOUSE) | `success` | 44 | 44 | +0 | 0 | All listings verified |
+| ElevenLabs (ASHBY) | `success` | 108 | 108 | +0 | 0 | All listings verified |
 | Netradyne (GREENHOUSE) | `success` | 37 | 37 | +0 | 0 | All listings verified |
-| Observe.AI (GREENHOUSE) | `success` | 10 | 10 | +0 | 0 | All listings verified |
-| Affirm (GREENHOUSE) | `success` | 214 | 214 | +0 | 0 | All listings verified |
+| Asana (GREENHOUSE) | `success` | 102 | 102 | +0 | 0 | All listings verified |
+| Grafana Labs (GREENHOUSE) | `success` | 134 | 134 | +0 | 0 | All listings verified |
+| Sigmoid (GREENHOUSE) | `success` | 44 | 44 | +0 | 0 | All listings verified |
 | Rockstar Games (GREENHOUSE) | `success` | 15 | 15 | +0 | 0 | All listings verified |
-| Scale AI (GREENHOUSE) | `success` | 158 | 158 | +0 | 0 | All listings verified |
+| Notion (ASHBY) | `success` | 177 | 177 | +0 | 0 | All listings verified |
+| Observe.AI (GREENHOUSE) | `success` | 10 | 10 | +0 | 0 | All listings verified |
+| Affirm (GREENHOUSE) | `success` | 214 | 214 | +2 | 0 | All listings verified |
+| Scale AI (GREENHOUSE) | `success` | 159 | 159 | +1 | 0 | All listings verified |
 | CloudSEK (GREENHOUSE) | `success` | 18 | 18 | +0 | 0 | All listings verified |
 | Sarvam AI (ASHBY) | `success` | 38 | 38 | +0 | 0 | All listings verified |
-| Epic Games (GREENHOUSE) | `success` | 134 | 134 | +0 | 0 | All listings verified |
-| Snowflake (ASHBY) | `success` | 382 | 382 | +0 | 0 | All listings verified |
-| Pure Storage (GREENHOUSE) | `success` | 418 | 418 | +0 | 0 | All listings verified |
 | Safe Security (LEVER) | `success` | 16 | 16 | +0 | 0 | All listings verified |
-| Zscaler (GREENHOUSE) | `success` | 389 | 389 | +0 | 0 | All listings verified |
+| Epic Games (GREENHOUSE) | `success` | 131 | 131 | +0 | 0 | All listings verified |
+| Snowflake (ASHBY) | `success` | 383 | 383 | +0 | 0 | All listings verified |
+| Pure Storage (GREENHOUSE) | `success` | 417 | 417 | +0 | 0 | All listings verified |
 | Toyota Connected (GREENHOUSE) | `success` | 1 | 1 | +0 | 0 | All listings verified |
+| Zscaler (GREENHOUSE) | `success` | 387 | 387 | +0 | 0 | All listings verified |
 | Zeta (LEVER) | `success` | 37 | 37 | +0 | 0 | All listings verified |
-| Pocket FM (LEVER) | `success` | 14 | 14 | +0 | 0 | All listings verified |
 | ixigo (SMARTRECRUITERS) | `success` | 7 | 7 | +0 | 0 | All listings verified |
-| Databricks (GREENHOUSE) | `success` | 883 | 883 | +0 | 1 | All listings verified |
 | Lendingkart (SMARTRECRUITERS) | `success` | 1 | 1 | +0 | 0 | All listings verified |
 | Freshworks (SMARTRECRUITERS) | `success` | 118 | 118 | +0 | 0 | All listings verified |
 | Swiggy (SMARTRECRUITERS) | `success` | 155 | 155 | +0 | 0 | All listings verified |
+| Pocket FM (LEVER) | `success` | 14 | 14 | +0 | 0 | All listings verified |
 | Endava (SMARTRECRUITERS) | `success` | 176 | 176 | +0 | 0 | All listings verified |
-| Western Digital (SMARTRECRUITERS) | `success` | 349 | 349 | +0 | 0 | All listings verified |
-| ServiceNow (SMARTRECRUITERS) | `success` | 965 | 965 | +0 | 0 | All listings verified |
+| Western Digital (SMARTRECRUITERS) | `success` | 350 | 350 | +0 | 0 | All listings verified |
+| ServiceNow (SMARTRECRUITERS) | `success` | 956 | 956 | +0 | 0 | All listings verified |
 | Bosch (SMARTRECRUITERS) | `success` | 5169 | 5169 | +0 | 0 | All listings verified |
 | NVIDIA (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
 | Broadcom (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
-| Adobe (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
 | Workday (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
-| PayPal (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
-| Target (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
-| Salesforce (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
-| eBay (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
 | Red Hat (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
-| Razorpay (GREENHOUSE) | `success` | 21 | 21 | +0 | 0 | All listings verified |
-| Cadence Design Systems (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
-| CrowdStrike (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Source CrowdStrike (WORKDAY) failed: Timeout after 120000ms waiting for CrowdStrike (WORKDAY) |
-| Mastercard (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Source Mastercard (WORKDAY) failed: Timeout after 120000ms waiting for Mastercard (WORKDAY) |
-| BrowserStack (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
-| F5 (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
+| CrowdStrike (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
+| Mastercard (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
 | HP Inc. (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
-| Unity (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
-| Cisco (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
-| Sony Interactive Entertainment (GREENHOUSE) | `success` | 51 | 51 | +0 | 0 | All listings verified |
-| Nielsen (SMARTRECRUITERS) | `success` | 106 | 106 | +0 | 0 | All listings verified |
-| Sopra Steria (SMARTRECRUITERS) | `success` | 2114 | 2114 | +1 | 0 | All listings verified |
 | Micron Technology (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
-| Postman (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Source Postman (WORKDAY) failed: Timeout after 120000ms waiting for Postman (WORKDAY) |
-| Philips (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
-| Hewlett Packard Enterprise (HPE) (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
-| Thermo Fisher Scientific (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
-| GE HealthCare (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
+| Cadence Design Systems (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
+| Razorpay (GREENHOUSE) | `success` | 21 | 21 | +0 | 0 | All listings verified |
+| Salesforce (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
+| Adobe (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Source Adobe (WORKDAY) failed: Timeout after 120000ms waiting for Adobe (WORKDAY) |
+| PayPal (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Source PayPal (WORKDAY) failed: Timeout after 120000ms waiting for PayPal (WORKDAY) |
+| Target (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Source Target (WORKDAY) failed: Timeout after 120000ms waiting for Target (WORKDAY) |
+| BrowserStack (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
+| Unity (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
+| Cisco (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Source Cisco (WORKDAY) failed: Timeout after 120000ms waiting for Cisco (WORKDAY) |
+| eBay (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
+| Sony Interactive Entertainment (GREENHOUSE) | `success` | 51 | 51 | +0 | 0 | All listings verified |
+| Nielsen (SMARTRECRUITERS) | `success` | 108 | 108 | +0 | 0 | All listings verified |
+| Sopra Steria (SMARTRECRUITERS) | `success` | 2113 | 2113 | +0 | 0 | All listings verified |
+| IQVIA (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
 | Airbus (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
+| Philips (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
+| Cohesity (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
+| Postman (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Source Postman (WORKDAY) failed: Timeout after 120000ms waiting for Postman (WORKDAY) |
+| Hewlett Packard Enterprise (HPE) (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
+| F5 (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
+| Autodesk (WORKDAY) | `success` | 7 | 7 | +0 | 0 | All listings verified |
+| GE HealthCare (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
+| Intel (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
 | Broadridge (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
 | Fractal Analytics (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
-| IQVIA (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Source IQVIA (WORKDAY) failed: Timeout after 120000ms waiting for IQVIA (WORKDAY) |
-| Cohesity (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
 | AstraZeneca (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
-| Motorola Solutions (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
-| KLA (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
-| Intel (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
-| Mercer (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
-| Autodesk (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
-| Nasdaq (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
-| Fiserv (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
-| Boeing (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
-| Rockwell Automation (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
+| Thermo Fisher Scientific (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
 | Roche (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
 | Thales (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
-| Kyndryl (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
-| Thomson Reuters (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
-| Quantiphi (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
-| Elsevier (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
+| Nasdaq (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
+| Fiserv (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
+| Motorola Solutions (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Source Motorola Solutions (WORKDAY) failed: Timeout after 120000ms waiting for Motorola Solutions (WORKDAY) |
+| Rockwell Automation (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
 | Siemens Healthineers (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
-| Uniphore (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
-| Paytm (LEVER) | `success` | 190 | 190 | +0 | 0 | All listings verified |
 | Medtronic (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
-| Temenos (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
+| Kyndryl (WORKDAY) | `success` | 0 | 0 | +0 | 0 | All listings verified |
 | Wolters Kluwer (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
-| Prudential (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
+| KLA (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Source KLA (WORKDAY) failed: Timeout after 120000ms waiting for KLA (WORKDAY) |
+| Mercer (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
+| Thomson Reuters (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
+| Boeing (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
 | Palo Alto Networks (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
-| Bank of America (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
-| Ubisoft (SMARTRECRUITERS) | `success` | 233 | 233 | +0 | 0 | All listings verified |
-| Expedia Group (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Source Expedia Group (WORKDAY) failed: Timeout after 120000ms waiting for Expedia Group (WORKDAY) |
-| Barclays (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
-| Citi (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
-| Sony (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
-| Samsung R&D (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
+| Paytm (LEVER) | `success` | 190 | 190 | +0 | 0 | All listings verified |
+| Expedia Group (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
+| Elsevier (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
 | Genpact (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
-| Sanofi (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
-| AIG (WORKDAY) | `failed` | 20 | 20 | +0 | 0 | Workday API returned HTTP 429 on page 2 (offset: 20); Workday retrieval is incomplete (provider total 389 exceeds unique retrieved 20). Jobs absent from this response will not be closed. |
-| Concentrix (WORKDAY) | `failed` | 20 | 20 | +0 | 0 | Workday API returned HTTP 429 on page 2 (offset: 20); Workday retrieval is incomplete (provider total 1255 exceeds unique retrieved 20). Jobs absent from this response will not be closed. |
-| Northern Trust (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Source Northern Trust (WORKDAY) failed: Timeout after 120000ms waiting for Northern Trust (WORKDAY) |
+| AIG (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
+| Barclays (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
+| Northern Trust (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
+| Ubisoft (SMARTRECRUITERS) | `success` | 232 | 232 | +1 | 0 | All listings verified |
+| Concentrix (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
+| Quantiphi (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Source Quantiphi (WORKDAY) failed: Timeout after 120000ms waiting for Quantiphi (WORKDAY) |
+| Samsung R&D (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
+| Temenos (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
+| Uniphore (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Source Uniphore (WORKDAY) failed: Timeout after 120000ms waiting for Uniphore (WORKDAY) |
+| Prudential (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Source Prudential (WORKDAY) failed: Timeout after 120000ms waiting for Prudential (WORKDAY) |
+| Sony (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
 | Pfizer (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
+| Bank of America (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Source Bank of America (WORKDAY) failed: Timeout after 120000ms waiting for Bank of America (WORKDAY) |
+| Sanofi (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
+| Citi (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
 
-## Newly Discovered Opportunities (2)
-- **[Tech Lead – Full Stack - Transport - Nantes](https://jobs.smartrecruiters.com/SopraSteria1/744000164596768)** — Sopra Steria
-  - **Location:** Remote (Nantes, Pays de la Loire, FR) (remote, restricted_regions)
+## Newly Discovered Opportunities (8)
+- **[Web & Online Programmer Assistant (F/H/NB) – Stage 6 mois – The Crew Motorfest](https://jobs.smartrecruiters.com/Ubisoft2/744000164616579-web-online-programmer-assistant-f-h-nb-stage-6-mois-the-crew-motorfest-?oga=true)** — Ubisoft
+  - **Location:** Lyon, Auvergne-Rhône-Alpes, FR (on_site, not_remote)
+  - **Experience:** Experience not specified | **2026 Eligible:** No
+- **[Senior Quality Software Engineer, Agentic Applications](https://job-boards.greenhouse.io/scaleai/jobs/4758377005#app)** — Scale AI
+  - **Location:** San Francisco, CA (on_site, not_remote)
   - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Staff Software Engineer](https://www.okta.com/company/careers/opportunity/8402072?gh_jid=8402072#app)** — Okta
-  - **Location:** Toronto, ON, Canada (on_site, not_remote)
+- **[Senior Software Engineer, Fullstack (Capital Orchestration)](https://job-boards.greenhouse.io/affirm/jobs/8208580003#app)** — Affirm
+  - **Location:** Remote US (remote, restricted_regions)
   - **Experience:** Early-career — experience required | **2026 Eligible:** No
+- **[Analytics Manager, Full Stack](https://job-boards.greenhouse.io/affirm/jobs/8039111003#app)** — Affirm
+  - **Location:** Remote US; San Francisco, California, United States (remote, restricted_regions)
+  - **Experience:** Early-career — experience required | **2026 Eligible:** No
+- **[Manager, Site Reliability Engineer](https://www.okta.com/company/careers/opportunity/8432323?gh_jid=8432323#app)** — Okta
+  - **Location:** Bengaluru (hybrid, not_remote)
+  - **Experience:** Early-career — experience required | **2026 Eligible:** No
+- **[Staff Software Engineer, Service Tools](https://careers.airbnb.com/positions/8431720?gh_jid=8431720#app)** — Airbnb
+  - **Location:** USA (on_site, not_remote)
+  - **Experience:** Early-career — experience required | **2026 Eligible:** No
+- **[Engineering Manager, Streaming Infrastructure](https://careers.airbnb.com/positions/8330153?gh_jid=8330153#app)** — Airbnb
+  - **Location:** USA (on_site, not_remote)
+  - **Experience:** Early-career — experience required | **2026 Eligible:** No
+- **[Community Engineer, AI & Developer Experience](https://boards.greenhouse.io/cloudflare/jobs/8406907?gh_jid=8406907#app)** — Cloudflare
+  - **Location:** Hybrid (on_site, not_remote)
+  - **Experience:** Experience not specified | **2026 Eligible:** No
 
 ## 2026 Graduate & Fresher Opportunities (442)
 - **[Internship Application (Katowice)](https://jobs.smartrecruiters.com/SopraSteria1/744000150602639)** — Sopra Steria
@@ -551,7 +567,10 @@
   - **Location:** Ho Chi Minh, VN | **Source:** Bosch (SMARTRECRUITERS)
   - **Experience:** Internship — enrollment required
 
-## India-Eligible Roles (Remote & On-Site) (1391)
+## India-Eligible Roles (Remote & On-Site) (1392)
+- **[Manager, Site Reliability Engineer](https://www.okta.com/company/careers/opportunity/8432323?gh_jid=8432323#app)** — Okta (Bengaluru)
+  - **Arrangement:** hybrid | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://www.okta.com/company/careers/opportunity/8432323?gh_jid=8432323#app)
 - **[Senior Software Engineer - AS400, Cobol](https://jobs.smartrecruiters.com/SopraSteria1/744000164467121)** — Sopra Steria (Noida, Uttar Pradesh, India)
   - **Arrangement:** on_site | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/SopraSteria1/744000164467121)
@@ -849,12 +868,11 @@
 - **[Sr. Engineer, Test Automation 4B](https://genpact.wd108.myworkdayjobs.com/en-US/External_Careers/job/1401-GIPL-Prestige-Technology-Park-IV-Bangalore/Sr-Engineer--Test-Automation-4B_JR10037330/apply)** — Genpact (1401-GIPL: Prestige Technology Park IV, Bangalore)
   - **Arrangement:** on_site | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://genpact.wd108.myworkdayjobs.com/en-US/External_Careers/job/1401-GIPL-Prestige-Technology-Park-IV-Bangalore/Sr-Engineer--Test-Automation-4B_JR10037330/apply)
-- **[Sr. Engineer, Automation 4B](https://genpact.wd108.myworkdayjobs.com/en-US/External_Careers/job/1401-G-India-DLF-Commercial-Building-3-Phase-V-Gurugram/Sr-Engineer--Automation-4B_JR10038062/apply)** — Genpact (1401-G-India: DLF Commercial Building 3, Phase V, Gurugram)
-  - **Arrangement:** on_site | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://genpact.wd108.myworkdayjobs.com/en-US/External_Careers/job/1401-G-India-DLF-Commercial-Building-3-Phase-V-Gurugram/Sr-Engineer--Automation-4B_JR10038062/apply)
 
-## Roles with Unspecified Experience Criteria (2344)
+## Roles with Unspecified Experience Criteria (2346)
 *Note: JobRadar strictly separates roles whose postings do not state minimum or maximum years of experience.*
+- **[Web & Online Programmer Assistant (F/H/NB) – Stage 6 mois – The Crew Motorfest ](https://jobs.smartrecruiters.com/Ubisoft2/744000164616579-web-online-programmer-assistant-f-h-nb-stage-6-mois-the-crew-motorfest-?oga=true)** — Ubisoft (Lyon, Auvergne-Rhône-Alpes, FR) [Experience not specified]
+- **[Community Engineer, AI & Developer Experience](https://boards.greenhouse.io/cloudflare/jobs/8406907?gh_jid=8406907#app)** — Cloudflare (Hybrid) [Experience not specified]
 - **[AI Programmer (Far Cry)](https://jobs.smartrecruiters.com/Ubisoft2/744000164577879-ai-programmer-far-cry-?oga=true)** — Ubisoft (Montreal, QC, CA) [Experience not specified]
 - **[Test engineer](https://jobs.smartrecruiters.com/SopraSteria1/744000016894965)** — Sopra Steria (Remote (Brussels, BE)) [Experience not specified]
 - **[Consultant / Architecte APPS & DEVOPS MICROSOFT](https://jobs.smartrecruiters.com/SopraSteria1/744000018627050)** — Sopra Steria (Remote (Courbevoie, IDF, FR)) [Experience not specified]
@@ -953,14 +971,20 @@
 - **[Frontend-utvikler](https://jobs.smartrecruiters.com/SopraSteria1/744000149614409)** — Sopra Steria (Stavanger, NO) [Experience not specified]
 - **[Ingénieur(e) - DevOps - Aeroline - Toulouse](https://jobs.smartrecruiters.com/SopraSteria1/744000149642234)** — Sopra Steria (Colomiers, Occitanie, FR) [Experience not specified]
 - **[Ingénieur(e) DevOps - Toulon](https://jobs.smartrecruiters.com/SopraSteria1/744000149642504)** — Sopra Steria (Remote (Six-Fours-les-Plages, Provence-Alpes-Côte d'Azur, FR)) [Experience not specified]
-- **[DevOps Engineer - Aix-en-Provence](https://jobs.smartrecruiters.com/SopraSteria1/744000149661102)** — Sopra Steria (Aix-en-Provence, Provence-Alpes-Côte d'Azur, FR) [Experience not specified]
-- **[Ingénieur(e) DevOps - Aix-en-Provence](https://jobs.smartrecruiters.com/SopraSteria1/744000149661498)** — Sopra Steria (Aix-en-Provence, Provence-Alpes-Côte d'Azur, FR) [Experience not specified]
-- *...and 2244 more unspecified experience roles.*
+- *...and 2246 more unspecified experience roles.*
 
-## Materially Changed Job Listings (1)
-- **[Software Engineer 3, Identity and Access Management](https://www.mongodb.com/careers/job/?gh_jid=8414057#app)** — MongoDB: Title changed from "Software Engineer 3" to "Software Engineer 3, Identity and Access Management"
+## Materially Changed Job Listings (7)
+- **[Software Engineer 3, Agentic Integrations](https://www.mongodb.com/careers/job/?gh_jid=8406812#app)** — MongoDB: Title changed from "Software Engineer 3" to "Software Engineer 3, Agentic Integrations"
+- **[Software Engineer 3, Atlas Agent Engine](https://www.mongodb.com/careers/job/?gh_jid=8366703#app)** — MongoDB: Title changed from "Software Engineer 3" to "Software Engineer 3, Atlas Agent Engine"
+- **[Software Engineer 3, Agentic Integrations](https://www.mongodb.com/careers/job/?gh_jid=8348102#app)** — MongoDB: Title changed from "Software Engineer 3" to "Software Engineer 3, Agentic Integrations"
+- **[Software Engineer 3, Atlas Clusters Workload Management](https://www.mongodb.com/careers/job/?gh_jid=8367902#app)** — MongoDB: Title changed from "Software Engineer 3" to "Software Engineer 3, Atlas Clusters Workload Management"
+- **[Software Engineer 3, Atlas Clusters Platform](https://www.mongodb.com/careers/job/?gh_jid=8351199#app)** — MongoDB: Title changed from "Software Engineer 3" to "Software Engineer 3, Atlas Clusters Platform"
+- **[Software Engineer 3, Agentic Integrations](https://www.mongodb.com/careers/job/?gh_jid=8406857#app)** — MongoDB: Title changed from "Software Engineer 3" to "Software Engineer 3, Agentic Integrations"
+- **[Staff Software Engineer, Core AI Platforms](https://job-boards.greenhouse.io/gusto/jobs/7760341#app)** — Gusto: Location changed from "San Francisco, CA - Hybrid; Denver, CO - Hybrid; New York, NY - Hybrid" to "Denver, CO - Hybrid; New York, NY - Hybrid; San Francisco, CA - Hybrid"
 
-## Confirmed Closed Listings (2482)
+## Confirmed Closed Listings (2483)
+- **Software Engineer, Profile & Community, Web** (Airbnb) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Software Engineer, Passport & Commerce, Web** (Airbnb) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Lead Software Engineer - Site Reliability** (Freshworks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Staff DevOps Engineer** (Zscaler) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Member of Technical Staff - Flash Blade (AI Infra/Systems)** (Pure Storage) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
@@ -1059,72 +1083,68 @@
 - **Software Engineer I (New Grad)** (Samsara) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Software Engineer, Core Platform** (Reddit) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Software Engineer (TS/SCI)** (Okta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Staff Software Engineer, Link - Consumer Identity** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Senior Software Engineer** (Okta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 
-## Source Failures and Warnings (64)
+## Source Failures and Warnings (62)
 - **Cursor (Anysphere) (ASHBY)** (`src-ashby-cursor`): Ashby API returned HTTP 404 Not Found
 - **NVIDIA (WORKDAY)** (`src-workday-nvidia`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
 - **Broadcom (WORKDAY)** (`src-workday-broadcom`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
-- **Adobe (WORKDAY)** (`src-workday-adobe`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
 - **Workday (WORKDAY)** (`src-workday-workday`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
-- **PayPal (WORKDAY)** (`src-workday-paypal`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
-- **Target (WORKDAY)** (`src-workday-target`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
-- **Salesforce (WORKDAY)** (`src-workday-salesforce`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
-- **eBay (WORKDAY)** (`src-workday-ebay`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
 - **Red Hat (WORKDAY)** (`src-workday-redhat`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
-- **Cadence Design Systems (WORKDAY)** (`src-workday-cadence`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
-- **CrowdStrike (WORKDAY)** (`src-workday-crowdstrike`): Source CrowdStrike (WORKDAY) failed: Timeout after 120000ms waiting for CrowdStrike (WORKDAY)
-- **Mastercard (WORKDAY)** (`src-workday-mastercard`): Source Mastercard (WORKDAY) failed: Timeout after 120000ms waiting for Mastercard (WORKDAY)
-- **BrowserStack (WORKDAY)** (`src-workday-browserstack`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
-- **F5 (WORKDAY)** (`src-workday-f5`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
+- **CrowdStrike (WORKDAY)** (`src-workday-crowdstrike`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
+- **Mastercard (WORKDAY)** (`src-workday-mastercard`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
 - **HP Inc. (WORKDAY)** (`src-workday-hp-inc`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
-- **Unity (WORKDAY)** (`src-workday-unity`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
-- **Cisco (WORKDAY)** (`src-workday-cisco`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
 - **Micron Technology (WORKDAY)** (`src-workday-micron`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
-- **Postman (WORKDAY)** (`src-workday-postman`): Source Postman (WORKDAY) failed: Timeout after 120000ms waiting for Postman (WORKDAY)
-- **Philips (WORKDAY)** (`src-workday-philips`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
-- **Hewlett Packard Enterprise (HPE) (WORKDAY)** (`src-workday-hpe`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
-- **Thermo Fisher Scientific (WORKDAY)** (`src-workday-thermo-fisher`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
-- **GE HealthCare (WORKDAY)** (`src-workday-ge-healthcare`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
+- **Cadence Design Systems (WORKDAY)** (`src-workday-cadence`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
+- **Salesforce (WORKDAY)** (`src-workday-salesforce`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
+- **Adobe (WORKDAY)** (`src-workday-adobe`): Source Adobe (WORKDAY) failed: Timeout after 120000ms waiting for Adobe (WORKDAY)
+- **PayPal (WORKDAY)** (`src-workday-paypal`): Source PayPal (WORKDAY) failed: Timeout after 120000ms waiting for PayPal (WORKDAY)
+- **Target (WORKDAY)** (`src-workday-target`): Source Target (WORKDAY) failed: Timeout after 120000ms waiting for Target (WORKDAY)
+- **BrowserStack (WORKDAY)** (`src-workday-browserstack`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
+- **Unity (WORKDAY)** (`src-workday-unity`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
+- **Cisco (WORKDAY)** (`src-workday-cisco`): Source Cisco (WORKDAY) failed: Timeout after 120000ms waiting for Cisco (WORKDAY)
+- **eBay (WORKDAY)** (`src-workday-ebay`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
+- **IQVIA (WORKDAY)** (`src-workday-iqvia`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
 - **Airbus (WORKDAY)** (`src-workday-airbus`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
+- **Philips (WORKDAY)** (`src-workday-philips`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
+- **Cohesity (WORKDAY)** (`src-workday-cohesity`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
+- **Postman (WORKDAY)** (`src-workday-postman`): Source Postman (WORKDAY) failed: Timeout after 120000ms waiting for Postman (WORKDAY)
+- **Hewlett Packard Enterprise (HPE) (WORKDAY)** (`src-workday-hpe`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
+- **F5 (WORKDAY)** (`src-workday-f5`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
+- **GE HealthCare (WORKDAY)** (`src-workday-ge-healthcare`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
+- **Intel (WORKDAY)** (`src-wd-intel`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
 - **Broadridge (WORKDAY)** (`src-wd-broadridge`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
 - **Fractal Analytics (WORKDAY)** (`src-wd-fractal-analytics`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
-- **IQVIA (WORKDAY)** (`src-workday-iqvia`): Source IQVIA (WORKDAY) failed: Timeout after 120000ms waiting for IQVIA (WORKDAY)
-- **Cohesity (WORKDAY)** (`src-workday-cohesity`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
 - **AstraZeneca (WORKDAY)** (`src-wd-astrazeneca`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
-- **Motorola Solutions (WORKDAY)** (`src-wd-motorola-solutions`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
-- **KLA (WORKDAY)** (`src-wd-kla`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
-- **Intel (WORKDAY)** (`src-wd-intel`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
-- **Mercer (WORKDAY)** (`src-wd-mercer`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
-- **Autodesk (WORKDAY)** (`src-wd-autodesk`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
-- **Nasdaq (WORKDAY)** (`src-wd-nasdaq`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
-- **Fiserv (WORKDAY)** (`src-wd-fiserv`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
-- **Boeing (WORKDAY)** (`src-wd-boeing`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
-- **Rockwell Automation (WORKDAY)** (`src-wd-rockwell-automation`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
+- **Thermo Fisher Scientific (WORKDAY)** (`src-workday-thermo-fisher`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
 - **Roche (WORKDAY)** (`src-wd-roche`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
 - **Thales (WORKDAY)** (`src-wd-thales`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
-- **Kyndryl (WORKDAY)** (`src-wd-kyndryl`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
-- **Thomson Reuters (WORKDAY)** (`src-wd-thomson-reuters`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
-- **Quantiphi (WORKDAY)** (`src-wd-quantiphi`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
-- **Elsevier (WORKDAY)** (`src-wd-elsevier`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
+- **Nasdaq (WORKDAY)** (`src-wd-nasdaq`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
+- **Fiserv (WORKDAY)** (`src-wd-fiserv`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
+- **Motorola Solutions (WORKDAY)** (`src-wd-motorola-solutions`): Source Motorola Solutions (WORKDAY) failed: Timeout after 120000ms waiting for Motorola Solutions (WORKDAY)
+- **Rockwell Automation (WORKDAY)** (`src-wd-rockwell-automation`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
 - **Siemens Healthineers (WORKDAY)** (`src-wd-siemens-healthineers`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
-- **Uniphore (WORKDAY)** (`src-wd-uniphore`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
 - **Medtronic (WORKDAY)** (`src-wd-medtronic`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
-- **Temenos (WORKDAY)** (`src-wd-temenos`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
 - **Wolters Kluwer (WORKDAY)** (`src-wd-wolters-kluwer`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
-- **Prudential (WORKDAY)** (`src-wd-prudential`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
+- **KLA (WORKDAY)** (`src-wd-kla`): Source KLA (WORKDAY) failed: Timeout after 120000ms waiting for KLA (WORKDAY)
+- **Mercer (WORKDAY)** (`src-wd-mercer`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
+- **Thomson Reuters (WORKDAY)** (`src-wd-thomson-reuters`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
+- **Boeing (WORKDAY)** (`src-wd-boeing`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
 - **Palo Alto Networks (WORKDAY)** (`src-wd-palo-alto-networks`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
-- **Bank of America (WORKDAY)** (`src-wd-bank-of-america`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
-- **Expedia Group (WORKDAY)** (`src-wd-expedia-group`): Source Expedia Group (WORKDAY) failed: Timeout after 120000ms waiting for Expedia Group (WORKDAY)
-- **Barclays (WORKDAY)** (`src-wd-barclays`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
-- **Citi (WORKDAY)** (`src-wd-citi`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
-- **Sony (WORKDAY)** (`src-wd-sony`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
-- **Samsung R&D (WORKDAY)** (`src-wd-samsung`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
+- **Expedia Group (WORKDAY)** (`src-wd-expedia-group`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
+- **Elsevier (WORKDAY)** (`src-wd-elsevier`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
 - **Genpact (WORKDAY)** (`src-wd-genpact`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
-- **Sanofi (WORKDAY)** (`src-wd-sanofi`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
-- **AIG (WORKDAY)** (`src-wd-aig`): Workday API returned HTTP 429 on page 2 (offset: 20); Workday retrieval is incomplete (provider total 389 exceeds unique retrieved 20). Jobs absent from this response will not be closed.
-- **Concentrix (WORKDAY)** (`src-wd-concentrix`): Workday API returned HTTP 429 on page 2 (offset: 20); Workday retrieval is incomplete (provider total 1255 exceeds unique retrieved 20). Jobs absent from this response will not be closed.
-- **Northern Trust (WORKDAY)** (`src-wd-northern-trust`): Source Northern Trust (WORKDAY) failed: Timeout after 120000ms waiting for Northern Trust (WORKDAY)
+- **AIG (WORKDAY)** (`src-wd-aig`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
+- **Barclays (WORKDAY)** (`src-wd-barclays`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
+- **Northern Trust (WORKDAY)** (`src-wd-northern-trust`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
+- **Concentrix (WORKDAY)** (`src-wd-concentrix`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
+- **Quantiphi (WORKDAY)** (`src-wd-quantiphi`): Source Quantiphi (WORKDAY) failed: Timeout after 120000ms waiting for Quantiphi (WORKDAY)
+- **Samsung R&D (WORKDAY)** (`src-wd-samsung`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
+- **Temenos (WORKDAY)** (`src-wd-temenos`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
+- **Uniphore (WORKDAY)** (`src-wd-uniphore`): Source Uniphore (WORKDAY) failed: Timeout after 120000ms waiting for Uniphore (WORKDAY)
+- **Prudential (WORKDAY)** (`src-wd-prudential`): Source Prudential (WORKDAY) failed: Timeout after 120000ms waiting for Prudential (WORKDAY)
+- **Sony (WORKDAY)** (`src-wd-sony`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
 - **Pfizer (WORKDAY)** (`src-wd-pfizer`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
+- **Bank of America (WORKDAY)** (`src-wd-bank-of-america`): Source Bank of America (WORKDAY) failed: Timeout after 120000ms waiting for Bank of America (WORKDAY)
+- **Sanofi (WORKDAY)** (`src-wd-sanofi`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
+- **Citi (WORKDAY)** (`src-wd-citi`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
 
