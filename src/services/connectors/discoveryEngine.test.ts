@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { WorkdayConnector } from './workdayConnector'
 import { DiscoveryEngine } from './discoveryEngine'
 import { SmartRecruitersJobBoardConnector } from './smartRecruitersConnector'
 import { jobRepository } from '../storage/jobRepository'
@@ -173,4 +174,31 @@ describe('DiscoveryEngine incomplete retrieval', () => {
     expect(jobs.find(job => job.sourceId === sourceId && job.sourceJobId === regionalJobId)).toBeDefined()
   })
 
+
+  it('does not send queued Workday retries after the engine deadline', async () => {
+    vi.useFakeTimers()
+    try {
+      const sourceId = 'src-workday-adobe'
+      const fetchFn = vi.fn<typeof fetch>()
+        .mockResolvedValueOnce(new Response(null, { status: 429, headers: { 'Retry-After': '300' } }))
+        .mockImplementation(async () => Response.json({ total: 0, jobPostings: [] }))
+      const connector = new WorkdayConnector({
+        sourceInfo: { ...source, id: sourceId }, employerName: 'Fixture',
+        tenant: 'fixture', host: 'wd1', site: 'jobs', customFetch: fetchFn,
+      })
+      const engine = new DiscoveryEngine()
+      engine.clearConnectors()
+      engine.registerConnector(sourceId, connector)
+      const sync = engine.runSync({ sourceId })
+      await vi.advanceTimersByTimeAsync(241_000)
+      const report = await sync
+      expect(report.companyScans?.[0]?.outcome).toBe('failed')
+      expect(report.jobsMarkedClosed).toBe(0)
+      expect(fetchFn).toHaveBeenCalledTimes(1)
+      await vi.advanceTimersByTimeAsync(61_000)
+      expect(fetchFn).toHaveBeenCalledTimes(1)
+    } finally {
+      vi.useRealTimers()
+    }
+  })
 })
