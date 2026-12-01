@@ -103,6 +103,81 @@ describe('LocalJobRepository', () => {
     tags: ['Software'],
   })
 
+  describe('resetPersonalData', () => {
+    it('deletes stored personal records and preserves source and scan metadata', async () => {
+      const defaults = await repo.getCandidatePreferences()
+      const sources = await repo.getSources()
+      const scans = await repo.getScanHistory()
+      const job = listing('job-tracked', 'tracked')
+      await repo.loadRemoteCatalog([job])
+      await repo.toggleSaveJob(job.id)
+      await repo.saveOrUpdateApplication({ jobId: job.id, stage: 'applied', notes: 'Private notes' })
+      await repo.updateCandidatePreferences({ targetGraduationYear: 2029 })
+      localStorage.setItem('unrelated-app-key', 'keep')
+
+      await repo.resetPersonalData()
+
+      expect(await repo.getSavedJobIds()).toEqual([])
+      expect(await repo.getApplications()).toEqual([])
+      expect(await repo.getCandidatePreferences()).toEqual(defaults)
+      expect(await repo.getSources()).toEqual(sources)
+      expect(await repo.getScanHistory()).toEqual(scans)
+      for (const key of ['jobradar_saved_ids_v2', 'jobradar_applications_v2', 'jobradar_user_preferences_v2']) {
+        expect(localStorage.getItem(key)).toBeNull()
+      }
+      expect(localStorage.getItem('unrelated-app-key')).toBe('keep')
+    })
+
+    it('can be repeated on empty storage without seeding any data', async () => {
+      await repo.resetPersonalData()
+      await repo.resetPersonalData()
+
+      expect(await repo.getJobs()).toEqual([])
+      expect(await repo.getApplications()).toEqual([])
+      expect(await repo.getSavedJobIds()).toEqual([])
+      expect(await repo.getCandidatePreferences()).toMatchObject({ targetGraduationYear: 2026 })
+      expect(await repo.getSources()).not.toHaveLength(0)
+      expect(await repo.getScanHistory()).toEqual([])
+      expect(localStorage.length).toBe(0)
+    })
+
+    it('clears stale job and digest caches even after their storage entries are removed', async () => {
+      await repo.resetPersonalData()
+      await repo.reconcileRemoteFeed([listing('job-old', 'old')], { scanId: 'old-scan' })
+      localStorage.removeItem('jobradar_listings_v2')
+      localStorage.removeItem('jobradar_latest_remote_digest')
+      expect(await repo.getJobs()).toHaveLength(1)
+      expect(await repo.getLatestRemoteDigest()).toEqual({ scanId: 'old-scan' })
+
+      await repo.resetPersonalData()
+
+      expect(await repo.getJobs()).toEqual([])
+      expect(await repo.getLatestRemoteDigest()).toBeNull()
+      expect(localStorage.getItem('jobradar_listings_v2')).toBeNull()
+      expect(localStorage.getItem('jobradar_latest_remote_digest')).toBeNull()
+    })
+
+    it('hydrates public jobs after reset without restoring tracked jobs or personal records', async () => {
+      const tracked = listing('job-delisted', 'delisted')
+      await repo.reconcileRemoteFeed([tracked], { scanId: 'old-scan' })
+      await repo.toggleSaveJob(tracked.id)
+      await repo.saveOrUpdateApplication({ jobId: tracked.id, stage: 'applied', notes: 'Private notes' })
+      await repo.updateCandidatePreferences({ targetGraduationYear: 2029 })
+
+      await repo.resetPersonalData()
+      expect(localStorage.getItem('jobradar_latest_remote_digest')).toBeNull()
+      const publicJob = listing('job-public', 'public')
+      const digest = { scanId: 'current-scan' }
+      await repo.reconcileRemoteFeed([publicJob], digest)
+
+      expect(await repo.getJobs()).toEqual([publicJob])
+      expect(await repo.getLatestRemoteDigest()).toEqual(digest)
+      expect(await repo.getSavedJobIds()).toEqual([])
+      expect(await repo.getApplications()).toEqual([])
+      expect(await repo.getCandidatePreferences()).toMatchObject({ targetGraduationYear: 2026 })
+    })
+  })
+
   it('preserves a failed source job when a healthy source inserts and updates in one batch', async () => {
     const failedSourceJob = { ...listing('job-failed', 'failed'), sourceId: 'src-failed' }
     const existing = listing('job-existing', 'existing')

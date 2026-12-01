@@ -241,7 +241,7 @@ describe('Candidate Acceptance Testing (2026 BTech CSE India Profile)', () => {
 
   it('persists saved jobs and application tracking across reloads in LocalJobRepository', async () => {
     const repo = new LocalJobRepository()
-    await repo.resetDemoData()
+    await repo.resetPersonalData()
     await repo.upsertJobs(allCandidateTestJobs)
 
     // 1. Bookmark Zscaler job

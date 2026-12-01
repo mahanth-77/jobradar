@@ -15,7 +15,7 @@ describe('scanWorker & Background Ingestion Hardening', () => {
 
   beforeEach(async () => {
     tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'jobradar-worker-test-'))
-    await jobRepository.resetDemoData()
+    await jobRepository.resetPersonalData()
   })
 
   afterEach(() => {
@@ -347,6 +347,7 @@ describe('scanWorker & Background Ingestion Hardening', () => {
   })
 
   it('persists scan artifacts to disk and generates expected file snapshot', async () => {
+    await jobRepository.loadRemoteCatalog([sampleJobA])
     const inventoryBaseline = JSON.parse(fs.readFileSync('src/data/canonicalCompanyInventory.json', 'utf-8'))
     vi.stubEnv('GITHUB_ACTIONS', 'true')
     vi.stubEnv('GITHUB_SHA', 'a'.repeat(40))
