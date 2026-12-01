@@ -94,13 +94,15 @@ describe('DiscoveryEngine incomplete retrieval', () => {
     { scenario: 'zero with returned postings', total: { totalFound: 0 } },
   ])('preserves known SmartRecruiters jobs when the total is $scenario', async ({ total }) => {
     const sourceId = 'src-sr-freshworks'
+    const existingJobId = `existing-${total.totalFound ?? 'missing-total'}`
+    const retrievedJobId = `retrieved-${total.totalFound ?? 'missing-total'}`
     await jobRepository.upsertJobs(
-      [{ ...listing('existing'), sourceId }],
+      [{ ...listing(existingJobId), sourceId }],
       { sourceId, isFullSourceSync: true }
     )
     const fetchFn = vi.fn().mockResolvedValue({
       ok: true,
-      json: async () => ({ ...total, content: [{ id: 'retrieved', name: 'Software Engineer', location: { city: 'Bengaluru', country: 'in' }, department: { label: 'Engineering' } }] }),
+      json: async () => ({ ...total, content: [{ id: retrievedJobId, name: 'Software Engineer', location: { city: 'Bengaluru', country: 'in' }, department: { label: 'Engineering' } }] }),
     })
     const connector = new SmartRecruitersJobBoardConnector(
       { ...source, id: sourceId, name: 'Freshworks' },
@@ -117,7 +119,7 @@ describe('DiscoveryEngine incomplete retrieval', () => {
     expect(report.jobsMarkedClosed).toBe(0)
     expect(report.companyScans?.[0]?.outcome).toBe('partial_failure')
     const jobs = await jobRepository.getJobs()
-    expect(jobs.find(job => job.sourceJobId === 'existing')?.verificationStatus).toBe('Verified')
-    expect(jobs.find(job => job.sourceJobId === 'retrieved')).toBeDefined()
+    expect(jobs.find(job => job.sourceId === sourceId && job.sourceJobId === existingJobId)?.verificationStatus).toBe('Verified')
+    expect(jobs.find(job => job.sourceId === sourceId && job.sourceJobId === retrievedJobId)).toBeDefined()
   })
 })
