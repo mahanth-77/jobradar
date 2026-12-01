@@ -317,6 +317,7 @@ export class WorkdayConnector implements IJobSourceConnector {
       let page = 0
       let maxTotal: number | null = null
       let contradictoryTotal = false
+      let sawZeroWithPostingsBeforePositiveTotal = false
       const totalDiagnostics: string[] = []
       const postings: WorkdayJobPostingSummary[] = []
       const seenPaths = new Set<string>()
@@ -361,6 +362,9 @@ export class WorkdayConnector implements IJobSourceConnector {
         } else if (reportedTotal === 0 && (payload.jobPostings.length > 0 || postings.length > 0)) {
           // A zero total paired with postings already observed is not a trustworthy empty-board signal.
           // Keep it as missing metadata; only a genuinely empty first response confirms an empty board.
+          if (maxTotal === null && payload.jobPostings.length > 0) {
+            sawZeroWithPostingsBeforePositiveTotal = true
+          }
         } else if (maxTotal !== null && maxTotal > 0 && reportedTotal === 0) {
           // Workday commonly reports the real total on page one, then 0 on later pages.
           // Treat that later zero as omitted metadata, not evidence that the board shrank.
@@ -389,6 +393,10 @@ export class WorkdayConnector implements IJobSourceConnector {
 
       result.itemsProcessed = postings.length
       const uniqueCount = seenPaths.size
+      if (sawZeroWithPostingsBeforePositiveTotal && maxTotal !== null && maxTotal > 0 && uniqueCount > maxTotal) {
+        contradictoryTotal = true
+        totalDiagnostics.push(`provider total ${maxTotal} is less than unique retrieved ${uniqueCount}`)
+      }
       const confirmedEmpty = maxTotal === 0 && uniqueCount === 0
       const providerSaysMore = maxTotal !== null && uniqueCount < maxTotal
       const missingMetadata = maxTotal === null && !confirmedEmpty

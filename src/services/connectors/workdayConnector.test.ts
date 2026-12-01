@@ -602,7 +602,10 @@ describe('WorkdayConnector', () => {
     expect(result.retrievalIncomplete).not.toBe(true)
   })
 
-  it('continues pagination when the first Workday page reports zero alongside postings', async () => {
+  it.each([
+    { laterTotal: 2, expectedIncomplete: false },
+    { laterTotal: 1, expectedIncomplete: true },
+  ])('validates a later total of $laterTotal after an initial zero with postings', async ({ laterTotal, expectedIncomplete }) => {
     const requestedOffsets: number[] = []
     const connector = new WorkdayConnector({
       sourceInfo: dummySource,
@@ -617,8 +620,8 @@ describe('WorkdayConnector', () => {
         const offset = body.offset ?? 0
         requestedOffsets.push(offset)
         const payload = offset === 0
-          ? { total: 0, jobPostings: [{ title: 'Software Engineer', externalPath: '/job/engineer-a', locationsText: 'Bengaluru, India' }] }
-          : { total: 2, jobPostings: [{ title: 'Backend Engineer', externalPath: '/job/engineer-b', locationsText: 'Bengaluru, India' }] }
+          ? { total: 0, jobPostings: [{ title: 'Software Engineer', externalPath: '/job/a', locationsText: 'Bengaluru, India' }] }
+          : { total: laterTotal, jobPostings: [{ title: 'Backend Engineer', externalPath: '/job/b', locationsText: 'Bengaluru, India' }] }
         return new Response(JSON.stringify(payload), {
           status: 200,
           headers: { 'Content-Type': 'application/json' },
@@ -628,7 +631,13 @@ describe('WorkdayConnector', () => {
     const result = await connector.fetchListings()
     expect(requestedOffsets).toEqual([0, 1])
     expect(result.itemsProcessed).toBe(2)
-    expect(result.retrievalIncomplete).not.toBe(true)
+    expect(result.validListings).toHaveLength(2)
+    expect(result.retrievalIncomplete === true).toBe(expectedIncomplete)
+    if (expectedIncomplete) {
+      expect(result.errors.join(' ')).toContain('provider total 1 is less than unique retrieved 2')
+    } else {
+      expect(result.errors).toEqual([])
+    }
   })
 
   it('marks retrieval incomplete when Workday returns postings with zero totals and never supplies a valid total', async () => {
