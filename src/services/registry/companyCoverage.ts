@@ -136,7 +136,8 @@ export function applyScanMetricsToInventory(
 export function evaluateCompanyCoverage(
   inventory: CanonicalCompanyRecord[],
   registry: EmployerSourceDefinition[],
-  companyScans: CompanyScanResult[] = []
+  companyScans: CompanyScanResult[] = [],
+  expectedSourceIds?: readonly string[]
 ): CoverageGateResult {
   const lookup = inventoryLookup(inventory)
   const registeredByCompany = new Map<string, EmployerSourceDefinition[]>()
@@ -189,6 +190,20 @@ export function evaluateCompanyCoverage(
     if (company.integrationStatus === 'BLOCKED_OR_RESTRICTED') blockedOrRestricted++
     if (company.integrationStatus === 'ENDPOINT_UNAVAILABLE') endpointUnavailable++
     if (company.integrationStatus === 'NEEDS_VERIFICATION') needsVerification++
+  }
+
+  // Full scans supply the connector IDs captured before execution.
+  if (expectedSourceIds) {
+    const expected = new Set(expectedSourceIds)
+    const seen = new Set<string>()
+    for (const { sourceId } of companyScans) {
+      if (!expected.has(sourceId)) errors.push(`Unexpected source scan result: ${sourceId}`)
+      if (seen.has(sourceId)) errors.push(`Duplicate source scan result: ${sourceId}`)
+      seen.add(sourceId)
+    }
+    for (const sourceId of expected) {
+      if (!seen.has(sourceId)) errors.push(`Missing source scan result: ${sourceId}`)
+    }
   }
 
   let automatedSuccesses = 0

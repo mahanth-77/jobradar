@@ -79,6 +79,7 @@ export async function executeScheduledDailyScan(
 
   // 2. Run sync across all registered connectors
   console.log(`[JobRadar Worker] Running multi-source sync via DiscoveryEngine...`)
+  const expectedSourceIds = discoveryEngine.getRegisteredSourceIds()
   const syncReport = await discoveryEngine.runSync({ isManual: false })
 
   console.log(`[JobRadar Worker] Sync complete. Outcome: ${syncReport.outcome}`)
@@ -96,13 +97,13 @@ export async function executeScheduledDailyScan(
   }
 
   const inventoryPath = path.resolve(process.cwd(), 'src', 'data', 'canonicalCompanyInventory.json')
-  let coverage = evaluateCompanyCoverage([], EMPLOYER_SOURCE_REGISTRY, syncReport.companyScans || [])
+  let inventory: CanonicalCompanyRecord[]
   try {
-    const inventory = JSON.parse(fs.readFileSync(inventoryPath, 'utf-8')) as CanonicalCompanyRecord[]
-    coverage = evaluateCompanyCoverage(inventory, EMPLOYER_SOURCE_REGISTRY, syncReport.companyScans || [])
+    inventory = JSON.parse(fs.readFileSync(inventoryPath, 'utf-8')) as CanonicalCompanyRecord[]
   } catch (error) {
-    coverage.errors.push(`Could not load canonical company inventory: ${error instanceof Error ? error.message : String(error)}`)
+    throw new Error(`Company coverage gate failed: Could not load canonical company inventory: ${error instanceof Error ? error.message : String(error)}`)
   }
+  const coverage = evaluateCompanyCoverage(inventory, EMPLOYER_SOURCE_REGISTRY, syncReport.companyScans, expectedSourceIds)
 
   // Publication must never claim complete directory coverage when its contract
   // is broken. Source outages remain reportable partial failures, not gate errors.

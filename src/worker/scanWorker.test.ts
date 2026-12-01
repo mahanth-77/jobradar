@@ -18,6 +18,7 @@ describe('scanWorker & Background Ingestion Hardening', () => {
   })
 
   afterEach(() => {
+    vi.restoreAllMocks()
     try {
       fs.rmSync(tempDir, { recursive: true, force: true })
     } catch {
@@ -319,7 +320,32 @@ describe('scanWorker & Background Ingestion Hardening', () => {
     expect(app?.job.title).toBe('Junior Backend Engineer (Python/Go)')
   })
 
+  it('rejects a missing registered source result before writing daily artifacts', async () => {
+    const registered = vi.spyOn(discoveryEngine, 'getRegisteredSourceIds')
+      .mockReturnValueOnce(['src-ashby-atlan'])
+    vi.spyOn(discoveryEngine, 'runSync').mockImplementationOnce(async () => {
+      expect(registered).toHaveBeenCalledTimes(1)
+      return {
+        timestamp: '2026-10-18T12:00:00Z',
+        totalSourcesChecked: 1,
+        totalItemsFetched: 0,
+        validJobsIngested: 0,
+        newJobsAdded: 0,
+        existingJobsUpdated: 0,
+        jobsMarkedClosed: 0,
+        errors: [],
+        outcome: 'success',
+        scans: [],
+      }
+    })
+
+    await expect(executeScheduledDailyScan({ outputDir: tempDir }))
+      .rejects.toThrow('Missing source scan result: src-ashby-atlan')
+    expect(fs.readdirSync(tempDir)).toEqual([])
+  })
+
   it('persists scan artifacts to disk and generates expected file snapshot', async () => {
+    vi.spyOn(discoveryEngine, 'getRegisteredSourceIds').mockReturnValueOnce(['src-ashby-atlan'])
     vi.spyOn(discoveryEngine, 'runSync').mockResolvedValueOnce({
       timestamp: '2026-10-18T12:00:00Z',
       totalSourcesChecked: 1,
@@ -333,8 +359,8 @@ describe('scanWorker & Background Ingestion Hardening', () => {
       scans: [
         {
           id: 'test-scan-1',
-          sourceId: 'src-test-a',
-          sourceName: 'Provider Alpha',
+          sourceId: 'src-ashby-atlan',
+          sourceName: 'Atlan',
           startedAt: '2026-10-18T11:59:00Z',
           completedAt: '2026-10-18T12:00:00Z',
           durationMs: 100,
@@ -347,6 +373,18 @@ describe('scanWorker & Background Ingestion Hardening', () => {
           isManualTrigger: false,
         },
       ],
+      companyScans: [{
+        sourceId: 'src-ashby-atlan',
+        companyName: 'Atlan',
+        platform: 'official_api',
+        atsPlatform: 'ashby',
+        itemsProcessed: 1,
+        relevantSWECount: 1,
+        strictlyEligibleCount: 1,
+        outcome: 'success',
+        durationMs: 100,
+        lastSuccessfulScan: '2026-10-18T12:00:00Z',
+      }],
     })
 
     const result = await executeScheduledDailyScan({
@@ -560,6 +598,7 @@ describe('scanWorker & Background Ingestion Hardening', () => {
     fs.writeFileSync(path.join(tempDir, 'latest-jobs.json'), JSON.stringify(previousCatalog), 'utf-8')
 
     // 2. Mock a failed sync that returns 0 items and reports failure
+    vi.spyOn(discoveryEngine, 'getRegisteredSourceIds').mockReturnValueOnce(['src-ashby-atlan'])
     vi.spyOn(discoveryEngine, 'runSync').mockResolvedValueOnce({
       timestamp: '2026-10-20T12:00:00Z',
       totalSourcesChecked: 1,
