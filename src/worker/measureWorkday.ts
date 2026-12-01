@@ -5,7 +5,10 @@ import { evaluateCompanyCoverage, resolveScanAttribution } from '../services/reg
 import { EMPLOYER_SOURCE_REGISTRY } from '../services/registry/sourceRegistry'
 import type { CanonicalCompanyRecord } from '../types/canonicalCompany'
 
-export async function measureWorkday(commit: string) {
+export async function measureWorkday(
+  commit: string,
+  onProgress?: (stage: 'collecting' | 'validating report', completed: number, total: number) => void
+) {
   if (!/^[0-9a-f]{40}$/.test(commit)) throw new Error('Expected a full commit SHA')
 
   const inventory = canonicalInventory as CanonicalCompanyRecord[]
@@ -34,7 +37,11 @@ export async function measureWorkday(commit: string) {
     queuedDeadlineExpirationsDuringCooldown: 0,
     attemptTimeouts: 0,
   }
-  const report = await DiscoveryEngine.observe(workday)
+  onProgress?.('collecting', 0, expectedWorkdaySources)
+  const report = await DiscoveryEngine.observe(workday, completed => {
+    onProgress?.('collecting', completed, expectedWorkdaySources)
+  })
+  onProgress?.('validating report', report.totalSourcesChecked, expectedWorkdaySources)
   const workdaySourceOutcomes = {
     canonical: { success: 0, partial_failure: 0, failed: 0 },
     supplemental: { success: 0, partial_failure: 0, failed: 0 },

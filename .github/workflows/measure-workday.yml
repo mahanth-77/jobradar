@@ -19,7 +19,7 @@ jobs:
   measure:
     if: github.ref == 'refs/heads/master' && github.run_attempt == '1'
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 35
     steps:
       - name: Validate requested revision
         env:
@@ -46,17 +46,7 @@ jobs:
         run: |
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           mkdir -m 700 "$RUNNER_TEMP/jobradar-workday-observation"
-          node --import tsx --input-type=module -e '
-            import { writeFileSync } from "node:fs"
-            import { measureWorkday } from "./src/worker/measureWorkday.ts"
-            try {
-              const report = await measureWorkday(process.env.GITHUB_SHA)
-              writeFileSync(process.argv[1], JSON.stringify(report, null, 2) + "\n", { flag: "wx", mode: 0o600 })
-            } catch {
-              console.error("Workday observation failed. No report was published.")
-              process.exitCode = 1
-            }
-          ' "$RUNNER_TEMP/jobradar-workday-observation/summary.json"
+          exec node --import tsx src/worker/measureWorkdayCli.ts "$RUNNER_TEMP/jobradar-workday-observation/summary.json"
       - name: Upload aggregate report
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
