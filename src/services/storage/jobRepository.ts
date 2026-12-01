@@ -305,6 +305,8 @@ export class LocalJobRepository implements IJobRepository {
     const apps: JobApplication[] = rawApps ? JSON.parse(rawApps) : []
     let appsModified = false
 
+    const existingJobCount = jobs.length
+
     // Index existing jobs for O(1) lookup
     const idMap = new Map<string, number>()
     const sourceKeyMap = new Map<string, number>()
@@ -360,15 +362,21 @@ export class LocalJobRepository implements IJobRepository {
           unchanged++
         }
       } else {
-        // Prepend new job to top
-        jobs.unshift(newJob)
+        // Append so previously indexed positions stay valid throughout this batch.
+        const newIndex = jobs.length
+        jobs.push(newJob)
         inserted++
-        // Re-index after unshift would shift indices; simpler: push or re-index
-        idMap.set(newJob.id, 0)
+        idMap.set(newJob.id, newIndex)
         if (newJob.sourceJobId && newJob.sourceId) {
-          sourceKeyMap.set(`${newJob.sourceId}::${newJob.sourceJobId}`, 0)
+          sourceKeyMap.set(`${newJob.sourceId}::${newJob.sourceJobId}`, newIndex)
         }
       }
+    }
+
+    // Restore newest-first insertion order after all indexed lookups are done.
+    if (inserted > 0) {
+      const newJobs = jobs.splice(existingJobCount)
+      jobs = newJobs.reverse().concat(jobs)
     }
 
     // Closed job detection: if fullSourceSync succeeded, mark absent jobs as Closed
