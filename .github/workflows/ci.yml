@@ -25,18 +25,6 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Compare JobRadar production with PR 23 deployment (read only)
-        run: |
-          set -eu
-          for asset in index.html assets/index-3aUvX1GM.js; do
-            curl -fsSL --max-time 20 "https://jobradar-dql.pages.dev/$asset" -o /tmp/jobradar-production
-            curl -fsSL --max-time 20 "https://d943dda1.jobradar-dql.pages.dev/$asset" -o /tmp/jobradar-deployment
-            cmp /tmp/jobradar-production /tmp/jobradar-deployment
-            sha256sum /tmp/jobradar-production
-            if [ "$asset" = index.html ]; then grep -F 'assets/index-3aUvX1GM.js' /tmp/jobradar-production; fi
-          done
-        continue-on-error: true
-
       - name: Run tests
         run: npm test
 

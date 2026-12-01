@@ -1,5 +1,4 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { WorkdayConnector } from './workdayConnector'
 import { DiscoveryEngine } from './discoveryEngine'
 import { SmartRecruitersJobBoardConnector } from './smartRecruitersConnector'
 import { jobRepository } from '../storage/jobRepository'
@@ -178,6 +177,9 @@ describe('DiscoveryEngine incomplete retrieval', () => {
   it('does not send queued Workday retries after the engine deadline', async () => {
     vi.useFakeTimers()
     try {
+      // Each scenario gets a fresh process-wide Workday queue and cooldown.
+      vi.resetModules()
+      const { WorkdayConnector } = await import('./workdayConnector')
       const sourceId = 'src-workday-adobe'
       const fetchFn = vi.fn<typeof fetch>()
         .mockResolvedValueOnce(new Response(null, { status: 429, headers: { 'Retry-After': '300' } }))
@@ -197,6 +199,40 @@ describe('DiscoveryEngine incomplete retrieval', () => {
       expect(fetchFn).toHaveBeenCalledTimes(1)
       await vi.advanceTimersByTimeAsync(61_000)
       expect(fetchFn).toHaveBeenCalledTimes(1)
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
+  it('aborts an in-flight Workday request and lets the next attempt finish', async () => {
+    vi.useFakeTimers()
+    try {
+      // Each scenario gets a fresh process-wide Workday queue and cooldown.
+      vi.resetModules()
+      const { WorkdayConnector } = await import('./workdayConnector')
+      const sourceId = 'src-workday-adobe'
+      const signals: AbortSignal[] = []
+      const fetchFn: typeof fetch = async (_input, init) => {
+        const signal = init?.signal
+        if (!signal) throw new Error('Expected an attempt signal')
+        signals.push(signal)
+        if (signals.length === 1) {
+          return new Promise<Response>((_, reject) => {
+            signal.addEventListener('abort', () => reject(signal.reason), { once: true })
+          })
+        }
+        return Response.json({ total: 0, jobPostings: [] })
+      }
+      const engine = new DiscoveryEngine()
+      engine.clearConnectors()
+      engine.registerConnector(sourceId, new WorkdayConnector({
+        sourceInfo: { ...source, id: sourceId }, employerName: 'Fixture',
+        tenant: 'fixture', host: 'wd1', site: 'jobs', customFetch: fetchFn,
+      }))
+      const sync = engine.runSync({ sourceId })
+      await vi.advanceTimersByTimeAsync(121_000)
+      expect((await sync).companyScans?.[0]?.outcome).toBe('success')
+      expect(signals.map(signal => signal.aborted)).toEqual([true, false])
     } finally {
       vi.useRealTimers()
     }
