@@ -123,10 +123,13 @@ describe('DiscoveryEngine incomplete retrieval', () => {
     expect(jobs.find(job => job.sourceId === sourceId && job.sourceJobId === retrievedJobId)).toBeDefined()
   })
 
-  it('preserves verified jobs when the global query is malformed but the regional India query succeeds', async () => {
+  it.each([
+    { scenario: 'missing', globalPage: { totalFound: 0 } },
+    { scenario: 'null', globalPage: { totalFound: 0, content: null } },
+  ])('preserves verified jobs when global content is $scenario but the India query succeeds', async ({ scenario, globalPage }) => {
     const sourceId = 'src-sr-freshworks'
-    const existingJobId = 'existing-malformed-global'
-    const regionalJobId = 'regional-valid-posting'
+    const existingJobId = `existing-malformed-global-${scenario}`
+    const regionalJobId = `regional-valid-posting-${scenario}`
     await jobRepository.upsertJobs(
       [{ ...listing(existingJobId), sourceId }],
       { sourceId, isFullSourceSync: true }
@@ -137,7 +140,7 @@ describe('DiscoveryEngine incomplete retrieval', () => {
       const url = String(input)
       if (url.includes('/postings?')) {
         if (!url.includes('country=in')) {
-          return Response.json({ totalFound: 0, content: null })
+          return Response.json(globalPage)
         }
         return Response.json({
           totalFound: 1,
