@@ -216,13 +216,14 @@ describe('DiscoveryEngine incomplete retrieval', () => {
     { scenario: 'decreased total', total: 1, duplicate: false, diagnostic: 'reportedTotal=1, baselineTotal=2' },
     { scenario: 'invalid total', total: 'unknown', duplicate: false, diagnostic: 'reportedTotal=unknown, baselineTotal=2' },
     { scenario: 'repeated posting', total: 2, duplicate: true, diagnostic: 'provider total 2 exceeds unique retrieved 1' },
-  ])('preserves known Sony Europe jobs after a later page with $scenario', async ({ scenario, total, duplicate, diagnostic }) => {
+    { scenario: 'undersized positive total after an initial zero', firstTotal: 0, total: 1, duplicate: false, diagnostic: 'provider total 1 is less than unique retrieved 2' },
+  ])('preserves known Sony Europe jobs after a later page with $scenario', async ({ scenario, firstTotal = 2, total, duplicate, diagnostic }) => {
     const sony = EMPLOYER_SOURCE_REGISTRY.find(entry => entry.id === 'src-wd-sony')!
     const existing = { ...listing(`sony-existing-${scenario}`), sourceId: sony.id }
     await jobRepository.upsertJobs([existing], { sourceId: sony.id, isFullSourceSync: true })
 
-    const first = { title: 'Software Engineer', externalPath: '/job/fixture-a', bulletFields: ['fixture-a'] }
-    const second = { ...first, externalPath: '/job/fixture-b', bulletFields: ['fixture-b'] }
+    const first = { title: 'Software Engineer', externalPath: '/job/a', bulletFields: ['fixture-a'] }
+    const second = { ...first, externalPath: '/job/b', bulletFields: ['fixture-b'] }
     const offsets: number[] = []
     const fetchFn: typeof fetch = async (input, init) => {
       const url = new URL(String(input))
@@ -232,7 +233,7 @@ describe('DiscoveryEngine incomplete retrieval', () => {
       const { offset } = JSON.parse(String(init.body))
       offsets.push(offset)
       return Response.json(offset === 0
-        ? { total: 2, jobPostings: [first] }
+        ? { total: firstTotal, jobPostings: [first] }
         : { total, jobPostings: [duplicate ? first : second] })
     }
     const engine = new DiscoveryEngine()
