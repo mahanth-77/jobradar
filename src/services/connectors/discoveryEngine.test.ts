@@ -89,7 +89,10 @@ describe('DiscoveryEngine incomplete retrieval', () => {
     expect(jobs.find(job => job.sourceJobId === 'retrieved')).toBeDefined()
   })
 
-  it('does not close known jobs when a real SmartRecruiters connector returns an incomplete page', async () => {
+  it.each([
+    { scenario: 'missing', total: {} },
+    { scenario: 'zero with returned postings', total: { totalFound: 0 } },
+  ])('preserves known SmartRecruiters jobs when the total is $scenario', async ({ total }) => {
     const sourceId = 'src-sr-freshworks'
     await jobRepository.upsertJobs(
       [{ ...listing('existing'), sourceId }],
@@ -97,7 +100,7 @@ describe('DiscoveryEngine incomplete retrieval', () => {
     )
     const fetchFn = vi.fn().mockResolvedValue({
       ok: true,
-      json: async () => ({ content: [{ id: 'retrieved', name: 'Software Engineer', location: { city: 'Bengaluru', country: 'in' }, department: { label: 'Engineering' } }] }),
+      json: async () => ({ ...total, content: [{ id: 'retrieved', name: 'Software Engineer', location: { city: 'Bengaluru', country: 'in' }, department: { label: 'Engineering' } }] }),
     })
     const connector = new SmartRecruitersJobBoardConnector(
       { ...source, id: sourceId, name: 'Freshworks' },
@@ -111,8 +114,8 @@ describe('DiscoveryEngine incomplete retrieval', () => {
     engine.registerConnector(sourceId, connector)
 
     const report = await engine.runSync({ sourceId })
-    expect(report.companyScans?.[0]?.outcome).toBe('partial_failure')
     expect(report.jobsMarkedClosed).toBe(0)
+    expect(report.companyScans?.[0]?.outcome).toBe('partial_failure')
     const jobs = await jobRepository.getJobs()
     expect(jobs.find(job => job.sourceJobId === 'existing')?.verificationStatus).toBe('Verified')
     expect(jobs.find(job => job.sourceJobId === 'retrieved')).toBeDefined()
