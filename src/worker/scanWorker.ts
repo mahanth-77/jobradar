@@ -1,3 +1,4 @@
+import { auditJobIdentities, reconcileJobIdentities } from '../services/storage/jobIdentity'
 import * as fs from 'node:fs'
 import * as path from 'node:path'
 import { discoveryEngine } from '../services/connectors/discoveryEngine'
@@ -77,6 +78,12 @@ export async function executeScheduledDailyScan(
     const rawBaseline = await jobRepository.getJobs()
     previousCatalog = rawBaseline.filter(j => !j.isSampleData)
     console.log(`[JobRadar Worker] Initialized baseline catalog from local repository: ${previousCatalog.length} jobs`)
+  }
+
+  previousCatalog = reconcileJobIdentities(previousCatalog)
+  const baselineIdentities = auditJobIdentities(previousCatalog)
+  if (baselineIdentities.repeatedIdGroups || baselineIdentities.repeatedSourceKeyGroups) {
+    throw new Error(`Unresolved identities in previous catalog: ${JSON.stringify(baselineIdentities)}`)
   }
 
   // Pre-seed repository with previous catalog so discoveryEngine upsertJobs

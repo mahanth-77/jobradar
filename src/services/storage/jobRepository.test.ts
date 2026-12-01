@@ -134,6 +134,15 @@ describe('LocalJobRepository', () => {
     expect(result).toEqual({ inserted: 2, updated: 1, unchanged: 0, closed: 0 })
   })
 
+  it('rejects a conflicting ID from another source without replacing the stored job', async () => {
+    const previous = listing('shared-id', 'previous-requisition')
+    await repo.loadRemoteCatalog([previous])
+    const incoming = { ...listing(previous.id, 'different-requisition'), sourceId: 'another-source' }
+
+    await expect(repo.upsertJobs([incoming])).rejects.toThrow('Conflicting job identity')
+    expect(await repo.getJobs()).toEqual([previous])
+  })
+
   it('does not close jobs absent from an incomplete scan', async () => {
     await repo.upsertJobs([listing('job-a', 'a'), listing('job-b', 'b')], { sourceId: 'src-cap', isFullSourceSync: true })
     const partial = await repo.upsertJobs([listing('job-a', 'a')], { sourceId: 'src-cap', isFullSourceSync: false })

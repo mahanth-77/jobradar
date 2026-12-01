@@ -133,6 +133,31 @@ describe('DiscoveryEngine incomplete retrieval', () => {
     expect(jobs.find(job => job.sourceJobId === 'retrieved')).toBeDefined()
   })
 
+  it.each([false, true])('handles repeated connector rows safely when identity conflict is %s', async conflict => {
+    const prior = listing('prior-identity')
+    await jobRepository.loadRemoteCatalog([prior])
+    const first = listing('incoming-identity')
+    const second = conflict ? { ...first, originalSourceUrl: 'https://example.com/different' } : { ...first }
+    const engine = new DiscoveryEngine()
+    engine.clearConnectors()
+    engine.registerConnector(source.id, {
+      sourceInfo: source,
+      checkHealth: async () => ({ healthy: true, message: 'ok' }),
+      fetchListings: async () => ({
+        sourceId: source.id, itemsProcessed: 2,
+        validListings: [first, second], errors: [], durationMs: 1,
+      }),
+      verifyListing: async () => ({ isOpen: true }),
+    })
+
+    const report = await engine.runSync({ sourceId: source.id })
+
+    expect(report.outcome).toBe(conflict ? 'failed' : 'success')
+    expect(report.validJobsIngested).toBe(conflict ? 0 : 1)
+    expect(report.jobsMarkedClosed).toBe(conflict ? 0 : 1)
+    if (conflict) expect(await jobRepository.getJobById(prior.id)).toEqual(prior)
+  })
+
   it.each([
     { board: 'over-cap', failingOffset: null, pages: 60, fetched: 6000 },
     { board: 'unavailable-page', failingOffset: 700, pages: 8, fetched: 700 },
@@ -290,7 +315,7 @@ describe('DiscoveryEngine incomplete retrieval', () => {
     expect(report.jobsMarkedClosed).toBe(0)
     const jobs = await jobRepository.getJobs()
     expect(jobs.find(job => job.id === existing.id)?.verificationStatus).toBe('Verified')
-    expect(jobs.find(job => job.sourceId === sony.id && job.sourceJobId === 'fixture-a')?.verificationStatus).toBe('Verified')
+    expect(jobs.find(job => job.sourceId === sony.id && job.originalSourceUrl.endsWith('/job/a'))?.verificationStatus).toBe('Verified')
   })
 
   it('cancels SmartRecruiters detail work before retrying and preserves previously verified jobs', async () => {

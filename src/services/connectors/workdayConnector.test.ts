@@ -50,6 +50,24 @@ describe('WorkdayConnector', () => {
     expect(normalizeWorkdayEmploymentType('Software Engineer', 'Full time')).toBe('full_time')
   })
 
+  it('preserves distinct Motorola requisitions when listings repeat the same location bullet', async () => {
+    const fetchFn: typeof fetch = async (_url, init) => Response.json(init?.method === 'POST'
+      ? { total: 2, jobPostings: [
+        { title: 'Backend Engineer', externalPath: '/job/Illinois-Remote-Work/Backend-Engineer_R66537', bulletFields: ['Illinois Remote Work'] },
+        { title: 'Systems Engineer', externalPath: '/job/Illinois-Remote-Work/Systems-Engineer_R65811', bulletFields: ['Illinois Remote Work'] },
+      ] }
+      : {})
+    const connector = new WorkdayConnector({
+      tenant: 'motorolasolutions', host: 'wd5', site: 'Careers', employerName: 'Motorola Solutions',
+      sourceInfo: { ...dummySource, id: 'src-wd-motorola-solutions' }, customFetch: fetchFn,
+    })
+
+    const { validListings } = await connector.fetchListings()
+
+    expect(validListings.map(job => job.sourceJobId)).toEqual(['R66537', 'R65811'])
+    expect(new Set(validListings.map(job => job.id)).size).toBe(2)
+  })
+
   it('fetches, parses, and classifies Workday listings accurately', async () => {
     const mockListPayload = {
       total: 2,
@@ -365,7 +383,7 @@ describe('WorkdayConnector', () => {
     expect(intelResult.validListings.length).toBe(1)
     expect(intelResult.validListings[0].employer).toBe('Intel')
     expect(intelResult.validListings[0].location).toContain('Bengaluru')
-    expect(intelResult.validListings[0].id).toContain('job-workday-intel')
+    expect(intelResult.validListings[0].id).toBe('job-workday-src-wd-intel:JR998877')
 
     // Broadridge test
     const broadridgeConnector = new WorkdayConnector({
