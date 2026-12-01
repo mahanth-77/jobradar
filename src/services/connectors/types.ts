@@ -40,7 +40,7 @@ export interface IJobSourceConnector {
   /**
    * Discovers and parses listings incrementally
    */
-  fetchListings(since?: Date): Promise<ConnectorScanResult>
+  fetchListings(since?: Date, signal?: AbortSignal): Promise<ConnectorScanResult>
   
   /**
    * Validates if a previously discovered job is still open

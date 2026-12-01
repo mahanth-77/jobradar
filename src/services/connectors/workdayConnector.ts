@@ -162,12 +162,18 @@ function drainWorkdayRequestQueue(): void {
 function scheduleWorkdayRequest<T>(
   request: () => Promise<T>,
   onResponse?: (value: T) => void,
-  minIntervalMs = WORKDAY_MIN_REQUEST_INTERVAL_MS
+  minIntervalMs = WORKDAY_MIN_REQUEST_INTERVAL_MS,
+  signal?: AbortSignal
 ): Promise<T> {
   return new Promise<T>((resolve, reject) => {
-    workdayRequestQueue.push({ minIntervalMs, run: () => {
+    signal?.throwIfAborted()
+    const entry = { minIntervalMs, run: () => {
+      signal?.removeEventListener('abort', cancelQueued)
       void Promise.resolve()
-        .then(request)
+        .then(() => {
+          signal?.throwIfAborted()
+          return request()
+        })
         .then(value => {
           onResponse?.(value)
           resolve(value)
@@ -176,7 +182,18 @@ function scheduleWorkdayRequest<T>(
           activeWorkdayRequests--
           drainWorkdayRequestQueue()
         })
-    } })
+    } }
+    function cancelQueued() {
+      const index = workdayRequestQueue.indexOf(entry)
+      if (index >= 0) workdayRequestQueue.splice(index, 1)
+      if (!workdayRequestQueue.length && workdayQueueTimer) {
+        clearTimeout(workdayQueueTimer)
+        workdayQueueTimer = undefined
+      }
+      reject(signal?.reason)
+    }
+    signal?.addEventListener('abort', cancelQueued, { once: true })
+    workdayRequestQueue.push(entry)
     drainWorkdayRequestQueue()
   })
 }
@@ -238,7 +255,8 @@ export class WorkdayConnector implements IJobSourceConnector {
           const cooldownMs = (retryDelayMs ?? backoffMs) + Math.floor(Math.random() * 250)
           workdayCooldownUntil = Math.max(workdayCooldownUntil, Date.now() + cooldownMs)
         },
-        this.requestMinIntervalMs
+        this.requestMinIntervalMs,
+        init?.signal ?? undefined
       )
       if (response.status !== 429 || attempt >= maxRetries) return response
       if (response.body) await response.body.cancel().catch(() => undefined)
@@ -280,7 +298,7 @@ export class WorkdayConnector implements IJobSourceConnector {
     }
   }
 
-  async fetchListings(): Promise<ConnectorScanResult> {
+  async fetchListings(_since?: Date, signal?: AbortSignal): Promise<ConnectorScanResult> {
     const startTime = Date.now()
     const url = `${this.baseUrl}/jobs`
     const result: ConnectorScanResult = {
@@ -307,6 +325,7 @@ export class WorkdayConnector implements IJobSourceConnector {
         page++
         const fetchLimit = Math.min(PAGE_SIZE, this.maxResults - postings.length)
         const response = await this.fetchWithRateLimit(url, {
+          signal,
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
@@ -436,12 +455,14 @@ export class WorkdayConnector implements IJobSourceConnector {
       const BATCH_SIZE = 5
 
       for (let i = 0; i < itemsToFetch.length; i += BATCH_SIZE) {
+        signal?.throwIfAborted()
         const batch = itemsToFetch.slice(i, i + BATCH_SIZE)
         await Promise.all(
           batch.map(async (cand) => {
             try {
               const detailUrl = `${this.baseUrl}${cand.item.externalPath}`
               const detailRes = await this.fetchWithRateLimit(detailUrl, {
+                signal,
                 headers: {
                   'Accept': 'application/json',
                   'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36',
@@ -465,6 +486,8 @@ export class WorkdayConnector implements IJobSourceConnector {
           })
         )
       }
+
+      signal?.throwIfAborted()
 
       // Step 3: Construct JobListing records
       for (const cand of candidateList) {

@@ -144,22 +144,26 @@ export class DiscoveryEngine {
         retrievalIncomplete: false,
       }
 
-      // Execute connector fetch with timeout guard (12 seconds) & bounded retry
+      // Bound each attempt separately, including time spent waiting in the Workday queue.
       const TIMEOUT_MS = registeredSource?.platform === 'workday' ? 120_000 : registeredSource?.platform === 'smartrecruiters' ? 90_000 : 30_000
       let attempts = 0
       const MAX_ATTEMPTS = 2
 
       while (attempts < MAX_ATTEMPTS) {
         attempts++
+        const controller = new AbortController()
+        let timer: ReturnType<typeof setTimeout> | undefined
         try {
           const timeoutPromise = new Promise<never>((_, reject) => {
-            const timer = setTimeout(() => {
-              reject(new Error(`Timeout after ${TIMEOUT_MS}ms waiting for ${connector.sourceInfo.name}`))
+            timer = setTimeout(() => {
+              const error = new Error(`Timeout after ${TIMEOUT_MS}ms waiting for ${connector.sourceInfo.name}`)
+              reject(error)
+              controller.abort(error)
             }, TIMEOUT_MS)
             if (typeof timer.unref === 'function') timer.unref()
           })
 
-          result = (await Promise.race([connector.fetchListings(), timeoutPromise])) as any
+          result = (await Promise.race([connector.fetchListings(undefined, controller.signal), timeoutPromise])) as any
           break // Success
         } catch (err: unknown) {
           const errorMsg = `Source ${connector.sourceInfo.name} failed: ${err instanceof Error ? err.message : String(err)}`
@@ -169,6 +173,8 @@ export class DiscoveryEngine {
             // Short backoff before 1 retry
             await new Promise(r => setTimeout(r, 400))
           }
+        } finally {
+          clearTimeout(timer)
         }
       }
 

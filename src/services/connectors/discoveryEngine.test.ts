@@ -173,4 +173,68 @@ describe('DiscoveryEngine incomplete retrieval', () => {
     expect(jobs.find(job => job.sourceId === sourceId && job.sourceJobId === regionalJobId)).toBeDefined()
   })
 
+
+  it('does not send queued Workday retries after the engine deadline', async () => {
+    vi.useFakeTimers()
+    try {
+      // Each scenario gets a fresh process-wide Workday queue and cooldown.
+      vi.resetModules()
+      const { WorkdayConnector } = await import('./workdayConnector')
+      const sourceId = 'src-workday-adobe'
+      const fetchFn = vi.fn<typeof fetch>()
+        .mockResolvedValueOnce(new Response(null, { status: 429, headers: { 'Retry-After': '300' } }))
+        .mockImplementation(async () => Response.json({ total: 0, jobPostings: [] }))
+      const connector = new WorkdayConnector({
+        sourceInfo: { ...source, id: sourceId }, employerName: 'Fixture',
+        tenant: 'fixture', host: 'wd1', site: 'jobs', customFetch: fetchFn,
+      })
+      const engine = new DiscoveryEngine()
+      engine.clearConnectors()
+      engine.registerConnector(sourceId, connector)
+      const sync = engine.runSync({ sourceId })
+      await vi.advanceTimersByTimeAsync(241_000)
+      const report = await sync
+      expect(report.companyScans?.[0]?.outcome).toBe('failed')
+      expect(report.jobsMarkedClosed).toBe(0)
+      expect(fetchFn).toHaveBeenCalledTimes(1)
+      await vi.advanceTimersByTimeAsync(61_000)
+      expect(fetchFn).toHaveBeenCalledTimes(1)
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
+  it('aborts an in-flight Workday request and lets the next attempt finish', async () => {
+    vi.useFakeTimers()
+    try {
+      // Each scenario gets a fresh process-wide Workday queue and cooldown.
+      vi.resetModules()
+      const { WorkdayConnector } = await import('./workdayConnector')
+      const sourceId = 'src-workday-adobe'
+      const signals: AbortSignal[] = []
+      const fetchFn: typeof fetch = async (_input, init) => {
+        const signal = init?.signal
+        if (!signal) throw new Error('Expected an attempt signal')
+        signals.push(signal)
+        if (signals.length === 1) {
+          return new Promise<Response>((_, reject) => {
+            signal.addEventListener('abort', () => reject(signal.reason), { once: true })
+          })
+        }
+        return Response.json({ total: 0, jobPostings: [] })
+      }
+      const engine = new DiscoveryEngine()
+      engine.clearConnectors()
+      engine.registerConnector(sourceId, new WorkdayConnector({
+        sourceInfo: { ...source, id: sourceId }, employerName: 'Fixture',
+        tenant: 'fixture', host: 'wd1', site: 'jobs', customFetch: fetchFn,
+      }))
+      const sync = engine.runSync({ sourceId })
+      await vi.advanceTimersByTimeAsync(121_000)
+      expect((await sync).companyScans?.[0]?.outcome).toBe('success')
+      expect(signals.map(signal => signal.aborted)).toEqual([true, false])
+    } finally {
+      vi.useRealTimers()
+    }
+  })
 })
