@@ -64,6 +64,7 @@ export class DiscoveryEngine {
           const connector = createConnectorForSource(def, undefined, workdayMeasurement)
           this.connectors.set(def.id, connector)
         } catch (err) {
+          if (workdayMeasurement) throw new Error('Could not initialize observation connector')
           console.warn(`[DiscoveryEngine] Could not initialize connector for ${def.companyName}:`, err)
         }
       }
@@ -101,13 +102,17 @@ export class DiscoveryEngine {
     return this.run(options)
   }
 
-  static observe(workdayMeasurement: WorkdayMeasurement): Promise<DiscoverySyncReport> {
-    return new DiscoveryEngine(workdayMeasurement).run({}, workdayMeasurement)
+  static observe(
+    workdayMeasurement: WorkdayMeasurement,
+    onSourceCompleted?: (completed: number) => void
+  ): Promise<DiscoverySyncReport> {
+    return new DiscoveryEngine(workdayMeasurement).run({}, workdayMeasurement, onSourceCompleted)
   }
 
   private async run(
     options: { isManual?: boolean; sourceId?: string; concurrency?: number },
-    workdayMeasurement?: WorkdayMeasurement
+    workdayMeasurement?: WorkdayMeasurement,
+    onSourceCompleted?: (completed: number) => void
   ): Promise<DiscoverySyncReport> {
     const { isManual = false, sourceId, concurrency = 10 } = options
     const nowIso = new Date().toISOString()
@@ -310,6 +315,7 @@ export class DiscoveryEngine {
         allErrors.push(...res.errors)
         generatedScans.push(res.scanEntry)
         companyScans.push(res.compResult)
+        onSourceCompleted?.(companyScans.length)
       }
     })
 

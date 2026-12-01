@@ -112,9 +112,15 @@ it('reports aggregate Workday behavior without writing production data', async (
   })
   vi.stubGlobal('fetch', fetch)
 
-  const pending = measureWorkday(sha)
+  const onProgress = vi.fn()
+  const pending = measureWorkday(sha, onProgress)
   const [report] = await Promise.all([pending, vi.runAllTimersAsync()])
 
+  expect(onProgress.mock.calls).toEqual([
+    ...Array.from({ length: expectedSources.length + 1 }, (_, completed) =>
+      ['collecting', completed, expectedSources.length]),
+    ['validating report', expectedSources.length, expectedSources.length],
+  ])
   expect(report.commit).toBe(sha)
   expect(report.totalCanonicalCompanies).toBe(452)
   expect(JSON.stringify(canonicalInventory)).toBe(inventoryBefore)

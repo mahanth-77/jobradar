@@ -12,6 +12,14 @@ The observation validates the pinned, read-only 452-company canonical inventory 
 
 The workflow uses a GitHub-hosted runner, read-only repository permissions, and no publishing or deployment credentials. It has no push, publisher, deployment, or workflow-dispatch step. It only uploads `summary.json` from a dedicated runner temporary directory as `workday-observation-<SHA>` with seven-day retention. It leaves the repository inventories, feeds, scan history, production catalog, and frontend untouched. Treat the artifact for this public repository as public. The report includes only counts, timings, the commit, and a schema version. No raw errors, headers, URLs, employer names, individual jobs, personal data, or provider response bodies are stored in the report.
 
+## Runtime and progress
+
+[Run 46644427275](https://github.com/mahanth-77/jobradar/actions/runs/46644427275) was cancelled during collection at the previous 15-minute job limit. Setup succeeded and artifact upload was skipped. The run emitted no collection counters, so it cannot show whether a cooldown, request latency, or source deadline drove the runtime.
+
+The current 63 verified Workday sources share 10 source workers, two active fetch slots, and a 250 ms minimum interval between native request starts. Listing pagination can request up to 25 pages per source, with up to 50 detail lookups. Queueing and cooldown consume the existing 120-second attempt budget. If attempts repeatedly reach that deadline, two attempts plus the 400 ms retry delay give a conservative worker-pool estimate of `ceil(63 / 10) × 240.4 seconds`, or about 28 minutes before runner setup and upload. The 35-minute job limit leaves headroom for those steps and runner overhead. This is a budget estimate, not a prediction of provider performance.
+
+Collection logs the stage and aggregate completed-source count, including failed and partial source outcomes, as each source reaches a final result. Validation and summary writing have separate stages. A delivered SIGINT or SIGTERM logs the current stage and count and exits unsuccessfully. If the runner terminates the process before the handler runs, use the last progress line and the cancelled workflow step. The artifact step only follows a successful collection and summary write.
+
 ## Interpret the artifact
 
 - Canonical and supplemental Workday source outcomes are reported separately using the existing source-ID attribution. Compare canonical Workday terminal listing 429s by first or later page and by failed or partial outcome with the November 30 manifest. Request counters cover all verified Workday sources. Other automated providers are outside the observation.
