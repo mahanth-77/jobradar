@@ -845,7 +845,7 @@ describe('WorkdayConnector', () => {
     })
 
     const result = await connector.fetchListings()
-    expect(calls).toBe(4)
+    expect(calls).toBe(2)
     expect(result.errors).toContain('Workday API returned HTTP 429 on page 1 (offset: 0)')
     expect(result.validListings).toHaveLength(0)
   })
@@ -945,29 +945,27 @@ describe('WorkdayConnector', () => {
       expect(vi.getTimerCount()).toBe(0)
     })
 
-    it('applies cooldown to a queued connector even after the fourth and final 429', async () => {
-      let finishFourth!: (response: Response) => void
+    it('applies cooldown to a queued connector after the final bounded retry returns 429', async () => {
+      let finishSecond!: (response: Response) => void
       const fetchFn = vi.fn<typeof fetch>()
         .mockResolvedValueOnce(rateLimited('0'))
-        .mockResolvedValueOnce(rateLimited('0'))
-        .mockResolvedValueOnce(rateLimited('0'))
-        .mockImplementationOnce(() => new Promise(resolve => { finishFourth = resolve }))
+        .mockImplementationOnce(() => new Promise(resolve => { finishSecond = resolve }))
       const connector = await makeConnector(fetchFn)
       const otherFetch = vi.fn<typeof fetch>().mockImplementation(async () => emptyPage())
       const other = await makeConnector(otherFetch, 250)
 
       const firstScan = connector.fetchListings()
       await vi.advanceTimersByTimeAsync(0)
-      expect(fetchFn).toHaveBeenCalledTimes(4)
+      expect(fetchFn).toHaveBeenCalledTimes(2)
       const otherScan = other.fetchListings()
       expect(otherFetch).not.toHaveBeenCalled()
-      finishFourth(rateLimited('2'))
+      finishSecond(rateLimited('2'))
       expect((await firstScan).errors.join(' ')).toContain('HTTP 429')
       await vi.advanceTimersByTimeAsync(1999)
       expect(otherFetch).not.toHaveBeenCalled()
       await vi.advanceTimersByTimeAsync(1)
       expect(otherFetch).toHaveBeenCalledTimes(1)
-      expect(fetchFn).toHaveBeenCalledTimes(4)
+      expect(fetchFn).toHaveBeenCalledTimes(2)
       expect((await otherScan).errors).toEqual([])
     })
   })
