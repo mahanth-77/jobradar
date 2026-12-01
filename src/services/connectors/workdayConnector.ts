@@ -126,11 +126,28 @@ export function normalizeWorkdayEmploymentType(title: string, _timeType?: string
 
 const WORKDAY_MAX_CONCURRENT_REQUESTS = 2
 const WORKDAY_MIN_REQUEST_INTERVAL_MS = 250
+// A longer individual timer overflows and fires after 1 ms in Node.js.
+const MAX_TIMER_DELAY_MS = 2_147_483_647
 const workdayRequestQueue: Array<{ run: () => void; minIntervalMs: number }> = []
 let activeWorkdayRequests = 0
 let lastWorkdayRequestStartedAt = 0
 let workdayCooldownUntil = 0
 let workdayQueueTimer: ReturnType<typeof setTimeout> | undefined
+
+function parseRetryAfterMs(header: string | null, now: number): number | null {
+  if (!header) return null
+  // Also accept fractional decimal seconds. Overflow means the wait outlives this process.
+  if (/^(?:\d+(?:\.\d+)?|\.\d+)$/.test(header)) return Number(header) * 1000
+
+  // Date.parse also accepts non-HTTP values such as "-1" and slash-form dates.
+  const httpDate = /^[A-Za-z]{3}, \d{2} [A-Za-z]{3} \d{4} \d{2}:\d{2}:\d{2} GMT$/
+  const rfc850Date = /^[A-Za-z]+, \d{2}-[A-Za-z]{3}-\d{2} \d{2}:\d{2}:\d{2} GMT$/
+  const asctimeDate = /^[A-Za-z]{3} [A-Za-z]{3} (?: \d|\d{2}) \d{2}:\d{2}:\d{2} \d{4}$/
+  const isAsctime = asctimeDate.test(header)
+  if (!httpDate.test(header) && !rfc850Date.test(header) && !isAsctime) return null
+  const retryAt = Date.parse(isAsctime ? `${header} GMT` : header)
+  return Number.isFinite(retryAt) ? Math.max(0, retryAt - now) : null
+}
 
 function drainWorkdayRequestQueue(): void {
   if (workdayQueueTimer) return
@@ -147,7 +164,7 @@ function drainWorkdayRequestQueue(): void {
       workdayQueueTimer = setTimeout(() => {
         workdayQueueTimer = undefined
         drainWorkdayRequestQueue()
-      }, waitMs)
+      }, Math.min(waitMs, MAX_TIMER_DELAY_MS))
       return
     }
 
@@ -237,23 +254,14 @@ export class WorkdayConnector implements IJobSourceConnector {
         value => {
           if (!(value instanceof Response) || value.status !== 429) return
 
-          const retryAfter = value.headers.get('Retry-After')
-          let retryDelayMs: number | null = null
-          if (retryAfter) {
-            const seconds = Number(retryAfter)
-            if (Number.isFinite(seconds) && seconds >= 0) {
-              retryDelayMs = seconds * 1000
-            } else {
-              const retryAt = Date.parse(retryAfter)
-              if (Number.isFinite(retryAt)) retryDelayMs = Math.max(0, retryAt - Date.now())
-            }
-          }
+          const now = Date.now()
+          const retryDelayMs = parseRetryAfterMs(value.headers.get('Retry-After'), now)
 
           // Apply a shared cooldown before releasing the queue slot so other
           // company connectors stop sending requests while Workday is rate-limiting.
           const backoffMs = Math.min(30_000, 1_000 * 2 ** attempt)
           const cooldownMs = (retryDelayMs ?? backoffMs) + Math.floor(Math.random() * 250)
-          workdayCooldownUntil = Math.max(workdayCooldownUntil, Date.now() + cooldownMs)
+          workdayCooldownUntil = Math.max(workdayCooldownUntil, now + cooldownMs)
         },
         this.requestMinIntervalMs,
         init?.signal ?? undefined
