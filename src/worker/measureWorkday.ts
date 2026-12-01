@@ -1,7 +1,7 @@
 import canonicalInventory from '../data/canonicalCompanyInventory.json'
-import { DiscoveryEngine } from '../services/connectors/discoveryEngine'
+import { DiscoveryEngine } from '../services/connectors/discoveryEngineCore'
 import type { WorkdayMeasurement } from '../services/connectors/workdayConnector'
-import { evaluateCompanyCoverage } from '../services/registry/companyCoverage'
+import { evaluateCompanyCoverage, resolveScanAttribution } from '../services/registry/companyCoverage'
 import { EMPLOYER_SOURCE_REGISTRY } from '../services/registry/sourceRegistry'
 import type { CanonicalCompanyRecord } from '../types/canonicalCompany'
 
@@ -9,10 +9,18 @@ export async function measureWorkday(commit: string) {
   if (!/^[0-9a-f]{40}$/.test(commit)) throw new Error('Expected a full commit SHA')
 
   const inventory = canonicalInventory as CanonicalCompanyRecord[]
-  const baseline = evaluateCompanyCoverage(inventory, EMPLOYER_SOURCE_REGISTRY)
-  if (inventory.length !== 452 || baseline.errors.length > 0) {
+  const ids = new Set(inventory.map(company => company.id.trim()))
+  const names = new Set(inventory.map(company => company.canonicalName.trim().toLowerCase()))
+  if (inventory.length !== 452 || ids.size !== 452 || names.size !== 452 ||
+    ids.has('') || names.has('') || evaluateCompanyCoverage(inventory, EMPLOYER_SOURCE_REGISTRY).errors.length > 0) {
     throw new Error('Canonical coverage preflight failed')
   }
+
+  const verifiedWorkdaySources = EMPLOYER_SOURCE_REGISTRY.filter(
+    source => source.verifiedWorking && source.platform === 'workday'
+  )
+  const expectedWorkdaySources = verifiedWorkdaySources.length
+  const remainingSourceIds = new Set(verifiedWorkdaySources.map(source => source.id))
 
   const workday: WorkdayMeasurement = {
     requests: {
@@ -27,24 +35,29 @@ export async function measureWorkday(commit: string) {
     attemptTimeouts: 0,
   }
   const report = await DiscoveryEngine.observe(workday)
-  const coverage = evaluateCompanyCoverage(inventory, EMPLOYER_SOURCE_REGISTRY, report.companyScans)
-  const expectedSources = EMPLOYER_SOURCE_REGISTRY.filter(source => source.verifiedWorking).length
-  if (coverage.errors.length > 0 || report.totalSourcesChecked !== expectedSources) {
-    throw new Error('Scan coverage validation failed')
+  const workdaySourceOutcomes = {
+    canonical: { success: 0, partial_failure: 0, failed: 0 },
+    supplemental: { success: 0, partial_failure: 0, failed: 0 },
   }
-
-  const {
-    totalCanonicalCompanies, automatedCompanies, automatedSuccesses,
-    automatedPartialFailures, automatedFailures, supplementalAutomatedSources,
-    nonSuccessfulAutomatedSources,
-  } = coverage.directoryHealth
-
   const canonicalTerminalListing429 = { firstPage: 0, laterPage: 0, failed: 0, partialFailure: 0 }
-  for (const source of nonSuccessfulAutomatedSources) {
-    const match = /^Workday API returned HTTP 429 on page (\d+) \(offset: \d+\)$/.exec(source.reason)
+  for (const scan of report.companyScans ?? []) {
+    const attribution = resolveScanAttribution(scan, EMPLOYER_SOURCE_REGISTRY, inventory)
+    if (!remainingSourceIds.delete(scan.sourceId) || scan.atsPlatform !== 'workday' ||
+      (attribution.kind !== 'canonical' && attribution.kind !== 'supplemental')) {
+      throw new Error('Workday scan attribution validation failed')
+    }
+
+    workdaySourceOutcomes[attribution.kind][scan.outcome]++
+    if (attribution.kind !== 'canonical' || scan.outcome === 'success') continue
+
+    const match = /^Workday API returned HTTP 429 on page (\d+) \(offset: \d+\)$/.exec(scan.error ?? '')
     if (!match) continue
     canonicalTerminalListing429[match[1] === '1' ? 'firstPage' : 'laterPage']++
-    canonicalTerminalListing429[source.status === 'partial_failure' ? 'partialFailure' : 'failed']++
+    canonicalTerminalListing429[scan.outcome === 'partial_failure' ? 'partialFailure' : 'failed']++
+  }
+
+  if (remainingSourceIds.size !== 0 || report.totalSourcesChecked !== expectedWorkdaySources) {
+    throw new Error('Workday source count validation failed')
   }
 
   return {
@@ -52,15 +65,10 @@ export async function measureWorkday(commit: string) {
     commit,
     startedAt: report.timestamp,
     completedAt: new Date().toISOString(),
-    registeredSourcesChecked: report.totalSourcesChecked,
-    canonical: {
-      totalCanonicalCompanies, automatedCompanies, automatedSuccesses,
-      automatedPartialFailures, automatedFailures, supplementalAutomatedSources,
-    },
-    workdaySourceOutcomes: (report.companyScans ?? []).reduce((counts, scan) => {
-      if (scan.atsPlatform === 'workday') counts[scan.outcome]++
-      return counts
-    }, { success: 0, partial_failure: 0, failed: 0 }),
+    totalCanonicalCompanies: inventory.length,
+    expectedWorkdaySources,
+    workdaySourcesChecked: report.totalSourcesChecked,
+    workdaySourceOutcomes,
     canonicalTerminalListing429,
     workday,
   }
