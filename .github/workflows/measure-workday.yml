@@ -1,0 +1,66 @@
+name: Measure Workday (artifact only)
+
+on:
+  workflow_dispatch:
+    inputs:
+      commit:
+        description: 'Full SHA of the authorized master revision'
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: jobradar-daily-scan
+  cancel-in-progress: false
+
+jobs:
+  measure:
+    if: github.ref == 'refs/heads/master' && github.run_attempt == '1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Validate requested revision
+        env:
+          REQUESTED_SHA: ${{ inputs.commit }}
+        run: |
+          if [[ ! "$REQUESTED_SHA" =~ ^[0-9a-f]{40}$ || "$REQUESTED_SHA" != "$GITHUB_SHA" ]]; then
+            echo "::error::The input must be the full SHA of master at dispatch."
+            exit 1
+          fi
+      - name: Check out exact revision
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Set up Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22.23.3
+          cache: npm
+      - run: npm ci
+      - name: Collect aggregate diagnostics
+        env:
+          NODE_ENV: production
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          mkdir -m 700 "$RUNNER_TEMP/jobradar-workday-observation"
+          node --import tsx --input-type=module -e '
+            import { writeFileSync } from "node:fs"
+            import { measureWorkday } from "./src/worker/measureWorkday.ts"
+            try {
+              const report = await measureWorkday(process.env.GITHUB_SHA)
+              writeFileSync(process.argv[1], JSON.stringify(report, null, 2) + "\n", { flag: "wx", mode: 0o600 })
+            } catch {
+              console.error("Workday observation failed. No report was published.")
+              process.exitCode = 1
+            }
+          ' "$RUNNER_TEMP/jobradar-workday-observation/summary.json"
+      - name: Upload aggregate report
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: workday-observation-${{ github.sha }}
+          path: ${{ runner.temp }}/jobradar-workday-observation/summary.json
+          retention-days: 7
+          if-no-files-found: error

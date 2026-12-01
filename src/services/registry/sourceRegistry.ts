@@ -4,6 +4,7 @@ import { GreenhouseJobBoardConnector } from '../connectors/greenhouseConnector'
 import { LeverJobBoardConnector } from '../connectors/leverConnector'
 import { AshbyJobBoardConnector } from '../connectors/ashbyConnector'
 import { SmartRecruitersJobBoardConnector } from '../connectors/smartRecruitersConnector'
+import type { WorkdayMeasurement } from '../connectors/workdayConnector'
 import { WorkdayConnector } from '../connectors/workdayConnector'
 
 export type ATSPlatform = 'greenhouse' | 'lever' | 'ashby' | 'smartrecruiters' | 'workday'
@@ -2416,7 +2417,8 @@ export function convertDefToJobSource(def: EmployerSourceDefinition): JobSource 
  */
 export function createConnectorForSource(
   def: EmployerSourceDefinition,
-  customFetch?: typeof fetch
+  customFetch?: typeof fetch,
+  workdayMeasurement?: WorkdayMeasurement
 ): IJobSourceConnector {
   const sourceInfo = convertDefToJobSource(def)
 
@@ -2441,6 +2443,7 @@ export function createConnectorForSource(
         site,
         employerName: def.companyName,
         customFetch,
+        measurement: workdayMeasurement,
       })
     }
   }
