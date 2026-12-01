@@ -12,13 +12,13 @@ import type { CandidatePreferences } from '../../types/application'
 interface SettingsViewProps {
   preferences: CandidatePreferences
   onUpdatePreferences: (prefs: Partial<CandidatePreferences>) => Promise<void>
-  onResetData: () => Promise<void>
+  onResetPersonalData: () => Promise<void>
 }
 
 export const SettingsView: React.FC<SettingsViewProps> = ({
   preferences,
   onUpdatePreferences,
-  onResetData,
+  onResetPersonalData,
 }) => {
   const [gradYear, setGradYear] = useState(preferences.targetGraduationYear)
   const [experienceYears, setExperienceYears] = useState(preferences.currentExperienceYears)
@@ -184,19 +184,20 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
       >
         <div>
           <h4 style={{ fontSize: '13px', fontWeight: 600, color: 'var(--text-primary)' }}>
-            Reset Application State
+            Personal data
           </h4>
           <p style={{ fontSize: '12px', color: 'var(--text-secondary)', marginTop: '2px' }}>
-            Clear local storage bookmarks and restore pristine demonstration datasets.
+            Delete bookmarks, application tracking records, notes, and custom preferences stored in this browser.
+            JobRadar reloads the public job feed and keeps local source status and scan history.
           </p>
         </div>
         <button
           className="btn-secondary"
-          onClick={onResetData}
+          onClick={onResetPersonalData}
           style={{ color: 'var(--accent-amber)', borderColor: 'rgba(245, 158, 11, 0.3)' }}
         >
           <RotateCcw size={14} />
-          <span>Reset Demo Data</span>
+          <span>Reset Personal Data</span>
         </button>
       </div>
 

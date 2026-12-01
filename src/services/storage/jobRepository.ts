@@ -10,6 +10,7 @@ import { isIndiaEligible } from '../verification/eligibilityClassifier'
 
 const STORAGE_KEYS = {
   JOBS: 'jobradar_listings_v2',
+  REMOTE_DIGEST: 'jobradar_latest_remote_digest',
   SAVED_JOB_IDS: 'jobradar_saved_ids_v2',
   APPLICATIONS: 'jobradar_applications_v2',
   SOURCES: 'jobradar_sources_v2',
@@ -52,7 +53,7 @@ export interface IJobRepository {
   
   getCandidatePreferences(): Promise<CandidatePreferences>
   updateCandidatePreferences(prefs: Partial<CandidatePreferences>): Promise<CandidatePreferences>
-  resetDemoData(): Promise<void>
+  resetPersonalData(): Promise<void>
 }
 
 class MemoryStorageShim {
@@ -119,7 +120,7 @@ export class LocalJobRepository implements IJobRepository {
     // Populate scan history
     if (!localStorage.getItem(STORAGE_KEYS.SCANS)) {
       try {
-        localStorage.setItem(STORAGE_KEYS.SCANS, JSON.stringify(DEMO_SCANS))
+        localStorage.setItem(STORAGE_KEYS.SCANS, JSON.stringify(isTestEnv ? DEMO_SCANS : []))
       } catch {
         // Safe quota fallback
       }
@@ -544,7 +545,7 @@ export class LocalJobRepository implements IJobRepository {
   async getScanHistory(): Promise<ScanHistoryEntry[]> {
     this.initDefaults()
     const raw = localStorage.getItem(STORAGE_KEYS.SCANS)
-    return raw ? JSON.parse(raw) : DEMO_SCANS
+    return raw ? JSON.parse(raw) : []
   }
 
   async recordScan(entry: ScanHistoryEntry): Promise<void> {
@@ -704,7 +705,7 @@ export class LocalJobRepository implements IJobRepository {
     if (remoteDigest) {
       this.inMemoryDigest = remoteDigest
       try {
-        localStorage.setItem('jobradar_latest_remote_digest', JSON.stringify(remoteDigest))
+        localStorage.setItem(STORAGE_KEYS.REMOTE_DIGEST, JSON.stringify(remoteDigest))
       } catch {
         // Safe fallback
       }
@@ -715,19 +716,21 @@ export class LocalJobRepository implements IJobRepository {
 
   async getLatestRemoteDigest<T = unknown>(): Promise<T | null> {
     if (this.inMemoryDigest) return this.inMemoryDigest as T
-    const raw = localStorage.getItem('jobradar_latest_remote_digest')
+    const raw = localStorage.getItem(STORAGE_KEYS.REMOTE_DIGEST)
     return raw ? (JSON.parse(raw) as T) : null
   }
 
-  async resetDemoData(): Promise<void> {
-    localStorage.removeItem(STORAGE_KEYS.JOBS)
+  async resetPersonalData(): Promise<void> {
     localStorage.removeItem(STORAGE_KEYS.SAVED_JOB_IDS)
     localStorage.removeItem(STORAGE_KEYS.APPLICATIONS)
-    localStorage.removeItem(STORAGE_KEYS.SOURCES)
-    localStorage.removeItem(STORAGE_KEYS.SCANS)
     localStorage.removeItem(STORAGE_KEYS.PREFERENCES)
-    this.hasInitialized = false
-    this.initDefaults()
+    // The local catalog may include jobs retained solely by application tracking.
+    localStorage.removeItem(STORAGE_KEYS.JOBS)
+    localStorage.removeItem(STORAGE_KEYS.REMOTE_DIGEST)
+    this.inMemoryJobs = []
+    this.inMemoryDigest = null
+    // Keep source and scan metadata and let reads use empty/default values.
+    this.hasInitialized = true
   }
 }
 

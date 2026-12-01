@@ -24,6 +24,7 @@ export function App() {
   const [activeTab, setActiveTab] = useState<ActiveTab>('discover')
   const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState(false)
   const [discoverInitialQuery, setDiscoverInitialQuery] = useState('')
+  const [personalDataResetCount, setPersonalDataResetCount] = useState(0)
 
   // Data states
   const [jobs, setJobs] = useState<JobListing[]>([])
@@ -74,36 +75,28 @@ export function App() {
     }
   }
 
-  useEffect(() => {
-    // 1. Instant local render: load cached jobs from storage immediately without network blocking
-    refreshAllData()
-
-    // 2. Background feed hydration: reconcile published feed asynchronously
-    const hydrateRemoteFeed = async () => {
+  const hydrateRemoteFeed = async () => {
+    try {
+      const res = await fetch(getFeedUrl('latest-jobs.json'))
+      if (!res.ok) return
+      const remoteJobs = await res.json()
+      let remoteDigest: unknown
       try {
-        if (typeof window !== 'undefined' && typeof fetch !== 'undefined') {
-          const res = await fetch(getFeedUrl('latest-jobs.json'))
-          if (res.ok) {
-            const remoteJobs = await res.json()
-            let remoteDigest: unknown
-            try {
-              const dRes = await fetch(getFeedUrl('latest-digest.json'))
-              if (dRes.ok) remoteDigest = await dRes.json()
-            } catch {
-              // Ignore digest parsing errors
-            }
-            await jobRepository.reconcileRemoteFeed(remoteJobs, remoteDigest)
-            await refreshAllData()
-            if (typeof document !== 'undefined') {
-              document.body.setAttribute('data-feed-hydrated', 'true')
-            }
-          }
-        }
+        const dRes = await fetch(getFeedUrl('latest-digest.json'))
+        if (dRes.ok) remoteDigest = await dRes.json()
       } catch {
-        // Offline or test environment fallback
+        // A missing digest does not prevent job hydration.
       }
+      await jobRepository.reconcileRemoteFeed(remoteJobs, remoteDigest)
+      await refreshAllData()
+      document.body.setAttribute('data-feed-hydrated', 'true')
+    } catch {
+      // The public feed can be retried when connectivity returns.
     }
+  }
 
+  useEffect(() => {
+    refreshAllData()
     hydrateRemoteFeed()
   }, [])
 
@@ -171,11 +164,15 @@ export function App() {
     await refreshAllData()
   }
 
-  const handleResetData = async () => {
-    if (window.confirm('Reset all saved bookmarks and restore default demonstration data?')) {
-      await jobRepository.resetDemoData()
-      await refreshAllData()
-    }
+  const handleResetPersonalData = async () => {
+    if (!window.confirm('Permanently delete bookmarks, application tracking records, notes, and custom preferences stored in this browser?')) return
+
+    await jobRepository.resetPersonalData()
+    setSelectedJobForDrawer(null)
+    document.body.removeAttribute('data-feed-hydrated')
+    await refreshAllData()
+    setPersonalDataResetCount(count => count + 1)
+    await hydrateRemoteFeed()
   }
 
   const handleUpdatePreferences = async (newPrefs: Partial<CandidatePreferences>) => {
@@ -274,9 +271,10 @@ export function App() {
 
         {activeTab === 'settings' && (
           <SettingsView
+            key={personalDataResetCount}
             preferences={preferences}
             onUpdatePreferences={handleUpdatePreferences}
-            onResetData={handleResetData}
+            onResetPersonalData={handleResetPersonalData}
           />
         )}
       </main>
