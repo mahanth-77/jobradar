@@ -184,6 +184,40 @@ describe('evaluateCompanyCoverage', () => {
     expect(result.directoryHealth.nonSuccessfulAutomatedSources).toEqual([])
   })
 
+  it.each([
+    { ids: [], error: 'Missing source scan result: src-alpha' },
+    { ids: ['src-alpha', 'src-alpha'], error: 'Duplicate source scan result: src-alpha' },
+    { ids: ['src-alpha', 'src-supplemental'], error: 'Unexpected source scan result: src-supplemental' },
+  ])('rejects full-scan accounting with $error', ({ ids, error }) => {
+    const registry = [source(), source({ id: 'src-supplemental', companyName: 'Supplemental' })]
+    const results = ids.map(sourceId => scan({ sourceId }))
+    const result = evaluateCompanyCoverage([company()], registry, results, ['src-alpha'])
+
+    expect(result.errors).toContain(error)
+  })
+
+  it('accepts one result per expected source and keeps supplemental and directory counts separate', () => {
+    const registry = [source(), source({ id: 'src-supplemental', companyName: 'Supplemental' })]
+    const inventory = [company(), company({
+      id: 'company-blocked',
+      canonicalName: 'Blocked',
+      integrationStatus: 'BLOCKED_OR_RESTRICTED',
+    })]
+    const results = [scan(), scan({ sourceId: 'src-supplemental', outcome: 'failed' })]
+    const result = evaluateCompanyCoverage(inventory, registry, results, ['src-alpha', 'src-supplemental'])
+
+    expect(result.errors).toEqual([])
+    expect(result.directoryHealth).toMatchObject({
+      totalCanonicalCompanies: 2,
+      automatedCompanies: 1,
+      automatedSuccesses: 1,
+      automatedPartialFailures: 0,
+      automatedFailures: 0,
+      blockedOrRestricted: 1,
+      supplementalAutomatedSources: 1,
+    })
+  })
+
   it('accepts empty scan results when automated companies have registered connectors', () => {
     const result = evaluateCompanyCoverage([company()], [source()], [])
     expect(result.errors).toEqual([])

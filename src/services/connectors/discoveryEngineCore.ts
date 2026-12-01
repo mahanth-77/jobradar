@@ -226,12 +226,10 @@ export class DiscoveryEngine {
         closedCount = upsertResult.closed
       }
 
-      let outcome: ScanOutcome = 'success'
-      if ((result.errors.length > 0 || result.retrievalIncomplete) && result.validListings.length > 0) {
-        outcome = 'partial_failure'
-      } else if (result.errors.length > 0 && result.validListings.length === 0) {
-        outcome = 'failed'
-      }
+      const retrievalFailed = result.errors.length > 0 || result.retrievalIncomplete === true
+      const outcome: ScanOutcome = retrievalFailed
+        ? (result.validListings.length > 0 ? 'partial_failure' : 'failed')
+        : 'success'
 
       // Count strictly eligible software roles (<= 2 YOE or unspecified)
       const strictlyEligibleCount = result.validListings.filter(
@@ -284,7 +282,7 @@ export class DiscoveryEngine {
         outcome,
         durationMs: scanDuration,
         error: result.errors.length > 0 ? result.errors[0] : undefined,
-        lastSuccessfulScan: outcome !== 'failed' ? new Date().toISOString() : null,
+        lastSuccessfulScan: outcome === 'success' ? new Date().toISOString() : null,
       }
 
       return {
@@ -322,7 +320,7 @@ export class DiscoveryEngine {
     await Promise.all(workers)
 
     const overallOutcome: ScanOutcome =
-      allErrors.length === 0
+      companyScans.every(scan => scan.outcome === 'success')
         ? 'success'
         : totalIngested > 0
         ? 'partial_failure'

@@ -57,6 +57,49 @@ describe('DiscoveryEngine incomplete retrieval', () => {
     localStorage.clear()
   })
 
+  it.each([
+    { incomplete: true, hasListings: false, errors: [], outcome: 'failed', closed: 0 },
+    { incomplete: true, hasListings: true, errors: [], outcome: 'partial_failure', closed: 0 },
+    { incomplete: false, hasListings: false, errors: [], outcome: 'success', closed: 0 },
+    { incomplete: false, hasListings: true, errors: [], outcome: 'success', closed: 1 },
+    { incomplete: false, hasListings: false, errors: ['fetch failed'], outcome: 'failed', closed: 0 },
+    { incomplete: false, hasListings: true, errors: ['page failed'], outcome: 'partial_failure', closed: 0 },
+  ])('reports $outcome for incomplete=$incomplete, hasListings=$hasListings, errors=$errors',
+    async ({ incomplete, hasListings, errors, outcome, closed }) => {
+      const previous = listing('classification-previous')
+      await jobRepository.loadRemoteCatalog([previous])
+      const validListings = hasListings ? [listing('classification-observed')] : []
+      const engine = new DiscoveryEngine()
+      engine.clearConnectors()
+      engine.registerConnector(source.id, {
+        sourceInfo: source,
+        checkHealth: async () => ({ healthy: true, message: 'ok' }),
+        fetchListings: async () => ({
+          sourceId: source.id,
+          itemsProcessed: validListings.length,
+          validListings,
+          errors,
+          durationMs: 0,
+          retrievalIncomplete: incomplete,
+        }),
+        verifyListing: async () => ({ isOpen: true }),
+      })
+
+      const report = await engine.runSync({ sourceId: source.id })
+
+      expect(report.outcome).toBe(outcome)
+      expect(report.scans[0].outcome).toBe(outcome)
+      expect(report.companyScans?.[0]).toMatchObject({
+        outcome,
+        lastSuccessfulScan: outcome === 'success' ? expect.any(String) : null,
+      })
+      expect(report.jobsMarkedClosed).toBe(closed)
+      const retained = await jobRepository.getJobById(previous.id)
+      if (closed) expect(retained?.verificationStatus).toBe('Closed')
+      else expect(retained).toEqual(previous)
+    }
+  )
+
   it('upserts retrieved listings from an incomplete scan without closing previously known jobs', async () => {
     await jobRepository.upsertJobs(
       [listing('existing')],
