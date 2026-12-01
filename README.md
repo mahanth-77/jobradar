@@ -14,10 +14,12 @@ Experience level and graduation year are metadata and optional filters. They are
 |--------|------:|
 | Canonical companies | 452 |
 | Source registry entries | 148 |
-| Companies with automated integrations configured | 102 |
-| Companies without automated integrations | 350 |
+| Companies with automated integrations configured | 103 |
+| Companies without automated integrations | 349 |
 
-**Important:** A configured automated integration means a public endpoint has been registered and the connector can attempt to scan it. It does not mean a successful production scan has completed, that every company currently has open jobs, or that the full job board was retrieved. Many Workday boards exceed the connector's retrieval limit.
+**Snapshot:** The company counts above match the committed production manifest generated on 2026-11-30 (`public/data/latest-manifest.json`). Refresh these figures when the manifest changes; do not treat this table as a live counter.
+
+**Important:** A configured automated integration means a public endpoint has been registered and the connector can attempt to scan it. It does not mean a successful production scan has completed, that every company currently has open jobs, or that the full job board was retrieved. The latest manifest separately reports 37 successful, 8 partial, and 58 failed automated canonical scans; many Workday boards are currently failing with HTTP 429. Many Workday boards also exceed the connector's retrieval limit.
 
 ## Architecture
 
