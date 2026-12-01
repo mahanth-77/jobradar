@@ -288,7 +288,14 @@ export class SmartRecruitersJobBoardConnector implements IJobSourceConnector {
             break
           }
           const pageData: SmartRecruitersListResponse = await res.json()
-          const items = pageData.content || []
+          if (!Array.isArray(pageData?.content)) {
+            retrievalIncomplete = true
+            errors.push(
+              `SmartRecruiters retrieval is incomplete (malformed response: content must be an array for ${baseQuery} at offset ${offset}). Jobs absent from this response will not be closed.`
+            )
+            break
+          }
+          const items = pageData.content
           const reportedTotal = pageData.totalFound
           const validTotal = typeof reportedTotal === 'number' && Number.isFinite(reportedTotal) && reportedTotal >= 0
           // A zero total is only credible before any postings have been seen.
