@@ -121,9 +121,7 @@ function validateJobs(parsed: unknown, scanId: string, errors: string[]): parsed
       errors.push(`Malformed job record at index ${index}`)
       return false
     }
-    if ((job.scanId === undefined && job.snapshotVersion === undefined) ||
-      (job.scanId !== undefined && job.scanId !== scanId) ||
-      (job.snapshotVersion !== undefined && job.snapshotVersion !== scanId)) {
+    if (job.scanId !== scanId || job.snapshotVersion !== scanId) {
       errors.push(`Job scan identity mismatch at index ${index}`)
       return false
     }

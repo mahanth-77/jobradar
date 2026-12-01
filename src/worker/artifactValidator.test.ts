@@ -145,16 +145,34 @@ describe('artifactValidator', () => {
     expect(stage(tmp).errors).toContain('Digest scan identity does not match manifest')
   })
 
-  it.each(['mismatched', 'missing'])('rejects %s job scan identity', mode => {
+  it.each(['scanId', 'snapshotVersion'])('rejects a missing job %s when the other field matches', field => {
     makeValidArtifact(tmp)
-    editJson(tmp, APPROVED_FILES[0], jobs => {
-      if (mode === 'mismatched') jobs[0].snapshotVersion = 'different-scan'
-      else {
-        delete jobs[0].scanId
-        delete jobs[0].snapshotVersion
-      }
-    })
+    editJson(tmp, APPROVED_FILES[0], jobs => { delete jobs[0][field] })
     expect(stage(tmp).errors).toContain('Job scan identity mismatch at index 0')
+  })
+
+  it.each(['scanId', 'snapshotVersion'])('rejects a null job %s', field => {
+    makeValidArtifact(tmp)
+    editJson(tmp, APPROVED_FILES[0], jobs => { jobs[0][field] = null })
+    expect(stage(tmp).errors).toContain('Job scan identity mismatch at index 0')
+  })
+
+  it.each(['scanId', 'snapshotVersion'])('rejects a malformed or mismatched job %s', field => {
+    for (const value of [123, '', 'different-scan']) {
+      makeValidArtifact(tmp)
+      editJson(tmp, APPROVED_FILES[0], jobs => { jobs[0][field] = value })
+      expect(stage(tmp).errors).toContain('Job scan identity mismatch at index 0')
+    }
+  })
+
+  it('stages jobs when both scan identity fields match the manifest', () => {
+    makeValidArtifact(tmp)
+    expect(stage(tmp).ok).toBe(true)
+    const jobs = JSON.parse(fs.readFileSync(path.join(checkoutFor(tmp), APPROVED_FILES[0]), 'utf-8'))
+    expect(jobs).toEqual([
+      expect.objectContaining({ scanId, snapshotVersion: scanId }),
+      expect.objectContaining({ scanId, snapshotVersion: scanId }),
+    ])
   })
 
   it.each(['totalRecords', 'activeVerifiedCount', 'confirmedClosedCount'])('rejects incorrect %s', field => {
