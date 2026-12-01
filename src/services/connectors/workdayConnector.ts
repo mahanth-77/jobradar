@@ -42,6 +42,17 @@ export interface WorkdayJobDetailResponse {
   }
 }
 
+type WorkdayRequestKind = 'firstPage' | 'laterPage' | 'detail'
+
+export interface WorkdayMeasurement {
+  requests: Record<WorkdayRequestKind, { started: number; rateLimited: number; exhausted: number }>
+  cooldownTimerArms: number
+  cooldownTimerDelayMs: number
+  queuedDeadlineExpirations: number
+  queuedDeadlineExpirationsDuringCooldown: number
+  attemptTimeouts: number
+}
+
 export interface WorkdayConnectorOptions {
   tenant: string
   host: string
@@ -50,6 +61,7 @@ export interface WorkdayConnectorOptions {
   sourceInfo: JobSource
   customFetch?: typeof fetch
   maxResults?: number
+  measurement?: WorkdayMeasurement
   /** Minimum delay between scheduled requests; defaults to zero for injected fetches and 250 ms for native fetch. */
   requestMinIntervalMs?: number
 }
@@ -128,7 +140,7 @@ const WORKDAY_MAX_CONCURRENT_REQUESTS = 2
 const WORKDAY_MIN_REQUEST_INTERVAL_MS = 250
 // A longer individual timer overflows and fires after 1 ms in Node.js.
 const MAX_TIMER_DELAY_MS = 2_147_483_647
-const workdayRequestQueue: Array<{ run: () => void; minIntervalMs: number }> = []
+const workdayRequestQueue: Array<{ run: () => void; minIntervalMs: number; measurement?: WorkdayMeasurement }> = []
 let activeWorkdayRequests = 0
 let lastWorkdayRequestStartedAt = 0
 let workdayCooldownUntil = 0
@@ -161,10 +173,15 @@ function drainWorkdayRequestQueue(): void {
       workdayCooldownUntil - Date.now()
     )
     if (waitMs > 0) {
+      const timerDelay = Math.min(waitMs, MAX_TIMER_DELAY_MS)
+      if (nextRequest.measurement && workdayCooldownUntil > Date.now()) {
+        nextRequest.measurement.cooldownTimerArms++
+        nextRequest.measurement.cooldownTimerDelayMs += timerDelay
+      }
       workdayQueueTimer = setTimeout(() => {
         workdayQueueTimer = undefined
         drainWorkdayRequestQueue()
-      }, Math.min(waitMs, MAX_TIMER_DELAY_MS))
+      }, timerDelay)
       return
     }
 
@@ -180,11 +197,12 @@ function scheduleWorkdayRequest<T>(
   request: () => Promise<T>,
   onResponse?: (value: T) => void,
   minIntervalMs = WORKDAY_MIN_REQUEST_INTERVAL_MS,
-  signal?: AbortSignal
+  signal?: AbortSignal,
+  measurement?: WorkdayMeasurement
 ): Promise<T> {
   return new Promise<T>((resolve, reject) => {
     signal?.throwIfAborted()
-    const entry = { minIntervalMs, run: () => {
+    const entry = { minIntervalMs, measurement, run: () => {
       signal?.removeEventListener('abort', cancelQueued)
       void Promise.resolve()
         .then(() => {
@@ -202,7 +220,14 @@ function scheduleWorkdayRequest<T>(
     } }
     function cancelQueued() {
       const index = workdayRequestQueue.indexOf(entry)
-      if (index >= 0) workdayRequestQueue.splice(index, 1)
+      if (index >= 0) {
+        workdayRequestQueue.splice(index, 1)
+        // Measured requests only receive the engine's attempt deadline signal.
+        if (measurement) {
+          measurement.queuedDeadlineExpirations++
+          if (workdayCooldownUntil > Date.now()) measurement.queuedDeadlineExpirationsDuringCooldown++
+        }
+      }
       if (!workdayRequestQueue.length && workdayQueueTimer) {
         clearTimeout(workdayQueueTimer)
         workdayQueueTimer = undefined
@@ -228,6 +253,7 @@ export class WorkdayConnector implements IJobSourceConnector {
   public readonly employerName: string
   private readonly customFetch?: typeof fetch
   private readonly maxResults: number
+  private readonly measurement?: WorkdayMeasurement
   private readonly requestMinIntervalMs: number
 
   constructor(options: WorkdayConnectorOptions) {
@@ -237,6 +263,7 @@ export class WorkdayConnector implements IJobSourceConnector {
     this.site = options.site
     this.employerName = options.employerName
     this.customFetch = options.customFetch
+    this.measurement = options.measurement
     this.maxResults = options.maxResults || 500
     this.requestMinIntervalMs = options.requestMinIntervalMs ?? (options.customFetch ? 0 : WORKDAY_MIN_REQUEST_INTERVAL_MS)
   }
@@ -245,15 +272,23 @@ export class WorkdayConnector implements IJobSourceConnector {
     return this.customFetch || (typeof fetch !== 'undefined' ? fetch : (globalThis.fetch as typeof fetch))
   }
 
-  private async fetchWithRateLimit(input: RequestInfo | URL, init?: RequestInit): Promise<Response> {
+  private async fetchWithRateLimit(input: RequestInfo | URL, init?: RequestInit, kind?: WorkdayRequestKind): Promise<Response> {
     const maxRetries = 3
+    const counters = kind && this.measurement?.requests[kind]
 
     for (let attempt = 0; ; attempt++) {
       const response = await scheduleWorkdayRequest(
-        () => this.fetchFn(input, init),
+        () => {
+          if (counters) counters.started++
+          return this.fetchFn(input, init)
+        },
         value => {
           if (!(value instanceof Response) || value.status !== 429) return
 
+          if (counters) {
+            counters.rateLimited++
+            if (attempt >= maxRetries) counters.exhausted++
+          }
           const now = Date.now()
           const retryDelayMs = parseRetryAfterMs(value.headers.get('Retry-After'), now)
 
@@ -264,7 +299,8 @@ export class WorkdayConnector implements IJobSourceConnector {
           workdayCooldownUntil = Math.max(workdayCooldownUntil, now + cooldownMs)
         },
         this.requestMinIntervalMs,
-        init?.signal ?? undefined
+        init?.signal ?? undefined,
+        kind ? this.measurement : undefined
       )
       if (response.status !== 429 || attempt >= maxRetries) return response
       if (response.body) await response.body.cancel().catch(() => undefined)
@@ -347,7 +383,7 @@ export class WorkdayConnector implements IJobSourceConnector {
             offset,
             searchText: '',
           }),
-        })
+        }, page === 1 ? 'firstPage' : 'laterPage')
 
         if (!response.ok) {
           result.errors.push(`Workday API returned HTTP ${response.status} on page ${page} (offset: ${offset})`)
@@ -483,7 +519,7 @@ export class WorkdayConnector implements IJobSourceConnector {
                   'Accept': 'application/json',
                   'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36',
                 },
-              })
+              }, 'detail')
               if (detailRes.ok) {
                 const detailJson = (await detailRes.json()) as WorkdayJobDetailResponse
                 if (detailJson.jobPostingInfo) {

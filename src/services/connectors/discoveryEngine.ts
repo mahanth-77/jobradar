@@ -5,6 +5,7 @@ import {
   createConnectorForSource,
 } from '../registry/sourceRegistry'
 import type { ATSPlatform } from '../registry/sourceRegistry'
+import type { WorkdayMeasurement } from './workdayConnector'
 import { jobRepository } from '../storage/jobRepository'
 
 export interface CompanyScanResult {
@@ -52,15 +53,15 @@ function computeQuickHash(str: string): string {
 export class DiscoveryEngine {
   private connectors: Map<string, IJobSourceConnector> = new Map()
 
-  constructor() {
-    this.registerDefaultConnectors()
+  constructor(workdayMeasurement?: WorkdayMeasurement) {
+    this.registerDefaultConnectors(workdayMeasurement)
   }
 
-  private registerDefaultConnectors() {
+  private registerDefaultConnectors(workdayMeasurement?: WorkdayMeasurement) {
     for (const def of EMPLOYER_SOURCE_REGISTRY) {
       if (def.verifiedWorking) {
         try {
-          const connector = createConnectorForSource(def)
+          const connector = createConnectorForSource(def, undefined, workdayMeasurement)
           this.connectors.set(def.id, connector)
         } catch (err) {
           console.warn(`[DiscoveryEngine] Could not initialize connector for ${def.companyName}:`, err)
@@ -96,7 +97,18 @@ export class DiscoveryEngine {
    * per-connector timeout protection, bounded retries with backoff, and content hashing.
    * A failure in one source does NOT prevent other sources from syncing.
    */
-  async runSync(options: { isManual?: boolean; sourceId?: string; concurrency?: number } = {}): Promise<DiscoverySyncReport> {
+  runSync(options: { isManual?: boolean; sourceId?: string; concurrency?: number } = {}): Promise<DiscoverySyncReport> {
+    return this.run(options)
+  }
+
+  static observe(workdayMeasurement: WorkdayMeasurement): Promise<DiscoverySyncReport> {
+    return new DiscoveryEngine(workdayMeasurement).run({}, workdayMeasurement)
+  }
+
+  private async run(
+    options: { isManual?: boolean; sourceId?: string; concurrency?: number },
+    workdayMeasurement?: WorkdayMeasurement
+  ): Promise<DiscoverySyncReport> {
     const { isManual = false, sourceId, concurrency = 10 } = options
     const nowIso = new Date().toISOString()
     
@@ -157,6 +169,9 @@ export class DiscoveryEngine {
           const timeoutPromise = new Promise<never>((_, reject) => {
             timer = setTimeout(() => {
               const error = new Error(`Timeout after ${TIMEOUT_MS}ms waiting for ${connector.sourceInfo.name}`)
+              if (workdayMeasurement && registeredSource?.platform === 'workday') {
+                workdayMeasurement.attemptTimeouts++
+              }
               reject(error)
               controller.abort(error)
             }, TIMEOUT_MS)
@@ -189,7 +204,7 @@ export class DiscoveryEngine {
       let updatedCount = 0
       let closedCount = 0
 
-      if (result.validListings.length > 0 || isSuccessfulFetch) {
+      if (!workdayMeasurement && (result.validListings.length > 0 || isSuccessfulFetch)) {
         // Compute content hashes to optimize upsert and track unchanged descriptions
         for (const job of result.validListings) {
           const hashKey = `${job.id}:${job.title}:${(job.description || '').slice(0, 100)}`
@@ -235,17 +250,19 @@ export class DiscoveryEngine {
         isManualTrigger: isManual,
       }
 
-      await jobRepository.recordScan(scanEntry)
+      if (!workdayMeasurement) {
+        await jobRepository.recordScan(scanEntry)
 
-      try {
-        await jobRepository.updateSourceStats(connector.sourceInfo.id, {
-          activeListingsCount: result.validListings.length,
-          totalDiscoveredCount: (connector.sourceInfo.totalDiscoveredCount || 0) + newCount,
-          lastSyncAt: new Date().toISOString(),
-          status: outcome === 'failed' ? 'failing' : outcome === 'partial_failure' ? 'degraded' : 'healthy',
-        })
-      } catch {
-        // Non-critical telemetry update
+        try {
+          await jobRepository.updateSourceStats(connector.sourceInfo.id, {
+            activeListingsCount: result.validListings.length,
+            totalDiscoveredCount: (connector.sourceInfo.totalDiscoveredCount || 0) + newCount,
+            lastSyncAt: new Date().toISOString(),
+            status: outcome === 'failed' ? 'failing' : outcome === 'partial_failure' ? 'degraded' : 'healthy',
+          })
+        } catch {
+          // Non-critical telemetry update
+        }
       }
 
       const compResult: CompanyScanResult = {
