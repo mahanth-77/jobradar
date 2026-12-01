@@ -3,6 +3,7 @@ import * as fs from 'node:fs'
 import * as path from 'node:path'
 import * as os from 'node:os'
 import { executeScheduledDailyScan } from './scanWorker'
+import { fingerprintInventory } from './scanSnapshot'
 import { jobRepository } from '../services/storage/jobRepository'
 import { discoveryEngine, DiscoveryEngine } from '../services/connectors/discoveryEngine'
 import type { IJobSourceConnector, ConnectorScanResult } from '../services/connectors/types'
@@ -18,6 +19,7 @@ describe('scanWorker & Background Ingestion Hardening', () => {
   })
 
   afterEach(() => {
+    vi.unstubAllEnvs()
     vi.restoreAllMocks()
     try {
       fs.rmSync(tempDir, { recursive: true, force: true })
@@ -345,6 +347,11 @@ describe('scanWorker & Background Ingestion Hardening', () => {
   })
 
   it('persists scan artifacts to disk and generates expected file snapshot', async () => {
+    const inventoryBaseline = JSON.parse(fs.readFileSync('src/data/canonicalCompanyInventory.json', 'utf-8'))
+    vi.stubEnv('GITHUB_ACTIONS', 'true')
+    vi.stubEnv('GITHUB_SHA', 'a'.repeat(40))
+    vi.stubEnv('GITHUB_RUN_ID', '12345')
+    vi.stubEnv('GITHUB_RUN_ATTEMPT', '2')
     vi.spyOn(discoveryEngine, 'getRegisteredSourceIds').mockReturnValueOnce(['src-ashby-atlan'])
     vi.spyOn(discoveryEngine, 'runSync').mockResolvedValueOnce({
       timestamp: '2026-10-18T12:00:00Z',
@@ -403,6 +410,12 @@ describe('scanWorker & Background Ingestion Hardening', () => {
 
     expect(parsedDigest.scanId).toBe(result.scanId)
     expect(parsedManifest.scanId).toBe(result.scanId)
+    expect(parsedManifest.provenance).toEqual({
+      sourceRevision: 'a'.repeat(40),
+      workflowRunId: '12345',
+      workflowRunAttempt: '2',
+      inventoryBaselineSha256: fingerprintInventory(inventoryBaseline),
+    })
     expect(rawJobs[0].scanId).toBe(result.scanId)
     expect(parsedDigest.summaryCounts.totalActiveJobs).toBeGreaterThan(0)
 

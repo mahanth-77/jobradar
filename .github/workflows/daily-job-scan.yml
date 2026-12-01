@@ -47,7 +47,11 @@ jobs:
         run: npm test
 
       - name: Run scheduled scan worker
-        run: npm run scan
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git diff --exit-code HEAD -- src/data/canonicalCompanyInventory.json
+          npm run scan
         env:
           NODE_ENV: production
 
@@ -71,7 +75,7 @@ jobs:
         # v4.6.2
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: daily-scan-feeds
+          name: daily-scan-feeds-${{ github.run_attempt }}
           path: |
             public/data/latest-jobs.json
             public/data/latest-digest.json
@@ -102,7 +106,7 @@ jobs:
         # v4.3.0
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
-          name: daily-scan-feeds
+          name: daily-scan-feeds-${{ github.run_attempt }}
           path: /tmp/scan-artifact
 
       - name: Set up Node.js
@@ -116,11 +120,14 @@ jobs:
         run: npm ci
 
       # Validation must complete before any repository file is overwritten.
-      - name: Validate artifact
+      - name: Validate and stage artifact
         run: |
           npx tsx -e "
-          import { validateArtifactDirectory } from './src/worker/artifactValidator.ts';
-          const result = validateArtifactDirectory('/tmp/scan-artifact');
+          import { stageValidatedArtifact } from './src/worker/artifactValidator.ts';
+          import { readWorkflowIdentity } from './src/worker/scanSnapshot.ts';
+          const workflow = readWorkflowIdentity();
+          if (!workflow) throw new Error('GitHub Actions scan identity is required');
+          const result = stageValidatedArtifact('/tmp/scan-artifact', process.cwd(), workflow);
           if (!result.ok) {
             console.error('Artifact validation failed:');
             for (const e of result.errors) console.error(' -', e);
@@ -129,19 +136,8 @@ jobs:
           console.log('Artifact validation passed');
           "
 
-      - name: Copy validated files
-        run: |
-          set -euo pipefail
-          mkdir -p public/data src/data
-          cp /tmp/scan-artifact/public/data/latest-jobs.json public/data/
-          cp /tmp/scan-artifact/public/data/latest-digest.json public/data/
-          cp /tmp/scan-artifact/public/data/latest-digest.md public/data/
-          cp /tmp/scan-artifact/public/data/latest-manifest.json public/data/
-          cp /tmp/scan-artifact/public/data/canonicalCompanyInventory.json public/data/
-          cp /tmp/scan-artifact/src/data/canonicalCompanyInventory.json src/data/
-
       # Data commit is independent of deployment. A failed deploy does not revert the commit.
-      # To retry deployment only, re-run the failed job after the data commit is present on master.
+      # Use the frontend deploy workflow to retry deployment of an already published data commit.
       - name: Commit and push if changed
         id: publish
         env:
@@ -164,7 +160,7 @@ jobs:
           fi
           git commit -m "chore(data): automated daily job scan [skip ci]"
           AUTH_HEADER="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
-          git -c http.https://github.com/.extraheader="$AUTH_HEADER" pull --rebase origin master
+          # A concurrent master update must make the push fail instead of rebasing validated data.
           git -c http.https://github.com/.extraheader="$AUTH_HEADER" push origin HEAD:master
           unset AUTH_HEADER
           echo "published=true" >> "$GITHUB_OUTPUT"
@@ -188,11 +184,11 @@ jobs:
           command: pages deploy dist --project-name jobradar --branch master
 
       - name: Report deployment status
-        if: always()
+        if: always() && steps.publish.outcome == 'success'
         run: |
           set -euo pipefail
           if [ "${{ steps.build.outcome }}" != "success" ] || [ "${{ steps.deploy.outcome }}" != "success" ]; then
-            echo "::error::Data commit succeeded or was unchanged, but build or deployment failed. Re-run the publisher job to retry deployment. Do not revert the data commit."
+            echo "::error::Data commit succeeded or was unchanged, but build or deployment failed. Verify the data commit before retrying deployment. Do not revert a published data commit."
             exit 1
           fi
           echo "Build and deployment succeeded."
