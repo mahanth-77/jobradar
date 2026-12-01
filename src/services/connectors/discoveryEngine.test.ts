@@ -122,4 +122,61 @@ describe('DiscoveryEngine incomplete retrieval', () => {
     expect(jobs.find(job => job.sourceId === sourceId && job.sourceJobId === existingJobId)?.verificationStatus).toBe('Verified')
     expect(jobs.find(job => job.sourceId === sourceId && job.sourceJobId === retrievedJobId)).toBeDefined()
   })
+
+  it('preserves verified jobs when the global query is malformed but the regional India query succeeds', async () => {
+    const sourceId = 'src-sr-freshworks'
+    const existingJobId = 'existing-malformed-global'
+    const regionalJobId = 'regional-valid-posting'
+    await jobRepository.upsertJobs(
+      [{ ...listing(existingJobId), sourceId }],
+      { sourceId, isFullSourceSync: true }
+    )
+
+    const indiaSource = { ...source, id: sourceId, name: 'Freshworks', hiringInIndia: true }
+    const fetchFn = vi.fn(async (input: RequestInfo | URL) => {
+      const url = String(input)
+      if (url.includes('/postings?')) {
+        if (!url.includes('country=in')) {
+          return {
+            ok: true,
+            json: async () => ({ totalFound: 0, content: null }),
+          } as Response
+        }
+        return {
+          ok: true,
+          json: async () => ({
+            totalFound: 1,
+            content: [{
+              id: regionalJobId,
+              name: 'Software Engineer',
+              location: { city: 'Bengaluru', country: 'in' },
+              department: { label: 'Engineering' },
+            }],
+          }),
+        } as Response
+      }
+      return {
+        ok: true,
+        json: async () => ({ id: regionalJobId, name: 'Software Engineer', active: true }),
+      } as Response
+    })
+    const connector = new SmartRecruitersJobBoardConnector(
+      indiaSource,
+      'freshworks',
+      'Freshworks',
+      fetchFn as typeof fetch,
+      1
+    )
+    const engine = new DiscoveryEngine()
+    engine.clearConnectors()
+    engine.registerConnector(sourceId, connector)
+
+    const report = await engine.runSync({ sourceId })
+    expect(report.jobsMarkedClosed).toBe(0)
+    expect(report.companyScans?.[0]?.outcome).toBe('partial_failure')
+    const jobs = await jobRepository.getJobs()
+    expect(jobs.find(job => job.sourceId === sourceId && job.sourceJobId === existingJobId)?.verificationStatus).toBe('Verified')
+    expect(jobs.find(job => job.sourceId === sourceId && job.sourceJobId === regionalJobId)).toBeDefined()
+  })
+
 })
