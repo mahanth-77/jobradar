@@ -9,11 +9,7 @@ import type { DailyDigest } from '../types/digest'
 import type { CanonicalCompanyRecord } from '../types/canonicalCompany'
 import { EMPLOYER_SOURCE_REGISTRY } from '../services/registry/sourceRegistry'
 import { applyScanMetricsToInventory, evaluateCompanyCoverage } from '../services/registry/companyCoverage'
-import {
-  classifyPrimaryEligibilityCategory,
-  is2026GradEligible,
-  isIndiaEligible,
-} from '../services/verification/eligibilityClassifier'
+import { fingerprintInventory, readWorkflowIdentity, summarizeEligibility } from './scanSnapshot'
 
 export interface ScanWorkerOptions {
   outputDir?: string
@@ -47,6 +43,18 @@ export async function executeScheduledDailyScan(
   const scanStartTime = new Date()
   const scanId = `scan-${scanStartTime.toISOString().replace(/[:.]/g, '-')}`
   const targetDir = options.outputDir || path.resolve(process.cwd(), 'public', 'data')
+
+  const inventoryPath = path.resolve(process.cwd(), 'src', 'data', 'canonicalCompanyInventory.json')
+  let inventory: CanonicalCompanyRecord[]
+  try {
+    inventory = JSON.parse(fs.readFileSync(inventoryPath, 'utf-8')) as CanonicalCompanyRecord[]
+  } catch (error) {
+    throw new Error(`Company coverage gate failed: Could not load canonical company inventory: ${error instanceof Error ? error.message : String(error)}`)
+  }
+  const provenance = {
+    ...readWorkflowIdentity(),
+    inventoryBaselineSha256: fingerprintInventory(inventory),
+  }
 
   console.log(`[JobRadar Worker] Starting scheduled daily scan: ${scanId}`)
   console.log(`[JobRadar Worker] Output directory: ${targetDir}`)
@@ -96,13 +104,6 @@ export async function executeScheduledDailyScan(
     currentCatalog = previousCatalog
   }
 
-  const inventoryPath = path.resolve(process.cwd(), 'src', 'data', 'canonicalCompanyInventory.json')
-  let inventory: CanonicalCompanyRecord[]
-  try {
-    inventory = JSON.parse(fs.readFileSync(inventoryPath, 'utf-8')) as CanonicalCompanyRecord[]
-  } catch (error) {
-    throw new Error(`Company coverage gate failed: Could not load canonical company inventory: ${error instanceof Error ? error.message : String(error)}`)
-  }
   const coverage = evaluateCompanyCoverage(inventory, EMPLOYER_SOURCE_REGISTRY, syncReport.companyScans, expectedSourceIds)
 
   // Publication must never claim complete directory coverage when its contract
@@ -135,33 +136,13 @@ export async function executeScheduledDailyScan(
     const digestMdPath = path.join(targetDir, 'latest-digest.md')
     const manifestJsonPath = path.join(targetDir, 'latest-manifest.json')
     const inventoryJsonPath = path.join(targetDir, 'canonicalCompanyInventory.json')
-    const srcInventoryPath = path.resolve(process.cwd(), 'src', 'data', 'canonicalCompanyInventory.json')
-
-    // 5b. Update and persist canonical company inventory with live scan metrics
-    try {
-      const invPathToRead = fs.existsSync(srcInventoryPath) ? srcInventoryPath : inventoryJsonPath
-      if (fs.existsSync(invPathToRead)) {
-        const rawInv = fs.readFileSync(invPathToRead, 'utf-8')
-        const currentInventory = JSON.parse(rawInv) as CanonicalCompanyRecord[]
-        const updatedInventory = applyScanMetricsToInventory(
-          currentInventory,
-          EMPLOYER_SOURCE_REGISTRY,
-          syncReport.companyScans || [],
-          syncReport.timestamp
-        )
-
-        fs.writeFileSync(inventoryJsonPath, JSON.stringify(updatedInventory, null, 2), 'utf-8')
-        // Only rewrite the source inventory when publishing to the default data
-        // directory. Custom output directories (tests, dry local runs) must not
-        // mutate the committed catalog.
-        if (!options.outputDir) {
-          fs.writeFileSync(srcInventoryPath, JSON.stringify(updatedInventory, null, 2), 'utf-8')
-        }
-        console.log(`[JobRadar Worker] Updated canonical company inventory (${updatedInventory.length} companies)`)
-      }
-    } catch (invErr) {
-      console.warn(`[JobRadar Worker] Could not update canonical company inventory:`, invErr)
-    }
+    const updatedInventory = applyScanMetricsToInventory(
+      inventory, EMPLOYER_SOURCE_REGISTRY, syncReport.companyScans || [], syncReport.timestamp
+    )
+    const inventoryJson = JSON.stringify(updatedInventory, null, 2)
+    fs.writeFileSync(inventoryJsonPath, inventoryJson, 'utf-8')
+    if (!options.outputDir) fs.writeFileSync(inventoryPath, inventoryJson, 'utf-8')
+    console.log(`[JobRadar Worker] Updated canonical company inventory (${updatedInventory.length} companies)`)
 
     const compactedCatalog = currentCatalog.map(job => ({
       ...job,
@@ -171,54 +152,9 @@ export async function executeScheduledDailyScan(
       description: job.description.length > 360 ? job.description.slice(0, 360).trim() + '...' : job.description,
     }))
 
-    // 5a. Mutually exclusive eligibility accounting using shared contract
-    let confirmedFresherNewGrad = 0
-    let confirmed0to2Yoe = 0
-    let relevantInternships = 0
-    let experienceUnspecified = 0
-    let excludedOver2Yoe = 0
-    let manualReview = 0
-
-    for (const job of activeJobs) {
-      const category = classifyPrimaryEligibilityCategory(job)
-      switch (category) {
-        case 'confirmed_fresher_new_grad':
-          confirmedFresherNewGrad++
-          break
-        case 'confirmed_0_to_2_yoe':
-          confirmed0to2Yoe++
-          break
-        case 'eligible_internship':
-          relevantInternships++
-          break
-        case 'experience_not_specified':
-          experienceUnspecified++
-          break
-        case 'excluded_over_2_yoe':
-          excludedOver2Yoe++
-          break
-        case 'manual_review':
-        default:
-          manualReview++
-          break
-      }
-    }
-
-    const targetEligibleFeedCount =
-      confirmedFresherNewGrad + confirmed0to2Yoe + relevantInternships + experienceUnspecified
-
-    // Cross-cutting cohort subsets (orthogonal filters that cut across primary categories)
-    let confirmed2026Batch = 0
-    let indiaEligibleTargetCount = 0
-
-    for (const job of activeJobs) {
-      if (is2026GradEligible(job)) {
-        confirmed2026Batch++
-      }
-      if (isIndiaEligible(job)) {
-        indiaEligibleTargetCount++
-      }
-    }
+    // Reconcile eligibility against the compacted feed readers actually receive.
+    const eligibility = summarizeEligibility(compactedCatalog.filter(job => job.verificationStatus === 'Verified'))
+    const { targetEligibleFeedCount, excludedOver2Yoe, manualReview } = eligibility
 
     // Ingestion accounting breakdown
     const rawSourceItemsFetched = syncReport.totalItemsFetched
@@ -250,6 +186,7 @@ export async function executeScheduledDailyScan(
     const manifest = {
       scanId,
       catalogueVersion: scanId,
+      provenance,
       generatedAt: syncReport.timestamp,
       totalRecords: compactedCatalog.length,
       activeVerifiedCount: activeJobs.length,
@@ -265,18 +202,8 @@ export async function executeScheduledDailyScan(
         recordsRetainedFromPreviousScans,
       },
       eligibilityAccounting: {
-        targetEligibleFeedCount,
-        confirmedFresherNewGrad,
-        confirmed0to2Yoe,
-        relevantInternships,
-        experienceUnspecified,
-        excludedOver2Yoe,
-        manualReview,
+        ...eligibility,
         confirmedClosed: closedJobs.length,
-        crossCuttingCohorts: {
-          confirmed2026Batch,
-          indiaEligible: indiaEligibleTargetCount,
-        },
         invariantsVerified:
           invariantActiveClosedTotal &&
           invariantActiveBreakdown &&
