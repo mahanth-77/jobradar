@@ -487,6 +487,8 @@ export class WorkdayConnector implements IJobSourceConnector {
         )
       }
 
+      signal?.throwIfAborted()
+
       // Step 3: Construct JobListing records
       for (const cand of candidateList) {
         const item = cand.item

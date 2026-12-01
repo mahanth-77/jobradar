@@ -763,6 +763,33 @@ describe('WorkdayConnector', () => {
     expect(result.itemsProcessed).toBe(500)
     expect(result.validListings.length).toBeGreaterThan(0)
   })
+  it('reports cancellation during the final detail request', async () => {
+    const controller = new AbortController()
+    const fetchFn = vi.fn<typeof fetch>()
+      .mockResolvedValueOnce(Response.json({
+        total: 1,
+        jobPostings: [{ title: 'Software Engineer', externalPath: '/job/engineer_R1', bulletFields: ['R1'] }],
+      }))
+      .mockImplementationOnce(async (_url, init) => {
+        const signal = init?.signal
+        if (signal !== controller.signal) throw new Error('Missing attempt signal')
+        return new Promise<Response>((_, reject) => {
+          signal.addEventListener('abort', () => reject(signal.reason), { once: true })
+          controller.abort(new Error('detail deadline'))
+        })
+      })
+    const connector = new WorkdayConnector({
+      sourceInfo: dummySource, tenant: 'fixture', host: 'wd1', site: 'jobs',
+      employerName: 'Fixture', customFetch: fetchFn,
+    })
+
+    const result = await connector.fetchListings(undefined, controller.signal)
+    expect(fetchFn).toHaveBeenCalledTimes(2)
+    expect(result.itemsProcessed).toBe(1)
+    expect(result.errors).toContain('Error executing Workday scan: detail deadline')
+    expect(result.validListings).toHaveLength(0)
+  })
+
   it('retries Workday page requests after HTTP 429 and recovers without marking the scan incomplete', async () => {
     let listingCalls = 0
     const connector = new WorkdayConnector({
