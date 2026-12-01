@@ -1,4 +1,4 @@
-import { describe, it, expect, vi } from 'vitest'
+import { afterEach, beforeEach, describe, it, expect, vi } from 'vitest'
 import {
   WorkdayConnector,
   parseWorkdayLocations,
@@ -851,6 +851,126 @@ describe('WorkdayConnector', () => {
   })
 
 
+
+  describe('Retry-After timing', () => {
+    beforeEach(() => {
+      vi.resetModules()
+      vi.useFakeTimers()
+      vi.setSystemTime(new Date('2030-01-01T00:00:00Z'))
+      vi.spyOn(Math, 'random').mockReturnValue(0)
+    })
+
+    afterEach(() => {
+      vi.useRealTimers()
+      vi.restoreAllMocks()
+    })
+
+    async function makeConnector(customFetch: typeof fetch, requestMinIntervalMs = 0) {
+      const { WorkdayConnector } = await import('./workdayConnector')
+      return new WorkdayConnector({
+        sourceInfo: dummySource,
+        tenant: 'fixture',
+        host: 'wd1',
+        site: 'jobs',
+        employerName: 'Fixture',
+        customFetch,
+        requestMinIntervalMs,
+      })
+    }
+
+    const emptyPage = () => Response.json({ total: 0, jobPostings: [] })
+    const rateLimited = (header?: string) =>
+      new Response(null, { status: 429, headers: header === undefined ? {} : { 'Retry-After': header } })
+
+    it.each([
+      ['seconds', '2', 2000],
+      ['HTTP-date', new Date('2030-01-01T00:00:02Z').toUTCString(), 2000],
+      ['past HTTP-date', new Date('2029-12-31T23:59:59Z').toUTCString(), 0],
+      ['missing', undefined, 1000],
+      ['empty', '', 1000],
+      ['malformed', 'unavailable', 1000],
+      ['negative', '-1', 1000],
+      ['non-HTTP date', '1/2/2030', 1000],
+      ['non-decimal number', '0x10', 1000],
+      ['zero', '0', 0],
+      ['fractional', '0.125', 125],
+    ])('honors the expected delay for %s', async (_label, header, delay) => {
+      const fetchFn = vi.fn<typeof fetch>()
+        .mockResolvedValueOnce(rateLimited(header))
+        .mockImplementation(async () => emptyPage())
+      const connector = await makeConnector(fetchFn)
+      const scan = connector.fetchListings()
+
+      if (delay > 0) {
+        await vi.advanceTimersByTimeAsync(delay - 1)
+        expect(fetchFn).toHaveBeenCalledTimes(1)
+        await vi.advanceTimersByTimeAsync(1)
+      } else {
+        await vi.advanceTimersByTimeAsync(0)
+      }
+      // Check dispatch before awaiting the scan, including if the retry was scheduled too late.
+      expect(fetchFn).toHaveBeenCalledTimes(2)
+      expect((await scan).errors).toEqual([])
+    })
+
+    it('waits across the timer limit without releasing a long cooldown early', async () => {
+      const fetchFn = vi.fn<typeof fetch>()
+        .mockResolvedValueOnce(rateLimited('3000000'))
+        .mockImplementation(async () => emptyPage())
+      const connector = await makeConnector(fetchFn)
+      const startedAt = Date.now()
+      const scan = connector.fetchListings()
+      await vi.advanceTimersByTimeAsync(0)
+      await vi.advanceTimersToNextTimerAsync()
+      expect(Date.now() - startedAt).toBe(2147483647)
+      expect(fetchFn).toHaveBeenCalledTimes(1)
+      await vi.advanceTimersToNextTimerAsync()
+      expect(Date.now() - startedAt).toBe(3000000000)
+      expect(fetchFn).toHaveBeenCalledTimes(2)
+      expect((await scan).errors).toEqual([])
+    })
+
+    it('keeps an unrepresentably large decimal cooldown cancellable', async () => {
+      const fetchFn = vi.fn<typeof fetch>()
+        .mockResolvedValueOnce(rateLimited('9'.repeat(310)))
+        .mockImplementation(async () => emptyPage())
+      const connector = await makeConnector(fetchFn)
+      const controller = new AbortController()
+      const scan = connector.fetchListings(undefined, controller.signal)
+      await vi.advanceTimersByTimeAsync(10000)
+      expect(fetchFn).toHaveBeenCalledTimes(1)
+
+      controller.abort(new Error('test deadline'))
+      expect((await scan).errors.join(' ')).toContain('test deadline')
+      expect(vi.getTimerCount()).toBe(0)
+    })
+
+    it('applies cooldown to a queued connector even after the fourth and final 429', async () => {
+      let finishFourth!: (response: Response) => void
+      const fetchFn = vi.fn<typeof fetch>()
+        .mockResolvedValueOnce(rateLimited('0'))
+        .mockResolvedValueOnce(rateLimited('0'))
+        .mockResolvedValueOnce(rateLimited('0'))
+        .mockImplementationOnce(() => new Promise(resolve => { finishFourth = resolve }))
+      const connector = await makeConnector(fetchFn)
+      const otherFetch = vi.fn<typeof fetch>().mockImplementation(async () => emptyPage())
+      const other = await makeConnector(otherFetch, 250)
+
+      const firstScan = connector.fetchListings()
+      await vi.advanceTimersByTimeAsync(0)
+      expect(fetchFn).toHaveBeenCalledTimes(4)
+      const otherScan = other.fetchListings()
+      expect(otherFetch).not.toHaveBeenCalled()
+      finishFourth(rateLimited('2'))
+      expect((await firstScan).errors.join(' ')).toContain('HTTP 429')
+      await vi.advanceTimersByTimeAsync(1999)
+      expect(otherFetch).not.toHaveBeenCalled()
+      await vi.advanceTimersByTimeAsync(1)
+      expect(otherFetch).toHaveBeenCalledTimes(1)
+      expect(fetchFn).toHaveBeenCalledTimes(4)
+      expect((await otherScan).errors).toEqual([])
+    })
+  })
 
   it('honors an HTTP-date Retry-After value', async () => {
     const randomSpy = vi.spyOn(Math, 'random').mockReturnValue(0)
