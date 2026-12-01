@@ -22,7 +22,9 @@ jobs:
   scanner:
     name: Scan and produce feeds
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    # The full 452-company scan exceeded the previous 15-minute limit.
+    # Keep a bounded timeout with room for verification, retrieval, and artifact creation.
+    timeout-minutes: 45
     permissions:
       contents: read
     steps:
