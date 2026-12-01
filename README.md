@@ -13,13 +13,13 @@ Experience level and graduation year are metadata and optional filters. They are
 | Metric | Count |
 |--------|------:|
 | Canonical companies | 452 |
-| Source registry entries | 148 |
-| Companies with automated integrations configured | 103 |
-| Companies without automated integrations | 349 |
+| Source registry entries | 147 |
+| Companies with automated integrations configured | 102 |
+| Companies without automated integrations | 350 |
 
-**Snapshot:** The company counts above match the committed production manifest generated on 2026-11-30 (`public/data/latest-manifest.json`). Refresh these figures when the manifest changes; do not treat this table as a live counter.
+**Snapshot:** The company counts above match the committed production manifest generated on 2026-12-01 (`public/data/latest-manifest.json`). Refresh these figures when the manifest changes; do not treat this table as a live counter.
 
-**Important:** A configured automated integration means a public endpoint has been registered and the connector can attempt to scan it. It does not mean a successful production scan has completed, that every company currently has open jobs, or that the full job board was retrieved. The latest manifest separately reports 37 successful, 8 partial, and 58 failed automated canonical scans; many Workday boards are currently failing with HTTP 429. Many Workday boards also exceed the connector's retrieval limit.
+**Important:** A configured automated integration means a public endpoint has been registered and the connector can attempt to scan it. It does not mean a successful production scan has completed, that every company currently has open jobs, or that the full job board was retrieved. The latest manifest separately reports **39 successful and 63 failed canonical automated scans** (102 total). It also records 45 supplemental automated sources, of which 44 succeeded and one failed. Across all 147 audited sources, 83 succeeded and 64 failed; the overall scan outcome was `partial_failure`. Many Workday boards are currently failing with HTTP 429. Many Workday boards also exceed the connector's retrieval limit.
 
 ## Architecture
 
