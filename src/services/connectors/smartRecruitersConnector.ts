@@ -250,12 +250,16 @@ export class SmartRecruitersJobBoardConnector implements IJobSourceConnector {
     }
   }
 
-  async fetchListings(_since?: Date): Promise<ConnectorScanResult> {
+  async fetchListings(_since?: Date, signal?: AbortSignal): Promise<ConnectorScanResult> {
     const startTime = Date.now()
     const validListings: Partial<JobListing>[] = []
     const errors: string[] = []
     let itemsProcessed = 0
     let retrievalIncomplete = false
+    const requestSignal = (timeoutMs: number) => {
+      const timeout = AbortSignal.timeout(timeoutMs)
+      return signal ? AbortSignal.any([signal, timeout]) : timeout
+    }
 
     try {
       const allItemsMap = new Map<string, SmartRecruitersItem>()
@@ -270,6 +274,7 @@ export class SmartRecruitersJobBoardConnector implements IJobSourceConnector {
       }
 
       for (const baseQuery of queryEndpoints) {
+        if (signal?.aborted) break
         let offset = 0
         let maxTotal: number | null = null
         let contradictoryTotal = false
@@ -277,17 +282,25 @@ export class SmartRecruitersJobBoardConnector implements IJobSourceConnector {
         const pageCap = this.maxPages * limit
         const queryIds = new Set<string>()
 
-        while ((maxTotal === null || offset < maxTotal) && offset < pageCap) {
+        while (!signal?.aborted && (maxTotal === null || offset < maxTotal) && offset < pageCap) {
           const url = `${baseQuery}&offset=${offset}`
-          const res = await this.fetchFn(url, {
-            signal: AbortSignal.timeout(15000),
-            headers: { Accept: 'application/json' },
-          })
-          if (!res.ok) {
-            errors.push(`SmartRecruiters fetch failed for ${baseQuery} at offset ${offset}: HTTP ${res.status}`)
-            break
+          let pageData: SmartRecruitersListResponse
+          try {
+            const res = await this.fetchFn(url, {
+              signal: requestSignal(15000),
+              headers: { Accept: 'application/json' },
+            })
+            if (!res.ok) {
+              errors.push(`SmartRecruiters fetch failed for ${baseQuery} at offset ${offset}: HTTP ${res.status}`)
+              break
+            }
+            pageData = await res.json()
+            signal?.throwIfAborted()
+          } catch (err: unknown) {
+            // Keep pages already read when the attempt is cancelled.
+            if (signal?.aborted) break
+            throw err
           }
-          const pageData: SmartRecruitersListResponse = await res.json()
           if (!Array.isArray(pageData?.content)) {
             retrievalIncomplete = true
             errors.push(
@@ -361,7 +374,7 @@ export class SmartRecruitersJobBoardConnector implements IJobSourceConnector {
         let curr = 0
 
         const workers = Array.from({ length: Math.min(poolLimit, technicalItems.length) }, async () => {
-          while (curr < technicalItems.length) {
+          while (!signal?.aborted && curr < technicalItems.length) {
             const idx = curr++
             if (idx >= technicalItems.length) break
             const item = technicalItems[idx]
@@ -382,16 +395,19 @@ export class SmartRecruitersJobBoardConnector implements IJobSourceConnector {
             try {
               const detailUrl = `https://api.smartrecruiters.com/v1/companies/${this.companyIdentifier}/postings/${item.id}`
               const detailRes = await this.fetchFn(detailUrl, {
-                signal: AbortSignal.timeout(2500),
+                signal: requestSignal(2500),
                 headers: { Accept: 'application/json' },
               })
               if (detailRes.ok) {
-                detail = await detailRes.json()
+                const fetchedDetail: SmartRecruitersDetail = await detailRes.json()
+                signal?.throwIfAborted()
+                detail = fetchedDetail
                 if (detail) {
                   srDetailCache.set(item.id, detail)
                 }
               }
             } catch {
+              if (signal?.aborted) break
               // Fall back to item metadata if detail call fails or times out
             }
             results[idx] = { item, detail }
@@ -399,7 +415,7 @@ export class SmartRecruitersJobBoardConnector implements IJobSourceConnector {
         })
 
         await Promise.all(workers)
-        return results
+        return technicalItems.map((item, index) => results[index] ?? { item, detail: null })
       })()
 
       for (const { item, detail } of detailResults) {
@@ -508,6 +524,12 @@ export class SmartRecruitersJobBoardConnector implements IJobSourceConnector {
       errors.push(
         `Failed to fetch listings from SmartRecruiters board '${this.companyIdentifier}': ${err instanceof Error ? err.message : String(err)}`
       )
+    }
+
+    if (signal?.aborted) {
+      retrievalIncomplete = true
+      const reason = signal.reason instanceof Error ? signal.reason.message : String(signal.reason)
+      errors.push(`SmartRecruiters retrieval cancelled: ${reason}`)
     }
 
     return {

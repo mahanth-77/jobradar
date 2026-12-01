@@ -250,6 +250,66 @@ describe('DiscoveryEngine incomplete retrieval', () => {
     expect(jobs.find(job => job.sourceId === sony.id && job.sourceJobId === 'fixture-a')?.verificationStatus).toBe('Verified')
   })
 
+  it('cancels SmartRecruiters detail work before retrying and preserves previously verified jobs', async () => {
+    vi.useFakeTimers()
+    try {
+      const sourceId = 'src-sr-freshworks'
+      const known = { ...listing('before-smartrecruiters-deadline'), sourceId }
+      await jobRepository.upsertJobs([known], { sourceId, isFullSourceSync: true })
+      let listingCalls = 0
+      let activeDetails = 0
+      let detailsAtRetry: number | undefined
+      const fetchFn = vi.fn<typeof fetch>().mockImplementation(async (input, init) => {
+        if (new URL(String(input)).searchParams.has('offset')) {
+          listingCalls++
+          if (listingCalls === 2) detailsAtRetry = activeDetails
+          return Response.json({
+            totalFound: listingCalls,
+            content: [{
+              id: listingCalls === 1 ? 'abandoned-scan' : 'retry-partial',
+              name: listingCalls === 1 ? 'Software Engineer' : 'Senior Software Engineer',
+            }],
+          })
+        }
+        const requestSignal = init?.signal
+        if (!requestSignal) throw new Error('Missing request signal')
+        activeDetails++
+        try {
+          return await new Promise<Response>((_, reject) => {
+            requestSignal.addEventListener('abort', () => reject(requestSignal.reason), { once: true })
+          })
+        } finally {
+          activeDetails--
+        }
+      })
+      const connector = new SmartRecruitersJobBoardConnector(
+        { ...source, id: sourceId }, 'freshworks', 'Freshworks', fetchFn
+      )
+      const engine = new DiscoveryEngine()
+      engine.clearConnectors()
+      engine.registerConnector(sourceId, connector)
+
+      const sync = engine.runSync({ sourceId })
+      await vi.advanceTimersByTimeAsync(90_399)
+      expect(listingCalls).toBe(1)
+      expect(activeDetails).toBe(0)
+      await vi.advanceTimersByTimeAsync(1)
+      const report = await sync
+
+      expect(listingCalls).toBe(2)
+      expect(detailsAtRetry).toBe(0)
+      expect(fetchFn).toHaveBeenCalledTimes(3)
+      expect(report.companyScans?.[0]?.outcome).toBe('partial_failure')
+      expect(report.jobsMarkedClosed).toBe(0)
+      const jobs = await jobRepository.getJobs()
+      expect(jobs.find(job => job.id === known.id)?.verificationStatus).toBe('Verified')
+      expect(jobs.find(job => job.sourceId === sourceId && job.sourceJobId === 'retry-partial')?.verificationStatus).toBe('Verified')
+      expect(jobs.some(job => job.sourceId === sourceId && job.sourceJobId === 'abandoned-scan')).toBe(false)
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
   it('does not send queued Workday retries after the engine deadline', async () => {
     vi.useFakeTimers()
     try {
