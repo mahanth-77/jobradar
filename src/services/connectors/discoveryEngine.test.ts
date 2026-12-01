@@ -90,6 +90,43 @@ describe('DiscoveryEngine incomplete retrieval', () => {
   })
 
   it.each([
+    { board: 'over-cap', failingOffset: null, pages: 60, fetched: 6000 },
+    { board: 'unavailable-page', failingOffset: 700, pages: 8, fetched: 700 },
+  ])('preserves verified jobs after partial pagination on $board', async ({ board, failingOffset, pages, fetched }) => {
+    const sourceId = `src-sr-${board}`
+    const known = { ...listing(`previous-${board}`), sourceId }
+    await jobRepository.upsertJobs([known], { sourceId, isFullSourceSync: true })
+    const offsets: number[] = []
+    const fetchFn: typeof fetch = async input => {
+      const query = new URL(String(input)).searchParams
+      expect(query.get('limit')).toBe('100')
+      const offset = Number(query.get('offset'))
+      offsets.push(offset)
+      if (offset === failingOffset) return new Response(null, { status: 503 })
+      const content = Array.from({ length: 100 }, (_, index) => ({
+        id: `${board}-${offset + index}`,
+        name: offset + index === 0 ? 'Senior Software Engineer' : 'Payroll Clerk',
+      }))
+      return Response.json({ totalFound: 6001, offset, limit: 100, content })
+    }
+    const connector = new SmartRecruitersJobBoardConnector(
+      { ...source, id: sourceId }, board, board, fetchFn
+    )
+    const engine = new DiscoveryEngine()
+    engine.clearConnectors()
+    engine.registerConnector(sourceId, connector)
+
+    const report = await engine.runSync({ sourceId })
+    expect(offsets).toEqual(Array.from({ length: pages }, (_, index) => index * 100))
+    expect(report.totalItemsFetched).toBe(fetched)
+    expect(report.companyScans?.[0]?.outcome).toBe('partial_failure')
+    expect(report.jobsMarkedClosed).toBe(0)
+    const jobs = await jobRepository.getJobs()
+    expect(jobs.find(job => job.id === known.id)?.verificationStatus).toBe('Verified')
+    expect(jobs.find(job => job.sourceId === sourceId && job.sourceJobId === `${board}-0`)?.verificationStatus).toBe('Verified')
+  })
+
+  it.each([
     { scenario: 'missing', total: {} },
     { scenario: 'zero with returned postings', total: { totalFound: 0 } },
   ])('preserves known SmartRecruiters jobs when the total is $scenario', async ({ total }) => {
