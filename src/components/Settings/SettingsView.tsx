@@ -45,7 +45,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
           Candidate Profile & Discovery Settings
         </h2>
         <p style={{ fontSize: '13px', color: 'var(--text-secondary)' }}>
-          Configure eligibility parameters and view backend deployment specifications for upcoming milestones.
+          Manage your job-search preferences and understand where your personal JobRadar data is stored.
         </p>
       </div>
 
@@ -138,7 +138,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
         </div>
       </form>
 
-      {/* Backend & Database Architecture Blueprint */}
+      {/* Current storage and privacy behavior */}
       <div
         style={{
           background: 'var(--bg-surface)',
@@ -153,19 +153,19 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px', borderBottom: '1px solid var(--border-subtle)', paddingBottom: '12px' }}>
           <Database size={18} color="var(--accent-emerald)" />
           <h3 style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text-primary)' }}>
-            Milestone 2 Architecture & ₹0 Budget Roadmap
+            Data Storage & Privacy
           </h3>
         </div>
 
         <div style={{ fontSize: '12.5px', color: 'var(--text-secondary)', lineHeight: '1.6' }}>
           <p>
-            <strong>Storage Provider:</strong> PostgreSQL via Supabase free tier (500MB storage, generous row quota) fits 100% of single-user personal job discovery and application tracking at <strong>₹0/month</strong>.
+            JobRadar downloads published job listings from its public feed. Your saved jobs, application stages, notes, and candidate preferences are stored in this browser's local storage.
           </p>
           <p style={{ marginTop: '6px' }}>
-            <strong>Ingestion Worker:</strong> A GitHub Actions scheduled workflow (`cron: '0 6 * * *'`) or free cron job runner executes headless discovery connectors every 24 hours without server rental fees.
+            Personal data is not synced to a JobRadar account or backed up to a cloud database. It is available only in this browser profile on this device. Clearing this site's browser data can permanently remove it.
           </p>
           <p style={{ marginTop: '6px' }}>
-            <strong>Secrets Security:</strong> Privileged database connection strings and any optional source tokens remain strictly server-side. Refer to <code>.env.example</code> for environment keys.
+            You can export saved jobs as JSON from the Saved Jobs section. Application tracker notes and candidate preferences do not currently have an export feature.
           </p>
         </div>
       </div>
