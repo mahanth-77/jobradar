@@ -138,7 +138,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
         </div>
       </form>
 
-            {/* Current storage and privacy behavior */}
+      {/* Current storage and privacy behavior */}
       <div
         style={{
           background: 'var(--bg-surface)',
@@ -170,7 +170,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
         </div>
       </div>
 
-{/* Reset State Control */}
+      {/* Reset State Control */}
       <div
         style={{
           background: 'var(--bg-surface)',
