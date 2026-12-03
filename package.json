@@ -13,7 +13,7 @@
     "deploy": "npm run build && wrangler pages deploy dist --project-name jobradar --branch master"
   },
   "dependencies": {
-    "lucide-react": "^1.59.0",
+    "lucide-react": "^1.84.0",
     "react": "^19.2.8",
     "react-dom": "^19.2.8"
   },
