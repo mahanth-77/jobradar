@@ -2,6 +2,8 @@
 
 An open-source software engineering job discovery platform. It tracks public software engineering opportunities across companies of all sizes, preserving source attribution, eligibility evidence, and incomplete-scan safeguards.
 
+**Try JobRadar:** [Open the live application](https://jobradar-dql.pages.dev).
+
 ## What it does
 
 JobRadar maintains a canonical inventory of companies and connects public ATS endpoints through a small set of supported connectors. It collects software engineering roles at all experience levels — internships, graduate programmes, junior, mid-level, senior, staff, principal, and engineering management roles that are genuinely software-related.
