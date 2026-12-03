@@ -40,20 +40,25 @@ export const TopNavbar: React.FC<TopNavbarProps> = ({
   const [scanMessage, setScanMessage] = useState<{ text: string; isError?: boolean } | null>(null)
 
   const handleManualScan = async () => {
+    const confirmed = window.confirm(
+      'This will contact every enabled public ATS source from your browser, with up to 10 sources syncing concurrently. Providers may rate-limit requests. Results update this browser only; they do not publish the shared JobRadar feed. Continue?'
+    )
+    if (!confirmed) return
+
     setIsScanning(true)
-    setScanMessage({ text: 'Running local diagnostic scan...' })
+    setScanMessage({ text: 'Syncing enabled sources...' })
     try {
       const res = await onTriggerManualScan()
       if (res.outcome === 'failed') {
-        setScanMessage({ text: 'Local diagnostic scan failed', isError: true })
+        setScanMessage({ text: 'Source sync failed', isError: true })
       } else if (res.newJobsAdded > 0) {
-        setScanMessage({ text: `Local check found +${res.newJobsAdded} jobs` })
+        setScanMessage({ text: `Source sync added +${res.newJobsAdded} jobs` })
       } else {
-        setScanMessage({ text: `Local check reviewed ${res.validJobsIngested} jobs` })
+        setScanMessage({ text: `Source sync reviewed ${res.validJobsIngested} jobs` })
       }
       setTimeout(() => setScanMessage(null), 4000)
     } catch {
-      setScanMessage({ text: 'Network sync error', isError: true })
+      setScanMessage({ text: 'Source sync failed', isError: true })
       setTimeout(() => setScanMessage(null), 4000)
     } finally {
       setIsScanning(false)
@@ -81,7 +86,7 @@ export const TopNavbar: React.FC<TopNavbarProps> = ({
           <span>Cadence: <strong>~12-24h</strong></span>
         </div>
 
-        <div className="metric-pill" title="Local storage active for Milestone 1/2; PostgreSQL/Supabase planned for Milestone 3">
+        <div className="metric-pill" title="Personal job data is stored in this browser's local storage">
           <Database size={13} color="var(--accent-emerald)" />
           <span>Storage: <strong>Local Repository</strong></span>
         </div>
@@ -91,12 +96,12 @@ export const TopNavbar: React.FC<TopNavbarProps> = ({
           onClick={handleManualScan}
           disabled={isScanning}
           id="trigger-scan-btn"
-          title="Runs a local diagnostic only. The shared public feed is published by the daily GitHub Actions scan."
+          title="Contacts enabled public ATS sources and updates this browser's local repository. Does not publish the shared feed."
         >
           {isScanning ? (
             <>
               <RefreshCw size={14} className="spin-animation" />
-              <span>Ingesting...</span>
+              <span>Syncing...</span>
             </>
           ) : scanMessage ? (
             <>
@@ -110,7 +115,7 @@ export const TopNavbar: React.FC<TopNavbarProps> = ({
           ) : (
             <>
               <RefreshCw size={14} />
-              <span>Run Local Check</span>
+              <span>Sync All Sources</span>
             </>
           )}
         </button>
