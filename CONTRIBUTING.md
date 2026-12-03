@@ -2,6 +2,22 @@
 
 Thank you for your interest in contributing.
 
+## First contribution: start here
+
+You do not need to understand the entire codebase before contributing.
+
+1. Read the [project overview](README.md) and [architecture](docs/ARCHITECTURE.md) to understand the data flow and safety constraints.
+2. Check [open issues](https://github.com/mahanth-77/jobradar/issues) for an existing task. If you want to work on a substantial change, comment on the issue first so effort is not duplicated. If no issue describes the work, open one before starting.
+3. Choose a contribution with a clear, limited scope. Good starting points include:
+   - Correcting or clarifying documentation with a concrete source.
+   - Adding a focused test for existing behavior or a reproducible bug.
+   - Reproducing a reported bug and documenting exact steps and environment details.
+   - Suggesting a company with its official website and careers URL through the company-source issue template.
+4. Follow the [development setup](docs/DEVELOPMENT.md), make a focused branch, and run the checks below.
+5. Open a pull request describing the problem, the change, how it was tested, and any limitations.
+
+If you are unsure whether a change is in scope, ask in the relevant issue before investing significant time. Do not assume that an issue is assigned to you unless a maintainer confirms it.
+
 ## Development setup
 
 See [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
@@ -19,6 +35,7 @@ npm run build
 - Create a focused feature branch from the current default branch.
 - Keep changes limited to the stated scope.
 - Open a pull request with a clear description of what changed and why.
+- Include relevant test evidence and disclose anything you could not verify.
 - Ensure the CI workflow passes.
 
 ## Tests required before submission
@@ -48,6 +65,17 @@ Follow this pattern when practical.
 - Do not weaken the Workday 500-job cap or incomplete-scan safeguards.
 - Keep both inventory JSON copies byte-identical.
 - Do not introduce experience-level or graduation-year ingestion exclusions.
+
+## Changes that need extra care
+
+The following areas can cause incorrect job attribution, false closures, or misleading coverage claims:
+
+- Source registry and canonical inventory updates.
+- Connector pagination, retries, and request concurrency.
+- Job identity, deduplication, and reconciliation.
+- Scan completeness, source status, and publication workflows.
+
+For these changes, explain the failure mode being prevented, add regression tests, and preserve last-known-good jobs whenever retrieval is incomplete. Never bypass provider rate limits, authentication, CAPTCHAs, or anti-bot controls.
 
 ## Reporting bugs and proposing features
 
