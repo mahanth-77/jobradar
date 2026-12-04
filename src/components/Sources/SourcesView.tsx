@@ -71,7 +71,7 @@ export const SourcesView: React.FC<SourcesViewProps> = ({
   onSyncSource,
   onTriggerFullScan,
 }) => {
-  // Navigation tab: 'scanners' (67 live ATS connectors) vs 'directory' (452 canonical inventory)
+  // Navigation tab: configured employer sources vs the canonical employer directory.
   const [activeTab, setActiveTab] = useState<'scanners' | 'directory'>('scanners')
 
   // Scanners Tab State
@@ -252,7 +252,7 @@ export const SourcesView: React.FC<SourcesViewProps> = ({
   const handleSyncClick = async (sourceId: string) => {
     if (!onSyncSource) return
     setSyncingSourceId(sourceId)
-    setSyncMessage({ sourceId, text: 'Syncing live...' })
+    setSyncMessage({ sourceId, text: 'Syncing source...' })
     try {
       await onSyncSource(sourceId)
       setSyncMessage({ sourceId, text: 'Sync complete' })
@@ -281,7 +281,7 @@ export const SourcesView: React.FC<SourcesViewProps> = ({
         return (
           <span className="badge-status badge-verified" style={{ padding: '3px 8px', fontSize: '11px' }}>
             <CheckCircle2 size={12} />
-            <span>Active</span>
+            <span>Healthy</span>
           </span>
         )
       case 'degraded':
@@ -300,9 +300,9 @@ export const SourcesView: React.FC<SourcesViewProps> = ({
         )
       default:
         return (
-          <span className="badge-status badge-verified" style={{ padding: '3px 8px', fontSize: '11px' }}>
-            <CheckCircle2 size={12} />
-            <span>Verified Active</span>
+          <span className="badge-status" style={{ padding: '3px 8px', fontSize: '11px' }}>
+            <Info size={12} />
+            <span>Status unavailable</span>
           </span>
         )
     }
@@ -636,9 +636,10 @@ export const SourcesView: React.FC<SourcesViewProps> = ({
   }
 
   return (
-    <div className="view-content-area" style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
+    <div className="view-content-area requisition-source-view" style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
       {/* Header Banner */}
       <div
+        className="source-intro"
         style={{
           display: 'flex',
           flexWrap: 'wrap',
@@ -655,11 +656,11 @@ export const SourcesView: React.FC<SourcesViewProps> = ({
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
             <ShieldCheck size={24} style={{ color: 'var(--primary-accent)' }} />
             <h2 style={{ fontSize: '20px', fontWeight: 800, color: 'var(--text-primary)', margin: 0 }}>
-              Employer Source Engine & Complete Directory Inventory
+              Source monitoring
             </h2>
           </div>
           <p style={{ fontSize: '13.5px', color: 'var(--text-secondary)', margin: '6px 0 0 0', maxWidth: '820px' }}>
-            Comprehensive tracking across <strong>452 canonical employers</strong> (469 directory entries across Sections A–N) with <strong>67 live automated ATS connectors</strong>. Verified direct links, zero fabricated records, and transparent technical integration audit.
+            Review configured employer sources, inspect connector health, and open official careers destinations. Registry membership does not imply that a source was checked recently or is currently healthy.
           </p>
         </div>
 
@@ -703,7 +704,7 @@ export const SourcesView: React.FC<SourcesViewProps> = ({
           }}
         >
           <Radio size={15} style={{ color: activeTab === 'scanners' ? '#3b82f6' : 'inherit' }} />
-          <span>Active Live Scanners</span>
+          <span>Source registry</span>
           <span
             style={{
               padding: '2px 8px',
@@ -765,31 +766,31 @@ export const SourcesView: React.FC<SourcesViewProps> = ({
               gap: '14px',
             }}
           >
-            <div className="card-kpi" style={{ padding: '16px', background: 'var(--bg-surface)', borderRadius: '10px', border: '1px solid var(--border-color)' }}>
+            <div className="card-kpi source-metric" style={{ padding: '16px', background: 'var(--bg-surface)', borderRadius: '10px', border: '1px solid var(--border-color)' }}>
               <div style={{ fontSize: '12px', color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: '6px' }}>
-                <Building2 size={14} /> Active Connectors
+                <Building2 size={14} /> Registry-marked working
               </div>
               <div style={{ fontSize: '26px', fontWeight: 800, color: 'var(--text-primary)', marginTop: '4px' }}>
                 {verifiedWorkingIntegrations}
               </div>
               <div style={{ fontSize: '11.5px', color: '#10b981', marginTop: '2px' }}>
-                {verifiedWorkingIntegrations} verified live ATS endpoints
+                Registry configuration flag; not a live health check
               </div>
             </div>
 
-            <div className="card-kpi" style={{ padding: '16px', background: 'var(--bg-surface)', borderRadius: '10px', border: '1px solid var(--border-color)' }}>
+            <div className="card-kpi source-metric" style={{ padding: '16px', background: 'var(--bg-surface)', borderRadius: '10px', border: '1px solid var(--border-color)' }}>
               <div style={{ fontSize: '12px', color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: '6px' }}>
-                <Sparkles size={14} /> Hiring Right Now
+                <Sparkles size={14} /> Employers with cataloged listings
               </div>
               <div style={{ fontSize: '26px', fontWeight: 800, color: '#10b981', marginTop: '4px' }}>
                 {companiesWithOpenJobs}
               </div>
               <div style={{ fontSize: '11.5px', color: 'var(--text-muted)', marginTop: '2px' }}>
-                Employers with live openings
+                Employers with at least one cataloged listing marked verified
               </div>
             </div>
 
-            <div className="card-kpi" style={{ padding: '16px', background: 'var(--bg-surface)', borderRadius: '10px', border: '1px solid var(--border-color)' }}>
+            <div className="card-kpi source-metric" style={{ padding: '16px', background: 'var(--bg-surface)', borderRadius: '10px', border: '1px solid var(--border-color)' }}>
               <div style={{ fontSize: '12px', color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: '6px' }}>
                 <Briefcase size={14} /> Total Unique Jobs
               </div>
@@ -801,39 +802,39 @@ export const SourcesView: React.FC<SourcesViewProps> = ({
               </div>
             </div>
 
-            <div className="card-kpi" style={{ padding: '16px', background: 'var(--bg-surface)', borderRadius: '10px', border: '1px solid var(--border-color)' }}>
+            <div className="card-kpi source-metric" style={{ padding: '16px', background: 'var(--bg-surface)', borderRadius: '10px', border: '1px solid var(--border-color)' }}>
               <div style={{ fontSize: '12px', color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: '6px' }}>
-                <Layers size={14} /> Currently Open Jobs
+                <Layers size={14} /> Listings marked verified
               </div>
               <div style={{ fontSize: '26px', fontWeight: 800, color: '#a855f7', marginTop: '4px' }}>
                 {currentOpenJobs.toLocaleString()}
               </div>
               <div style={{ fontSize: '11.5px', color: 'var(--text-muted)', marginTop: '2px' }}>
-                Active verified requisitions
+                Catalog status only; this does not confirm applications are open
               </div>
             </div>
 
-            <div className="card-kpi" style={{ padding: '16px', background: 'var(--bg-surface)', borderRadius: '10px', border: '1px solid var(--border-color)' }}>
+            <div className="card-kpi source-metric" style={{ padding: '16px', background: 'var(--bg-surface)', borderRadius: '10px', border: '1px solid var(--border-color)' }}>
               <div style={{ fontSize: '12px', color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: '6px' }}>
-                <MapPin size={14} /> India-Eligible Roles
+                <MapPin size={14} /> Listings matching India rules
               </div>
               <div style={{ fontSize: '26px', fontWeight: 800, color: '#f59e0b', marginTop: '4px' }}>
                 {totalIndiaRoles.toLocaleString()}
               </div>
               <div style={{ fontSize: '11.5px', color: 'var(--text-muted)', marginTop: '2px' }}>
-                India on-site & Worldwide Remote
+                Based on India, India-only, and worldwide-remote signals
               </div>
             </div>
 
-            <div className="card-kpi" style={{ padding: '16px', background: 'var(--bg-surface)', borderRadius: '10px', border: '1px solid var(--border-color)' }}>
+            <div className="card-kpi source-metric" style={{ padding: '16px', background: 'var(--bg-surface)', borderRadius: '10px', border: '1px solid var(--border-color)' }}>
               <div style={{ fontSize: '12px', color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: '6px' }}>
-                <GraduationCap size={14} /> 2026 / Fresher Roles
+                <GraduationCap size={14} /> 2026 / Fresher Matches
               </div>
               <div style={{ fontSize: '26px', fontWeight: 800, color: '#06b6d4', marginTop: '4px' }}>
                 {totalFresherRoles.toLocaleString()}
               </div>
               <div style={{ fontSize: '11.5px', color: 'var(--text-muted)', marginTop: '2px' }}>
-                Graduate & 0–2 YOE opportunities
+                Based on 2026-graduate and fresher eligibility flags
               </div>
             </div>
           </div>
@@ -955,7 +956,7 @@ export const SourcesView: React.FC<SourcesViewProps> = ({
                 />
                 <input
                   type="text"
-                  placeholder="Filter company, city, board..."
+                  aria-label="Search employer sources" placeholder="Search employer, location, or board token..."
                   value={scannerSearch}
                   onChange={e => setScannerSearch(e.target.value)}
                   className="input-search"
@@ -1027,10 +1028,10 @@ export const SourcesView: React.FC<SourcesViewProps> = ({
               }}
             >
               <div style={{ fontSize: '13.5px', fontWeight: 600, color: 'var(--text-primary)' }}>
-                Active Automated Connectors ({filteredEmployers.length} matching)
+                Registered employer sources ({filteredEmployers.length} matching)
               </div>
               <span style={{ fontSize: '12px', color: 'var(--text-muted)' }}>
-                Showing legitimate public ATS boards
+                Connector configuration and employer-provided source details
               </span>
             </div>
 
@@ -1227,7 +1228,7 @@ export const SourcesView: React.FC<SourcesViewProps> = ({
               gap: '14px',
             }}
           >
-            <div className="card-kpi" style={{ padding: '16px', background: 'var(--bg-surface)', borderRadius: '10px', border: '1px solid var(--border-color)' }}>
+            <div className="card-kpi source-metric" style={{ padding: '16px', background: 'var(--bg-surface)', borderRadius: '10px', border: '1px solid var(--border-color)' }}>
               <div style={{ fontSize: '12px', color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: '6px' }}>
                 <Building2 size={14} /> Total Directory Entries
               </div>
@@ -1239,7 +1240,7 @@ export const SourcesView: React.FC<SourcesViewProps> = ({
               </div>
             </div>
 
-            <div className="card-kpi" style={{ padding: '16px', background: 'var(--bg-surface)', borderRadius: '10px', border: '1px solid var(--border-color)' }}>
+            <div className="card-kpi source-metric" style={{ padding: '16px', background: 'var(--bg-surface)', borderRadius: '10px', border: '1px solid var(--border-color)' }}>
               <div style={{ fontSize: '12px', color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: '6px' }}>
                 <CheckCircle2 size={14} /> Canonical Employers
               </div>
@@ -1251,7 +1252,7 @@ export const SourcesView: React.FC<SourcesViewProps> = ({
               </div>
             </div>
 
-            <div className="card-kpi" style={{ padding: '16px', background: 'var(--bg-surface)', borderRadius: '10px', border: '1px solid var(--border-color)' }}>
+            <div className="card-kpi source-metric" style={{ padding: '16px', background: 'var(--bg-surface)', borderRadius: '10px', border: '1px solid var(--border-color)' }}>
               <div style={{ fontSize: '12px', color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: '6px' }}>
                 <Radio size={14} /> Automated Success
               </div>
@@ -1263,7 +1264,7 @@ export const SourcesView: React.FC<SourcesViewProps> = ({
               </div>
             </div>
 
-            <div className="card-kpi" style={{ padding: '16px', background: 'var(--bg-surface)', borderRadius: '10px', border: '1px solid var(--border-color)' }}>
+            <div className="card-kpi source-metric" style={{ padding: '16px', background: 'var(--bg-surface)', borderRadius: '10px', border: '1px solid var(--border-color)' }}>
               <div style={{ fontSize: '12px', color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: '6px' }}>
                 <BookOpen size={14} /> Careers Link Portals
               </div>
@@ -1275,7 +1276,7 @@ export const SourcesView: React.FC<SourcesViewProps> = ({
               </div>
             </div>
 
-            <div className="card-kpi" style={{ padding: '16px', background: 'var(--bg-surface)', borderRadius: '10px', border: '1px solid var(--border-color)' }}>
+            <div className="card-kpi source-metric" style={{ padding: '16px', background: 'var(--bg-surface)', borderRadius: '10px', border: '1px solid var(--border-color)' }}>
               <div style={{ fontSize: '12px', color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: '6px' }}>
                 <Lock size={14} /> Blocked / Restricted
               </div>
@@ -1287,7 +1288,7 @@ export const SourcesView: React.FC<SourcesViewProps> = ({
               </div>
             </div>
 
-            <div className="card-kpi" style={{ padding: '16px', background: 'var(--bg-surface)', borderRadius: '10px', border: '1px solid var(--border-color)' }}>
+            <div className="card-kpi source-metric" style={{ padding: '16px', background: 'var(--bg-surface)', borderRadius: '10px', border: '1px solid var(--border-color)' }}>
               <div style={{ fontSize: '12px', color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: '6px' }}>
                 <XCircle size={14} /> Scanning Gap
               </div>
