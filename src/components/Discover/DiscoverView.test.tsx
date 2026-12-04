@@ -320,6 +320,59 @@ describe('DiscoverView default all-experience feed', () => {
     expect(screen.getByText(/Senior and manual-review roles are hidden/i)).toBeInTheDocument()
   })
 
+  it('keeps the fresher metric count identical to the Freshers shortcut results', () => {
+    const confirmedGraduate = softwareJob({
+      id: 'job-confirmed-graduate',
+      title: 'Graduate Software Engineer',
+      employer: 'GraduateCorp',
+      experienceLevel: 'fresher_0_yoe',
+      experienceLabel: 'Confirmed fresher/new-grad',
+      isExperienceUnspecified: false,
+      fresherCategory: 'confirmed_fresher_new_grad',
+      eligibility: {
+        summary: 'Open to graduates with zero years of experience.',
+        sourceQuote: '0 years experience required.',
+        accepts2026Grads: false,
+        acceptsFreshers: true,
+        maxExperienceYearsRequired: 0,
+      },
+    })
+    const conflictingInternship = softwareJob({
+      id: 'job-conflicting-internship',
+      title: 'Software Engineering Intern',
+      employer: 'InternshipCorp',
+      category: 'internship_graduate_program',
+      employmentType: 'internship',
+      experienceLevel: 'fresher_0_yoe',
+      experienceLabel: 'Confirmed fresher/new-grad',
+      isExperienceUnspecified: false,
+      fresherCategory: 'confirmed_fresher_new_grad',
+      eligibility: {
+        summary: 'Current student enrollment required.',
+        sourceQuote: 'Must be currently enrolled in a degree program.',
+        accepts2026Grads: false,
+        acceptsFreshers: true,
+        maxExperienceYearsRequired: 0,
+      },
+    })
+
+    render(
+      <DiscoverView
+        jobs={[confirmedGraduate, conflictingInternship]}
+        savedJobIds={[]}
+        onToggleSave={vi.fn()}
+        onTrackApplication={vi.fn()}
+      />
+    )
+
+    const fresherMetric = screen.getByText('Confirmed fresher (0 YOE)')
+    expect(fresherMetric.parentElement).toHaveTextContent('1')
+
+    fireEvent.click(fresherMetric)
+    expect(screen.getByText('GraduateCorp')).toBeInTheDocument()
+    expect(screen.queryByText('InternshipCorp')).not.toBeInTheDocument()
+  })
+
   it('restores all relevant software jobs when the early-career filter is turned off', () => {
     renderFeed()
     const toggle = screen.getByTestId('filter-early-career-only')
