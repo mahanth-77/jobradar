@@ -285,6 +285,20 @@ export function isIndiaEligible(job: {
 }
 
 /**
+ * Internship evidence must override conflicting fresher metadata, but the broad
+ * internship_graduate_program category is not sufficient: it also contains
+ * full-time university graduate roles.
+ */
+function hasInternshipEvidence(job: Partial<JobListing>): boolean {
+  return (
+    job.employmentType === 'internship' ||
+    job.fresherCategory === 'eligible_internship' ||
+    job.experienceLabel === 'Internship — enrollment required' ||
+    /\b(?:intern|internship|co-op)\b/i.test(job.title || '')
+  )
+}
+
+/**
  * Returns the exact, user-mandated strict eligibility label for any job listing.
  */
 export function getStrictEligibilityLabel(job: Partial<JobListing>): StrictEligibilityLabel {
@@ -298,11 +312,7 @@ export function getStrictEligibilityLabel(job: Partial<JobListing>): StrictEligi
   }
 
   // 2. Internship (requires enrollment)
-  if (
-    job.employmentType === 'internship' ||
-    job.fresherCategory === 'eligible_internship' ||
-    /\b(?:intern|internship|co-op)\b/i.test(job.title || '')
-  ) {
+  if (hasInternshipEvidence(job)) {
     return 'Internship — enrollment required'
   }
 
@@ -732,10 +742,7 @@ export function classifyPrimaryEligibilityCategory(job: Partial<JobListing>): Pr
 
   // 3. Excluded >2 YOE (Senior, Lead, Architect, or explicit >2 YOE requirements)
   const titleLower = (job.title || '').toLowerCase()
-  const isIntern =
-    job.employmentType === 'internship' ||
-    job.fresherCategory === 'eligible_internship' ||
-    /\b(?:intern|internship|co-op)\b/i.test(titleLower)
+  const isIntern = hasInternshipEvidence(job)
 
   const isSeniorOrLeadTitle =
     !isIntern &&
@@ -841,23 +848,44 @@ export function is2026GradEligible(job: Partial<JobListing>): boolean {
 }
 
 /**
- * Predicate for Freshers with no full-time experience (0 YOE).
+ * Predicate for confirmed 0-YOE fresher/new-grad roles.
+ *
+ * Keep this aligned with DiscoverView's confirmedFresher metric:
+ * internships (which may set acceptsFreshers=true for student eligibility)
+ * belong only in the separate internship category, not the graduate fresher
+ * shortcut. Derive the category when older records do not store it.
  */
 export function isFresherEligible(job: Partial<JobListing>): boolean {
-  if (job.verificationStatus === 'Closed') return false
-  if (job.experienceLevel === 'experienced_3_plus_yoe') return false
-  if (job.fresherCategory === 'not_fresher_eligible') return false
-  if (job.fresherCategory === 'experience_not_specified') return false
-  if (job.isExperienceUnspecified) return false
+  // Use the same mutually exclusive category partition as the rest of the
+  // eligibility system. This preserves explicit legacy experienceLevel data
+  // while ensuring internship classification takes precedence.
+  if (classifyPrimaryEligibilityCategory(job) !== 'confirmed_fresher_new_grad' || isInternshipEligible(job)) {
+    return false
+  }
 
-  if (job.fresherCategory === 'confirmed_fresher_new_grad') return true
-  if (job.experienceLevel === 'fresher_0_yoe' || job.experienceLevel === '2026_graduate') return true
+  // A cached graduate label can survive a later, conflicting classification.
+  if (
+    job.isExperienceUnspecified ||
+    job.experienceLevel === 'experience_not_specified' ||
+    job.fresherCategory === 'experience_not_specified' ||
+    job.experienceLabel === 'Experience not specified' ||
+    job.experienceLevel === '1_to_2_yoe' ||
+    job.fresherCategory === 'confirmed_0_to_2_yoe' ||
+    job.experienceLabel === 'Early-career — experience required' ||
+    job.eligibility?.acceptsFreshers === false
+  ) return false
 
-  return (
-    job.eligibility?.acceptsFreshers === true &&
-    (job.eligibility?.maxExperienceYearsRequired === undefined ||
-      job.eligibility.maxExperienceYearsRequired <= 1)
-  )
+  // A fresher label cannot override a positive experience requirement unless
+  // the employer explicitly says freshers are accepted.
+  if (
+    job.eligibility?.maxExperienceYearsRequired !== undefined &&
+    job.eligibility.maxExperienceYearsRequired > 0 &&
+    !job.eligibility.acceptsFreshers
+  ) {
+    return false
+  }
+
+  return true
 }
 
 /**
@@ -879,12 +907,7 @@ export function is0To2YoeEligible(job: Partial<JobListing>): boolean {
 export function isInternshipEligible(job: Partial<JobListing>): boolean {
   if (job.verificationStatus === 'Closed') return false
   const cat = job.fresherCategory || classifyJobFresherCategory(job)
-  return (
-    cat === 'eligible_internship' ||
-    job.employmentType === 'internship' ||
-    job.category === 'internship_graduate_program' ||
-    /\b(?:intern|internship|co-op)\b/i.test(job.title || '')
-  )
+  return cat === 'eligible_internship' || hasInternshipEvidence(job)
 }
 
 /**

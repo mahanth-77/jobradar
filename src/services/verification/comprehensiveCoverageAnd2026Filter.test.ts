@@ -148,6 +148,136 @@ describe('Complete Company Coverage & 2026 Batch Eligibility Verification', () =
       expect(isTargetEligibleRole(earlyCareerRole)).toBe(true) // Still part of 0-2 YOE target feed
     })
 
+    it('preserves explicit legacy 0- YOE records without a cached fresher category', () => {
+      const legacyGraduate: Partial<JobListing> = {
+        title: 'Graduate Software Engineer',
+        verificationStatus: 'Verified',
+        experienceLevel: 'fresher_0_yoe',
+        eligibility: {
+          summary: 'Graduate role.',
+          sourceQuote: 'Zero years of experience required.',
+          accepts2026Grads: false,
+          acceptsFreshers: true,
+          maxExperienceYearsRequired: 0,
+        },
+      }
+
+      expect(isFresherEligible(legacyGraduate)).toBe(true)
+    })
+
+    it.each<Partial<JobListing>>([
+      { experienceLevel: '1_to_2_yoe' },
+      { eligibility: { acceptsFreshers: false, accepts2026Grads: false, summary: '', sourceQuote: '' } },
+      { fresherCategory: undefined, title: 'Software Engineer', description: 'Software internship program.' },
+      { experienceLabel: 'Early-career — experience required' },
+      { isExperienceUnspecified: true },
+      { fresherCategory: 'experience_not_specified' },
+      { fresherCategory: 'confirmed_0_to_2_yoe' },
+    ])('rejects conflicting experience evidence despite a graduate label: %o', conflict => {
+      expect(isFresherEligible({
+        experienceLevel: 'fresher_0_yoe', experienceLabel: 'Confirmed fresher/new-grad',
+        fresherCategory: 'confirmed_fresher_new_grad', ...conflict,
+      })).toBe(false)
+    })
+
+    it('excludes enrollment-required internships from the confirmed fresher filter', () => {
+      const enrollmentRequiredInternship: Partial<JobListing> = {
+        title: 'Software Engineering Intern',
+        verificationStatus: 'Verified',
+        employmentType: 'internship',
+        category: 'internship_graduate_program',
+        experienceLevel: 'fresher_0_yoe',
+        fresherCategory: 'eligible_internship',
+        eligibility: {
+          summary: 'Current student enrollment required',
+          sourceQuote: 'Must be currently enrolled in an accredited degree program',
+          accepts2026Grads: false,
+          acceptsFreshers: true,
+          maxExperienceYearsRequired: 0,
+        },
+      }
+
+      expect(isInternshipEligible(enrollmentRequiredInternship)).toBe(true)
+      expect(isFresherEligible(enrollmentRequiredInternship)).toBe(false)
+    })
+
+    it('uses the explicit internship eligibility label to override conflicting legacy fresher metadata', () => {
+      const legacyInternship: Partial<JobListing> = {
+        title: 'Graduate Engineering Associate',
+        verificationStatus: 'Verified',
+        experienceLevel: 'fresher_0_yoe',
+        experienceLabel: 'Internship — enrollment required',
+        fresherCategory: 'confirmed_fresher_new_grad',
+        eligibility: {
+          summary: 'Current student enrollment is required.',
+          sourceQuote: 'Must be currently enrolled in a degree program.',
+          accepts2026Grads: true,
+          acceptsFreshers: true,
+          maxExperienceYearsRequired: 0,
+        },
+      }
+
+      expect(classifyPrimaryEligibilityCategory(legacyInternship)).toBe('eligible_internship')
+      expect(isFresherEligible(legacyInternship)).toBe(false)
+      expect(isInternshipEligible(legacyInternship)).toBe(true)
+    })
+
+    it('does not mistake a full-time university graduate program for an internship based on the broad category alone', () => {
+      const fullTimeGraduateProgram: Partial<JobListing> = {
+        title: '2027 University Graduate - Software Engineer',
+        verificationStatus: 'Verified',
+        category: 'internship_graduate_program',
+        employmentType: 'graduate_program',
+        experienceLevel: '2026_graduate',
+        experienceLabel: 'Confirmed fresher/new-grad',
+        fresherCategory: 'confirmed_fresher_new_grad',
+        eligibility: {
+          summary: 'Full-time university graduate role.',
+          sourceQuote: 'University Graduate - Software Engineer',
+          accepts2026Grads: true,
+          acceptsFreshers: true,
+          maxExperienceYearsRequired: 0,
+        },
+      }
+
+      expect(classifyPrimaryEligibilityCategory(fullTimeGraduateProgram)).toBe('confirmed_fresher_new_grad')
+      expect(isFresherEligible(fullTimeGraduateProgram)).toBe(true)
+      expect(isInternshipEligible(fullTimeGraduateProgram)).toBe(false)
+    })
+
+    it('keeps the fresher filter aligned with the confirmed-fresher classification count', () => {
+      const confirmedGraduate: Partial<JobListing> = {
+        title: 'Graduate Software Engineer',
+        verificationStatus: 'Verified',
+        experienceLevel: 'fresher_0_yoe',
+        fresherCategory: 'confirmed_fresher_new_grad',
+        eligibility: {
+          summary: 'Open to graduates with zero years of experience',
+          sourceQuote: '0 years experience required',
+          accepts2026Grads: false,
+          acceptsFreshers: true,
+          maxExperienceYearsRequired: 0,
+        },
+      }
+      const internshipWithLegacyFreshersFlag: Partial<JobListing> = {
+        title: 'Software Engineering Intern',
+        verificationStatus: 'Verified',
+        experienceLevel: 'fresher_0_yoe',
+        employmentType: 'internship',
+        category: 'internship_graduate_program',
+        eligibility: {
+          summary: 'Current student enrollment required',
+          sourceQuote: 'Must be currently enrolled',
+          accepts2026Grads: false,
+          acceptsFreshers: true,
+          maxExperienceYearsRequired: 0,
+        },
+      }
+
+      expect(isFresherEligible(confirmedGraduate)).toBe(true)
+      expect(isFresherEligible(internshipWithLegacyFreshersFlag)).toBe(false)
+    })
+
     it('accurately flags SWE internships requiring student enrollment', () => {
       const internshipRole: Partial<JobListing> = {
         title: 'Software Engineering Intern - Summer 2026',
