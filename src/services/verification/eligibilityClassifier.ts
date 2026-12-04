@@ -850,21 +850,15 @@ export function is2026GradEligible(job: Partial<JobListing>): boolean {
  * shortcut. Derive the category when older records do not store it.
  */
 export function isFresherEligible(job: Partial<JobListing>): boolean {
-  if (job.verificationStatus === 'Closed') return false
-
-  const category = job.fresherCategory || classifyJobFresherCategory(job)
-  if (category !== 'confirmed_fresher_new_grad') return false
-
-  if (
-    job.employmentType === 'internship' ||
-    job.category === 'internship_graduate_program' ||
-    /\b(?:intern|internship|co-op)\b/i.test(job.title || '')
-  ) {
+  // Use the same mutually exclusive category partition as the rest of the
+  // eligibility system. This preserves explicit legacy experienceLevel data
+  // while ensuring internship classification takes precedence.
+  if (classifyPrimaryEligibilityCategory(job) !== 'confirmed_fresher_new_grad') {
     return false
   }
 
-  if (job.isExperienceUnspecified) return false
-  if (job.experienceLevel === 'experienced_3_plus_yoe') return false
+  // A fresher label cannot override a positive experience requirement unless
+  // the employer explicitly says freshers are accepted.
   if (
     job.eligibility?.maxExperienceYearsRequired !== undefined &&
     job.eligibility.maxExperienceYearsRequired > 0 &&
