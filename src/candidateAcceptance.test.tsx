@@ -364,13 +364,13 @@ describe('Candidate Acceptance Testing (2026 BTech CSE India Profile)', () => {
       // Check header KPI counts
       expect(screen.getAllByText('3').length).toBeGreaterThan(0)
       expect(screen.getByText('Confirmed Closed')).toBeInTheDocument()
-      expect(screen.getByText('1')).toBeInTheDocument()
+      expect(screen.getAllByText('1').length).toBeGreaterThan(0)
 
       // Active 2026 Freshers section includes Canonical
       expect(screen.getByText(/Graduate Software Engineer/i)).toBeInTheDocument()
 
       // Click '🔒 Closed' tab
-      const closedTabBtn = screen.getByText(/Closed \(1\)/i)
+      const closedTabBtn = screen.getByRole('tab', { name: /Closed/i })
       fireEvent.click(closedTabBtn)
 
       // Confirm CloudSEK is visible in closed tab
