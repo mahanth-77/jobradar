@@ -6,6 +6,7 @@ import {
   ExternalLink,
   ChevronRight,
   ChevronLeft,
+  BriefcaseBusiness,
 } from 'lucide-react'
 import type { JobApplication, ApplicationStage } from '../../types/application'
 
@@ -17,13 +18,13 @@ interface TrackerViewProps {
   onSelectJob: (job: JobApplication['job']) => void
 }
 
-const STAGES: { id: ApplicationStage; label: string; color: string }[] = [
-  { id: 'saved', label: 'Saved', color: 'var(--text-muted)' },
-  { id: 'applied', label: 'Applied', color: 'var(--accent-cyan)' },
-  { id: 'interviewing', label: 'Interviewing', color: 'var(--accent-amber)' },
-  { id: 'offer', label: 'Offer Received', color: 'var(--accent-emerald)' },
-  { id: 'rejected', label: 'Not Selected', color: 'var(--accent-rose)' },
-  { id: 'archived', label: 'Archived', color: '#6b7280' },
+const STAGES: { id: ApplicationStage; label: string; color: string; description: string }[] = [
+  { id: 'saved', label: 'Saved', color: 'var(--text-muted)', description: 'Shortlisted, not yet applied' },
+  { id: 'applied', label: 'Applied', color: 'var(--accent-cyan)', description: 'Application submitted' },
+  { id: 'interviewing', label: 'Interviewing', color: 'var(--accent-amber)', description: 'In an interview process' },
+  { id: 'offer', label: 'Offer received', color: 'var(--accent-emerald)', description: 'Offer received' },
+  { id: 'rejected', label: 'Not selected', color: 'var(--accent-rose)', description: 'Application not successful' },
+  { id: 'archived', label: 'Archived', color: '#6b7280', description: 'No longer active' },
 ]
 
 export const TrackerView: React.FC<TrackerViewProps> = ({
@@ -48,207 +49,165 @@ export const TrackerView: React.FC<TrackerViewProps> = ({
     setEditingNoteId(null)
   }
 
+  const activeCount = applications.filter(app => !['rejected', 'archived'].includes(app.stage)).length
+
   return (
-    <div className="view-content-area">
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+    <div className="view-content-area index-tracker-view">
+      <header className="index-page-intro">
         <div>
-          <h2 style={{ fontSize: '16px', fontWeight: 700, color: 'var(--text-primary)' }}>
-            Application Pipeline ({applications.length} Active)
-          </h2>
-          <p style={{ fontSize: '13px', color: 'var(--text-secondary)' }}>
-            Track your recruitment stages, technical interview schedules, and notes. Persisted in local storage.
-          </p>
+          <p className="index-eyebrow">APPLICATION RECORDS / 02</p>
+          <h1>Application tracker</h1>
+          <p>A private working record of the roles you are pursuing, the stage they have reached, and your follow-ups.</p>
         </div>
-      </div>
+        <div className="index-page-count" aria-label={`${activeCount} active applications`}>
+          <strong>{String(activeCount).padStart(2, '0')}</strong>
+          <span>ACTIVE</span>
+        </div>
+      </header>
 
-      {/* Kanban Columns */}
-      <div className="kanban-board">
-        {STAGES.map(stageObj => {
-          const stageApps = applications.filter(a => a.stage === stageObj.id)
-          const stageIndex = getStageIndex(stageObj.id)
-
+      <div className="index-tracker-summary" aria-label="Application stage summary">
+        {STAGES.map(stage => {
+          const count = applications.filter(app => app.stage === stage.id).length
           return (
-            <div key={stageObj.id} className="kanban-column">
-              <div className="kanban-column-header">
-                <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                  <span
-                    style={{
-                      width: '8px',
-                      height: '8px',
-                      borderRadius: '50%',
-                      background: stageObj.color,
-                    }}
-                  />
-                  <span>{stageObj.label}</span>
-                </div>
-                <span className="nav-count-badge font-mono">{stageApps.length}</span>
-              </div>
-
-              <div className="kanban-cards-container">
-                {stageApps.length === 0 ? (
-                  <div
-                    style={{
-                      padding: '24px 12px',
-                      textAlign: 'center',
-                      fontSize: '12px',
-                      color: 'var(--text-muted)',
-                      fontStyle: 'italic',
-                    }}
-                  >
-                    No applications
-                  </div>
-                ) : (
-                  stageApps.map(app => (
-                    <div
-                      key={app.id}
-                      className="kanban-card"
-                      onClick={() => onSelectJob(app.job)}
-                    >
-                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
-                        <div>
-                          <div className="job-employer-name">{app.job.employer}</div>
-                          <h4 style={{ fontSize: '13.5px', fontWeight: 600, color: 'var(--text-primary)', marginTop: '2px' }}>
-                            {app.job.title}
-                          </h4>
-                        </div>
-                        <button
-                          className="btn-ghost"
-                          style={{ padding: '2px', color: 'var(--accent-rose)' }}
-                          onClick={e => {
-                            e.stopPropagation()
-                            onDeleteApplication(app.id)
-                          }}
-                          title="Delete from pipeline"
-                        >
-                          <Trash2 size={13} />
-                        </button>
-                      </div>
-
-                      {app.job.location && (
-                        <div style={{ fontSize: '11px', color: 'var(--text-secondary)' }}>
-                          {app.job.location}
-                        </div>
-                      )}
-
-                      {/* Notes Section */}
-                      <div
-                        style={{
-                          background: 'rgba(0, 0, 0, 0.2)',
-                          padding: '8px',
-                          borderRadius: '4px',
-                          border: '1px solid var(--border-subtle)',
-                          fontSize: '12px',
-                        }}
-                        onClick={e => e.stopPropagation()}
-                      >
-                        {editingNoteId === app.id ? (
-                          <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-                            <textarea
-                              rows={2}
-                              value={noteDraft}
-                              onChange={e => setNoteDraft(e.target.value)}
-                              style={{
-                                width: '100%',
-                                background: 'var(--bg-app)',
-                                border: '1px solid var(--border-medium)',
-                                color: 'var(--text-primary)',
-                                borderRadius: '4px',
-                                padding: '4px 6px',
-                                fontSize: '11.5px',
-                              }}
-                              placeholder="Notes (referral contact, round details)..."
-                            />
-                            <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '6px' }}>
-                              <button
-                                className="btn-ghost"
-                                style={{ fontSize: '11px' }}
-                                onClick={() => setEditingNoteId(null)}
-                              >
-                                Cancel
-                              </button>
-                              <button
-                                className="btn-primary"
-                                style={{ fontSize: '11px', padding: '3px 8px' }}
-                                onClick={() => handleSaveNotes(app.id)}
-                              >
-                                Save Note
-                              </button>
-                            </div>
-                          </div>
-                        ) : (
-                          <div
-                            style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', cursor: 'text' }}
-                            onClick={() => handleStartEditNotes(app)}
-                            title="Click to edit application notes"
-                          >
-                            <span style={{ color: app.notes ? 'var(--text-secondary)' : 'var(--text-muted)', fontStyle: app.notes ? 'normal' : 'italic', fontSize: '11.5px' }}>
-                              {app.notes || '+ Add notes or follow-up date'}
-                            </span>
-                            <MessageSquare size={12} color="var(--text-muted)" />
-                          </div>
-                        )}
-                      </div>
-
-                      {/* Date & Movement Footer */}
-                      <div
-                        style={{
-                          display: 'flex',
-                          alignItems: 'center',
-                          justifyContent: 'space-between',
-                          borderTop: '1px solid var(--border-subtle)',
-                          paddingTop: '8px',
-                          marginTop: '2px',
-                        }}
-                        onClick={e => e.stopPropagation()}
-                      >
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '4px', fontSize: '11px', color: 'var(--text-muted)' }}>
-                          <Calendar size={11} />
-                          <span>{app.nextFollowUpDate ? `Follow-up: ${app.nextFollowUpDate}` : new Date(app.updatedAt).toLocaleDateString()}</span>
-                        </div>
-
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '2px' }}>
-                          {stageIndex > 0 && (
-                            <button
-                              className="btn-ghost"
-                              style={{ padding: '2px 4px' }}
-                              title={`Move back to ${STAGES[stageIndex - 1].label}`}
-                              onClick={() => onUpdateStage(app.id, STAGES[stageIndex - 1].id)}
-                            >
-                              <ChevronLeft size={14} />
-                            </button>
-                          )}
-
-                          <a
-                            href={app.job.employerApplyUrl || app.job.originalSourceUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="btn-ghost"
-                            style={{ padding: '2px 4px' }}
-                            title="Open career page"
-                          >
-                            <ExternalLink size={12} />
-                          </a>
-
-                          {stageIndex < STAGES.length - 1 && (
-                            <button
-                              className="btn-ghost"
-                              style={{ padding: '2px 4px' }}
-                              title={`Advance to ${STAGES[stageIndex + 1].label}`}
-                              onClick={() => onUpdateStage(app.id, STAGES[stageIndex + 1].id)}
-                            >
-                              <ChevronRight size={14} />
-                            </button>
-                          )}
-                        </div>
-                      </div>
-                    </div>
-                  ))
-                )}
-              </div>
+            <div className="index-tracker-summary-item" key={stage.id}>
+              <span className="index-stage-marker" style={{ background: stage.color }} aria-hidden="true" />
+              <span>{stage.label}</span>
+              <strong>{String(count).padStart(2, '0')}</strong>
             </div>
           )
         })}
       </div>
+
+      {applications.length === 0 ? (
+        <section className="index-empty-state" aria-labelledby="tracker-empty-title">
+          <BriefcaseBusiness size={28} aria-hidden="true" />
+          <p className="index-eyebrow">NO APPLICATIONS YET</p>
+          <h2 id="tracker-empty-title">Your pipeline begins with a role.</h2>
+          <p>Save a role or add it to the tracker from Discover when you submit an application.</p>
+        </section>
+      ) : (
+        <div className="index-tracker-board" aria-label="Applications by stage">
+          {STAGES.map(stageObj => {
+            const stageApps = applications.filter(app => app.stage === stageObj.id)
+            const stageIndex = getStageIndex(stageObj.id)
+
+            return (
+              <section key={stageObj.id} className="index-tracker-column" aria-labelledby={`tracker-stage-${stageObj.id}`}>
+                <header className="index-tracker-column-header">
+                  <div>
+                    <span className="index-stage-marker" style={{ background: stageObj.color }} aria-hidden="true" />
+                    <h2 id={`tracker-stage-${stageObj.id}`}>{stageObj.label}</h2>
+                  </div>
+                  <span className="index-tracker-count">{String(stageApps.length).padStart(2, '0')}</span>
+                </header>
+                <p className="index-tracker-stage-description">{stageObj.description}</p>
+
+                <div className="index-tracker-cards">
+                  {stageApps.length === 0 ? (
+                    <p className="index-tracker-empty">No records</p>
+                  ) : (
+                    stageApps.map(app => (
+                      <article key={app.id} className="index-tracker-card">
+                        <header className="index-tracker-card-heading">
+                          <div>
+                            <p className="job-employer-name">{app.job.employer}</p>
+                            <h3>
+                              <button type="button" className="index-record-title" onClick={() => onSelectJob(app.job)}>
+                                {app.job.title}
+                              </button>
+                            </h3>
+                          </div>
+                          <button
+                            className="btn-ghost index-delete-application"
+                            type="button"
+                            aria-label={`Delete ${app.job.title} from tracker`}
+                            title="Delete from tracker"
+                            onClick={() => onDeleteApplication(app.id)}
+                          >
+                            <Trash2 size={15} aria-hidden="true" />
+                          </button>
+                        </header>
+
+                        {app.job.location && <p className="index-tracker-location">{app.job.location}</p>}
+
+                        <div className="index-tracker-notes">
+                          {editingNoteId === app.id ? (
+                            <div className="index-note-editor">
+                              <label htmlFor={`application-notes-${app.id}`}>Application notes</label>
+                              <textarea
+                                id={`application-notes-${app.id}`}
+                                rows={3}
+                                value={noteDraft}
+                                onChange={e => setNoteDraft(e.target.value)}
+                                placeholder="Referral contact, interview details, next steps…"
+                              />
+                              <div>
+                                <button className="btn-ghost" type="button" onClick={() => setEditingNoteId(null)}>Cancel</button>
+                                <button className="btn-primary" type="button" onClick={() => handleSaveNotes(app.id)}>Save note</button>
+                              </div>
+                            </div>
+                          ) : (
+                            <div className="index-note-display">
+                              <p>{app.notes || 'No notes added yet.'}</p>
+                              <button
+                                className="btn-ghost"
+                                type="button"
+                                onClick={() => handleStartEditNotes(app)}
+                                aria-label={`Edit notes for ${app.job.title}`}
+                              >
+                                <MessageSquare size={14} aria-hidden="true" />
+                                <span>{app.notes ? 'Edit notes' : 'Add notes'}</span>
+                              </button>
+                            </div>
+                          )}
+                        </div>
+
+                        <footer className="index-tracker-card-footer">
+                          <div className="index-tracker-date">
+                            <Calendar size={13} aria-hidden="true" />
+                            <span>{app.nextFollowUpDate ? `Follow-up: ${app.nextFollowUpDate}` : `Updated ${new Date(app.updatedAt).toLocaleDateString()}`}</span>
+                          </div>
+                          <div className="index-tracker-controls" aria-label={`Move ${app.job.title}`}>
+                            {stageIndex > 0 && (
+                              <button
+                                className="btn-ghost"
+                                type="button"
+                                aria-label={`Move ${app.job.title} back to ${STAGES[stageIndex - 1].label}`}
+                                onClick={() => onUpdateStage(app.id, STAGES[stageIndex - 1].id)}
+                              >
+                                <ChevronLeft size={15} aria-hidden="true" />
+                              </button>
+                            )}
+                            <a
+                              href={app.job.employerApplyUrl || app.job.originalSourceUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="btn-ghost"
+                              aria-label={`Open source for ${app.job.title}`}
+                            >
+                              <ExternalLink size={14} aria-hidden="true" />
+                            </a>
+                            {stageIndex < STAGES.length - 1 && (
+                              <button
+                                className="btn-ghost"
+                                type="button"
+                                aria-label={`Move ${app.job.title} forward to ${STAGES[stageIndex + 1].label}`}
+                                onClick={() => onUpdateStage(app.id, STAGES[stageIndex + 1].id)}
+                              >
+                                <ChevronRight size={15} aria-hidden="true" />
+                              </button>
+                            )}
+                          </div>
+                        </footer>
+                      </article>
+                    ))
+                  )}
+                </div>
+              </section>
+            )
+          })}
+        </div>
+      )}
     </div>
   )
 }
