@@ -3,6 +3,7 @@ import { AlertTriangle, ArrowUpRight, Bookmark, CheckCircle2, Clock3, Info, Plus
 import type { DailyDigest, JobDigestItem } from '../../types/digest'
 import { jobRepository } from '../../services/storage/jobRepository'
 import { getFeedUrl } from '../../utils/feedUrl'
+import { isPublishedCatalog } from '../../utils/publishedCatalog'
 
 interface DigestViewProps {
   initialDigest?: DailyDigest
@@ -84,6 +85,7 @@ export const DigestView: React.FC<DigestViewProps> = ({ initialDigest, onToggleS
       ])
       if (!responses[0].ok) throw new Error('Jobs feed returned HTTP ' + responses[0].status)
       const remoteJobs: unknown = await responses[0].json()
+      if (!isPublishedCatalog(remoteJobs)) throw new Error('Published jobs feed has an invalid shape')
       let remoteDigest: DailyDigest | undefined
       if (responses[1].ok) {
         remoteDigest = (await responses[1].json()) as DailyDigest
