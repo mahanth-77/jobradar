@@ -97,7 +97,7 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
   const [onlyExactJobPages, setOnlyExactJobPages] = useState(false)
   const [provenanceFilter, setProvenanceFilter] = useState<'all' | 'live' | 'sample'>('all')
   const [sortBy, setSortBy] = useState<'newest' | 'employer'>('newest')
-  const [currentPage, setCurrentPage] = useState(1)
+  const [requestedPage, setCurrentPage] = useState(1)
   const PAGE_SIZE = 40
 
   React.useEffect(() => {
@@ -112,11 +112,7 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
     const baseRoles = onlyTargetCriteria
       ? activeSWE.filter(j => isTargetEligibleRole(j))
       : activeSWE
-    // This count must use the exact same predicate as the Freshers shortcut.
-    // Counting raw fresherCategory values can include conflicting legacy internship records.
-    const confirmedFresher = baseRoles.filter(job => isFresherEligible(job)).length
     let confirmed0to2 = 0
-    let eligibleInternships = 0
     let unspecifiedExp = 0
     let notFresher = 0
     let indiaExplicit = 0
@@ -126,7 +122,6 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
     for (const job of baseRoles) {
       const cat = job.fresherCategory || classifyJobFresherCategory(job)
       if (cat === 'confirmed_0_to_2_yoe') confirmed0to2++
-      else if (cat === 'eligible_internship') eligibleInternships++
       else if (cat === 'experience_not_specified') unspecifiedExp++
       else if (cat === 'not_fresher_eligible') notFresher++
 
@@ -146,9 +141,7 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
     return {
       totalActiveSWE: baseRoles.length,
       graduates2026,
-      confirmedFresher,
       confirmed0to2,
-      eligibleInternships,
       unspecifiedExp,
       notFresher,
       indiaExplicit,
@@ -243,8 +236,10 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
     provenanceFilter !== 'all'
 
   // Filter pipeline
-  const filteredJobs = useMemo(() => {
-    return jobs.filter(job => {
+  const { filteredJobs, confirmedFresher, eligibleInternships } = useMemo(() => {
+    let confirmedFresher = 0
+    let eligibleInternships = 0
+    const filteredJobs = jobs.filter(job => {
       // Search text query
       if (searchQuery.trim()) {
         const q = searchQuery.toLowerCase()
@@ -263,14 +258,20 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
       }
 
       // Experience level filter
-      if (selectedExperience.length > 0 && !selectedExperience.includes(job.experienceLevel)) {
+      if (selectedExperience.length > 0 && !selectedExperience.some(level =>
+        level === 'fresher_0_yoe' ? isFresherEligible(job) : level === job.experienceLevel
+      )) {
         return false
       }
 
       // Fresher category filter
       if (selectedFresherCategories.length > 0) {
         const cat = job.fresherCategory || classifyJobFresherCategory(job)
-        if (!selectedFresherCategories.includes(cat)) {
+        if (!selectedFresherCategories.some(selected => {
+          if (selected === 'confirmed_fresher_new_grad') return isFresherEligible(job)
+          if (selected === 'eligible_internship') return isInternshipEligible(job)
+          return selected === cat
+        })) {
           return false
         }
       }
@@ -321,18 +322,8 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
         return false
       }
 
-      // Discrete Freshers (0 YOE) filter
-      if (onlyFreshers && !isFresherEligible(job)) {
-        return false
-      }
-
       // Discrete 0-2 YOE filter
       if (only0To2Yoe && !is0To2YoeEligible(job)) {
-        return false
-      }
-
-      // Discrete Internships filter
-      if (onlyInternships && !isInternshipEligible(job)) {
         return false
       }
 
@@ -363,6 +354,15 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
         if (!isJava) return false
       }
 
+      // Count the full intersection before sorting or slicing a page. Each
+      // shortcut includes all other active filters, including the other shortcut.
+      const fresher = isFresherEligible(job)
+      const internship = isInternshipEligible(job)
+      if (onlyFreshers && !fresher) return false
+      if (onlyInternships && !internship) return false
+      if (fresher) confirmedFresher++
+      if (internship) eligibleInternships++
+
       // Optional early-career filter. Off by default so Discover shows all
       // relevant software jobs regardless of experience or graduation year.
       if (onlyTargetCriteria) {
@@ -384,6 +384,7 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
       }
       return a.employer.localeCompare(b.employer)
     })
+    return { filteredJobs, confirmedFresher, eligibleInternships }
   }, [
     jobs,
     searchQuery,
@@ -409,6 +410,7 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
   ])
 
   const totalPages = Math.max(1, Math.ceil(filteredJobs.length / PAGE_SIZE))
+  const currentPage = Math.min(requestedPage, totalPages)
   const paginatedJobs = useMemo(() => {
     const start = (currentPage - 1) * PAGE_SIZE
     return filteredJobs.slice(start, start + PAGE_SIZE)
@@ -516,7 +518,7 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
           }}
         >
           <div style={{ fontSize: '10.5px', color: 'var(--accent-cyan)', textTransform: 'uppercase', fontWeight: 600 }}>Confirmed fresher (0 YOE)</div>
-          <div style={{ fontSize: '18px', fontWeight: 700, color: 'var(--accent-cyan)', marginTop: '2px' }}>{metrics.confirmedFresher}</div>
+          <div style={{ fontSize: '18px', fontWeight: 700, color: 'var(--accent-cyan)', marginTop: '2px' }}>{confirmedFresher}</div>
           <div style={{ fontSize: '10px', color: 'var(--text-muted)' }}>0 YOE / GET / Degree Holders</div>
         </button>
 
@@ -560,7 +562,7 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
           }}
         >
           <div style={{ fontSize: '10.5px', color: '#c084fc', textTransform: 'uppercase', fontWeight: 600 }}>SWE Internships</div>
-          <div style={{ fontSize: '18px', fontWeight: 700, color: '#c084fc', marginTop: '2px' }}>{metrics.eligibleInternships}</div>
+          <div style={{ fontSize: '18px', fontWeight: 700, color: '#c084fc', marginTop: '2px' }}>{eligibleInternships}</div>
           <div style={{ fontSize: '10px', color: 'var(--text-muted)' }}>Enrolled student status</div>
         </button>
 
@@ -702,7 +704,7 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
               setCurrentPage(1)
             }}
           >
-            🐣 Freshers (0 YOE) ({metrics.confirmedFresher})
+            🐣 Freshers (0 YOE) ({confirmedFresher})
           </button>
           <button
             type="button"
@@ -722,7 +724,7 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
               setCurrentPage(1)
             }}
           >
-            🎒 Internships ({metrics.eligibleInternships})
+            🎒 Internships ({eligibleInternships})
           </button>
           <button
             type="button"
@@ -1008,7 +1010,7 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
                 <button
                   type="button"
                   className="btn-secondary"
-                  onClick={() => setCurrentPage(p => Math.max(1, p - 1))}
+                  onClick={() => setCurrentPage(currentPage - 1)}
                   disabled={currentPage === 1}
                   style={{
                     opacity: currentPage === 1 ? 0.4 : 1,
@@ -1035,7 +1037,7 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
                 <button
                   type="button"
                   className="btn-secondary"
-                  onClick={() => setCurrentPage(p => Math.min(totalPages, p + 1))}
+                  onClick={() => setCurrentPage(currentPage + 1)}
                   disabled={currentPage === totalPages}
                   style={{
                     opacity: currentPage === totalPages ? 0.4 : 1,

@@ -165,6 +165,21 @@ describe('Complete Company Coverage & 2026 Batch Eligibility Verification', () =
       expect(isFresherEligible(legacyGraduate)).toBe(true)
     })
 
+    it.each<Partial<JobListing>>([
+      { experienceLevel: '1_to_2_yoe' },
+      { eligibility: { acceptsFreshers: false, accepts2026Grads: false, summary: '', sourceQuote: '' } },
+      { fresherCategory: undefined, title: 'Software Engineer', description: 'Software internship program.' },
+      { experienceLabel: 'Early-career — experience required' },
+      { isExperienceUnspecified: true },
+      { fresherCategory: 'experience_not_specified' },
+      { fresherCategory: 'confirmed_0_to_2_yoe' },
+    ])('rejects conflicting experience evidence despite a graduate label: %o', conflict => {
+      expect(isFresherEligible({
+        experienceLevel: 'fresher_0_yoe', experienceLabel: 'Confirmed fresher/new-grad',
+        fresherCategory: 'confirmed_fresher_new_grad', ...conflict,
+      })).toBe(false)
+    })
+
     it('excludes enrollment-required internships from the confirmed fresher filter', () => {
       const enrollmentRequiredInternship: Partial<JobListing> = {
         title: 'Software Engineering Intern',

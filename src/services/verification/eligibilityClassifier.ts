@@ -859,9 +859,21 @@ export function isFresherEligible(job: Partial<JobListing>): boolean {
   // Use the same mutually exclusive category partition as the rest of the
   // eligibility system. This preserves explicit legacy experienceLevel data
   // while ensuring internship classification takes precedence.
-  if (classifyPrimaryEligibilityCategory(job) !== 'confirmed_fresher_new_grad') {
+  if (classifyPrimaryEligibilityCategory(job) !== 'confirmed_fresher_new_grad' || isInternshipEligible(job)) {
     return false
   }
+
+  // A cached graduate label can survive a later, conflicting classification.
+  if (
+    job.isExperienceUnspecified ||
+    job.experienceLevel === 'experience_not_specified' ||
+    job.fresherCategory === 'experience_not_specified' ||
+    job.experienceLabel === 'Experience not specified' ||
+    job.experienceLevel === '1_to_2_yoe' ||
+    job.fresherCategory === 'confirmed_0_to_2_yoe' ||
+    job.experienceLabel === 'Early-career — experience required' ||
+    job.eligibility?.acceptsFreshers === false
+  ) return false
 
   // A fresher label cannot override a positive experience requirement unless
   // the employer explicitly says freshers are accepted.

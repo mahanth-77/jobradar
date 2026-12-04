@@ -373,6 +373,65 @@ describe('DiscoverView default all-experience feed', () => {
     expect(screen.queryByText('InternshipCorp')).not.toBeInTheDocument()
   })
 
+  const graduateEvidence = {
+    summary: 'Open to new graduates.', sourceQuote: 'No experience required.',
+    acceptsFreshers: true, accepts2026Grads: false,
+  }
+
+  it('counts the searched Freshers population across pages and sort orders', () => {
+    const jobs = Array.from({ length: 42 }, (_, i) => softwareJob({
+      id: String(i),
+      employer: i === 41 ? 'Other' : `Match ${String(40 - i).padStart(2, '0')}`,
+      experienceLevel: 'fresher_0_yoe',
+      experienceLabel: 'Confirmed fresher/new-grad',
+      isExperienceUnspecified: false,
+      eligibility: graduateEvidence,
+      employmentType: i === 40 ? 'full_time' : 'graduate_program',
+    }))
+    render(<DiscoverView jobs={jobs} savedJobIds={[]} onToggleSave={vi.fn()} onTrackApplication={vi.fn()} />)
+    fireEvent.change(screen.getByPlaceholderText(/search roles/i), { target: { value: 'Match' } })
+    fireEvent.click(screen.getByRole('button', { name: /Freshers \(0 YOE\) \(41\)/ }))
+    expect(screen.getByText('41 of 42 roles shown')).toBeInTheDocument()
+    expect(screen.getAllByTitle('Save job')).toHaveLength(40)
+    fireEvent.click(screen.getByText('Next'))
+    expect(screen.getByText('Match 00')).toBeInTheDocument()
+    fireEvent.change(screen.getByRole('combobox'), { target: { value: 'employer' } })
+    expect(screen.getByText('Match 40')).toBeInTheDocument()
+    expect(screen.getByText('41 of 42 roles shown')).toBeInTheDocument()
+    fireEvent.click(screen.getByText(/Full-Time Roles/))
+    expect(screen.getByText('1 of 42 roles shown')).toBeInTheDocument()
+    expect(screen.getByText('Match 00')).toBeInTheDocument()
+    expect(screen.getByText(/Freshers \(0 YOE\) \(1\)/)).toBeInTheDocument()
+  })
+
+  it('uses internship evidence and legacy levels across classification chips', () => {
+    const graduate = softwareJob({
+      employer: 'GraduateCorp',
+      experienceLevel: 'fresher_0_yoe',
+      isExperienceUnspecified: false,
+      eligibility: graduateEvidence,
+      experienceLabel: 'Confirmed fresher/new-grad',
+    })
+    const intern: JobListing = {
+      ...graduate,
+      id: 'intern',
+      employer: 'StudentCorp',
+      experienceLabel: 'Internship — enrollment required',
+      fresherCategory: 'confirmed_fresher_new_grad',
+    }
+    render(<DiscoverView jobs={[graduate, intern]} savedJobIds={[]} onToggleSave={vi.fn()} onTrackApplication={vi.fn()} />)
+    for (const name of ['🎓 Confirmed fresher/new-grad', 'Fresher (0 YOE)']) {
+      const chip = screen.getByRole('button', { name })
+      fireEvent.click(chip)
+      expect(screen.getByText('GraduateCorp')).toBeInTheDocument()
+      expect(screen.queryByText('StudentCorp')).not.toBeInTheDocument()
+      fireEvent.click(chip)
+    }
+    fireEvent.click(screen.getByRole('button', { name: '🎒 Internships (1)' }))
+    expect(screen.getByText('StudentCorp')).toBeInTheDocument()
+    expect(screen.queryByText('GraduateCorp')).not.toBeInTheDocument()
+  })
+
   it('restores all relevant software jobs when the early-career filter is turned off', () => {
     renderFeed()
     const toggle = screen.getByTestId('filter-early-career-only')
