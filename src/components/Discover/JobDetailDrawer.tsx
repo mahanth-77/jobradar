@@ -50,7 +50,7 @@ export const JobDetailDrawer: React.FC<JobDetailDrawerProps> = ({
   onCloseRef.current = onClose
 
   useEffect(() => {
-    if (!isOpen || !job) return
+    if (!isOpen || !job?.id) return
 
     const previousActiveElement = document.activeElement instanceof HTMLElement
       ? document.activeElement
@@ -80,7 +80,7 @@ export const JobDetailDrawer: React.FC<JobDetailDrawerProps> = ({
       if (event.shiftKey && (document.activeElement === first || !panel.contains(document.activeElement))) {
         event.preventDefault()
         last.focus()
-      } else if (!event.shiftKey && document.activeElement === last) {
+      } else if (!event.shiftKey && (document.activeElement === last || !panel.contains(document.activeElement))) {
         event.preventDefault()
         first.focus()
       }
