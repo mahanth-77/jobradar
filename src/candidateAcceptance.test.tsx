@@ -350,7 +350,6 @@ describe('Candidate Acceptance Testing (2026 BTech CSE India Profile)', () => {
     try {
       render(
         <DigestView
-          initialDigest={mockDigest}
           onToggleSaveJob={vi.fn()}
           onTrackApplication={vi.fn()}
           savedJobIds={[]}
