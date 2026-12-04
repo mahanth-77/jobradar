@@ -21,7 +21,7 @@ describe('TrackerView — Requisition Index', () => {
     render(<TrackerView applications={[]} onUpdateStage={vi.fn()} onUpdateNotes={vi.fn()} onDeleteApplication={vi.fn()} onSelectJob={vi.fn()} />)
     expect(screen.getByRole('heading', { name: 'Your pipeline begins with a role.' })).toBeInTheDocument()
     expect(screen.getByLabelText('Application stage summary')).toBeInTheDocument()
-    expect(screen.getByText('00')).toBeInTheDocument()
+    expect(screen.getAllByText('00').length).toBeGreaterThan(0)
   })
 
   it('preserves details, notes, stage movement, external source and delete actions', () => {
