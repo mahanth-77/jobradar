@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import type { ActiveTab } from './components/Layout/Sidebar'
 import { Sidebar } from './components/Layout/Sidebar'
 import { TopNavbar } from './components/Layout/TopNavbar'
@@ -13,6 +13,7 @@ import { CompanyDirectoryView } from './components/CompanyDirectory/CompanyDirec
 import { JobDetailDrawer } from './components/Discover/JobDetailDrawer'
 import { jobRepository } from './services/storage/jobRepository'
 import { getFeedUrl } from './utils/feedUrl'
+import { isPublishedCatalog, type PublishedCatalogState } from './utils/publishedCatalog'
 import type { JobListing } from './types/job'
 import type { JobApplication, ApplicationStage, CandidatePreferences } from './types/application'
 import type { JobSource } from './types/source'
@@ -44,6 +45,8 @@ export function App() {
   // Selected job for universal modal/drawer
   const [selectedJobForDrawer, setSelectedJobForDrawer] = useState<JobListing | null>(null)
   const [isLoading, setIsLoading] = useState(true)
+  const [catalogState, setCatalogState] = useState<PublishedCatalogState>('uninitialized')
+  const pendingCatalog = useRef<Promise<void> | null>(null)
 
   // Load state from repository on mount
   const refreshAllData = async () => {
@@ -75,29 +78,50 @@ export function App() {
     }
   }
 
-  const hydrateRemoteFeed = async () => {
-    try {
-      const res = await fetch(getFeedUrl('latest-jobs.json'))
-      if (!res.ok) return
-      const remoteJobs = await res.json()
-      let remoteDigest: unknown
+  const hydrateRemoteFeed = () => {
+    if (pendingCatalog.current) return pendingCatalog.current
+    setCatalogState('loading')
+
+    const request = (async () => {
       try {
-        const dRes = await fetch(getFeedUrl('latest-digest.json'))
-        if (dRes.ok) remoteDigest = await dRes.json()
+        const response = await fetch(getFeedUrl('latest-jobs.json'), {
+          cache: 'no-cache',
+          signal: AbortSignal.timeout(30_000),
+        })
+        if (!response.ok) throw new Error('Published catalog request failed')
+        const remoteJobs: unknown = await response.json()
+        if (!isPublishedCatalog(remoteJobs)) throw new Error('Invalid published catalog')
+
+        // A genuinely empty shared catalog does not replace this browser's jobs.
+        if (remoteJobs.length > 0) {
+          let remoteDigest: unknown
+          try {
+            const digestResponse = await fetch(getFeedUrl('latest-digest.json'), {
+              signal: AbortSignal.timeout(5_000),
+            })
+            if (digestResponse.ok) remoteDigest = await digestResponse.json()
+          } catch {
+            // The optional digest does not determine the catalog state.
+          }
+          await jobRepository.reconcileRemoteFeed(remoteJobs, remoteDigest)
+          await refreshAllData()
+        }
+        document.body.setAttribute('data-feed-hydrated', 'true')
+        setCatalogState(remoteJobs.length ? 'loaded' : 'empty')
       } catch {
-        // A missing digest does not prevent job hydration.
+        setCatalogState('failed')
       }
-      await jobRepository.reconcileRemoteFeed(remoteJobs, remoteDigest)
-      await refreshAllData()
-      document.body.setAttribute('data-feed-hydrated', 'true')
-    } catch {
-      // The public feed can be retried when connectivity returns.
-    }
+    })().finally(() => {
+      pendingCatalog.current = null
+    })
+    pendingCatalog.current = request
+    return request
   }
 
   useEffect(() => {
-    refreshAllData()
-    hydrateRemoteFeed()
+    void refreshAllData()
+      .catch(error => console.warn('[JobRadar] Could not read local data:', error))
+      .then(hydrateRemoteFeed)
   }, [])
 
   // Action handlers
@@ -167,6 +191,7 @@ export function App() {
   const handleResetPersonalData = async () => {
     if (!window.confirm('Permanently delete bookmarks, application tracking records, notes, and custom preferences stored in this browser?')) return
 
+    await pendingCatalog.current
     await jobRepository.resetPersonalData()
     setSelectedJobForDrawer(null)
     document.body.removeAttribute('data-feed-hydrated')
@@ -184,7 +209,7 @@ export function App() {
 
   if (isLoading) {
     return (
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: '100vh', background: 'var(--bg-app)', color: 'var(--accent-cyan)' }}>
+      <div role="status" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: '100vh', background: 'var(--bg-app)', color: 'var(--accent-cyan)' }}>
         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '12px' }}>
           <div style={{ width: '32px', height: '32px', border: '3px solid rgba(56, 189, 248, 0.2)', borderTopColor: 'var(--accent-cyan)', borderRadius: '50%', animation: 'spin 0.8s linear infinite' }} />
           <span style={{ fontSize: '13px', fontFamily: 'var(--font-mono)' }}>Initializing JobRadar...</span>
@@ -214,6 +239,8 @@ export function App() {
         {activeTab === 'discover' && (
           <DiscoverView
             jobs={jobs}
+            catalogState={catalogState}
+            onRetryCatalog={hydrateRemoteFeed}
             savedJobIds={savedJobIds}
             initialSearchQuery={discoverInitialQuery}
             onToggleSave={handleToggleSave}

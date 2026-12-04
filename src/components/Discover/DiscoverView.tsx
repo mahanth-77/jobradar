@@ -25,11 +25,14 @@ import {
   isInternshipEligible,
   isUnspecifiedExpEligible,
 } from '../../services/verification/eligibilityClassifier'
+import type { PublishedCatalogState } from '../../utils/publishedCatalog'
 import { JobCard } from './JobCard'
 import { JobDetailDrawer } from './JobDetailDrawer'
 
 interface DiscoverViewProps {
   jobs: JobListing[]
+  catalogState?: PublishedCatalogState
+  onRetryCatalog?: () => void
   savedJobIds: string[]
   initialSearchQuery?: string
   onToggleSave: (jobId: string) => void
@@ -72,6 +75,8 @@ const FRESHER_CATEGORY_OPTIONS: { id: FresherCategory; label: string }[] = [
 
 export const DiscoverView: React.FC<DiscoverViewProps> = ({
   jobs,
+  catalogState = 'loaded',
+  onRetryCatalog,
   savedJobIds,
   initialSearchQuery = '',
   onToggleSave,
@@ -416,8 +421,30 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
     return filteredJobs.slice(start, start + PAGE_SIZE)
   }, [filteredJobs, currentPage])
 
+  const catalogMessage = catalogState === 'failed'
+    ? 'Could not load the published job catalog.'
+    : catalogState === 'empty'
+      ? 'The published job catalog currently has no available records.'
+      : 'Loading the published job catalog…'
+  const catalogNotice = catalogState !== 'loaded' && (
+    <div className="demo-banner catalog-notice">
+      <div role={catalogState === 'failed' ? 'alert' : 'status'}>
+        <strong>{catalogMessage}</strong>
+        {jobs.length > 0 && <p>Jobs already stored in this browser are shown below.</p>}
+      </div>
+      {catalogState === 'failed' && onRetryCatalog && (
+        <button type="button" className="btn-secondary" onClick={onRetryCatalog}>Retry catalog loading</button>
+      )}
+    </div>
+  )
+
+  if (catalogNotice && jobs.length === 0) {
+    return <div className="view-content-area">{catalogNotice}</div>
+  }
+
   return (
     <div className="view-content-area">
+      {catalogNotice}
       {/* URL Audit & Integrity Banner */}
       <div className="demo-banner">
         <div className="demo-banner-left">
@@ -962,15 +989,19 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
         >
           <SlidersHorizontal size={36} color="var(--text-muted)" />
           <h3 style={{ fontSize: '16px', fontWeight: 600, color: 'var(--text-primary)' }}>
-            No opportunities match your selected criteria
+            {catalogState === 'loaded' ? 'No jobs match your current filters' : 'No locally stored jobs match your current filters'}
           </h3>
-          <p style={{ fontSize: '13px', color: 'var(--text-secondary)', maxWidth: '440px' }}>
-            Try broadening your search query, selecting additional categories, or clearing remote and experience filters.
-          </p>
-          <button className="btn-secondary" onClick={resetAllFilters} style={{ marginTop: '8px' }}>
-            <RotateCcw size={14} />
-            <span>Clear All Active Filters</span>
-          </button>
+          {catalogState === 'loaded' && (
+            <>
+              <p style={{ fontSize: '13px', color: 'var(--text-secondary)', maxWidth: '440px' }}>
+                The catalog loaded successfully. Clear filters to see more jobs.
+              </p>
+              <button type="button" className="btn-secondary" onClick={resetAllFilters} style={{ marginTop: '8px' }}>
+                <RotateCcw size={14} />
+                <span>Clear All Active Filters</span>
+              </button>
+            </>
+          )}
         </div>
       ) : (
         <>
