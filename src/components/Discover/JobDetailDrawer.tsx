@@ -63,15 +63,25 @@ export const JobDetailDrawer: React.FC<JobDetailDrawerProps> = ({
   const strictLabel = getStrictEligibilityLabel(job)
   const indiaEligible = isIndiaEligible(job)
   const indiaEval = evaluateIndiaEligibility(job)
+  const verificationCheckedAt = job.verificationRecord?.checkedAt && Number.isFinite(Date.parse(job.verificationRecord.checkedAt))
+    ? new Date(job.verificationRecord.checkedAt).toLocaleString()
+    : undefined
+  const hasIndependentUrlCheck = Boolean(
+    job.verificationRecord &&
+    !job.verificationRecord.isSampleData &&
+    job.verificationRecord.originalUrl === job.originalSourceUrl
+  )
 
   return (
-    <div className="drawer-backdrop" onClick={onClose}>
+    <div className="drawer-backdrop job-detail-backdrop" onClick={onClose}>
       <aside
-        className="drawer-panel"
+        className="drawer-panel job-detail-panel"
         onClick={e => e.stopPropagation()}
-        aria-label="Job details panel"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="job-detail-title"
       >
-        <div className="drawer-header">
+        <div className="drawer-header job-detail-header">
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
               <span className="job-employer-name">{job.employer}</span>
@@ -92,7 +102,7 @@ export const JobDetailDrawer: React.FC<JobDetailDrawerProps> = ({
                 </span>
               )}
             </div>
-            <h2 style={{ fontSize: '18px', fontWeight: 700, color: 'var(--text-primary)', marginTop: '4px' }}>
+            <h2 id="job-detail-title" className="job-detail-title" style={{ fontSize: '18px', fontWeight: 700, color: 'var(--text-primary)', marginTop: '4px' }}>
               {job.title}
             </h2>
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginTop: '8px', flexWrap: 'wrap' }}>
@@ -135,7 +145,7 @@ export const JobDetailDrawer: React.FC<JobDetailDrawerProps> = ({
           </button>
         </div>
 
-        <div className="drawer-content">
+        <div className="drawer-content job-detail-content">
           {/* 2026 Batch Graduate Notice */}
           {(job.eligibility?.accepts2026Grads || job.experienceLevel === '2026_graduate') && (
             <div
@@ -203,7 +213,7 @@ export const JobDetailDrawer: React.FC<JobDetailDrawerProps> = ({
           )}
 
           {/* Action Row: Distinct apply & view buttons */}
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px' }}>
+          <div className="job-detail-actions" style={{ display: 'flex', flexWrap: 'wrap', gap: '10px' }}>
             {/* Primary Action Button */}
             {linkDescriptor.isEnabled ? (
               <a
@@ -283,6 +293,7 @@ export const JobDetailDrawer: React.FC<JobDetailDrawerProps> = ({
 
           {/* Verification Status & Provenance Alert */}
           <div
+            className="job-detail-section job-detail-verification"
             style={{
               padding: '14px',
               borderRadius: 'var(--radius-md)',
@@ -332,7 +343,7 @@ export const JobDetailDrawer: React.FC<JobDetailDrawerProps> = ({
           </div>
 
           {/* Strict Experience & Eligibility Evidence */}
-          <div className="evidence-callout">
+          <div className="evidence-callout job-detail-section job-detail-eligibility">
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontWeight: 600, color: 'var(--text-primary)' }}>
               <ShieldCheck size={16} color="var(--accent-cyan)" />
               <span>Eligibility & Evidence Verification</span>
@@ -372,6 +383,7 @@ export const JobDetailDrawer: React.FC<JobDetailDrawerProps> = ({
 
           {/* Remote, Geographic Restrictions & India Eligibility */}
           <div
+            className="job-detail-section job-detail-geography"
             style={{
               padding: '14px',
               borderRadius: 'var(--radius-md)',
@@ -429,7 +441,7 @@ export const JobDetailDrawer: React.FC<JobDetailDrawerProps> = ({
 
           {/* Salary & Deadline details */}
           {(job.salary || job.deadline) && (
-            <div>
+            <div className="job-detail-section job-detail-compensation">
               <h3 style={{ fontSize: '13px', fontWeight: 600, color: 'var(--text-primary)', marginBottom: '8px' }}>
                 Compensation & Timelines
               </h3>
@@ -451,7 +463,7 @@ export const JobDetailDrawer: React.FC<JobDetailDrawerProps> = ({
           )}
 
           {/* Description */}
-          <div>
+          <div className="job-detail-section job-detail-overview">
             <h3 style={{ fontSize: '13px', fontWeight: 600, color: 'var(--text-primary)', marginBottom: '8px' }}>
               Role Overview
             </h3>
@@ -461,7 +473,7 @@ export const JobDetailDrawer: React.FC<JobDetailDrawerProps> = ({
           </div>
 
           {/* Provenance Audit Details */}
-          <div style={{ borderTop: '1px solid var(--border-subtle)', paddingTop: '16px' }}>
+          <div className="job-detail-section job-detail-source" style={{ borderTop: '1px solid var(--border-subtle)', paddingTop: '16px' }}>
             <h3 style={{ fontSize: '13px', fontWeight: 600, color: 'var(--text-primary)', marginBottom: '8px' }}>
               Provenance & Source Integrity
             </h3>
@@ -472,10 +484,37 @@ export const JobDetailDrawer: React.FC<JobDetailDrawerProps> = ({
                 <div>Direct Apply Link: <a href={job.employerApplyUrl} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--accent-cyan)' }}>{job.employerApplyUrl}</a></div>
               )}
             </div>
+            <div className="job-detail-source-facts" aria-label="Source record details">
+              <div><span>Source ID</span><strong>{job.sourceId}</strong></div>
+              <div><span>Source job ID</span><strong>{job.sourceJobId}</strong></div>
+              <div><span>Destination type</span><strong>{job.destinationType.replace(/_/g, ' ')}</strong></div>
+              {hasIndependentUrlCheck ? (
+                <>
+                  <div><span>URL check result</span><strong>{job.verificationRecord!.responseType.replace(/_/g, ' ')}</strong></div>
+                  {job.verificationRecord!.httpStatus !== undefined && (
+                    <div><span>HTTP response</span><strong>{job.verificationRecord!.httpStatus}</strong></div>
+                  )}
+                  {verificationCheckedAt && (
+                    <div><span>URL checked at</span><strong>{verificationCheckedAt}</strong></div>
+                  )}
+                  {job.verificationRecord!.finalUrl && job.verificationRecord!.finalUrl !== job.originalSourceUrl && (
+                    <div className="job-detail-source-final-url">
+                      <span>Observed final URL</span>
+                      <a href={job.verificationRecord!.finalUrl} target="_blank" rel="noopener noreferrer">{job.verificationRecord!.finalUrl}</a>
+                    </div>
+                  )}
+                </>
+              ) : (
+                <div><span>Independent URL check</span><strong>No independent check recorded</strong></div>
+              )}
+            </div>
+            <p className="job-detail-source-note">
+              Employer-board observation and URL reachability checks are separate records. Neither guarantees that applications are still being accepted now.
+            </p>
           </div>
 
           {/* Raw JSON toggle for auditability */}
-          <div>
+          <div className="job-detail-raw-record">
             <button
               className="btn-ghost"
               style={{ width: '100%', justifyContent: 'space-between' }}
