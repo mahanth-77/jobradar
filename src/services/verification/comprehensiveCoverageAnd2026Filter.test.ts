@@ -186,6 +186,29 @@ describe('Complete Company Coverage & 2026 Batch Eligibility Verification', () =
       expect(isFresherEligible(enrollmentRequiredInternship)).toBe(false)
     })
 
+    it('does not mistake a full-time university graduate program for an internship based on the broad category alone', () => {
+      const fullTimeGraduateProgram: Partial<JobListing> = {
+        title: '2027 University Graduate - Software Engineer',
+        verificationStatus: 'Verified',
+        category: 'internship_graduate_program',
+        employmentType: 'graduate_program',
+        experienceLevel: '2026_graduate',
+        experienceLabel: 'Confirmed fresher/new-grad',
+        fresherCategory: 'confirmed_fresher_new_grad',
+        eligibility: {
+          summary: 'Full-time university graduate role.',
+          sourceQuote: 'University Graduate - Software Engineer',
+          accepts2026Grads: true,
+          acceptsFreshers: true,
+          maxExperienceYearsRequired: 0,
+        },
+      }
+
+      expect(classifyPrimaryEligibilityCategory(fullTimeGraduateProgram)).toBe('confirmed_fresher_new_grad')
+      expect(isFresherEligible(fullTimeGraduateProgram)).toBe(true)
+      expect(isInternshipEligible(fullTimeGraduateProgram)).toBe(false)
+    })
+
     it('keeps the fresher filter aligned with the confirmed-fresher classification count', () => {
       const confirmedGraduate: Partial<JobListing> = {
         title: 'Graduate Software Engineer',
