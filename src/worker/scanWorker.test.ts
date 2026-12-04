@@ -272,6 +272,7 @@ describe('scanWorker & Background Ingestion Hardening', () => {
         sourceId: mockSourceA.id,
         itemsProcessed: 1,
         validListings: [replacementJobA],
+        freshListingSourceId: mockSourceA.id,
         errors: [],
         durationMs: 50,
       }),

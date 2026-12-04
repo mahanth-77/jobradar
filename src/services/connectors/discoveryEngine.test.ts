@@ -197,7 +197,7 @@ describe('DiscoveryEngine incomplete retrieval', () => {
       checkHealth: async () => ({ healthy: true, message: 'ok' }),
       fetchListings: async () => ({
         sourceId: source.id, itemsProcessed: 2,
-        validListings: [first, second], errors: [], durationMs: 1,
+        validListings: [first, second], errors: [], durationMs: 1, freshListingSourceId: source.id,
       }),
       verifyListing: async () => ({ isOpen: true }),
     })
@@ -430,6 +430,62 @@ describe('DiscoveryEngine incomplete retrieval', () => {
       vi.useRealTimers()
     }
   })
+
+  it.each(['recovered 429', 'duplicate path', 'failed detail', 'incomplete detail', 'clean board'])(
+    'requires complete Workday board evidence for closure after %s',
+    async scenario => {
+      vi.useFakeTimers()
+      try {
+        vi.resetModules()
+        const { WorkdayConnector } = await import('./workdayConnector')
+        const previous = {
+          ...listing('missing-workday-job'),
+          discoveryRecorded: true as const,
+          lastVerifiedAt: '2026-10-01T00:00:00Z',
+        }
+        await jobRepository.loadRemoteCatalog([previous])
+        const posting = { title: 'Software Engineer', externalPath: '/job/Software-Engineer_R12345' }
+        let boardCalls = 0
+        const fetchFn: typeof fetch = async (_input, init) => {
+          if (init?.method === 'POST') {
+            boardCalls++
+            if (scenario === 'recovered 429' && boardCalls === 1) {
+              return new Response(null, { status: 429, headers: { 'Retry-After': '0' } })
+            }
+            return Response.json({
+              total: 1,
+              jobPostings: scenario === 'duplicate path' ? [posting, posting] : [posting],
+            })
+          }
+          if (scenario === 'failed detail') return new Response(null, { status: 503 })
+          return Response.json(scenario === 'incomplete detail' ? {} : {
+            jobPostingInfo: { title: posting.title, jobDescription: 'Software engineering role.' },
+          })
+        }
+        const connector = new WorkdayConnector({
+          sourceInfo: source, employerName: 'TestCo', tenant: 'test', host: 'wd1',
+          site: 'External', customFetch: fetchFn,
+        })
+        const engine = new DiscoveryEngine()
+        engine.clearConnectors()
+        engine.registerConnector(source.id, connector)
+        const sync = engine.runSync()
+        await vi.advanceTimersByTimeAsync(300)
+        const report = await sync
+        const clean = scenario === 'clean board'
+        expect(report.scans[0].outcome).toBe('success')
+        expect(report.validJobsIngested).toBe(1)
+        expect(report.jobsMarkedClosed).toBe(clean ? 1 : 0)
+        const retained = await jobRepository.getJobById(previous.id)
+        if (!clean) expect(retained).toEqual(previous)
+        const observed = (await jobRepository.getJobs()).find(job => job.sourceJobId === 'R12345')
+        expect(observed?.discoveryRecorded).toBe(true)
+        expect(observed?.lastVerifiedAt).toBe(clean ? report.scans[0].completedAt : undefined)
+      } finally {
+        vi.useRealTimers()
+      }
+    }
+  )
 
   it('does not send queued Workday retries after the engine deadline', async () => {
     vi.useFakeTimers()

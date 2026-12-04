@@ -212,16 +212,22 @@ export class DiscoveryEngine {
       const completedAt = new Date().toISOString()
       const scanDuration = Date.now() - scanStartTime
       result.durationMs = scanDuration
-      const isSuccessfulFetch =
+      const coveredSourceId = result.freshListingSourceId
+      const isFullSourceSync =
+        Boolean(coveredSourceId) &&
+        attempts === 1 &&
         result.errors.length === 0 &&
+        result.retrievalIncomplete !== true &&
+        result.sourceId === connector.sourceInfo.id &&
         result.itemsProcessed > 0 &&
-        result.retrievalIncomplete !== true
+        result.itemsProcessed >= result.validListings.length &&
+        result.validListings.every(job => job.sourceId === coveredSourceId && job.id && job.sourceJobId)
 
       let newCount = 0
       let updatedCount = 0
       let closedCount = 0
 
-      if (!workdayMeasurement && (result.validListings.length > 0 || isSuccessfulFetch)) {
+      if (!workdayMeasurement && (result.validListings.length > 0 || isFullSourceSync)) {
         // Compute content hashes to optimize upsert and track unchanged descriptions
         for (const job of result.validListings) {
           const hashKey = `${job.id}:${job.title}:${(job.description || '').slice(0, 100)}`
@@ -230,13 +236,10 @@ export class DiscoveryEngine {
         }
 
         const upsertResult = await jobRepository.upsertJobs(result.validListings, {
-          sourceId: connector.sourceInfo.id,
-          isFullSourceSync: isSuccessfulFetch,
-          sourceVerification: isSuccessfulFetch && attempts === 1 &&
-            result.sourceId === connector.sourceInfo.id && result.freshListingSourceId &&
-            result.itemsProcessed >= result.validListings.length &&
-            result.validListings.every(job => job.sourceId === result.freshListingSourceId && job.id && job.sourceJobId)
-            ? { sourceId: result.freshListingSourceId, checkedAt: completedAt }
+          sourceId: coveredSourceId ?? connector.sourceInfo.id,
+          isFullSourceSync,
+          sourceVerification: isFullSourceSync && coveredSourceId
+            ? { sourceId: coveredSourceId, checkedAt: completedAt }
             : undefined,
         })
         newCount = upsertResult.inserted
