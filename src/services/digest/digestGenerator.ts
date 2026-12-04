@@ -27,7 +27,7 @@ export function toJobDigestItem(job: JobListing, extra?: { changeSummary?: strin
     isExperienceUnspecified: Boolean(job.isExperienceUnspecified),
     accepts2026Grads: Boolean(job.eligibility?.accepts2026Grads),
     applyUrl: job.employerApplyUrl || job.originalSourceUrl,
-    discoveredAt: job.firstDiscoveredAt || job.lastCheckedAt,
+    discoveredAt: job.discoveryRecorded ? job.firstDiscoveredAt : undefined,
     changeSummary: extra?.changeSummary,
     closureEvidence: extra?.closureEvidence || job.closureEvidence,
   }

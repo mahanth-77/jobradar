@@ -15,7 +15,6 @@ import {
   Code2,
   ChevronDown,
   ChevronUp,
-  Clock,
   Info,
   GraduationCap,
 } from 'lucide-react'
@@ -26,7 +25,7 @@ import {
   isIndiaEligible,
   evaluateIndiaEligibility,
 } from '../../services/verification/eligibilityClassifier'
-import { getJobPostingDateInfo } from '../../services/verification/dateHelper'
+import { JobFreshness } from './JobFreshness'
 
 interface JobDetailDrawerProps {
   job: JobListing | null
@@ -64,7 +63,6 @@ export const JobDetailDrawer: React.FC<JobDetailDrawerProps> = ({
   const strictLabel = getStrictEligibilityLabel(job)
   const indiaEligible = isIndiaEligible(job)
   const indiaEval = evaluateIndiaEligibility(job)
-  const postingDateInfo = getJobPostingDateInfo(job)
 
   return (
     <div className="drawer-backdrop" onClick={onClose}>
@@ -311,14 +309,10 @@ export const JobDetailDrawer: React.FC<JobDetailDrawerProps> = ({
                 {job.verificationStatus === 'Source error' && <AlertOctagon size={16} color="var(--accent-rose)" />}
                 <span>Verification Status: {job.verificationStatus}</span>
               </div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '4px', fontSize: '11px', color: 'var(--text-muted)' }}>
-                <Clock size={12} />
-                <span>Last checked: {new Date(job.lastCheckedAt).toLocaleDateString()}</span>
-              </div>
             </div>
 
             <div style={{ marginTop: '8px', fontSize: '12.5px', color: 'var(--text-secondary)', lineHeight: '1.4' }}>
-              {job.lastVerificationResult}
+              Recorded status evidence: {job.lastVerificationResult}
             </div>
 
             {job.closureEvidence && (
@@ -328,11 +322,12 @@ export const JobDetailDrawer: React.FC<JobDetailDrawerProps> = ({
             )}
 
             <div style={{ marginTop: '10px', paddingTop: '8px', borderTop: '1px solid var(--border-subtle)', display: 'flex', flexDirection: 'column', gap: '4px', fontSize: '11.5px', color: 'var(--text-muted)' }}>
-              <div>• <strong>Official Source Listing:</strong> Confirmed on official employer API ({job.sourceName})</div>
-              <div>• <strong>Original Posting Date:</strong> {postingDateInfo.isKnown ? `${postingDateInfo.postingDate} (${postingDateInfo.displayLabel})` : 'Not disclosed by source ATS (creation timestamp omitted by employer API)'}</div>
-              <div>• <strong>Last Crawler Verification:</strong> {new Date(job.lastCheckedAt).toLocaleDateString()} (Active vacancy confirmed)</div>
-              <div>• <strong>URL Reachability:</strong> {job.destinationType === 'exact_job_page' ? 'Verified direct requisition page' : job.destinationType.replace(/_/g, ' ')}</div>
-              <div>• <strong>Application Availability:</strong> Direct apply form reachable on employer ATS; submission intake subject to employer capacity</div>
+              <JobFreshness job={job} />
+              <div>Separate verification evidence: {job.verificationRecord && !job.verificationRecord.isSampleData &&
+                job.verificationRecord.originalUrl === job.originalSourceUrl
+                ? `${job.verificationRecord.evidenceDetails} (${new Date(job.verificationRecord.checkedAt).toLocaleString()})`
+                : 'No independent check recorded'}</div>
+              <div>Check current application availability with the employer.</div>
             </div>
           </div>
 
@@ -472,8 +467,6 @@ export const JobDetailDrawer: React.FC<JobDetailDrawerProps> = ({
             </h3>
             <div style={{ fontSize: '12px', color: 'var(--text-muted)', display: 'flex', flexDirection: 'column', gap: '4px' }}>
               <div>Source Name: {job.sourceName}</div>
-              <div>First Discovered: {new Date(job.firstDiscoveredAt).toLocaleString()}</div>
-              <div>Last Verified Check: {new Date(job.lastCheckedAt).toLocaleString()}</div>
               <div>Canonical Link: <a href={job.originalSourceUrl} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--accent-cyan)' }}>{job.originalSourceUrl}</a></div>
               {job.employerApplyUrl && job.employerApplyUrl !== job.originalSourceUrl && (
                 <div>Direct Apply Link: <a href={job.employerApplyUrl} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--accent-cyan)' }}>{job.employerApplyUrl}</a></div>

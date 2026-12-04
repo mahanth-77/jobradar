@@ -1,3 +1,4 @@
+import { isCachedListingResponse, hasUnconsumedListingPage } from './listingResponse'
 import type {
   JobListing,
   WorkArrangement,
@@ -214,7 +215,7 @@ export class AshbyJobBoardConnector implements IJobSourceConnector {
     }
   }
 
-  async fetchListings(): Promise<ConnectorScanResult> {
+  async fetchListings(_since?: Date, signal?: AbortSignal): Promise<ConnectorScanResult> {
     const startTime = Date.now()
     const url = `https://api.ashbyhq.com/posting-api/job-board/${this.boardToken}`
     const result: ConnectorScanResult = {
@@ -226,7 +227,9 @@ export class AshbyJobBoardConnector implements IJobSourceConnector {
     }
 
     try {
-      const response = await this.fetchFn(url)
+      const response = await this.fetchFn(url, { cache: 'no-store', signal })
+      if (isCachedListingResponse(response)) result.errors.push('Board response contains cached data')
+      if (hasUnconsumedListingPage(response)) result.errors.push('Board response has unconsumed listings')
       if (!response.ok) {
         result.errors.push(`Ashby API returned HTTP ${response.status} ${response.statusText}`)
         result.durationMs = Date.now() - startTime
@@ -243,10 +246,14 @@ export class AshbyJobBoardConnector implements IJobSourceConnector {
       const rawItems = payload.jobs
       result.itemsProcessed = rawItems.length
 
+      if (new Set(rawItems.map(row => row?.id)).size !== rawItems.length) result.errors.push('Board returned duplicate listing identities')
       const nowIso = new Date().toISOString()
 
       for (const item of rawItems) {
-        if (!item || !item.id || !item.title) continue
+        if (typeof item?.id !== 'string' || !item.id.trim() || typeof item.title !== 'string' || !item.title.trim()) {
+          result.errors.push('Malformed Ashby listing identity or title')
+          continue
+        }
 
         // Skip non-listed jobs if specified
         if (item.isListed === false) continue
@@ -320,7 +327,8 @@ export class AshbyJobBoardConnector implements IJobSourceConnector {
           originalSourceUrl: publicJobPageUrl,
           destinationType: 'exact_job_page',
           isSampleData: false,
-          firstDiscoveredAt: item.publishedAt ? new Date(item.publishedAt).toISOString() : nowIso,
+          firstDiscoveredAt: nowIso,
+          rawMetadata: item.publishedAt ? { publishedAt: item.publishedAt } : undefined,
           lastCheckedAt: nowIso,
           lastChangedAt: nowIso,
           verificationStatus: 'Verified',
@@ -330,6 +338,7 @@ export class AshbyJobBoardConnector implements IJobSourceConnector {
 
         result.validListings.push(listing)
       }
+      if (!result.errors.length) result.freshListingSourceId = this.sourceInfo.id
     } catch (err: unknown) {
       result.errors.push(`Exception syncing Ashby source: ${err instanceof Error ? err.message : String(err)}`)
     }

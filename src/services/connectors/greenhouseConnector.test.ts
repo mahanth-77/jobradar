@@ -79,6 +79,7 @@ describe('Greenhouse Job Board Connector & Verification Pipeline', () => {
           location: { name: 'Home Based - India' },
           absolute_url: 'https://job-boards.greenhouse.io/canonical/jobs/8249005',
           updated_at: '2026-10-18T05:00:00Z',
+          first_published: '2024-03-10T00:00:00Z',
           content: '&lt;p&gt;We are hiring 2025 and 2026 Graduate Software Engineers into engineering teams.&lt;/p&gt;',
           departments: [{ id: 1, name: 'Engineering' }],
         },
@@ -101,12 +102,18 @@ describe('Greenhouse Job Board Connector & Verification Pipeline', () => {
     })
 
     const connector = new GreenhouseJobBoardConnector(TEST_SOURCE, 'canonical', mockFetch)
+    const started = Date.now()
     const result = await connector.fetchListings()
 
     expect(result.validListings.length).toBe(2)
     expect(result.errors.length).toBe(0)
 
     const job1 = result.validListings[0]
+    expect(Date.parse(job1.firstDiscoveredAt!)).toBeGreaterThanOrEqual(started)
+    expect(Date.parse(job1.firstDiscoveredAt!)).toBeLessThanOrEqual(Date.now())
+    expect(result.freshListingSourceId).toBe(job1.sourceId)
+    expect(job1.lastVerifiedAt).toBeUndefined()
+    expect(job1.originalPostingDate).toBe('2024-03-10T00:00:00Z')
     expect(job1.id).toBe('src-greenhouse-canonical-8249005')
     expect(job1.sourceJobId).toBe('8249005')
     expect(job1.employer).toBe('Canonical')

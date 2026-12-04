@@ -126,6 +126,7 @@ describe('WorkdayConnector', () => {
       customFetch: mockFetch as unknown as typeof fetch,
     })
 
+    const started = Date.now()
     const scanResult = await connector.fetchListings()
     expect(scanResult.errors).toHaveLength(0)
     expect(scanResult.itemsProcessed).toBe(2)
@@ -133,6 +134,11 @@ describe('WorkdayConnector', () => {
     expect(scanResult.validListings).toHaveLength(1)
 
     const job = scanResult.validListings[0]
+    expect(Date.parse(job.firstDiscoveredAt!)).toBeGreaterThanOrEqual(started)
+    expect(Date.parse(job.firstDiscoveredAt!)).toBeLessThanOrEqual(Date.now())
+    expect(scanResult.freshListingSourceId).toBe(job.sourceId)
+    expect(job.lastVerifiedAt).toBeUndefined()
+    expect(job.originalPostingDate).toBeUndefined()
     expect(job.title).toBe('Software Development Engineer')
     expect(job.employer).toBe('Adobe')
     expect(job.sourceJobId).toBe('R12345')
@@ -839,6 +845,7 @@ describe('WorkdayConnector', () => {
     })
 
     const result = await connector.fetchListings()
+    expect(result.freshListingSourceId).toBeUndefined()
     expect(listingCalls).toBe(2)
     expect(result.errors).toHaveLength(0)
     expect(result.retrievalIncomplete).not.toBe(true)

@@ -160,6 +160,7 @@ export class DiscoveryEngine {
         errors: [] as string[],
         durationMs: 0,
         retrievalIncomplete: false,
+        freshListingSourceId: undefined as string | undefined,
       }
 
       // Bound each attempt separately, including time spent waiting in the Workday queue.
@@ -208,18 +209,25 @@ export class DiscoveryEngine {
         }
       }
 
+      const completedAt = new Date().toISOString()
       const scanDuration = Date.now() - scanStartTime
       result.durationMs = scanDuration
-      const isSuccessfulFetch =
+      const coveredSourceId = result.freshListingSourceId
+      const isFullSourceSync =
+        Boolean(coveredSourceId) &&
+        attempts === 1 &&
         result.errors.length === 0 &&
+        result.retrievalIncomplete !== true &&
+        result.sourceId === connector.sourceInfo.id &&
         result.itemsProcessed > 0 &&
-        result.retrievalIncomplete !== true
+        result.itemsProcessed >= result.validListings.length &&
+        result.validListings.every(job => job.sourceId === coveredSourceId && job.id && job.sourceJobId)
 
       let newCount = 0
       let updatedCount = 0
       let closedCount = 0
 
-      if (!workdayMeasurement && (result.validListings.length > 0 || isSuccessfulFetch)) {
+      if (!workdayMeasurement && (result.validListings.length > 0 || isFullSourceSync)) {
         // Compute content hashes to optimize upsert and track unchanged descriptions
         for (const job of result.validListings) {
           const hashKey = `${job.id}:${job.title}:${(job.description || '').slice(0, 100)}`
@@ -228,8 +236,11 @@ export class DiscoveryEngine {
         }
 
         const upsertResult = await jobRepository.upsertJobs(result.validListings, {
-          sourceId: connector.sourceInfo.id,
-          isFullSourceSync: isSuccessfulFetch,
+          sourceId: coveredSourceId ?? connector.sourceInfo.id,
+          isFullSourceSync,
+          sourceVerification: isFullSourceSync && coveredSourceId
+            ? { sourceId: coveredSourceId, checkedAt: completedAt }
+            : undefined,
         })
         newCount = upsertResult.inserted
         updatedCount = upsertResult.updated
@@ -251,7 +262,7 @@ export class DiscoveryEngine {
         sourceId: connector.sourceInfo.id,
         sourceName: connector.sourceInfo.name,
         startedAt: new Date(scanStartTime).toISOString(),
-        completedAt: new Date().toISOString(),
+        completedAt,
         durationMs: scanDuration,
         outcome,
         totalFetched: result.itemsProcessed,

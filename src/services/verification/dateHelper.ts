@@ -49,27 +49,6 @@ export function getJobPostingDateInfo(job: Partial<JobListing>): JobPostingDateI
     }
   }
 
-  // 2. Lever or Ashby createdAt timestamp
-  if (meta.createdAt) {
-    let d: Date
-    if (typeof meta.createdAt === 'number') {
-      d = new Date(meta.createdAt)
-    } else {
-      d = new Date(meta.createdAt as string)
-    }
-    if (!isNaN(d.getTime())) {
-      const diffMs = now - d.getTime()
-      const ageDays = Math.max(0, Math.floor(diffMs / (1000 * 60 * 60 * 24)))
-      return {
-        postingDate: d.toLocaleDateString(),
-        ageDays,
-        source: 'ats_created_at',
-        displayLabel: ageDays === 0 ? 'Posted today' : `Posted ${ageDays}d ago`,
-        isKnown: true,
-      }
-    }
-  }
-
   // Source omitted creation timestamp
   return {
     postingDate: null,

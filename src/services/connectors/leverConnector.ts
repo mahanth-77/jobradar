@@ -1,3 +1,4 @@
+import { isCachedListingResponse, hasUnconsumedListingPage } from './listingResponse'
 import type {
   JobListing,
   WorkArrangement,
@@ -171,7 +172,7 @@ export class LeverJobBoardConnector implements IJobSourceConnector {
     }
   }
 
-  async fetchListings(): Promise<ConnectorScanResult> {
+  async fetchListings(_since?: Date, signal?: AbortSignal): Promise<ConnectorScanResult> {
     const startTime = Date.now()
     const validListings: JobListing[] = []
     const errors: string[] = []
@@ -181,13 +182,16 @@ export class LeverJobBoardConnector implements IJobSourceConnector {
     let rawListings: LeverJobApiItem[]
     try {
       const res = await this.fetchFn(apiUrl, {
+        cache: 'no-store',
         headers: {
           Accept: 'application/json',
           'User-Agent': 'JobRadar/1.0 (Personal Job Discovery; Contact: developer@local)',
         },
-        signal: AbortSignal.timeout(25000),
+        signal: signal ? AbortSignal.any([signal, AbortSignal.timeout(25000)]) : AbortSignal.timeout(25000),
       })
 
+      if (isCachedListingResponse(res)) errors.push('Board response contains cached data')
+      if (hasUnconsumedListingPage(res)) errors.push('Board response has unconsumed listings')
       if (!res.ok) {
         throw new Error(`HTTP ${res.status} ${res.statusText} from Lever API for ${this.companySlug}`)
       }
@@ -285,7 +289,7 @@ export class LeverJobBoardConnector implements IJobSourceConnector {
           sourceName: this.sourceInfo.name,
           sourceId: this.sourceInfo.id,
           isSampleData: false,
-          firstDiscoveredAt: raw.createdAt ? new Date(raw.createdAt).toISOString() : nowIso,
+          firstDiscoveredAt: nowIso,
           lastCheckedAt: nowIso,
           lastChangedAt: nowIso,
           verificationStatus: 'Verified',
@@ -316,12 +320,13 @@ export class LeverJobBoardConnector implements IJobSourceConnector {
 
         validListings.push(jobListing)
       } catch (err: unknown) {
-        errors.push(`Error parsing Lever job ${raw.id}: ${err instanceof Error ? err.message : String(err)}`)
+        errors.push(`Error parsing Lever job ${raw?.id}: ${err instanceof Error ? err.message : String(err)}`)
       }
     }
 
     return {
       sourceId: this.sourceInfo.id,
+      freshListingSourceId: !errors.length ? this.sourceInfo.id : undefined,
       itemsProcessed: rawListings.length,
       validListings,
       errors,

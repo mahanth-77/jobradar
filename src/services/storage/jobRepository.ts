@@ -21,6 +21,7 @@ const STORAGE_KEYS = {
 export interface UpsertJobsOptions {
   sourceId?: string
   isFullSourceSync?: boolean
+  sourceVerification?: { sourceId: string; checkedAt: string }
 }
 
 export interface UpsertJobsResult {
@@ -322,7 +323,12 @@ export class LocalJobRepository implements IJobRepository {
 
     const incomingSourceJobIds = new Set<string>()
 
+    const ingestedAt = new Date().toISOString()
+    const verification = options?.sourceVerification
     for (const newJob of incoming) {
+      const verifiedAt = options?.isFullSourceSync && verification && verification.sourceId === newJob.sourceId &&
+        !newJob.isSampleData && newJob.verificationStatus === 'Verified'
+        ? verification.checkedAt : undefined
       if (newJob.sourceJobId) {
         incomingSourceJobIds.add(newJob.sourceJobId)
       }
@@ -342,12 +348,23 @@ export class LocalJobRepository implements IJobRepository {
           existing.description !== newJob.description ||
           existing.verificationStatus !== newJob.verificationStatus ||
           existing.location !== newJob.location ||
+          existing.employerApplyUrl !== newJob.employerApplyUrl ||
           existing.originalSourceUrl !== newJob.originalSourceUrl
 
+        const timestamps = {
+          firstDiscoveredAt: existing.firstDiscoveredAt,
+          discoveryRecorded: existing.discoveryRecorded,
+          originalPostingDate: newJob.originalPostingDate ?? existing.originalPostingDate,
+          lastVerifiedAt: verifiedAt ?? existing.lastVerifiedAt,
+        }
+        const rawMetadata = newJob.rawMetadata
+          ? { ...existing.rawMetadata, ...newJob.rawMetadata } : existing.rawMetadata
         if (hasMeaningfulChange) {
           jobs[existingIndex] = {
             ...existing,
             ...newJob,
+            ...timestamps,
+            rawMetadata,
             lastChangedAt: new Date().toISOString(),
           }
           updated++
@@ -363,13 +380,21 @@ export class LocalJobRepository implements IJobRepository {
           jobs[existingIndex] = {
             ...existing,
             lastCheckedAt: newJob.lastCheckedAt,
+            ...timestamps,
+            rawMetadata,
           }
           unchanged++
         }
       } else {
         // Append so previously indexed positions stay valid throughout this batch.
         const newIndex = jobs.length
-        jobs.push(newJob)
+        jobs.push({
+          ...newJob,
+          firstDiscoveredAt: ingestedAt,
+          discoveryRecorded: true,
+          lastChangedAt: ingestedAt,
+          lastVerifiedAt: verifiedAt,
+        })
         inserted++
         idMap.set(newJob.id, newIndex)
         if (newJob.sourceJobId && newJob.sourceId) {

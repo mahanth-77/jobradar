@@ -93,3 +93,17 @@ This prevents a truncated retrieval from incorrectly marking live jobs as closed
 - New connectors must implement the existing connector interface and be registered in the discovery engine.
 - New companies are added by creating a unique source registry entry and updating both inventory copies.
 - Attribution and incomplete-scan tests must be updated when registry or inventory counts change.
+
+### Job freshness and source evidence
+
+| Field | Event |
+| --- | --- |
+| `firstDiscoveredAt` | JobRadar's first repository insertion when `discoveryRecorded` is true. Updates retain the stored value. Older feeds may contain an ATS date in this field, so the UI shows unknown and new digests omit unproven discovery dates. |
+| `originalPostingDate` | Employer publication evidence, such as Greenhouse `first_published` or SmartRecruiters `releasedDate`. Lever creation, Greenhouse modification and relative Workday dates cannot establish original publication. Ashby's `publishedAt` is retained separately as its **last** publication. |
+| `lastVerifiedAt` | JobRadar's completion time for a fresh official board retrieval that returned this requisition. It is optional, including on historically Verified jobs. |
+| `lastChangedAt` | Insertion or the last observed material update (title, description, status, location or job/application URL). A verification-only refresh preserves this time. |
+| `lastCheckedAt` | Legacy processing timestamp. Existing consumers can read it. It supplies no evidence for backfilling discovery or verification. |
+
+A connector explicitly identifies the listing namespace covered by its fresh response. The engine reconciles identities, checks the registered result source and the returned rows, and requires an error-free, nonempty full retrieval on the first attempt. The repository records verification only for observed, nonsample Verified rows. The same complete-board evidence gates absence-based closure within the covered listing namespace. Without that evidence, returned rows can still be ingested and absent rows stay open. Failed and partial scans preserve existing verification history. Missing jobs on partial scans retain their prior status. A fully observed absence may close a job but cannot advance its last positive verification.
+
+Board membership, independent URL-check evidence and application intake are separate observations. A board can list a requisition while its application form is unavailable. A snapshot or feed download carries the recorded evidence forward.

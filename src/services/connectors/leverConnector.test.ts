@@ -93,6 +93,7 @@ describe('Lever Job Board Connector & Pipeline', () => {
     })
 
     const connector = new LeverJobBoardConnector(TEST_LEVER_SOURCE, 'spotify', 'Spotify', mockFetch)
+    const started = Date.now()
     const result = await connector.fetchListings()
 
     expect(result.itemsProcessed).toBe(2)
@@ -100,6 +101,11 @@ describe('Lever Job Board Connector & Pipeline', () => {
     expect(result.errors.length).toBe(0)
 
     const job = result.validListings[0]
+    expect(Date.parse(job.firstDiscoveredAt!)).toBeGreaterThanOrEqual(started)
+    expect(Date.parse(job.firstDiscoveredAt!)).toBeLessThanOrEqual(Date.now())
+    expect(result.freshListingSourceId).toBe(job.sourceId)
+    expect(job.lastVerifiedAt).toBeUndefined()
+    expect(job.rawMetadata?.createdAt).toBe(1729000000000)
     expect(job.id).toBe('src-lever-spotify-223f9722-3579-4ff2-b123-e4cc7b0c1a64')
     expect(job.sourceJobId).toBe('223f9722-3579-4ff2-b123-e4cc7b0c1a64')
     expect(job.employer).toBe('Spotify')

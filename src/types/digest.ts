@@ -16,7 +16,7 @@ export interface JobDigestItem {
   isExperienceUnspecified: boolean
   accepts2026Grads: boolean
   applyUrl: string
-  discoveredAt: string
+  discoveredAt?: string
   changeSummary?: string
   closureEvidence?: string
 }

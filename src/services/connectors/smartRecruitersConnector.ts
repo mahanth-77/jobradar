@@ -1,3 +1,4 @@
+import { isCachedListingResponse } from './listingResponse'
 import type {
   JobListing,
   JobCategory,
@@ -256,6 +257,7 @@ export class SmartRecruitersJobBoardConnector implements IJobSourceConnector {
     const errors: string[] = []
     let itemsProcessed = 0
     let retrievalIncomplete = false
+    let cleanObservation = true
     const requestSignal = (timeoutMs: number) => {
       const timeout = AbortSignal.timeout(timeoutMs)
       return signal ? AbortSignal.any([signal, timeout]) : timeout
@@ -287,10 +289,12 @@ export class SmartRecruitersJobBoardConnector implements IJobSourceConnector {
           let pageData: SmartRecruitersListResponse
           try {
             const res = await this.fetchFn(url, {
+              cache: 'no-store',
               signal: requestSignal(15000),
               headers: { Accept: 'application/json' },
             })
-            if (!res.ok) {
+            if (isCachedListingResponse(res)) errors.push('Board response contains cached data')
+            if (!res.ok || res.status === 206) {
               errors.push(`SmartRecruiters fetch failed for ${baseQuery} at offset ${offset}: HTTP ${res.status}`)
               break
             }
@@ -308,12 +312,16 @@ export class SmartRecruitersJobBoardConnector implements IJobSourceConnector {
             )
             break
           }
+          if (pageData.offset !== undefined && pageData.offset !== offset) {
+            errors.push('SmartRecruiters response offset differs from requested page')
+          }
           const items = pageData.content
           const reportedTotal = pageData.totalFound
-          const validTotal = typeof reportedTotal === 'number' && Number.isFinite(reportedTotal) && reportedTotal >= 0
+          const validTotal = typeof reportedTotal === 'number' && Number.isSafeInteger(reportedTotal) && reportedTotal >= 0
           // A zero total is only credible before any postings have been seen.
           const zeroWithPostings = reportedTotal === 0 && (items.length > 0 || offset > 0)
           sawZeroWithPostings ||= zeroWithPostings
+          if (!validTotal || zeroWithPostings || (maxTotal !== null && maxTotal !== reportedTotal)) cleanObservation = false
           if (!validTotal || zeroWithPostings) {
             if (maxTotal !== null) contradictoryTotal = true
           } else if (maxTotal !== null && reportedTotal < maxTotal) {
@@ -324,6 +332,11 @@ export class SmartRecruitersJobBoardConnector implements IJobSourceConnector {
           if (items.length === 0) break
 
           for (const item of items) {
+            if (typeof item?.id !== 'string' || !item.id.trim() || typeof item.name !== 'string' || !item.name.trim()) {
+              errors.push('Malformed SmartRecruiters listing identity or title')
+              continue
+            }
+            if (queryIds.has(item.id)) cleanObservation = false
             allItemsMap.set(item.id, item)
             queryIds.add(item.id)
           }
@@ -334,6 +347,7 @@ export class SmartRecruitersJobBoardConnector implements IJobSourceConnector {
         const uniqueCount = queryIds.size
         const confirmedEmpty = maxTotal === 0 && uniqueCount === 0
         const providerSaysMore = maxTotal !== null && uniqueCount < maxTotal
+        if (maxTotal !== null && uniqueCount > maxTotal) cleanObservation = false
         if (sawZeroWithPostings && maxTotal !== null && uniqueCount > maxTotal) {
           contradictoryTotal = true
         }
@@ -380,8 +394,9 @@ export class SmartRecruitersJobBoardConnector implements IJobSourceConnector {
             const item = technicalItems[idx]
             
             // If item is already cached, reuse it
-            if (srDetailCache.has(item.id)) {
-              results[idx] = { item, detail: srDetailCache.get(item.id)! }
+            const cacheKey = `${this.companyIdentifier}:${item.id}`
+            if (srDetailCache.has(cacheKey)) {
+              results[idx] = { item, detail: srDetailCache.get(cacheKey)! }
               continue
             }
 
@@ -398,15 +413,19 @@ export class SmartRecruitersJobBoardConnector implements IJobSourceConnector {
                 signal: requestSignal(2500),
                 headers: { Accept: 'application/json' },
               })
+              if (!detailRes.ok) cleanObservation = false
               if (detailRes.ok) {
                 const fetchedDetail: SmartRecruitersDetail = await detailRes.json()
                 signal?.throwIfAborted()
-                detail = fetchedDetail
-                if (detail) {
-                  srDetailCache.set(item.id, detail)
+                if (!fetchedDetail || fetchedDetail.id !== item.id || fetchedDetail.active === false) {
+                  cleanObservation = false
+                } else {
+                  detail = fetchedDetail
+                  srDetailCache.set(cacheKey, detail)
                 }
               }
             } catch {
+              cleanObservation = false
               if (signal?.aborted) break
               // Fall back to item metadata if detail call fails or times out
             }
@@ -418,6 +437,7 @@ export class SmartRecruitersJobBoardConnector implements IJobSourceConnector {
         return technicalItems.map((item, index) => results[index] ?? { item, detail: null })
       })()
 
+      const nowIso = new Date().toISOString()
       for (const { item, detail } of detailResults) {
           try {
             // Construct full text for accurate eligibility classification
@@ -497,9 +517,10 @@ export class SmartRecruitersJobBoardConnector implements IJobSourceConnector {
               sourceName: `${this.companyName} (SMARTRECRUITERS)`,
               sourceId: `src-sr-${this.companyIdentifier}`,
               isSampleData: false,
-              firstDiscoveredAt: item.releasedDate || new Date().toISOString(),
-              lastCheckedAt: new Date().toISOString(),
-              lastChangedAt: item.releasedDate || new Date().toISOString(),
+              firstDiscoveredAt: nowIso,
+              originalPostingDate: item.releasedDate,
+              lastCheckedAt: nowIso,
+              lastChangedAt: nowIso,
               verificationStatus: 'Verified',
               lastVerificationResult: `Confirmed active exact job posting on official SmartRecruiters API (Requisition: ${item.id}).`,
               tags,
@@ -539,6 +560,7 @@ export class SmartRecruitersJobBoardConnector implements IJobSourceConnector {
       errors,
       durationMs: Date.now() - startTime,
       retrievalIncomplete,
+      freshListingSourceId: cleanObservation && !retrievalIncomplete && !errors.length ? `src-sr-${this.companyIdentifier}` : undefined,
     }
   }
 

@@ -22,6 +22,11 @@ export interface ConnectorScanResult {
   durationMs: number
   /** True when a safety cap stopped retrieval before the provider confirmed completeness. */
   retrievalIncomplete?: boolean
+  /**
+   * Required for absence-based closure and source verification. Names the listing namespace
+   * covered by a fresh, complete board response, which may differ from the connector ID.
+   */
+  freshListingSourceId?: string
 }
 
 /**
