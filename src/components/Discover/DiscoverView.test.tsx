@@ -481,8 +481,8 @@ describe('Requisition Index Discover presentation', () => {
       />
     )
 
-    const title = screen.getByRole('button', { name: 'Software Engineer' })
-    fireEvent.keyDown(title, { key: 'Enter' })
+    const title = screen.getByRole('button', { name: DEMO_JOBS[0].title })
+    fireEvent.click(title)
     expect(screen.getByLabelText('Job details panel')).toBeInTheDocument()
   })
 })
