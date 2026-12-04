@@ -1,17 +1,9 @@
-import React, { useState, useEffect } from 'react'
-import {
-  Sparkles,
-  MapPin,
-  ExternalLink,
-  GraduationCap,
-  RefreshCw,
-  Bookmark,
-  PlusCircle,
-  Info,
-} from 'lucide-react'
+import React, { useEffect, useState } from 'react'
+import { AlertTriangle, ArrowUpRight, Bookmark, CheckCircle2, Clock3, Info, Plus, RefreshCw, RadioTower, Sparkles, XCircle } from 'lucide-react'
 import type { DailyDigest, JobDigestItem } from '../../types/digest'
 import { jobRepository } from '../../services/storage/jobRepository'
 import { getFeedUrl } from '../../utils/feedUrl'
+import { isPublishedCatalog } from '../../utils/publishedCatalog'
 
 interface DigestViewProps {
   initialDigest?: DailyDigest
@@ -19,22 +11,25 @@ interface DigestViewProps {
   onTrackApplication: (jobId: string) => void
   savedJobIds: string[]
 }
+type DigestSection = 'freshers' | 'india' | 'new' | 'changed' | 'closed' | 'unspecified' | 'sources'
+const sections: { id: DigestSection; label: string }[] = [
+  { id: 'new', label: 'Newly discovered' }, { id: 'changed', label: 'Changed' },
+  { id: 'india', label: 'India eligible' }, { id: 'freshers', label: '2026 graduate / fresher' },
+  { id: 'unspecified', label: 'Experience unspecified' }, { id: 'closed', label: 'Closed' },
+  { id: 'sources', label: 'Source report' },
+]
+const formatDate = (value: string) => {
+  const date = new Date(value)
+  return Number.isNaN(date.getTime()) ? 'Date unavailable' : date.toLocaleString()
+}
+const isDigestStale = (value: DailyDigest) => {
+  const generatedAt = new Date(value.generatedAt).getTime()
+  return !Number.isFinite(generatedAt) || Date.now() - generatedAt > 28 * 3600 * 1000
+}
+const outcomeLabel = (outcome: DailyDigest['overallOutcome']) =>
+  outcome === 'success' ? 'Complete' : outcome === 'partial_failure' ? 'Partial' : 'Failed'
 
-type DigestSection =
-  | 'freshers'
-  | 'india'
-  | 'new'
-  | 'changed'
-  | 'closed'
-  | 'unspecified'
-  | 'sources'
-
-export const DigestView: React.FC<DigestViewProps> = ({
-  initialDigest,
-  onToggleSaveJob,
-  onTrackApplication,
-  savedJobIds,
-}) => {
+export const DigestView: React.FC<DigestViewProps> = ({ initialDigest, onToggleSaveJob, onTrackApplication, savedJobIds }) => {
   const [digest, setDigest] = useState<DailyDigest | null>(initialDigest || null)
   const [isFeedStale, setIsFeedStale] = useState(false)
   const [isLoading, setIsLoading] = useState(!initialDigest)
@@ -42,414 +37,142 @@ export const DigestView: React.FC<DigestViewProps> = ({
   const [syncStatusMsg, setSyncStatusMsg] = useState<string | null>(null)
   const [activeSection, setActiveSection] = useState<DigestSection>('freshers')
 
-  const evaluateStaleness = (d: DailyDigest) => {
-    const ageMs = Date.now() - new Date(d.generatedAt).getTime()
-    setIsFeedStale(ageMs > 28 * 3600 * 1000)
-  }
-
-  const loadDigest = async () => {
-    setIsLoading(true)
-    try {
-      // 1. First attempt to load persisted digest from public/data/latest-digest.json
-      const res = await fetch(getFeedUrl('latest-digest.json'))
-      if (res.ok) {
-        const data = (await res.json()) as DailyDigest
-        setDigest(data)
-        evaluateStaleness(data)
-        await jobRepository.getLatestRemoteDigest()
-        return
-      }
-    } catch {
-      // Fallback to storage
-    }
-
-    try {
-      const stored = await jobRepository.getLatestRemoteDigest<DailyDigest>()
-      if (stored) {
-        setDigest(stored)
-        evaluateStaleness(stored)
-      }
-    } finally {
-      setIsLoading(false)
-    }
-  }
-
   useEffect(() => {
-    if (!initialDigest) {
-      loadDigest()
+    if (initialDigest) {
+      setDigest(initialDigest)
+      setIsFeedStale(isDigestStale(initialDigest))
+      setIsLoading(false)
+      return
     }
+    let cancelled = false
+    const loadDigest = async () => {
+      setIsLoading(true)
+      try {
+        const response = await fetch(getFeedUrl('latest-digest.json'), { cache: 'no-cache' })
+        if (response.ok) {
+          const data = (await response.json()) as DailyDigest
+          if (!cancelled) {
+            setDigest(data)
+            setIsFeedStale(isDigestStale(data))
+          }
+          await jobRepository.getLatestRemoteDigest()
+          return
+        }
+      } catch {
+        // Use the last digest reconciled into local storage when the published feed is unavailable.
+      }
+      try {
+        const stored = await jobRepository.getLatestRemoteDigest<DailyDigest>()
+        if (!cancelled && stored) {
+          setDigest(stored)
+          setIsFeedStale(isDigestStale(stored))
+        }
+      } finally {
+        if (!cancelled) setIsLoading(false)
+      }
+    }
+    void loadDigest().finally(() => { if (!cancelled) setIsLoading(false) })
+    return () => { cancelled = true }
   }, [initialDigest])
 
   const handleSyncRemoteFeed = async () => {
     setIsSyncingFeed(true)
-    setSyncStatusMsg('Fetching latest remote scan feed...')
+    setSyncStatusMsg('Checking the published feed…')
     try {
-      const [jobsRes, digestRes] = await Promise.all([
-        fetch(getFeedUrl('latest-jobs.json')),
-        fetch(getFeedUrl('latest-digest.json')),
+      const responses = await Promise.all([
+        fetch(getFeedUrl('latest-jobs.json'), { cache: 'no-cache' }),
+        fetch(getFeedUrl('latest-digest.json'), { cache: 'no-cache' }),
       ])
-
-      if (!jobsRes.ok) {
-        throw new Error(`Remote jobs feed returned HTTP ${jobsRes.status}`)
-      }
-
-      const remoteJobs = await jobsRes.json()
+      if (!responses[0].ok) throw new Error('Jobs feed returned HTTP ' + responses[0].status)
+      const remoteJobs: unknown = await responses[0].json()
+      if (!isPublishedCatalog(remoteJobs)) throw new Error('Published jobs feed has an invalid shape')
       let remoteDigest: DailyDigest | undefined
-      if (digestRes.ok) {
-        remoteDigest = (await digestRes.json()) as DailyDigest
-        if (remoteDigest) {
-          setDigest(remoteDigest)
-        }
+      if (responses[1].ok) {
+        remoteDigest = (await responses[1].json()) as DailyDigest
+        setDigest(remoteDigest)
+        setIsFeedStale(isDigestStale(remoteDigest))
       }
-
-      const outcome = await jobRepository.reconcileRemoteFeed(remoteJobs, remoteDigest)
-      setSyncStatusMsg(`Successfully reconciled remote feed: ${outcome.inserted} new, ${outcome.updated} updated`)
-      setTimeout(() => setSyncStatusMsg(null), 5000)
-    } catch (err: unknown) {
-      setSyncStatusMsg(`Remote sync notice: ${err instanceof Error ? err.message : String(err)}`)
-      setTimeout(() => setSyncStatusMsg(null), 5000)
+      const result = await jobRepository.reconcileRemoteFeed(remoteJobs, remoteDigest)
+      setSyncStatusMsg('Feed reconciled: ' + result.inserted + ' new and ' + result.updated + ' updated records.')
+    } catch (error) {
+      setSyncStatusMsg('Feed check failed: ' + (error instanceof Error ? error.message : String(error)))
     } finally {
       setIsSyncingFeed(false)
     }
   }
 
-  if (isLoading) {
-    return (
-      <div className="empty-state">
-        <RefreshCw className="spin" size={32} />
-        <p>Loading latest daily opportunity digest...</p>
-      </div>
-    )
-  }
-
-  if (!digest) {
-    return (
-      <div className="empty-state">
-        <Sparkles size={48} className="empty-icon" />
-        <h3>No Daily Digest Generated Yet</h3>
-        <p>
-          Run a daily background scan with <code>npm run scan</code> or wait for the scheduled GitHub Actions workflow.
-        </p>
-        <button className="primary-btn" onClick={handleSyncRemoteFeed} disabled={isSyncingFeed}>
-          <RefreshCw size={16} className={isSyncingFeed ? 'spin' : ''} />
-          Check Remote Feed
-        </button>
-      </div>
-    )
-  }
-
   const renderJobList = (items: JobDigestItem[], emptyNotice: string) => {
-    if (items.length === 0) {
-      return (
-        <div className="empty-state" style={{ padding: '32px 16px' }}>
-          <Info size={32} />
-          <p>{emptyNotice}</p>
+    if (!items.length) return <div className="digest-empty" role="status"><Info size={20} aria-hidden="true" /><p>{emptyNotice}</p></div>
+    return <ol className="digest-record-list">{items.map((item, index) => {
+      const isSaved = savedJobIds.includes(item.id)
+      return <li className="digest-record" key={item.id}>
+        <span className="digest-record-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+        <div className="digest-record-main">
+          <div className="digest-record-meta"><span className="digest-employer">{item.employer}</span><span>{item.sourceName}</span>{item.accepts2026Grads && <span className="digest-evidence-tag">2026 eligible</span>}</div>
+          <h3>{item.title}</h3>
+          <p className="digest-record-facts"><span>{item.location}</span><span>{item.workArrangement.replaceAll('_', ' ')}</span><span>{item.experienceLabel}</span></p>
+          {item.changeSummary && <p className="digest-change-note"><strong>Change recorded:</strong> {item.changeSummary}</p>}
+          {item.closureEvidence && <p className="digest-closure-note"><strong>Closure evidence:</strong> {item.closureEvidence}</p>}
+          <p className="digest-record-source">Source record · {item.sourceJobId}</p>
         </div>
-      )
-    }
-
-    return (
-      <div className="digest-job-grid" style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-        {items.map(item => {
-          const isSaved = savedJobIds.includes(item.id)
-          return (
-            <div
-              key={item.id}
-              className="job-card"
-              style={{
-                background: 'var(--color-surface)',
-                border: '1px solid var(--color-border)',
-                borderRadius: '8px',
-                padding: '16px',
-              }}
-            >
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
-                <div>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '4px' }}>
-                    <span style={{ fontWeight: 600, color: 'var(--color-primary)' }}>{item.employer}</span>
-                    <span className="source-tag" style={{ fontSize: '11px', padding: '2px 6px', background: 'var(--color-bg)', borderRadius: '4px' }}>
-                      {item.sourceName}
-                    </span>
-                    {item.accepts2026Grads && (
-                      <span className="badge badge-success" style={{ fontSize: '11px', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
-                        <GraduationCap size={12} /> 2026 Eligible
-                      </span>
-                    )}
-                  </div>
-                  <h3 style={{ margin: '0 0 8px 0', fontSize: '16px', fontWeight: 600 }}>{item.title}</h3>
-                </div>
-
-                <div style={{ display: 'flex', gap: '8px' }}>
-                  <button
-                    className={`btn-icon ${isSaved ? 'active' : ''}`}
-                    onClick={() => onToggleSaveJob(item.id)}
-                    title={isSaved ? 'Remove from Saved' : 'Save Job'}
-                    style={{ background: 'transparent', border: 'none', cursor: 'pointer', color: isSaved ? 'var(--color-accent)' : 'inherit' }}
-                  >
-                    <Bookmark size={18} fill={isSaved ? 'currentColor' : 'none'} />
-                  </button>
-                  <button
-                    className="btn-icon"
-                    onClick={() => onTrackApplication(item.id)}
-                    title="Track in Kanban"
-                    style={{ background: 'transparent', border: 'none', cursor: 'pointer' }}
-                  >
-                    <PlusCircle size={18} />
-                  </button>
-                </div>
-              </div>
-
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', fontSize: '13px', color: 'var(--color-text-muted)', marginBottom: '12px' }}>
-                <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
-                  <MapPin size={14} /> {item.location} ({item.workArrangement})
-                </span>
-                <span>•</span>
-                <span>Experience: {item.experienceLabel}</span>
-              </div>
-
-              {item.changeSummary && (
-                <div style={{ padding: '8px 12px', background: 'rgba(234, 179, 8, 0.1)', borderLeft: '3px solid #eab308', fontSize: '12px', marginBottom: '12px' }}>
-                  <strong>Changes:</strong> {item.changeSummary}
-                </div>
-              )}
-
-              {item.closureEvidence && (
-                <div style={{ padding: '8px 12px', background: 'rgba(239, 68, 68, 0.1)', borderLeft: '3px solid #ef4444', fontSize: '12px', marginBottom: '12px' }}>
-                  <strong>Closure Evidence:</strong> {item.closureEvidence}
-                </div>
-              )}
-
-              <div style={{ display: 'flex', justifyContent: 'flex-end', paddingTop: '8px', borderTop: '1px solid var(--color-border)' }}>
-                <a
-                  href={item.applyUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="primary-btn"
-                  style={{
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: '6px',
-                    fontSize: '13px',
-                    padding: '6px 12px',
-                    textDecoration: 'none',
-                  }}
-                >
-                  Apply Directly <ExternalLink size={14} />
-                </a>
-              </div>
-            </div>
-          )
-        })}
-      </div>
-    )
+        <div className="digest-record-actions">
+          <button type="button" className="digest-icon-action" onClick={() => onToggleSaveJob(item.id)} aria-label={isSaved ? 'Remove ' + item.title + ' from saved jobs' : 'Save ' + item.title} title={isSaved ? 'Remove saved job' : 'Save job'}><Bookmark size={16} fill={isSaved ? 'currentColor' : 'none'} aria-hidden="true" /></button>
+          <button type="button" className="digest-icon-action" onClick={() => onTrackApplication(item.id)} aria-label={'Track ' + item.title} title="Track application"><Plus size={17} aria-hidden="true" /></button>
+          <a className="digest-apply-link" href={item.applyUrl} target="_blank" rel="noopener noreferrer">Employer posting <ArrowUpRight size={14} aria-hidden="true" /></a>
+        </div>
+      </li>
+    })}</ol>
   }
 
-  return (
-    <div className="digest-view" style={{ maxWidth: '1000px', margin: '0 auto', padding: '20px' }}>
-      {/* Header bar */}
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '24px', flexWrap: 'wrap', gap: '16px' }}>
-        <div>
-          <h1 style={{ margin: 0, fontSize: '24px', display: 'flex', alignItems: 'center', gap: '10px' }}>
-            <Sparkles size={24} style={{ color: 'var(--color-accent)' }} />
-            Daily Opportunity Digest
-          </h1>
-          <p style={{ margin: '4px 0 0 0', color: 'var(--color-text-muted)', fontSize: '13px' }}>
-            Automated scan report generated <strong>{new Date(digest.generatedAt).toLocaleString()}</strong> (Scan ID: <code>{digest.scanId}</code>)
-          </p>
-        </div>
+  if (isLoading) return <div className="digest-state" role="status"><RefreshCw className="spin" size={20} /><p>Loading the latest digest…</p></div>
+  if (!digest) return <section className="digest-page">
+    <header className="index-page-intro"><div><p className="index-eyebrow">THE REQUISITION INDEX / DAILY RECORD</p><h1>Daily Digest</h1><p>A source-backed summary of the latest published discovery run.</p></div></header>
+    <div className="digest-state digest-no-data"><Sparkles size={24} aria-hidden="true" /><h2>No digest has been published</h2><p>There is no published digest to display yet. This screen does not generate a scan or invent opportunity data.</p><button type="button" className="btn-secondary" onClick={handleSyncRemoteFeed} disabled={isSyncingFeed}><RefreshCw size={15} className={isSyncingFeed ? 'spin' : ''} /> Check published feed</button></div>
+  </section>
 
-        <div style={{ display: 'flex', gap: '10px', alignItems: 'center' }}>
-          <button
-            className="secondary-btn"
-            onClick={handleSyncRemoteFeed}
-            disabled={isSyncingFeed}
-            style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}
-          >
-            <RefreshCw size={14} className={isSyncingFeed ? 'spin' : ''} />
-            Reconcile Remote Feed
-          </button>
-        </div>
-      </div>
-
-      {syncStatusMsg && (
-        <div style={{ padding: '10px 16px', background: 'var(--color-surface)', border: '1px solid var(--color-border)', borderRadius: '6px', marginBottom: '20px', fontSize: '13px' }}>
-          {syncStatusMsg}
-        </div>
-      )}
-
-      {isFeedStale && (
-        <div style={{ padding: '10px 16px', background: 'rgba(245, 158, 11, 0.1)', border: '1px solid rgba(245, 158, 11, 0.3)', borderRadius: '6px', marginBottom: '20px', fontSize: '13px', color: 'var(--color-text)' }}>
-          <strong>Notice:</strong> This feed was generated over 24 hours ago ({digest ? new Date(digest.generatedAt).toLocaleDateString() : ''}). The next scheduled background scan may be pending. You can click <strong>Reconcile Remote Feed</strong> or run <code>npm run scan</code>.
-        </div>
-      )}
-
-      {/* Metric KPI cards */}
-      <div
-        style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))',
-          gap: '12px',
-          marginBottom: '24px',
-        }}
-      >
-        <div style={{ background: 'var(--color-surface)', border: '1px solid var(--color-border)', borderRadius: '8px', padding: '14px' }}>
-          <div style={{ fontSize: '12px', color: 'var(--color-text-muted)' }}>Active Verified</div>
-          <div style={{ fontSize: '22px', fontWeight: 700, color: 'var(--color-text)' }}>{digest.summaryCounts.totalActiveJobs}</div>
-        </div>
-        <div style={{ background: 'var(--color-surface)', border: '1px solid var(--color-border)', borderRadius: '8px', padding: '14px' }}>
-          <div style={{ fontSize: '12px', color: 'var(--color-text-muted)' }}>Newly Discovered</div>
-          <div style={{ fontSize: '22px', fontWeight: 700, color: '#10b981' }}>+{digest.summaryCounts.newlyDiscoveredCount}</div>
-        </div>
-        <div style={{ background: 'var(--color-surface)', border: '1px solid var(--color-border)', borderRadius: '8px', padding: '14px' }}>
-          <div style={{ fontSize: '12px', color: 'var(--color-text-muted)' }}>2026 Freshers</div>
-          <div style={{ fontSize: '22px', fontWeight: 700, color: '#6366f1' }}>{digest.summaryCounts.eligible2026FreshersCount}</div>
-        </div>
-        <div style={{ background: 'var(--color-surface)', border: '1px solid var(--color-border)', borderRadius: '8px', padding: '14px' }}>
-          <div style={{ fontSize: '12px', color: 'var(--color-text-muted)' }}>India-Eligible</div>
-          <div style={{ fontSize: '22px', fontWeight: 700, color: '#06b6d4' }}>{digest.summaryCounts.indiaEligibleCount}</div>
-        </div>
-        <div style={{ background: 'var(--color-surface)', border: '1px solid var(--color-border)', borderRadius: '8px', padding: '14px' }}>
-          <div style={{ fontSize: '12px', color: 'var(--color-text-muted)' }}>Unspecified Exp</div>
-          <div style={{ fontSize: '22px', fontWeight: 700, color: 'var(--color-text-muted)' }}>{digest.summaryCounts.unspecifiedExperienceCount}</div>
-        </div>
-        <div style={{ background: 'var(--color-surface)', border: '1px solid var(--color-border)', borderRadius: '8px', padding: '14px' }}>
-          <div style={{ fontSize: '12px', color: 'var(--color-text-muted)' }}>Confirmed Closed</div>
-          <div style={{ fontSize: '22px', fontWeight: 700, color: '#ef4444' }}>{digest.summaryCounts.confirmedClosedCount}</div>
-        </div>
-      </div>
-
-      {/* Navigation tabs for categories */}
-      <div style={{ display: 'flex', gap: '8px', borderBottom: '1px solid var(--color-border)', paddingBottom: '12px', marginBottom: '20px', overflowX: 'auto' }}>
-        <button
-          className={`filter-btn ${activeSection === 'freshers' ? 'active' : ''}`}
-          onClick={() => setActiveSection('freshers')}
-          style={{ padding: '6px 14px', borderRadius: '20px', fontSize: '13px', cursor: 'pointer' }}
-        >
-          🎓 2026 Freshers ({digest.eligible2026Freshers.length})
-        </button>
-        <button
-          className={`filter-btn ${activeSection === 'india' ? 'active' : ''}`}
-          onClick={() => setActiveSection('india')}
-          style={{ padding: '6px 14px', borderRadius: '20px', fontSize: '13px', cursor: 'pointer' }}
-        >
-          🇮🇳 India-Eligible ({digest.indiaEligibleRoles.length})
-        </button>
-        <button
-          className={`filter-btn ${activeSection === 'new' ? 'active' : ''}`}
-          onClick={() => setActiveSection('new')}
-          style={{ padding: '6px 14px', borderRadius: '20px', fontSize: '13px', cursor: 'pointer' }}
-        >
-          ✨ Newly Discovered ({digest.newlyDiscoveredJobs.length})
-        </button>
-        <button
-          className={`filter-btn ${activeSection === 'changed' ? 'active' : ''}`}
-          onClick={() => setActiveSection('changed')}
-          style={{ padding: '6px 14px', borderRadius: '20px', fontSize: '13px', cursor: 'pointer' }}
-        >
-          📝 Changed ({digest.materiallyChangedJobs.length})
-        </button>
-        <button
-          className={`filter-btn ${activeSection === 'closed' ? 'active' : ''}`}
-          onClick={() => setActiveSection('closed')}
-          style={{ padding: '6px 14px', borderRadius: '20px', fontSize: '13px', cursor: 'pointer' }}
-        >
-          🔒 Closed ({digest.confirmedClosedJobs.length})
-        </button>
-        <button
-          className={`filter-btn ${activeSection === 'unspecified' ? 'active' : ''}`}
-          onClick={() => setActiveSection('unspecified')}
-          style={{ padding: '6px 14px', borderRadius: '20px', fontSize: '13px', cursor: 'pointer' }}
-        >
-          ❓ Unspecified Exp ({digest.unspecifiedExperienceRoles.length})
-        </button>
-        <button
-          className={`filter-btn ${activeSection === 'sources' ? 'active' : ''}`}
-          onClick={() => setActiveSection('sources')}
-          style={{ padding: '6px 14px', borderRadius: '20px', fontSize: '13px', cursor: 'pointer' }}
-        >
-          📡 Sources ({digest.sourcesAudited.length})
-        </button>
-      </div>
-
-      {/* Tab content display */}
-      {activeSection === 'freshers' &&
-        renderJobList(
-          digest.eligible2026Freshers,
-          'No opportunities currently marked with explicit 2026 fresher eligibility.'
-        )}
-
-      {activeSection === 'india' &&
-        renderJobList(
-          digest.indiaEligibleRoles,
-          'No active listings currently matched India residency or worldwide remote scope.'
-        )}
-
-      {activeSection === 'new' &&
-        renderJobList(
-          digest.newlyDiscoveredJobs,
-          'No newly discovered jobs in this scan cycle. Catalog is fully up to date.'
-        )}
-
-      {activeSection === 'changed' &&
-        renderJobList(
-          digest.materiallyChangedJobs,
-          'No material job title, description, or eligibility changes detected in this cycle.'
-        )}
-
-      {activeSection === 'closed' &&
-        renderJobList(
-          digest.confirmedClosedJobs,
-          'No requisitions confirmed closed in this cycle.'
-        )}
-
-      {activeSection === 'unspecified' &&
-        renderJobList(
-          digest.unspecifiedExperienceRoles,
-          'No roles with unspecified experience criteria.'
-        )}
-
-      {activeSection === 'sources' && (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-          {digest.sourcesAudited.map(source => (
-            <div
-              key={source.sourceId}
-              style={{
-                background: 'var(--color-surface)',
-                border: '1px solid var(--color-border)',
-                borderRadius: '8px',
-                padding: '16px',
-              }}
-            >
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
-                <h3 style={{ margin: 0, fontSize: '15px' }}>{source.sourceName}</h3>
-                <span
-                  style={{
-                    padding: '3px 8px',
-                    borderRadius: '4px',
-                    fontSize: '12px',
-                    fontWeight: 600,
-                    background: source.outcome === 'success' ? 'rgba(16, 185, 129, 0.15)' : 'rgba(239, 68, 68, 0.15)',
-                    color: source.outcome === 'success' ? '#10b981' : '#ef4444',
-                  }}
-                >
-                  {source.outcome.toUpperCase()}
-                </span>
-              </div>
-              <div style={{ display: 'flex', gap: '16px', fontSize: '13px', color: 'var(--color-text-muted)' }}>
-                <span>Fetched: <strong>{source.itemsFetched}</strong></span>
-                <span>Ingested: <strong>{source.validJobsIngested}</strong></span>
-                <span>New: <strong>+{source.newJobsAdded}</strong></span>
-                <span>Closed: <strong>{source.jobsMarkedClosed}</strong></span>
-              </div>
-              {source.errors.length > 0 && (
-                <div style={{ marginTop: '8px', fontSize: '12px', color: '#ef4444' }}>
-                  {source.errors.join('; ')}
-                </div>
-              )}
-            </div>
-          ))}
-        </div>
-      )}
+  const sectionItems: Record<DigestSection, JobDigestItem[]> = {
+    freshers: digest.eligible2026Freshers, india: digest.indiaEligibleRoles, new: digest.newlyDiscoveredJobs,
+    changed: digest.materiallyChangedJobs, closed: digest.confirmedClosedJobs, unspecified: digest.unspecifiedExperienceRoles, sources: [],
+  }
+  const activeItems = sectionItems[activeSection]
+  return <section className="digest-page">
+    <header className="index-page-intro digest-intro">
+      <div><p className="index-eyebrow">THE REQUISITION INDEX / DAILY RECORD</p><h1>Daily Digest</h1><p>What the latest published discovery run found, changed, and could not verify.</p></div>
+      <div className="digest-run-stamp"><span>SCAN RECORD</span><strong>{digest.scanId}</strong><small>Generated {formatDate(digest.generatedAt)}</small></div>
+    </header>
+    <div className="digest-run-status">
+      <span className={'digest-outcome digest-outcome-' + digest.overallOutcome}>
+        {digest.overallOutcome === 'success' ? <CheckCircle2 size={14} /> : digest.overallOutcome === 'partial_failure' ? <AlertTriangle size={14} /> : <XCircle size={14} />}
+        {outcomeLabel(digest.overallOutcome)} run
+      </span>
+      <span><Clock3 size={13} /> {formatDate(digest.scanPeriodStart)} — {formatDate(digest.scanPeriodEnd)}</span>
+      <button type="button" className="btn-secondary" onClick={handleSyncRemoteFeed} disabled={isSyncingFeed}><RefreshCw size={14} className={isSyncingFeed ? 'spin' : ''} /> {isSyncingFeed ? 'Checking…' : 'Reconcile feed'}</button>
     </div>
-  )
+    {isFeedStale && <div className="digest-notice" role="status"><AlertTriangle size={16} /> This digest is more than 28 hours old or has an invalid generation date. It may not reflect the current published feed.</div>}
+    {syncStatusMsg && <div className="digest-sync-message" role="status">{syncStatusMsg}</div>}
+    <div className="digest-ledger" aria-label="Discovery run summary">
+      <div><span>Active Verified</span><strong>{digest.summaryCounts.totalActiveJobs}</strong></div>
+      <div><span>Newly discovered</span><strong>{digest.summaryCounts.newlyDiscoveredCount}</strong></div>
+      <div><span>Material changes</span><strong>{digest.summaryCounts.materiallyChangedCount}</strong></div>
+      <div><span>Confirmed Closed</span><strong>{digest.summaryCounts.confirmedClosedCount}</strong></div>
+      <div><span>India eligible</span><strong>{digest.summaryCounts.indiaEligibleCount}</strong></div>
+      <div><span>Experience unknown</span><strong>{digest.summaryCounts.unspecifiedExperienceCount}</strong></div>
+    </div>
+    <div className="digest-section-heading"><div><p className="index-eyebrow">OPPORTUNITY & SOURCE RECORDS</p><h2>Run findings</h2></div><span>{activeSection === 'sources' ? digest.sourcesAudited.length + ' sources' : activeItems.length + ' records'}</span></div>
+    <nav className="digest-section-nav" aria-label="Digest sections">
+      {sections.map(section => {
+        const count = section.id === 'sources' ? digest.sourcesAudited.length : sectionItems[section.id].length
+        return <button key={section.id} type="button" role="tab" aria-selected={activeSection === section.id} className={activeSection === section.id ? 'active' : ''} onClick={() => setActiveSection(section.id)}>{section.label}<span>{count}</span></button>
+      })}
+    </nav>
+    {activeSection !== 'sources' && renderJobList(activeItems, 'No records were reported in this section for this scan.')}
+    {activeSection === 'sources' && (digest.sourcesAudited.length === 0
+      ? <div className="digest-empty" role="status"><RadioTower size={20} /><p>No source audit records were included in this digest.</p></div>
+      : <ol className="digest-source-list">{digest.sourcesAudited.map(source => <li key={source.sourceId}>
+        <div className="digest-source-heading"><strong>{source.sourceName}</strong><span className={'digest-outcome digest-outcome-' + source.outcome}>{source.outcome}</span></div>
+        <div className="digest-source-metrics"><span>Fetched <strong>{source.itemsFetched}</strong></span><span>Ingested <strong>{source.validJobsIngested}</strong></span><span>New <strong>{source.newJobsAdded}</strong></span><span>Updated <strong>{source.existingJobsUpdated}</strong></span><span>Closed <strong>{source.jobsMarkedClosed}</strong></span></div>
+        {source.errors.length > 0 && <p className="digest-source-errors">{source.errors.join('; ')}</p>}
+      </li>)}</ol>)}
+    {digest.sourceFailures.length > 0 && <section className="digest-failures"><h2><AlertTriangle size={16} /> Source failures recorded</h2><ul>{digest.sourceFailures.map(failure => <li key={failure.sourceId + ':' + failure.error}><strong>{failure.sourceName}</strong><span>{failure.error}</span></li>)}</ul></section>}
+  </section>
 }
