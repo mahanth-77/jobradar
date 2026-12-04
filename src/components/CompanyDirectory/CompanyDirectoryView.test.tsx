@@ -45,7 +45,7 @@ describe('CompanyDirectoryView', () => {
       verificationStatus: 'Verified',
     }] as never
     render(<CompanyDirectoryView jobs={jobs} onSelectCompanyJobs={onSelectCompanyJobs} />)
-    fireEvent.click(screen.getByRole('button', { name: /verified role/ }))
+    fireEvent.click(screen.getByRole('button', { name: /verified listing/ }))
     expect(onSelectCompanyJobs).toHaveBeenCalledWith('Google')
   })
 })

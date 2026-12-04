@@ -188,9 +188,9 @@ export const CompanyDirectoryView: React.FC<CompanyDirectoryViewProps> = ({
     const liveCount = companyJobsMap.get(company.canonicalName.toLocaleLowerCase().trim()) || 0
     return liveCount > 0 ? (
       <button className="directory-job-count" type="button" onClick={() => onSelectCompanyJobs?.(company.canonicalName)}>
-        {liveCount} verified {liveCount === 1 ? 'role' : 'roles'} <ArrowUpRight size={13} />
+        {liveCount} verified {liveCount === 1 ? 'listing' : 'listings'} <ArrowUpRight size={13} />
       </button>
-    ) : <span className="directory-zero-count">No verified roles in current feed</span>
+    ) : <span className="directory-zero-count">No verified listings in current feed</span>
   }
 
   return (
@@ -269,7 +269,7 @@ export const CompanyDirectoryView: React.FC<CompanyDirectoryViewProps> = ({
             {providerCounts.map(([provider, count]) => <option key={provider} value={provider}>{formatProvider(provider)} ({count})</option>)}
           </select></label>
           <label><span>Verified job feed</span><select value={selectedJobsFilter} onChange={e => updateFilter(setSelectedJobsFilter as (value: never) => void, e.target.value)}>
-            <option value="all">Any job count</option><option value="with_jobs">Has verified roles</option><option value="zero_jobs">No verified roles</option>
+            <option value="all">Any job count</option><option value="with_jobs">Has verified listings</option><option value="zero_jobs">No verified roles</option>
           </select></label>
           <label><span>Company record</span><select value={selectedCompanyStatus} onChange={e => updateFilter(setSelectedCompanyStatus as (value: never) => void, e.target.value)}>
             <option value="all">All company records</option><option value="Company verified">Company verified</option><option value="Needs verification">Needs verification</option>
