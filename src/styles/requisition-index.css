@@ -1,0 +1,242 @@
+/*
+ * The Requisition Index — shared visual foundation.
+ * These aliases deliberately preserve the existing component API while
+ * moving the application onto the approved ink-and-ivory system.
+ */
+:root {
+  color-scheme: light;
+
+  --bg-app: #F5F2E9;
+  --bg-surface: #FFFEF8;
+  --bg-surface-elevated: #EEEAE0;
+  --bg-surface-hover: #E8E4D9;
+  --bg-surface-active: #DDE4C9;
+
+  --border-subtle: rgba(32, 39, 33, 0.12);
+  --border-medium: rgba(32, 39, 33, 0.22);
+  --border-accent: rgba(32, 39, 33, 0.42);
+
+  --text-primary: #202721;
+  --text-secondary: #596158;
+  --text-muted: #777C72;
+  --text-inverse: #F5F2E9;
+
+  --accent-cyan: #D2F66D;
+  --accent-cyan-dim: rgba(210, 246, 109, 0.24);
+  --accent-emerald: #18794E;
+  --accent-emerald-dim: rgba(24, 121, 78, 0.1);
+  --accent-amber: #94620B;
+  --accent-amber-dim: rgba(148, 98, 11, 0.1);
+  --accent-rose: #B42336;
+  --accent-rose-dim: rgba(180, 35, 54, 0.1);
+  --accent-violet: #6650A4;
+  --accent-violet-dim: rgba(102, 80, 164, 0.1);
+
+  --font-sans: Arial, Helvetica, sans-serif;
+  --font-serif: Georgia, 'Times New Roman', serif;
+  --font-mono: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 6px;
+  --radius-xl: 8px;
+
+  --shadow-sm: 0 1px 2px rgba(32, 39, 33, 0.06);
+  --shadow-md: 0 4px 12px rgba(32, 39, 33, 0.08);
+  --shadow-lg: 0 12px 32px rgba(32, 39, 33, 0.16);
+  --shadow-glow: none;
+}
+
+html,
+body {
+  background: var(--bg-app);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+}
+
+::selection {
+  color: #202721;
+  background: #D2F66D;
+}
+
+:focus-visible {
+  outline: 2px solid #202721;
+  outline-offset: 3px;
+}
+
+.app-sidebar {
+  background: #202721;
+  color: #F5F2E9;
+  border-right: 1px solid rgba(245, 242, 233, 0.14);
+}
+
+.sidebar-header {
+  border-bottom-color: rgba(245, 242, 233, 0.16);
+}
+
+.brand-badge {
+  color: #F5F2E9;
+  gap: 12px;
+}
+
+.brand-mark {
+  display: block;
+  width: 38px;
+  height: 38px;
+  flex: 0 0 auto;
+  color: #F5F2E9;
+}
+
+.brand-lockup {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.brand-name {
+  color: #F5F2E9;
+  font-family: var(--font-serif);
+  font-size: 21px;
+  font-weight: 600;
+  letter-spacing: -0.7px;
+  line-height: 1.1;
+}
+
+.brand-kicker {
+  color: rgba(245, 242, 233, 0.62);
+  font-family: var(--font-mono);
+  font-size: 8px;
+  letter-spacing: 1.15px;
+  line-height: 1.4;
+}
+
+.nav-link-btn {
+  color: rgba(245, 242, 233, 0.72);
+  border-radius: 2px;
+  font-size: 13px;
+}
+
+.nav-link-btn:hover {
+  color: #FFFEF8;
+  background: rgba(245, 242, 233, 0.08);
+  border-color: rgba(245, 242, 233, 0.12);
+}
+
+.nav-link-btn.active {
+  color: #202721;
+  background: #D2F66D;
+  border-color: #D2F66D;
+  font-weight: 700;
+}
+
+.nav-count-badge {
+  color: inherit;
+  background: rgba(245, 242, 233, 0.08);
+  border-color: rgba(245, 242, 233, 0.18);
+  border-radius: 2px;
+}
+
+.nav-link-btn.active .nav-count-badge {
+  color: #202721;
+  background: rgba(32, 39, 33, 0.08);
+  border-color: rgba(32, 39, 33, 0.18);
+}
+
+.sidebar-candidate-card {
+  background: rgba(245, 242, 233, 0.05);
+  border-color: rgba(245, 242, 233, 0.16);
+  border-radius: 2px;
+}
+
+.sidebar-candidate-card > div:not(:first-child) {
+  color: rgba(245, 242, 233, 0.78) !important;
+}
+
+.sidebar-candidate-card strong {
+  color: #FFFEF8;
+}
+
+.top-navbar {
+  background: #FFFEF8;
+  border-bottom-color: rgba(32, 39, 33, 0.16);
+}
+
+.page-title {
+  color: #202721;
+  font-family: var(--font-serif);
+  font-size: 23px;
+  font-weight: 500;
+  letter-spacing: -0.55px;
+}
+
+.metric-pill {
+  color: var(--text-secondary);
+  background: transparent;
+  border-color: var(--border-subtle);
+  border-radius: 2px;
+}
+
+.metric-pill strong {
+  color: var(--text-primary);
+}
+
+.btn-primary {
+  color: #202721;
+  background: #D2F66D;
+  border: 1px solid #202721;
+  border-radius: 2px;
+  font-weight: 700;
+  box-shadow: 2px 2px 0 #202721;
+}
+
+.btn-primary:hover {
+  color: #202721;
+  background: #C4E85F;
+  border-color: #202721;
+  box-shadow: 1px 1px 0 #202721;
+  transform: translate(1px, 1px);
+}
+
+.btn-primary:disabled {
+  cursor: wait;
+  opacity: 0.68;
+  transform: none;
+  box-shadow: 2px 2px 0 #202721;
+}
+
+.btn-secondary {
+  color: var(--text-primary);
+  background: var(--bg-surface);
+  border-color: var(--border-medium);
+  border-radius: 2px;
+}
+
+.btn-secondary:hover {
+  background: var(--bg-surface-elevated);
+  border-color: #202721;
+}
+
+.btn-ghost:hover {
+  color: var(--text-primary);
+  background: var(--bg-surface-elevated);
+}
+
+.app-sidebar :focus-visible {
+  outline-color: #D2F66D;
+}
+
+.search-input:focus {
+  border-color: #202721;
+  box-shadow: 0 0 0 2px rgba(32, 39, 33, 0.12);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
