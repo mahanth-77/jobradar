@@ -471,7 +471,7 @@ describe('Requisition Index Discover presentation', () => {
     expect(filters!.compareDocumentPosition(results!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
   })
 
-  it('opens job details from the keyboard-accessible job title control', () => {
+  it('opens job details from the native job-title button', () => {
     render(
       <DiscoverView
         jobs={DEMO_JOBS}
