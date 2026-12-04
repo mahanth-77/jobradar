@@ -483,6 +483,107 @@ describe('Requisition Index Discover presentation', () => {
 
     const title = screen.getByRole('button', { name: DEMO_JOBS[0].title })
     fireEvent.click(title)
-    expect(screen.getByLabelText('Job details panel')).toBeInTheDocument()
+    expect(screen.getByRole('dialog')).toBeInTheDocument()
+  })
+})
+
+
+describe('Requisition Index job detail evidence', () => {
+  it('organizes role, eligibility, location, verification and source evidence without losing actions', () => {
+    const job = {
+      ...softwareJob({
+        id: 'detail-evidence-job',
+        title: 'Platform Software Engineer',
+        employer: 'Evidence Corp',
+        originalSourceUrl: 'https://example.com/careers/platform-role',
+        employerApplyUrl: 'https://example.com/apply/platform-role',
+      }),
+      verificationRecord: {
+        originalUrl: 'https://example.com/careers/platform-role',
+        finalUrl: 'https://example.com/careers/platform-role',
+        checkedAt: '2026-12-03T10:00:00.000Z',
+        httpStatus: 200,
+        responseType: 'success_confirmed' as const,
+        destinationType: 'exact_job_page' as const,
+        isExactJobConfirmed: true,
+        isSampleData: false,
+        evidenceDetails: 'Official job page returned a successful response.',
+      },
+    }
+    const onToggleSave = vi.fn()
+    const onTrackApplication = vi.fn()
+
+    render(
+      <DiscoverView
+        jobs={[job]}
+        savedJobIds={[]}
+        onToggleSave={onToggleSave}
+        onTrackApplication={onTrackApplication}
+      />
+    )
+
+    fireEvent.click(screen.getByRole('button', { name: job.title }))
+
+    const dialog = screen.getByRole('dialog', { name: job.title })
+    expect(dialog).toBeInTheDocument()
+    expect(screen.getByText('Role Overview')).toBeInTheDocument()
+    expect(screen.getByText('Eligibility & Evidence Verification')).toBeInTheDocument()
+    expect(screen.getByText('Geographic & India Eligibility')).toBeInTheDocument()
+    expect(screen.getByText('Provenance & Source Integrity')).toBeInTheDocument()
+    expect(screen.getByText('Source ID').nextElementSibling).toHaveTextContent(job.sourceId)
+    expect(screen.getByText('URL check result').nextElementSibling).toHaveTextContent('success confirmed')
+    expect(screen.getByText('HTTP response').nextElementSibling).toHaveTextContent('200')
+    expect(screen.getByRole('link', { name: job.originalSourceUrl })).toHaveAttribute('href', job.originalSourceUrl)
+    expect(screen.getByRole('link', { name: job.employerApplyUrl })).toHaveAttribute('href', job.employerApplyUrl)
+
+    fireEvent.click(screen.getByRole('button', { name: /Save Opportunity/i }))
+    expect(onToggleSave).toHaveBeenCalledWith(job.id)
+    fireEvent.click(screen.getByRole('button', { name: /Track in Pipeline/i }))
+    expect(onTrackApplication).toHaveBeenCalledWith(job.id)
+  })
+
+  it('does not invent independent URL-check history when no matching record exists', () => {
+    const job = softwareJob({
+      id: 'detail-no-check',
+      originalSourceUrl: 'https://example.com/careers/no-check',
+      employerApplyUrl: 'https://example.com/careers/no-check',
+    })
+
+    render(
+      <DiscoverView
+        jobs={[job]}
+        savedJobIds={[]}
+        onToggleSave={vi.fn()}
+        onTrackApplication={vi.fn()}
+      />
+    )
+
+    fireEvent.click(screen.getByRole('button', { name: job.title }))
+    expect(screen.getByText('Independent URL check').nextElementSibling).toHaveTextContent('No independent check recorded')
+  })
+})
+
+
+describe('Requisition Index job detail keyboard behavior', () => {
+  it('closes on Escape and restores focus to the job title', () => {
+    const job = softwareJob({ id: 'detail-escape', title: 'Keyboard Accessible Engineer' })
+    render(
+      <DiscoverView
+        jobs={[job]}
+        savedJobIds={[]}
+        onToggleSave={vi.fn()}
+        onTrackApplication={vi.fn()}
+      />
+    )
+
+    const titleButton = screen.getByRole('button', { name: job.title })
+    titleButton.focus()
+    fireEvent.click(titleButton)
+    expect(screen.getByRole('dialog', { name: job.title })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Close details' })).toHaveFocus()
+
+    fireEvent.keyDown(document, { key: 'Escape' })
+    expect(screen.queryByRole('dialog', { name: job.title })).not.toBeInTheDocument()
+    expect(titleButton).toHaveFocus()
   })
 })
