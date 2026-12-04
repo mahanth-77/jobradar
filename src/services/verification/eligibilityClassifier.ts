@@ -841,23 +841,38 @@ export function is2026GradEligible(job: Partial<JobListing>): boolean {
 }
 
 /**
- * Predicate for Freshers with no full-time experience (0 YOE).
+ * Predicate for confirmed 0-YOE fresher/new-grad roles.
+ *
+ * Keep this aligned with DiscoverView's confirmedFresher metric:
+ * internships (which may set acceptsFreshers=true for student eligibility)
+ * belong only in the separate internship category, not the graduate fresher
+ * shortcut. Derive the category when older records do not store it.
  */
 export function isFresherEligible(job: Partial<JobListing>): boolean {
   if (job.verificationStatus === 'Closed') return false
-  if (job.experienceLevel === 'experienced_3_plus_yoe') return false
-  if (job.fresherCategory === 'not_fresher_eligible') return false
-  if (job.fresherCategory === 'experience_not_specified') return false
+
+  const category = job.fresherCategory || classifyJobFresherCategory(job)
+  if (category !== 'confirmed_fresher_new_grad') return false
+
+  if (
+    job.employmentType === 'internship' ||
+    job.category === 'internship_graduate_program' ||
+    /\\b(?:intern|internship|co-op)\\b/i.test(job.title || '')
+  ) {
+    return false
+  }
+
   if (job.isExperienceUnspecified) return false
+  if (job.experienceLevel === 'experienced_3_plus_yoe') return false
+  if (
+    job.eligibility?.maxExperienceYearsRequired !== undefined &&
+    job.eligibility.maxExperienceYearsRequired > 0 &&
+    !job.eligibility.acceptsFreshers
+  ) {
+    return false
+  }
 
-  if (job.fresherCategory === 'confirmed_fresher_new_grad') return true
-  if (job.experienceLevel === 'fresher_0_yoe' || job.experienceLevel === '2026_graduate') return true
-
-  return (
-    job.eligibility?.acceptsFreshers === true &&
-    (job.eligibility?.maxExperienceYearsRequired === undefined ||
-      job.eligibility.maxExperienceYearsRequired <= 1)
-  )
+  return true
 }
 
 /**
