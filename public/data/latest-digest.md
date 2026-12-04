@@ -1,5 +1,5 @@
 # JobRadar Daily Opportunity Digest
-**Scan ID:** `scan-2026-12-03T00-08-28-262Z` | **Generated At:** 2026-12-03T00:08:28.729Z | **Status:** PARTIAL_FAILURE
+**Scan ID:** `scan-2026-12-04T02-58-55-468Z` | **Generated At:** 2026-12-04T02:58:55.843Z | **Status:** PARTIAL_FAILURE
 *Long sections show at most 100 entries. Complete records remain available in latest-digest.json and latest-jobs.json.*
 
 ## Company Directory Coverage
@@ -7,8 +7,8 @@
 | :--- | :--- |
 | Canonical companies | **452** |
 | Automated directory companies | **102** |
-| Successful automated scans | **40** |
-| Partial / failed automated scans | **62** |
+| Successful automated scans | **42** |
+| Partial / failed automated scans | **60** |
 | Official link-only / restricted companies | **344** |
 | Endpoint unavailable / verification needed | **6** |
 | Supplemental automated sources | **45** |
@@ -17,520 +17,554 @@
 - **NVIDIA** (`src-workday-nvidia`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
 - **Broadcom** (`src-workday-broadcom`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
 - **Adobe** (`src-workday-adobe`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
-- **Workday** (`src-workday-workday`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
+- **PayPal** (`src-workday-paypal`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
 - **Target** (`src-workday-target`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
 - **Red Hat** (`src-workday-redhat`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
-- **CrowdStrike** (`src-workday-crowdstrike`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
 - **HP Inc.** (`src-workday-hp-inc`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
 - **Cisco** (`src-workday-cisco`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
 - **eBay** (`src-workday-ebay`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
 - **Micron Technology** (`src-workday-micron`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
-- **BrowserStack** (`src-workday-browserstack`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
-- **PayPal** (`src-workday-paypal`): failed — Source PayPal (WORKDAY) failed: Timeout after 120000ms waiting for PayPal (WORKDAY)
+- **CrowdStrike** (`src-workday-crowdstrike`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
+- **Cadence Design Systems** (`src-workday-cadence`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
+- **Workday** (`src-workday-workday`): failed — Source Workday (WORKDAY) failed: Timeout after 120000ms waiting for Workday (WORKDAY)
 - **Mastercard** (`src-workday-mastercard`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
-- **Cadence Design Systems** (`src-workday-cadence`): failed — Source Cadence Design Systems (WORKDAY) failed: Timeout after 120000ms waiting for Cadence Design Systems (WORKDAY)
-- **F5** (`src-workday-f5`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
 - **Salesforce** (`src-workday-salesforce`): failed — Source Salesforce (WORKDAY) failed: Timeout after 120000ms waiting for Salesforce (WORKDAY)
+- **F5** (`src-workday-f5`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
 - **Unity** (`src-workday-unity`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
-- **Airbus** (`src-workday-airbus`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
 - **IQVIA** (`src-workday-iqvia`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
+- **Airbus** (`src-workday-airbus`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
 - **Philips** (`src-workday-philips`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
-- **Cohesity** (`src-workday-cohesity`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
 - **Postman** (`src-workday-postman`): failed — Source Postman (WORKDAY) failed: Timeout after 120000ms waiting for Postman (WORKDAY)
-- **Hewlett Packard Enterprise (HPE)** (`src-workday-hpe`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
-- **Fiserv** (`src-wd-fiserv`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
+- **Thermo Fisher Scientific** (`src-workday-thermo-fisher`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
+- **GE HealthCare** (`src-workday-ge-healthcare`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
+- **BrowserStack** (`src-workday-browserstack`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
+- **Intel** (`src-wd-intel`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
+- **Broadridge** (`src-wd-broadridge`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
+- **Fractal Analytics** (`src-wd-fractal-analytics`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
+- **Autodesk** (`src-wd-autodesk`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
+- **Cohesity** (`src-workday-cohesity`): failed — Source Cohesity (WORKDAY) failed: Timeout after 120000ms waiting for Cohesity (WORKDAY)
+- **Hewlett Packard Enterprise (HPE)** (`src-workday-hpe`): failed — Source Hewlett Packard Enterprise (HPE) (WORKDAY) failed: Timeout after 120000ms waiting for Hewlett Packard Enterprise (HPE) (WORKDAY)
 - **Motorola Solutions** (`src-wd-motorola-solutions`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
 - **KLA** (`src-wd-kla`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
-- **AstraZeneca** (`src-wd-astrazeneca`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
-- **Roche** (`src-wd-roche`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
-- **Thermo Fisher Scientific** (`src-workday-thermo-fisher`): failed — Source Thermo Fisher Scientific (WORKDAY) failed: Timeout after 120000ms waiting for Thermo Fisher Scientific (WORKDAY)
-- **GE HealthCare** (`src-workday-ge-healthcare`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
-- **Fractal Analytics** (`src-wd-fractal-analytics`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
-- **Intel** (`src-wd-intel`): failed — Source Intel (WORKDAY) failed: Timeout after 120000ms waiting for Intel (WORKDAY)
 - **Mercer** (`src-wd-mercer`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
-- **Broadridge** (`src-wd-broadridge`): failed — Source Broadridge (WORKDAY) failed: Timeout after 120000ms waiting for Broadridge (WORKDAY)
-- **Thomson Reuters** (`src-wd-thomson-reuters`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
-- **Boeing** (`src-wd-boeing`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
-- **Rockwell Automation** (`src-wd-rockwell-automation`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
-- **Medtronic** (`src-wd-medtronic`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
-- **Kyndryl** (`src-wd-kyndryl`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
-- **Wolters Kluwer** (`src-wd-wolters-kluwer`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
-- **Palo Alto Networks** (`src-wd-palo-alto-networks`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
-- **Quantiphi** (`src-wd-quantiphi`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
-- **Thales** (`src-wd-thales`): failed — Source Thales (WORKDAY) failed: Timeout after 120000ms waiting for Thales (WORKDAY)
 - **Nasdaq** (`src-wd-nasdaq`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
-- **Elsevier** (`src-wd-elsevier`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
+- **Boeing** (`src-wd-boeing`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
+- **Fiserv** (`src-wd-fiserv`): failed — Source Fiserv (WORKDAY) failed: Timeout after 120000ms waiting for Fiserv (WORKDAY)
+- **Rockwell Automation** (`src-wd-rockwell-automation`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
+- **AstraZeneca** (`src-wd-astrazeneca`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
 - **Siemens Healthineers** (`src-wd-siemens-healthineers`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
-- **AIG** (`src-wd-aig`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
-- **Temenos** (`src-wd-temenos`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
-- **Prudential** (`src-wd-prudential`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
-- **Northern Trust** (`src-wd-northern-trust`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
-- **Expedia Group** (`src-wd-expedia-group`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
-- **Concentrix** (`src-wd-concentrix`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
-- **Citi** (`src-wd-citi`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
-- **Sony** (`src-wd-sony`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
-- **Samsung R&D** (`src-wd-samsung`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
+- **Medtronic** (`src-wd-medtronic`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
+- **Roche** (`src-wd-roche`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
+- **Thales** (`src-wd-thales`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
+- **Wolters Kluwer** (`src-wd-wolters-kluwer`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
+- **Quantiphi** (`src-wd-quantiphi`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
+- **Elsevier** (`src-wd-elsevier`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
+- **Thomson Reuters** (`src-wd-thomson-reuters`): failed — Source Thomson Reuters (WORKDAY) failed: Timeout after 120000ms waiting for Thomson Reuters (WORKDAY)
+- **Genpact** (`src-wd-genpact`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
 - **Bank of America** (`src-wd-bank-of-america`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
-- **Uniphore** (`src-wd-uniphore`): failed — Source Uniphore (WORKDAY) failed: Timeout after 120000ms waiting for Uniphore (WORKDAY)
+- **Prudential** (`src-wd-prudential`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
+- **AIG** (`src-wd-aig`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
+- **Northern Trust** (`src-wd-northern-trust`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
+- **Concentrix** (`src-wd-concentrix`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
+- **Palo Alto Networks** (`src-wd-palo-alto-networks`): failed — Source Palo Alto Networks (WORKDAY) failed: Timeout after 120000ms waiting for Palo Alto Networks (WORKDAY)
+- **Citi** (`src-wd-citi`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
+- **Expedia Group** (`src-wd-expedia-group`): failed — Source Expedia Group (WORKDAY) failed: Timeout after 120000ms waiting for Expedia Group (WORKDAY)
+- **Samsung R&D** (`src-wd-samsung`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
 - **Pfizer** (`src-wd-pfizer`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
-- **Genpact** (`src-wd-genpact`): failed — Source Genpact (WORKDAY) failed: Timeout after 120000ms waiting for Genpact (WORKDAY)
-- **Sanofi** (`src-wd-sanofi`): failed — Workday API returned HTTP 429 on page 2 (offset: 20)
-- **Barclays** (`src-wd-barclays`): failed — Source Barclays (WORKDAY) failed: Timeout after 120000ms waiting for Barclays (WORKDAY)
+- **Sanofi** (`src-wd-sanofi`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
+- **Sony** (`src-wd-sony`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
+- **Barclays** (`src-wd-barclays`): partial_failure — Workday API returned HTTP 429 on page 2 (offset: 20)
 
 ## Executive Summary
 | Metric | Count |
 | :--- | :--- |
-| Total Active Verified Jobs | **8764** |
-| Newly Discovered Listings | **+96** |
-| Materially Changed Listings | **32** |
-| Confirmed Closed Requisitions | **2539** |
-| Explicitly Eligible 2026 / Freshers | **446** |
-| India-Eligible Remote / Onsite Roles | **1394** |
-| Unspecified Experience Roles | **2365** |
-| Source Sync Failures | **63** |
+| Total Active Verified Jobs | **8819** |
+| Newly Discovered Listings | **+110** |
+| Materially Changed Listings | **22** |
+| Confirmed Closed Requisitions | **2594** |
+| Explicitly Eligible 2026 / Freshers | **451** |
+| India-Eligible Remote / Onsite Roles | **1403** |
+| Unspecified Experience Roles | **2386** |
+| Source Sync Failures | **61** |
 
 ## Source Audit & Pipeline Health
 | Source | Status | Fetched | Ingested | New | Closed | Notes |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| InMobi (GREENHOUSE) | `success` | 64 | 64 | +0 | 0 | All listings verified |
 | Groww (GREENHOUSE) | `success` | 9 | 9 | +0 | 0 | All listings verified |
 | CRED (LEVER) | `success` | 12 | 12 | +0 | 0 | All listings verified |
-| Atlan (ASHBY) | `success` | 8 | 8 | +0 | 0 | All listings verified |
 | Cursor (Anysphere) (ASHBY) | `failed` | 0 | 0 | +0 | 0 | Ashby API returned HTTP 404 Not Found |
-| InMobi (GREENHOUSE) | `success` | 64 | 64 | +0 | 1 | All listings verified |
-| Perplexity AI (ASHBY) | `success` | 144 | 144 | +0 | 1 | All listings verified |
+| Atlan (ASHBY) | `success` | 9 | 9 | +0 | 0 | All listings verified |
 | Linear (ASHBY) | `success` | 31 | 31 | +0 | 0 | All listings verified |
-| Sentry (ASHBY) | `success` | 39 | 39 | +0 | 2 | All listings verified |
-| LangChain (ASHBY) | `success` | 101 | 101 | +1 | 1 | All listings verified |
-| Cohere (ASHBY) | `success` | 118 | 118 | +0 | 1 | All listings verified |
-| Rubrik (GREENHOUSE) | `success` | 230 | 230 | +0 | 0 | All listings verified |
-| Modal Labs (ASHBY) | `success` | 53 | 53 | +0 | 0 | All listings verified |
-| Supabase (ASHBY) | `success` | 80 | 80 | +1 | 0 | All listings verified |
-| Resend (ASHBY) | `success` | 9 | 9 | +0 | 2 | All listings verified |
-| Browserbase (GREENHOUSE) | `success` | 15 | 15 | +0 | 0 | All listings verified |
-| Replit (ASHBY) | `success` | 39 | 39 | +0 | 0 | All listings verified |
+| Meesho (LEVER) | `success` | 62 | 62 | +0 | 1 | All listings verified |
+| Rubrik (GREENHOUSE) | `success` | 229 | 229 | +0 | 0 | All listings verified |
+| LangChain (ASHBY) | `success` | 103 | 103 | +1 | 0 | All listings verified |
+| Perplexity AI (ASHBY) | `success` | 143 | 143 | +1 | 0 | All listings verified |
 | Canonical (GREENHOUSE) | `success` | 318 | 318 | +0 | 0 | All listings verified |
-| GitLab (GREENHOUSE) | `success` | 242 | 242 | +0 | 3 | All listings verified |
-| Datadog (GREENHOUSE) | `success` | 388 | 388 | +0 | 0 | All listings verified |
-| MongoDB (GREENHOUSE) | `success` | 426 | 426 | +0 | 0 | All listings verified |
-| Stripe (GREENHOUSE) | `success` | 763 | 763 | +0 | 3 | All listings verified |
-| Anthropic (GREENHOUSE) | `success` | 644 | 644 | +6 | 3 | All listings verified |
-| Meesho (LEVER) | `success` | 64 | 64 | +0 | 0 | All listings verified |
-| OpenAI (ASHBY) | `success` | 868 | 868 | +3 | 4 | All listings verified |
+| Supabase (ASHBY) | `success` | 83 | 83 | +1 | 0 | All listings verified |
+| Sentry (ASHBY) | `success` | 39 | 39 | +0 | 0 | All listings verified |
+| Resend (ASHBY) | `success` | 8 | 8 | +0 | 0 | All listings verified |
+| GitLab (GREENHOUSE) | `success` | 237 | 237 | +1 | 1 | All listings verified |
+| Browserbase (GREENHOUSE) | `success` | 16 | 16 | +0 | 0 | All listings verified |
+| Cohere (ASHBY) | `success` | 113 | 113 | +0 | 4 | All listings verified |
+| Modal Labs (ASHBY) | `success` | 54 | 54 | +0 | 0 | All listings verified |
+| Replit (ASHBY) | `success` | 38 | 38 | +0 | 0 | All listings verified |
+| Datadog (GREENHOUSE) | `success` | 387 | 387 | +1 | 1 | All listings verified |
+| MongoDB (GREENHOUSE) | `success` | 429 | 429 | +4 | 2 | All listings verified |
+| Spotify (LEVER) | `success` | 106 | 106 | +1 | 1 | All listings verified |
+| Stripe (GREENHOUSE) | `success` | 760 | 760 | +0 | 2 | All listings verified |
+| Anthropic (GREENHOUSE) | `success` | 648 | 648 | +0 | 3 | All listings verified |
+| OpenAI (ASHBY) | `success` | 885 | 885 | +4 | 3 | All listings verified |
+| Coinbase (GREENHOUSE) | `success` | 261 | 261 | +3 | 0 | All listings verified |
 | Palantir (LEVER) | `success` | 304 | 304 | +0 | 0 | All listings verified |
-| Spotify (LEVER) | `success` | 103 | 103 | +3 | 0 | All listings verified |
-| Coinbase (GREENHOUSE) | `success` | 257 | 257 | +1 | 1 | All listings verified |
-| Cloudflare (GREENHOUSE) | `success` | 552 | 552 | +0 | 1 | All listings verified |
-| Databricks (GREENHOUSE) | `success` | 879 | 879 | +1 | 5 | All listings verified |
-| Okta (GREENHOUSE) | `success` | 368 | 368 | +1 | 3 | All listings verified |
-| Airbnb (GREENHOUSE) | `success` | 188 | 188 | +1 | 1 | All listings verified |
-| Figma (GREENHOUSE) | `success` | 137 | 137 | +0 | 0 | All listings verified |
-| Ramp (ASHBY) | `success` | 175 | 175 | +0 | 0 | All listings verified |
-| Elastic (GREENHOUSE) | `success` | 371 | 371 | +13 | 5 | All listings verified |
-| Pinterest (GREENHOUSE) | `success` | 152 | 152 | +0 | 0 | All listings verified |
-| Reddit (GREENHOUSE) | `success` | 155 | 155 | +2 | 2 | All listings verified |
-| Samsara (GREENHOUSE) | `success` | 298 | 298 | +0 | 2 | All listings verified |
-| Brex (GREENHOUSE) | `success` | 274 | 274 | +0 | 0 | All listings verified |
+| Cloudflare (GREENHOUSE) | `success` | 539 | 539 | +2 | 2 | All listings verified |
+| Ramp (ASHBY) | `success` | 179 | 179 | +0 | 0 | All listings verified |
+| Databricks (GREENHOUSE) | `success` | 857 | 857 | +0 | 2 | All listings verified |
+| Okta (GREENHOUSE) | `success` | 367 | 367 | +4 | 2 | All listings verified |
+| Airbnb (GREENHOUSE) | `success` | 190 | 190 | +2 | 1 | All listings verified |
+| Figma (GREENHOUSE) | `success` | 135 | 135 | +0 | 0 | All listings verified |
+| Samsara (GREENHOUSE) | `success` | 298 | 298 | +0 | 0 | All listings verified |
+| Brex (GREENHOUSE) | `success` | 267 | 267 | +0 | 0 | All listings verified |
+| Twilio (GREENHOUSE) | `success` | 108 | 108 | +2 | 0 | All listings verified |
+| Vanta (ASHBY) | `success` | 56 | 56 | +0 | 2 | All listings verified |
+| Pinterest (GREENHOUSE) | `success` | 150 | 150 | +0 | 4 | All listings verified |
+| Instacart (GREENHOUSE) | `success` | 101 | 101 | +3 | 1 | All listings verified |
+| Coursera (GREENHOUSE) | `success` | 36 | 36 | +0 | 0 | All listings verified |
 | Cockroach Labs (GREENHOUSE) | `success` | 8 | 8 | +0 | 0 | All listings verified |
-| Coursera (GREENHOUSE) | `success` | 35 | 35 | +0 | 0 | All listings verified |
-| Vanta (ASHBY) | `success` | 58 | 58 | +0 | 1 | All listings verified |
+| Reddit (GREENHOUSE) | `success` | 163 | 163 | +2 | 0 | All listings verified |
+| Elastic (GREENHOUSE) | `success` | 367 | 367 | +9 | 9 | All listings verified |
+| Duolingo (GREENHOUSE) | `success` | 58 | 58 | +1 | 0 | All listings verified |
+| Druva (GREENHOUSE) | `success` | 15 | 15 | +0 | 1 | All listings verified |
+| Robinhood (GREENHOUSE) | `success` | 179 | 179 | +0 | 0 | All listings verified |
 | Gusto (GREENHOUSE) | `success` | 82 | 82 | +1 | 1 | All listings verified |
-| Druva (GREENHOUSE) | `success` | 17 | 17 | +0 | 0 | All listings verified |
-| Duolingo (GREENHOUSE) | `success` | 55 | 55 | +0 | 0 | All listings verified |
-| Twilio (GREENHOUSE) | `success` | 110 | 110 | +2 | 3 | All listings verified |
-| Dropbox (GREENHOUSE) | `success` | 62 | 62 | +0 | 0 | All listings verified |
-| Instacart (GREENHOUSE) | `success` | 95 | 95 | +2 | 2 | All listings verified |
-| Robinhood (GREENHOUSE) | `success` | 180 | 180 | +2 | 1 | All listings verified |
-| Snyk (ASHBY) | `success` | 32 | 32 | +1 | 0 | All listings verified |
-| ElevenLabs (ASHBY) | `success` | 100 | 100 | +0 | 0 | All listings verified |
-| PagerDuty (GREENHOUSE) | `success` | 47 | 47 | +0 | 0 | All listings verified |
-| Asana (GREENHOUSE) | `success` | 104 | 104 | +1 | 0 | All listings verified |
-| Netradyne (GREENHOUSE) | `success` | 37 | 37 | +1 | 0 | All listings verified |
-| Sigmoid (GREENHOUSE) | `success` | 43 | 43 | +0 | 1 | All listings verified |
-| Grafana Labs (GREENHOUSE) | `success` | 144 | 144 | +15 | 2 | All listings verified |
+| Snyk (ASHBY) | `success` | 33 | 33 | +1 | 0 | All listings verified |
+| ElevenLabs (ASHBY) | `success` | 96 | 96 | +0 | 0 | All listings verified |
+| Dropbox (GREENHOUSE) | `success` | 73 | 73 | +1 | 0 | All listings verified |
+| PagerDuty (GREENHOUSE) | `success` | 49 | 49 | +1 | 0 | All listings verified |
+| Asana (GREENHOUSE) | `success` | 106 | 106 | +0 | 0 | All listings verified |
+| Netradyne (GREENHOUSE) | `success` | 36 | 36 | +0 | 0 | All listings verified |
 | Rockstar Games (GREENHOUSE) | `success` | 15 | 15 | +0 | 0 | All listings verified |
-| Notion (ASHBY) | `success` | 178 | 178 | +0 | 0 | All listings verified |
+| Grafana Labs (GREENHOUSE) | `success` | 143 | 143 | +6 | 4 | All listings verified |
+| Sigmoid (GREENHOUSE) | `success` | 44 | 44 | +1 | 0 | All listings verified |
 | Observe.AI (GREENHOUSE) | `success` | 10 | 10 | +0 | 0 | All listings verified |
+| Notion (ASHBY) | `success` | 177 | 177 | +1 | 0 | All listings verified |
+| Affirm (GREENHOUSE) | `success` | 217 | 217 | +0 | 2 | All listings verified |
 | CloudSEK (GREENHOUSE) | `success` | 18 | 18 | +0 | 0 | All listings verified |
-| Affirm (GREENHOUSE) | `success` | 218 | 218 | +3 | 0 | All listings verified |
-| Scale AI (GREENHOUSE) | `success` | 162 | 162 | +0 | 0 | All listings verified |
-| Sarvam AI (ASHBY) | `success` | 41 | 41 | +1 | 0 | All listings verified |
+| Sarvam AI (ASHBY) | `success` | 47 | 47 | +1 | 0 | All listings verified |
 | Pocket FM (LEVER) | `success` | 14 | 14 | +0 | 0 | All listings verified |
-| Epic Games (GREENHOUSE) | `success` | 131 | 131 | +0 | 0 | All listings verified |
-| Zeta (LEVER) | `success` | 37 | 37 | +0 | 0 | All listings verified |
+| Scale AI (GREENHOUSE) | `success` | 162 | 162 | +0 | 0 | All listings verified |
+| Epic Games (GREENHOUSE) | `success` | 122 | 122 | +0 | 6 | All listings verified |
 | Safe Security (LEVER) | `success` | 16 | 16 | +0 | 0 | All listings verified |
+| Zeta (LEVER) | `success` | 36 | 36 | +0 | 0 | All listings verified |
 | Toyota Connected (GREENHOUSE) | `success` | 1 | 1 | +0 | 0 | All listings verified |
-| Snowflake (ASHBY) | `success` | 387 | 387 | +1 | 4 | All listings verified |
-| Pure Storage (GREENHOUSE) | `success` | 422 | 422 | +1 | 1 | All listings verified |
-| ixigo (SMARTRECRUITERS) | `success` | 7 | 7 | +0 | 0 | All listings verified |
-| Zscaler (GREENHOUSE) | `success` | 381 | 381 | +3 | 3 | All listings verified |
+| ServiceNow (SMARTRECRUITERS) | `success` | 0 | 0 | +0 | 0 | All listings verified |
+| Snowflake (ASHBY) | `success` | 395 | 395 | +1 | 1 | All listings verified |
+| Pure Storage (GREENHOUSE) | `success` | 428 | 428 | +1 | 0 | All listings verified |
+| Zscaler (GREENHOUSE) | `success` | 382 | 382 | +2 | 1 | All listings verified |
+| ixigo (SMARTRECRUITERS) | `success` | 8 | 8 | +0 | 0 | All listings verified |
+| Freshworks (SMARTRECRUITERS) | `success` | 114 | 114 | +0 | 0 | All listings verified |
 | Lendingkart (SMARTRECRUITERS) | `success` | 1 | 1 | +0 | 0 | All listings verified |
-| Freshworks (SMARTRECRUITERS) | `success` | 114 | 114 | +0 | 1 | All listings verified |
-| Swiggy (SMARTRECRUITERS) | `success` | 151 | 151 | +0 | 0 | All listings verified |
-| Endava (SMARTRECRUITERS) | `success` | 174 | 174 | +1 | 1 | All listings verified |
-| Western Digital (SMARTRECRUITERS) | `success` | 346 | 346 | +0 | 1 | All listings verified |
-| ServiceNow (SMARTRECRUITERS) | `success` | 949 | 949 | +0 | 1 | All listings verified |
-| Bosch (SMARTRECRUITERS) | `success` | 5121 | 5121 | +14 | 0 | All listings verified |
+| Swiggy (SMARTRECRUITERS) | `success` | 145 | 145 | +0 | 0 | All listings verified |
+| Endava (SMARTRECRUITERS) | `success` | 183 | 183 | +13 | 2 | All listings verified |
+| Western Digital (SMARTRECRUITERS) | `success` | 358 | 358 | +4 | 2 | All listings verified |
+| Bosch (SMARTRECRUITERS) | `success` | 5124 | 5124 | +24 | 0 | All listings verified |
 | NVIDIA (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
 | Broadcom (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
 | Adobe (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
-| Workday (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
+| PayPal (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
 | Target (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
 | Red Hat (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
-| CrowdStrike (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
 | HP Inc. (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
 | Cisco (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
-| Razorpay (GREENHOUSE) | `success` | 23 | 23 | +0 | 0 | All listings verified |
 | eBay (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
+| Razorpay (GREENHOUSE) | `success` | 21 | 21 | +0 | 0 | All listings verified |
 | Micron Technology (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
-| BrowserStack (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
-| PayPal (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Source PayPal (WORKDAY) failed: Timeout after 120000ms waiting for PayPal (WORKDAY) |
+| CrowdStrike (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
+| Cadence Design Systems (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
+| Workday (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Source Workday (WORKDAY) failed: Timeout after 120000ms waiting for Workday (WORKDAY) |
 | Mastercard (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
-| Cadence Design Systems (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Source Cadence Design Systems (WORKDAY) failed: Timeout after 120000ms waiting for Cadence Design Systems (WORKDAY) |
-| F5 (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
 | Salesforce (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Source Salesforce (WORKDAY) failed: Timeout after 120000ms waiting for Salesforce (WORKDAY) |
-| Sony Interactive Entertainment (GREENHOUSE) | `success` | 51 | 51 | +0 | 0 | All listings verified |
-| Nielsen (SMARTRECRUITERS) | `success` | 108 | 108 | +2 | 0 | All listings verified |
-| Sopra Steria (SMARTRECRUITERS) | `success` | 2126 | 2126 | +12 | 0 | All listings verified |
+| F5 (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
 | Unity (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
-| Airbus (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
+| Sony Interactive Entertainment (GREENHOUSE) | `success` | 47 | 47 | +0 | 0 | All listings verified |
+| Nielsen (SMARTRECRUITERS) | `success` | 107 | 107 | +1 | 0 | All listings verified |
+| Sopra Steria (SMARTRECRUITERS) | `success` | 2143 | 2143 | +5 | 0 | All listings verified |
 | IQVIA (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
+| Airbus (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
 | Philips (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
-| Cohesity (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
 | Postman (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Source Postman (WORKDAY) failed: Timeout after 120000ms waiting for Postman (WORKDAY) |
-| Hewlett Packard Enterprise (HPE) (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
-| Autodesk (WORKDAY) | `success` | 6 | 6 | +0 | 0 | All listings verified |
-| Fiserv (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
+| Thermo Fisher Scientific (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
+| GE HealthCare (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
+| BrowserStack (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
+| Intel (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
+| Broadridge (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
+| Fractal Analytics (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
+| Autodesk (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
+| Cohesity (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Source Cohesity (WORKDAY) failed: Timeout after 120000ms waiting for Cohesity (WORKDAY) |
+| Hewlett Packard Enterprise (HPE) (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Source Hewlett Packard Enterprise (HPE) (WORKDAY) failed: Timeout after 120000ms waiting for Hewlett Packard Enterprise (HPE) (WORKDAY) |
 | Motorola Solutions (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
 | KLA (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
-| AstraZeneca (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
-| Roche (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
-| Thermo Fisher Scientific (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Source Thermo Fisher Scientific (WORKDAY) failed: Timeout after 120000ms waiting for Thermo Fisher Scientific (WORKDAY) |
-| GE HealthCare (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
-| Fractal Analytics (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
-| Intel (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Source Intel (WORKDAY) failed: Timeout after 120000ms waiting for Intel (WORKDAY) |
 | Mercer (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
-| Broadridge (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Source Broadridge (WORKDAY) failed: Timeout after 120000ms waiting for Broadridge (WORKDAY) |
-| Thomson Reuters (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
-| Boeing (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
-| Rockwell Automation (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
-| Medtronic (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
-| Kyndryl (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
-| Wolters Kluwer (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
-| Palo Alto Networks (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
-| Quantiphi (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
-| Thales (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Source Thales (WORKDAY) failed: Timeout after 120000ms waiting for Thales (WORKDAY) |
 | Nasdaq (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
+| Boeing (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
+| Fiserv (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Source Fiserv (WORKDAY) failed: Timeout after 120000ms waiting for Fiserv (WORKDAY) |
+| Rockwell Automation (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
+| AstraZeneca (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
+| Siemens Healthineers (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
+| Kyndryl (WORKDAY) | `success` | 0 | 0 | +0 | 0 | All listings verified |
+| Medtronic (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
+| Roche (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
+| Thales (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
+| Wolters Kluwer (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
+| Quantiphi (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
+| Temenos (WORKDAY) | `success` | 34 | 34 | +0 | 0 | All listings verified |
 | Paytm (LEVER) | `success` | 188 | 188 | +0 | 0 | All listings verified |
 | Elsevier (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
-| Siemens Healthineers (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
-| AIG (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
-| Temenos (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
-| Prudential (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
-| Northern Trust (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
-| Ubisoft (SMARTRECRUITERS) | `success` | 228 | 228 | +0 | 0 | All listings verified |
-| Expedia Group (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
-| Concentrix (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
-| Citi (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
-| Sony (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
-| Samsung R&D (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
+| Thomson Reuters (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Source Thomson Reuters (WORKDAY) failed: Timeout after 120000ms waiting for Thomson Reuters (WORKDAY) |
+| Uniphore (WORKDAY) | `success` | 40 | 40 | +0 | 0 | All listings verified |
+| Genpact (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
 | Bank of America (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
-| Uniphore (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Source Uniphore (WORKDAY) failed: Timeout after 120000ms waiting for Uniphore (WORKDAY) |
+| Prudential (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
+| Ubisoft (SMARTRECRUITERS) | `success` | 235 | 235 | +1 | 0 | All listings verified |
+| AIG (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
+| Northern Trust (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
+| Concentrix (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
+| Palo Alto Networks (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Source Palo Alto Networks (WORKDAY) failed: Timeout after 120000ms waiting for Palo Alto Networks (WORKDAY) |
+| Citi (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
+| Expedia Group (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Source Expedia Group (WORKDAY) failed: Timeout after 120000ms waiting for Expedia Group (WORKDAY) |
+| Samsung R&D (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
 | Pfizer (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
-| Genpact (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Source Genpact (WORKDAY) failed: Timeout after 120000ms waiting for Genpact (WORKDAY) |
-| Sanofi (WORKDAY) | `failed` | 20 | 20 | +0 | 0 | Workday API returned HTTP 429 on page 2 (offset: 20); Workday retrieval is incomplete (provider total 1206 exceeds unique retrieved 20). Jobs absent from this response will not be closed. |
-| Barclays (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Source Barclays (WORKDAY) failed: Timeout after 120000ms waiting for Barclays (WORKDAY) |
+| Sanofi (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
+| Sony (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
+| Barclays (WORKDAY) | `partial_failure` | 20 | 20 | +3 | 0 | Workday API returned HTTP 429 on page 2 (offset: 20); Workday retrieval is incomplete (provider total 526 exceeds unique retrieved 20). Jobs absent from this response will not be closed. |
 
-## Newly Discovered Opportunities (96)
-- **[DevOps cloud - Industrie - Le Plessis-Robinson](https://jobs.smartrecruiters.com/SopraSteria1/744000164742184-devops-cloud-industrie-le-plessis-robinson?oga=true)** — Sopra Steria
-  - **Location:** Le Plessis-Robinson, IDF, FR (on_site, not_remote)
+## Newly Discovered Opportunities (110)
+- **[AI Platform Engineer](https://barclays.wd3.myworkdayjobs.com/en-US/External_Career_Site_Barclays/job/Canary-Wharf-1-Churchill-Place/AI-Platform-Engineer_JR-0000095229/apply)** — Barclays
+  - **Location:** Canary Wharf, 1 Churchill Place (on_site, not_remote)
   - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Développeur/se Java - Défense & Sécurité – Lille](https://jobs.smartrecruiters.com/SopraSteria1/744000164755453-developpeur-se-java-defense-securite-lille?oga=true)** — Sopra Steria
-  - **Location:** Villeneuve-d'Ascq, Hauts-de-France, FR (on_site, not_remote)
+- **[Software Engineer](https://barclays.wd3.myworkdayjobs.com/en-US/External_Career_Site_Barclays/job/Northampton-Barclays-Campus-Pavilion-Drive/Software-Engineer_JR-0000119491-1/apply)** — Barclays
+  - **Location:** Northampton, Barclays Campus, Pavilion Drive (on_site, not_remote)
   - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Stage IA/DevOps Étude et mise en place d’un environnement d’intégration - Défense & Sécurité - Le Plessis-Robinson/Rungis](https://jobs.smartrecruiters.com/SopraSteria1/744000164768569-stage-ia-devops-etude-et-mise-en-place-d-un-environnement-d-integration-defense-securite-le-plessis-robinson-rungis?oga=true)** — Sopra Steria
-  - **Location:** Le Plessis-Robinson, IDF, FR (on_site, not_remote)
-  - **Experience:** Internship — enrollment required | **2026 Eligible:** No
-- **[Tech Lead Fullstack Java/Angular - Défense & Sécurité - Le Plessis Robinson](https://jobs.smartrecruiters.com/SopraSteria1/744000164769789)** — Sopra Steria
-  - **Location:** Le Plessis-Robinson, IDF, FR (on_site, not_remote)
+- **[PBWM Platform Engineering](https://barclays.wd3.myworkdayjobs.com/en-US/External_Career_Site_Barclays/job/Glasgow-Campus/PBWM-Platform-Engineering_JR-0000136453/apply)** — Barclays
+  - **Location:** 3 Locations; Glasgow Campus; Knutsford, Radbroke Hall; Canary Wharf, 1 Churchill Place (on_site, not_remote)
+  - **Experience:** Experience not specified | **2026 Eligible:** No
+- **[Esports Web Developer - Rainbow Six Siege](https://jobs.smartrecruiters.com/Ubisoft2/744000165054954-esports-web-developer-rainbow-six-siege?oga=true)** — Ubisoft
+  - **Location:** Montreal, QC, CA (on_site, not_remote)
+  - **Experience:** Experience not specified | **2026 Eligible:** No
+- **[DevOps Test engineer](https://jobs.smartrecruiters.com/SopraSteria1/744000164979737-devops-test-engineer?oga=true)** — Sopra Steria
+  - **Location:** Nieuwegein, UT, NL (on_site, not_remote)
+  - **Experience:** Experience not specified | **2026 Eligible:** No
+- **[Stage - Data Engineer - Services Financiers - Ile-de-France](https://jobs.smartrecruiters.com/SopraSteria1/744000165010488-stage-data-engineer-services-financiers-ile-de-france?oga=true)** — Sopra Steria
+  - **Location:** Paris, IDF, FR (on_site, not_remote)
+  - **Experience:** Experience not specified | **2026 Eligible:** No
+- **[Cloud Devops Support Module Lead](https://jobs.smartrecruiters.com/SopraSteria1/744000165012296)** — Sopra Steria
+  - **Location:** Chennai, Tamil Nadu, India (on_site, not_remote)
   - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[QA Automation con francés](https://jobs.smartrecruiters.com/SopraSteria1/744000164776160-qa-automation-con-frances-?oga=true)** — Sopra Steria
-  - **Location:** Madrid, MD, ES (on_site, not_remote)
+- **[Développeur/euse Expérimenté/e - Java & Angular - Montpellier](https://jobs.smartrecruiters.com/SopraSteria1/744000165077547-developpeur-euse-experimente-e-java-angular-montpellier?oga=true)** — Sopra Steria
+  - **Location:** Montpellier, Occitanie, FR (on_site, not_remote)
   - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[QA Automation con francés](https://jobs.smartrecruiters.com/SopraSteria1/744000164777459-qa-automation-con-frances?oga=true)** — Sopra Steria
-  - **Location:** Barcelona, CT, ES (on_site, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Ingénieur(e) DevOps - Infrastructure - Rennes](https://jobs.smartrecruiters.com/SopraSteria1/744000164799188-ingenieur-e-devops-infrastructure-rennes?oga=true)** — Sopra Steria
-  - **Location:** Cesson-Sévigné, Bretagne, FR (on_site, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Ingénieur(e) Devops - Infrastructure - Nantes](https://jobs.smartrecruiters.com/SopraSteria1/744000164798043-ingenieur-e-devops-infrastructure-nantes?oga=true)** — Sopra Steria
-  - **Location:** Saint-Herblain, Pays de la Loire, FR (on_site, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Ingénieur(e) DevOps/SRE - Digital Platform Services - Nantes](https://jobs.smartrecruiters.com/SopraSteria1/744000164799348-ingenieur-e-devops-sre-digital-platform-services-nantes?oga=true)** — Sopra Steria
-  - **Location:** Saint-Herblain, Pays de la Loire, FR (on_site, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Stage - Développeur/se java augmenté/e par l'IA - Energy & Telecom - Lyon](https://jobs.smartrecruiters.com/SopraSteria1/744000164809149-stage-developpeur-se-java-augmente-e-par-l-ia-energy-telecom-lyon?oga=true)** — Sopra Steria
-  - **Location:** Lyon, Auvergne-Rhône-Alpes, FR (on_site, not_remote)
-  - **Experience:** Internship — enrollment required | **2026 Eligible:** No
-- **[Stage - Développeur/euse Java - Services Publics - Lyon](https://jobs.smartrecruiters.com/SopraSteria1/744000164812578-stage-developpeur-euse-java-services-publics-lyon?oga=true)** — Sopra Steria
-  - **Location:** Lyon, Auvergne-Rhône-Alpes, FR (on_site, not_remote)
-  - **Experience:** Internship — enrollment required | **2026 Eligible:** No
-- **[Développeur(euse) - Fullstack – Services Financiers - Tours](https://jobs.smartrecruiters.com/SopraSteria1/744000164814918-developpeur-euse-fullstack-services-financiers-tours?oga=true)** — Sopra Steria
-  - **Location:** Tours, Centre-Val de Loire, FR (on_site, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Lead Databricks Engineer (Senior Software Engineer II)](https://jobs.smartrecruiters.com/TheNielsenCompany/3743990017176926)** — Nielsen
-  - **Location:** Mumbai, India (on_site, not_remote)
+- **[FullStack Developer Junior](https://jobs.smartrecruiters.com/SopraSteria1/744000165094269-fullstack-developer-junior?oga=true)** — Sopra Steria
+  - **Location:** Valencia, VALENCIA, ES (on_site, not_remote)
   - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Lead Databricks Engineer (Senior Software Engineer II)](https://jobs.smartrecruiters.com/TheNielsenCompany/3743990017177016)** — Nielsen
-  - **Location:** Bangalore, India (on_site, not_remote)
+- **[Member Technical Staff II - Full Stack](https://jobs.smartrecruiters.com/TheNielsenCompany/3743990017207796-member-technical-staff-ii-full-stack?oga=true)** — Nielsen
+  - **Location:** Bengaluru, India (on_site, not_remote)
   - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[DevOps 平台架构师_XC](https://jobs.smartrecruiters.com/BoschGroup/744000164719778-devops-xc?oga=true)** — Bosch
-  - **Location:** Suzhou, Jiangsu, CN (on_site, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[ADAS System Integration & Calibration Engineer](https://jobs.smartrecruiters.com/BoschGroup/744000164721229-adas-system-integration-calibration-engineer?oga=true)** — Bosch
-  - **Location:** Clayton, VIC, AU (on_site, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[[QMM] Admin Intern (Quality Management Team)](https://jobs.smartrecruiters.com/BoschGroup/744000164722379--qmm-admin-intern-quality-management-team-?oga=true)** — Bosch
+- **[[EBS] Embedded Engineer Intern (Matlab/Simulink)](https://jobs.smartrecruiters.com/BoschGroup/744000164942159--ebs-embedded-engineer-intern-matlab-simulink-?oga=true)** — Bosch
   - **Location:** Ho Chi Minh, VN (on_site, not_remote)
   - **Experience:** Internship — enrollment required | **2026 Eligible:** No
-- **[Quality Engineer (Line/ Product Quality)](https://jobs.smartrecruiters.com/BoschGroup/744000164723359-quality-engineer-line-product-quality-?oga=true)** — Bosch
-  - **Location:** Batu Kawan, Penang, MY (on_site, not_remote)
+- **[Customer Quality Engineer/客户质量工程师_PS_RBCW](https://jobs.smartrecruiters.com/BoschGroup/744000164946320-customer-quality-engineer-ps-rbcw?oga=true)** — Bosch
+  - **Location:** Wuxi, Jiangsu, CN (on_site, not_remote)
+  - **Experience:** Early-career — experience required | **2026 Eligible:** No
+- **[Software & Process Automation Engineer](https://jobs.smartrecruiters.com/BoschGroup/744000164946379-software-process-automation-engineer-?oga=true)** — Bosch
+  - **Location:** Bayan Lepas, Penang, MY (on_site, not_remote)
   - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Senior Hyper Automation (RPA, AI, ML) Developer/Engineer](https://jobs.smartrecruiters.com/boschgroup/744000164729109)** — Bosch
+- **[[SX/EIT-MM] Embedded C++ Engineer (1-year contract)](https://jobs.smartrecruiters.com/BoschGroup/744000164948979--sx-eit-mm-embedded-c-engineer-1-year-contract-?oga=true)** — Bosch
+  - **Location:** Thành phố Hồ Chí Minh, Hồ Chí Minh, VN (on_site, not_remote)
+  - **Experience:** Early-career — experience required | **2026 Eligible:** No
+- **[MS/EHS: Embedded Software Engineer [CCS]_2026](https://jobs.smartrecruiters.com/BoschGroup/744000164950539-ms-ehs-embedded-software-engineer-ccs-2026?oga=true)** — Bosch
   - **Location:** bangalore, India (on_site, not_remote)
   - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[[EMC] 5 Automotive Diagnostic Software Engineer](https://jobs.smartrecruiters.com/BoschGroup/744000164730319--emc-5-automotive-diagnostic-software-engineer-?oga=true)** — Bosch
-  - **Location:** Ho Chi Minh, VN (on_site, not_remote)
-  - **Experience:** Manual review | **2026 Eligible:** No
-- **[Export Control & Trade Compliance Intern](https://jobs.smartrecruiters.com/BoschGroup/744000164731469-export-control-trade-compliance-intern?oga=true)** — Bosch
-  - **Location:** Warszawa, Województwo mazowieckie, PL (on_site, not_remote)
-  - **Experience:** Internship — enrollment required | **2026 Eligible:** No
-- **[Data Engineer Intern](https://jobs.smartrecruiters.com/BoschGroup/744000164734959-data-engineer-intern-?oga=true)** — Bosch
-  - **Location:** Šimanovci, Vojvodina, RS (on_site, not_remote)
-  - **Experience:** Internship — enrollment required | **2026 Eligible:** No
-- **[[XC-CP] IVIシステム設計エンジニア / IVI System Engineer](https://jobs.smartrecruiters.com/BoschGroup/744000164735209--xc-cp-ivi-ivi-system-engineer?oga=true)** — Bosch
-  - **Location:** Yokohama, JP (on_site, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[[XC-CP] SW/システム設計エンジニア(製品ADAS)_SW/System Engineer (ADAS)](https://jobs.smartrecruiters.com/BoschGroup/744000164735370--xc-cp-sw-adas-sw-system-engineer-adas-?oga=true)** — Bosch
-  - **Location:** Yokohama, JP (on_site, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[[BSV] Embedded Test Engineer Intern (Matlab/Simulink)](https://jobs.smartrecruiters.com/BoschGroup/744000164739050--bsv-embedded-test-engineer-intern-matlab-simulink-?oga=true)** — Bosch
-  - **Location:** Ho Chi Minh, VN (on_site, not_remote)
-  - **Experience:** Internship — enrollment required | **2026 Eligible:** No
-- **[IT Solution Developer – Full Stack Applications & Data Solutions](https://jobs.smartrecruiters.com/BoschGroup/744000164774968-it-solution-developer-full-stack-applications-data-solutions?oga=true)** — Bosch
-  - **Location:** Batu Kawan, Penang, MY (on_site, not_remote)
-  - **Experience:** Manual review | **2026 Eligible:** No
-- **[Extracurricular Internship: Eletronics Reliability Testing (f/m/div.)](https://jobs.smartrecruiters.com/BoschGroup/744000164790809-extracurricular-internship-eletronics-reliability-testing-f-m-div-?oga=true)** — Bosch
-  - **Location:** Aveiro, PT (on_site, not_remote)
-  - **Experience:** Internship — enrollment required | **2026 Eligible:** No
-- **[Active Test Engineer- Specialist](https://jobs.smartrecruiters.com/BoschGroup/744000164800705-active-test-engineer-specialist?oga=true)** — Bosch
+- **[AI Data Engineer - BPM products (Celonis, Signavio, Soroco)](https://jobs.smartrecruiters.com/BoschGroup/744000164960269-ai-data-engineer-bpm-products-celonis-signavio-soroco-?oga=true)** — Bosch
+  - **Location:** bengaluru, India (on_site, not_remote)
+  - **Experience:** Early-career — experience required | **2026 Eligible:** No
+- **[HMI Architect – Android Platform](https://jobs.smartrecruiters.com/boschgroup/744000164979484)** — Bosch
   - **Location:** bangalore, India (on_site, not_remote)
   - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Senior Java Developer](https://jobs.smartrecruiters.com/endava/744000164748929)** — Endava
+- **[PreMaster - GapYear - Firmware-Entwicklung ctrlX DRIVE](https://jobs.smartrecruiters.com/BoschGroup/744000164980602-premaster-gapyear-firmware-entwicklung-ctrlx-drive?oga=true)** — Bosch
+  - **Location:** Lohr am Main, BY, DE (on_site, not_remote)
+  - **Experience:** Experience not specified | **2026 Eligible:** No
+- **[[BSV] Embedded Test Engineer Intern (Matlab/Simulink)](https://jobs.smartrecruiters.com/BoschGroup/744000164983569--bsv-embedded-test-engineer-intern-matlab-simulink-?oga=true)** — Bosch
+  - **Location:** Ho Chi Minh, VN (on_site, not_remote)
+  - **Experience:** Internship — enrollment required | **2026 Eligible:** No
+- **[Embedded Software Engineer Intern](https://jobs.smartrecruiters.com/BoschGroup/744000164987199-embedded-software-engineer-intern?oga=true)** — Bosch
+  - **Location:** Ho Chi Minh, VN (on_site, not_remote)
+  - **Experience:** Internship — enrollment required | **2026 Eligible:** Yes
+- **[DevOps Engineer Intern](https://jobs.smartrecruiters.com/BoschGroup/744000164987409-devops-engineer-intern?oga=true)** — Bosch
+  - **Location:** Ho Chi Minh, VN (on_site, not_remote)
+  - **Experience:** Internship — enrollment required | **2026 Eligible:** Yes
+- **[AI Engineer Intern](https://jobs.smartrecruiters.com/BoschGroup/744000164986785-ai-engineer-intern?oga=true)** — Bosch
+  - **Location:** Ho Chi Minh, VN (on_site, not_remote)
+  - **Experience:** Internship — enrollment required | **2026 Eligible:** Yes
+- **[Senior Software Developer - PMT](https://jobs.smartrecruiters.com/boschgroup/744000164991739)** — Bosch
+  - **Location:** bangalore, India (on_site, not_remote)
+  - **Experience:** Early-career — experience required | **2026 Eligible:** No
+- **[[BD] AI Harness Software Engineer](https://jobs.smartrecruiters.com/BoschGroup/744000164994730--bd-ai-harness-software-engineer?oga=true)** — Bosch
+  - **Location:** Thành phố Hồ Chí Minh, Hồ Chí Minh, VN (on_site, not_remote)
+  - **Experience:** Early-career — experience required | **2026 Eligible:** No
+- **[Data Engineer](https://jobs.smartrecruiters.com/BoschGroup/744000165000670-data-engineer?oga=true)** — Bosch
+  - **Location:** Remote (Timișoara, TM, RO) (remote, restricted_regions)
+  - **Experience:** Early-career — experience required | **2026 Eligible:** No
+- **[Werkstudent im Fertigungsbereich Backend für Automatisierung und Augmented Reality (w/m/div.)](https://jobs.smartrecruiters.com/BoschGroup/744000165002919-werkstudent-im-fertigungsbereich-backend-fur-automatisierung-und-augmented-reality-w-m-div-?oga=true)** — Bosch
+  - **Location:** Reutlingen, BW, DE (on_site, not_remote)
+  - **Experience:** Experience not specified | **2026 Eligible:** No
+- **[[BD] AI Harness Software Engineer](https://jobs.smartrecruiters.com/BoschGroup/744000165015566--bd-ai-harness-software-engineer?oga=true)** — Bosch
+  - **Location:** Hanoi, VN (on_site, not_remote)
+  - **Experience:** Early-career — experience required | **2026 Eligible:** No
+- **[Data Engineer Intern](https://jobs.smartrecruiters.com/BoschGroup/744000165018059-data-engineer-intern?oga=true)** — Bosch
+  - **Location:** Hanoi, VN (on_site, not_remote)
+  - **Experience:** Internship — enrollment required | **2026 Eligible:** No
+- **[[BST] Embedded Software Intern](https://jobs.smartrecruiters.com/BoschGroup/744000165018169--bst-embedded-software-intern?oga=true)** — Bosch
+  - **Location:** Hanoi, VN (on_site, not_remote)
+  - **Experience:** Internship — enrollment required | **2026 Eligible:** No
+- **[Application Engineer Mobile Electronics (Dutch Speaking)](https://jobs.smartrecruiters.com/BoschGroup/744000165025716-application-engineer-mobile-electronics-dutch-speaking-?oga=true)** — Bosch
+  - **Location:** Eindhoven, NB, NL (on_site, not_remote)
+  - **Experience:** Experience not specified | **2026 Eligible:** No
+- **[Undergraduate Placement Year 2027 – Product Reliability Intern](https://jobs.smartrecruiters.com/BoschGroup/744000165047429-undergraduate-placement-year-2027-product-reliability-intern?oga=true)** — Bosch
+  - **Location:** Worcester, England, United Kingdom (on_site, not_remote)
+  - **Experience:** Internship — enrollment required | **2026 Eligible:** No
+- **[Data Engineer gyakornok](https://jobs.smartrecruiters.com/BoschGroup/744000165091479-data-engineer-gyakornok?oga=true)** — Bosch
+  - **Location:** Budapest, HU (on_site, not_remote)
+  - **Experience:** Internship — enrollment required | **2026 Eligible:** No
+- **[Senior Embedded Software Engineer - Autonumous Driving (ADAS)](https://jobs.smartrecruiters.com/boschgroup/744000165119759)** — Bosch
+  - **Location:** Plymouth, MI, United States (on_site, not_remote)
+  - **Experience:** Early-career — experience required | **2026 Eligible:** No
+- **[[BGSV] 30 Fresher Embedded Software Engineers (C/C++)](https://jobs.smartrecruiters.com/BoschGroup/744000165159254--bgsv-30-fresher-embedded-software-engineers-c-c-?oga=true)** — Bosch
+  - **Location:** Ho Chi Minh, VN (on_site, not_remote)
+  - **Experience:** Experience not specified | **2026 Eligible:** No
+- **[Summer 2027 Intern- Material Scientist / Thin Film Processes Engineer](https://jobs.smartrecruiters.com/WesternDigital/744000165094193-summer-2027-intern-material-scientist-thin-film-processes-engineer?oga=true)** — Western Digital
+  - **Location:** Fremont, CA, United States (on_site, not_remote)
+  - **Experience:** Internship — enrollment required | **2026 Eligible:** No
+- **[Summer 2027 Intern - Electroplating & Thin-Film Materials (HAMR)](https://jobs.smartrecruiters.com/WesternDigital/744000165115080-summer-2027-intern-electroplating-thin-film-materials-hamr-?oga=true)** — Western Digital
+  - **Location:** San Jose, CA, United States (on_site, not_remote)
+  - **Experience:** Internship — enrollment required | **2026 Eligible:** No
+- **[Customer Quality Engineer - HDD](https://jobs.smartrecruiters.com/WesternDigital/744000165158629--customer-quality-engineer-hdd?oga=true)** — Western Digital
+  - **Location:** Shanghai, CN (on_site, not_remote)
+  - **Experience:** Experience not specified | **2026 Eligible:** No
+- **[Senior Manager, Firmware Engineering](https://jobs.smartrecruiters.com/westerndigital/744000165159409)** — Western Digital
+  - **Location:** Irvine, CA, United States (on_site, not_remote)
+  - **Experience:** Early-career — experience required | **2026 Eligible:** No
+- **[Senior AI Engineer](https://jobs.smartrecruiters.com/endava/744000165022475)** — Endava
+  - **Location:** Bucharest, RO (on_site, not_remote)
+  - **Experience:** Early-career — experience required | **2026 Eligible:** No
+- **[Senior Data Engineer with Python and Databricks](https://jobs.smartrecruiters.com/endava/744000165025312)** — Endava
+  - **Location:** Bucharest, RO (on_site, not_remote)
+  - **Experience:** Early-career — experience required | **2026 Eligible:** No
+- **[Senior AI Engineer](https://jobs.smartrecruiters.com/endava/744000165055084)** — Endava
+  - **Location:** Cluj-Napoca, CJ, RO (on_site, not_remote)
+  - **Experience:** Early-career — experience required | **2026 Eligible:** No
+- **[Cloud Engineer (Azure)](https://jobs.smartrecruiters.com/Endava/744000165057759-cloud-engineer-azure-?oga=true)** — Endava
+  - **Location:** Warsaw, Mazovia, PL (on_site, not_remote)
+  - **Experience:** Early-career — experience required | **2026 Eligible:** No
+- **[Senior AI Engineer](https://jobs.smartrecruiters.com/endava/744000165063089)** — Endava
+  - **Location:** Timișoara, TM, RO (on_site, not_remote)
+  - **Experience:** Early-career — experience required | **2026 Eligible:** No
+- **[Senior AI Engineer](https://jobs.smartrecruiters.com/endava/744000165063259)** — Endava
+  - **Location:** Iași, IS, RO (on_site, not_remote)
+  - **Experience:** Early-career — experience required | **2026 Eligible:** No
+- **[Senior AI Engineer](https://jobs.smartrecruiters.com/endava/744000165063200)** — Endava
   - **Location:** Brașov, BV, RO (on_site, not_remote)
   - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Staff Software Development Engineer](https://job-boards.greenhouse.io/zscaler/jobs/5315118007#app)** — Zscaler
+- **[Senior AI Engineer](https://jobs.smartrecruiters.com/endava/744000165061021)** — Endava
+  - **Location:** Suceava, SV, RO (on_site, not_remote)
+  - **Experience:** Early-career — experience required | **2026 Eligible:** No
+- **[Senior AI Engineer](https://jobs.smartrecruiters.com/endava/744000165064119)** — Endava
+  - **Location:** Târgu Mureş, MS, RO (on_site, not_remote)
+  - **Experience:** Early-career — experience required | **2026 Eligible:** No
+- **[Senior AI Engineer](https://jobs.smartrecruiters.com/endava/744000165064180)** — Endava
+  - **Location:** Piteşti, AG, RO (on_site, not_remote)
+  - **Experience:** Early-career — experience required | **2026 Eligible:** No
+- **[Senior AI Engineer](https://jobs.smartrecruiters.com/endava/744000165061320)** — Endava
+  - **Location:** Craiova, Dolj, RO (on_site, not_remote)
+  - **Experience:** Early-career — experience required | **2026 Eligible:** No
+- **[Senior AI Engineer](https://jobs.smartrecruiters.com/endava/744000165061192)** — Endava
+  - **Location:** Sibiu, Sibiu County, RO (on_site, not_remote)
+  - **Experience:** Early-career — experience required | **2026 Eligible:** No
+- **[IAM DevOps Engineer - Ping Identity Engineer / PingFederate](https://jobs.smartrecruiters.com/Endava/744000165098339-iam-devops-engineer-ping-identity-engineer-pingfederate?oga=true)** — Endava
+  - **Location:** Remote (Remote, United States) (remote, restricted_regions)
+  - **Experience:** Early-career — experience required | **2026 Eligible:** No
+- **[Sr Staff Software Engineer- Go/Java (Service Platform & Orchestration)](https://job-boards.greenhouse.io/zscaler/jobs/5113110007#app)** — Zscaler
   - **Location:** Santa Clara, California, USA (on_site, not_remote)
   - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Principal Software Development Engineer](https://job-boards.greenhouse.io/zscaler/jobs/5298023007#app)** — Zscaler
-  - **Location:** USA - Update Location (on_site, not_remote)
+- **[Sr Staff Site Reliability Engineer (Production Engineer)- Federal](https://job-boards.greenhouse.io/zscaler/jobs/5256470007#app)** — Zscaler
+  - **Location:** Crystal City, Virginia, USA; Santa Clara, California, USA (on_site, not_remote)
   - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Principal Software Development Engineer](https://job-boards.greenhouse.io/zscaler/jobs/5290009007#app)** — Zscaler
-  - **Location:** Santa Clara, California, USA (on_site, not_remote)
-  - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Member of Technical Staff](https://job-boards.greenhouse.io/purestorage/jobs/8336344#app)** — Pure Storage
+- **[Member of Technical Staff - Portworx Enterprise](https://job-boards.greenhouse.io/purestorage/jobs/8415980#app)** — Pure Storage
   - **Location:** Bangalore, India (hybrid, not_remote)
   - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Senior Software Engineer- Openflow](https://jobs.ashbyhq.com/snowflake/d93c772a-47c9-441b-a6eb-1c7f51cf1bbc/application)** — Snowflake
-  - **Location:** US-CA-Menlo Park (on_site, not_remote)
+- **[Senior Cloud Support Engineer](https://jobs.ashbyhq.com/snowflake/cae8f27a-6ba8-402c-9032-e002f990dc5f/application)** — Snowflake
+  - **Location:** JP-Tokyo (on_site, not_remote)
   - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[SDE3 - AI & Application Security](https://jobs.ashbyhq.com/sarvam/327d0c5d-b58f-4ed3-8df7-555b7ee39a91/application)** — Sarvam AI
+- **[Backend Engineer - API Team](https://jobs.ashbyhq.com/sarvam/f46a00ea-a25b-478d-92b9-7a2deb129f5b/application)** — Sarvam AI
   - **Location:** Bengaluru (on_site, not_remote)
-  - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Software Engineer II, Fullstack (Zero to One Labs)](https://job-boards.greenhouse.io/affirm/jobs/8207835003#app)** — Affirm
-  - **Location:** Remote Canada (remote, restricted_regions)
-  - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Software Engineer II, Fullstack (Zero to One Labs)](https://job-boards.greenhouse.io/affirm/jobs/8207833003#app)** — Affirm
-  - **Location:** Remote US (remote, restricted_regions)
-  - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Software Engineer I, Fullstack (Disputes Platform)](https://job-boards.greenhouse.io/affirm/jobs/8221921003#app)** — Affirm
-  - **Location:** Remote US (remote, restricted_regions)
-  - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Staff AI Engineer - Grafana AI/ML | United Kingdom | Remote](https://job-boards.greenhouse.io/grafanalabs/jobs/6278552004#app)** — Grafana Labs
-  - **Location:** United Kingdom (Remote) (remote, restricted_regions)
-  - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Staff AI Engineer - Grafana AI/ML | Sweden | Remote](https://job-boards.greenhouse.io/grafanalabs/jobs/6278542004#app)** — Grafana Labs
-  - **Location:** Sweden (Remote) (remote, restricted_regions)
-  - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Staff AI Engineer - Grafana AI/ML | Spain | Remote](https://job-boards.greenhouse.io/grafanalabs/jobs/6278549004#app)** — Grafana Labs
-  - **Location:** Spain (Remote) (remote, restricted_regions)
-  - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Staff AI Engineer - Grafana AI/ML | Ireland | Remote](https://job-boards.greenhouse.io/grafanalabs/jobs/6278548004#app)** — Grafana Labs
-  - **Location:** Republic of Ireland (Remote) (remote, restricted_regions)
-  - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Staff AI Engineer - Grafana AI/ML | Germany | Remote](https://job-boards.greenhouse.io/grafanalabs/jobs/6278546004#app)** — Grafana Labs
-  - **Location:** Germany (Remote) (remote, restricted_regions)
-  - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Senior Software Engineer - Databases SRE | UK | Remote](https://job-boards.greenhouse.io/grafanalabs/jobs/6230937004#app)** — Grafana Labs
-  - **Location:** United Kingdom (Remote) (remote, restricted_regions)
-  - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Senior Software Engineer - Databases SRE | Sweden | Remote](https://job-boards.greenhouse.io/grafanalabs/jobs/6277264004#app)** — Grafana Labs
-  - **Location:** Sweden (Remote) (remote, restricted_regions)
-  - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Senior Software Engineer - Databases SRE | Spain | Remote](https://job-boards.greenhouse.io/grafanalabs/jobs/6277262004#app)** — Grafana Labs
-  - **Location:** Spain (Remote) (remote, restricted_regions)
-  - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Senior Software Engineer - Databases SRE | Ireland | Remote](https://job-boards.greenhouse.io/grafanalabs/jobs/6277261004#app)** — Grafana Labs
-  - **Location:** Republic of Ireland (Remote) (remote, restricted_regions)
-  - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Senior Software Engineer - Databases SRE | Gemany | Remote](https://job-boards.greenhouse.io/grafanalabs/jobs/6277263004#app)** — Grafana Labs
-  - **Location:** Germany (Remote) (remote, restricted_regions)
-  - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Senior AI Engineer - Grafana AI/ML | United Kingdom | Remote](https://job-boards.greenhouse.io/grafanalabs/jobs/6278559004#app)** — Grafana Labs
-  - **Location:** United Kingdom (Remote) (remote, restricted_regions)
-  - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Senior AI Engineer - Grafana AI/ML | Spain | Remote](https://job-boards.greenhouse.io/grafanalabs/jobs/6278562004#app)** — Grafana Labs
-  - **Location:** Spain (Remote) (remote, restricted_regions)
-  - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Senior AI Engineer - Grafana AI/ML | Ireland | Remote](https://job-boards.greenhouse.io/grafanalabs/jobs/6278569004#app)** — Grafana Labs
-  - **Location:** Republic of Ireland (Remote) (remote, restricted_regions)
-  - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Senior AI Engineer - Grafana AI/ML | Germany | Remote](https://job-boards.greenhouse.io/grafanalabs/jobs/6278568004#app)** — Grafana Labs
-  - **Location:** Germany (Remote) (remote, restricted_regions)
-  - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Senior AI Engineer - Grafana AI/ML | Australia | Remote](https://job-boards.greenhouse.io/grafanalabs/jobs/6278574004#app)** — Grafana Labs
-  - **Location:** Australia (Remote) (remote, restricted_regions)
-  - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Founding Product Engineer, Physical AI](https://www.netradyne.com/company/careers?gh_jid=4760191005#app)** — Netradyne
-  - **Location:** San Diego, California, United States (on_site, not_remote)
-  - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Senior Data Engineer](https://www.asana.com/jobs/apply/7859222?gh_jid=7859222#app)** — Asana
-  - **Location:** Vancouver, BC (on_site, not_remote)
-  - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Senior Software Engineer](https://jobs.ashbyhq.com/Snyk/fe5e0943-9f50-4061-b406-5c4d4b1a6610/application)** — Snyk
-  - **Location:** Remote (United States - Boston Local) (remote, restricted_regions)
-  - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Software Engineer, Agentic Trading](https://boards.greenhouse.io/robinhood/jobs/8406591?t=gh_src=&gh_jid=8406591#app)** — Robinhood
-  - **Location:** Menlo Park, CA; New York, NY (on_site, not_remote)
-  - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Senior Software Engineer, Developer Infrastructure -I5](https://boards.greenhouse.io/robinhood/jobs/8329091?t=gh_src=&gh_jid=8329091#app)** — Robinhood
-  - **Location:** Menlo Park, CA (on_site, not_remote)
-  - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Senior Software Engineer II - Ads Quality](https://instacart.careers/job/?gh_jid=8439830#app)** — Instacart
-  - **Location:** United States - Remote (remote, restricted_regions)
-  - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Senior Software Engineer II, Ads Data Solutions Engineering](https://instacart.careers/job/?gh_jid=8439829#app)** — Instacart
-  - **Location:** United States - Remote (remote, restricted_regions)
-  - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Software Development Engineer 3](https://job-boards.greenhouse.io/twilio/jobs/8405803#app)** — Twilio
-  - **Location:** Remote - US (remote, restricted_regions)
-  - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Machine Learning Engineer 4](https://job-boards.greenhouse.io/twilio/jobs/8405831#app)** — Twilio
-  - **Location:** Remote - US (remote, restricted_regions)
-  - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Staff Software Engineer, Compliance Intelligence](https://job-boards.greenhouse.io/gusto/jobs/8311020#app)** — Gusto
-  - **Location:** New York, NY - Hybrid; San Francisco, CA - Hybrid (on_site, not_remote)
-  - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Senior Software Engineer](https://job-boards.greenhouse.io/reddit/jobs/8433650#app)** — Reddit
-  - **Location:** New York City, NY (on_site, not_remote)
-  - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Machine Learning Engineer](https://job-boards.greenhouse.io/reddit/jobs/8433778#app)** — Reddit
-  - **Location:** San Francisco, CA (on_site, not_remote)
   - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Software Engineering Manager - Search Relevance - Elasticsearch](https://jobs.elastic.co/jobs?gh_jid=8438072&gh_jid=8438072#app)** — Elastic
-  - **Location:** Spain (on_site, not_remote)
+- **[Software Engineer, Trust & Safety](https://jobs.ashbyhq.com/notion/17338911-9313-4146-90f5-abd9fa5a17b0/application)** — Notion
+  - **Location:** Remote (San Francisco, California, New York, New York) (remote, restricted_regions)
   - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Software Engineering Manager - Search Relevance - Elasticsearch](https://jobs.elastic.co/jobs?gh_jid=8438073&gh_jid=8438073#app)** — Elastic
-  - **Location:** Switzerland (on_site, not_remote)
+- **[Associate Lead Data Scientist - AI Engineer](https://job-boards.greenhouse.io/sigmoid/jobs/8970313002#app)** — Sigmoid
+  - **Location:** Bengaluru, Karnataka, India (hybrid, not_remote)
   - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Software Engineering Manager - Search Relevance - Elasticsearch](https://jobs.elastic.co/jobs?gh_jid=8412114&gh_jid=8412114#app)** — Elastic
-  - **Location:** United Kingdom (on_site, not_remote)
+- **[Senior Full Stack Engineer | Experimentation - Product Analytics | UK | Remote](https://job-boards.greenhouse.io/grafanalabs/jobs/6256074004#app)** — Grafana Labs
+  - **Location:** United Kingdom (Remote) (remote, restricted_regions)
   - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Software Engineering Manager - Search Relevance - Elasticsearch](https://jobs.elastic.co/jobs?gh_jid=8438063&gh_jid=8438063#app)** — Elastic
-  - **Location:** Greece (on_site, not_remote)
+- **[Senior Full Stack Engineer | Experimentation - Product Analytics | Sweden | Remote](https://job-boards.greenhouse.io/grafanalabs/jobs/6256187004#app)** — Grafana Labs
+  - **Location:** Sweden (Remote) (remote, restricted_regions)
   - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Software Engineering Manager - Search Relevance - Elasticsearch](https://jobs.elastic.co/jobs?gh_jid=8438066&gh_jid=8438066#app)** — Elastic
-  - **Location:** Poland (on_site, not_remote)
+- **[Senior Full Stack Engineer | Experimentation - Product Analytics | Spain | Remote](https://job-boards.greenhouse.io/grafanalabs/jobs/6256077004#app)** — Grafana Labs
+  - **Location:** Spain (Remote) (remote, restricted_regions)
   - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Software Engineering Manager - Search Relevance - Elasticsearch](https://jobs.elastic.co/jobs?gh_jid=8438064&gh_jid=8438064#app)** — Elastic
-  - **Location:** Ireland (on_site, not_remote)
+- **[Senior Full Stack Engineer | Experimentation - Product Analytics | NASA | Remote](https://job-boards.greenhouse.io/grafanalabs/jobs/6261013004#app)** — Grafana Labs
+  - **Location:** United States (Remote) (remote, restricted_regions)
   - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Software Engineering Manager - Search Relevance - Elasticsearch](https://jobs.elastic.co/jobs?gh_jid=8438067&gh_jid=8438067#app)** — Elastic
-  - **Location:** Portugal (on_site, not_remote)
+- **[Senior Full Stack Engineer | Experimentation - Product Analytics | Ireland | Remote](https://job-boards.greenhouse.io/grafanalabs/jobs/6256078004#app)** — Grafana Labs
+  - **Location:** Republic of Ireland (Remote) (remote, restricted_regions)
   - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Software Engineering Manager - Search Relevance - Elasticsearch](https://jobs.elastic.co/jobs?gh_jid=8438068&gh_jid=8438068#app)** — Elastic
-  - **Location:** Romania (on_site, not_remote)
+- **[Senior Full Stack Engineer | Experimentation - Product Analytics | Germany | Remote](https://job-boards.greenhouse.io/grafanalabs/jobs/6256075004#app)** — Grafana Labs
+  - **Location:** Germany (Remote) (remote, restricted_regions)
   - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Software Engineering Manager - Search Relevance - Elasticsearch](https://jobs.elastic.co/jobs?gh_jid=8438065&gh_jid=8438065#app)** — Elastic
-  - **Location:** Norway (on_site, not_remote)
+- **[Staff Software Engineer - Incident Management Pillar](https://job-boards.greenhouse.io/pagerduty/jobs/6267055004#app)** — PagerDuty
+  - **Location:** Lisbon (on_site, not_remote)
   - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Principal Software Engineer (Java) - Security - Elasticsearch](https://jobs.elastic.co/jobs?gh_jid=8438482&gh_jid=8438482#app)** — Elastic
-  - **Location:** Poland (on_site, not_remote)
+- **[Senior Full Stack Product Software Engineer, Application Platform](https://jobs.dropbox.com/listing/8371077?gh_jid=8371077#app)** — Dropbox
+  - **Location:** Remote - Mexico (remote, restricted_regions)
   - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Principal Software Engineer (Java) - Security - Elasticsearch](https://jobs.elastic.co/jobs?gh_jid=8438487&gh_jid=8438487#app)** — Elastic
-  - **Location:** Spain (on_site, not_remote)
+- **[Manager, GTM Systems Engineering](https://jobs.ashbyhq.com/Snyk/8c0ad522-c84c-4380-b0b1-eac2d7a15a56/application)** — Snyk
+  - **Location:** Remote (Romania - Cluj Local, Romania - Cluj Office) (remote, restricted_regions)
   - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Principal Software Engineer (Java) - Security - Elasticsearch](https://jobs.elastic.co/jobs?gh_jid=8438486&gh_jid=8438486#app)** — Elastic
+- **[Staff Software Engineer, Unified Service Platform](https://job-boards.greenhouse.io/gusto/jobs/8230900#app)** — Gusto
+  - **Location:** Denver, CO - Hybrid; New York, NY - Hybrid; San Francisco, CA - Hybrid (on_site, not_remote)
+  - **Experience:** Early-career — experience required | **2026 Eligible:** No
+- **[Senior Engineering Manager, Client Platform - Application Stability and Performance](https://careers.duolingo.com/jobs/8970778002?gh_jid=8970778002#app)** — Duolingo
+  - **Location:** New York, NY; Pittsburgh, PA (on_site, not_remote)
+  - **Experience:** Early-career — experience required | **2026 Eligible:** No
+- **[Senior Java Engineer - Core/Infra - Elasticsearch](https://jobs.elastic.co/jobs?gh_jid=8352180&gh_jid=8352180#app)** — Elastic
+  - **Location:** United States (on_site, not_remote)
+  - **Experience:** Early-career — experience required | **2026 Eligible:** No
+- **[Senior Engineering Manager - Platform Infrastructure](https://jobs.elastic.co/jobs?gh_jid=8444043&gh_jid=8444043#app)** — Elastic
   - **Location:** Israel (on_site, not_remote)
   - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Principal Software Engineer (Java) - Security - Elasticsearch](https://jobs.elastic.co/jobs?gh_jid=8438485&gh_jid=8438485#app)** — Elastic
+- **[Senior Engineering Manager - Platform Infrastructure](https://jobs.elastic.co/jobs?gh_jid=8444042&gh_jid=8444042#app)** — Elastic
+  - **Location:** Switzerland (on_site, not_remote)
+  - **Experience:** Early-career — experience required | **2026 Eligible:** No
+- **[Senior Engineering Manager - Platform Infrastructure](https://jobs.elastic.co/jobs?gh_jid=8444041&gh_jid=8444041#app)** — Elastic
+  - **Location:** Poland (on_site, not_remote)
+  - **Experience:** Early-career — experience required | **2026 Eligible:** No
+- **[Senior Engineering Manager - Platform Infrastructure](https://jobs.elastic.co/jobs?gh_jid=8444037&gh_jid=8444037#app)** — Elastic
+  - **Location:** Portugal (on_site, not_remote)
+  - **Experience:** Early-career — experience required | **2026 Eligible:** No
+- **[Senior Engineering Manager - Platform Infrastructure](https://jobs.elastic.co/jobs?gh_jid=8444036&gh_jid=8444036#app)** — Elastic
   - **Location:** Ireland (on_site, not_remote)
   - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Staff Machine Learning Engineer, AI Platform](https://careers.airbnb.com/positions/8412761?gh_jid=8412761#app)** — Airbnb
-  - **Location:** United States (on_site, not_remote)
+- **[Senior Engineering Manager - Platform Infrastructure](https://jobs.elastic.co/jobs?gh_jid=8444035&gh_jid=8444035#app)** — Elastic
+  - **Location:** Greece (on_site, not_remote)
   - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Staff Software Engineer](https://www.okta.com/company/careers/opportunity/8236496?gh_jid=8236496#app)** — Okta
-  - **Location:** Bengaluru, India (hybrid, not_remote)
+- **[Senior Engineering Manager - Platform Infrastructure](https://jobs.elastic.co/jobs?gh_jid=8444006&gh_jid=8444006#app)** — Elastic
+  - **Location:** Spain (on_site, not_remote)
   - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Sr. Staff Product Security Engineer](https://databricks.com/company/careers/open-positions/job?gh_jid=8614587002#app)** — Databricks
-  - **Location:** United States (on_site, not_remote)
+- **[Senior Engineering Manager - Platform Infrastructure](https://jobs.elastic.co/jobs?gh_jid=8441086&gh_jid=8441086#app)** — Elastic
+  - **Location:** United Kingdom (on_site, not_remote)
   - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Sr. Manager, Platform and Detection Engineering](https://www.coinbase.com/careers/positions/8431808?gh_jid=8431808#app)** — Coinbase
+- **[Full-Stack Software Engineer, Signals](https://job-boards.greenhouse.io/reddit/jobs/8415139#app)** — Reddit
+  - **Location:** Remote - United States (remote, restricted_regions)
+  - **Experience:** Experience not specified | **2026 Eligible:** No
+- **[Front End Software Engineer, Consumer Engineering](https://job-boards.greenhouse.io/reddit/jobs/8147559#app)** — Reddit
+  - **Location:** Remote - United States (remote, restricted_regions)
+  - **Experience:** Experience not specified | **2026 Eligible:** No
+- **[Software Engineer II - Core Experience, Growth](https://instacart.careers/job/?gh_jid=8443378#app)** — Instacart
+  - **Location:** (Canada - Remote (ON, AB, BC, or NS Only)) (remote, restricted_regions)
+  - **Experience:** Early-career — experience required | **2026 Eligible:** No
+- **[Senior Software Engineer II - Data Infrastructure, Data Governance and Foundations Team](https://instacart.careers/job/?gh_jid=8444149#app)** — Instacart
+  - **Location:** United States - Remote (remote, restricted_regions)
+  - **Experience:** Early-career — experience required | **2026 Eligible:** No
+- **[Senior Software Engineer II - Ads Data Solutions Engineering](https://instacart.careers/job/?gh_jid=8444141#app)** — Instacart
+  - **Location:** Canada - Remote (ON, AB, BC, or NS Only) (remote, restricted_regions)
+  - **Experience:** Early-career — experience required | **2026 Eligible:** No
+- **[Software Engineer Platform Access L3](https://job-boards.greenhouse.io/twilio/jobs/8419044#app)** — Twilio
+  - **Location:** Remote - US (remote, restricted_regions)
+  - **Experience:** Early-career — experience required | **2026 Eligible:** No
+- **[Software Engineer (L2) Messaging Channels Team](https://job-boards.greenhouse.io/twilio/jobs/8247182#app)** — Twilio
+  - **Location:** Remote - US (remote, restricted_regions)
+  - **Experience:** Early-career — experience required | **2026 Eligible:** No
+- **[Staff iOS Engineer, App Foundation](https://careers.airbnb.com/positions/8443252?gh_jid=8443252#app)** — Airbnb
+  - **Location:** Remote, USA (remote, restricted_regions)
+  - **Experience:** Early-career — experience required | **2026 Eligible:** No
+- **[Senior Integration Engineer](https://careers.airbnb.com/positions/8438314?gh_jid=8438314#app)** — Airbnb
+  - **Location:** Seattle, WA (on_site, not_remote)
+  - **Experience:** Early-career — experience required | **2026 Eligible:** No
+- **[Senior Software Engineer, OIN](https://www.okta.com/company/careers/opportunity/8440097?gh_jid=8440097#app)** — Okta
+  - **Location:** Bellevue, WA, United States (on_site, not_remote)
+  - **Experience:** Early-career — experience required | **2026 Eligible:** No
+- **[Senior Software Engineer - Core Identity (Auth0)](https://www.okta.com/company/careers/opportunity/8382952?gh_jid=8382952#app)** — Okta
+  - **Location:** Dublin (on_site, not_remote)
+  - **Experience:** Early-career — experience required | **2026 Eligible:** No
+- **[Senior Software Engineer](https://www.okta.com/company/careers/opportunity/8441023?gh_jid=8441023#app)** — Okta
+  - **Location:** Bengaluru (hybrid, not_remote)
+  - **Experience:** Early-career — experience required | **2026 Eligible:** No
+- **[Senior Software Engineer](https://www.okta.com/company/careers/opportunity/8432329?gh_jid=8432329#app)** — Okta
+  - **Location:** Bengaluru (hybrid, not_remote)
+  - **Experience:** Early-career — experience required | **2026 Eligible:** No
+- **[Senior Systems Engineer](https://boards.greenhouse.io/cloudflare/jobs/8288769?gh_jid=8288769#app)** — Cloudflare
+  - **Location:** Hybrid (on_site, not_remote)
+  - **Experience:** Early-career — experience required | **2026 Eligible:** No
+- **[Senior Software Engineer, CockroachDB](https://boards.greenhouse.io/cloudflare/jobs/8431866?gh_jid=8431866#app)** — Cloudflare
+  - **Location:** In-Office (on_site, not_remote)
+  - **Experience:** Early-career — experience required | **2026 Eligible:** No
+- **[Staff Software Engineer, Security Platform](https://www.coinbase.com/careers/positions/8431811?gh_jid=8431811#app)** — Coinbase
   - **Location:** Remote - USA (remote, restricted_regions)
   - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Senior C++ Engineer - Developer Tools](https://jobs.lever.co/spotify/99bb307d-40e7-4559-ab85-a7fbe6c9093f/apply)** — Spotify
-  - **Location:** Stockholm, London (hybrid, not_remote)
+- **[Software Engineer](https://www.coinbase.com/careers/positions/8431792?gh_jid=8431792#app)** — Coinbase
+  - **Location:** Remote - USA (remote, restricted_regions)
   - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Security Engineer - Incident Management](https://jobs.lever.co/spotify/b6214bce-71f6-4368-b4eb-055ff3742e86/apply)** — Spotify
-  - **Location:** Remote (New York, NY) (remote, restricted_regions)
+- **[Senior Software Engineer, Test Infrastructure](https://www.coinbase.com/careers/positions/7964406?gh_jid=7964406#app)** — Coinbase
+  - **Location:** Remote - USA (remote, restricted_regions)
+  - **Experience:** Early-career — experience required | **2026 Eligible:** No
+- **[Software Engineer, Inference Services - Multicloud](https://jobs.ashbyhq.com/openai/1fcff8ac-eb85-47f9-9206-62937dcb1f3b/application)** — OpenAI
+  - **Location:** San Francisco (on_site, not_remote)
   - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Security Engineer - Incident Management](https://jobs.lever.co/spotify/7a7d9689-6e59-4d5b-890d-38a6b95a3ee0/apply)** — Spotify
-  - **Location:** Remote (London, Stockholm) (remote, restricted_regions)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Manager, Applied AI Engineering (SMB & Mid-Market)](https://jobs.ashbyhq.com/openai/6af8c527-2ac7-4a17-8f4b-e8450eae2a85/application)** — OpenAI
-  - **Location:** Remote (San Francisco, New York City) (remote, restricted_regions)
-  - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Applied AI Engineer, Startups (Korean-speaking)](https://jobs.ashbyhq.com/openai/0e20ba5f-3920-45fc-ad9c-f5cfcc1ee53e/application)** — OpenAI
-  - **Location:** Remote (Seoul, South Korea) (remote, restricted_regions)
-  - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Software Engineer, Workload Validation](https://jobs.ashbyhq.com/openai/e9cf36bb-7663-4dd7-a3a4-f18628bb4703/application)** — OpenAI
+- **[Hardware Design Engineer, AI for Chip Design](https://jobs.ashbyhq.com/openai/5d258f2f-6031-477d-b49c-aabd9e4ca443/application)** — OpenAI
   - **Location:** Remote (San Francisco) (remote, restricted_regions)
   - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Staff+ Software Engineer, Internal Tooling Platform](https://job-boards.greenhouse.io/anthropic/jobs/5499334008#app)** — Anthropic
-  - **Location:** San Francisco, CA | New York City, NY | Seattle, WA (on_site, not_remote)
+- **[Applied AI Engineer, Startups](https://jobs.ashbyhq.com/openai/a49dc6f5-752e-4c4b-9e48-1e73d6981220/application)** — OpenAI
+  - **Location:** Remote (Singapore) (remote, restricted_regions)
   - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Staff+ Software Engineer, Fleet Observability & Telemetry](https://job-boards.greenhouse.io/anthropic/jobs/5499340008#app)** — Anthropic
-  - **Location:** San Francisco, CA | New York City, NY | Seattle, WA (on_site, not_remote)
-  - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Staff+ Software Engineer, Cloud Billing & Cost Attribution](https://job-boards.greenhouse.io/anthropic/jobs/5499346008#app)** — Anthropic
-  - **Location:** San Francisco, CA | New York City, NY | Seattle, WA (on_site, not_remote)
-  - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Staff+ Software Engineer, Claude for Platforms](https://job-boards.greenhouse.io/anthropic/jobs/5392335008#app)** — Anthropic
-  - **Location:** San Francisco, CA (on_site, not_remote)
-  - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Staff+ Site Reliability Engineer, Fleet & Capacity](https://job-boards.greenhouse.io/anthropic/jobs/5499333008#app)** — Anthropic
-  - **Location:** San Francisco, CA | New York City, NY | Seattle, WA (on_site, not_remote)
-  - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Offensive Hardware Security Engineer, Platform Security](https://job-boards.greenhouse.io/anthropic/jobs/5316565008#app)** — Anthropic
-  - **Location:** San Francisco, CA | New York City, NY | Seattle, WA (on_site, not_remote)
-  - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Software Engineer - Pipelines](https://jobs.ashbyhq.com/supabase/d0d03493-8266-4cbc-ae78-cef4195e171d/application)** — Supabase
-  - **Location:** Remote, Global (remote, open_worldwide)
+- **[Applied AI Engineer](https://jobs.ashbyhq.com/openai/bf036b23-cd23-46d0-a02f-4b1483f4698a/application)** — OpenAI
+  - **Location:** Delhi, India, Mumbai, India, Bangalore - Remote (remote, india_only)
   - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Senior Front End Engineer, Enterprise Readiness & Identity](https://jobs.ashbyhq.com/langchain/1c297289-0fab-442e-8382-ecb30241a2e2/application)** — LangChain
-  - **Location:** New York, NY (on_site, not_remote)
-  - **Experience:** Early-career — experience required | **2026 Eligible:** No
 
-## 2026 Graduate & Fresher Opportunities (446)
+## 2026 Graduate & Fresher Opportunities (451)
+- **[[EBS] Embedded Engineer Intern (Matlab/Simulink)](https://jobs.smartrecruiters.com/BoschGroup/744000164942159--ebs-embedded-engineer-intern-matlab-simulink-?oga=true)** — Bosch
+  - **Location:** Ho Chi Minh, VN | **Source:** Bosch (SMARTRECRUITERS)
+  - **Experience:** Internship — enrollment required
+- **[[BSV] Embedded Test Engineer Intern (Matlab/Simulink)](https://jobs.smartrecruiters.com/BoschGroup/744000164983569--bsv-embedded-test-engineer-intern-matlab-simulink-?oga=true)** — Bosch
+  - **Location:** Ho Chi Minh, VN | **Source:** Bosch (SMARTRECRUITERS)
+  - **Experience:** Internship — enrollment required
+- **[Embedded Software Engineer Intern](https://jobs.smartrecruiters.com/BoschGroup/744000164987199-embedded-software-engineer-intern?oga=true)** — Bosch
+  - **Location:** Ho Chi Minh, VN | **Source:** Bosch (SMARTRECRUITERS)
+  - **Experience:** Internship — enrollment required
+- **[DevOps Engineer Intern](https://jobs.smartrecruiters.com/BoschGroup/744000164987409-devops-engineer-intern?oga=true)** — Bosch
+  - **Location:** Ho Chi Minh, VN | **Source:** Bosch (SMARTRECRUITERS)
+  - **Experience:** Internship — enrollment required
+- **[AI Engineer Intern](https://jobs.smartrecruiters.com/BoschGroup/744000164986785-ai-engineer-intern?oga=true)** — Bosch
+  - **Location:** Ho Chi Minh, VN | **Source:** Bosch (SMARTRECRUITERS)
+  - **Experience:** Internship — enrollment required
+- **[Data Engineer Intern](https://jobs.smartrecruiters.com/BoschGroup/744000165018059-data-engineer-intern?oga=true)** — Bosch
+  - **Location:** Hanoi, VN | **Source:** Bosch (SMARTRECRUITERS)
+  - **Experience:** Internship — enrollment required
+- **[[BST] Embedded Software Intern](https://jobs.smartrecruiters.com/BoschGroup/744000165018169--bst-embedded-software-intern?oga=true)** — Bosch
+  - **Location:** Hanoi, VN | **Source:** Bosch (SMARTRECRUITERS)
+  - **Experience:** Internship — enrollment required
+- **[Undergraduate Placement Year 2027 – Product Reliability Intern](https://jobs.smartrecruiters.com/BoschGroup/744000165047429-undergraduate-placement-year-2027-product-reliability-intern?oga=true)** — Bosch
+  - **Location:** Worcester, England, United Kingdom | **Source:** Bosch (SMARTRECRUITERS)
+  - **Experience:** Internship — enrollment required
 - **[[QMM] Admin Intern (Quality Management Team)](https://jobs.smartrecruiters.com/BoschGroup/744000164722379--qmm-admin-intern-quality-management-team-?oga=true)** — Bosch
   - **Location:** Ho Chi Minh, VN | **Source:** Bosch (SMARTRECRUITERS)
   - **Experience:** Internship — enrollment required
@@ -795,10 +829,10 @@
 - **[Extracurricular Internship: Android Developer (f/m/div.)](https://jobs.smartrecruiters.com/boschgroup/744000162493309)** — Bosch
   - **Location:** Aveiro, PT | **Source:** Bosch (SMARTRECRUITERS)
   - **Experience:** Internship — enrollment required
-- **[[SX/BSV-VN] Market Research Intern](https://jobs.smartrecruiters.com/BoschGroup/744000164461620--sx-bsv-vn-market-research-intern?oga=true)** — Bosch
+- **[[SX/BSV-VN] Market Research Intern](https://jobs.smartrecruiters.com/boschgroup/744000164461620)** — Bosch
   - **Location:** Ho Chi Minh, VN | **Source:** Bosch (SMARTRECRUITERS)
   - **Experience:** Internship — enrollment required
-- **[Hardware Internship for High Perform Computing Platform (6-month Internship)](https://jobs.smartrecruiters.com/BoschGroup/744000164464049-hardware-internship-for-high-perform-computing-platform-6-month-internship-?oga=true)** — Bosch
+- **[Hardware Internship for High Perform Computing Platform (6-month Internship)](https://jobs.smartrecruiters.com/boschgroup/744000164464049)** — Bosch
   - **Location:** Ho Chi Minh, VN | **Source:** Bosch (SMARTRECRUITERS)
   - **Experience:** Internship — enrollment required
 - **[[SX/BSV-VN] Embedded Android Intern](https://jobs.smartrecruiters.com/BoschGroup/744000164466959--sx-bsv-vn-embedded-android-intern?oga=true)** — Bosch
@@ -807,32 +841,47 @@
 - **[[Internship Program Q1 2027] Embedded Software Engineer Intern (C/C++/Linux)](https://jobs.smartrecruiters.com/BoschGroup/744000164490295--internship-program-q1-2027-embedded-software-engineer-intern-c-c-linux-?oga=true)** — Bosch
   - **Location:** Ho Chi Minh, VN | **Source:** Bosch (SMARTRECRUITERS)
   - **Experience:** Internship — enrollment required
-- **[[QMM] QMM Admin Intern](https://jobs.smartrecruiters.com/BoschGroup/744000164499739--qmm-qmm-admin-intern?oga=true)** — Bosch
-  - **Location:** Ho Chi Minh, VN | **Source:** Bosch (SMARTRECRUITERS)
-  - **Experience:** Internship — enrollment required
-- **[[FCM] Admin Intern](https://jobs.smartrecruiters.com/BoschGroup/744000164533109--fcm-admin-intern?oga=true)** — Bosch
-  - **Location:** Hanoi, VN | **Source:** Bosch (SMARTRECRUITERS)
-  - **Experience:** Internship — enrollment required
-- **[[BD] Admin Intern](https://jobs.smartrecruiters.com/BoschGroup/744000164534590--bd-admin-intern?oga=true)** — Bosch
-  - **Location:** Ho Chi Minh, VN | **Source:** Bosch (SMARTRECRUITERS)
-  - **Experience:** Internship — enrollment required
-- **[Internship - Search Backend Infra Engineer](https://jobs.ashbyhq.com/Perplexity/be94e89b-89d5-4f2a-a58b-7929c8d97f92/application)** — Perplexity AI
-  - **Location:** Remote (Belgrade) | **Source:** Perplexity AI (ASHBY)
-  - **Experience:** Internship — enrollment required
-- **[Extracurricular Internship: Lab Engineer within Heat Pump Development - Automation (f/m/div.)](https://jobs.smartrecruiters.com/boschgroup/744000162572110)** — Bosch
-  - **Location:** Aveiro, PT | **Source:** Bosch (SMARTRECRUITERS)
-  - **Experience:** Internship — enrollment required
-- **[ [Internship Program Q1 2027] Embedded Software Intern (C/C++)](https://jobs.smartrecruiters.com/boschgroup/744000162666349)** — Bosch
-  - **Location:** Hanoi, VN | **Source:** Bosch (SMARTRECRUITERS)
-  - **Experience:** Internship — enrollment required
-- **[Extracurricular Internship: R&D & Simulation Engineer - Heat Pump Water Heaters (f/m/div.)](https://jobs.smartrecruiters.com/boschgroup/744000162773499)** — Bosch
-  - **Location:** Aveiro, PT | **Source:** Bosch (SMARTRECRUITERS)
-  - **Experience:** Internship — enrollment required
-- **[Engineering Intern](https://jobs.smartrecruiters.com/boschgroup/744000163132774)** — Bosch
-  - **Location:** Kings Park, NSW, AU | **Source:** Bosch (SMARTRECRUITERS)
-  - **Experience:** Internship — enrollment required
 
-## India-Eligible Roles (Remote & On-Site) (1394)
+## India-Eligible Roles (Remote & On-Site) (1403)
+- **[Cloud Devops Support Module Lead](https://jobs.smartrecruiters.com/SopraSteria1/744000165012296)** — Sopra Steria (Chennai, Tamil Nadu, India)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/SopraSteria1/744000165012296)
+- **[Member Technical Staff II - Full Stack](https://jobs.smartrecruiters.com/TheNielsenCompany/3743990017207796-member-technical-staff-ii-full-stack?oga=true)** — Nielsen (Bengaluru, India)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/TheNielsenCompany/3743990017207796-member-technical-staff-ii-full-stack?oga=true)
+- **[MS/EHS: Embedded Software Engineer [CCS]_2026](https://jobs.smartrecruiters.com/BoschGroup/744000164950539-ms-ehs-embedded-software-engineer-ccs-2026?oga=true)** — Bosch (bangalore, India)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/BoschGroup/744000164950539-ms-ehs-embedded-software-engineer-ccs-2026?oga=true)
+- **[AI Data Engineer - BPM products (Celonis, Signavio, Soroco)](https://jobs.smartrecruiters.com/BoschGroup/744000164960269-ai-data-engineer-bpm-products-celonis-signavio-soroco-?oga=true)** — Bosch (bengaluru, India)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/BoschGroup/744000164960269-ai-data-engineer-bpm-products-celonis-signavio-soroco-?oga=true)
+- **[HMI Architect – Android Platform](https://jobs.smartrecruiters.com/boschgroup/744000164979484)** — Bosch (bangalore, India)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/boschgroup/744000164979484)
+- **[Senior Software Developer - PMT](https://jobs.smartrecruiters.com/boschgroup/744000164991739)** — Bosch (bangalore, India)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/boschgroup/744000164991739)
+- **[Member of Technical Staff - Portworx Enterprise](https://job-boards.greenhouse.io/purestorage/jobs/8415980#app)** — Pure Storage (Bangalore, India)
+  - **Arrangement:** hybrid | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/purestorage/jobs/8415980#app)
+- **[Backend Engineer - API Team](https://jobs.ashbyhq.com/sarvam/f46a00ea-a25b-478d-92b9-7a2deb129f5b/application)** — Sarvam AI (Bengaluru)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.ashbyhq.com/sarvam/f46a00ea-a25b-478d-92b9-7a2deb129f5b/application)
+- **[Associate Lead Data Scientist - AI Engineer](https://job-boards.greenhouse.io/sigmoid/jobs/8970313002#app)** — Sigmoid (Bengaluru, Karnataka, India)
+  - **Arrangement:** hybrid | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/sigmoid/jobs/8970313002#app)
+- **[Senior Software Engineer](https://www.okta.com/company/careers/opportunity/8441023?gh_jid=8441023#app)** — Okta (Bengaluru)
+  - **Arrangement:** hybrid | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://www.okta.com/company/careers/opportunity/8441023?gh_jid=8441023#app)
+- **[Senior Software Engineer](https://www.okta.com/company/careers/opportunity/8432329?gh_jid=8432329#app)** — Okta (Bengaluru)
+  - **Arrangement:** hybrid | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://www.okta.com/company/careers/opportunity/8432329?gh_jid=8432329#app)
+- **[Applied AI Engineer](https://jobs.ashbyhq.com/openai/bf036b23-cd23-46d0-a02f-4b1483f4698a/application)** — OpenAI (Delhi, India, Mumbai, India, Bangalore - Remote)
+  - **Arrangement:** remote | **Remote Scope:** india_only
+  - **Direct Apply:** [Official Posting](https://jobs.ashbyhq.com/openai/bf036b23-cd23-46d0-a02f-4b1483f4698a/application)
+- **[Engineering Manager - Data API](https://jobs.ashbyhq.com/supabase/e734d69e-0fc4-4081-8c93-8de0f36f53bc/application)** — Supabase (Remote, Global)
+  - **Arrangement:** remote | **Remote Scope:** open_worldwide
+  - **Direct Apply:** [Official Posting](https://jobs.ashbyhq.com/supabase/e734d69e-0fc4-4081-8c93-8de0f36f53bc/application)
 - **[Lead Databricks Engineer (Senior Software Engineer II)](https://jobs.smartrecruiters.com/TheNielsenCompany/3743990017176926)** — Nielsen (Mumbai, India)
   - **Arrangement:** on_site | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/TheNielsenCompany/3743990017176926)
@@ -1094,48 +1143,32 @@
 - **[Senior Full-stack Developer – Java / JavaScript / DevOps](https://jobs.smartrecruiters.com/boschgroup/744000162532078)** — Bosch (coimbatore, India)
   - **Arrangement:** on_site | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/boschgroup/744000162532078)
-- **[Senior AI & Data Engineer](https://jobs.smartrecruiters.com/boschgroup/744000162671589)** — Bosch (bangalore, India)
-  - **Arrangement:** on_site | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/boschgroup/744000162671589)
-- **[Senior System Test Engineer](https://jobs.smartrecruiters.com/boschgroup/744000162672689)** — Bosch (bangalore, India)
-  - **Arrangement:** on_site | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/boschgroup/744000162672689)
-- **[Senior Machine learning Engineer](https://jobs.smartrecruiters.com/boschgroup/744000163145558)** — Bosch (bangalore, India)
-  - **Arrangement:** on_site | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/boschgroup/744000163145558)
-- **[Assistant Manager / Sr. Engineer: System Engineer for DNOx System](https://jobs.smartrecruiters.com/boschgroup/744000163165939)** — Bosch (Bengaluru, KA, India)
-  - **Arrangement:** on_site | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/boschgroup/744000163165939)
-- **[Deputy Manager_eAxle System engineer](https://jobs.smartrecruiters.com/boschgroup/744000163282024)** — Bosch (Bengaluru, Karnataka, India)
-  - **Arrangement:** on_site | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/boschgroup/744000163282024)
-- **[Assistant Manager_eAxle System engineer](https://jobs.smartrecruiters.com/boschgroup/744000163282568)** — Bosch (Bengaluru, Karnataka, India)
-  - **Arrangement:** on_site | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/boschgroup/744000163282568)
-- **[Deputy Manager_eAxle System engineer_Thermal system](https://jobs.smartrecruiters.com/boschgroup/744000163283149)** — Bosch (Bengaluru, Karnataka, India)
-  - **Arrangement:** on_site | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/boschgroup/744000163283149)
-- **[Generative AI & Agent Systems Engineer](https://jobs.smartrecruiters.com/boschgroup/744000163675569)** — Bosch (bangalore, India)
-  - **Arrangement:** on_site | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/boschgroup/744000163675569)
-- **[System Requirement Engineer](https://jobs.smartrecruiters.com/BoschGroup/744000163859849-system-requirement-engineer?oga=true)** — Bosch (coimbatore, India)
-  - **Arrangement:** on_site | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/BoschGroup/744000163859849-system-requirement-engineer?oga=true)
-- **[Senior Web Full Stack Developer](https://jobs.smartrecruiters.com/boschgroup/744000163961768)** — Bosch (coimbatore, India)
-  - **Arrangement:** on_site | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/boschgroup/744000163961768)
-- **[Senior Developer - Flutter](https://jobs.smartrecruiters.com/boschgroup/744000163961828)** — Bosch (coimbatore, India)
-  - **Arrangement:** on_site | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/boschgroup/744000163961828)
-- **[Generative AI & Agent Systems Engineer](https://jobs.smartrecruiters.com/BoschGroup/744000163962938-generative-ai-agent-systems-engineer?oga=true)** — Bosch (bangalore, India)
-  - **Arrangement:** on_site | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/BoschGroup/744000163962938-generative-ai-agent-systems-engineer?oga=true)
-- **[Generative AI & Agent Systems Engineer](https://jobs.smartrecruiters.com/BoschGroup/744000163963058-generative-ai-agent-systems-engineer?oga=true)** — Bosch (bangalore, India)
-  - **Arrangement:** on_site | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/BoschGroup/744000163963058-generative-ai-agent-systems-engineer?oga=true)
 
-## Roles with Unspecified Experience Criteria (2365)
+## Roles with Unspecified Experience Criteria (2386)
 *Note: JobRadar strictly separates roles whose postings do not state minimum or maximum years of experience.*
+- **[AI Platform Engineer](https://barclays.wd3.myworkdayjobs.com/en-US/External_Career_Site_Barclays/job/Canary-Wharf-1-Churchill-Place/AI-Platform-Engineer_JR-0000095229/apply)** — Barclays (Canary Wharf, 1 Churchill Place) [Experience not specified]
+- **[Software Engineer](https://barclays.wd3.myworkdayjobs.com/en-US/External_Career_Site_Barclays/job/Northampton-Barclays-Campus-Pavilion-Drive/Software-Engineer_JR-0000119491-1/apply)** — Barclays (Northampton, Barclays Campus, Pavilion Drive) [Experience not specified]
+- **[PBWM Platform Engineering](https://barclays.wd3.myworkdayjobs.com/en-US/External_Career_Site_Barclays/job/Glasgow-Campus/PBWM-Platform-Engineering_JR-0000136453/apply)** — Barclays (3 Locations; Glasgow Campus; Knutsford, Radbroke Hall; Canary Wharf, 1 Churchill Place) [Experience not specified]
+- **[Esports Web Developer - Rainbow Six Siege](https://jobs.smartrecruiters.com/Ubisoft2/744000165054954-esports-web-developer-rainbow-six-siege?oga=true)** — Ubisoft (Montreal, QC, CA) [Experience not specified]
+- **[DevOps Test engineer](https://jobs.smartrecruiters.com/SopraSteria1/744000164979737-devops-test-engineer?oga=true)** — Sopra Steria (Nieuwegein, UT, NL) [Experience not specified]
+- **[Stage - Data Engineer - Services Financiers - Ile-de-France](https://jobs.smartrecruiters.com/SopraSteria1/744000165010488-stage-data-engineer-services-financiers-ile-de-france?oga=true)** — Sopra Steria (Paris, IDF, FR) [Experience not specified]
+- **[Développeur/euse Expérimenté/e - Java & Angular - Montpellier](https://jobs.smartrecruiters.com/SopraSteria1/744000165077547-developpeur-euse-experimente-e-java-angular-montpellier?oga=true)** — Sopra Steria (Montpellier, Occitanie, FR) [Experience not specified]
+- **[Software & Process Automation Engineer ](https://jobs.smartrecruiters.com/BoschGroup/744000164946379-software-process-automation-engineer-?oga=true)** — Bosch (Bayan Lepas, Penang, MY) [Experience not specified]
+- **[PreMaster - GapYear - Firmware-Entwicklung ctrlX DRIVE](https://jobs.smartrecruiters.com/BoschGroup/744000164980602-premaster-gapyear-firmware-entwicklung-ctrlx-drive?oga=true)** — Bosch (Lohr am Main, BY, DE) [Experience not specified]
+- **[Werkstudent im Fertigungsbereich Backend für Automatisierung und Augmented Reality (w/m/div.)](https://jobs.smartrecruiters.com/BoschGroup/744000165002919-werkstudent-im-fertigungsbereich-backend-fur-automatisierung-und-augmented-reality-w-m-div-?oga=true)** — Bosch (Reutlingen, BW, DE) [Experience not specified]
+- **[Application Engineer Mobile Electronics (Dutch Speaking)](https://jobs.smartrecruiters.com/BoschGroup/744000165025716-application-engineer-mobile-electronics-dutch-speaking-?oga=true)** — Bosch (Eindhoven, NB, NL) [Experience not specified]
+- **[Data Engineer gyakornok](https://jobs.smartrecruiters.com/BoschGroup/744000165091479-data-engineer-gyakornok?oga=true)** — Bosch (Budapest, HU) [Internship — enrollment required]
+- **[[BGSV] 30 Fresher Embedded Software Engineers (C/C++)](https://jobs.smartrecruiters.com/BoschGroup/744000165159254--bgsv-30-fresher-embedded-software-engineers-c-c-?oga=true)** — Bosch (Ho Chi Minh, VN) [Experience not specified]
+- **[Summer 2027 Intern- Material Scientist / Thin Film Processes Engineer](https://jobs.smartrecruiters.com/WesternDigital/744000165094193-summer-2027-intern-material-scientist-thin-film-processes-engineer?oga=true)** — Western Digital (Fremont, CA, United States) [Internship — enrollment required]
+- **[Summer 2027 Intern - Electroplating & Thin-Film Materials (HAMR)](https://jobs.smartrecruiters.com/WesternDigital/744000165115080-summer-2027-intern-electroplating-thin-film-materials-hamr-?oga=true)** — Western Digital (San Jose, CA, United States) [Internship — enrollment required]
+- **[ Customer Quality Engineer - HDD](https://jobs.smartrecruiters.com/WesternDigital/744000165158629--customer-quality-engineer-hdd?oga=true)** — Western Digital (Shanghai, CN) [Experience not specified]
+- **[Backend Engineer - API Team](https://jobs.ashbyhq.com/sarvam/f46a00ea-a25b-478d-92b9-7a2deb129f5b/application)** — Sarvam AI (Bengaluru) [Experience not specified]
+- **[Full-Stack Software Engineer, Signals](https://job-boards.greenhouse.io/reddit/jobs/8415139#app)** — Reddit (Remote - United States) [Experience not specified]
+- **[Front End Software Engineer, Consumer Engineering](https://job-boards.greenhouse.io/reddit/jobs/8147559#app)** — Reddit (Remote - United States) [Experience not specified]
+- **[Software Engineer, Inference Services - Multicloud](https://jobs.ashbyhq.com/openai/1fcff8ac-eb85-47f9-9206-62937dcb1f3b/application)** — OpenAI (San Francisco) [Experience not specified]
+- **[Hardware Design Engineer, AI for Chip Design](https://jobs.ashbyhq.com/openai/5d258f2f-6031-477d-b49c-aabd9e4ca443/application)** — OpenAI (Remote (San Francisco)) [Experience not specified]
+- **[Applied AI Engineer](https://jobs.ashbyhq.com/openai/bf036b23-cd23-46d0-a02f-4b1483f4698a/application)** — OpenAI (Delhi, India, Mumbai, India, Bangalore - Remote) [Experience not specified]
+- **[Backend Engineer, Trusted Agentic Development](https://job-boards.greenhouse.io/gitlab/jobs/8935315002#app)** — GitLab (Remote, Poland) [Experience not specified]
 - **[DevOps cloud - Industrie - Le Plessis-Robinson](https://jobs.smartrecruiters.com/SopraSteria1/744000164742184-devops-cloud-industrie-le-plessis-robinson?oga=true)** — Sopra Steria (Le Plessis-Robinson, IDF, FR) [Experience not specified]
 - **[Développeur/se Java - Défense & Sécurité – Lille](https://jobs.smartrecruiters.com/SopraSteria1/744000164755453-developpeur-se-java-defense-securite-lille?oga=true)** — Sopra Steria (Villeneuve-d'Ascq, Hauts-de-France, FR) [Experience not specified]
 - **[Stage IA/DevOps Étude et mise en place d’un environnement d’intégration - Défense & Sécurité - Le Plessis-Robinson/Rungis](https://jobs.smartrecruiters.com/SopraSteria1/744000164768569-stage-ia-devops-etude-et-mise-en-place-d-un-environnement-d-integration-defense-securite-le-plessis-robinson-rungis?oga=true)** — Sopra Steria (Le Plessis-Robinson, IDF, FR) [Internship — enrollment required]
@@ -1213,83 +1246,66 @@
 - **[Leader technique expérimenté/e - Spring Boot & Angular - Aeroline - Aix-en-provence](https://jobs.smartrecruiters.com/SopraSteria1/744000131858360)** — Sopra Steria (Aix-en-Provence, Provence-Alpes-Côte d'Azur, FR) [Experience not specified]
 - **[Data Engineer confirmé - expert PySpark - Services Financiers - Nantes ](https://jobs.smartrecruiters.com/SopraSteria1/744000132354130)** — Sopra Steria (Nantes, Pays de la Loire, FR) [Experience not specified]
 - **[Développeur(euse) Expert – Java Fullstack -  Services Publics - Ile de France](https://jobs.smartrecruiters.com/SopraSteria1/744000134194416)** — Sopra Steria (Courbevoie, IDF, FR) [Experience not specified]
-- **[Fullstack .NET utvikler](https://jobs.smartrecruiters.com/SopraSteria1/744000134941385)** — Sopra Steria (Trondheim, NO) [Experience not specified]
-- **[Data Engineer ](https://jobs.smartrecruiters.com/SopraSteria1/744000134945829)** — Sopra Steria (Trondheim, NO) [Experience not specified]
-- **[Cyber Security Engineer [26114]  (M/W/D)](https://jobs.smartrecruiters.com/SopraSteria1/744000135202634)** — Sopra Steria (Weßling, BY, DE) [Experience not specified]
-- **[Développeur/se Expert – Java Fullstack - Energy & Utilities – Ile-de-France](https://jobs.smartrecruiters.com/SopraSteria1/744000135439324)** — Sopra Steria (Courbevoie, IDF, FR) [Experience not specified]
-- **[Data Engineer Snowflake H/F - Data Architecture & Pipelining](https://jobs.smartrecruiters.com/SopraSteria1/744000135463509)** — Sopra Steria (Aix-en-Provence, Provence-Alpes-Côte d'Azur, FR) [Experience not specified]
-- **[Data Engineer Snowflake H/F - Data Architecture & Pipelining](https://jobs.smartrecruiters.com/SopraSteria1/744000135458491)** — Sopra Steria (Limonest, Auvergne-Rhône-Alpes, FR) [Experience not specified]
-- **[Développeur(se) Confirmé(e) Java  Angular- Services Financiers - Strasbourg](https://jobs.smartrecruiters.com/SopraSteria1/744000137381684)** — Sopra Steria (Schiltigheim, Grand Est, FR) [Experience not specified]
-- **[Ingénieur(e) Cloud AWS DevOps -  Services financiers - Île-de-France](https://jobs.smartrecruiters.com/SopraSteria1/744000138670549)** — Sopra Steria (Courbevoie, IDF, FR) [Experience not specified]
-- **[Développeur(euse) Expérimenté(e) - Java et Angular - Développement Régional - Annecy](https://jobs.smartrecruiters.com/SopraSteria1/744000138875419)** — Sopra Steria (Annecy, Auvergne-Rhône-Alpes, FR) [Experience not specified]
-- **[Data Scientist/ML Engineer](https://jobs.smartrecruiters.com/SopraSteria1/744000141475041)** — Sopra Steria (Bergen, Vestland, NO) [Experience not specified]
-- **[Ingénieur/e développement logiciel (Java) - Défense & Sécurité - Le Plessis Robinson](https://jobs.smartrecruiters.com/SopraSteria1/744000141482337)** — Sopra Steria (Le Plessis-Robinson, IDF, FR) [Experience not specified]
-- **[Uopfordret ansøgning til Software Engineering, Tech. Management & Data Intelligence ](https://jobs.smartrecruiters.com/SopraSteria1/744000142849244)** — Sopra Steria (København, DK) [Experience not specified]
-- **[Data Engineer DataIku - Services Financiers – Ile-de-France](https://jobs.smartrecruiters.com/SopraSteria1/744000142913591)** — Sopra Steria (Paris, Île-de-France, FR) [Experience not specified]
-- **[Développeur(euse) confirmé(e) Fullstack  - Services Financiers – Tours](https://jobs.smartrecruiters.com/SopraSteria1/744000143055589)** — Sopra Steria (Tours, Centre-Val de Loire, FR) [Experience not specified]
-- **[Architecte Java - Services Publics - Bordeaux](https://jobs.smartrecruiters.com/SopraSteria1/744000143468349)** — Sopra Steria (Mérignac, Nouvelle-Aquitaine, FR) [Experience not specified]
-- **[ Développeur/se confirmé – Fullstack Java/Angular - Services Financiers - Lyon](https://jobs.smartrecruiters.com/SopraSteria1/744000143499868)** — Sopra Steria (Lyon, Auvergne-Rhône-Alpes, FR) [Experience not specified]
-- **[Développeur(euse) - Fullstack – Services Financiers - Tours](https://jobs.smartrecruiters.com/SopraSteria1/744000143512368)** — Sopra Steria (Tours, Centre-Val de Loire, FR) [Experience not specified]
-- **[Développeur/se - Java Full Stack - Services Financiers - Orléans](https://jobs.smartrecruiters.com/SopraSteria1/744000143517713)** — Sopra Steria (Orléans, Centre-Val de Loire, FR) [Experience not specified]
-- **[Développeur(se) Fullstack Java & Cloud - Aéroline – Bordeaux](https://jobs.smartrecruiters.com/SopraSteria1/744000144082206)** — Sopra Steria (Mérignac, Nouvelle-Aquitaine, FR) [Experience not specified]
-- **[Cloud Engineer](https://jobs.smartrecruiters.com/SopraSteria1/744000144559205)** — Sopra Steria (Malmö, Skåne län, SE) [Experience not specified]
-- **[Platform Engineer Cloud Native](https://jobs.smartrecruiters.com/SopraSteria1/744000144696299)** — Sopra Steria (Stockholm, Stockholms län, SE) [Experience not specified]
-- **[Platform Engineer Cloud Native](https://jobs.smartrecruiters.com/SopraSteria1/744000144696021)** — Sopra Steria (Malmö, SE) [Experience not specified]
-- **[Cloud Engineer](https://jobs.smartrecruiters.com/SopraSteria1/744000144698674)** — Sopra Steria (Stockholm, Stockholms län, SE) [Experience not specified]
-- *...and 2265 more unspecified experience roles.*
+- *...and 2286 more unspecified experience roles.*
 
-## Materially Changed Job Listings (32)
-- **[Principal AI Engineer - Context - Agents and Context](https://jobs.elastic.co/jobs?gh_jid=8223681&gh_jid=8223681#app)** — Elastic: Location changed from "United Kingdom" to "Greece; Ireland; Poland; Spain; United Kingdom"
-- **[Generative AI & Agent Systems Engineer](https://jobs.smartrecruiters.com/boschgroup/744000163675569)** — Bosch: Experience reclassified from Early-career — experience required to Experience not specified
-- **[Advanced Fullstack Developer I](https://jobs.smartrecruiters.com/boschgroup/744000163776879)** — Bosch: Experience reclassified from Early-career — experience required to Experience not specified
-- **[Staff Software Engineer, Mobile (Card Experiences)](https://job-boards.greenhouse.io/affirm/jobs/8040273003#app)** — Affirm: Title changed from "Staff Software Engineer, Fullstack (Card Experiences)" to "Staff Software Engineer, Mobile (Card Experiences)"
-- **[Staff Software Engineer, Mobile (Card Experiences)](https://job-boards.greenhouse.io/affirm/jobs/8040271003#app)** — Affirm: Title changed from "Staff Software Engineer, Fullstack (Card Experiences)" to "Staff Software Engineer, Mobile (Card Experiences)"
-- **[Software Engineer Intern (Summer 2027), Early Career](https://job-boards.greenhouse.io/affirm/jobs/8011590003#app)** — Affirm: Title changed from "Software Engineer Intern (Summer 2027)" to "Software Engineer Intern (Summer 2027), Early Career"
-- **[Staff Software Engineer, Retirement Engineering](https://job-boards.greenhouse.io/gusto/jobs/8247588#app)** — Gusto: Location changed from "Denver, CO - Hybrid; New York, NY - Hybrid; San Francisco, CA - Hybrid" to "New York, NY - Hybrid"
-- **[Staff Software Engineer, Financial Data & Payments](https://job-boards.greenhouse.io/gusto/jobs/8360497#app)** — Gusto: Title changed from "Software Engineer, Financial Data & Payments" to "Staff Software Engineer, Financial Data & Payments"
-- **[Manager II, Software Engineering](https://www.samsara.com/company/careers/roles/8180693?gh_jid=8180693#app)** — Samsara: Location changed from "San Francisco - SF9" to "Remote - US"; Work arrangement changed to remote (restricted_regions)
-- **[Senior Software Engineer (TypeScript, Node) - SSC](https://jobs.elastic.co/jobs?gh_jid=8405578&gh_jid=8405578#app)** — Elastic: Title changed from "Senior Software Engineer (TypeScript) - Marketplaces, SSC" to "Senior Software Engineer (TypeScript, Node) - SSC"
-- **[Senior Software Engineer (TypeScript, Node) - SSC](https://jobs.elastic.co/jobs?gh_jid=8405579&gh_jid=8405579#app)** — Elastic: Title changed from "Senior Software Engineer (TypeScript) - Marketplaces, SSC" to "Senior Software Engineer (TypeScript, Node) - SSC"
-- **[Senior Software Engineer (TypeScript, Node) - SSC](https://jobs.elastic.co/jobs?gh_jid=8372378&gh_jid=8372378#app)** — Elastic: Title changed from "Senior Software Engineer (TypeScript) - Marketplaces, SSC" to "Senior Software Engineer (TypeScript, Node) - SSC"
-- **[Senior Data Engineer](https://www.samsara.com/company/careers/roles/8250423?gh_jid=8250423#app)** — Samsara: Title changed from "Data Engineer" to "Senior Data Engineer"
-- **[Senior Data Engineer](https://www.samsara.com/company/careers/roles/8141959?gh_jid=8141959#app)** — Samsara: Title changed from "Data Engineer" to "Senior Data Engineer"
-- **[Staff Software Engineer, Realtime Sync Infrastructure](https://www.asana.com/jobs/apply/8226969?gh_jid=8226969#app)** — Asana: Title changed from "Staff Software Engineer, Data Loading Infrastructure" to "Staff Software Engineer, Realtime Sync Infrastructure"
-- **[Principal Software Engineer in Test](https://www.okta.com/company/careers/opportunity/8045905?gh_jid=8045905#app)** — Okta: Location changed from "Bengaluru, India" to "Bengaluru"
-- **[Senior Software Engineer (TS/SCI)](https://www.okta.com/company/careers/opportunity/8210915?gh_jid=8210915#app)** — Okta: Location changed from "Virginia" to "Washington D.C."
-- **[Software Engineer, Realtime Sync Infrastructure](https://www.asana.com/jobs/apply/7962412?gh_jid=7962412#app)** — Asana: Title changed from "Software Engineer, Data Loading Infrastructure" to "Software Engineer, Realtime Sync Infrastructure"
-- **[Staff Software Engineer, Retirement AI](https://job-boards.greenhouse.io/gusto/jobs/7986047#app)** — Gusto: Location changed from "Denver, CO;San Francisco, CA;New York, NY" to "Denver, CO - Hybrid; New York, NY - Hybrid; San Francisco, CA - Hybrid"
-- **[Staff Software Engineer, Contractors Product Team](https://job-boards.greenhouse.io/gusto/jobs/8008696#app)** — Gusto: Title changed from "Staff Software Engineer, Core Products" to "Staff Software Engineer, Contractors Product Team"
-- **[Staff Machine Learning Engineer, Content Understanding](https://www.pinterestcareers.com/jobs/?gh_jid=8247246#app)** — Pinterest: Title changed from "Staff Machine Learning Engineer, Content Visual AI" to "Staff Machine Learning Engineer, Content Understanding"
-- **[Senior Software Engineer - Data Platform](https://www.samsara.com/company/careers/roles/7992889?gh_jid=7992889#app)** — Samsara: Title changed from "Software Engineer - Data Platform" to "Senior Software Engineer - Data Platform"
-- **[Senior Software Engineer - Data Platform](https://www.samsara.com/company/careers/roles/7922530?gh_jid=7922530#app)** — Samsara: Title changed from "Software Engineer - Data Platform" to "Senior Software Engineer - Data Platform"
-- **[Senior Software Engineer (Institutional, Foundations)](https://www.coinbase.com/careers/positions/8238716?gh_jid=8238716#app)** — Coinbase: Title changed from "Senior Software Engineer (Institutional, Settlements & Transfers)" to "Senior Software Engineer (Institutional, Foundations)"
-- **[Principal Software Engineer (Java) - Security - Elasticsearch](https://jobs.elastic.co/jobs?gh_jid=8082612&gh_jid=8082612#app)** — Elastic: Title changed from "Principal Software Engineer - Security - Elasticsearch" to "Principal Software Engineer (Java) - Security - Elasticsearch"
-- **[Principal Software Developer (Java) - Security - Elasticsearch](https://jobs.elastic.co/jobs?gh_jid=8082617&gh_jid=8082617#app)** — Elastic: Title changed from "Principal Software Developer - Security - Elasticsearch" to "Principal Software Developer (Java) - Security - Elasticsearch"
-- **[Senior Software Engineer (NetSuite Developer)](https://www.okta.com/company/careers/opportunity/8154916?gh_jid=8154916#app)** — Okta: Location changed from "Bengaluru, India" to "Bengaluru"
-- **[Forward Deployed Engineer, Agentic Platform (UK Public Sector)](https://jobs.ashbyhq.com/cohere/691982e3-9357-42e4-b4c3-a65cae906935/application)** — Cohere: Location changed from "Remote (United Kingdom, Europe, London)" to "Remote (United Kingdom, London)"
-- **[Forward Deployed Engineer, Agentic Platform (Europe)](https://jobs.ashbyhq.com/cohere/2d256112-b336-4539-8133-a0bf7f6698f0/application)** — Cohere: Location changed from "Remote (Europe, Brussels, Munich, London, Edinburgh, Paris, Berlin, United Kingdom, France, Frankfurt, Germany)" to "Remote (Europe, London, Paris, Berlin, United Kingdom, Prague)"
-- **[Product Manager, Mobile Apps](https://jobs.ashbyhq.com/Perplexity/3c9c051f-e6ca-4a70-9abf-1f640e154ee1/application)** — Perplexity AI: Location changed from "San Francisco, New York City" to "San Francisco, London, Belgrade, New York City"
-- **[Frontend Software Engineer, Dots](https://jobs.ashbyhq.com/openai/3b34eb10-25b0-4a97-bd6d-05fc90ad4981/application)** — OpenAI: Title changed from "Software Engineer, Mobile Web — Dots" to "Frontend Software Engineer, Dots"
-- **[Software Engineer, Research Sandboxing](https://jobs.ashbyhq.com/openai/c1316397-25bb-4add-9e9d-0e3ea8ba929a/application)** — OpenAI: Title changed from "Software Engineer, Agent Infrastructure" to "Software Engineer, Research Sandboxing"
+## Materially Changed Job Listings (22)
+- **[Staff Software Engineer, Tech Foundations](https://careers.airbnb.com/positions/8431720?gh_jid=8431720#app)** — Airbnb: Title changed from "Staff Software Engineer, Service Tools" to "Staff Software Engineer, Tech Foundations"
+- **[Test Engineer (VS7)](https://jobs.smartrecruiters.com/boschgroup/744000163925969)** — Bosch: Experience reclassified from Early-career — experience required to Experience not specified
+- **[Test Engineer](https://jobs.smartrecruiters.com/boschgroup/744000163957729)** — Bosch: Experience reclassified from Early-career — experience required to Experience not specified
+- **[Generative AI & Agent Systems Engineer](https://jobs.smartrecruiters.com/boschgroup/744000163962938)** — Bosch: Experience reclassified from Early-career — experience required to Experience not specified
+- **[Generative AI & Agent Systems Engineer](https://jobs.smartrecruiters.com/boschgroup/744000163963058)** — Bosch: Experience reclassified from Early-career — experience required to Experience not specified
+- **[AI Data Engineer](https://jobs.smartrecruiters.com/SopraSteria1/744000163969048)** — Sopra Steria: Experience reclassified from Early-career — experience required to Experience not specified
+- **[Staff Software Engineer, Financial Data & Payments](https://job-boards.greenhouse.io/gusto/jobs/8360497#app)** — Gusto: Location changed from "Denver, CO - Hybrid; New York, NY - Hybrid; San Francisco, CA - Hybrid" to "New York, NY - Hybrid; San Francisco, CA - Hybrid"
+- **[Staff Backend Software Engineer, Government Products](https://boards.greenhouse.io/robinhood/jobs/8333757?t=gh_src=&gh_jid=8333757#app)** — Robinhood: Title changed from "Staff Software Engineer, Government Products" to "Staff Backend Software Engineer, Government Products"
+- **[Senior Software Engineer, Performance ( Toronto)](https://www.okta.com/company/careers/opportunity/8329646?gh_jid=8329646#app)** — Okta: Location changed from "Toronto, Ontario, Canada" to "Toronto, ON, Canada"
+- **[Staff+ Software Engineer, Consumer](https://job-boards.greenhouse.io/anthropic/jobs/5477652008#app)** — Anthropic: Location changed from "San Francisco, CA" to "New York City, NY; San Francisco, CA; Seattle, WA"
+- **[Information Security Engineer](https://www.rubrik.com/company/careers/departments/job.8366954?gh_jid=8366954#app)** — Rubrik: Title changed from "Application Security Engineer" to "Information Security Engineer"
+- **[Staff Software Engineer, AI Developer Tooling](https://www.asana.com/jobs/apply/7964388?gh_jid=7964388#app)** — Asana: Title changed from "Staff Software Engineer, AI Developer Experience" to "Staff Software Engineer, AI Developer Tooling"
+- **[Staff Site Reliability Engineer (Production Engineer)- Federal](https://job-boards.greenhouse.io/zscaler/jobs/5029669007#app)** — Zscaler: Location changed from "Santa Clara, California, USA" to "Crystal City, Virginia, USA; Santa Clara, California, USA"
+- **[Sr. Site Reliability Engineer- Federal](https://job-boards.greenhouse.io/zscaler/jobs/5256468007#app)** — Zscaler: Location changed from "Santa Clara, California, USA" to "Crystal City, Virginia, USA; Santa Clara, California, USA"
+- **[Senior Staff Software Development Engineer](https://job-boards.greenhouse.io/zscaler/jobs/5174334007#app)** — Zscaler: Location changed from "Bangalore, IND; Mohali, IND" to "Bangalore, IND"
+- **[Software Engineer Intern - Machine Learning (Summer 2027), Early Career](https://job-boards.greenhouse.io/affirm/jobs/8008645003#app)** — Affirm: Title changed from "Software Engineer (Machine Learning) Intern (Summer 2027)" to "Software Engineer Intern - Machine Learning (Summer 2027), Early Career"
+- **[Senior Software Engineer, Backend (Batch Infra)](https://job-boards.greenhouse.io/affirm/jobs/7785814003#app)** — Affirm: Title changed from "Senior Software Engineer, Backend (Batch Infrastructure)" to "Senior Software Engineer, Backend (Batch Infra)"
+- **[Senior Software Engineer, Backend (Batch Infra)](https://job-boards.greenhouse.io/affirm/jobs/7785812003#app)** — Affirm: Title changed from "Senior Software Engineer, Backend (Batch Infrastructure)" to "Senior Software Engineer, Backend (Batch Infra)"
+- **[Support Engineer, AI & Automations](https://boards.greenhouse.io/figma/jobs/5802956004?gh_jid=5802956004#app)** — Figma: Title changed from "Support Engineer, AI Infrastructure & Tooling" to "Support Engineer, AI & Automations"; Experience reclassified from Early-career — experience required to Experience not specified
+- **[Software Engineer - Backend](https://databricks.com/company/careers/open-positions/job?gh_jid=8012650002#app)** — Databricks: Experience reclassified from Early-career — experience required to Early-career — experience required
+- **[Member of Technical Staff, Multimodal AI](https://jobs.ashbyhq.com/cohere/443368a3-6276-4b90-9671-27fed40fd6d2/application)** — Cohere: Title changed from "Senior Member of Technical Staff, Multimodal AI" to "Member of Technical Staff, Multimodal AI"
+- **[Data Center Electrical Engineer](https://job-boards.greenhouse.io/anthropic/jobs/5375371008#app)** — Anthropic: Location changed from "Remote-Friendly, United States" to "London, UK"; Work arrangement changed to on_site (not_remote)
 
-## Confirmed Closed Listings (2539)
+## Confirmed Closed Listings (2594)
+- **Customer Quality Engineer - HDD** (Western Digital) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Programmer, Graphics Tools** (Epic Games) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Software Engineer, Profile & Community, Web** (Airbnb) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Software Engineer, Passport & Commerce, Web** (Airbnb) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Manager , Software Engineering - Agentic AI** (ServiceNow) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Manager, Servo Firmware Engineering** (Western Digital) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Junior Software Engineer (C++)** (Endava) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Junior Software Support Engineer (Linux, C++)** (Endava) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Information Security Engineer** (Endava) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Lead Software Engineer - Site Reliability** (Freshworks) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Staff DevOps Engineer** (Zscaler) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Software Development Engineer** (Zscaler) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Staff Software Development Engineer** (Zscaler) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Information Security Engineer** (Zscaler) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Member of Technical Staff - Flash Blade (AI Infra/Systems)** (Pure Storage) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Information Systems Security Engineer** (Snowflake) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior AI/ML Architect, Applied Field Engineering/Field CTO** (Snowflake) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Programmer, Graphics Tools** (Epic Games) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Engine Programmer Intern** (Epic Games) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Software Engineer, Backend (International Payments)** (Affirm) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Full-Stack Engineer - Grafana Analytics| USA | Remote** (Grafana Labs) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Full-Stack Engineer - Grafana Analytics | Canada | Remote** (Grafana Labs) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Full Stack Product Software Engineer** (Dropbox) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Staff Software Engineer, Distributed Systems** (Druva) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Staff Software Engineer** (Druva) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Staff Software Engineer** (Druva) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Sr Software Engineer II - Ads Manager (Front End)** (Instacart) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Software Engineering Internship - San Francisco** (Samsara) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Software Engineer II** (Samsara) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Software Engineer - Node - Search Inference - Platform** (Elastic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Software Engineer - Node - Search Inference - Platform** (Elastic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Software Engineer - Node - Search Inference - Platform** (Elastic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Software Engineer - Node - Search Inference - Platform** (Elastic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Software Engineer - Builder Experience - Platform Engineering Productivity** (Elastic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Principal AI Engineer - Context - Agents and Context** (Elastic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Software Engineer** (Twilio) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
@@ -1297,18 +1313,26 @@
 - **Staff Software Engineer** (Okta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Software Architect, AI Systems and Platform** (Okta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Software Engineer - (Java & System design)** (Okta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Software Engineer, Developer and Agent Tools** (Cloudflare) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Software Engineering Intern (BS/MS)** (Airbnb) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Applied AI Engineer, Enterprise - EDU** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Manager, Data Engineering, Trust & Safety** (OpenAI) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Software Engineer (Institutional, USDC)** (Coinbase) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Principal Engineer Capacity/Compute** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Principal Engineer Capacity/Compute** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Principal Engineer Capacity/Compute** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Software Engineer, Experimental Projects** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Analytics Engineer** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Backend Engineer - Platform Security** (Spotify) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Staff Software Engineer - NLP** (GitLab) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior CX Platform Engineer** (GitLab) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Applied AI Engineer, Enterprise AI** (GitLab) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior/Staff Software Engineer, Developer Experience** (Cohere) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Full-Stack Engineer, Annotation Platform** (Cohere) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Software Engineer (CPD) - Winter Intern** (Rubrik) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **ENG Project/ Program - Intern** (Rubrik) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Software Engineer - Backend (Kirana Club)** (Meesho) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Programmer, Graphics Tools** (Epic Games) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Sr. Software Development Engineer in Test** (Swiggy) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Manager, Site Reliability Engineer (Production Engineering)** (Zscaler) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Member of Technical Staff - DevOps** (Pure Storage) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
@@ -1334,6 +1358,7 @@
 - **Software Engineer, Compute Infra** (Cursor (Anysphere)) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **FullStack Developer** (Barclays) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Sr Director Engineering - Experience Platform** (Expedia Group) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Software Engineer - Control Plane (Hosted Foundations / Applications)** (Elastic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Site Reliability Engineer II** (Zeta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Cloud Network Engineer II** (Zeta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Intern - Maintenance Engineer (Studying Master's Degree)** (Western Digital) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
@@ -1348,94 +1373,67 @@
 - **Senior Backend Engineer - Analytics | Canada | Remote** (Grafana Labs) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Principal AI Engineer - Context - Agents and Context** (Elastic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Principal AI Engineer - Context - Agents and Context** (Elastic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Principal AI Engineer - Context - Agents and Context** (Elastic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Principal, Agentic Engineering Platform** (Elastic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Senior AI Data & Analytics Engineer II** (Samsara) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Firmware Engineer** (Samsara) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **AI Engineering Manager** (Samsara) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Senior Staff Software Engineer (DataLake)** (Druva) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Senior Staff Software Engineer** (Druva) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Senior Software Engineer** (Okta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Staff Software Engineer - Federal** (Okta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Staff Analytics Engineer** (Coinbase) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Software Engineer, Resource Automation** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Software Engineer, Payins Card Networks** (Stripe) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Data Engineer** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Data Center Substation, Protection & Automation Engineer** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Software Engineer 3** (MongoDB) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Senior Software Engineer** (MongoDB) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **DevOps Engineer - SRE focus** (Wolters Kluwer) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Senior Software Engineer – Backend (Travel)** (Paytm) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Backend- Senior Technical Lead** (Paytm) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Backend - TL/STL** (Paytm) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Senior Embedded Software Test Engineer** (Rockwell Automation) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Software Development Engineer** (Fiserv) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Senior Software Engineer** (Mastercard) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Senior Software Engineer** (Mastercard) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Software Engineering, SMTS/MTS (Backend + Kubernetes/Docker/Helm)** (Salesforce) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 
-## Source Failures and Warnings (63)
+## Source Failures and Warnings (61)
 - **Cursor (Anysphere) (ASHBY)** (`src-ashby-cursor`): Ashby API returned HTTP 404 Not Found
 - **NVIDIA (WORKDAY)** (`src-workday-nvidia`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
 - **Broadcom (WORKDAY)** (`src-workday-broadcom`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
 - **Adobe (WORKDAY)** (`src-workday-adobe`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
-- **Workday (WORKDAY)** (`src-workday-workday`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
+- **PayPal (WORKDAY)** (`src-workday-paypal`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
 - **Target (WORKDAY)** (`src-workday-target`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
 - **Red Hat (WORKDAY)** (`src-workday-redhat`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
-- **CrowdStrike (WORKDAY)** (`src-workday-crowdstrike`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
 - **HP Inc. (WORKDAY)** (`src-workday-hp-inc`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
 - **Cisco (WORKDAY)** (`src-workday-cisco`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
 - **eBay (WORKDAY)** (`src-workday-ebay`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
 - **Micron Technology (WORKDAY)** (`src-workday-micron`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
-- **BrowserStack (WORKDAY)** (`src-workday-browserstack`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
-- **PayPal (WORKDAY)** (`src-workday-paypal`): Source PayPal (WORKDAY) failed: Timeout after 120000ms waiting for PayPal (WORKDAY)
+- **CrowdStrike (WORKDAY)** (`src-workday-crowdstrike`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
+- **Cadence Design Systems (WORKDAY)** (`src-workday-cadence`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
+- **Workday (WORKDAY)** (`src-workday-workday`): Source Workday (WORKDAY) failed: Timeout after 120000ms waiting for Workday (WORKDAY)
 - **Mastercard (WORKDAY)** (`src-workday-mastercard`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
-- **Cadence Design Systems (WORKDAY)** (`src-workday-cadence`): Source Cadence Design Systems (WORKDAY) failed: Timeout after 120000ms waiting for Cadence Design Systems (WORKDAY)
-- **F5 (WORKDAY)** (`src-workday-f5`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
 - **Salesforce (WORKDAY)** (`src-workday-salesforce`): Source Salesforce (WORKDAY) failed: Timeout after 120000ms waiting for Salesforce (WORKDAY)
+- **F5 (WORKDAY)** (`src-workday-f5`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
 - **Unity (WORKDAY)** (`src-workday-unity`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
-- **Airbus (WORKDAY)** (`src-workday-airbus`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
 - **IQVIA (WORKDAY)** (`src-workday-iqvia`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
+- **Airbus (WORKDAY)** (`src-workday-airbus`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
 - **Philips (WORKDAY)** (`src-workday-philips`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
-- **Cohesity (WORKDAY)** (`src-workday-cohesity`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
 - **Postman (WORKDAY)** (`src-workday-postman`): Source Postman (WORKDAY) failed: Timeout after 120000ms waiting for Postman (WORKDAY)
-- **Hewlett Packard Enterprise (HPE) (WORKDAY)** (`src-workday-hpe`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
-- **Fiserv (WORKDAY)** (`src-wd-fiserv`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
+- **Thermo Fisher Scientific (WORKDAY)** (`src-workday-thermo-fisher`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
+- **GE HealthCare (WORKDAY)** (`src-workday-ge-healthcare`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
+- **BrowserStack (WORKDAY)** (`src-workday-browserstack`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
+- **Intel (WORKDAY)** (`src-wd-intel`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
+- **Broadridge (WORKDAY)** (`src-wd-broadridge`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
+- **Fractal Analytics (WORKDAY)** (`src-wd-fractal-analytics`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
+- **Autodesk (WORKDAY)** (`src-wd-autodesk`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
+- **Cohesity (WORKDAY)** (`src-workday-cohesity`): Source Cohesity (WORKDAY) failed: Timeout after 120000ms waiting for Cohesity (WORKDAY)
+- **Hewlett Packard Enterprise (HPE) (WORKDAY)** (`src-workday-hpe`): Source Hewlett Packard Enterprise (HPE) (WORKDAY) failed: Timeout after 120000ms waiting for Hewlett Packard Enterprise (HPE) (WORKDAY)
 - **Motorola Solutions (WORKDAY)** (`src-wd-motorola-solutions`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
 - **KLA (WORKDAY)** (`src-wd-kla`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
-- **AstraZeneca (WORKDAY)** (`src-wd-astrazeneca`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
-- **Roche (WORKDAY)** (`src-wd-roche`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
-- **Thermo Fisher Scientific (WORKDAY)** (`src-workday-thermo-fisher`): Source Thermo Fisher Scientific (WORKDAY) failed: Timeout after 120000ms waiting for Thermo Fisher Scientific (WORKDAY)
-- **GE HealthCare (WORKDAY)** (`src-workday-ge-healthcare`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
-- **Fractal Analytics (WORKDAY)** (`src-wd-fractal-analytics`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
-- **Intel (WORKDAY)** (`src-wd-intel`): Source Intel (WORKDAY) failed: Timeout after 120000ms waiting for Intel (WORKDAY)
 - **Mercer (WORKDAY)** (`src-wd-mercer`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
-- **Broadridge (WORKDAY)** (`src-wd-broadridge`): Source Broadridge (WORKDAY) failed: Timeout after 120000ms waiting for Broadridge (WORKDAY)
-- **Thomson Reuters (WORKDAY)** (`src-wd-thomson-reuters`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
-- **Boeing (WORKDAY)** (`src-wd-boeing`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
-- **Rockwell Automation (WORKDAY)** (`src-wd-rockwell-automation`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
-- **Medtronic (WORKDAY)** (`src-wd-medtronic`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
-- **Kyndryl (WORKDAY)** (`src-wd-kyndryl`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
-- **Wolters Kluwer (WORKDAY)** (`src-wd-wolters-kluwer`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
-- **Palo Alto Networks (WORKDAY)** (`src-wd-palo-alto-networks`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
-- **Quantiphi (WORKDAY)** (`src-wd-quantiphi`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
-- **Thales (WORKDAY)** (`src-wd-thales`): Source Thales (WORKDAY) failed: Timeout after 120000ms waiting for Thales (WORKDAY)
 - **Nasdaq (WORKDAY)** (`src-wd-nasdaq`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
-- **Elsevier (WORKDAY)** (`src-wd-elsevier`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
+- **Boeing (WORKDAY)** (`src-wd-boeing`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
+- **Fiserv (WORKDAY)** (`src-wd-fiserv`): Source Fiserv (WORKDAY) failed: Timeout after 120000ms waiting for Fiserv (WORKDAY)
+- **Rockwell Automation (WORKDAY)** (`src-wd-rockwell-automation`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
+- **AstraZeneca (WORKDAY)** (`src-wd-astrazeneca`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
 - **Siemens Healthineers (WORKDAY)** (`src-wd-siemens-healthineers`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
-- **AIG (WORKDAY)** (`src-wd-aig`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
-- **Temenos (WORKDAY)** (`src-wd-temenos`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
-- **Prudential (WORKDAY)** (`src-wd-prudential`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
-- **Northern Trust (WORKDAY)** (`src-wd-northern-trust`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
-- **Expedia Group (WORKDAY)** (`src-wd-expedia-group`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
-- **Concentrix (WORKDAY)** (`src-wd-concentrix`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
-- **Citi (WORKDAY)** (`src-wd-citi`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
-- **Sony (WORKDAY)** (`src-wd-sony`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
-- **Samsung R&D (WORKDAY)** (`src-wd-samsung`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
+- **Medtronic (WORKDAY)** (`src-wd-medtronic`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
+- **Roche (WORKDAY)** (`src-wd-roche`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
+- **Thales (WORKDAY)** (`src-wd-thales`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
+- **Wolters Kluwer (WORKDAY)** (`src-wd-wolters-kluwer`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
+- **Quantiphi (WORKDAY)** (`src-wd-quantiphi`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
+- **Elsevier (WORKDAY)** (`src-wd-elsevier`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
+- **Thomson Reuters (WORKDAY)** (`src-wd-thomson-reuters`): Source Thomson Reuters (WORKDAY) failed: Timeout after 120000ms waiting for Thomson Reuters (WORKDAY)
+- **Genpact (WORKDAY)** (`src-wd-genpact`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
 - **Bank of America (WORKDAY)** (`src-wd-bank-of-america`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
-- **Uniphore (WORKDAY)** (`src-wd-uniphore`): Source Uniphore (WORKDAY) failed: Timeout after 120000ms waiting for Uniphore (WORKDAY)
+- **Prudential (WORKDAY)** (`src-wd-prudential`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
+- **AIG (WORKDAY)** (`src-wd-aig`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
+- **Northern Trust (WORKDAY)** (`src-wd-northern-trust`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
+- **Concentrix (WORKDAY)** (`src-wd-concentrix`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
+- **Palo Alto Networks (WORKDAY)** (`src-wd-palo-alto-networks`): Source Palo Alto Networks (WORKDAY) failed: Timeout after 120000ms waiting for Palo Alto Networks (WORKDAY)
+- **Citi (WORKDAY)** (`src-wd-citi`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
+- **Expedia Group (WORKDAY)** (`src-wd-expedia-group`): Source Expedia Group (WORKDAY) failed: Timeout after 120000ms waiting for Expedia Group (WORKDAY)
+- **Samsung R&D (WORKDAY)** (`src-wd-samsung`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
 - **Pfizer (WORKDAY)** (`src-wd-pfizer`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
-- **Genpact (WORKDAY)** (`src-wd-genpact`): Source Genpact (WORKDAY) failed: Timeout after 120000ms waiting for Genpact (WORKDAY)
-- **Sanofi (WORKDAY)** (`src-wd-sanofi`): Workday API returned HTTP 429 on page 2 (offset: 20); Workday retrieval is incomplete (provider total 1206 exceeds unique retrieved 20). Jobs absent from this response will not be closed.
-- **Barclays (WORKDAY)** (`src-wd-barclays`): Source Barclays (WORKDAY) failed: Timeout after 120000ms waiting for Barclays (WORKDAY)
+- **Sanofi (WORKDAY)** (`src-wd-sanofi`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
+- **Sony (WORKDAY)** (`src-wd-sony`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
+- **Barclays (WORKDAY)** (`src-wd-barclays`): Workday API returned HTTP 429 on page 2 (offset: 20); Workday retrieval is incomplete (provider total 526 exceeds unique retrieved 20). Jobs absent from this response will not be closed.
 
