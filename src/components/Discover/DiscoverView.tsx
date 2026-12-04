@@ -449,10 +449,10 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
         <div className="index-search-copy">
           <p className="index-eyebrow">THE REQUISITION INDEX</p>
           <h1 id="index-search-title">Find your next opportunity.</h1>
-          <p>Search verified software roles by title, employer, location, or skill.</p>
+          <p>Search software engineering roles by title, employer, location, or skill.</p>
         </div>
         <label className="index-search-label" htmlFor="job-search-input">Search opportunities</label>
-                <div className="search-input-wrapper">
+        <div className="search-input-wrapper">
           <Search size={16} className="search-icon" />
           <input
             type="text"
@@ -496,9 +496,6 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
       </div>
 
       {/* Opportunity metrics: secondary to search and results */}
-
-
-      {/* Opportunity metrics */}
       <div
         className="discovery-metrics-bar"
         style={{
@@ -532,9 +529,9 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
             textAlign: 'left',
           }}
         >
-          <div style={{ fontSize: '10.5px', color: 'var(--text-muted)', textTransform: 'uppercase', fontWeight: 600 }}>All Active SWE</div>
+          <div style={{ fontSize: '10.5px', color: 'var(--text-muted)', textTransform: 'uppercase', fontWeight: 600 }}>All Non-Closed SWE</div>
           <div style={{ fontSize: '18px', fontWeight: 700, color: 'var(--text-primary)', marginTop: '2px' }}>{metrics.totalActiveSWE}</div>
-          <div style={{ fontSize: '10px', color: 'var(--text-muted)' }}>Verified open roles</div>
+          <div style={{ fontSize: '10px', color: 'var(--text-muted)' }}>Not marked closed</div>
         </button>
 
         {/* 2. 2026 Batch Eligible */}
