@@ -186,6 +186,27 @@ describe('Complete Company Coverage & 2026 Batch Eligibility Verification', () =
       expect(isFresherEligible(enrollmentRequiredInternship)).toBe(false)
     })
 
+    it('uses the explicit internship eligibility label to override conflicting legacy fresher metadata', () => {
+      const legacyInternship: Partial<JobListing> = {
+        title: 'Graduate Engineering Associate',
+        verificationStatus: 'Verified',
+        experienceLevel: 'fresher_0_yoe',
+        experienceLabel: 'Internship — enrollment required',
+        fresherCategory: 'confirmed_fresher_new_grad',
+        eligibility: {
+          summary: 'Current student enrollment is required.',
+          sourceQuote: 'Must be currently enrolled in a degree program.',
+          accepts2026Grads: true,
+          acceptsFreshers: true,
+          maxExperienceYearsRequired: 0,
+        },
+      }
+
+      expect(classifyPrimaryEligibilityCategory(legacyInternship)).toBe('eligible_internship')
+      expect(isFresherEligible(legacyInternship)).toBe(false)
+      expect(isInternshipEligible(legacyInternship)).toBe(true)
+    })
+
     it('does not mistake a full-time university graduate program for an internship based on the broad category alone', () => {
       const fullTimeGraduateProgram: Partial<JobListing> = {
         title: '2027 University Graduate - Software Engineer',
