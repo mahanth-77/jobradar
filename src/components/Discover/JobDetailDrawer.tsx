@@ -47,7 +47,10 @@ export const JobDetailDrawer: React.FC<JobDetailDrawerProps> = ({
   const [showRawJson, setShowRawJson] = useState(false)
   const panelRef = useRef<HTMLElement | null>(null)
   const onCloseRef = useRef(onClose)
-  onCloseRef.current = onClose
+
+  useEffect(() => {
+    onCloseRef.current = onClose
+  }, [onClose])
 
   useEffect(() => {
     if (!isOpen || !job?.id) return
