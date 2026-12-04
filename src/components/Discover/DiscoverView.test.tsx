@@ -445,3 +445,44 @@ describe('DiscoverView default all-experience feed', () => {
   })
 })
 
+
+
+describe('Requisition Index Discover presentation', () => {
+  it('puts a labeled search entry point before filters and the opportunity list', () => {
+    const { container } = render(
+      <DiscoverView
+        jobs={DEMO_JOBS}
+        savedJobIds={[]}
+        onToggleSave={vi.fn()}
+        onTrackApplication={vi.fn()}
+      />
+    )
+
+    expect(screen.getByRole('heading', { name: 'Find your next opportunity.' })).toBeInTheDocument()
+    expect(screen.getByRole('textbox', { name: 'Search opportunities' })).toBeInTheDocument()
+
+    const search = container.querySelector('.index-search-hero')
+    const filters = container.querySelector('.index-filter-panel')
+    const results = container.querySelector('.job-cards-grid')
+    expect(search).not.toBeNull()
+    expect(filters).not.toBeNull()
+    expect(results).not.toBeNull()
+    expect(search!.compareDocumentPosition(filters!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    expect(filters!.compareDocumentPosition(results!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+  })
+
+  it('opens job details from the keyboard-accessible job title control', () => {
+    render(
+      <DiscoverView
+        jobs={DEMO_JOBS}
+        savedJobIds={[]}
+        onToggleSave={vi.fn()}
+        onTrackApplication={vi.fn()}
+      />
+    )
+
+    const title = screen.getByRole('button', { name: 'Software Engineer' })
+    fireEvent.keyDown(title, { key: 'Enter' })
+    expect(screen.getByLabelText('Job details panel')).toBeInTheDocument()
+  })
+})
