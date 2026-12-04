@@ -147,9 +147,8 @@ export const JobCard: React.FC<JobCardProps> = ({
   const isClosed = job.verificationStatus === 'Closed'
 
   return (
-    <div
+    <article
       className={`job-card ${job.isExperienceUnspecified ? 'unspecified-warning' : ''} ${isClosed ? 'closed-card' : ''}`}
-      onClick={() => onSelectJob(job)}
     >
       <div className="job-card-header">
         <div className="job-employer-title-group">
@@ -188,7 +187,11 @@ export const JobCard: React.FC<JobCardProps> = ({
               </span>
             )}
           </div>
-          <h2 className="job-title-text">{job.title}</h2>
+          <h2 className="job-title-heading">
+            <button type="button" className="index-job-title-button" onClick={() => onSelectJob(job)}>
+              <span className="job-title-text">{job.title}</span>
+            </button>
+          </h2>
         </div>
 
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
@@ -338,6 +341,6 @@ export const JobCard: React.FC<JobCardProps> = ({
           </span>
         )}
       </div>
-    </div>
+    </article>
   )
 }
