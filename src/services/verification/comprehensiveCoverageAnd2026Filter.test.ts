@@ -148,6 +148,23 @@ describe('Complete Company Coverage & 2026 Batch Eligibility Verification', () =
       expect(isTargetEligibleRole(earlyCareerRole)).toBe(true) // Still part of 0-2 YOE target feed
     })
 
+    it('preserves explicit legacy 0- YOE records without a cached fresher category', () => {
+      const legacyGraduate: Partial<JobListing> = {
+        title: 'Graduate Software Engineer',
+        verificationStatus: 'Verified',
+        experienceLevel: 'fresher_0_yoe',
+        eligibility: {
+          summary: 'Graduate role.',
+          sourceQuote: 'Zero years of experience required.',
+          accepts2026Grads: false,
+          acceptsFreshers: true,
+          maxExperienceYearsRequired: 0,
+        },
+      }
+
+      expect(isFresherEligible(legacyGraduate)).toBe(true)
+    })
+
     it('excludes enrollment-required internships from the confirmed fresher filter', () => {
       const enrollmentRequiredInternship: Partial<JobListing> = {
         title: 'Software Engineering Intern',
