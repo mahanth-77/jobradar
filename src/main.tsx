@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client'
 import './index.css'
 import './styles/requisition-index.css'
 import './styles/requisition-discover.css'
+import './styles/requisition-digest.css'
 import App from './App.tsx'
 
 createRoot(document.getElementById('root')!).render(
