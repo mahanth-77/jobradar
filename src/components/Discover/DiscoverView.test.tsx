@@ -483,7 +483,7 @@ describe('Requisition Index Discover presentation', () => {
 
     const title = screen.getByRole('button', { name: DEMO_JOBS[0].title })
     fireEvent.click(title)
-    expect(screen.getByLabelText('Job details panel')).toBeInTheDocument()
+    expect(screen.getByRole('dialog')).toBeInTheDocument()
   })
 })
 
