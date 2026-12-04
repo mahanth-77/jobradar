@@ -6,13 +6,13 @@ import {
   Radio,
   History,
   Settings,
-  Radar,
   X,
   GraduationCap,
   MapPin,
   Sparkles,
   Building2,
 } from 'lucide-react'
+import { BrandMark } from './BrandMark'
 
 export type ActiveTab =
   | 'discover'
@@ -96,13 +96,10 @@ export const Sidebar: React.FC<SidebarProps> = ({
     <aside className={`app-sidebar ${isOpenMobile ? 'open' : ''}`}>
       <div className="sidebar-header">
         <div className="brand-badge">
-          <div className="radar-logo">
-            <Radar size={18} />
-          </div>
-          <div>
-            <div className="brand-name">
-              JobRadar <span className="brand-version">v0.1</span>
-            </div>
+          <BrandMark />
+          <div className="brand-lockup">
+            <div className="brand-name">JobRadar</div>
+            <div className="brand-kicker">THE REQUISITION INDEX</div>
           </div>
         </div>
         {isOpenMobile && (
@@ -116,7 +113,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
         )}
       </div>
 
-      <nav className="sidebar-nav">
+      <nav className="sidebar-nav" aria-label="Primary navigation">
         {navItems.map(item => {
           const Icon = item.icon
           const isActive = activeTab === item.id
@@ -128,9 +125,10 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 setActiveTab(item.id)
                 if (isOpenMobile) onCloseMobile()
               }}
+              aria-current={isActive ? 'page' : undefined}
             >
               <div className="nav-item-left">
-                <Icon size={16} />
+                <Icon size={16} aria-hidden="true" />
                 <span>{item.label}</span>
               </div>
               {item.badge !== null && item.badge > 0 && (
@@ -141,7 +139,6 @@ export const Sidebar: React.FC<SidebarProps> = ({
         })}
       </nav>
 
-      {/* Candidate Profile Widget */}
       <div className="sidebar-candidate-card">
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '6px' }}>
           <GraduationCap size={15} color="var(--accent-cyan)" />
