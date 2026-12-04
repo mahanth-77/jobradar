@@ -148,6 +148,57 @@ describe('Complete Company Coverage & 2026 Batch Eligibility Verification', () =
       expect(isTargetEligibleRole(earlyCareerRole)).toBe(true) // Still part of 0-2 YOE target feed
     })
 
+    it('excludes enrollment-required internships from the confirmed fresher filter', () => {
+      const enrollmentRequiredInternship: Partial<JobListing> = {
+        title: 'Software Engineering Intern',
+        verificationStatus: 'Verified',
+        employmentType: 'internship',
+        category: 'internship_graduate_program',
+        experienceLevel: 'fresher_0_yoe',
+        fresherCategory: 'eligible_internship',
+        eligibility: {
+          summary: 'Current student enrollment required',
+          sourceQuote: 'Must be currently enrolled in an accredited degree program',
+          acceptsFreshers: true,
+          maxExperienceYearsRequired: 0,
+        },
+      }
+
+      expect(isInternshipEligible(enrollmentRequiredInternship)).toBe(true)
+      expect(isFresherEligible(enrollmentRequiredInternship)).toBe(false)
+    })
+
+    it('keeps the fresher filter aligned with the confirmed-fresher classification count', () => {
+      const confirmedGraduate: Partial<JobListing> = {
+        title: 'Graduate Software Engineer',
+        verificationStatus: 'Verified',
+        experienceLevel: 'fresher_0_yoe',
+        fresherCategory: 'confirmed_fresher_new_grad',
+        eligibility: {
+          summary: 'Open to graduates with zero years of experience',
+          sourceQuote: '0 years experience required',
+          acceptsFreshers: true,
+          maxExperienceYearsRequired: 0,
+        },
+      }
+      const internshipWithLegacyFreshersFlag: Partial<JobListing> = {
+        title: 'Software Engineering Intern',
+        verificationStatus: 'Verified',
+        experienceLevel: 'fresher_0_yoe',
+        employmentType: 'internship',
+        category: 'internship_graduate_program',
+        eligibility: {
+          summary: 'Current student enrollment required',
+          sourceQuote: 'Must be currently enrolled',
+          acceptsFreshers: true,
+          maxExperienceYearsRequired: 0,
+        },
+      }
+
+      expect(isFresherEligible(confirmedGraduate)).toBe(true)
+      expect(isFresherEligible(internshipWithLegacyFreshersFlag)).toBe(false)
+    })
+
     it('accurately flags SWE internships requiring student enrollment', () => {
       const internshipRole: Partial<JobListing> = {
         title: 'Software Engineering Intern - Summer 2026',
