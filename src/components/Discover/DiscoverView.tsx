@@ -112,7 +112,9 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
     const baseRoles = onlyTargetCriteria
       ? activeSWE.filter(j => isTargetEligibleRole(j))
       : activeSWE
-    let confirmedFresher = 0
+    // This count must use the exact same predicate as the Freshers shortcut.
+    // Counting raw fresherCategory values can include conflicting legacy internship records.
+    const confirmedFresher = baseRoles.filter(job => isFresherEligible(job)).length
     let confirmed0to2 = 0
     let eligibleInternships = 0
     let unspecifiedExp = 0
@@ -123,8 +125,7 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
 
     for (const job of baseRoles) {
       const cat = job.fresherCategory || classifyJobFresherCategory(job)
-      if (cat === 'confirmed_fresher_new_grad') confirmedFresher++
-      else if (cat === 'confirmed_0_to_2_yoe') confirmed0to2++
+      if (cat === 'confirmed_0_to_2_yoe') confirmed0to2++
       else if (cat === 'eligible_internship') eligibleInternships++
       else if (cat === 'experience_not_specified') unspecifiedExp++
       else if (cat === 'not_fresher_eligible') notFresher++
