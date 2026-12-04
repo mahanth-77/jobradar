@@ -285,6 +285,20 @@ export function isIndiaEligible(job: {
 }
 
 /**
+ * Internship evidence must override conflicting fresher metadata, but the broad
+ * internship_graduate_program category is not sufficient: it also contains
+ * full-time university graduate roles.
+ */
+function hasInternshipEvidence(job: Partial<JobListing>): boolean {
+  return (
+    job.employmentType === 'internship' ||
+    job.fresherCategory === 'eligible_internship' ||
+    job.experienceLabel === 'Internship — enrollment required' ||
+    /\b(?:intern|internship|co-op)\b/i.test(job.title || '')
+  )
+}
+
+/**
  * Returns the exact, user-mandated strict eligibility label for any job listing.
  */
 export function getStrictEligibilityLabel(job: Partial<JobListing>): StrictEligibilityLabel {
@@ -298,11 +312,7 @@ export function getStrictEligibilityLabel(job: Partial<JobListing>): StrictEligi
   }
 
   // 2. Internship (requires enrollment)
-  if (
-    job.employmentType === 'internship' ||
-    job.fresherCategory === 'eligible_internship' ||
-    /\b(?:intern|internship|co-op)\b/i.test(job.title || '')
-  ) {
+  if (hasInternshipEvidence(job)) {
     return 'Internship — enrollment required'
   }
 
@@ -732,10 +742,7 @@ export function classifyPrimaryEligibilityCategory(job: Partial<JobListing>): Pr
 
   // 3. Excluded >2 YOE (Senior, Lead, Architect, or explicit >2 YOE requirements)
   const titleLower = (job.title || '').toLowerCase()
-  const isIntern =
-    job.employmentType === 'internship' ||
-    job.fresherCategory === 'eligible_internship' ||
-    /\b(?:intern|internship|co-op)\b/i.test(titleLower)
+  const isIntern = hasInternshipEvidence(job)
 
   const isSeniorOrLeadTitle =
     !isIntern &&
