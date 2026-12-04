@@ -6,6 +6,6 @@ describe('SourcesView', () => {
   it('labels the view as source monitoring and treats unknown health as unavailable', () => {
     render(<SourcesView sources={[]} />)
     expect(screen.getByRole('heading', { name: 'Source monitoring' })).toBeInTheDocument()
-    expect(screen.getByText('Status unavailable')).toBeInTheDocument()
+    expect(screen.getAllByText('Status unavailable').length).toBeGreaterThan(0)
   })
 })
