@@ -208,8 +208,8 @@ export const CompanyDirectoryView: React.FC<CompanyDirectoryViewProps> = ({
       </header>
 
       <section className="directory-summary" aria-label="Directory coverage summary">
-        <button type="button" className={`directory-summary__item ${selectedIntegrationStatus === 'all' ? 'is-selected' : ''}`}
-          onClick={() => { setSelectedIntegrationStatus('all'); setCurrentPage(1) }}>
+        <button type="button" className={`directory-summary__item ${activeFilterCount === 0 ? 'is-selected' : ''}`}
+          onClick={resetFilters}>
           <span className="directory-summary__label">All employers</span><strong>{counts.total}</strong><span>Canonical records</span>
         </button>
         <button type="button" className={`directory-summary__item ${selectedIntegrationStatus === 'AUTOMATED_SUCCESS' ? 'is-selected' : ''}`}
