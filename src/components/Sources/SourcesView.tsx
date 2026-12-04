@@ -300,8 +300,8 @@ export const SourcesView: React.FC<SourcesViewProps> = ({
         )
       default:
         return (
-          <span className="badge-status badge-verified" style={{ padding: '3px 8px', fontSize: '11px' }}>
-            <CheckCircle2 size={12} />
+          <span className="badge-status" style={{ padding: '3px 8px', fontSize: '11px' }}>
+            <Info size={12} />
             <span>Status unavailable</span>
           </span>
         )
@@ -778,7 +778,7 @@ export const SourcesView: React.FC<SourcesViewProps> = ({
               </div>
             </div>
 
-            <div className="card-kpi" style={{ padding: '16px', background: 'var(--bg-surface)', borderRadius: '10px', border: '1px solid var(--border-color)' }}>
+            <div className="card-kpi source-metric" style={{ padding: '16px', background: 'var(--bg-surface)', borderRadius: '10px', border: '1px solid var(--border-color)' }}>
               <div style={{ fontSize: '12px', color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: '6px' }}>
                 <Sparkles size={14} /> Hiring Right Now
               </div>
@@ -790,7 +790,7 @@ export const SourcesView: React.FC<SourcesViewProps> = ({
               </div>
             </div>
 
-            <div className="card-kpi" style={{ padding: '16px', background: 'var(--bg-surface)', borderRadius: '10px', border: '1px solid var(--border-color)' }}>
+            <div className="card-kpi source-metric" style={{ padding: '16px', background: 'var(--bg-surface)', borderRadius: '10px', border: '1px solid var(--border-color)' }}>
               <div style={{ fontSize: '12px', color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: '6px' }}>
                 <Briefcase size={14} /> Total Unique Jobs
               </div>
@@ -802,7 +802,7 @@ export const SourcesView: React.FC<SourcesViewProps> = ({
               </div>
             </div>
 
-            <div className="card-kpi" style={{ padding: '16px', background: 'var(--bg-surface)', borderRadius: '10px', border: '1px solid var(--border-color)' }}>
+            <div className="card-kpi source-metric" style={{ padding: '16px', background: 'var(--bg-surface)', borderRadius: '10px', border: '1px solid var(--border-color)' }}>
               <div style={{ fontSize: '12px', color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: '6px' }}>
                 <Layers size={14} /> Currently Open Jobs
               </div>
@@ -814,7 +814,7 @@ export const SourcesView: React.FC<SourcesViewProps> = ({
               </div>
             </div>
 
-            <div className="card-kpi" style={{ padding: '16px', background: 'var(--bg-surface)', borderRadius: '10px', border: '1px solid var(--border-color)' }}>
+            <div className="card-kpi source-metric" style={{ padding: '16px', background: 'var(--bg-surface)', borderRadius: '10px', border: '1px solid var(--border-color)' }}>
               <div style={{ fontSize: '12px', color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: '6px' }}>
                 <MapPin size={14} /> India-Eligible Roles
               </div>
@@ -826,7 +826,7 @@ export const SourcesView: React.FC<SourcesViewProps> = ({
               </div>
             </div>
 
-            <div className="card-kpi" style={{ padding: '16px', background: 'var(--bg-surface)', borderRadius: '10px', border: '1px solid var(--border-color)' }}>
+            <div className="card-kpi source-metric" style={{ padding: '16px', background: 'var(--bg-surface)', borderRadius: '10px', border: '1px solid var(--border-color)' }}>
               <div style={{ fontSize: '12px', color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: '6px' }}>
                 <GraduationCap size={14} /> 2026 / Fresher Roles
               </div>
@@ -1228,7 +1228,7 @@ export const SourcesView: React.FC<SourcesViewProps> = ({
               gap: '14px',
             }}
           >
-            <div className="card-kpi" style={{ padding: '16px', background: 'var(--bg-surface)', borderRadius: '10px', border: '1px solid var(--border-color)' }}>
+            <div className="card-kpi source-metric" style={{ padding: '16px', background: 'var(--bg-surface)', borderRadius: '10px', border: '1px solid var(--border-color)' }}>
               <div style={{ fontSize: '12px', color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: '6px' }}>
                 <Building2 size={14} /> Total Directory Entries
               </div>
@@ -1240,7 +1240,7 @@ export const SourcesView: React.FC<SourcesViewProps> = ({
               </div>
             </div>
 
-            <div className="card-kpi" style={{ padding: '16px', background: 'var(--bg-surface)', borderRadius: '10px', border: '1px solid var(--border-color)' }}>
+            <div className="card-kpi source-metric" style={{ padding: '16px', background: 'var(--bg-surface)', borderRadius: '10px', border: '1px solid var(--border-color)' }}>
               <div style={{ fontSize: '12px', color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: '6px' }}>
                 <CheckCircle2 size={14} /> Canonical Employers
               </div>
@@ -1252,7 +1252,7 @@ export const SourcesView: React.FC<SourcesViewProps> = ({
               </div>
             </div>
 
-            <div className="card-kpi" style={{ padding: '16px', background: 'var(--bg-surface)', borderRadius: '10px', border: '1px solid var(--border-color)' }}>
+            <div className="card-kpi source-metric" style={{ padding: '16px', background: 'var(--bg-surface)', borderRadius: '10px', border: '1px solid var(--border-color)' }}>
               <div style={{ fontSize: '12px', color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: '6px' }}>
                 <Radio size={14} /> Automated Success
               </div>
@@ -1264,7 +1264,7 @@ export const SourcesView: React.FC<SourcesViewProps> = ({
               </div>
             </div>
 
-            <div className="card-kpi" style={{ padding: '16px', background: 'var(--bg-surface)', borderRadius: '10px', border: '1px solid var(--border-color)' }}>
+            <div className="card-kpi source-metric" style={{ padding: '16px', background: 'var(--bg-surface)', borderRadius: '10px', border: '1px solid var(--border-color)' }}>
               <div style={{ fontSize: '12px', color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: '6px' }}>
                 <BookOpen size={14} /> Careers Link Portals
               </div>
@@ -1276,7 +1276,7 @@ export const SourcesView: React.FC<SourcesViewProps> = ({
               </div>
             </div>
 
-            <div className="card-kpi" style={{ padding: '16px', background: 'var(--bg-surface)', borderRadius: '10px', border: '1px solid var(--border-color)' }}>
+            <div className="card-kpi source-metric" style={{ padding: '16px', background: 'var(--bg-surface)', borderRadius: '10px', border: '1px solid var(--border-color)' }}>
               <div style={{ fontSize: '12px', color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: '6px' }}>
                 <Lock size={14} /> Blocked / Restricted
               </div>
@@ -1288,7 +1288,7 @@ export const SourcesView: React.FC<SourcesViewProps> = ({
               </div>
             </div>
 
-            <div className="card-kpi" style={{ padding: '16px', background: 'var(--bg-surface)', borderRadius: '10px', border: '1px solid var(--border-color)' }}>
+            <div className="card-kpi source-metric" style={{ padding: '16px', background: 'var(--bg-surface)', borderRadius: '10px', border: '1px solid var(--border-color)' }}>
               <div style={{ fontSize: '12px', color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: '6px' }}>
                 <XCircle size={14} /> Scanning Gap
               </div>
