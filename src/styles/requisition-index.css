@@ -21,8 +21,9 @@
   --text-muted: #777C72;
   --text-inverse: #F5F2E9;
 
-  --accent-cyan: #D2F66D;
-  --accent-cyan-dim: rgba(210, 246, 109, 0.24);
+  --accent-cyan: #53652A;
+  --accent-cyan-dim: rgba(83, 101, 42, 0.12);
+  --accent-signature: #D2F66D;
   --accent-emerald: #18794E;
   --accent-emerald-dim: rgba(24, 121, 78, 0.1);
   --accent-amber: #94620B;
@@ -146,6 +147,10 @@ body {
   background: rgba(245, 242, 233, 0.05);
   border-color: rgba(245, 242, 233, 0.16);
   border-radius: 2px;
+}
+
+.sidebar-candidate-card > div:first-child span {
+  color: rgba(245, 242, 233, 0.82) !important;
 }
 
 .sidebar-candidate-card > div:not(:first-child) {
