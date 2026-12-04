@@ -2,7 +2,6 @@ import React from 'react'
 import {
   Bookmark,
   Trash2,
-  ExternalLink,
   PlusCircle,
   Download,
   Calendar,
