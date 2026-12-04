@@ -857,7 +857,7 @@ export function isFresherEligible(job: Partial<JobListing>): boolean {
   if (
     job.employmentType === 'internship' ||
     job.category === 'internship_graduate_program' ||
-    /\\b(?:intern|internship|co-op)\\b/i.test(job.title || '')
+    /\b(?:intern|internship|co-op)\b/i.test(job.title || '')
   ) {
     return false
   }
