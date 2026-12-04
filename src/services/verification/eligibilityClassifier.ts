@@ -895,11 +895,7 @@ export function is0To2YoeEligible(job: Partial<JobListing>): boolean {
 export function isInternshipEligible(job: Partial<JobListing>): boolean {
   if (job.verificationStatus === 'Closed') return false
   const cat = job.fresherCategory || classifyJobFresherCategory(job)
-  return (
-    cat === 'eligible_internship' ||
-    job.employmentType === 'internship' ||
-    /\b(?:intern|internship|co-op)\b/i.test(job.title || '')
-  )
+  return cat === 'eligible_internship' || hasInternshipEvidence(job)
 }
 
 /**
