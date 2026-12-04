@@ -562,3 +562,27 @@ describe('Requisition Index job detail evidence', () => {
     expect(screen.getByText('Independent URL check').nextElementSibling).toHaveTextContent('No independent check recorded')
   })
 })
+
+
+describe('Requisition Index job detail keyboard behavior', () => {
+  it('closes on Escape and restores focus to the job title', () => {
+    const job = softwareJob({ id: 'detail-escape', title: 'Keyboard Accessible Engineer' })
+    render(
+      <DiscoverView
+        jobs={[job]}
+        savedJobIds={[]}
+        onToggleSave={vi.fn()}
+        onTrackApplication={vi.fn()}
+      />
+    )
+
+    const titleButton = screen.getByRole('button', { name: job.title })
+    fireEvent.click(titleButton)
+    expect(screen.getByRole('dialog', { name: job.title })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Close details' })).toHaveFocus()
+
+    fireEvent.keyDown(document, { key: 'Escape' })
+    expect(screen.queryByRole('dialog', { name: job.title })).not.toBeInTheDocument()
+    expect(titleButton).toHaveFocus()
+  })
+})
