@@ -734,6 +734,7 @@ export function classifyPrimaryEligibilityCategory(job: Partial<JobListing>): Pr
   const titleLower = (job.title || '').toLowerCase()
   const isIntern =
     job.employmentType === 'internship' ||
+    job.category === 'internship_graduate_program' ||
     job.fresherCategory === 'eligible_internship' ||
     /\b(?:intern|internship|co-op)\b/i.test(titleLower)
 
