@@ -245,3 +245,16 @@ body {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Source monitoring: editorial registry styling. */
+.requisition-source-view{color:var(--text-primary)}
+.requisition-source-view .source-intro{background:var(--bg-surface)!important;border:1px solid var(--border-medium)!important;border-radius:2px!important;box-shadow:3px 3px 0 rgba(32,39,33,.10)}
+.requisition-source-view .source-intro h2{color:var(--text-primary)!important;font-family:var(--font-serif);font-size:clamp(25px,3vw,34px)!important;font-weight:500!important;letter-spacing:-.7px}
+.requisition-source-view .source-intro p{color:var(--text-secondary)!important;line-height:1.65}
+.requisition-source-view .source-metric{background:var(--bg-surface)!important;border:1px solid var(--border-subtle)!important;border-radius:2px!important;box-shadow:none}
+.requisition-source-view .source-metric>div:first-child{color:var(--text-secondary)!important;font-family:var(--font-mono);font-size:10px!important;letter-spacing:.04em;text-transform:uppercase}
+.requisition-source-view .source-metric>div:nth-child(2){color:var(--text-primary)!important;font-family:var(--font-serif);font-size:30px!important;font-weight:500!important}
+.requisition-source-view input,.requisition-source-view select{min-height:42px;border-radius:2px!important;border-color:var(--border-medium)!important;background:var(--bg-surface)!important;color:var(--text-primary)!important}
+.requisition-source-view button{border-radius:2px!important}
+.requisition-source-view :focus-visible{outline:2px solid #202721;outline-offset:3px}
+@media(max-width:720px){.requisition-source-view{gap:16px!important}.requisition-source-view .source-intro{align-items:flex-start!important;padding:18px!important}.requisition-source-view .source-intro button{width:100%;justify-content:center;min-height:44px}}

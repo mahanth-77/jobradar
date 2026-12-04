@@ -302,7 +302,7 @@ export const SourcesView: React.FC<SourcesViewProps> = ({
         return (
           <span className="badge-status badge-verified" style={{ padding: '3px 8px', fontSize: '11px' }}>
             <CheckCircle2 size={12} />
-            <span>Verified Active</span>
+            <span>Status unavailable</span>
           </span>
         )
     }
@@ -636,9 +636,10 @@ export const SourcesView: React.FC<SourcesViewProps> = ({
   }
 
   return (
-    <div className="view-content-area" style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
+    <div className="view-content-area requisition-source-view" style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
       {/* Header Banner */}
       <div
+        className="source-intro"
         style={{
           display: 'flex',
           flexWrap: 'wrap',
@@ -655,11 +656,11 @@ export const SourcesView: React.FC<SourcesViewProps> = ({
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
             <ShieldCheck size={24} style={{ color: 'var(--primary-accent)' }} />
             <h2 style={{ fontSize: '20px', fontWeight: 800, color: 'var(--text-primary)', margin: 0 }}>
-              Employer Source Engine & Complete Directory Inventory
+              Source monitoring
             </h2>
           </div>
           <p style={{ fontSize: '13.5px', color: 'var(--text-secondary)', margin: '6px 0 0 0', maxWidth: '820px' }}>
-            Comprehensive tracking across <strong>452 canonical employers</strong> (469 directory entries across Sections A–N) with <strong>67 live automated ATS connectors</strong>. Verified direct links, zero fabricated records, and transparent technical integration audit.
+            Review configured employer sources, inspect connector health, and open official careers destinations. Registry membership does not imply that a source was checked recently or is currently healthy.
           </p>
         </div>
 
@@ -703,7 +704,7 @@ export const SourcesView: React.FC<SourcesViewProps> = ({
           }}
         >
           <Radio size={15} style={{ color: activeTab === 'scanners' ? '#3b82f6' : 'inherit' }} />
-          <span>Active Live Scanners</span>
+          <span>Source registry</span>
           <span
             style={{
               padding: '2px 8px',
@@ -765,7 +766,7 @@ export const SourcesView: React.FC<SourcesViewProps> = ({
               gap: '14px',
             }}
           >
-            <div className="card-kpi" style={{ padding: '16px', background: 'var(--bg-surface)', borderRadius: '10px', border: '1px solid var(--border-color)' }}>
+            <div className="card-kpi source-metric" style={{ padding: '16px', background: 'var(--bg-surface)', borderRadius: '10px', border: '1px solid var(--border-color)' }}>
               <div style={{ fontSize: '12px', color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: '6px' }}>
                 <Building2 size={14} /> Active Connectors
               </div>
@@ -955,7 +956,7 @@ export const SourcesView: React.FC<SourcesViewProps> = ({
                 />
                 <input
                   type="text"
-                  placeholder="Filter company, city, board..."
+                  aria-label="Search employer sources" placeholder="Search employer, location, or board token..."
                   value={scannerSearch}
                   onChange={e => setScannerSearch(e.target.value)}
                   className="input-search"
@@ -1027,10 +1028,10 @@ export const SourcesView: React.FC<SourcesViewProps> = ({
               }}
             >
               <div style={{ fontSize: '13.5px', fontWeight: 600, color: 'var(--text-primary)' }}>
-                Active Automated Connectors ({filteredEmployers.length} matching)
+                Registered employer sources ({filteredEmployers.length} matching)
               </div>
               <span style={{ fontSize: '12px', color: 'var(--text-muted)' }}>
-                Showing legitimate public ATS boards
+                Connector configuration and employer-provided source details
               </span>
             </div>
 
