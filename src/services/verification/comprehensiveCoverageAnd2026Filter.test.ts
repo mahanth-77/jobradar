@@ -159,6 +159,7 @@ describe('Complete Company Coverage & 2026 Batch Eligibility Verification', () =
         eligibility: {
           summary: 'Current student enrollment required',
           sourceQuote: 'Must be currently enrolled in an accredited degree program',
+          accepts2026Grads: false,
           acceptsFreshers: true,
           maxExperienceYearsRequired: 0,
         },
@@ -177,6 +178,7 @@ describe('Complete Company Coverage & 2026 Batch Eligibility Verification', () =
         eligibility: {
           summary: 'Open to graduates with zero years of experience',
           sourceQuote: '0 years experience required',
+          accepts2026Grads: false,
           acceptsFreshers: true,
           maxExperienceYearsRequired: 0,
         },
@@ -190,6 +192,7 @@ describe('Complete Company Coverage & 2026 Batch Eligibility Verification', () =
         eligibility: {
           summary: 'Current student enrollment required',
           sourceQuote: 'Must be currently enrolled',
+          accepts2026Grads: false,
           acceptsFreshers: true,
           maxExperienceYearsRequired: 0,
         },
