@@ -445,6 +445,35 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
   return (
     <div className="view-content-area">
       {catalogNotice}
+      <section className="index-search-hero" aria-labelledby="index-search-title">
+        <div className="index-search-copy">
+          <p className="index-eyebrow">THE REQUISITION INDEX</p>
+          <h1 id="index-search-title">Find your next opportunity.</h1>
+          <p>Search software engineering roles by title, employer, location, or skill.</p>
+        </div>
+        <label className="index-search-label" htmlFor="job-search-input">Search opportunities</label>
+        <div className="search-input-wrapper">
+          <Search size={16} className="search-icon" />
+          <input
+            type="text"
+            className="search-input"
+            placeholder="Search roles, employers, skills (e.g. Java, Google, React, Docker)..."
+            value={searchQuery}
+            onChange={e => setSearchQuery(e.target.value)}
+            id="job-search-input"
+          />
+          {searchQuery && (
+            <button
+              className="btn-ghost"
+              style={{ position: 'absolute', right: '10px' }}
+              onClick={() => setSearchQuery('')}
+              aria-label="Clear search text"
+            >
+              <X size={14} />
+            </button>
+          )}
+        </div>
+      </section>
       {/* URL Audit & Integrity Banner */}
       <div className="demo-banner">
         <div className="demo-banner-left">
@@ -466,7 +495,7 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
         </span>
       </div>
 
-      {/* 7 Core Pipeline & Eligibility Metrics Bar */}
+      {/* Opportunity metrics: secondary to search and results */}
       <div
         className="discovery-metrics-bar"
         style={{
@@ -500,9 +529,9 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
             textAlign: 'left',
           }}
         >
-          <div style={{ fontSize: '10.5px', color: 'var(--text-muted)', textTransform: 'uppercase', fontWeight: 600 }}>All Active SWE</div>
+          <div style={{ fontSize: '10.5px', color: 'var(--text-muted)', textTransform: 'uppercase', fontWeight: 600 }}>All Non-Closed SWE</div>
           <div style={{ fontSize: '18px', fontWeight: 700, color: 'var(--text-primary)', marginTop: '2px' }}>{metrics.totalActiveSWE}</div>
-          <div style={{ fontSize: '10px', color: 'var(--text-muted)' }}>Verified open roles</div>
+          <div style={{ fontSize: '10px', color: 'var(--text-muted)' }}>Not marked closed</div>
         </button>
 
         {/* 2. 2026 Batch Eligible */}
@@ -661,29 +690,7 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
       </div>
 
       {/* Filter and Search Panel */}
-      <div className="filter-panel">
-        <div className="search-input-wrapper">
-          <Search size={16} className="search-icon" />
-          <input
-            type="text"
-            className="search-input"
-            placeholder="Search roles, employers, skills (e.g. Java, Google, React, Docker)..."
-            value={searchQuery}
-            onChange={e => setSearchQuery(e.target.value)}
-            id="job-search-input"
-          />
-          {searchQuery && (
-            <button
-              className="btn-ghost"
-              style={{ position: 'absolute', right: '10px' }}
-              onClick={() => setSearchQuery('')}
-              aria-label="Clear search text"
-            >
-              <X size={14} />
-            </button>
-          )}
-        </div>
-
+      <section className="filter-panel index-filter-panel" aria-label="Filter opportunities">
         {/* CSE Candidate Quick Match Filters */}
         <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '8px', padding: '10px 14px', background: 'rgba(56, 189, 248, 0.05)', border: '1px solid rgba(56, 189, 248, 0.15)', borderRadius: '8px' }}>
           <span style={{ fontSize: '11px', fontWeight: 700, color: 'var(--accent-cyan)', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
@@ -958,10 +965,10 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
             )}
           </div>
         </div>
-      </div>
+      </section>
 
       {/* Result Count and Active Indicators */}
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+      <div className="index-results-heading" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
         <div style={{ fontSize: '13px', color: 'var(--text-secondary)' }}>
           Showing <strong>{filteredJobs.length}</strong> matching software engineering opportunities
         </div>
