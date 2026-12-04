@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import {
   X,
   ExternalLink,
@@ -45,6 +45,53 @@ export const JobDetailDrawer: React.FC<JobDetailDrawerProps> = ({
   onTrackApplication,
 }) => {
   const [showRawJson, setShowRawJson] = useState(false)
+  const panelRef = useRef<HTMLElement | null>(null)
+  const onCloseRef = useRef(onClose)
+  onCloseRef.current = onClose
+
+  useEffect(() => {
+    if (!isOpen || !job) return
+
+    const previousActiveElement = document.activeElement instanceof HTMLElement
+      ? document.activeElement
+      : null
+    const panel = panelRef.current
+    panel?.querySelector<HTMLButtonElement>('[aria-label="Close details"]')?.focus()
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        event.stopPropagation()
+        onCloseRef.current()
+        return
+      }
+      if (event.key !== 'Tab' || !panel) return
+
+      const focusable = Array.from(panel.querySelectorAll<HTMLElement>(
+        'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+      )).filter(element => !element.hasAttribute('hidden') && element.getAttribute('aria-hidden') !== 'true')
+      if (focusable.length === 0) {
+        event.preventDefault()
+        panel.focus()
+        return
+      }
+
+      const first = focusable[0]
+      const last = focusable[focusable.length - 1]
+      if (event.shiftKey && (document.activeElement === first || !panel.contains(document.activeElement))) {
+        event.preventDefault()
+        last.focus()
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault()
+        first.focus()
+      }
+    }
+
+    document.addEventListener('keydown', handleKeyDown)
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown)
+      previousActiveElement?.focus()
+    }
+  }, [isOpen, job?.id])
 
   if (!isOpen || !job) return null
 
@@ -76,6 +123,8 @@ export const JobDetailDrawer: React.FC<JobDetailDrawerProps> = ({
     <div className="drawer-backdrop job-detail-backdrop" onClick={onClose}>
       <aside
         className="drawer-panel job-detail-panel"
+        ref={panelRef}
+        tabIndex={-1}
         onClick={e => e.stopPropagation()}
         role="dialog"
         aria-modal="true"
