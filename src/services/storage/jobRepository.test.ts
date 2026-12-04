@@ -178,6 +178,26 @@ describe('LocalJobRepository', () => {
     })
   })
 
+  it('preserves legacy discovery and verification on partial changes and ignores timestamps supplied by incoming rows', async () => {
+    const prior = { ...listing('old', 'old'), lastVerifiedAt: '2025-10-01T10:00:00Z' }
+    const fakeStamp = '2099-01-01T00:00:00Z'
+    const incoming = { ...prior, title: 'Backend Engineer', firstDiscoveredAt: fakeStamp,
+      lastVerifiedAt: fakeStamp, discoveryRecorded: true as const }
+    await repo.loadRemoteCatalog([prior])
+    await repo.upsertJobs([incoming, { ...incoming, id: 'new', sourceJobId: 'new' }], {
+      sourceId: prior.sourceId, isFullSourceSync: false,
+      sourceVerification: { sourceId: prior.sourceId, checkedAt: fakeStamp },
+    })
+    const existing = await repo.getJobById('old')
+    expect(existing).toMatchObject({ title: incoming.title, firstDiscoveredAt: prior.firstDiscoveredAt,
+      lastVerifiedAt: prior.lastVerifiedAt })
+    expect(existing?.discoveryRecorded).toBeUndefined()
+    const inserted = await repo.getJobById('new')
+    expect(inserted?.discoveryRecorded).toBe(true)
+    expect(inserted?.lastVerifiedAt).toBeUndefined()
+    expect(inserted?.firstDiscoveredAt).not.toBe(fakeStamp)
+  })
+
   it('preserves a failed source job when a healthy source inserts and updates in one batch', async () => {
     const failedSourceJob = { ...listing('job-failed', 'failed'), sourceId: 'src-failed' }
     const existing = listing('job-existing', 'existing')

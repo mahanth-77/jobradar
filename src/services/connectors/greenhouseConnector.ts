@@ -1,3 +1,4 @@
+import { isCachedListingResponse, hasUnconsumedListingPage } from './listingResponse'
 import type {
   JobListing,
   JobCategory,
@@ -13,6 +14,7 @@ import { evaluateCandidateEligibility } from '../verification/eligibilityClassif
 export interface GreenhouseJobApiItem {
   id: number
   title: string
+  first_published?: string
   updated_at: string
   absolute_url: string
   location?: {
@@ -432,7 +434,7 @@ export class GreenhouseJobBoardConnector implements IJobSourceConnector {
   /**
    * Fetches real, live listings from the official public Greenhouse API.
    */
-  async fetchListings(): Promise<ConnectorScanResult> {
+  async fetchListings(_since?: Date, signal?: AbortSignal): Promise<ConnectorScanResult> {
     const startTime = Date.now()
     const validListings: JobListing[] = []
     const errors: string[] = []
@@ -442,13 +444,16 @@ export class GreenhouseJobBoardConnector implements IJobSourceConnector {
     let payload: GreenhouseApiResponse
     try {
       const res = await this.fetchFn(apiUrl, {
+        cache: 'no-store',
         headers: {
           Accept: 'application/json',
           'User-Agent': 'JobRadar/1.0 (Personal Job Discovery; Contact: developer@local)',
         },
-        signal: AbortSignal.timeout(30000),
+        signal: signal ? AbortSignal.any([signal, AbortSignal.timeout(30000)]) : AbortSignal.timeout(30000),
       })
 
+      if (isCachedListingResponse(res)) errors.push('Board response contains cached data')
+      if (hasUnconsumedListingPage(res)) errors.push('Board response has unconsumed listings')
       if (!res.ok) {
         throw new Error(`HTTP ${res.status} ${res.statusText} from Greenhouse API`)
       }
@@ -478,6 +483,10 @@ export class GreenhouseJobBoardConnector implements IJobSourceConnector {
     }
 
     const rawJobs = payload.jobs
+    if (payload.meta?.total !== undefined && payload.meta.total !== rawJobs.length) {
+      errors.push('Greenhouse reported total differs from returned listings')
+    }
+    if (new Set(rawJobs.map(row => row?.id)).size !== rawJobs.length) errors.push('Board returned duplicate listing identities')
     const nowIso = new Date().toISOString()
 
     for (const raw of rawJobs) {
@@ -537,9 +546,10 @@ export class GreenhouseJobBoardConnector implements IJobSourceConnector {
           sourceName: this.sourceInfo.name,
           sourceId: this.sourceInfo.id,
           isSampleData: false, // REAL INGESTED DATA
-          firstDiscoveredAt: raw.updated_at || nowIso,
+          firstDiscoveredAt: nowIso,
+          originalPostingDate: raw.first_published,
           lastCheckedAt: nowIso,
-          lastChangedAt: raw.updated_at || nowIso,
+          lastChangedAt: nowIso,
           verificationStatus: 'Verified',
           lastVerificationResult: `Confirmed active exact posting on official Greenhouse API (Job ID: ${raw.id}).`,
           tags: [
@@ -564,12 +574,13 @@ export class GreenhouseJobBoardConnector implements IJobSourceConnector {
 
         validListings.push(jobListing)
       } catch (err: unknown) {
-        errors.push(`Error parsing job ${raw.id}: ${err instanceof Error ? err.message : String(err)}`)
+        errors.push(`Error parsing job ${raw?.id}: ${err instanceof Error ? err.message : String(err)}`)
       }
     }
 
     return {
       sourceId: this.sourceInfo.id,
+      freshListingSourceId: !errors.length ? this.sourceInfo.id : undefined,
       itemsProcessed: rawJobs.length,
       validListings,
       errors,

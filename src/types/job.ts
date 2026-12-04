@@ -135,7 +135,11 @@ export interface JobListing {
   isSampleData: boolean // Flag identifying demonstration records vs live verified records
   
   // Timestamps (ISO)
+  /** Historical values may be provider dates unless discoveryRecorded is true. */
   firstDiscoveredAt: string
+  discoveryRecorded?: true
+  /** Successful fresh official board observation. Independent of URL checks. */
+  lastVerifiedAt?: string
   lastCheckedAt: string
   lastChangedAt: string
   originalPostingDate?: string // ISO timestamp or raw date when provided by ATS feed

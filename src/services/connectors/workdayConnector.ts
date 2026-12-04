@@ -1,3 +1,4 @@
+import { isCachedListingResponse } from './listingResponse'
 import { workdayJobIdentity } from '../storage/jobIdentity'
 import type {
   JobListing,
@@ -273,7 +274,7 @@ export class WorkdayConnector implements IJobSourceConnector {
     return this.customFetch || (typeof fetch !== 'undefined' ? fetch : (globalThis.fetch as typeof fetch))
   }
 
-  private async fetchWithRateLimit(input: RequestInfo | URL, init?: RequestInit, kind?: WorkdayRequestKind): Promise<Response> {
+  private async fetchWithRateLimit(input: RequestInfo | URL, init?: RequestInit, kind?: WorkdayRequestKind, onThrottle?: () => void): Promise<Response> {
     const maxRetries = 3
     const counters = kind && this.measurement?.requests[kind]
 
@@ -303,6 +304,7 @@ export class WorkdayConnector implements IJobSourceConnector {
         init?.signal ?? undefined,
         kind ? this.measurement : undefined
       )
+      if (response.status === 429) onThrottle?.()
       if (response.status !== 429 || attempt >= maxRetries) return response
       if (response.body) await response.body.cancel().catch(() => undefined)
     }
@@ -354,6 +356,8 @@ export class WorkdayConnector implements IJobSourceConnector {
       durationMs: 0,
     }
 
+    let cleanObservation = true
+    const onThrottle = () => { cleanObservation = false }
     try {
       // Step 1: Query Workday CXS for software opportunities with deep multi-page pagination
       const PAGE_SIZE = 20
@@ -373,6 +377,7 @@ export class WorkdayConnector implements IJobSourceConnector {
         const response = await this.fetchWithRateLimit(url, {
           signal,
           method: 'POST',
+          cache: 'no-store',
           headers: {
             'Content-Type': 'application/json',
             'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36',
@@ -384,9 +389,10 @@ export class WorkdayConnector implements IJobSourceConnector {
             offset,
             searchText: '',
           }),
-        }, page === 1 ? 'firstPage' : 'laterPage')
+        }, page === 1 ? 'firstPage' : 'laterPage', onThrottle)
 
-        if (!response.ok) {
+        if (isCachedListingResponse(response)) result.errors.push('Board response contains cached data')
+        if (!response.ok || response.status === 206) {
           result.errors.push(`Workday API returned HTTP ${response.status} on page ${page} (offset: ${offset})`)
           break
         }
@@ -398,7 +404,8 @@ export class WorkdayConnector implements IJobSourceConnector {
         }
 
         const reportedTotal = payload.total
-        const validTotal = typeof reportedTotal === 'number' && Number.isFinite(reportedTotal) && reportedTotal >= 0
+        const validTotal = typeof reportedTotal === 'number' && Number.isSafeInteger(reportedTotal) && reportedTotal >= 0
+        if (!validTotal || (maxTotal !== null && reportedTotal > maxTotal)) cleanObservation = false
         if (!validTotal) {
           if (maxTotal !== null) {
             contradictoryTotal = true
@@ -409,6 +416,7 @@ export class WorkdayConnector implements IJobSourceConnector {
           // Keep it as missing metadata; only a genuinely empty first response confirms an empty board.
           if (maxTotal === null && payload.jobPostings.length > 0) {
             sawZeroWithPostingsBeforePositiveTotal = true
+            cleanObservation = false
           }
         } else if (maxTotal !== null && maxTotal > 0 && reportedTotal === 0) {
           // Workday commonly reports the real total on page one, then 0 on later pages.
@@ -425,7 +433,10 @@ export class WorkdayConnector implements IJobSourceConnector {
 
         for (const posting of payload.jobPostings) {
           const key = posting?.externalPath
-          if (key && seenPaths.has(key)) continue
+          if (key && seenPaths.has(key)) {
+            cleanObservation = false
+            continue
+          }
           if (key) seenPaths.add(key)
           postings.push(posting)
         }
@@ -438,6 +449,7 @@ export class WorkdayConnector implements IJobSourceConnector {
 
       result.itemsProcessed = postings.length
       const uniqueCount = seenPaths.size
+      if (maxTotal !== null && uniqueCount > maxTotal) cleanObservation = false
       if (sawZeroWithPostingsBeforePositiveTotal && maxTotal !== null && maxTotal > 0 && uniqueCount > maxTotal) {
         contradictoryTotal = true
         totalDiagnostics.push(`provider total ${maxTotal} is less than unique retrieved ${uniqueCount}`)
@@ -472,7 +484,10 @@ export class WorkdayConnector implements IJobSourceConnector {
       const candidateList: SweItemCandidate[] = []
 
       for (const item of postings) {
-        if (!item || !item.title || !item.externalPath) continue
+        if (!item?.title || !item.externalPath) {
+          result.errors.push('Malformed Workday listing title or external path')
+          continue
+        }
 
         // Quick title check for software engineering
         const roleEval = isSoftwareEngineeringRole(item.title)
@@ -518,9 +533,11 @@ export class WorkdayConnector implements IJobSourceConnector {
                   'Accept': 'application/json',
                   'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36',
                 },
-              }, 'detail')
+              }, 'detail', onThrottle)
+              if (!detailRes.ok) cleanObservation = false
               if (detailRes.ok) {
                 const detailJson = (await detailRes.json()) as WorkdayJobDetailResponse
+                if (!detailJson.jobPostingInfo) cleanObservation = false
                 if (detailJson.jobPostingInfo) {
                   const info = detailJson.jobPostingInfo
                   detailMap.set(cand.item.externalPath, {
@@ -532,7 +549,7 @@ export class WorkdayConnector implements IJobSourceConnector {
                 }
               }
             } catch {
-              // Gracefully handle detail request failure
+              cleanObservation = false
             }
           })
         )
@@ -617,6 +634,7 @@ export class WorkdayConnector implements IJobSourceConnector {
       }
 
       result.durationMs = Date.now() - startTime
+      if (cleanObservation && !result.errors.length && !result.retrievalIncomplete) result.freshListingSourceId = this.sourceInfo.id
       return result
     } catch (err: unknown) {
       result.errors.push(`Error executing Workday scan: ${err instanceof Error ? err.message : String(err)}`)

@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { GreenhouseJobBoardConnector } from './greenhouseConnector'
 import { DiscoveryEngine } from './discoveryEngine'
 import { SmartRecruitersJobBoardConnector } from './smartRecruitersConnector'
 import { createConnectorForSource, EMPLOYER_SOURCE_REGISTRY } from '../registry/sourceRegistry'
@@ -66,8 +67,10 @@ describe('DiscoveryEngine incomplete retrieval', () => {
     { incomplete: false, hasListings: true, errors: ['page failed'], outcome: 'partial_failure', closed: 0 },
   ])('reports $outcome for incomplete=$incomplete, hasListings=$hasListings, errors=$errors',
     async ({ incomplete, hasListings, errors, outcome, closed }) => {
-      const previous = listing('classification-previous')
-      await jobRepository.loadRemoteCatalog([previous])
+      const oldVerification = '2025-01-01T12:00:00Z'
+      const previous = { ...listing('classification-previous'), lastVerifiedAt: oldVerification }
+      const observed = { ...listing('classification-observed'), lastVerifiedAt: oldVerification }
+      await jobRepository.loadRemoteCatalog([previous, observed])
       const validListings = hasListings ? [listing('classification-observed')] : []
       const engine = new DiscoveryEngine()
       engine.clearConnectors()
@@ -81,6 +84,7 @@ describe('DiscoveryEngine incomplete retrieval', () => {
           errors,
           durationMs: 0,
           retrievalIncomplete: incomplete,
+          freshListingSourceId: source.id,
         }),
         verifyListing: async () => ({ isOpen: true }),
       })
@@ -94,11 +98,59 @@ describe('DiscoveryEngine incomplete retrieval', () => {
         lastSuccessfulScan: outcome === 'success' ? expect.any(String) : null,
       })
       expect(report.jobsMarkedClosed).toBe(closed)
+      const returned = await jobRepository.getJobById(observed.id)
+      expect(returned?.lastVerifiedAt).toBe(hasListings && outcome === 'success'
+        ? report.scans[0].completedAt : oldVerification)
+      expect(returned?.firstDiscoveredAt).toBe(observed.firstDiscoveredAt)
+      expect(returned?.discoveryRecorded).toBeUndefined()
       const retained = await jobRepository.getJobById(previous.id)
+      expect(retained?.lastVerifiedAt).toBe(oldVerification)
       if (closed) expect(retained?.verificationStatus).toBe('Closed')
       else expect(retained).toEqual(previous)
     }
   )
+
+  it('dates an observed requisition at ingestion and refreshes it only with fresh complete board evidence', async () => {
+    const first = '2026-11-01T10:00:00.000Z'
+    const next = '2026-11-02T12:00:00.000Z'
+    const published = '2025-01-07T00:00:00Z'
+    const raw = { id: 42, title: 'Software Engineer', absolute_url: 'https://example.com/jobs/42',
+      first_published: published, updated_at: '2025-04-08T00:00:00Z' }
+    const fetchFn = vi.fn<typeof fetch>()
+    const engine = new DiscoveryEngine()
+    engine.clearConnectors()
+    engine.registerConnector(source.id, new GreenhouseJobBoardConnector(source, 'test', fetchFn))
+    await jobRepository.loadRemoteCatalog([])
+    const id = `${source.id}-42`
+    vi.useFakeTimers()
+    try {
+      vi.setSystemTime(first)
+      fetchFn.mockResolvedValueOnce(Response.json({ jobs: [raw], meta: { total: 1 } }))
+      await engine.runSync()
+      expect(await jobRepository.getJobById(id)).toMatchObject({ firstDiscoveredAt: first, discoveryRecorded: true,
+        lastChangedAt: first, lastVerifiedAt: first, originalPostingDate: published })
+      vi.setSystemTime(next)
+      fetchFn.mockResolvedValueOnce(Response.json({ jobs: [raw] }))
+      await engine.runSync()
+      expect(await jobRepository.getJobById(id)).toMatchObject({ firstDiscoveredAt: first, lastChangedAt: first, lastVerifiedAt: next })
+
+      vi.setSystemTime('2026-11-03T00:00:00Z')
+      for (const response of [
+        Response.json({ jobs: [{ ...raw, title: 'Backend Software Engineer' }], meta: { total: 2 } }),
+        Response.json({ jobs: [raw] }, { headers: { Age: '90' } }),
+        Response.json({ jobs: [raw] }, { headers: { Link: '<https://example.com/page2>; rel="next"' } }),
+        new Response(null, { status: 429 }),
+      ]) {
+        fetchFn.mockResolvedValueOnce(response)
+        await engine.runSync()
+        expect(await jobRepository.getJobById(id)).toMatchObject({ firstDiscoveredAt: first, lastVerifiedAt: next,
+          originalPostingDate: published, verificationStatus: 'Verified' })
+      }
+      expect(fetchFn.mock.calls.every(([, init]) => init?.cache === 'no-store')).toBe(true)
+    } finally {
+      vi.useRealTimers()
+    }
+  })
 
   it('upserts retrieved listings from an incomplete scan without closing previously known jobs', async () => {
     await jobRepository.upsertJobs(
@@ -372,6 +424,7 @@ describe('DiscoveryEngine incomplete retrieval', () => {
       const jobs = await jobRepository.getJobs()
       expect(jobs.find(job => job.id === known.id)?.verificationStatus).toBe('Verified')
       expect(jobs.find(job => job.sourceId === sourceId && job.sourceJobId === 'retry-partial')?.verificationStatus).toBe('Verified')
+      expect(jobs.find(job => job.sourceId === sourceId && job.sourceJobId === 'retry-partial')?.lastVerifiedAt).toBeUndefined()
       expect(jobs.some(job => job.sourceId === sourceId && job.sourceJobId === 'abandoned-scan')).toBe(false)
     } finally {
       vi.useRealTimers()

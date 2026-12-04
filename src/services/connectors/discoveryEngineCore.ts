@@ -160,6 +160,7 @@ export class DiscoveryEngine {
         errors: [] as string[],
         durationMs: 0,
         retrievalIncomplete: false,
+        freshListingSourceId: undefined as string | undefined,
       }
 
       // Bound each attempt separately, including time spent waiting in the Workday queue.
@@ -208,6 +209,7 @@ export class DiscoveryEngine {
         }
       }
 
+      const completedAt = new Date().toISOString()
       const scanDuration = Date.now() - scanStartTime
       result.durationMs = scanDuration
       const isSuccessfulFetch =
@@ -230,6 +232,12 @@ export class DiscoveryEngine {
         const upsertResult = await jobRepository.upsertJobs(result.validListings, {
           sourceId: connector.sourceInfo.id,
           isFullSourceSync: isSuccessfulFetch,
+          sourceVerification: isSuccessfulFetch && attempts === 1 &&
+            result.sourceId === connector.sourceInfo.id && result.freshListingSourceId &&
+            result.itemsProcessed >= result.validListings.length &&
+            result.validListings.every(job => job.sourceId === result.freshListingSourceId && job.id && job.sourceJobId)
+            ? { sourceId: result.freshListingSourceId, checkedAt: completedAt }
+            : undefined,
         })
         newCount = upsertResult.inserted
         updatedCount = upsertResult.updated
@@ -251,7 +259,7 @@ export class DiscoveryEngine {
         sourceId: connector.sourceInfo.id,
         sourceName: connector.sourceInfo.name,
         startedAt: new Date(scanStartTime).toISOString(),
-        completedAt: new Date().toISOString(),
+        completedAt,
         durationMs: scanDuration,
         outcome,
         totalFetched: result.itemsProcessed,

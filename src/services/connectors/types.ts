@@ -22,6 +22,9 @@ export interface ConnectorScanResult {
   durationMs: number
   /** True when a safety cap stopped retrieval before the provider confirmed completeness. */
   retrievalIncomplete?: boolean
+  /** Populated only for fresh board responses. Names the emitted rows' source namespace
+   * (some older SmartRecruiters namespaces differ from the registered connector ID). */
+  freshListingSourceId?: string
 }
 
 /**

@@ -126,11 +126,17 @@ describe('SmartRecruitersJobBoardConnector', () => {
       mockFetch as any
     )
 
+    const started = Date.now()
     const scanResult = await connector.fetchListings()
     expect(scanResult.itemsProcessed).toBe(1)
     expect(scanResult.validListings.length).toBe(1)
 
     const job = scanResult.validListings[0]
+    expect(Date.parse(job.firstDiscoveredAt!)).toBeGreaterThanOrEqual(started)
+    expect(Date.parse(job.firstDiscoveredAt!)).toBeLessThanOrEqual(Date.now())
+    expect(scanResult.freshListingSourceId).toBe(job.sourceId)
+    expect(job.lastVerifiedAt).toBeUndefined()
+    expect(job.originalPostingDate).toBe('2026-03-01T10:00:00Z')
     expect(job.title).toBe('Junior Software Engineer - Backend')
     expect(job.employer).toBe('Freshworks')
     expect(job.allowedCountries).toContain('India')
@@ -366,6 +372,7 @@ describe('SmartRecruitersJobBoardConnector', () => {
     expect(fetchFn).toHaveBeenCalledTimes(2)
     expect(result.retrievalIncomplete).toBe(false)
     expect(result.errors).toEqual([])
+    expect(result.freshListingSourceId).toBeUndefined()
     expect(result.validListings[0]?.sourceJobId).toBe('detail-failure-fallback')
   })
 

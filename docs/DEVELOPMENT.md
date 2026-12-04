@@ -73,3 +73,13 @@ Incomplete-scan tests should confirm that jobs missing from a partial retrieval 
 - Keep changes focused.
 - Ensure tests, typecheck, lint, and build pass before opening a pull request.
 - Do not commit secrets or `.env` files.
+
+### Testing job freshness
+
+Use mocked board responses and a controlled clock. Exercise the connector, discovery engine and repository together, then render legacy and current rows in both Discover views. A new connector can ingest jobs without opting in to verification. Set `freshListingSourceId` only for the live listing namespace its response actually covers.
+
+Greenhouse, Lever and Ashby read a whole-board endpoint. Validate the response shape, any supplied count and explicit partial-response or next-page indicators. SmartRecruiters and Workday also reconcile per-query or per-board unique identities with provider totals. Keep existing request limits. An unconsumed page, malformed listing, reported error or known cached board cannot refresh verification. Explicit throttling, an engine retry or failed optional detail work also withholds the timestamp. A cached description can enrich a job independently observed on a fresh board. No extra request is needed to establish board membership.
+
+The clock belongs to JobRadar. Replaying a feed must preserve its evidence and must never initialize missing historical dates. Mocked tests exercise these decisions; they cannot detect an upstream server silently serving stale or truncated data without indicating it.
+
+Ashby's public board defines `publishedAt` as the most recent publication. [Provider field reference](https://developers.ashbyhq.com/docs/public-job-posting-api)

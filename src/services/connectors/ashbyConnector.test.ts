@@ -83,11 +83,17 @@ describe('AshbyJobBoardConnector', () => {
       mockFetch as unknown as typeof fetch
     )
 
+    const started = Date.now()
     const scanResult = await connector.fetchListings()
     expect(scanResult.errors).toHaveLength(0)
     expect(scanResult.validListings).toHaveLength(1)
 
     const job = scanResult.validListings[0]
+    expect(Date.parse(job.firstDiscoveredAt!)).toBeGreaterThanOrEqual(started)
+    expect(Date.parse(job.firstDiscoveredAt!)).toBeLessThanOrEqual(Date.now())
+    expect(scanResult.freshListingSourceId).toBe(job.sourceId)
+    expect(job.lastVerifiedAt).toBeUndefined()
+    expect(job.rawMetadata?.publishedAt).toBe('2026-10-18T10:00:00Z')
     expect(job.title).toBe('Graduate Software Engineer - Backend')
     expect(job.employer).toBe('Linear')
     expect(job.location).toBe('Bengaluru, India')

@@ -13,13 +13,12 @@ import {
   ExternalLink,
   ShieldCheck,
   GraduationCap,
-  Clock,
   Compass,
 } from 'lucide-react'
 import type { JobListing, VerificationStatus, RemoteEligibility } from '../../types/job'
 import { getLinkActionDescriptor } from '../../services/verification/urlVerifier'
 import { getStrictEligibilityLabel, isIndiaEligible } from '../../services/verification/eligibilityClassifier'
-import { getJobPostingDateInfo } from '../../services/verification/dateHelper'
+import { JobFreshness } from './JobFreshness'
 
 interface JobCardProps {
   job: JobListing
@@ -40,13 +39,11 @@ export const JobCard: React.FC<JobCardProps> = ({
     job.isSampleData
   )
 
-  const postingDateInfo = getJobPostingDateInfo(job)
-
   const renderVerificationBadge = (status: VerificationStatus) => {
     switch (status) {
       case 'Verified':
         return (
-          <span className="badge-status badge-verified" title="Official source listing confirmed; direct job URL verified reachable. Application intake subject to employer capacity.">
+          <span className="badge-status badge-verified" title="Listing status at the recorded source observation. Check application availability with the employer.">
             <CheckCircle2 size={12} />
             <span>Verified Listing</span>
           </span>
@@ -112,9 +109,9 @@ export const JobCard: React.FC<JobCardProps> = ({
     switch (job.destinationType) {
       case 'exact_job_page':
         return (
-          <span className="job-pill" style={{ color: 'var(--accent-emerald)', borderColor: 'rgba(16, 185, 129, 0.3)' }} title="Application page verified: Link opens specific requisition on employer platform">
+          <span className="job-pill" style={{ color: 'var(--accent-emerald)', borderColor: 'rgba(16, 185, 129, 0.3)' }} title="Employer-provided requisition link">
             <Compass size={11} />
-            <span>Application page verified</span>
+            <span>Direct job link</span>
           </span>
         )
       case 'careers_homepage':
@@ -146,11 +143,6 @@ export const JobCard: React.FC<JobCardProps> = ({
   const formattedDeadline = job.deadline
     ? new Date(job.deadline).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
     : null
-
-  const formattedLastChecked = new Date(job.lastCheckedAt).toLocaleTimeString([], {
-    hour: '2-digit',
-    minute: '2-digit',
-  })
 
   const isClosed = job.verificationStatus === 'Closed'
 
@@ -321,21 +313,7 @@ export const JobCard: React.FC<JobCardProps> = ({
             <ShieldCheck size={13} color="var(--text-muted)" />
             <span>{job.sourceName}</span>
           </div>
-          {postingDateInfo.isKnown ? (
-            <div style={{ display: 'flex', alignItems: 'center', gap: '4px', fontSize: '11px', color: 'var(--accent-cyan)' }} title={`Original posting date: ${postingDateInfo.postingDate}`}>
-              <Calendar size={11} />
-              <span>{postingDateInfo.displayLabel}</span>
-            </div>
-          ) : (
-            <div style={{ display: 'flex', alignItems: 'center', gap: '4px', fontSize: '11px', color: 'var(--text-muted)' }} title="Original posting date was not provided in public ATS API">
-              <Calendar size={11} />
-              <span>Date: Unspecified</span>
-            </div>
-          )}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '4px', fontSize: '11px', color: 'var(--text-muted)' }} title={`Crawler verified: ${new Date(job.lastCheckedAt).toLocaleString()}`}>
-            <Clock size={11} />
-            <span>Verified: {formattedLastChecked}</span>
-          </div>
+          <JobFreshness job={job} />
         </div>
 
         {linkDescriptor.isEnabled ? (
