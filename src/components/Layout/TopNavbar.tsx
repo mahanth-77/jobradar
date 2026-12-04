@@ -41,7 +41,7 @@ export const TopNavbar: React.FC<TopNavbarProps> = ({
 
   const handleManualScan = async () => {
     const confirmed = window.confirm(
-      'This will contact every enabled public ATS source from your browser, with up to 10 sources syncing concurrently. Providers may rate-limit requests. Results update this browser only; they do not publish the shared JobRadar feed. Continue?'
+      'JobRadar loads the published catalog automatically. This optional scan will contact every enabled public ATS source from your browser, with up to 10 sources syncing concurrently. Providers may rate-limit requests. Results update this browser only; they do not publish the shared JobRadar feed. Continue?'
     )
     if (!confirmed) return
 
@@ -96,7 +96,7 @@ export const TopNavbar: React.FC<TopNavbarProps> = ({
           onClick={handleManualScan}
           disabled={isScanning}
           id="trigger-scan-btn"
-          title="Contacts enabled public ATS sources and updates this browser's local repository. Does not publish the shared feed."
+          title="Optional scan of enabled public ATS sources into this browser. Does not publish the shared feed."
         >
           {isScanning ? (
             <>

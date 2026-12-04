@@ -370,6 +370,15 @@ html, body {
   color: #fbbf24;
 }
 
+.catalog-notice {
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.catalog-notice p {
+  margin: 4px 0 0;
+}
+
 .demo-banner-left {
   display: flex;
   align-items: center;
