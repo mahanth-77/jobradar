@@ -577,6 +577,7 @@ describe('Requisition Index job detail keyboard behavior', () => {
     )
 
     const titleButton = screen.getByRole('button', { name: job.title })
+    titleButton.focus()
     fireEvent.click(titleButton)
     expect(screen.getByRole('dialog', { name: job.title })).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Close details' })).toHaveFocus()
