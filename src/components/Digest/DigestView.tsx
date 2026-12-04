@@ -14,12 +14,16 @@ type DigestSection = 'freshers' | 'india' | 'new' | 'changed' | 'closed' | 'unsp
 const sections: { id: DigestSection; label: string }[] = [
   { id: 'new', label: 'Newly discovered' }, { id: 'changed', label: 'Changed' },
   { id: 'india', label: 'India eligible' }, { id: 'freshers', label: '2026 graduate / fresher' },
-  { id: 'unspecified', label: 'Experience unspecified' }, { id: 'closed', label: 'Confirmed closed' },
+  { id: 'unspecified', label: 'Experience unspecified' }, { id: 'closed', label: 'Closed' },
   { id: 'sources', label: 'Source report' },
 ]
 const formatDate = (value: string) => {
   const date = new Date(value)
   return Number.isNaN(date.getTime()) ? 'Date unavailable' : date.toLocaleString()
+}
+const isDigestStale = (value: DailyDigest) => {
+  const generatedAt = new Date(value.generatedAt).getTime()
+  return !Number.isFinite(generatedAt) || Date.now() - generatedAt > 28 * 3600 * 1000
 }
 const outcomeLabel = (outcome: DailyDigest['overallOutcome']) =>
   outcome === 'success' ? 'Complete' : outcome === 'partial_failure' ? 'Partial' : 'Failed'
@@ -30,17 +34,12 @@ export const DigestView: React.FC<DigestViewProps> = ({ initialDigest, onToggleS
   const [isLoading, setIsLoading] = useState(!initialDigest)
   const [isSyncingFeed, setIsSyncingFeed] = useState(false)
   const [syncStatusMsg, setSyncStatusMsg] = useState<string | null>(null)
-  const [activeSection, setActiveSection] = useState<DigestSection>('new')
-
-  const evaluateStaleness = (value: DailyDigest) => {
-    const generatedAt = new Date(value.generatedAt).getTime()
-    setIsFeedStale(!Number.isFinite(generatedAt) || Date.now() - generatedAt > 28 * 3600 * 1000)
-  }
+  const [activeSection, setActiveSection] = useState<DigestSection>('freshers')
 
   useEffect(() => {
     if (initialDigest) {
       setDigest(initialDigest)
-      evaluateStaleness(initialDigest)
+      setIsFeedStale(isDigestStale(initialDigest))
       setIsLoading(false)
       return
     }
@@ -53,7 +52,7 @@ export const DigestView: React.FC<DigestViewProps> = ({ initialDigest, onToggleS
           const data = (await response.json()) as DailyDigest
           if (!cancelled) {
             setDigest(data)
-            evaluateStaleness(data)
+            setIsFeedStale(isDigestStale(data))
           }
           await jobRepository.getLatestRemoteDigest()
           return
@@ -65,7 +64,7 @@ export const DigestView: React.FC<DigestViewProps> = ({ initialDigest, onToggleS
         const stored = await jobRepository.getLatestRemoteDigest<DailyDigest>()
         if (!cancelled && stored) {
           setDigest(stored)
-          evaluateStaleness(stored)
+          setIsFeedStale(isDigestStale(stored))
         }
       } finally {
         if (!cancelled) setIsLoading(false)
@@ -89,7 +88,7 @@ export const DigestView: React.FC<DigestViewProps> = ({ initialDigest, onToggleS
       if (responses[1].ok) {
         remoteDigest = (await responses[1].json()) as DailyDigest
         setDigest(remoteDigest)
-        evaluateStaleness(remoteDigest)
+        setIsFeedStale(isDigestStale(remoteDigest))
       }
       const result = await jobRepository.reconcileRemoteFeed(remoteJobs, remoteDigest)
       setSyncStatusMsg('Feed reconciled: ' + result.inserted + ' new and ' + result.updated + ' updated records.')
@@ -150,10 +149,10 @@ export const DigestView: React.FC<DigestViewProps> = ({ initialDigest, onToggleS
     {isFeedStale && <div className="digest-notice" role="status"><AlertTriangle size={16} /> This digest is more than 28 hours old or has an invalid generation date. It may not reflect the current published feed.</div>}
     {syncStatusMsg && <div className="digest-sync-message" role="status">{syncStatusMsg}</div>}
     <div className="digest-ledger" aria-label="Discovery run summary">
-      <div><span>Active in feed</span><strong>{digest.summaryCounts.totalActiveJobs}</strong></div>
+      <div><span>Active Verified</span><strong>{digest.summaryCounts.totalActiveJobs}</strong></div>
       <div><span>Newly discovered</span><strong>{digest.summaryCounts.newlyDiscoveredCount}</strong></div>
       <div><span>Material changes</span><strong>{digest.summaryCounts.materiallyChangedCount}</strong></div>
-      <div><span>Confirmed closed</span><strong>{digest.summaryCounts.confirmedClosedCount}</strong></div>
+      <div><span>Confirmed Closed</span><strong>{digest.summaryCounts.confirmedClosedCount}</strong></div>
       <div><span>India eligible</span><strong>{digest.summaryCounts.indiaEligibleCount}</strong></div>
       <div><span>Experience unknown</span><strong>{digest.summaryCounts.unspecifiedExperienceCount}</strong></div>
     </div>
