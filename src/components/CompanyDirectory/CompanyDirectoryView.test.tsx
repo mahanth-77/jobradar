@@ -15,7 +15,7 @@ describe('CompanyDirectoryView', () => {
 
     expect(screen.getByText('Microsoft')).toBeInTheDocument()
     expect(screen.queryByText('Google')).not.toBeInTheDocument()
-    expect(document.querySelector('.directory-results-line')?.textContent).toMatch(/\\d+ matching employers/)
+    expect(document.querySelector('.directory-results-line')?.textContent).toMatch(/\d+ matching employers/)
   })
 
   it('offers an honest empty state and clears filters', () => {
