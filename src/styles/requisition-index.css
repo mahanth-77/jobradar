@@ -330,3 +330,7 @@ body {
  .scan-history-filters .scan-clear-filters{width:100%}
 }
 @media(prefers-reduced-motion:reduce){.scan-history-ledger *{scroll-behavior:auto}}
+
+.scan-time-label{display:block;margin-bottom:2px;color:var(--text-muted);font:9px var(--font-mono);letter-spacing:.06em;text-transform:uppercase}
+.scan-completed-label{margin-top:8px}
+.scan-ledger-table time+ .scan-time-label{margin-top:8px}
