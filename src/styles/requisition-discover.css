@@ -815,3 +815,23 @@
   .index-tracker-board { grid-template-columns: minmax(0, 1fr); gap: 18px; }
   .index-tracker-stage-description { min-height: 0; }
 }
+
+
+/* Mobile accessibility: tracker actions and note controls meet the 44px target. */
+@media (max-width: 900px) {
+  .index-delete-application {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .index-note-display button,
+  .index-note-editor button {
+    min-height: 44px;
+  }
+
+  .index-tracker-controls > a,
+  .index-tracker-controls > button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
