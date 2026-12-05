@@ -835,3 +835,12 @@
     min-height: 44px;
   }
 }
+
+/* Discover filters and search reset also remain full-size on touch layouts. */
+@media (max-width: 900px) {
+  .index-search-hero .btn-ghost,
+  .index-filter-panel .filter-pill-btn {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
