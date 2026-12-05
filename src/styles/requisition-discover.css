@@ -815,3 +815,32 @@
   .index-tracker-board { grid-template-columns: minmax(0, 1fr); gap: 18px; }
   .index-tracker-stage-description { min-height: 0; }
 }
+
+
+/* Mobile accessibility: tracker actions and note controls meet the 44px target. */
+@media (max-width: 900px) {
+  .index-delete-application {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .index-note-display button,
+  .index-note-editor button {
+    min-height: 44px;
+  }
+
+  .index-tracker-controls > a,
+  .index-tracker-controls > button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+
+/* Discover filters and search reset also remain full-size on touch layouts. */
+@media (max-width: 900px) {
+  .index-search-hero .btn-ghost,
+  .index-filter-panel .filter-pill-btn {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
