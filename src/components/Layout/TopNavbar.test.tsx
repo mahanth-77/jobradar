@@ -15,6 +15,7 @@ describe('TopNavbar manual source sync', () => {
       <TopNavbar
         activeTab="discover"
         onOpenMobileSidebar={vi.fn()}
+        isMobileSidebarOpen={false}
         onTriggerManualScan={onTriggerManualScan}
       />
     )
@@ -39,6 +40,7 @@ describe('TopNavbar manual source sync', () => {
       <TopNavbar
         activeTab="discover"
         onOpenMobileSidebar={vi.fn()}
+        isMobileSidebarOpen={false}
         onTriggerManualScan={onTriggerManualScan}
       />
     )
@@ -48,4 +50,32 @@ describe('TopNavbar manual source sync', () => {
     expect(await screen.findByText('Source sync added +2 jobs')).toBeInTheDocument()
     expect(onTriggerManualScan).toHaveBeenCalledTimes(1)
   })
+  it('exposes an accessible mobile navigation trigger and reports its expanded state', () => {
+    const onOpenMobileSidebar = vi.fn()
+    const { rerender } = render(
+      <TopNavbar
+        activeTab="discover"
+        onOpenMobileSidebar={onOpenMobileSidebar}
+        isMobileSidebarOpen={false}
+        onTriggerManualScan={vi.fn()}
+      />
+    )
+
+    const navigationButton = screen.getByRole('button', { name: 'Open navigation' })
+    expect(navigationButton).toHaveAttribute('aria-controls', 'primary-navigation')
+    expect(navigationButton).toHaveAttribute('aria-expanded', 'false')
+    fireEvent.click(navigationButton)
+    expect(onOpenMobileSidebar).toHaveBeenCalledTimes(1)
+
+    rerender(
+      <TopNavbar
+        activeTab="discover"
+        onOpenMobileSidebar={onOpenMobileSidebar}
+        isMobileSidebarOpen={true}
+        onTriggerManualScan={vi.fn()}
+      />
+    )
+    expect(screen.getByRole('button', { name: 'Open navigation' })).toHaveAttribute('aria-expanded', 'true')
+  })
+
 })

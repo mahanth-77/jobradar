@@ -233,6 +233,7 @@ export function App() {
         <TopNavbar
           activeTab={activeTab}
           onOpenMobileSidebar={() => setIsMobileSidebarOpen(true)}
+          isMobileSidebarOpen={isMobileSidebarOpen}
           onTriggerManualScan={handleManualScan}
         />
 

@@ -93,7 +93,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
   ]
 
   return (
-    <aside className={`app-sidebar ${isOpenMobile ? 'open' : ''}`}>
+    <aside id="primary-navigation" className={`app-sidebar ${isOpenMobile ? 'open' : ''}`}>
       <div className="sidebar-header">
         <div className="brand-badge">
           <BrandMark />

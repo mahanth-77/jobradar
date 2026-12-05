@@ -12,6 +12,7 @@ import type { ActiveTab } from './Sidebar'
 interface TopNavbarProps {
   activeTab: ActiveTab
   onOpenMobileSidebar: () => void
+  isMobileSidebarOpen: boolean
   onTriggerManualScan: () => Promise<{
     newJobsAdded: number
     validJobsIngested: number
@@ -34,6 +35,7 @@ const TAB_TITLES: Record<ActiveTab, string> = {
 export const TopNavbar: React.FC<TopNavbarProps> = ({
   activeTab,
   onOpenMobileSidebar,
+  isMobileSidebarOpen,
   onTriggerManualScan,
 }) => {
   const [isScanning, setIsScanning] = useState(false)
@@ -69,11 +71,12 @@ export const TopNavbar: React.FC<TopNavbarProps> = ({
     <header className="top-navbar">
       <div className="nav-page-title-group">
         <button
-          className="btn-ghost"
+          className="btn-ghost mobile-sidebar-toggle"
           onClick={onOpenMobileSidebar}
-          style={{ display: 'none' }}
           id="mobile-sidebar-toggle"
-          aria-label="Toggle navigation"
+          aria-label="Open navigation"
+          aria-controls="primary-navigation"
+          aria-expanded={isMobileSidebarOpen}
         >
           <Menu size={18} />
         </button>
