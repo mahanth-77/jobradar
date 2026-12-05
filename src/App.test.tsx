@@ -172,3 +172,25 @@ it('keeps local jobs visible through a failed request and a single retry, with p
   await expect(jobRepository.getCandidatePreferences()).resolves.toMatchObject({ targetGraduationYear: 2029 })
   await waitFor(() => expect(screen.queryByText('Loading the published job catalog…')).not.toBeInTheDocument())
 })
+
+it('closes mobile navigation with Escape or the backdrop and restores focus to its trigger', async () => {
+  await jobRepository.resetPersonalData()
+  const { fetchFeed } = mockFeed(() => Response.json([publicJob]))
+  render(<App />)
+  await screen.findByText('Published Employer')
+
+  const trigger = screen.getByRole('button', { name: 'Open navigation' })
+  fireEvent.click(trigger)
+  expect(screen.getByRole('button', { name: 'Close navigation' })).toBeInTheDocument()
+  expect(screen.getByRole('button', { name: 'Close sidebar' })).toBeInTheDocument()
+
+  fireEvent.keyDown(window, { key: 'Escape' })
+  expect(screen.queryByRole('button', { name: 'Close navigation' })).not.toBeInTheDocument()
+  expect(trigger).toHaveFocus()
+
+  fireEvent.click(trigger)
+  fireEvent.click(screen.getByRole('button', { name: 'Close navigation' }))
+  expect(screen.queryByRole('button', { name: 'Close navigation' })).not.toBeInTheDocument()
+  expect(trigger).toHaveFocus()
+  expect(fetchFeed).toHaveBeenCalled()
+})
