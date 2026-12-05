@@ -62,3 +62,18 @@
 .digest-source-errors{margin-top:9px;color:var(--accent-rose);font-size:11px;line-height:1.5}
 @media(max-width:900px){.digest-ledger{grid-template-columns:repeat(3,minmax(0,1fr))}.digest-ledger>div:nth-child(3){border-right:0}.digest-ledger>div:nth-child(-n+3){border-bottom:1px solid var(--border-subtle)}}
 @media(max-width:640px){.digest-page{gap:14px;padding:0 0 26px}.digest-intro{align-items:stretch;flex-direction:column}.digest-run-stamp{flex-basis:auto}.digest-run-status{align-items:flex-start;flex-direction:column}.digest-ledger{grid-template-columns:repeat(2,minmax(0,1fr))}.digest-ledger>div:nth-child(3){border-right:1px solid var(--border-subtle)}.digest-ledger>div:nth-child(even){border-right:0}.digest-ledger>div:nth-child(-n+4){border-bottom:1px solid var(--border-subtle)}.digest-record{grid-template-columns:24px minmax(0,1fr);gap:8px;padding:15px 2px}.digest-record-actions{grid-column:2;justify-content:flex-start}.digest-record-main h3{font-size:18px}.digest-section-nav button{min-height:44px}}
+
+
+/* Mobile accessibility: digest actions and employer links meet the 44px target. */
+@media (max-width: 900px) {
+  .digest-run-status button,
+  .digest-icon-action,
+  .digest-apply-link {
+    min-height: 44px;
+  }
+
+  .digest-icon-action {
+    width: 44px;
+    height: 44px;
+  }
+}
