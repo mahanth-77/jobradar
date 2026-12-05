@@ -44,7 +44,7 @@ describe('ScanHistoryView', () => {
     expect(screen.getByText('2', { selector: '.scan-history-total strong' })).toBeInTheDocument()
     expect(screen.getByRole('table', { name: 'Stored source scan history and listing-change counts' })).toBeInTheDocument()
     expect(screen.getByText('Google Careers')).toBeInTheDocument()
-    expect(screen.getByText('Completed')).toBeInTheDocument()
+    expect(screen.getAllByText('Completed')).toHaveLength(records.length)
     expect(screen.getByText('Example Careers')).toBeInTheDocument()
     expect(screen.getByRole('cell', { name: 'Partial failure' })).toBeInTheDocument()
   })
