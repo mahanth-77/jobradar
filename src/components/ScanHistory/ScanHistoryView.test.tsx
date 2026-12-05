@@ -70,7 +70,7 @@ describe('ScanHistoryView', () => {
 
   it('shows a separate no-matches state', () => {
     render(<ScanHistoryView scans={records} />)
-    fireEvent.change(screen.getByRole('textbox', { name: 'Search scan records' }), { target: { value: 'not-a-real-source' } })
+    fireEvent.change(screen.getByRole('searchbox', { name: 'Search scan records' }), { target: { value: 'not-a-real-source' } })
     expect(screen.getByRole('heading', { name: 'No records match these filters' })).toBeInTheDocument()
   })
 })
