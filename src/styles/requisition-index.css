@@ -437,3 +437,14 @@ body {
     min-height: 44px;
   }
 }
+
+
+/* Mobile accessibility: scan-history disclosure summaries need a full tap area. */
+@media (max-width: 760px) {
+  .scan-notes-cell summary {
+    display: list-item;
+    min-height: 44px;
+    padding: 12px 4px;
+    box-sizing: border-box;
+  }
+}
