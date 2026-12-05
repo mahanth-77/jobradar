@@ -40,6 +40,7 @@ describe('TopNavbar manual source sync', () => {
       <TopNavbar
         activeTab="discover"
         onOpenMobileSidebar={vi.fn()}
+        isMobileSidebarOpen={false}
         onTriggerManualScan={onTriggerManualScan}
       />
     )
