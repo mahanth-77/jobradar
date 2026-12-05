@@ -21,12 +21,6 @@ const formatDuration = (durationMs: number) => {
   return `${(durationMs / 1000).toFixed(1)} s`
 }
 
-const outcomeLabels: Record<ScanOutcome, string> = {
-  success: 'Successful',
-  partial_failure: 'Partial failure',
-  failed: 'Failed',
-}
-
 const OutcomeMark: React.FC<{ outcome: ScanOutcome }> = ({ outcome }) => {
   if (outcome === 'success') {
     return <span className="scan-outcome scan-outcome-success"><CheckCircle2 size={14} /> Successful</span>
