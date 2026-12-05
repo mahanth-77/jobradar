@@ -844,3 +844,24 @@ html, body {
     white-space: nowrap;
   }
 }
+
+
+/* Dismissible mobile navigation scrim; the sidebar remains above it. */
+.mobile-sidebar-backdrop {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .mobile-sidebar-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 30;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    padding: 0;
+    background: rgba(18, 23, 19, 0.48);
+    cursor: default;
+  }
+}
