@@ -64,7 +64,7 @@ export const ScanHistoryView: React.FC<ScanHistoryViewProps> = ({ scans }) => {
   }
 
   return (
-    <main className="view-content-area requisition-scan-view">
+    <div className="view-content-area requisition-scan-view" aria-label="Scan history">
       <header className="scan-history-intro">
         <div>
           <p className="scan-history-kicker">OPERATIONS / RECORDS</p>
@@ -96,7 +96,7 @@ export const ScanHistoryView: React.FC<ScanHistoryViewProps> = ({ scans }) => {
         <div className="scan-ledger-heading">
           <div>
             <h3>Run ledger</h3>
-            <p>Newest records appear first when supplied in that order.</p>
+            <p>Stored source-run records and their reported outcomes.</p>
           </div>
           <span className="scan-result-count" aria-live="polite">
             {numberFormat.format(filteredScans.length)} of {numberFormat.format(scans.length)} records
@@ -204,6 +204,6 @@ export const ScanHistoryView: React.FC<ScanHistoryViewProps> = ({ scans }) => {
       <p className="scan-history-footnote">
         Counts are shown as recorded by each source run. A zero or missing error note is not independent proof that an employer is currently hiring.
       </p>
-    </main>
+    </div>
   )
 }
