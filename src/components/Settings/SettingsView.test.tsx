@@ -1,3 +1,4 @@
+import type { ComponentProps } from 'react'
 import { describe, expect, it, vi } from 'vitest'
 import { fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { SettingsView } from './SettingsView'
@@ -12,7 +13,7 @@ const preferences: CandidatePreferences = {
   highlightFreshersOnly: false,
 }
 
-const renderSettings = (overrides: Partial<React.ComponentProps<typeof SettingsView>> = {}) => {
+const renderSettings = (overrides: Partial<ComponentProps<typeof SettingsView>> = {}) => {
   const onUpdatePreferences = vi.fn().mockResolvedValue(undefined)
   const onResetPersonalData = vi.fn().mockResolvedValue(undefined)
   const result = render(
