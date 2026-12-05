@@ -91,6 +91,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                 max={2030}
                 step={1}
                 required
+                disabled={saveState === 'saving'}
               />
             </div>
             <span className="settings-field-hint">Used as your candidate profile reference</span>
@@ -110,6 +111,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                 max={5}
                 step={0.5}
                 required
+                disabled={saveState === 'saving'}
               />
               <span className="settings-input-suffix">years</span>
             </div>
@@ -117,7 +119,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
           </div>
         </div>
 
-        <fieldset className="settings-options">
+        <fieldset className="settings-options" disabled={saveState === 'saving'}>
           <legend>Discovery behavior</legend>
           <label className="settings-option">
             <span className="settings-option-icon"><Globe2 size={17} aria-hidden="true" /></span>
