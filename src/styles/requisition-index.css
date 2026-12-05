@@ -407,3 +407,33 @@ body {
  .settings-danger-zone{align-items:stretch;flex-direction:column;padding:17px}
  .settings-reset-button{width:100%}
 }
+
+
+/* Mobile accessibility: keep common navigation and utility controls comfortably tappable. */
+@media (max-width: 900px) {
+  .nav-link-btn,
+  .app-sidebar .sidebar-header .btn-ghost {
+    min-height: 44px;
+  }
+
+  .app-sidebar .sidebar-header .btn-ghost {
+    min-width: 44px;
+  }
+
+  .requisition-source-view button,
+  .requisition-source-view .btn-secondary,
+  .requisition-source-view input,
+  .requisition-source-view select {
+    min-height: 44px;
+  }
+
+  .scan-history-filters input,
+  .scan-history-filters select,
+  .scan-history-filters .scan-clear-filters {
+    min-height: 44px;
+  }
+
+  .requisition-settings-view .settings-input-wrap input {
+    min-height: 44px;
+  }
+}
