@@ -50,7 +50,7 @@ describe('ScanHistoryView', () => {
 
   it('filters by source, outcome, and run type', () => {
     render(<ScanHistoryView scans={records} />)
-    fireEvent.change(screen.getByRole('textbox', { name: 'Search scan records' }), { target: { value: 'google' } })
+    fireEvent.change(screen.getByRole('searchbox', { name: 'Search scan records' }), { target: { value: 'google' } })
     expect(screen.getByText('Google Careers')).toBeInTheDocument()
     expect(screen.queryByText('Example Careers')).not.toBeInTheDocument()
     fireEvent.click(screen.getByRole('button', { name: 'Clear filters' }))
