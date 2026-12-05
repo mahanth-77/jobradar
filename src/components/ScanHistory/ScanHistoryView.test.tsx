@@ -45,7 +45,7 @@ describe('ScanHistoryView', () => {
     expect(screen.getByRole('table', { name: 'Stored source scan history and listing-change counts' })).toBeInTheDocument()
     expect(screen.getByText('Google Careers')).toBeInTheDocument()
     expect(screen.getByText('Example Careers')).toBeInTheDocument()
-    expect(screen.getByText('Partial failure')).toBeInTheDocument()
+    expect(screen.getByRole('cell', { name: 'Partial failure' })).toBeInTheDocument()
   })
 
   it('filters by source, outcome, and run type', () => {
