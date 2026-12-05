@@ -24,6 +24,24 @@ import { discoveryEngine } from './services/connectors/discoveryEngine'
 export function App() {
   const [activeTab, setActiveTab] = useState<ActiveTab>('discover')
   const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState(false)
+  const wasMobileSidebarOpen = useRef(false)
+
+  useEffect(() => {
+    if (!isMobileSidebarOpen) return
+
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setIsMobileSidebarOpen(false)
+    }
+    window.addEventListener('keydown', closeOnEscape)
+    return () => window.removeEventListener('keydown', closeOnEscape)
+  }, [isMobileSidebarOpen])
+
+  useEffect(() => {
+    if (wasMobileSidebarOpen.current && !isMobileSidebarOpen) {
+      document.getElementById('mobile-sidebar-toggle')?.focus()
+    }
+    wasMobileSidebarOpen.current = isMobileSidebarOpen
+  }, [isMobileSidebarOpen])
   const [discoverInitialQuery, setDiscoverInitialQuery] = useState('')
   const [personalDataResetCount, setPersonalDataResetCount] = useState(0)
 
@@ -220,6 +238,14 @@ export function App() {
 
   return (
     <div className="app-container">
+      {isMobileSidebarOpen && (
+        <button
+          type="button"
+          className="mobile-sidebar-backdrop"
+          aria-label="Close navigation"
+          onClick={() => setIsMobileSidebarOpen(false)}
+        />
+      )}
       <Sidebar
         activeTab={activeTab}
         setActiveTab={setActiveTab}
