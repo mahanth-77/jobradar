@@ -807,6 +807,8 @@
   .index-saved-actions { grid-column: 2; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 44px; gap: 6px; }
   .index-saved-actions > a,
   .index-saved-actions > button { min-width: 0; justify-content: center; padding-inline: 7px; }
+  .index-saved-actions > a,
+  .index-saved-actions > button { min-height: 44px; }
   .index-saved-actions > .index-closed-label { grid-column: span 2; align-self: center; }
   .index-record-title { font-size: 19px; }
   .index-tracker-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
