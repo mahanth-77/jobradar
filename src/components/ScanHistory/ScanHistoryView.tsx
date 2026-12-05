@@ -170,7 +170,10 @@ export const ScanHistoryView: React.FC<ScanHistoryViewProps> = ({ scans }) => {
                 {filteredScans.map(scan => (
                   <tr key={scan.id}>
                     <td>
+                      <span className="scan-time-label">Started</span>
                       <time dateTime={scan.startedAt}>{formatTimestamp(scan.startedAt)}</time>
+                      <span className="scan-time-label scan-completed-label">Completed</span>
+                      <time dateTime={scan.completedAt}>{formatTimestamp(scan.completedAt)}</time>
                       <span className="scan-run-type">{scan.isManualTrigger ? 'Manual run' : 'Scheduled run'}</span>
                     </td>
                     <td>
