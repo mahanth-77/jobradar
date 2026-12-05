@@ -24,7 +24,7 @@ it('requires confirmation, resets the preferences form and reloads the public fe
 
   await act(async () => { render(<App />) })
   fireEvent.click(await screen.findByRole('button', { name: 'Settings' }))
-  const button = screen.getByRole('button', { name: 'Reset Personal Data' })
+  const button = screen.getByRole('button', { name: 'Reset personal data' })
   expect(screen.getByDisplayValue('2029')).toBeInTheDocument()
   fetchFeed.mockClear()
 
