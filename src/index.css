@@ -793,3 +793,54 @@ html, body {
     grid-template-columns: 1fr;
   }
 }
+
+
+/* Mobile navigation trigger and compact command bar. */
+.mobile-sidebar-toggle {
+  display: none;
+  flex: 0 0 auto;
+  min-width: 44px;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (max-width: 900px) {
+  .mobile-sidebar-toggle {
+    display: inline-flex;
+  }
+
+  .top-navbar {
+    gap: 8px;
+    padding-inline: 14px;
+  }
+
+  .nav-page-title-group {
+    flex: 1 1 auto;
+    min-width: 0;
+    gap: 8px;
+  }
+
+  .page-title {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 16px;
+  }
+
+  .top-metrics-cluster {
+    flex: 0 0 auto;
+    gap: 0;
+  }
+
+  .top-metrics-cluster .metric-pill {
+    display: none;
+  }
+
+  .top-metrics-cluster #trigger-scan-btn {
+    min-height: 44px;
+    padding: 8px 10px;
+    white-space: nowrap;
+  }
+}
