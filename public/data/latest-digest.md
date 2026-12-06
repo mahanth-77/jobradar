@@ -1,5 +1,5 @@
 # JobRadar Daily Opportunity Digest
-**Scan ID:** `scan-2026-12-05T10-25-35-164Z` | **Generated At:** 2026-12-05T10:25:35.635Z | **Status:** PARTIAL_FAILURE
+**Scan ID:** `scan-2026-12-06T10-06-13-006Z` | **Generated At:** 2026-12-06T10:06:13.399Z | **Status:** PARTIAL_FAILURE
 *Long sections show at most 100 entries. Complete records remain available in latest-digest.json and latest-jobs.json.*
 
 ## Company Directory Coverage
@@ -7,90 +7,87 @@
 | :--- | :--- |
 | Canonical companies | **452** |
 | Automated directory companies | **102** |
-| Successful automated scans | **37** |
-| Partial / failed automated scans | **65** |
+| Successful automated scans | **40** |
+| Partial / failed automated scans | **62** |
 | Official link-only / restricted companies | **344** |
 | Endpoint unavailable / verification needed | **6** |
 | Supplemental automated sources | **45** |
 
 ### Automated Source Warnings
-- **Sarvam AI** (`src-ashby-sarvam`): partial_failure — Board response contains cached data
 - **Snowflake** (`src-ashby-snowflake`): partial_failure — Board response contains cached data
 - **NVIDIA** (`src-workday-nvidia`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
-- **Broadcom** (`src-workday-broadcom`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
-- **Workday** (`src-workday-workday`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
-- **Target** (`src-workday-target`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
+- **Adobe** (`src-workday-adobe`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
 - **Red Hat** (`src-workday-redhat`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
 - **CrowdStrike** (`src-workday-crowdstrike`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
-- **Cadence Design Systems** (`src-workday-cadence`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
 - **HP Inc.** (`src-workday-hp-inc`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
-- **Micron Technology** (`src-workday-micron`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
-- **Adobe** (`src-workday-adobe`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
-- **PayPal** (`src-workday-paypal`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
-- **BrowserStack** (`src-workday-browserstack`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
 - **Mastercard** (`src-workday-mastercard`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
-- **Unity** (`src-workday-unity`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
-- **Salesforce** (`src-workday-salesforce`): failed — Source Salesforce (WORKDAY) failed: Timeout after 120000ms waiting for Salesforce (WORKDAY)
+- **Broadcom** (`src-workday-broadcom`): failed — Source Broadcom (WORKDAY) failed: Timeout after 120000ms waiting for Broadcom (WORKDAY)
+- **Workday** (`src-workday-workday`): failed — Source Workday (WORKDAY) failed: Timeout after 120000ms waiting for Workday (WORKDAY)
+- **PayPal** (`src-workday-paypal`): failed — Source PayPal (WORKDAY) failed: Timeout after 120000ms waiting for PayPal (WORKDAY)
+- **Target** (`src-workday-target`): failed — Source Target (WORKDAY) failed: Timeout after 120000ms waiting for Target (WORKDAY)
+- **Cadence Design Systems** (`src-workday-cadence`): failed — Source Cadence Design Systems (WORKDAY) failed: Timeout after 120000ms waiting for Cadence Design Systems (WORKDAY)
 - **Cisco** (`src-workday-cisco`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
-- **IQVIA** (`src-workday-iqvia`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
-- **eBay** (`src-workday-ebay`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
-- **Philips** (`src-workday-philips`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
-- **Postman** (`src-workday-postman`): failed — Source Postman (WORKDAY) failed: Timeout after 120000ms waiting for Postman (WORKDAY)
-- **Thermo Fisher Scientific** (`src-workday-thermo-fisher`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
-- **F5** (`src-workday-f5`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
-- **GE HealthCare** (`src-workday-ge-healthcare`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
-- **Intel** (`src-wd-intel`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
-- **Fractal Analytics** (`src-wd-fractal-analytics`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
+- **Salesforce** (`src-workday-salesforce`): failed — Source Salesforce (WORKDAY) failed: Timeout after 120000ms waiting for Salesforce (WORKDAY)
+- **Unity** (`src-workday-unity`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
+- **BrowserStack** (`src-workday-browserstack`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
+- **eBay** (`src-workday-ebay`): failed — Source eBay (WORKDAY) failed: Timeout after 120000ms waiting for eBay (WORKDAY)
 - **Airbus** (`src-workday-airbus`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
+- **Micron Technology** (`src-workday-micron`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
 - **Cohesity** (`src-workday-cohesity`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
+- **Philips** (`src-workday-philips`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
+- **GE HealthCare** (`src-workday-ge-healthcare`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
+- **Fractal Analytics** (`src-wd-fractal-analytics`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
 - **Autodesk** (`src-wd-autodesk`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
+- **Postman** (`src-workday-postman`): failed — Source Postman (WORKDAY) failed: Timeout after 120000ms waiting for Postman (WORKDAY)
+- **IQVIA** (`src-workday-iqvia`): failed — Workday API returned HTTP 429 on page 2 (offset: 20)
+- **F5** (`src-workday-f5`): failed — Source F5 (WORKDAY) failed: Timeout after 120000ms waiting for F5 (WORKDAY)
 - **AstraZeneca** (`src-wd-astrazeneca`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
-- **Hewlett Packard Enterprise (HPE)** (`src-workday-hpe`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
-- **Motorola Solutions** (`src-wd-motorola-solutions`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
+- **Intel** (`src-wd-intel`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
+- **Hewlett Packard Enterprise (HPE)** (`src-workday-hpe`): failed — Source Hewlett Packard Enterprise (HPE) (WORKDAY) failed: Timeout after 120000ms waiting for Hewlett Packard Enterprise (HPE) (WORKDAY)
 - **KLA** (`src-wd-kla`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
-- **Thales** (`src-wd-thales`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
-- **Broadridge** (`src-wd-broadridge`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
-- **Mercer** (`src-wd-mercer`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
-- **Nasdaq** (`src-wd-nasdaq`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
-- **Fiserv** (`src-wd-fiserv`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
-- **Rockwell Automation** (`src-wd-rockwell-automation`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
+- **Thermo Fisher Scientific** (`src-workday-thermo-fisher`): failed — Source Thermo Fisher Scientific (WORKDAY) failed: Timeout after 120000ms waiting for Thermo Fisher Scientific (WORKDAY)
 - **Roche** (`src-wd-roche`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
+- **Broadridge** (`src-wd-broadridge`): failed — Source Broadridge (WORKDAY) failed: Timeout after 120000ms waiting for Broadridge (WORKDAY)
+- **Thales** (`src-wd-thales`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
+- **Mercer** (`src-wd-mercer`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
+- **Fiserv** (`src-wd-fiserv`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
+- **Thomson Reuters** (`src-wd-thomson-reuters`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
+- **Motorola Solutions** (`src-wd-motorola-solutions`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
+- **Siemens Healthineers** (`src-wd-siemens-healthineers`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
 - **Medtronic** (`src-wd-medtronic`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
 - **Wolters Kluwer** (`src-wd-wolters-kluwer`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
-- **Kyndryl** (`src-wd-kyndryl`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
 - **Palo Alto Networks** (`src-wd-palo-alto-networks`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
-- **Quantiphi** (`src-wd-quantiphi`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
-- **Boeing** (`src-wd-boeing`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
-- **Thomson Reuters** (`src-wd-thomson-reuters`): failed — Source Thomson Reuters (WORKDAY) failed: Timeout after 120000ms waiting for Thomson Reuters (WORKDAY)
-- **Uniphore** (`src-wd-uniphore`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
-- **Siemens Healthineers** (`src-wd-siemens-healthineers`): failed — Source Siemens Healthineers (WORKDAY) failed: Timeout after 120000ms waiting for Siemens Healthineers (WORKDAY)
-- **Prudential** (`src-wd-prudential`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
+- **Elsevier** (`src-wd-elsevier`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
+- **Nasdaq** (`src-wd-nasdaq`): failed — Source Nasdaq (WORKDAY) failed: Timeout after 120000ms waiting for Nasdaq (WORKDAY)
+- **Temenos** (`src-wd-temenos`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
+- **Boeing** (`src-wd-boeing`): failed — Source Boeing (WORKDAY) failed: Timeout after 120000ms waiting for Boeing (WORKDAY)
+- **Rockwell Automation** (`src-wd-rockwell-automation`): failed — Source Rockwell Automation (WORKDAY) failed: Timeout after 120000ms waiting for Rockwell Automation (WORKDAY)
 - **Bank of America** (`src-wd-bank-of-america`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
 - **AIG** (`src-wd-aig`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
-- **Elsevier** (`src-wd-elsevier`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
-- **Temenos** (`src-wd-temenos`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
-- **Samsung R&D** (`src-wd-samsung`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
+- **Quantiphi** (`src-wd-quantiphi`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
+- **Northern Trust** (`src-wd-northern-trust`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
+- **Barclays** (`src-wd-barclays`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
+- **Concentrix** (`src-wd-concentrix`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
 - **Expedia Group** (`src-wd-expedia-group`): failed — Source Expedia Group (WORKDAY) failed: Timeout after 120000ms waiting for Expedia Group (WORKDAY)
-- **Citi** (`src-wd-citi`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
-- **Pfizer** (`src-wd-pfizer`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
+- **Uniphore** (`src-wd-uniphore`): failed — Source Uniphore (WORKDAY) failed: Timeout after 120000ms waiting for Uniphore (WORKDAY)
+- **Prudential** (`src-wd-prudential`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
 - **Sanofi** (`src-wd-sanofi`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
 - **Genpact** (`src-wd-genpact`): failed — Source Genpact (WORKDAY) failed: Timeout after 120000ms waiting for Genpact (WORKDAY)
-- **Barclays** (`src-wd-barclays`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
-- **Northern Trust** (`src-wd-northern-trust`): failed — Workday API returned HTTP 429 on page 2 (offset: 20)
-- **Sony** (`src-wd-sony`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
-- **Concentrix** (`src-wd-concentrix`): partial_failure — Workday API returned HTTP 429 on page 2 (offset: 20)
+- **Samsung R&D** (`src-wd-samsung`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
+- **Citi** (`src-wd-citi`): failed — Workday API returned HTTP 429 on page 1 (offset: 0)
+- **Pfizer** (`src-wd-pfizer`): partial_failure — Workday API returned HTTP 429 on page 2 (offset: 20)
 
 ## Executive Summary
 | Metric | Count |
 | :--- | :--- |
-| Total Active Verified Jobs | **8474** |
-| Newly Discovered Listings | **+77** |
-| Materially Changed Listings | **23** |
-| Confirmed Closed Requisitions | **3016** |
+| Total Active Verified Jobs | **8465** |
+| Newly Discovered Listings | **+2** |
+| Materially Changed Listings | **2** |
+| Confirmed Closed Requisitions | **3027** |
 | Explicitly Eligible 2026 / Freshers | **407** |
-| India-Eligible Remote / Onsite Roles | **1337** |
-| Unspecified Experience Roles | **2185** |
-| Source Sync Failures | **82** |
+| India-Eligible Remote / Onsite Roles | **1336** |
+| Unspecified Experience Roles | **2186** |
+| Source Sync Failures | **78** |
 
 ## Source Audit & Pipeline Health
 | Source | Status | Fetched | Ingested | New | Closed | Notes |
@@ -100,380 +97,155 @@
 | Cursor (Anysphere) (ASHBY) | `failed` | 0 | 0 | +0 | 0 | Board response contains cached data; Ashby API returned HTTP 404 Not Found |
 | InMobi (GREENHOUSE) | `success` | 64 | 64 | +0 | 0 | All listings verified |
 | Perplexity AI (ASHBY) | `partial_failure` | 143 | 143 | +0 | 0 | Board response contains cached data |
-| CRED (LEVER) | `success` | 11 | 11 | +0 | 0 | All listings verified |
-| Linear (ASHBY) | `partial_failure` | 30 | 30 | +0 | 0 | Board response contains cached data |
-| Meesho (LEVER) | `success` | 60 | 60 | +0 | 0 | All listings verified |
-| LangChain (ASHBY) | `partial_failure` | 103 | 103 | +0 | 0 | Board response contains cached data |
-| Sentry (ASHBY) | `partial_failure` | 39 | 39 | +0 | 0 | Board response contains cached data |
-| Replit (ASHBY) | `partial_failure` | 38 | 38 | +0 | 0 | Board response contains cached data |
-| Resend (ASHBY) | `partial_failure` | 8 | 8 | +0 | 0 | Board response contains cached data |
-| Modal Labs (ASHBY) | `partial_failure` | 54 | 54 | +0 | 0 | Board response contains cached data |
-| Rubrik (GREENHOUSE) | `success` | 230 | 230 | +2 | 1 | All listings verified |
 | Cohere (ASHBY) | `partial_failure` | 113 | 113 | +0 | 0 | Board response contains cached data |
+| Linear (ASHBY) | `partial_failure` | 30 | 30 | +0 | 0 | Board response contains cached data |
+| LangChain (ASHBY) | `partial_failure` | 103 | 103 | +0 | 0 | Board response contains cached data |
+| Rubrik (GREENHOUSE) | `success` | 230 | 230 | +0 | 0 | All listings verified |
+| CRED (LEVER) | `success` | 11 | 11 | +0 | 0 | All listings verified |
+| Replit (ASHBY) | `partial_failure` | 38 | 38 | +0 | 0 | Board response contains cached data |
+| Sentry (ASHBY) | `partial_failure` | 39 | 39 | +0 | 0 | Board response contains cached data |
+| GitLab (GREENHOUSE) | `success` | 231 | 231 | +0 | 0 | All listings verified |
+| Resend (ASHBY) | `success` | 8 | 8 | +0 | 0 | All listings verified |
+| Supabase (ASHBY) | `partial_failure` | 83 | 83 | +0 | 0 | Board response contains cached data |
+| Modal Labs (ASHBY) | `partial_failure` | 54 | 54 | +0 | 0 | Board response contains cached data |
 | Browserbase (GREENHOUSE) | `success` | 16 | 16 | +0 | 0 | All listings verified |
-| Supabase (ASHBY) | `partial_failure` | 83 | 83 | +1 | 0 | Board response contains cached data |
 | Canonical (GREENHOUSE) | `success` | 318 | 318 | +0 | 0 | All listings verified |
-| GitLab (GREENHOUSE) | `success` | 231 | 231 | +3 | 5 | All listings verified |
+| Meesho (LEVER) | `success` | 60 | 60 | +0 | 0 | All listings verified |
 | Datadog (GREENHOUSE) | `success` | 392 | 392 | +0 | 0 | All listings verified |
-| MongoDB (GREENHOUSE) | `success` | 432 | 432 | +0 | 1 | All listings verified |
-| Stripe (GREENHOUSE) | `success` | 750 | 750 | +2 | 5 | All listings verified |
-| Elastic (GREENHOUSE) | `success` | 364 | 364 | +8 | 12 | All listings verified |
-| Spotify (LEVER) | `success` | 110 | 110 | +1 | 0 | All listings verified |
-| Anthropic (GREENHOUSE) | `success` | 668 | 668 | +3 | 3 | All listings verified |
-| OpenAI (ASHBY) | `partial_failure` | 884 | 884 | +2 | 0 | Board response contains cached data |
-| Coinbase (GREENHOUSE) | `success` | 259 | 259 | +2 | 3 | All listings verified |
+| MongoDB (GREENHOUSE) | `success` | 432 | 432 | +0 | 0 | All listings verified |
+| Spotify (LEVER) | `success` | 110 | 110 | +0 | 0 | All listings verified |
+| OpenAI (ASHBY) | `partial_failure` | 884 | 884 | +0 | 0 | Board response contains cached data |
+| Coinbase (GREENHOUSE) | `success` | 259 | 259 | +0 | 0 | All listings verified |
+| Anthropic (GREENHOUSE) | `success` | 667 | 667 | +0 | 0 | All listings verified |
 | Palantir (LEVER) | `success` | 302 | 302 | +0 | 0 | All listings verified |
-| Cloudflare (GREENHOUSE) | `success` | 539 | 539 | +0 | 3 | All listings verified |
-| Databricks (GREENHOUSE) | `success` | 847 | 847 | +0 | 0 | All listings verified |
-| Ramp (ASHBY) | `partial_failure` | 185 | 185 | +0 | 0 | Board response contains cached data |
+| Stripe (GREENHOUSE) | `success` | 750 | 750 | +0 | 0 | All listings verified |
+| Databricks (GREENHOUSE) | `success` | 846 | 846 | +0 | 0 | All listings verified |
+| Okta (GREENHOUSE) | `success` | 358 | 358 | +0 | 0 | All listings verified |
 | Figma (GREENHOUSE) | `success` | 132 | 132 | +0 | 0 | All listings verified |
-| Airbnb (GREENHOUSE) | `success` | 191 | 191 | +0 | 0 | All listings verified |
-| Okta (GREENHOUSE) | `success` | 360 | 360 | +3 | 2 | All listings verified |
+| Cloudflare (GREENHOUSE) | `success` | 539 | 539 | +0 | 0 | All listings verified |
+| Ramp (ASHBY) | `partial_failure` | 185 | 185 | +0 | 0 | Board response contains cached data |
+| Pinterest (GREENHOUSE) | `success` | 145 | 145 | +0 | 0 | All listings verified |
+| Reddit (GREENHOUSE) | `success` | 171 | 171 | +0 | 0 | All listings verified |
+| Brex (GREENHOUSE) | `success` | 260 | 260 | +0 | 0 | All listings verified |
+| Elastic (GREENHOUSE) | `success` | 366 | 366 | +0 | 0 | All listings verified |
+| Airbnb (GREENHOUSE) | `success` | 191 | 191 | +0 | 12 | All listings verified |
+| Coursera (GREENHOUSE) | `success` | 33 | 33 | +0 | 0 | All listings verified |
 | Vanta (ASHBY) | `partial_failure` | 56 | 56 | +0 | 0 | Board response contains cached data |
-| Brex (GREENHOUSE) | `success` | 262 | 262 | +0 | 0 | All listings verified |
-| Reddit (GREENHOUSE) | `success` | 171 | 171 | +0 | 1 | All listings verified |
-| Instacart (GREENHOUSE) | `success` | 104 | 104 | +2 | 1 | All listings verified |
-| Twilio (GREENHOUSE) | `success` | 102 | 102 | +5 | 3 | All listings verified |
-| Duolingo (GREENHOUSE) | `success` | 58 | 58 | +0 | 0 | All listings verified |
-| Gusto (GREENHOUSE) | `success` | 84 | 84 | +0 | 0 | All listings verified |
 | Cockroach Labs (GREENHOUSE) | `success` | 7 | 7 | +0 | 0 | All listings verified |
-| Coursera (GREENHOUSE) | `success` | 34 | 34 | +0 | 0 | All listings verified |
+| Twilio (GREENHOUSE) | `success` | 103 | 103 | +1 | 0 | All listings verified |
+| Instacart (GREENHOUSE) | `success` | 104 | 104 | +0 | 0 | All listings verified |
 | Druva (GREENHOUSE) | `success` | 15 | 15 | +0 | 0 | All listings verified |
-| Pinterest (GREENHOUSE) | `success` | 144 | 144 | +0 | 1 | All listings verified |
-| Robinhood (GREENHOUSE) | `success` | 182 | 182 | +0 | 0 | All listings verified |
-| Samsara (GREENHOUSE) | `success` | 298 | 298 | +0 | 0 | All listings verified |
+| Duolingo (GREENHOUSE) | `success` | 58 | 58 | +0 | 0 | All listings verified |
+| Samsara (GREENHOUSE) | `success` | 291 | 291 | +0 | 0 | All listings verified |
+| Gusto (GREENHOUSE) | `success` | 84 | 84 | +0 | 0 | All listings verified |
+| Robinhood (GREENHOUSE) | `success` | 179 | 179 | +0 | 0 | All listings verified |
 | Snyk (ASHBY) | `partial_failure` | 33 | 33 | +0 | 0 | Board response contains cached data |
 | ElevenLabs (ASHBY) | `partial_failure` | 95 | 95 | +0 | 0 | Board response contains cached data |
-| Dropbox (GREENHOUSE) | `success` | 78 | 78 | +2 | 0 | All listings verified |
-| PagerDuty (GREENHOUSE) | `success` | 51 | 51 | +1 | 0 | All listings verified |
-| Asana (GREENHOUSE) | `success` | 111 | 111 | +0 | 1 | All listings verified |
+| Dropbox (GREENHOUSE) | `success` | 78 | 78 | +0 | 0 | All listings verified |
+| PagerDuty (GREENHOUSE) | `success` | 51 | 51 | +0 | 0 | All listings verified |
 | Netradyne (GREENHOUSE) | `success` | 36 | 36 | +0 | 0 | All listings verified |
-| Grafana Labs (GREENHOUSE) | `success` | 137 | 137 | +0 | 11 | All listings verified |
+| Asana (GREENHOUSE) | `success` | 111 | 111 | +0 | 0 | All listings verified |
+| Grafana Labs (GREENHOUSE) | `success` | 137 | 137 | +0 | 0 | All listings verified |
 | Rockstar Games (GREENHOUSE) | `success` | 15 | 15 | +0 | 0 | All listings verified |
+| Notion (ASHBY) | `partial_failure` | 177 | 177 | +0 | 0 | Board response contains cached data |
 | Sigmoid (GREENHOUSE) | `success` | 44 | 44 | +0 | 0 | All listings verified |
 | Observe.AI (GREENHOUSE) | `success` | 10 | 10 | +0 | 0 | All listings verified |
-| Notion (ASHBY) | `partial_failure` | 177 | 177 | +1 | 0 | Board response contains cached data |
+| Affirm (GREENHOUSE) | `success` | 226 | 226 | +0 | 0 | All listings verified |
 | CloudSEK (GREENHOUSE) | `success` | 18 | 18 | +0 | 0 | All listings verified |
-| Affirm (GREENHOUSE) | `success` | 226 | 226 | +8 | 3 | All listings verified |
-| Scale AI (GREENHOUSE) | `success` | 160 | 160 | +0 | 1 | All listings verified |
-| Sarvam AI (ASHBY) | `partial_failure` | 47 | 47 | +0 | 0 | Board response contains cached data |
+| Scale AI (GREENHOUSE) | `success` | 160 | 160 | +0 | 0 | All listings verified |
+| Sarvam AI (ASHBY) | `success` | 47 | 47 | +0 | 0 | All listings verified |
+| Epic Games (GREENHOUSE) | `success` | 119 | 119 | +0 | 0 | All listings verified |
+| Snowflake (ASHBY) | `partial_failure` | 399 | 399 | +0 | 0 | Board response contains cached data |
 | Pocket FM (LEVER) | `success` | 14 | 14 | +0 | 0 | All listings verified |
-| Epic Games (GREENHOUSE) | `success` | 119 | 119 | +0 | 1 | All listings verified |
-| ServiceNow (SMARTRECRUITERS) | `success` | 0 | 0 | +0 | 0 | All listings verified |
-| Zeta (LEVER) | `success` | 37 | 37 | +0 | 0 | All listings verified |
-| Toyota Connected (GREENHOUSE) | `success` | 1 | 1 | +0 | 0 | All listings verified |
 | Safe Security (LEVER) | `success` | 16 | 16 | +0 | 0 | All listings verified |
-| Snowflake (ASHBY) | `partial_failure` | 398 | 398 | +1 | 0 | Board response contains cached data |
+| Toyota Connected (GREENHOUSE) | `success` | 1 | 1 | +0 | 0 | All listings verified |
+| Zeta (LEVER) | `success` | 37 | 37 | +0 | 0 | All listings verified |
+| ServiceNow (SMARTRECRUITERS) | `success` | 0 | 0 | +0 | 0 | All listings verified |
+| Zscaler (GREENHOUSE) | `success` | 368 | 368 | +0 | 0 | All listings verified |
+| Pure Storage (GREENHOUSE) | `success` | 437 | 437 | +0 | 1 | All listings verified |
 | ixigo (SMARTRECRUITERS) | `success` | 8 | 8 | +0 | 0 | All listings verified |
-| Zscaler (GREENHOUSE) | `success` | 368 | 368 | +1 | 3 | All listings verified |
 | Lendingkart (SMARTRECRUITERS) | `success` | 1 | 1 | +0 | 0 | All listings verified |
-| Pure Storage (GREENHOUSE) | `success` | 438 | 438 | +6 | 1 | All listings verified |
 | Freshworks (SMARTRECRUITERS) | `success` | 111 | 111 | +0 | 0 | All listings verified |
-| Swiggy (SMARTRECRUITERS) | `success` | 142 | 142 | +0 | 0 | All listings verified |
-| Endava (SMARTRECRUITERS) | `success` | 183 | 183 | +1 | 3 | All listings verified |
-| Western Digital (SMARTRECRUITERS) | `success` | 357 | 357 | +1 | 1 | All listings verified |
-| Bosch (SMARTRECRUITERS) | `success` | 5129 | 5129 | +4 | 170 | All listings verified |
+| Swiggy (SMARTRECRUITERS) | `success` | 141 | 141 | +0 | 0 | All listings verified |
+| Endava (SMARTRECRUITERS) | `success` | 183 | 183 | +0 | 0 | All listings verified |
+| Western Digital (SMARTRECRUITERS) | `success` | 357 | 357 | +0 | 0 | All listings verified |
+| Bosch (SMARTRECRUITERS) | `success` | 5130 | 5130 | +0 | 0 | All listings verified |
 | NVIDIA (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
-| Broadcom (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
-| Workday (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
-| Target (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
+| Adobe (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
 | Red Hat (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
 | CrowdStrike (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
-| Cadence Design Systems (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
 | HP Inc. (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
-| Micron Technology (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
-| Razorpay (GREENHOUSE) | `success` | 16 | 16 | +0 | 0 | All listings verified |
-| Adobe (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
-| PayPal (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
-| BrowserStack (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
 | Mastercard (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
-| Unity (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
-| Salesforce (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Source Salesforce (WORKDAY) failed: Timeout after 120000ms waiting for Salesforce (WORKDAY) |
+| Broadcom (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Source Broadcom (WORKDAY) failed: Timeout after 120000ms waiting for Broadcom (WORKDAY) |
+| Workday (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Source Workday (WORKDAY) failed: Timeout after 120000ms waiting for Workday (WORKDAY) |
+| PayPal (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Source PayPal (WORKDAY) failed: Timeout after 120000ms waiting for PayPal (WORKDAY) |
+| Target (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Source Target (WORKDAY) failed: Timeout after 120000ms waiting for Target (WORKDAY) |
+| Razorpay (GREENHOUSE) | `success` | 16 | 16 | +0 | 0 | All listings verified |
+| Cadence Design Systems (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Source Cadence Design Systems (WORKDAY) failed: Timeout after 120000ms waiting for Cadence Design Systems (WORKDAY) |
 | Cisco (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
-| IQVIA (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
-| Sony Interactive Entertainment (GREENHOUSE) | `success` | 47 | 47 | +0 | 0 | All listings verified |
-| Nielsen (SMARTRECRUITERS) | `success` | 109 | 109 | +0 | 4 | All listings verified |
-| eBay (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
-| Sopra Steria (SMARTRECRUITERS) | `success` | 2157 | 2157 | +14 | 147 | All listings verified |
-| Philips (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
-| Postman (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Source Postman (WORKDAY) failed: Timeout after 120000ms waiting for Postman (WORKDAY) |
-| Thermo Fisher Scientific (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
-| F5 (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
-| GE HealthCare (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
-| Intel (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
-| Fractal Analytics (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
+| Salesforce (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Source Salesforce (WORKDAY) failed: Timeout after 120000ms waiting for Salesforce (WORKDAY) |
+| Unity (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
+| BrowserStack (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
+| eBay (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Source eBay (WORKDAY) failed: Timeout after 120000ms waiting for eBay (WORKDAY) |
 | Airbus (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
+| Sony Interactive Entertainment (GREENHOUSE) | `success` | 47 | 47 | +0 | 0 | All listings verified |
+| Nielsen (SMARTRECRUITERS) | `success` | 109 | 109 | +0 | 0 | All listings verified |
+| Sopra Steria (SMARTRECRUITERS) | `success` | 2157 | 2157 | +0 | 0 | All listings verified |
+| Micron Technology (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
 | Cohesity (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
+| Philips (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
+| GE HealthCare (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
+| Fractal Analytics (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
 | Autodesk (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
+| Postman (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Source Postman (WORKDAY) failed: Timeout after 120000ms waiting for Postman (WORKDAY) |
+| IQVIA (WORKDAY) | `failed` | 20 | 20 | +0 | 0 | Workday API returned HTTP 429 on page 2 (offset: 20); Workday retrieval is incomplete (provider total 1977 exceeds unique retrieved 20). Jobs absent from this response will not be closed. |
+| F5 (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Source F5 (WORKDAY) failed: Timeout after 120000ms waiting for F5 (WORKDAY) |
 | AstraZeneca (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
-| Hewlett Packard Enterprise (HPE) (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
-| Motorola Solutions (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
+| Intel (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
+| Hewlett Packard Enterprise (HPE) (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Source Hewlett Packard Enterprise (HPE) (WORKDAY) failed: Timeout after 120000ms waiting for Hewlett Packard Enterprise (HPE) (WORKDAY) |
 | KLA (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
-| Thales (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
-| Broadridge (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
-| Mercer (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
-| Nasdaq (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
-| Fiserv (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
-| Rockwell Automation (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
+| Thermo Fisher Scientific (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Source Thermo Fisher Scientific (WORKDAY) failed: Timeout after 120000ms waiting for Thermo Fisher Scientific (WORKDAY) |
 | Roche (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
+| Broadridge (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Source Broadridge (WORKDAY) failed: Timeout after 120000ms waiting for Broadridge (WORKDAY) |
+| Thales (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
+| Mercer (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
+| Fiserv (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
+| Thomson Reuters (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
+| Motorola Solutions (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
+| Siemens Healthineers (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
 | Medtronic (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
 | Wolters Kluwer (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
-| Kyndryl (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
 | Palo Alto Networks (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
-| Quantiphi (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
-| Boeing (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
-| Thomson Reuters (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Source Thomson Reuters (WORKDAY) failed: Timeout after 120000ms waiting for Thomson Reuters (WORKDAY) |
-| Paytm (LEVER) | `success` | 184 | 184 | +2 | 0 | All listings verified |
-| Uniphore (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
-| Siemens Healthineers (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Source Siemens Healthineers (WORKDAY) failed: Timeout after 120000ms waiting for Siemens Healthineers (WORKDAY) |
-| Prudential (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
+| Kyndryl (WORKDAY) | `success` | 0 | 0 | +0 | 0 | All listings verified |
+| Elsevier (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
+| Nasdaq (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Source Nasdaq (WORKDAY) failed: Timeout after 120000ms waiting for Nasdaq (WORKDAY) |
+| Temenos (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
+| Paytm (LEVER) | `success` | 184 | 184 | +0 | 0 | All listings verified |
+| Boeing (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Source Boeing (WORKDAY) failed: Timeout after 120000ms waiting for Boeing (WORKDAY) |
+| Rockwell Automation (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Source Rockwell Automation (WORKDAY) failed: Timeout after 120000ms waiting for Rockwell Automation (WORKDAY) |
 | Bank of America (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
 | AIG (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
-| Elsevier (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
-| Ubisoft (SMARTRECRUITERS) | `success` | 240 | 240 | +0 | 40 | All listings verified |
-| Temenos (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
-| Samsung R&D (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
+| Quantiphi (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
+| Northern Trust (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
+| Barclays (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
+| Ubisoft (SMARTRECRUITERS) | `success` | 238 | 238 | +0 | 0 | All listings verified |
+| Concentrix (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
 | Expedia Group (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Source Expedia Group (WORKDAY) failed: Timeout after 120000ms waiting for Expedia Group (WORKDAY) |
-| Citi (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
-| Pfizer (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
+| Uniphore (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Source Uniphore (WORKDAY) failed: Timeout after 120000ms waiting for Uniphore (WORKDAY) |
+| Prudential (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
 | Sanofi (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
 | Genpact (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Source Genpact (WORKDAY) failed: Timeout after 120000ms waiting for Genpact (WORKDAY) |
-| Barclays (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
-| Northern Trust (WORKDAY) | `failed` | 20 | 20 | +0 | 0 | Workday API returned HTTP 429 on page 2 (offset: 20); Workday retrieval is incomplete (provider total 628 exceeds unique retrieved 20). Jobs absent from this response will not be closed. |
-| Sony (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
-| Concentrix (WORKDAY) | `partial_failure` | 20 | 20 | +1 | 0 | Workday API returned HTTP 429 on page 2 (offset: 20); Workday retrieval is incomplete (provider total 1291 exceeds unique retrieved 20). Jobs absent from this response will not be closed. |
+| Samsung R&D (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
+| Citi (WORKDAY) | `failed` | 0 | 0 | +0 | 0 | Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed. |
+| Sony (WORKDAY) | `success` | 31 | 31 | +0 | 0 | All listings verified |
+| Pfizer (WORKDAY) | `partial_failure` | 20 | 20 | +1 | 0 | Workday API returned HTTP 429 on page 2 (offset: 20); Workday retrieval is incomplete (provider total 617 exceeds unique retrieved 20). Jobs absent from this response will not be closed. |
 
-## Newly Discovered Opportunities (77)
-- **[Snowflake Data Engineer](https://cnx.wd1.myworkdayjobs.com/en-US/external_global/job/USA-OR-Work-at-Home/Snowflake-Data-Engineer_R1787957-2/apply)** — Concentrix
-  - **Location:** USA, OR, Work-at-Home (on_site, not_remote)
+## Newly Discovered Opportunities (2)
+- **[Director, Data Engineering & Semantics数据工程和语义总监-上海/北京/杭州/大连](https://pfizer.wd1.myworkdayjobs.com/en-US/PfizerCareers/job/China---Liaoning---Dalian/Director--Data-Engineering---Semantics----_4966407-1/apply)** — Pfizer
+  - **Location:** 3 Locations (on_site, not_remote)
   - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Senior Data Engineer](https://jobs.lever.co/paytm/bc432411-71ae-499e-a1c1-2f96c33c93c5/apply)** — Paytm
-  - **Location:** Noida, Uttar Pradesh (on_site, not_remote)
-  - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Lead DevOps Engineer](https://jobs.lever.co/paytm/36c5d486-c953-401f-a5eb-5689ad86f373/apply)** — Paytm
-  - **Location:** Noida, Uttar Pradesh (on_site, not_remote)
-  - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Lead Engineer - Fullstack (Java & React)](https://jobs.smartrecruiters.com/SopraSteria1/744000165194984)** — Sopra Steria
-  - **Location:** Bengaluru, KA, India (on_site, not_remote)
-  - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Java & React - Fullstack Lead](https://jobs.smartrecruiters.com/SopraSteria1/744000165198934)** — Sopra Steria
-  - **Location:** Noida, Uttar Pradesh, India (on_site, not_remote)
-  - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Systems Engineering Tool Support (m/w/d)](https://jobs.smartrecruiters.com/SopraSteria1/744000165209999-systems-engineering-tool-support-m-w-d-?oga=true)** — Sopra Steria
-  - **Location:** München, BY, DE (on_site, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Ingénieur(e) IA Générative (Web & Mobile) - Digital Factory - Lille](https://jobs.smartrecruiters.com/SopraSteria1/744000165219419-ingenieur-e-ia-generative-web-mobile-digital-factory-lille?oga=true)** — Sopra Steria
-  - **Location:** Villeneuve-d'Ascq, Hauts-de-France, FR (on_site, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Reconversion Ingénieur(e) Informatique Java - Services Publics - Nantes](https://jobs.smartrecruiters.com/SopraSteria1/744000165238038-reconversion-ingenieur-e-informatique-java-services-publics-nantes?oga=true)** — Sopra Steria
-  - **Location:** Saint-Herblain, Pays de la Loire, FR (on_site, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Reconversion Ingénieur(e) Informatique Java - Transport - Nantes](https://jobs.smartrecruiters.com/SopraSteria1/744000165239198-reconversion-ingenieur-e-informatique-java-transport-nantes?oga=true)** — Sopra Steria
-  - **Location:** Saint-Herblain, Pays de la Loire, FR (on_site, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Tech lead Full Stack - Expérimenté - Défense & Sécurité - Tours](https://jobs.smartrecruiters.com/SopraSteria1/744000165248800)** — Sopra Steria
-  - **Location:** Tours, Centre-Val de Loire, FR (on_site, not_remote)
-  - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Stage - Développeur/euse Java - Services Publics - Lyon](https://jobs.smartrecruiters.com/SopraSteria1/744000165249310-stage-developpeur-euse-java-services-publics-lyon?oga=true)** — Sopra Steria
-  - **Location:** Lyon, Auvergne-Rhône-Alpes, FR (on_site, not_remote)
-  - **Experience:** Internship — enrollment required | **2026 Eligible:** No
-- **[Développeur/se Full Stack – Défense et Sécurité – Brest](https://jobs.smartrecruiters.com/SopraSteria1/744000165251269-developpeur-se-full-stack-defense-et-securite-brest?oga=true)** — Sopra Steria
-  - **Location:** Guipavas, Bretagne, FR (on_site, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Ingénieur(e) - DevOps - Aeroline - Toulouse](https://jobs.smartrecruiters.com/SopraSteria1/744000165296508-ingenieur-e-devops-aeroline-toulouse?oga=true)** — Sopra Steria
-  - **Location:** Colomiers, Occitanie, FR (on_site, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Ingénieur(e) de production applicative DevOps - Toulouse](https://jobs.smartrecruiters.com/SopraSteria1/744000165297563-ingenieur-e-de-production-applicative-devops-toulouse?oga=true)** — Sopra Steria
-  - **Location:** Colomiers, Occitanie, FR (on_site, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[DevOps Engineer - Aix-en-Provence](https://jobs.smartrecruiters.com/SopraSteria1/744000165298795-devops-engineer-aix-en-provence?oga=true)** — Sopra Steria
-  - **Location:** Aix-en-Provence, Provence-Alpes-Côte d'Azur, FR (on_site, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Ingénieur(e) DevOps - Aix-en-Provence](https://jobs.smartrecruiters.com/SopraSteria1/744000165296489-ingenieur-e-devops-aix-en-provence?oga=true)** — Sopra Steria
-  - **Location:** Aix-en-Provence, Provence-Alpes-Côte d'Azur, FR (on_site, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Développeur(euse) Full Stack Java / React / IA - Aeroline - Île-de-France](https://jobs.smartrecruiters.com/SopraSteria1/744000165305017-developpeur-euse-full-stack-java-react-ia-aeroline-ile-de-france?oga=true)** — Sopra Steria
-  - **Location:** Courbevoie, IDF, FR (on_site, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Active Test Engineer- Specialist](https://jobs.smartrecruiters.com/BoschGroup/744000165171829-active-test-engineer-specialist?oga=true)** — Bosch
-  - **Location:** bangalore, India (on_site, not_remote)
-  - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Praktikum im Bereich Systems Engineering – Sondermaschinenbau](https://jobs.smartrecruiters.com/BoschGroup/744000165192989-praktikum-im-bereich-systems-engineering-sondermaschinenbau?oga=true)** — Bosch
-  - **Location:** Stuttgart, BW, DE (on_site, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Junior Software Developer (React) (f/m)](https://jobs.smartrecruiters.com/BoschGroup/744000165195953-junior-software-developer-react-f-m-?oga=true)** — Bosch
-  - **Location:** Łódź, województwo łódzkie, PL (on_site, not_remote)
-  - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Stagiaire Développeur Full Stack F/H](https://jobs.smartrecruiters.com/BoschGroup/744000165257699-stagiaire-developpeur-full-stack-f-h?oga=true)** — Bosch
-  - **Location:** Vénissieux, Auvergne-Rhône-Alpes, FR (on_site, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Senior Manager, Data Analytics Engineering](https://jobs.smartrecruiters.com/westerndigital/744000165291130)** — Western Digital
-  - **Location:** Bengaluru, KA, India (on_site, not_remote)
-  - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Senior Java Developer](https://jobs.smartrecruiters.com/endava/744000165195479)** — Endava
-  - **Location:** Iași, IS, RO (on_site, not_remote)
-  - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Security Engineer](https://job-boards.greenhouse.io/purestorage/jobs/8420466#app)** — Pure Storage
-  - **Location:** Prague, Czech Republic (on_site, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Product Security Engineer](https://job-boards.greenhouse.io/purestorage/jobs/8420470#app)** — Pure Storage
-  - **Location:** Prague, Czech Republic (on_site, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Member of Technical Staff - Site Reliability Engineering](https://job-boards.greenhouse.io/purestorage/jobs/8324417#app)** — Pure Storage
-  - **Location:** Bangalore, India (hybrid, not_remote)
-  - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Member of Technical Staff, Flash Blade (File Protocols)](https://job-boards.greenhouse.io/purestorage/jobs/8437264#app)** — Pure Storage
-  - **Location:** Bangalore, India (hybrid, not_remote)
-  - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Member of Technical Staff, Flash Blade (File Data Services)](https://job-boards.greenhouse.io/purestorage/jobs/8438517#app)** — Pure Storage
-  - **Location:** Bangalore, India (hybrid, not_remote)
-  - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Firmware Engineer - Escalations and Sustaining](https://job-boards.greenhouse.io/purestorage/jobs/8444147#app)** — Pure Storage
-  - **Location:** Santa Clara, California (on_site, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Information Security Engineer](https://job-boards.greenhouse.io/zscaler/jobs/5314190007#app)** — Zscaler
-  - **Location:** Remote - Costa Rica (remote, restricted_regions)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Staff Forward Deployed Engineer, Frontier Engineering - Applied AI](https://jobs.ashbyhq.com/snowflake/33082967-4ade-4094-a267-9bb670c70ec7/application)** — Snowflake
-  - **Location:** US-CA-Menlo Park (on_site, not_remote)
-  - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Staff Software Engineer, Full Stack (App Experience)](https://job-boards.greenhouse.io/affirm/jobs/8216745003#app)** — Affirm
-  - **Location:** Remote US (remote, restricted_regions)
-  - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Staff Software Engineer, Full Stack (App Experience)](https://job-boards.greenhouse.io/affirm/jobs/8216747003#app)** — Affirm
-  - **Location:** Remote Canada (remote, restricted_regions)
-  - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Software Engineer I, Backend](https://job-boards.greenhouse.io/affirm/jobs/8222698003#app)** — Affirm
-  - **Location:** Remote Canada (remote, restricted_regions)
-  - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Software Engineer I, Backend](https://job-boards.greenhouse.io/affirm/jobs/8222697003#app)** — Affirm
-  - **Location:** Remote US (remote, restricted_regions)
-  - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Senior Software Engineer, Backend (International Payments)](https://job-boards.greenhouse.io/affirm/jobs/8201467003#app)** — Affirm
-  - **Location:** Remote UK (remote, restricted_regions)
-  - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Senior Site Reliability Engineer (SRE & Platform Reliability)](https://job-boards.greenhouse.io/affirm/jobs/8218346003#app)** — Affirm
-  - **Location:** Remote Poland (remote, restricted_regions)
-  - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Senior Site Reliability Engineer (SRE & Platform Reliability)](https://job-boards.greenhouse.io/affirm/jobs/8218344003#app)** — Affirm
-  - **Location:** Remote Spain (remote, restricted_regions)
-  - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Manager, Software Engineering (Capacity Modeling)](https://job-boards.greenhouse.io/affirm/jobs/8216741003#app)** — Affirm
-  - **Location:** Remote Canada (remote, restricted_regions)
-  - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Security Engineer, Detection and Response](https://jobs.ashbyhq.com/notion/0421eae1-7c22-4cd0-a040-53bb021d89b6/application)** — Notion
-  - **Location:** Remote (Tokyo, Japan ) (remote, restricted_regions)
-  - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Senior Software Engineer - Notifications Experience Team](https://job-boards.greenhouse.io/pagerduty/jobs/6268690004#app)** — PagerDuty
-  - **Location:** Toronto (on_site, not_remote)
-  - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Senior Developer Support Engineer, Object Storage](https://jobs.dropbox.com/listing/8430025?gh_jid=8430025#app)** — Dropbox
-  - **Location:** Remote - US: Select locations (remote, restricted_regions)
-  - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Senior Developer Support Engineer, Object Storage](https://jobs.dropbox.com/listing/8430026?gh_jid=8430026#app)** — Dropbox
-  - **Location:** Remote - Canada: Select locations (remote, restricted_regions)
-  - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Staff Software Engineer, Backend](https://job-boards.greenhouse.io/twilio/jobs/8447760#app)** — Twilio
+- **[Senior / Staff Applied Research Software Engineer - Emerging Tech](https://job-boards.greenhouse.io/twilio/jobs/7993959#app)** — Twilio
   - **Location:** Remote - US (remote, restricted_regions)
-  - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Software Development Engineer (L3)](https://job-boards.greenhouse.io/twilio/jobs/8443792#app)** — Twilio
-  - **Location:** Remote - Colombia (remote, restricted_regions)
-  - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Software Development Engineer (L3)](https://job-boards.greenhouse.io/twilio/jobs/8443790#app)** — Twilio
-  - **Location:** Remote - Colombia (remote, restricted_regions)
-  - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Software Development Engineer (L2)](https://job-boards.greenhouse.io/twilio/jobs/8443786#app)** — Twilio
-  - **Location:** Remote - Colombia (remote, restricted_regions)
-  - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Senior/Staff Applied Research Software Engineer](https://job-boards.greenhouse.io/twilio/jobs/8007449#app)** — Twilio
-  - **Location:** Remote - India (Remote India) (remote, india_only)
-  - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Software Engineer II, - Ads](https://instacart.careers/job/?gh_jid=8435070#app)** — Instacart
-  - **Location:** Canada - Remote (ON, AB, BC, or NS Only) (remote, restricted_regions)
-  - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Senior Software Engineer I - Data Infrastructure, Data Governance and Foundations Team](https://instacart.careers/job/?gh_jid=8447856#app)** — Instacart
-  - **Location:** Canada - Remote (ON, AB, BC, or NS Only) (remote, restricted_regions)
-  - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Staff Software Engineer](https://www.okta.com/company/careers/opportunity/8440095?gh_jid=8440095#app)** — Okta
-  - **Location:** Toronto, ON, Canada (on_site, not_remote)
-  - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Software Engineer II, Streaming Foundations](https://www.okta.com/company/careers/opportunity/8447941?gh_jid=8447941#app)** — Okta
-  - **Location:** Toronto, ON, Canada (on_site, not_remote)
-  - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Senior Software Development Engineer in Test](https://www.okta.com/company/careers/opportunity/8440234?gh_jid=8440234#app)** — Okta
-  - **Location:** Bengaluru (hybrid, not_remote)
-  - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Staff Software Engineer, Backend - FinHub (Financial & Compliance Control)](https://www.coinbase.com/careers/positions/8302189?gh_jid=8302189#app)** — Coinbase
-  - **Location:** Remote - USA (remote, restricted_regions)
-  - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Software Engineer](https://www.coinbase.com/careers/positions/8443733?gh_jid=8443733#app)** — Coinbase
-  - **Location:** Remote - USA (remote, restricted_regions)
-  - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Engineering Manager, AI for Law](https://jobs.ashbyhq.com/openai/cac51f7d-d5d8-482b-96c0-beb3aabf5ff5/application)** — OpenAI
-  - **Location:** Remote (San Francisco) (remote, restricted_regions)
-  - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Software Engineer, Safety Data Flywheel](https://jobs.ashbyhq.com/openai/cc51d660-e03a-498f-bd45-44525ba3dffa/application)** — OpenAI
-  - **Location:** Remote (San Francisco) (remote, restricted_regions)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Security Software Engineer, Claude Code](https://job-boards.greenhouse.io/anthropic/jobs/5501749008#app)** — Anthropic
-  - **Location:** San Francisco, CA | New York City, NY (on_site, not_remote)
-  - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Offensive Hardware Security Engineer, Platform Security](https://job-boards.greenhouse.io/anthropic/jobs/5501536008#app)** — Anthropic
-  - **Location:** New York City, NY; San Francisco, CA; Seattle, WA (on_site, not_remote)
-  - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Frontend Chip Design Engineer](https://job-boards.greenhouse.io/anthropic/jobs/5500970008#app)** — Anthropic
-  - **Location:** San Francisco, CA (on_site, not_remote)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Senior Security Engineer - Platform](https://jobs.lever.co/spotify/10a095c0-ddab-4bf0-a785-95f490a016d8/apply)** — Spotify
-  - **Location:** London, Stockholm (hybrid, not_remote)
-  - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Software Engineer II (Go) - Observability - Integrations](https://jobs.elastic.co/jobs?gh_jid=8412112&gh_jid=8412112#app)** — Elastic
-  - **Location:** Spain (on_site, not_remote)
-  - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Software Engineer II (Go) - Observability - Integrations](https://jobs.elastic.co/jobs?gh_jid=8446115&gh_jid=8446115#app)** — Elastic
-  - **Location:** Greece (on_site, not_remote)
-  - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Software Engineer II (Go) - Observability - Integrations](https://jobs.elastic.co/jobs?gh_jid=8446116&gh_jid=8446116#app)** — Elastic
-  - **Location:** Portugal (on_site, not_remote)
-  - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Senior Full Stack Engineer - Observability](https://jobs.elastic.co/jobs?gh_jid=8446448&gh_jid=8446448#app)** — Elastic
-  - **Location:** Greece (on_site, not_remote)
-  - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Senior Full Stack Engineer - Observability](https://jobs.elastic.co/jobs?gh_jid=8245848&gh_jid=8245848#app)** — Elastic
-  - **Location:** Spain (on_site, not_remote)
-  - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Full Stack Engineer II - Observability](https://jobs.elastic.co/jobs?gh_jid=8346198&gh_jid=8346198#app)** — Elastic
-  - **Location:** Spain (on_site, not_remote)
-  - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Full Stack Engineer II - Observability](https://jobs.elastic.co/jobs?gh_jid=8446124&gh_jid=8446124#app)** — Elastic
-  - **Location:** Portugal (on_site, not_remote)
-  - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Full Stack Engineer II - Observability](https://jobs.elastic.co/jobs?gh_jid=8446123&gh_jid=8446123#app)** — Elastic
-  - **Location:** Greece (on_site, not_remote)
-  - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Staff Engineer, ML Platform](https://stripe.com/jobs/search?gh_jid=7939868#app)** — Stripe
-  - **Location:** San Francisco, Seattle, New York City (on_site, not_remote)
-  - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Frontend Engineer, Payments & Risk](https://stripe.com/jobs/search?gh_jid=8289422#app)** — Stripe
-  - **Location:** N/A (on_site, not_remote)
-  - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Site Reliability Engineer, Infrastructure Platforms (Intermediate to Staff)](https://job-boards.greenhouse.io/gitlab/jobs/8973337002#app)** — GitLab
-  - **Location:** Remote, Canada (remote, restricted_regions)
-  - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Senior Staff SRE, Architecture Engineering: Hosted Runners](https://job-boards.greenhouse.io/gitlab/jobs/8973239002#app)** — GitLab
-  - **Location:** Remote, United Kingdom (remote, restricted_regions)
-  - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Senior Staff SRE, Architecture Engineering: Hosted Runners](https://job-boards.greenhouse.io/gitlab/jobs/8973240002#app)** — GitLab
-  - **Location:** Remote, Canada (remote, restricted_regions)
-  - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Software Engineer, Observability - Logging (Japan, Singapore)](https://jobs.ashbyhq.com/supabase/58bdebab-b544-41df-8c25-de6c7ba60723/application)** — Supabase
-  - **Location:** Remote, APAC (remote, restricted_regions)
-  - **Experience:** Experience not specified | **2026 Eligible:** No
-- **[Software Engineer - Enterprise Apps](https://www.rubrik.com/company/careers/departments/job.8405589?gh_jid=8405589#app)** — Rubrik
-  - **Location:** Bangalore (hybrid, not_remote)
-  - **Experience:** Early-career — experience required | **2026 Eligible:** No
-- **[Senior Software Engineer - Systems Engineering](https://www.rubrik.com/company/careers/departments/job.8405194?gh_jid=8405194#app)** — Rubrik
-  - **Location:** Bengaluru, India (hybrid, not_remote)
   - **Experience:** Early-career — experience required | **2026 Eligible:** No
 
 ## 2026 Graduate & Fresher Opportunities (407)
@@ -778,7 +550,7 @@
   - **Location:** Braga, PT | **Source:** Bosch (SMARTRECRUITERS)
   - **Experience:** Internship — enrollment required
 
-## India-Eligible Roles (Remote & On-Site) (1337)
+## India-Eligible Roles (Remote & On-Site) (1336)
 - **[Senior Data Engineer](https://jobs.lever.co/paytm/bc432411-71ae-499e-a1c1-2f96c33c93c5/apply)** — Paytm (Noida, Uttar Pradesh)
   - **Arrangement:** on_site | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://jobs.lever.co/paytm/bc432411-71ae-499e-a1c1-2f96c33c93c5/apply)
@@ -836,9 +608,6 @@
 - **[Senior Software Developer - PMT](https://jobs.smartrecruiters.com/boschgroup/744000164991739)** — Bosch (bangalore, India)
   - **Arrangement:** on_site | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/boschgroup/744000164991739)
-- **[Member of Technical Staff - Portworx Enterprise](https://job-boards.greenhouse.io/purestorage/jobs/8415980#app)** — Pure Storage (Bangalore, India)
-  - **Arrangement:** hybrid | **Remote Scope:** not_remote
-  - **Direct Apply:** [Official Posting](https://job-boards.greenhouse.io/purestorage/jobs/8415980#app)
 - **[Backend Engineer - API Team](https://jobs.ashbyhq.com/sarvam/f46a00ea-a25b-478d-92b9-7a2deb129f5b/application)** — Sarvam AI (Bengaluru)
   - **Arrangement:** on_site | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://jobs.ashbyhq.com/sarvam/f46a00ea-a25b-478d-92b9-7a2deb129f5b/application)
@@ -1079,8 +848,11 @@
 - **[Senior Full-stack Developer – Java / JavaScript / DevOps](https://jobs.smartrecruiters.com/boschgroup/744000162532078)** — Bosch (coimbatore, India)
   - **Arrangement:** on_site | **Remote Scope:** not_remote
   - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/boschgroup/744000162532078)
+- **[Senior AI & Data Engineer](https://jobs.smartrecruiters.com/boschgroup/744000162671589)** — Bosch (bangalore, India)
+  - **Arrangement:** on_site | **Remote Scope:** not_remote
+  - **Direct Apply:** [Official Posting](https://jobs.smartrecruiters.com/boschgroup/744000162671589)
 
-## Roles with Unspecified Experience Criteria (2185)
+## Roles with Unspecified Experience Criteria (2186)
 *Note: JobRadar strictly separates roles whose postings do not state minimum or maximum years of experience.*
 - **[Systems Engineering Tool Support (m/w/d)](https://jobs.smartrecruiters.com/SopraSteria1/744000165209999-systems-engineering-tool-support-m-w-d-?oga=true)** — Sopra Steria (München, BY, DE) [Experience not specified]
 - **[Ingénieur(e) IA Générative (Web & Mobile) - Digital Factory - Lille](https://jobs.smartrecruiters.com/SopraSteria1/744000165219419-ingenieur-e-ia-generative-web-mobile-digital-factory-lille?oga=true)** — Sopra Steria (Villeneuve-d'Ascq, Hauts-de-France, FR) [Experience not specified]
@@ -1182,34 +954,14 @@
 - **[Big Data Engineer - Services Financiers - Ile de France ](https://jobs.smartrecruiters.com/SopraSteria1/744000119539528)** — Sopra Steria (Paris, IDF, FR) [Experience not specified]
 - **[Développeur Expert – Java Fullstack -  Services Financiers - Ile de France](https://jobs.smartrecruiters.com/SopraSteria1/744000120338718)** — Sopra Steria (Paris, IDF, FR) [Experience not specified]
 - **[Développeur/se - Java Fullstack - Aéroline - Île-de-France](https://jobs.smartrecruiters.com/SopraSteria1/744000120686937)** — Sopra Steria (Courbevoie, IDF, FR) [Experience not specified]
-- *...and 2085 more unspecified experience roles.*
+- *...and 2086 more unspecified experience roles.*
 
-## Materially Changed Job Listings (23)
-- **[[Internship Program Q1 2027] Embedded Software Engineer Intern (C/C++/Linux)](https://jobs.smartrecruiters.com/boschgroup/744000164490295)** — Bosch: Experience reclassified from Internship — enrollment required to Internship — enrollment required; 2026 Grad eligibility changed to Not eligible
-- **[Principal Software Engineer - Global UX - Application - Platform](https://jobs.elastic.co/jobs?gh_jid=8075239&gh_jid=8075239#app)** — Elastic: Location changed from "Spain" to "Greece; Portugal; Spain"
-- **[Principal Software Engineer I](https://jobs.ashbyhq.com/snowflake/07b49797-c9c4-4a9e-b7b6-c88cdcd7a464/application)** — Snowflake: Title changed from "Principal Software Engineer - Observability" to "Principal Software Engineer I"
-- **[Software Development Engineer 3 - Data Infrastructure](https://jobs.ashbyhq.com/sarvam/98a3eeee-68b8-4555-bdc6-3dd683980343/application)** — Sarvam AI: Title changed from "Senior Software Engineer - Data Infrastructure" to "Software Development Engineer 3 - Data Infrastructure"
-- **[Senior Cloud Product Security Engineer](https://jobs.ashbyhq.com/Snyk/507a3707-d6bd-48c4-800f-429ecf40769e/application)** — Snyk: Title changed from "Senior Product Security Engineer" to "Senior Cloud Product Security Engineer"
-- **[Staff Software Engineer, Delivery Infrastructure](https://www.pinterestcareers.com/jobs/?gh_jid=8336944#app)** — Pinterest: Title changed from "Staff Software Engineer, Product Infrastructure" to "Staff Software Engineer, Delivery Infrastructure"
-- **[Senior Software Engineer, Platform Scalability ( Toronto)](https://www.okta.com/company/careers/opportunity/8329646?gh_jid=8329646#app)** — Okta: Title changed from "Senior Software Engineer, Performance ( Toronto)" to "Senior Software Engineer, Platform Scalability ( Toronto)"
-- **[Senior Staff SRE, Architecture Engineering: Hosted Runners](https://job-boards.greenhouse.io/gitlab/jobs/8932489002#app)** — GitLab: Location changed from "Remote, Canada; Remote, United Kingdom; Remote, United States" to "Remote, United States"
-- **[BackendEngineer, Source Code: Repository Services (Ruby)](https://job-boards.greenhouse.io/gitlab/jobs/8912709002#app)** — GitLab: Title changed from "Fullstack Engineer, Source Code: Repository Services (Ruby)" to "BackendEngineer, Source Code: Repository Services (Ruby)"
-- **[Staff+ Software Engineer, Platform Safety](https://job-boards.greenhouse.io/anthropic/jobs/5458794008#app)** — Anthropic: Location changed from "San Francisco, CA | New York City, NY" to "New York City, NY; San Francisco, CA; Seattle, WA"
-- **[Backend Engineer, Source Code: Repository Services (Ruby)](https://job-boards.greenhouse.io/gitlab/jobs/8922427002#app)** — GitLab: Title changed from "Fullstack Engineer, Source Code: Repository Services (Ruby)" to "Backend Engineer, Source Code: Repository Services (Ruby)"
-- **[Developer Software Engineer, P2](https://job-boards.greenhouse.io/twilio/jobs/8266975#app)** — Twilio: Title changed from "Developer Success Engineer, P2" to "Developer Software Engineer, P2"
-- **[Software Engineering Manager - Global UX - Applications - Platform](https://jobs.elastic.co/jobs?gh_jid=8301334&gh_jid=8301334#app)** — Elastic: Location changed from "Spain" to "Greece; Portugal; Spain"
-- **[Principal Software Engineer I](https://jobs.ashbyhq.com/snowflake/22e84b77-4bc4-4a31-99fb-f325ed9a9590/application)** — Snowflake: Title changed from "Principal Software Engineer" to "Principal Software Engineer I"
-- **[Staff Software Engineer, Real-Time Sync Infrastructure](https://www.asana.com/jobs/apply/8226969?gh_jid=8226969#app)** — Asana: Title changed from "Staff Software Engineer, Realtime Sync Infrastructure" to "Staff Software Engineer, Real-Time Sync Infrastructure"
-- **[Software Engineering Manager - IAM Team - Control Plane - Platform](https://jobs.elastic.co/jobs?gh_jid=8301329&gh_jid=8301329#app)** — Elastic: Location changed from "Spain" to "Greece; Ireland; Poland; Portugal; Spain"
-- **[Senior Software Engineer - Observe by Snowflake, Data Collection](https://jobs.ashbyhq.com/snowflake/47d4f4eb-00bf-4395-971c-52b3d23e6ae0/application)** — Snowflake: Title changed from "Senior Software Engineer - Observe by Snowflake, OpenTelemetry" to "Senior Software Engineer - Observe by Snowflake, Data Collection"
-- **[Senior Forward Deployed Engineer, Frontier Engineering - Applied AI](https://jobs.ashbyhq.com/snowflake/12455179-f3ff-4739-b8c0-c21f3c116b87/application)** — Snowflake: Title changed from "Staff Applied AI Engineer (FDE)" to "Senior Forward Deployed Engineer, Frontier Engineering - Applied AI"
-- **[Software Engineer, Real-Time Sync Infrastructure](https://www.asana.com/jobs/apply/7962412?gh_jid=7962412#app)** — Asana: Title changed from "Software Engineer, Realtime Sync Infrastructure" to "Software Engineer, Real-Time Sync Infrastructure"
-- **[Staff Software Engineer, Serving Infrastructure](https://www.pinterestcareers.com/jobs/?gh_jid=8055266#app)** — Pinterest: Title changed from "Staff Software Engineer, Product Infrastructure" to "Staff Software Engineer, Serving Infrastructure"
-- **[Senior Software Engineer - Streams - Observability](https://jobs.elastic.co/jobs?gh_jid=8229992&gh_jid=8229992#app)** — Elastic: Location changed from "Spain" to "Greece; Poland; Portugal; Spain"
-- **[Senior/Staff Software Engineer, Search](https://job-boards.greenhouse.io/anthropic/jobs/5422684008#app)** — Anthropic: Title changed from "Staff Software Engineer, Search" to "Senior/Staff Software Engineer, Search"
-- **[Site Reliability Engineer, Infrastructure Platforms —(Intermediate to Staff)](https://job-boards.greenhouse.io/gitlab/jobs/8623389002#app)** — GitLab: Title changed from "Site Reliability Engineer, Infrastructure Platforms — AMER (Intermediate to Senior Staff)" to "Site Reliability Engineer, Infrastructure Platforms —(Intermediate to Staff)"; Location changed from "Remote, Canada; Remote…
+## Materially Changed Job Listings (2)
+- **[Data Engineer - Quality & Governance](https://sonyglobal.wd1.myworkdayjobs.com/en-US/Sony_Europe_Careers/job/Budapest/Data-Engineer---Quality---Governance_JR-119954/apply)** — Sony: Experience reclassified from Early-career — experience required to Experience not specified
+- **[Senior Platform Engineer - Developer Productivity](https://jobs.elastic.co/jobs?gh_jid=8412060&gh_jid=8412060#app)** — Elastic: Title changed from "Senior Software Engineer - Builder Experience - Platform Engineering Productivity" to "Senior Platform Engineer - Developer Productivity"
 
-## Confirmed Closed Listings (3016)
+## Confirmed Closed Listings (3027)
+- **Member of Technical Staff - Portworx Enterprise** (Pure Storage) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Full Stack Engineer | Experimentation - Product Analytics | UK | Remote** (Grafana Labs) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Full Stack Engineer | Experimentation - Product Analytics | Sweden | Remote** (Grafana Labs) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Full Stack Engineer | Experimentation - Product Analytics | Spain | Remote** (Grafana Labs) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
@@ -1219,6 +971,7 @@
 - **Senior Engineering Manager - Platform Infrastructure** (Elastic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Software Engineer Platform Access L3** (Twilio) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Software Engineer (L2) Messaging Channels Team** (Twilio) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Senior Integration Engineer** (Airbnb) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Stage - Développeur/se java augmenté/e par l'IA - Energy & Telecom - Lyon** (Sopra Steria) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Stage - Développeur/euse Java - Services Publics - Lyon** (Sopra Steria) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **[BSV] Embedded Test Engineer Intern (Matlab/Simulink)** (Bosch) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
@@ -1230,6 +983,7 @@
 - **Senior AI Engineer - Grafana AI/ML | Australia | Remote** (Grafana Labs) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Senior Data Engineer** (Asana) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Offensive Hardware Security Engineer, Platform Security** (Anthropic) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
+- **Engineering Manager, Streaming Infrastructure** (Airbnb) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Staff Software Engineer** (Okta) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Développeur/se - Java Full Stack - Services Financiers - Ile de France** (Sopra Steria) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Développeur(euse) - Fullstack – Services Financiers - Tours** (Sopra Steria) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
@@ -1307,91 +1061,84 @@
 - **Développeur/se Java - Défense & Sécurité – Lille** (Sopra Steria) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Ingénieur(e) IA Générative (Web & Mobile) - Digital Factory - Lille** (Sopra Steria) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 - **Oracle EPM-EDMCS Senior Software Engineer** (Sopra Steria) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **System and Instrument Functional Chain Engineer (m/f/d) [26187]** (Sopra Steria) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Tech Lead – Full Stack - Transport - Nantes** (Sopra Steria) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
-- **Tech Lead - Développeur JAVA - PLM - Courbevoie** (Sopra Steria) — *Evidence: Requisition no longer present on official source portal during full synchronization.*
 
-## Source Failures and Warnings (82)
+## Source Failures and Warnings (78)
 - **Atlan (ASHBY)** (`src-ashby-atlan`): Board response contains cached data
 - **Cursor (Anysphere) (ASHBY)** (`src-ashby-cursor`): Board response contains cached data; Ashby API returned HTTP 404 Not Found
 - **Perplexity AI (ASHBY)** (`src-ashby-perplexity`): Board response contains cached data
+- **Cohere (ASHBY)** (`src-ashby-cohere`): Board response contains cached data
 - **Linear (ASHBY)** (`src-ashby-linear`): Board response contains cached data
 - **LangChain (ASHBY)** (`src-ashby-langchain`): Board response contains cached data
-- **Sentry (ASHBY)** (`src-ashby-sentry`): Board response contains cached data
 - **Replit (ASHBY)** (`src-ashby-replit`): Board response contains cached data
-- **Resend (ASHBY)** (`src-ashby-resend`): Board response contains cached data
-- **Modal Labs (ASHBY)** (`src-ashby-modal`): Board response contains cached data
-- **Cohere (ASHBY)** (`src-ashby-cohere`): Board response contains cached data
+- **Sentry (ASHBY)** (`src-ashby-sentry`): Board response contains cached data
 - **Supabase (ASHBY)** (`src-ashby-supabase`): Board response contains cached data
+- **Modal Labs (ASHBY)** (`src-ashby-modal`): Board response contains cached data
 - **OpenAI (ASHBY)** (`src-ashby-openai`): Board response contains cached data
 - **Ramp (ASHBY)** (`src-ashby-ramp`): Board response contains cached data
 - **Vanta (ASHBY)** (`src-ashby-vanta`): Board response contains cached data
 - **Snyk (ASHBY)** (`src-ashby-snyk`): Board response contains cached data
 - **ElevenLabs (ASHBY)** (`src-ashby-elevenlabs`): Board response contains cached data
 - **Notion (ASHBY)** (`src-ashby-notion`): Board response contains cached data
-- **Sarvam AI (ASHBY)** (`src-ashby-sarvam`): Board response contains cached data
 - **Snowflake (ASHBY)** (`src-ashby-snowflake`): Board response contains cached data
 - **NVIDIA (WORKDAY)** (`src-workday-nvidia`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
-- **Broadcom (WORKDAY)** (`src-workday-broadcom`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
-- **Workday (WORKDAY)** (`src-workday-workday`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
-- **Target (WORKDAY)** (`src-workday-target`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
+- **Adobe (WORKDAY)** (`src-workday-adobe`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
 - **Red Hat (WORKDAY)** (`src-workday-redhat`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
 - **CrowdStrike (WORKDAY)** (`src-workday-crowdstrike`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
-- **Cadence Design Systems (WORKDAY)** (`src-workday-cadence`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
 - **HP Inc. (WORKDAY)** (`src-workday-hp-inc`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
-- **Micron Technology (WORKDAY)** (`src-workday-micron`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
-- **Adobe (WORKDAY)** (`src-workday-adobe`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
-- **PayPal (WORKDAY)** (`src-workday-paypal`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
-- **BrowserStack (WORKDAY)** (`src-workday-browserstack`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
 - **Mastercard (WORKDAY)** (`src-workday-mastercard`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
-- **Unity (WORKDAY)** (`src-workday-unity`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
-- **Salesforce (WORKDAY)** (`src-workday-salesforce`): Source Salesforce (WORKDAY) failed: Timeout after 120000ms waiting for Salesforce (WORKDAY)
+- **Broadcom (WORKDAY)** (`src-workday-broadcom`): Source Broadcom (WORKDAY) failed: Timeout after 120000ms waiting for Broadcom (WORKDAY)
+- **Workday (WORKDAY)** (`src-workday-workday`): Source Workday (WORKDAY) failed: Timeout after 120000ms waiting for Workday (WORKDAY)
+- **PayPal (WORKDAY)** (`src-workday-paypal`): Source PayPal (WORKDAY) failed: Timeout after 120000ms waiting for PayPal (WORKDAY)
+- **Target (WORKDAY)** (`src-workday-target`): Source Target (WORKDAY) failed: Timeout after 120000ms waiting for Target (WORKDAY)
+- **Cadence Design Systems (WORKDAY)** (`src-workday-cadence`): Source Cadence Design Systems (WORKDAY) failed: Timeout after 120000ms waiting for Cadence Design Systems (WORKDAY)
 - **Cisco (WORKDAY)** (`src-workday-cisco`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
-- **IQVIA (WORKDAY)** (`src-workday-iqvia`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
-- **eBay (WORKDAY)** (`src-workday-ebay`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
-- **Philips (WORKDAY)** (`src-workday-philips`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
-- **Postman (WORKDAY)** (`src-workday-postman`): Source Postman (WORKDAY) failed: Timeout after 120000ms waiting for Postman (WORKDAY)
-- **Thermo Fisher Scientific (WORKDAY)** (`src-workday-thermo-fisher`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
-- **F5 (WORKDAY)** (`src-workday-f5`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
-- **GE HealthCare (WORKDAY)** (`src-workday-ge-healthcare`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
-- **Intel (WORKDAY)** (`src-wd-intel`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
-- **Fractal Analytics (WORKDAY)** (`src-wd-fractal-analytics`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
+- **Salesforce (WORKDAY)** (`src-workday-salesforce`): Source Salesforce (WORKDAY) failed: Timeout after 120000ms waiting for Salesforce (WORKDAY)
+- **Unity (WORKDAY)** (`src-workday-unity`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
+- **BrowserStack (WORKDAY)** (`src-workday-browserstack`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
+- **eBay (WORKDAY)** (`src-workday-ebay`): Source eBay (WORKDAY) failed: Timeout after 120000ms waiting for eBay (WORKDAY)
 - **Airbus (WORKDAY)** (`src-workday-airbus`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
+- **Micron Technology (WORKDAY)** (`src-workday-micron`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
 - **Cohesity (WORKDAY)** (`src-workday-cohesity`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
+- **Philips (WORKDAY)** (`src-workday-philips`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
+- **GE HealthCare (WORKDAY)** (`src-workday-ge-healthcare`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
+- **Fractal Analytics (WORKDAY)** (`src-wd-fractal-analytics`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
 - **Autodesk (WORKDAY)** (`src-wd-autodesk`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
+- **Postman (WORKDAY)** (`src-workday-postman`): Source Postman (WORKDAY) failed: Timeout after 120000ms waiting for Postman (WORKDAY)
+- **IQVIA (WORKDAY)** (`src-workday-iqvia`): Workday API returned HTTP 429 on page 2 (offset: 20); Workday retrieval is incomplete (provider total 1977 exceeds unique retrieved 20). Jobs absent from this response will not be closed.
+- **F5 (WORKDAY)** (`src-workday-f5`): Source F5 (WORKDAY) failed: Timeout after 120000ms waiting for F5 (WORKDAY)
 - **AstraZeneca (WORKDAY)** (`src-wd-astrazeneca`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
-- **Hewlett Packard Enterprise (HPE) (WORKDAY)** (`src-workday-hpe`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
-- **Motorola Solutions (WORKDAY)** (`src-wd-motorola-solutions`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
+- **Intel (WORKDAY)** (`src-wd-intel`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
+- **Hewlett Packard Enterprise (HPE) (WORKDAY)** (`src-workday-hpe`): Source Hewlett Packard Enterprise (HPE) (WORKDAY) failed: Timeout after 120000ms waiting for Hewlett Packard Enterprise (HPE) (WORKDAY)
 - **KLA (WORKDAY)** (`src-wd-kla`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
-- **Thales (WORKDAY)** (`src-wd-thales`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
-- **Broadridge (WORKDAY)** (`src-wd-broadridge`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
-- **Mercer (WORKDAY)** (`src-wd-mercer`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
-- **Nasdaq (WORKDAY)** (`src-wd-nasdaq`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
-- **Fiserv (WORKDAY)** (`src-wd-fiserv`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
-- **Rockwell Automation (WORKDAY)** (`src-wd-rockwell-automation`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
+- **Thermo Fisher Scientific (WORKDAY)** (`src-workday-thermo-fisher`): Source Thermo Fisher Scientific (WORKDAY) failed: Timeout after 120000ms waiting for Thermo Fisher Scientific (WORKDAY)
 - **Roche (WORKDAY)** (`src-wd-roche`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
+- **Broadridge (WORKDAY)** (`src-wd-broadridge`): Source Broadridge (WORKDAY) failed: Timeout after 120000ms waiting for Broadridge (WORKDAY)
+- **Thales (WORKDAY)** (`src-wd-thales`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
+- **Mercer (WORKDAY)** (`src-wd-mercer`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
+- **Fiserv (WORKDAY)** (`src-wd-fiserv`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
+- **Thomson Reuters (WORKDAY)** (`src-wd-thomson-reuters`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
+- **Motorola Solutions (WORKDAY)** (`src-wd-motorola-solutions`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
+- **Siemens Healthineers (WORKDAY)** (`src-wd-siemens-healthineers`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
 - **Medtronic (WORKDAY)** (`src-wd-medtronic`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
 - **Wolters Kluwer (WORKDAY)** (`src-wd-wolters-kluwer`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
-- **Kyndryl (WORKDAY)** (`src-wd-kyndryl`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
 - **Palo Alto Networks (WORKDAY)** (`src-wd-palo-alto-networks`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
-- **Quantiphi (WORKDAY)** (`src-wd-quantiphi`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
-- **Boeing (WORKDAY)** (`src-wd-boeing`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
-- **Thomson Reuters (WORKDAY)** (`src-wd-thomson-reuters`): Source Thomson Reuters (WORKDAY) failed: Timeout after 120000ms waiting for Thomson Reuters (WORKDAY)
-- **Uniphore (WORKDAY)** (`src-wd-uniphore`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
-- **Siemens Healthineers (WORKDAY)** (`src-wd-siemens-healthineers`): Source Siemens Healthineers (WORKDAY) failed: Timeout after 120000ms waiting for Siemens Healthineers (WORKDAY)
-- **Prudential (WORKDAY)** (`src-wd-prudential`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
+- **Elsevier (WORKDAY)** (`src-wd-elsevier`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
+- **Nasdaq (WORKDAY)** (`src-wd-nasdaq`): Source Nasdaq (WORKDAY) failed: Timeout after 120000ms waiting for Nasdaq (WORKDAY)
+- **Temenos (WORKDAY)** (`src-wd-temenos`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
+- **Boeing (WORKDAY)** (`src-wd-boeing`): Source Boeing (WORKDAY) failed: Timeout after 120000ms waiting for Boeing (WORKDAY)
+- **Rockwell Automation (WORKDAY)** (`src-wd-rockwell-automation`): Source Rockwell Automation (WORKDAY) failed: Timeout after 120000ms waiting for Rockwell Automation (WORKDAY)
 - **Bank of America (WORKDAY)** (`src-wd-bank-of-america`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
 - **AIG (WORKDAY)** (`src-wd-aig`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
-- **Elsevier (WORKDAY)** (`src-wd-elsevier`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
-- **Temenos (WORKDAY)** (`src-wd-temenos`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
-- **Samsung R&D (WORKDAY)** (`src-wd-samsung`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
+- **Quantiphi (WORKDAY)** (`src-wd-quantiphi`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
+- **Northern Trust (WORKDAY)** (`src-wd-northern-trust`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
+- **Barclays (WORKDAY)** (`src-wd-barclays`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
+- **Concentrix (WORKDAY)** (`src-wd-concentrix`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
 - **Expedia Group (WORKDAY)** (`src-wd-expedia-group`): Source Expedia Group (WORKDAY) failed: Timeout after 120000ms waiting for Expedia Group (WORKDAY)
-- **Citi (WORKDAY)** (`src-wd-citi`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
-- **Pfizer (WORKDAY)** (`src-wd-pfizer`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
+- **Uniphore (WORKDAY)** (`src-wd-uniphore`): Source Uniphore (WORKDAY) failed: Timeout after 120000ms waiting for Uniphore (WORKDAY)
+- **Prudential (WORKDAY)** (`src-wd-prudential`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
 - **Sanofi (WORKDAY)** (`src-wd-sanofi`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
 - **Genpact (WORKDAY)** (`src-wd-genpact`): Source Genpact (WORKDAY) failed: Timeout after 120000ms waiting for Genpact (WORKDAY)
-- **Barclays (WORKDAY)** (`src-wd-barclays`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
-- **Northern Trust (WORKDAY)** (`src-wd-northern-trust`): Workday API returned HTTP 429 on page 2 (offset: 20); Workday retrieval is incomplete (provider total 628 exceeds unique retrieved 20). Jobs absent from this response will not be closed.
-- **Sony (WORKDAY)** (`src-wd-sony`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
-- **Concentrix (WORKDAY)** (`src-wd-concentrix`): Workday API returned HTTP 429 on page 2 (offset: 20); Workday retrieval is incomplete (provider total 1291 exceeds unique retrieved 20). Jobs absent from this response will not be closed.
+- **Samsung R&D (WORKDAY)** (`src-wd-samsung`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
+- **Citi (WORKDAY)** (`src-wd-citi`): Workday API returned HTTP 429 on page 1 (offset: 0); Workday retrieval is incomplete (provider total is missing or invalid). Jobs absent from this response will not be closed.
+- **Pfizer (WORKDAY)** (`src-wd-pfizer`): Workday API returned HTTP 429 on page 2 (offset: 20); Workday retrieval is incomplete (provider total 617 exceeds unique retrieved 20). Jobs absent from this response will not be closed.
 
