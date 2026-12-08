@@ -18,7 +18,7 @@
 
   --text-primary: #202721;
   --text-secondary: #596158;
-  --text-muted: #777C72;
+  --text-muted: #646B60;
   --text-inverse: #F5F2E9;
 
   --accent-cyan: #53652A;
@@ -36,6 +36,13 @@
   --font-sans: Arial, Helvetica, sans-serif;
   --font-serif: Georgia, 'Times New Roman', serif;
   --font-mono: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+
+  --page-width: 1120px;
+  --section-space: clamp(20px, 3vw, 36px);
+  --control-height: 44px;
+  --display-size: clamp(34px, 5vw, 62px);
+  --focus-color: #53652A;
+  --motion-quick: 140ms;
 
   --radius-sm: 2px;
   --radius-md: 4px;
@@ -61,11 +68,12 @@ body {
 }
 
 :focus-visible {
-  outline: 2px solid #202721;
+  outline: 2px solid var(--focus-color);
   outline-offset: 3px;
 }
 
 .app-sidebar {
+  --focus-color: var(--accent-signature);
   background: #202721;
   color: #F5F2E9;
   border-right: 1px solid rgba(245, 242, 233, 0.14);
@@ -246,25 +254,25 @@ body {
   }
 }
 
-/* Source monitoring: editorial registry styling. */
-.requisition-source-view{color:var(--text-primary)}
-.requisition-source-view .source-intro{background:var(--bg-surface)!important;border:1px solid var(--border-medium)!important;border-radius:2px!important;box-shadow:3px 3px 0 rgba(32,39,33,.10)}
-.requisition-source-view .source-intro h2{color:var(--text-primary)!important;font-family:var(--font-serif);font-size:clamp(25px,3vw,34px)!important;font-weight:500!important;letter-spacing:-.7px}
-.requisition-source-view .source-intro p{color:var(--text-secondary)!important;line-height:1.65}
-.requisition-source-view .source-metric{background:var(--bg-surface)!important;border:1px solid var(--border-subtle)!important;border-radius:2px!important;box-shadow:none}
-.requisition-source-view .source-metric>div:first-child{color:var(--text-secondary)!important;font-family:var(--font-mono);font-size:10px!important;letter-spacing:.04em;text-transform:uppercase}
-.requisition-source-view .source-metric>div:nth-child(2){color:var(--text-primary)!important;font-family:var(--font-serif);font-size:30px!important;font-weight:500!important}
-.requisition-source-view input,.requisition-source-view select{min-height:42px;border-radius:2px!important;border-color:var(--border-medium)!important;background:var(--bg-surface)!important;color:var(--text-primary)!important}
-.requisition-source-view button{border-radius:2px!important}
-.requisition-source-view :focus-visible{outline:2px solid #202721;outline-offset:3px}
-@media(max-width:720px){.requisition-source-view{gap:16px!important}.requisition-source-view .source-intro{align-items:flex-start!important;padding:18px!important}.requisition-source-view .source-intro button{width:100%;justify-content:center;min-height:44px}}
+/* Source registry. */
+.source-intro {
+  flex-wrap: wrap;
+}
 
+.source-metric {
+  padding: 16px;
+  border-top: 1px solid var(--border-medium);
+  background: var(--bg-surface);
+}
+
+.source-metric > div:nth-child(2) {
+  font-family: var(--font-serif);
+  font-variant-numeric: tabular-nums;
+}
 
 /* Scan history: a compact operational ledger within The Requisition Index. */
 .requisition-scan-view{gap:22px;color:var(--text-primary)}
-.scan-history-intro{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding:22px 24px;background:var(--bg-surface);border:1px solid var(--border-medium);box-shadow:3px 3px 0 rgba(32,39,33,.08)}
-.scan-history-kicker{margin-bottom:8px;color:var(--text-secondary);font:10px var(--font-mono);letter-spacing:1.1px}
-.scan-history-intro h2{font:500 clamp(27px,3vw,36px)/1.08 var(--font-serif);letter-spacing:-.8px;color:var(--text-primary)}
+.scan-history-intro{display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
 .scan-history-intro p:not(.scan-history-kicker){max-width:680px;margin-top:9px;color:var(--text-secondary);font-size:13px;line-height:1.65}
 .scan-history-total{display:flex;flex:0 0 auto;flex-direction:column;align-items:flex-end;gap:2px}
 .scan-history-total strong{font:500 32px/1 var(--font-serif);font-variant-numeric:tabular-nums}
@@ -338,11 +346,9 @@ body {
 /* Settings: a personal-data ledger, using the shared Requisition Index system. */
 .requisition-settings-view{width:100%;max-width:900px;gap:22px;color:var(--text-primary)}
 .settings-page-intro{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;padding:8px 0 20px;border-bottom:1px solid var(--border-medium)}
-.settings-eyebrow,.settings-section-kicker{margin:0;color:var(--text-secondary);font:10px var(--font-mono);letter-spacing:1px;text-transform:uppercase}
-.settings-page-intro h2{margin-top:8px;color:var(--text-primary);font:500 clamp(30px,4vw,40px)/1.05 var(--font-serif);letter-spacing:-.9px}
+.settings-section-kicker{margin:0;color:var(--text-secondary);font:10px var(--font-mono);letter-spacing:1px;text-transform:uppercase}
 .settings-intro-copy{max-width:650px;margin-top:10px;color:var(--text-secondary);font-size:13px;line-height:1.65}
-.settings-record-mark{flex:0 0 auto;padding:7px 9px;border:1px solid var(--border-medium);color:var(--text-secondary);font:10px var(--font-mono);letter-spacing:.06em}
-.settings-section{min-width:0;background:var(--bg-surface);border:1px solid var(--border-medium);box-shadow:3px 3px 0 rgba(32,39,33,.07)}
+.settings-section{min-width:0;background:var(--bg-surface);border:1px solid var(--border-medium)}
 .settings-preferences{display:flex;flex-direction:column;gap:20px;padding:22px}
 .settings-section-heading{display:flex;align-items:flex-start;gap:12px;padding-bottom:16px;border-bottom:1px solid var(--border-subtle)}
 .settings-section-icon{display:grid;place-items:center;width:34px;height:34px;flex:0 0 auto;border:1px solid var(--border-medium);color:var(--accent-cyan);background:var(--bg-app)}
@@ -447,4 +453,44 @@ body {
     padding: 12px 4px;
     box-sizing: border-box;
   }
+}
+
+/* Shared page and control primitives. */
+.index-page-intro {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  max-width: var(--page-width);
+  width: 100%;
+  margin: 4px auto 8px;
+}
+.index-page-intro > div:first-child { min-width: 0; }
+
+.index-page-intro,
+.directory-heading,
+.scan-history-intro {
+  padding-block: var(--section-space);
+  border-bottom: 1px solid var(--border-medium);
+}
+
+.index-page-intro h1,
+.directory-heading h1,
+.scan-history-intro h1 {
+  color: var(--text-primary);
+  font: 500 var(--display-size)/1.02 var(--font-serif);
+  letter-spacing: -.045em;
+  overflow-wrap: anywhere;
+}
+
+.btn-primary,
+.btn-secondary {
+  min-height: var(--control-height);
+  transition: background-color var(--motion-quick), border-color var(--motion-quick), color var(--motion-quick);
+}
+
+button:disabled { cursor: default; }
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --motion-quick: 0ms; }
 }

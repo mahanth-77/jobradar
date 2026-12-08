@@ -76,21 +76,21 @@ export const JobCard: React.FC<JobCardProps> = ({
     switch (remote) {
       case 'open_worldwide':
         return (
-          <span className="job-pill" style={{ color: '#38bdf8', borderColor: 'rgba(56, 189, 248, 0.3)' }}>
+          <span className="job-pill" style={{ color: 'var(--accent-cyan)', borderColor: 'rgba(56, 189, 248, 0.3)' }}>
             <Globe size={11} />
             <span>Remote (Worldwide Eligible)</span>
           </span>
         )
       case 'india_only':
         return (
-          <span className="job-pill" style={{ color: '#34d399', borderColor: 'rgba(52, 211, 153, 0.3)' }}>
+          <span className="job-pill" style={{ color: 'var(--accent-emerald)', borderColor: 'rgba(52, 211, 153, 0.3)' }}>
             <MapPin size={11} />
             <span>Remote (India Only)</span>
           </span>
         )
       case 'restricted_regions':
         return (
-          <span className="job-pill" style={{ color: '#fbbf24', borderColor: 'rgba(251, 191, 36, 0.3)' }}>
+          <span className="job-pill" style={{ color: 'var(--accent-amber)', borderColor: 'rgba(251, 191, 36, 0.3)' }}>
             <Globe size={11} />
             <span>Remote (Country/TZ Restricted)</span>
           </span>
@@ -195,10 +195,10 @@ export const JobCard: React.FC<JobCardProps> = ({
         </div>
 
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-          {renderVerificationBadge(job.verificationStatus)}
           <button
             className="btn-ghost"
             style={{ padding: '4px' }}
+            aria-label={isSaved ? 'Remove from saved' : 'Save job'}
             title={isSaved ? 'Remove from saved' : 'Save job'}
             onClick={e => {
               e.stopPropagation()
@@ -227,8 +227,8 @@ export const JobCard: React.FC<JobCardProps> = ({
           }
           if (strictLabel === 'Internship — enrollment required') {
             return (
-              <span className="job-pill" style={{ color: '#c084fc', borderColor: 'rgba(192, 132, 252, 0.4)', background: 'rgba(192, 132, 252, 0.08)', fontWeight: 600 }}>
-                🎓 Internship — enrollment required
+              <span className="job-pill" style={{ color: 'var(--accent-violet)', borderColor: 'rgba(192, 132, 252, 0.4)', background: 'rgba(192, 132, 252, 0.08)', fontWeight: 600 }}>
+                Internship — enrollment required
               </span>
             )
           }
@@ -270,19 +270,19 @@ export const JobCard: React.FC<JobCardProps> = ({
         </span>
 
         {(job.category === 'java_backend' || job.tags.includes('Java / Spring') || /(?:java|spring\s*boot)/i.test(job.title)) && (
-          <span className="job-pill" style={{ color: '#fb923c', borderColor: 'rgba(251, 146, 60, 0.4)', background: 'rgba(251, 146, 60, 0.1)' }}>
+          <span className="job-pill" style={{ color: 'var(--accent-amber)', borderColor: 'rgba(251, 146, 60, 0.4)', background: 'rgba(251, 146, 60, 0.1)' }}>
             ☕ Java / Spring
           </span>
         )}
 
         {(job.eligibility?.accepts2026Grads || job.experienceLevel === '2026_graduate') && (
-          <span className="job-pill" style={{ color: '#38bdf8', borderColor: 'rgba(56, 189, 248, 0.4)', background: 'rgba(56, 189, 248, 0.1)', fontWeight: 600 }}>
+          <span className="job-pill" style={{ color: 'var(--accent-cyan)', borderColor: 'rgba(56, 189, 248, 0.4)', background: 'rgba(56, 189, 248, 0.1)', fontWeight: 600 }}>
             🎓 2026 Batch
           </span>
         )}
 
         {isIndiaEligible(job) && (
-          <span className="job-pill" style={{ color: '#34d399', borderColor: 'rgba(52, 211, 153, 0.35)', background: 'rgba(52, 211, 153, 0.08)' }}>
+          <span className="job-pill" style={{ color: 'var(--accent-emerald)', borderColor: 'rgba(52, 211, 153, 0.35)', background: 'rgba(52, 211, 153, 0.08)' }}>
             🇮🇳 India Eligible
           </span>
         )}
@@ -316,8 +316,10 @@ export const JobCard: React.FC<JobCardProps> = ({
             <ShieldCheck size={13} color="var(--text-muted)" />
             <span>{job.sourceName}</span>
           </div>
-          <JobFreshness job={job} />
+          {renderVerificationBadge(job.verificationStatus)}
         </div>
+
+        <div className="job-record-freshness"><JobFreshness job={job} /></div>
 
         {linkDescriptor.isEnabled ? (
           <a

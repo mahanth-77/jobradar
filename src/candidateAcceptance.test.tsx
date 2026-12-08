@@ -181,8 +181,8 @@ describe('Candidate Acceptance Testing (2026 BTech CSE India Profile)', () => {
       />
     )
 
-    // Click '☕ Java & Spring Boot' Quick Match button
-    const javaFilterBtn = screen.getByText('☕ Java & Spring Boot')
+    // Click 'Java & Spring Boot' Quick Match button
+    const javaFilterBtn = screen.getByText('Java & Spring Boot')
     fireEvent.click(javaFilterBtn)
 
     // Zscaler must be visible
@@ -203,8 +203,8 @@ describe('Candidate Acceptance Testing (2026 BTech CSE India Profile)', () => {
       />
     )
 
-    // Click '🎓 2026 Batch & Freshers' Quick Match button
-    const fresherFilterBtn = screen.getByText('🎓 2026 Batch & Freshers')
+    // Click '2026 Batch & Freshers' Quick Match button
+    const fresherFilterBtn = screen.getByText('2026 Batch & Freshers')
     fireEvent.click(fresherFilterBtn)
 
     // Canonical (active 2026 graduate full-time) is visible

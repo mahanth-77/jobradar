@@ -194,12 +194,11 @@ export const CompanyDirectoryView: React.FC<CompanyDirectoryViewProps> = ({
   }
 
   return (
-    <main className="company-directory">
+    <section className="company-directory" aria-labelledby="company-directory-title">
       <header className="directory-heading">
         <div className="directory-heading__copy">
-          <div className="directory-eyebrow"><span>EMPLOYER INDEX</span><span>·</span><span>REGISTRY A—N</span></div>
-          <h1>Company directory</h1>
-          <p>Employer records, official destinations and source coverage in one place.</p>
+          <h1 id="company-directory-title">Company directory</h1>
+          <p>Find employers, open their official careers sites, and check JobRadar coverage.</p>
         </div>
         <div className="directory-heading__meta">
           <span className="directory-total">{counts.total.toLocaleString('en-IN')}</span>
@@ -343,6 +342,6 @@ export const CompanyDirectoryView: React.FC<CompanyDirectoryViewProps> = ({
         <span>Page <strong>{currentPage}</strong> of {totalPages}</span>
         <button type="button" onClick={() => setCurrentPage(page => Math.min(totalPages, page + 1))} disabled={currentPage === totalPages}>Next <ChevronRight size={16} /></button>
       </nav>}
-    </main>
+    </section>
   )
 }

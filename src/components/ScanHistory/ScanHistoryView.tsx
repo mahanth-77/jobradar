@@ -67,9 +67,8 @@ export const ScanHistoryView: React.FC<ScanHistoryViewProps> = ({ scans }) => {
     <div className="view-content-area requisition-scan-view" aria-label="Scan history">
       <header className="scan-history-intro">
         <div>
-          <p className="scan-history-kicker">OPERATIONS / RECORDS</p>
-          <h2>Scan history</h2>
-          <p>Recorded source runs, outcomes, and listing changes. Each row reflects a stored scan record—not a live health check.</p>
+          <h1>Scan history</h1>
+          <p>Review the outcomes and listing changes recorded by past source scans.</p>
         </div>
         <div className="scan-history-total" aria-label={`${scans.length} recorded scan runs`}>
           <strong>{numberFormat.format(scans.length)}</strong>

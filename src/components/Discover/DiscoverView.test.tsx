@@ -18,7 +18,7 @@ describe('DiscoverView Component', () => {
       />
     )
 
-    expect(screen.getByText(/matching software engineering opportunities/i)).toBeInTheDocument()
+    expect(screen.getByText(/roles shown/i)).toBeInTheDocument()
     expect(screen.getByText('Google India')).toBeInTheDocument()
     expect(screen.getByText('Canonical')).toBeInTheDocument()
     expect(screen.getByText('GitLab')).toBeInTheDocument()
@@ -34,7 +34,7 @@ describe('DiscoverView Component', () => {
       />
     )
 
-    const searchInput = screen.getByPlaceholderText(/search roles, employers, skills/i)
+    const searchInput = screen.getByLabelText('Search opportunities')
     fireEvent.change(searchInput, { target: { value: 'Canonical' } })
 
     expect(screen.getByText('Canonical')).toBeInTheDocument()
@@ -305,7 +305,6 @@ describe('DiscoverView default all-experience feed', () => {
     expect(screen.getByText('UnknownCorp')).toBeInTheDocument()
     expect(screen.getByText('ManualCorp')).toBeInTheDocument()
     expect(screen.getByText('EarlyCorp')).toBeInTheDocument()
-    expect(screen.getByText(/All software jobs/i)).toBeInTheDocument()
   })
 
   it('applies the existing early-career predicate when Early-career jobs only is turned on', () => {
@@ -389,7 +388,7 @@ describe('DiscoverView default all-experience feed', () => {
       employmentType: i === 40 ? 'full_time' : 'graduate_program',
     }))
     render(<DiscoverView jobs={jobs} savedJobIds={[]} onToggleSave={vi.fn()} onTrackApplication={vi.fn()} />)
-    fireEvent.change(screen.getByPlaceholderText(/search roles/i), { target: { value: 'Match' } })
+    fireEvent.change(screen.getByLabelText('Search opportunities'), { target: { value: 'Match' } })
     fireEvent.click(screen.getByRole('button', { name: /Freshers \(0 YOE\) \(41\)/ }))
     expect(screen.getByText('41 of 42 roles shown')).toBeInTheDocument()
     expect(screen.getAllByTitle('Save job')).toHaveLength(40)
@@ -420,14 +419,14 @@ describe('DiscoverView default all-experience feed', () => {
       fresherCategory: 'confirmed_fresher_new_grad',
     }
     render(<DiscoverView jobs={[graduate, intern]} savedJobIds={[]} onToggleSave={vi.fn()} onTrackApplication={vi.fn()} />)
-    for (const name of ['🎓 Confirmed fresher/new-grad', 'Fresher (0 YOE)']) {
+    for (const name of ['Confirmed fresher/new-grad', 'Fresher (0 YOE)']) {
       const chip = screen.getByRole('button', { name })
       fireEvent.click(chip)
       expect(screen.getByText('GraduateCorp')).toBeInTheDocument()
       expect(screen.queryByText('StudentCorp')).not.toBeInTheDocument()
       fireEvent.click(chip)
     }
-    fireEvent.click(screen.getByRole('button', { name: '🎒 Internships (1)' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Internships (1)' }))
     expect(screen.getByText('StudentCorp')).toBeInTheDocument()
     expect(screen.queryByText('GraduateCorp')).not.toBeInTheDocument()
   })
@@ -458,7 +457,7 @@ describe('Requisition Index Discover presentation', () => {
       />
     )
 
-    expect(screen.getByRole('heading', { name: 'Find your next opportunity.' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Software engineering jobs' })).toBeInTheDocument()
     expect(screen.getByRole('textbox', { name: 'Search opportunities' })).toBeInTheDocument()
 
     const search = container.querySelector('.index-search-hero')

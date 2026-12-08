@@ -126,8 +126,8 @@ export const DigestView: React.FC<DigestViewProps> = ({ initialDigest, onToggleS
 
   if (isLoading) return <div className="digest-state" role="status"><RefreshCw className="spin" size={20} /><p>Loading the latest digest…</p></div>
   if (!digest) return <section className="digest-page">
-    <header className="index-page-intro"><div><p className="index-eyebrow">THE REQUISITION INDEX / DAILY RECORD</p><h1>Daily Digest</h1><p>A source-backed summary of the latest published discovery run.</p></div></header>
-    <div className="digest-state digest-no-data"><Sparkles size={24} aria-hidden="true" /><h2>No digest has been published</h2><p>There is no published digest to display yet. This screen does not generate a scan or invent opportunity data.</p><button type="button" className="btn-secondary" onClick={handleSyncRemoteFeed} disabled={isSyncingFeed}><RefreshCw size={15} className={isSyncingFeed ? 'spin' : ''} /> Check published feed</button></div>
+    <header className="index-page-intro"><div><h1>Daily Digest</h1><p>A source-backed summary of the latest published discovery run.</p></div></header>
+    <div className="digest-state digest-no-data"><Sparkles size={24} aria-hidden="true" /><h2>No digest has been published</h2><p>Check the published feed for the latest report.</p><button type="button" className="btn-secondary" onClick={handleSyncRemoteFeed} disabled={isSyncingFeed}><RefreshCw size={15} className={isSyncingFeed ? 'spin' : ''} /> Check published feed</button></div>
   </section>
 
   const sectionItems: Record<DigestSection, JobDigestItem[]> = {
@@ -137,7 +137,7 @@ export const DigestView: React.FC<DigestViewProps> = ({ initialDigest, onToggleS
   const activeItems = sectionItems[activeSection]
   return <section className="digest-page">
     <header className="index-page-intro digest-intro">
-      <div><p className="index-eyebrow">THE REQUISITION INDEX / DAILY RECORD</p><h1>Daily Digest</h1><p>What the latest published discovery run found, changed, and could not verify.</p></div>
+      <div><h1>Daily Digest</h1><p>What the latest published discovery run found, changed, and could not verify.</p></div>
       <div className="digest-run-stamp"><span>SCAN RECORD</span><strong>{digest.scanId}</strong><small>Generated {formatDate(digest.generatedAt)}</small></div>
     </header>
     <div className="digest-run-status">
