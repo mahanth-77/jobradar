@@ -521,6 +521,9 @@ export class LocalJobRepository implements IJobRepository {
       apps.push(updatedApp)
     }
 
+    if (updatedApp.stage === 'applied' && !updatedApp.appliedAt) {
+      updatedApp.appliedAt = updatedApp.updatedAt
+    }
     localStorage.setItem(STORAGE_KEYS.APPLICATIONS, JSON.stringify(apps))
     return updatedApp
   }
