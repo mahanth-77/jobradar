@@ -12,6 +12,7 @@ import {
 import type { JobListing } from '../../types/job'
 
 interface SavedJobsViewProps {
+  reader?: React.ReactNode
   savedJobs: JobListing[]
   onRemoveSaved: (jobId: string) => void
   onTrackApplication: (jobId: string) => void
@@ -20,6 +21,7 @@ interface SavedJobsViewProps {
 
 export const SavedJobsView: React.FC<SavedJobsViewProps> = ({
   savedJobs,
+  reader,
   onRemoveSaved,
   onTrackApplication,
   onSelectJob,
@@ -69,6 +71,7 @@ export const SavedJobsView: React.FC<SavedJobsViewProps> = ({
             </button>
           </div>
 
+          <div className={reader ? "reading-workspace" : undefined}>
           <div className="index-saved-list" aria-label="Saved opportunities">
             {savedJobs.map((job, index) => {
               const isClosed = job.verificationStatus === 'Closed'
@@ -136,6 +139,8 @@ export const SavedJobsView: React.FC<SavedJobsViewProps> = ({
                 </article>
               )
             })}
+          </div>
+          {reader && <aside className="reading-side" aria-label="Job reader">{reader}</aside>}
           </div>
         </>
       )}

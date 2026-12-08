@@ -22,6 +22,8 @@ import { JobFreshness } from './JobFreshness'
 
 interface JobCardProps {
   job: JobListing
+  compact?: boolean
+  selected?: boolean
   isSaved: boolean
   onToggleSave: (jobId: string) => void
   onSelectJob: (job: JobListing) => void
@@ -29,6 +31,8 @@ interface JobCardProps {
 
 export const JobCard: React.FC<JobCardProps> = ({
   job,
+  compact,
+  selected,
   isSaved,
   onToggleSave,
   onSelectJob,
@@ -138,6 +142,29 @@ export const JobCard: React.FC<JobCardProps> = ({
       default:
         return null
     }
+  }
+
+  if (compact) {
+    return <article className="job-card role-index-entry" data-selected={selected || undefined}>
+      <div className="role-index-main">
+        <p className="job-employer-name">{job.employer}</p>
+        <h2><button className="index-job-title-button" type="button" aria-pressed={selected} onClick={() => onSelectJob(job)}>
+          <span className="job-title-text">{job.title}</span>
+        </button></h2>
+        <p className="role-index-facts">{[job.location, job.experienceLabel].filter(Boolean).join(' · ')}</p>
+        <div className="role-index-status">
+          {renderVerificationBadge(job.verificationStatus)}
+          {job.isSampleData && <span>Sample data</span>}
+          <JobFreshness job={job} />
+        </div>
+      </div>
+      <div className="role-index-actions">
+        <button className="btn-ghost" type="button" aria-label={isSaved ? 'Remove from saved' : 'Save job'} onClick={() => onToggleSave(job.id)}>
+          {isSaved ? <BookmarkCheck size={18} /> : <Bookmark size={18} />}
+        </button>
+        {linkDescriptor.isEnabled && <a className="provenance-link" href={job.originalSourceUrl} target="_blank" rel="noopener noreferrer" aria-label={linkDescriptor.label} title={linkDescriptor.label}><ExternalLink size={15} /></a>}
+      </div>
+    </article>
   }
 
   const formattedDeadline = job.deadline

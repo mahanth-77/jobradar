@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { fireEvent, render, screen } from '@testing-library/react'
+import { fireEvent, render, screen, within } from '@testing-library/react'
 import { ScanHistoryView } from './ScanHistoryView'
 import type { ScanHistoryEntry } from '../../types/scan'
 
@@ -42,11 +42,11 @@ describe('ScanHistoryView', () => {
     render(<ScanHistoryView scans={records} />)
     expect(screen.getByRole('heading', { name: 'Scan history' })).toBeInTheDocument()
     expect(screen.getByText('2', { selector: '.scan-history-total strong' })).toBeInTheDocument()
-    expect(screen.getByRole('table', { name: 'Stored source scan history and listing-change counts' })).toBeInTheDocument()
+    expect(screen.getByRole('list', { name: 'Stored source scan history and listing-change counts' })).toBeInTheDocument()
     expect(screen.getByText('Google Careers')).toBeInTheDocument()
     expect(screen.getAllByText('Completed')).toHaveLength(records.length)
     expect(screen.getByText('Example Careers')).toBeInTheDocument()
-    expect(screen.getByRole('cell', { name: 'Partial failure' })).toBeInTheDocument()
+    expect(within(screen.getByRole('list', { name: 'Stored source scan history and listing-change counts' })).getByText('Partial failure')).toBeInTheDocument()
   })
 
   it('filters by source, outcome, and run type', () => {
@@ -63,7 +63,7 @@ describe('ScanHistoryView', () => {
 
   it('shows recorded error details and distinguishes an empty history', () => {
     const { rerender } = render(<ScanHistoryView scans={records} />)
-    fireEvent.click(screen.getByText('View run details'))
+    fireEvent.click(screen.getByText('Example Careers'))
     expect(screen.getByText('The source response was incomplete.')).toBeInTheDocument()
     rerender(<ScanHistoryView scans={[]} />)
     expect(screen.getByRole('heading', { name: 'No scan records yet' })).toBeInTheDocument()

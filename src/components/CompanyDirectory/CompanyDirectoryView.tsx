@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react'
+import React, { useCallback, useMemo, useRef, useState } from 'react'
 import {
   AlertTriangle, ArrowUpRight, ChevronLeft, ChevronRight,
   CircleHelp, ExternalLink, Globe2, LayoutGrid, ListFilter, Radio, Search, Table2, XCircle,
@@ -57,6 +57,11 @@ function formatProvider(provider: string): string {
 export const CompanyDirectoryView: React.FC<CompanyDirectoryViewProps> = ({
   jobs = [], onSelectCompanyJobs,
 }) => {
+  const focusMobileRecord = useCallback((node: HTMLElement | null) => {
+    if (node && window.matchMedia?.('(max-width: 680px)').matches) node.focus()
+  }, [])
+  const employerTrigger = useRef<HTMLButtonElement>(null)
+  const [selectedEmployer, setSelectedEmployer] = useState<string | null>(null)
   const [viewMode, setViewMode] = useState<'matrix' | 'profiles'>('matrix')
   const [searchQuery, setSearchQuery] = useState('')
   const [selectedSection, setSelectedSection] = useState('all')
@@ -136,6 +141,7 @@ export const CompanyDirectoryView: React.FC<CompanyDirectoryViewProps> = ({
 
   const totalPages = Math.max(1, Math.ceil(filteredCompanies.length / pageSize))
   const visibleCompanies = filteredCompanies.slice((currentPage - 1) * pageSize, currentPage * pageSize)
+  const selectedCompany = visibleCompanies.find(company => company.canonicalName === selectedEmployer)
   const activeFilterCount = [
     selectedSection !== 'all', selectedCompanyStatus !== 'all', selectedCareersStatus !== 'all',
     selectedScanningStatus !== 'all', selectedAtsProvider !== 'all',
@@ -206,33 +212,6 @@ export const CompanyDirectoryView: React.FC<CompanyDirectoryViewProps> = ({
         </div>
       </header>
 
-      <section className="directory-summary" aria-label="Directory coverage summary">
-        <button type="button" className={`directory-summary__item ${activeFilterCount === 0 ? 'is-selected' : ''}`}
-          onClick={resetFilters}>
-          <span className="directory-summary__label">All employers</span><strong>{counts.total}</strong><span>Canonical records</span>
-        </button>
-        <button type="button" className={`directory-summary__item ${selectedIntegrationStatus === 'AUTOMATED_SUCCESS' ? 'is-selected' : ''}`}
-          onClick={() => { setSelectedIntegrationStatus(selectedIntegrationStatus === 'AUTOMATED_SUCCESS' ? 'all' : 'AUTOMATED_SUCCESS'); setCurrentPage(1) }}>
-          <span className="directory-summary__label">Automated sources</span><strong>{counts.automated}</strong><span>Includes partial integrations</span>
-        </button>
-        <button type="button" className={`directory-summary__item ${selectedIntegrationStatus === 'CAREERS_LINK_ONLY' ? 'is-selected' : ''}`}
-          onClick={() => { setSelectedIntegrationStatus(selectedIntegrationStatus === 'CAREERS_LINK_ONLY' ? 'all' : 'CAREERS_LINK_ONLY'); setCurrentPage(1) }}>
-          <span className="directory-summary__label">Direct careers links</span><strong>{counts.direct}</strong><span>Manual destination only</span>
-        </button>
-        <button type="button" className={`directory-summary__item ${selectedIntegrationStatus === 'BLOCKED_OR_RESTRICTED' ? 'is-selected' : ''}`}
-          onClick={() => { setSelectedIntegrationStatus(selectedIntegrationStatus === 'BLOCKED_OR_RESTRICTED' ? 'all' : 'BLOCKED_OR_RESTRICTED'); setCurrentPage(1) }}>
-          <span className="directory-summary__label">Restricted access</span><strong>{counts.restricted}</strong><span>Connector access limited</span>
-        </button>
-        <button type="button" className={`directory-summary__item ${selectedIntegrationStatus === 'ENDPOINT_UNAVAILABLE' ? 'is-selected' : ''}`}
-          onClick={() => { setSelectedIntegrationStatus(selectedIntegrationStatus === 'ENDPOINT_UNAVAILABLE' ? 'all' : 'ENDPOINT_UNAVAILABLE'); setCurrentPage(1) }}>
-          <span className="directory-summary__label">Unavailable endpoints</span><strong>{counts.unavailable}</strong><span>Requires rechecking</span>
-        </button>
-        <button type="button" className={`directory-summary__item ${selectedIntegrationStatus === 'NEEDS_VERIFICATION' ? 'is-selected' : ''}`}
-          onClick={() => { setSelectedIntegrationStatus(selectedIntegrationStatus === 'NEEDS_VERIFICATION' ? 'all' : 'NEEDS_VERIFICATION'); setCurrentPage(1) }}>
-          <span className="directory-summary__label">Needs review</span><strong>{counts.review}</strong><span>Evidence incomplete</span>
-        </button>
-      </section>
-
       <section className="directory-explorer" aria-label="Find and filter employers">
         <div className="directory-explorer__top">
           <label className="directory-search">
@@ -250,6 +229,8 @@ export const CompanyDirectoryView: React.FC<CompanyDirectoryViewProps> = ({
           </div>
         </div>
 
+        <details className="directory-controls">
+          <summary>Filter employers {activeFilterCount > 0 && <span>· {activeFilterCount} active</span>}</summary>
         <div className="directory-filters">
           <label><span>Section</span><select value={selectedSection} onChange={e => updateFilter(setSelectedSection as (value: never) => void, e.target.value)}>
             <option value="all">All sections</option>
@@ -281,6 +262,34 @@ export const CompanyDirectoryView: React.FC<CompanyDirectoryViewProps> = ({
           </select></label>
           {activeFilterCount > 0 && <button type="button" className="directory-reset" onClick={resetFilters}><ListFilter size={14} /> Clear {activeFilterCount} filters</button>}
         </div>
+      <section className="directory-summary" aria-label="Directory coverage summary">
+        <button type="button" className={`directory-summary__item ${activeFilterCount === 0 ? 'is-selected' : ''}`}
+          onClick={resetFilters}>
+          <span className="directory-summary__label">All employers</span><strong>{counts.total}</strong><span>Canonical records</span>
+        </button>
+        <button type="button" className={`directory-summary__item ${selectedIntegrationStatus === 'AUTOMATED_SUCCESS' ? 'is-selected' : ''}`}
+          onClick={() => { setSelectedIntegrationStatus(selectedIntegrationStatus === 'AUTOMATED_SUCCESS' ? 'all' : 'AUTOMATED_SUCCESS'); setCurrentPage(1) }}>
+          <span className="directory-summary__label">Automated sources</span><strong>{counts.automated}</strong><span>Includes partial integrations</span>
+        </button>
+        <button type="button" className={`directory-summary__item ${selectedIntegrationStatus === 'CAREERS_LINK_ONLY' ? 'is-selected' : ''}`}
+          onClick={() => { setSelectedIntegrationStatus(selectedIntegrationStatus === 'CAREERS_LINK_ONLY' ? 'all' : 'CAREERS_LINK_ONLY'); setCurrentPage(1) }}>
+          <span className="directory-summary__label">Direct careers links</span><strong>{counts.direct}</strong><span>Manual destination only</span>
+        </button>
+        <button type="button" className={`directory-summary__item ${selectedIntegrationStatus === 'BLOCKED_OR_RESTRICTED' ? 'is-selected' : ''}`}
+          onClick={() => { setSelectedIntegrationStatus(selectedIntegrationStatus === 'BLOCKED_OR_RESTRICTED' ? 'all' : 'BLOCKED_OR_RESTRICTED'); setCurrentPage(1) }}>
+          <span className="directory-summary__label">Restricted access</span><strong>{counts.restricted}</strong><span>Connector access limited</span>
+        </button>
+        <button type="button" className={`directory-summary__item ${selectedIntegrationStatus === 'ENDPOINT_UNAVAILABLE' ? 'is-selected' : ''}`}
+          onClick={() => { setSelectedIntegrationStatus(selectedIntegrationStatus === 'ENDPOINT_UNAVAILABLE' ? 'all' : 'ENDPOINT_UNAVAILABLE'); setCurrentPage(1) }}>
+          <span className="directory-summary__label">Unavailable endpoints</span><strong>{counts.unavailable}</strong><span>Requires rechecking</span>
+        </button>
+        <button type="button" className={`directory-summary__item ${selectedIntegrationStatus === 'NEEDS_VERIFICATION' ? 'is-selected' : ''}`}
+          onClick={() => { setSelectedIntegrationStatus(selectedIntegrationStatus === 'NEEDS_VERIFICATION' ? 'all' : 'NEEDS_VERIFICATION'); setCurrentPage(1) }}>
+          <span className="directory-summary__label">Needs review</span><strong>{counts.review}</strong><span>Evidence incomplete</span>
+        </button>
+      </section>
+
+        </details>
         <div className="directory-results-line">
           <span><strong>{filteredCompanies.length.toLocaleString('en-IN')}</strong> matching employers <span className="directory-results-muted">of {counts.total.toLocaleString('en-IN')}</span></span>
           <span>{viewMode === 'matrix' ? 'Registry view' : 'Profile view'} · {pageSize} per page</span>
@@ -294,7 +303,17 @@ export const CompanyDirectoryView: React.FC<CompanyDirectoryViewProps> = ({
           <button type="button" onClick={resetFilters}>Clear filters</button>
         </section>
       ) : viewMode === 'matrix' ? (
-        <section className="directory-table-wrap" aria-label="Employer registry">
+        <section className="directory-reading" aria-label="Employer registry">
+          {selectedCompany && <aside className="directory-record" aria-label="Selected employer" tabIndex={-1} key={selectedCompany.canonicalName} ref={focusMobileRecord}>
+            <button className="btn-secondary" type="button" onClick={() => { setSelectedEmployer(null); employerTrigger.current?.focus() }}>Close employer record</button>
+            <h2>{selectedCompany.canonicalName}</h2>
+            <p>{formatProvider(selectedCompany.atsProvider)} · {selectedCompany.scanningStatus}</p>
+            {renderStatus(selectedCompany.integrationStatus)}
+            <p>{selectedCompany.verificationEvidence || selectedCompany.missingReason || 'No verification note recorded.'}</p>
+            {renderCompanyLinks(selectedCompany)}
+            {renderJobCount(selectedCompany)}
+          </aside>}
+          <div className="directory-table-wrap">
           <div className="directory-table-scroll">
             <table className="directory-table">
               <thead><tr><th scope="col">No.</th><th scope="col">Employer</th><th scope="col">ATS</th><th scope="col">Source coverage</th><th scope="col">Careers</th><th scope="col">Verified roles</th><th scope="col">Record note</th></tr></thead>
@@ -302,7 +321,7 @@ export const CompanyDirectoryView: React.FC<CompanyDirectoryViewProps> = ({
                 const section = company.directorySections[0] || '—'
                 return <tr key={company.id || company.canonicalName}>
                   <td className="directory-row-number">{((currentPage - 1) * pageSize + index + 1).toString().padStart(3, '0')}</td>
-                  <td><div className="directory-company-name">{company.canonicalName}</div>
+                  <td><button type="button" className="directory-company-name record-select" aria-pressed={selectedEmployer === company.canonicalName} onClick={event => { employerTrigger.current = event.currentTarget; setSelectedEmployer(company.canonicalName) }}>{company.canonicalName}</button>
                     <div className="directory-company-meta">{section} · {SECTION_LABELS[section] || 'Unclassified'}</div>
                     {company.aliases.length > 0 && <div className="directory-aliases">Also listed as {company.aliases.join(', ')}</div>}
                   </td>
@@ -314,6 +333,7 @@ export const CompanyDirectoryView: React.FC<CompanyDirectoryViewProps> = ({
                 </tr>
               })}</tbody>
             </table>
+          </div>
           </div>
         </section>
       ) : (

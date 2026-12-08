@@ -1,7 +1,6 @@
 import { useState, useEffect, useRef } from 'react'
 import type { ActiveTab } from './components/Layout/Sidebar'
-import { Sidebar } from './components/Layout/Sidebar'
-import { TopNavbar } from './components/Layout/TopNavbar'
+import { WorkflowNavigation } from './components/Layout/WorkflowNavigation'
 import { DiscoverView } from './components/Discover/DiscoverView'
 import { SavedJobsView } from './components/SavedJobs/SavedJobsView'
 import { TrackerView } from './components/Tracker/TrackerView'
@@ -23,25 +22,15 @@ import { discoveryEngine } from './services/connectors/discoveryEngine'
 
 export function App() {
   const [activeTab, setActiveTab] = useState<ActiveTab>('discover')
-  const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState(false)
-  const wasMobileSidebarOpen = useRef(false)
-
+  const [wideReader, setWideReader] = useState(false)
   useEffect(() => {
-    if (!isMobileSidebarOpen) return
-
-    const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setIsMobileSidebarOpen(false)
-    }
-    window.addEventListener('keydown', closeOnEscape)
-    return () => window.removeEventListener('keydown', closeOnEscape)
-  }, [isMobileSidebarOpen])
-
-  useEffect(() => {
-    if (wasMobileSidebarOpen.current && !isMobileSidebarOpen) {
-      document.getElementById('mobile-sidebar-toggle')?.focus()
-    }
-    wasMobileSidebarOpen.current = isMobileSidebarOpen
-  }, [isMobileSidebarOpen])
+    if (!window.matchMedia) return
+    const desktop = window.matchMedia('(min-width: 1000px)')
+    const update = () => setWideReader(desktop.matches)
+    update()
+    desktop.addEventListener('change', update)
+    return () => desktop.removeEventListener('change', update)
+  }, [])
   const [discoverInitialQuery, setDiscoverInitialQuery] = useState('')
   const [personalDataResetCount, setPersonalDataResetCount] = useState(0)
 
@@ -236,33 +225,29 @@ export function App() {
     )
   }
 
+  const inlineReader = wideReader && ['discover', 'saved', 'tracker'].includes(activeTab)
+  const reader = inlineReader && !selectedJobForDrawer
+    ? <div className="reader-start"><h2>Read a role</h2><p>Select a job to review the employer posting, eligibility, and verification details.</p></div>
+    : <JobDetailDrawer
+    job={selectedJobForDrawer}
+    isOpen={selectedJobForDrawer !== null}
+    isSaved={selectedJobForDrawer ? savedJobIds.includes(selectedJobForDrawer.id) : false}
+    inline={inlineReader}
+    onClose={() => setSelectedJobForDrawer(null)}
+    onToggleSave={handleToggleSave}
+    onTrackApplication={jobId => {
+      handleTrackApplication(jobId)
+      setSelectedJobForDrawer(null)
+    }}
+  />
+
   return (
-    <div className="app-container">
-      {isMobileSidebarOpen && (
-        <button
-          type="button"
-          className="mobile-sidebar-backdrop"
-          aria-label="Close navigation"
-          onClick={() => setIsMobileSidebarOpen(false)}
-        />
-      )}
-      <Sidebar
-        activeTab={activeTab}
-        setActiveTab={setActiveTab}
-        savedCount={savedJobIds.length}
-        trackedCount={applications.length}
-        isOpenMobile={isMobileSidebarOpen}
-        onCloseMobile={() => setIsMobileSidebarOpen(false)}
-      />
-
-      <main className="app-main">
-        <TopNavbar
-          activeTab={activeTab}
-          onOpenMobileSidebar={() => setIsMobileSidebarOpen(true)}
-          isMobileSidebarOpen={isMobileSidebarOpen}
-          onTriggerManualScan={handleManualScan}
-        />
-
+    <div className="workflow-shell">
+      <WorkflowNavigation active={activeTab} onNavigate={tab => {
+        setSelectedJobForDrawer(null)
+        setActiveTab(tab)
+      }} />
+      <main className="workflow-main">
         {activeTab === 'discover' && (
           <DiscoverView
             jobs={jobs}
@@ -270,6 +255,9 @@ export function App() {
             onRetryCatalog={hydrateRemoteFeed}
             savedJobIds={savedJobIds}
             initialSearchQuery={discoverInitialQuery}
+            onSelectJob={setSelectedJobForDrawer}
+            reader={inlineReader ? reader : undefined}
+            selectedJobId={selectedJobForDrawer?.id}
             onToggleSave={handleToggleSave}
             onTrackApplication={handleTrackApplication}
           />
@@ -286,6 +274,7 @@ export function App() {
         {activeTab === 'saved' && (
           <SavedJobsView
             savedJobs={savedJobsList}
+            reader={inlineReader ? reader : undefined}
             onRemoveSaved={handleToggleSave}
             onTrackApplication={handleTrackApplication}
             onSelectJob={setSelectedJobForDrawer}
@@ -295,6 +284,7 @@ export function App() {
         {activeTab === 'tracker' && (
           <TrackerView
             applications={applications}
+            reader={inlineReader && selectedJobForDrawer ? reader : undefined}
             onUpdateStage={handleUpdateApplicationStage}
             onUpdateNotes={handleUpdateNotes}
             onDeleteApplication={handleDeleteApplication}
@@ -333,18 +323,7 @@ export function App() {
         )}
       </main>
 
-      {/* Universal Drawer for detailed provenance inspection */}
-      <JobDetailDrawer
-        job={selectedJobForDrawer}
-        isOpen={selectedJobForDrawer !== null}
-        isSaved={selectedJobForDrawer ? savedJobIds.includes(selectedJobForDrawer.id) : false}
-        onClose={() => setSelectedJobForDrawer(null)}
-        onToggleSave={handleToggleSave}
-        onTrackApplication={jobId => {
-          handleTrackApplication(jobId)
-          setSelectedJobForDrawer(null)
-        }}
-      />
+      {!inlineReader && reader}
     </div>
   )
 }

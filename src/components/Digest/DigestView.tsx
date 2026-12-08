@@ -137,7 +137,7 @@ export const DigestView: React.FC<DigestViewProps> = ({ initialDigest, onToggleS
   const activeItems = sectionItems[activeSection]
   return <section className="digest-page">
     <header className="index-page-intro digest-intro">
-      <div><h1>Daily Digest</h1><p>What the latest published discovery run found, changed, and could not verify.</p></div>
+      <div><p className="digest-edition-date">{formatDate(digest.generatedAt)}</p><h1>Daily Digest</h1><p>What the latest published discovery run found, changed, and could not verify.</p></div>
       <div className="digest-run-stamp"><span>SCAN RECORD</span><strong>{digest.scanId}</strong><small>Generated {formatDate(digest.generatedAt)}</small></div>
     </header>
     <div className="digest-run-status">
@@ -150,14 +150,7 @@ export const DigestView: React.FC<DigestViewProps> = ({ initialDigest, onToggleS
     </div>
     {isFeedStale && <div className="digest-notice" role="status"><AlertTriangle size={16} /> This digest is more than 28 hours old or has an invalid generation date. It may not reflect the current published feed.</div>}
     {syncStatusMsg && <div className="digest-sync-message" role="status">{syncStatusMsg}</div>}
-    <div className="digest-ledger" aria-label="Discovery run summary">
-      <div><span>Active Verified</span><strong>{digest.summaryCounts.totalActiveJobs}</strong></div>
-      <div><span>Newly discovered</span><strong>{digest.summaryCounts.newlyDiscoveredCount}</strong></div>
-      <div><span>Material changes</span><strong>{digest.summaryCounts.materiallyChangedCount}</strong></div>
-      <div><span>Confirmed Closed</span><strong>{digest.summaryCounts.confirmedClosedCount}</strong></div>
-      <div><span>India eligible</span><strong>{digest.summaryCounts.indiaEligibleCount}</strong></div>
-      <div><span>Experience unknown</span><strong>{digest.summaryCounts.unspecifiedExperienceCount}</strong></div>
-    </div>
+    <div className="digest-edition"><div className="digest-findings">
     <div className="digest-section-heading"><div><p className="index-eyebrow">OPPORTUNITY & SOURCE RECORDS</p><h2>Run findings</h2></div><span>{activeSection === 'sources' ? digest.sourcesAudited.length + ' sources' : activeItems.length + ' records'}</span></div>
     <nav className="digest-section-nav" aria-label="Digest sections">
       {sections.map(section => {
@@ -173,6 +166,19 @@ export const DigestView: React.FC<DigestViewProps> = ({ initialDigest, onToggleS
         <div className="digest-source-metrics"><span>Fetched <strong>{source.itemsFetched}</strong></span><span>Ingested <strong>{source.validJobsIngested}</strong></span><span>New <strong>{source.newJobsAdded}</strong></span><span>Updated <strong>{source.existingJobsUpdated}</strong></span><span>Closed <strong>{source.jobsMarkedClosed}</strong></span></div>
         {source.errors.length > 0 && <p className="digest-source-errors">{source.errors.join('; ')}</p>}
       </li>)}</ol>)}
+    </div>
+    <aside className="digest-edition-notes" aria-label="Discovery run summary">
+      <h2>Run totals</h2>
+      <div className="digest-edition-totals">
+<div><span>Active Verified</span><strong>{digest.summaryCounts.totalActiveJobs}</strong></div>
+      <div><span>Newly discovered</span><strong>{digest.summaryCounts.newlyDiscoveredCount}</strong></div>
+      <div><span>Material changes</span><strong>{digest.summaryCounts.materiallyChangedCount}</strong></div>
+      <div><span>Confirmed Closed</span><strong>{digest.summaryCounts.confirmedClosedCount}</strong></div>
+      <div><span>India eligible</span><strong>{digest.summaryCounts.indiaEligibleCount}</strong></div>
+      <div><span>Experience unknown</span><strong>{digest.summaryCounts.unspecifiedExperienceCount}</strong></div>
+      </div>
     {digest.sourceFailures.length > 0 && <section className="digest-failures"><h2><AlertTriangle size={16} /> Source failures recorded</h2><ul>{digest.sourceFailures.map(failure => <li key={failure.sourceId + ':' + failure.error}><strong>{failure.sourceName}</strong><span>{failure.error}</span></li>)}</ul></section>}
+    </aside>
+    </div>
   </section>
 }

@@ -11,6 +11,7 @@ import {
 import type { JobApplication, ApplicationStage } from '../../types/application'
 
 interface TrackerViewProps {
+  reader?: React.ReactNode
   applications: JobApplication[]
   onUpdateStage: (applicationId: string, stage: ApplicationStage) => void
   onUpdateNotes: (applicationId: string, notes: string) => void
@@ -29,11 +30,14 @@ const STAGES: { id: ApplicationStage; label: string; color: string; description:
 
 export const TrackerView: React.FC<TrackerViewProps> = ({
   applications,
+  reader,
   onUpdateStage,
   onUpdateNotes,
   onDeleteApplication,
   onSelectJob,
 }) => {
+  const [stageFilter, setStageFilter] = useState<ApplicationStage | 'all'>('all')
+  const [currentApplicationId, setCurrentApplicationId] = useState<string | null>(null)
   const [editingNoteId, setEditingNoteId] = useState<string | null>(null)
   const [noteDraft, setNoteDraft] = useState('')
 
@@ -48,6 +52,12 @@ export const TrackerView: React.FC<TrackerViewProps> = ({
     onUpdateNotes(appId, noteDraft)
     setEditingNoteId(null)
   }
+
+  const visibleApplications = stageFilter === 'all'
+    ? applications
+    : applications.filter(app => app.stage === stageFilter)
+  const currentApplication = visibleApplications.find(app => app.id === currentApplicationId)
+    ?? visibleApplications[0]
 
   const activeCount = applications.filter(app => !['rejected', 'archived'].includes(app.stage)).length
 
@@ -64,18 +74,19 @@ export const TrackerView: React.FC<TrackerViewProps> = ({
         </div>
       </header>
 
-      <div className="index-tracker-summary" aria-label="Application stage summary">
+      <nav className="tracker-stage-navigation" aria-label="Application stage summary">
+        <button type="button" aria-pressed={stageFilter === 'all'} onClick={() => setStageFilter('all')}>All applications <strong>{applications.length}</strong></button>
         {STAGES.map(stage => {
           const count = applications.filter(app => app.stage === stage.id).length
           return (
-            <div className="index-tracker-summary-item" key={stage.id}>
+            <button type="button" aria-pressed={stageFilter === stage.id} onClick={() => setStageFilter(stage.id)} key={stage.id}>
               <span className="index-stage-marker" style={{ background: stage.color }} aria-hidden="true" />
               <span>{stage.label}</span>
               <strong>{String(count).padStart(2, '0')}</strong>
-            </div>
+            </button>
           )
         })}
-      </div>
+      </nav>
 
       {applications.length === 0 ? (
         <section className="index-empty-state" aria-labelledby="tracker-empty-title">
@@ -85,8 +96,9 @@ export const TrackerView: React.FC<TrackerViewProps> = ({
           <p>Save a role or add it to the tracker from Discover when you submit an application.</p>
         </section>
       ) : (
-        <div className="index-tracker-board" aria-label="Applications by stage">
-          {STAGES.map(stageObj => {
+        <div className={reader ? "reading-workspace" : undefined}>
+        <div className="tracker-register" aria-label="Applications by stage">
+          {STAGES.filter(stage => stageFilter === 'all' ? applications.some(app => app.stage === stage.id) : stage.id === stageFilter).map(stageObj => {
             const stageApps = applications.filter(app => app.stage === stageObj.id)
             const stageIndex = getStageIndex(stageObj.id)
 
@@ -106,7 +118,7 @@ export const TrackerView: React.FC<TrackerViewProps> = ({
                     <p className="index-tracker-empty">No records</p>
                   ) : (
                     stageApps.map(app => (
-                      <article key={app.id} className="index-tracker-card">
+                      <article key={app.id} className="index-tracker-card" data-active={currentApplication?.id === app.id || undefined}>
                         <header className="index-tracker-card-heading">
                           <div>
                             <p className="job-employer-name">{app.job.employer}</p>
@@ -116,7 +128,8 @@ export const TrackerView: React.FC<TrackerViewProps> = ({
                               </button>
                             </h3>
                           </div>
-                          <button
+                          {currentApplication?.id !== app.id && <button type="button" className="btn-secondary" onClick={() => setCurrentApplicationId(app.id)} aria-label={`Manage application for ${app.job.title}`}>Manage</button>}
+                          {currentApplication?.id === app.id && <button
                             className="btn-ghost index-delete-application"
                             type="button"
                             aria-label={`Delete ${app.job.title} from tracker`}
@@ -124,11 +137,12 @@ export const TrackerView: React.FC<TrackerViewProps> = ({
                             onClick={() => onDeleteApplication(app.id)}
                           >
                             <Trash2 size={15} aria-hidden="true" />
-                          </button>
+                          </button>}
                         </header>
 
                         {app.job.location && <p className="index-tracker-location">{app.job.location}</p>}
 
+                        {currentApplication?.id === app.id && <>
                         <div className="index-tracker-notes">
                           {editingNoteId === app.id ? (
                             <div className="index-note-editor">
@@ -198,6 +212,7 @@ export const TrackerView: React.FC<TrackerViewProps> = ({
                             )}
                           </div>
                         </footer>
+                        </>}
                       </article>
                     ))
                   )}
@@ -205,6 +220,8 @@ export const TrackerView: React.FC<TrackerViewProps> = ({
               </section>
             )
           })}
+        </div>
+        {reader && <aside className="reading-side" aria-label="Job reader">{reader}</aside>}
         </div>
       )}
     </div>
