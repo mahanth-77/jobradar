@@ -2,13 +2,11 @@
 .index-search-hero {
   display: grid;
   gap: 10px;
-  max-width: 1080px;
+  max-width: var(--page-width);
   width: 100%;
   margin: 4px auto 0;
-  padding: clamp(20px, 3vw, 36px);
-  background: var(--bg-surface);
-  border: 1px solid var(--border-medium);
-  border-top: 3px solid var(--text-primary);
+  padding: var(--section-space) 0;
+  border-bottom: 1px solid var(--border-medium);
 }
 .index-search-copy { display: grid; gap: 6px; }
 .index-eyebrow {
@@ -18,7 +16,7 @@
 }
 .index-search-copy h1 {
   color: var(--text-primary);
-  font: 500 clamp(28px, 4vw, 42px)/1.08 var(--font-serif);
+  font: 500 var(--display-size)/1.02 var(--font-serif);
   letter-spacing: -.035em;
 }
 .index-search-copy > p:last-child {
@@ -52,7 +50,7 @@
 }
 .index-search-hero .btn-ghost { min-width: 36px; min-height: 36px; }
 .index-filter-panel {
-  max-width: 1080px;
+  max-width: var(--page-width);
   width: 100%;
   margin: 0 auto;
   border: 0;
@@ -86,7 +84,7 @@
   letter-spacing: .08em;
 }
 .discovery-metrics-bar {
-  max-width: 1080px;
+  max-width: var(--page-width);
   width: 100%;
   margin: 0 auto 4px !important;
   grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
@@ -108,7 +106,7 @@
   background: var(--bg-surface-active) !important;
 }
 .index-results-heading {
-  max-width: 1080px;
+  max-width: var(--page-width);
   width: 100%;
   margin: 0 auto;
   padding: 8px 0;
@@ -117,7 +115,7 @@
 .job-cards-grid {
   display: flex !important;
   flex-direction: column;
-  max-width: 1080px;
+  max-width: var(--page-width);
   width: 100%;
   margin: 0 auto;
   gap: 0 !important;
@@ -201,13 +199,13 @@
 .job-card .badge-status { border-radius: 2px; }
 .index-search-hero + .demo-banner,
 .demo-banner {
-  max-width: 1080px;
+  max-width: var(--page-width);
   width: 100%;
   margin-inline: auto;
   border-radius: 2px;
 }
 .view-content-area > .catalog-notice {
-  max-width: 1080px;
+  max-width: var(--page-width);
   width: 100%;
   margin-inline: auto;
 }
@@ -219,7 +217,7 @@
 }
 @media (max-width: 600px) {
   .view-content-area { padding: 16px 14px; gap: 14px; }
-  .index-search-hero { padding: 20px 16px; }
+  .index-search-hero { padding-block: var(--section-space); }
   .index-search-copy h1 { font-size: 31px; }
   .discovery-metrics-bar { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
   .discovery-metrics-bar .stat-card { border-bottom: 1px solid var(--border-subtle) !important; }
@@ -432,24 +430,6 @@
 
 
 /* Saved and Tracker — consistent Requisition Index records */
-.index-page-intro {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 24px;
-  max-width: 1080px;
-  width: 100%;
-  margin: 4px auto 8px;
-  padding: 8px 0 22px;
-  border-bottom: 1px solid var(--border-medium);
-}
-.index-page-intro > div:first-child { min-width: 0; }
-.index-page-intro h1 {
-  margin-top: 7px;
-  color: var(--text-primary);
-  font: 500 clamp(30px, 4vw, 42px)/1.08 var(--font-serif);
-  letter-spacing: -.035em;
-}
 .index-page-intro > div:first-child > p:last-child {
   max-width: 650px;
   margin-top: 8px;
@@ -480,7 +460,7 @@
   display: flex;
   justify-content: space-between;
   gap: 12px;
-  max-width: 1080px;
+  max-width: var(--page-width);
   width: 100%;
   padding: 10px 0;
   border-bottom: 1px solid var(--border-medium);
@@ -493,7 +473,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  max-width: 1080px;
+  max-width: var(--page-width);
   width: 100%;
   padding: 8px 0;
 }
@@ -505,7 +485,7 @@
 .index-saved-actions > button,
 .index-saved-actions > a { min-height: 44px; }
 .index-saved-list {
-  max-width: 1080px;
+  max-width: var(--page-width);
   width: 100%;
   border-top: 1px solid var(--border-medium);
 }
@@ -586,7 +566,7 @@
   flex-direction: column;
   align-items: flex-start;
   gap: 12px;
-  max-width: 1080px;
+  max-width: var(--page-width);
   width: 100%;
   margin: 28px auto 0;
   padding: clamp(24px, 5vw, 54px);
@@ -608,7 +588,7 @@
 .index-tracker-summary {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
-  max-width: 1080px;
+  max-width: var(--page-width);
   width: 100%;
   margin: 8px auto 22px;
   border-top: 1px solid var(--border-medium);
@@ -639,7 +619,7 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 20px 14px;
-  max-width: 1080px;
+  max-width: var(--page-width);
   width: 100%;
   margin: 0 auto;
 }
@@ -799,7 +779,6 @@
 }
 @media (max-width: 600px) {
   .index-page-intro { align-items: flex-start; }
-  .index-page-intro h1 { font-size: 32px; }
   .index-page-count { padding-left: 12px; }
   .index-page-count strong { font-size: 29px; }
   .index-saved-toolbar { align-items: flex-start; flex-direction: column; }
@@ -844,5 +823,88 @@
   .index-filter-panel .filter-pill-btn {
     min-width: 44px;
     min-height: 44px;
+  }
+}
+
+.discover-scope {
+  width: 100%;
+  max-width: var(--page-width);
+  margin-inline: auto;
+  padding: 10px 14px;
+  background: var(--bg-surface-active);
+  color: var(--text-primary);
+  font-size: 13px;
+}
+
+.job-record-freshness {
+  min-width: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (min-width: 901px) {
+  .job-card > .job-card-footer {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(180px, 25%) minmax(155px, 18%);
+  }
+
+  .job-card-footer > :last-child { justify-self: end; }
+}
+
+.discover-controls {
+  width: 100%;
+  max-width: var(--page-width);
+  margin-inline: auto;
+}
+
+.discover-controls > summary {
+  min-height: var(--control-height);
+  padding: 12px 14px;
+  cursor: pointer;
+  color: var(--text-primary);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-medium);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.discover-controls > summary > span {
+  float: right;
+  color: var(--accent-cyan);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.discover-controls[open] > summary {
+  margin-bottom: 12px;
+}
+
+.discover-controls .stat-card > div {
+  color: var(--text-primary) !important;
+}
+
+/* Keep the listing title readable even when a role carries several labels. */
+.job-card > .job-card-header {
+  flex-basis: 100%;
+}
+
+.job-card > .job-pill-row {
+  flex: 1 1 380px;
+}
+
+.job-card .job-title-text {
+  font-size: clamp(20px, 2vw, 26px);
+}
+
+.job-card > .job-description-excerpt {
+  flex-basis: 260px;
+}
+
+@media (max-width: 600px) {
+  .job-card-footer {
+    flex-wrap: wrap;
+  }
+
+  .job-record-freshness {
+    flex-basis: 100%;
   }
 }

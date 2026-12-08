@@ -80,7 +80,7 @@ export const TopNavbar: React.FC<TopNavbarProps> = ({
         >
           <Menu size={18} />
         </button>
-        <h1 className="page-title">{TAB_TITLES[activeTab]}</h1>
+        <span className="page-title">{TAB_TITLES[activeTab]}</span>
       </div>
 
       <div className="top-metrics-cluster">

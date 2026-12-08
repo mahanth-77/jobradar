@@ -55,9 +55,8 @@ export const TrackerView: React.FC<TrackerViewProps> = ({
     <div className="view-content-area index-tracker-view">
       <header className="index-page-intro">
         <div>
-          <p className="index-eyebrow">APPLICATION RECORDS / 02</p>
           <h1>Application tracker</h1>
-          <p>A private working record of the roles you are pursuing, the stage they have reached, and your follow-ups.</p>
+          <p>Update application stages and keep notes on your next steps.</p>
         </div>
         <div className="index-page-count" aria-label={`${activeCount} active applications`}>
           <strong>{String(activeCount).padStart(2, '0')}</strong>

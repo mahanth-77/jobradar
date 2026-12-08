@@ -4,7 +4,6 @@ import {
   SlidersHorizontal,
   X,
   RotateCcw,
-  AlertCircle,
 } from 'lucide-react'
 import type {
   JobListing,
@@ -66,11 +65,11 @@ const REMOTE_OPTIONS: { id: RemoteEligibility; label: string }[] = [
 ]
 
 const FRESHER_CATEGORY_OPTIONS: { id: FresherCategory; label: string }[] = [
-  { id: 'confirmed_fresher_new_grad', label: '🎓 Confirmed fresher/new-grad' },
-  { id: 'confirmed_0_to_2_yoe', label: '💼 Early-career — experience required' },
-  { id: 'eligible_internship', label: '🎒 Internship — enrollment required' },
-  { id: 'experience_not_specified', label: '❓ Experience not specified' },
-  { id: 'not_fresher_eligible', label: '🚫 Not Fresher-Eligible' },
+  { id: 'confirmed_fresher_new_grad', label: 'Confirmed fresher/new-grad' },
+  { id: 'confirmed_0_to_2_yoe', label: 'Early-career — experience required' },
+  { id: 'eligible_internship', label: 'Internship — enrollment required' },
+  { id: 'experience_not_specified', label: 'Experience not specified' },
+  { id: 'not_fresher_eligible', label: 'Not Fresher-Eligible' },
 ]
 
 export const DiscoverView: React.FC<DiscoverViewProps> = ({
@@ -447,9 +446,8 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
       {catalogNotice}
       <section className="index-search-hero" aria-labelledby="index-search-title">
         <div className="index-search-copy">
-          <p className="index-eyebrow">THE REQUISITION INDEX</p>
-          <h1 id="index-search-title">Find your next opportunity.</h1>
-          <p>Search software engineering roles by title, employer, location, or skill.</p>
+          <h1 id="index-search-title">Software engineering jobs</h1>
+          <p>Explore roles across employers, locations, and experience levels.</p>
         </div>
         <label className="index-search-label" htmlFor="job-search-input">Search opportunities</label>
         <div className="search-input-wrapper">
@@ -457,7 +455,7 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
           <input
             type="text"
             className="search-input"
-            placeholder="Search roles, employers, skills (e.g. Java, Google, React, Docker)..."
+            placeholder="Search titles, employers, locations, or skills"
             value={searchQuery}
             onChange={e => setSearchQuery(e.target.value)}
             id="job-search-input"
@@ -474,27 +472,16 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
           )}
         </div>
       </section>
-      {/* URL Audit & Integrity Banner */}
-      <div className="demo-banner">
-        <div className="demo-banner-left">
-          <AlertCircle size={16} />
-          <span>
-            {onlyTargetCriteria ? (
-              <>
-                <strong>Early-career jobs only:</strong> Showing {filteredJobs.length} software opportunities that match the early-career filter (0–2 YOE, 2026 graduates, SWE internships, and experience-not-specified roles). Senior and manual-review roles are hidden while this filter is on.
-              </>
-            ) : (
-              <>
-                <strong>All software jobs:</strong> Showing {filteredJobs.length} software engineering records across all experience levels, graduation years, and seniority. Experience is a filter, not a default exclusion.
-              </>
-            )}
-          </span>
-        </div>
-        <span className="font-mono" style={{ fontSize: '11px', opacity: 0.8 }}>
-          {filteredJobs.length} of {jobs.length} roles shown
-        </span>
-      </div>
-
+      {onlyTargetCriteria && (
+        <p className="discover-scope" role="status">
+          Early-career filter active. Includes internships and roles with unspecified experience. Senior and manual-review roles are hidden.
+        </p>
+      )}
+      <details className="discover-controls">
+        <summary>
+          Filters and coverage
+          {hasActiveFilters && <span>Filters active</span>}
+        </summary>
       {/* Opportunity metrics: secondary to search and results */}
       <div
         className="discovery-metrics-bar"
@@ -551,7 +538,7 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
             textAlign: 'left',
           }}
         >
-          <div style={{ fontSize: '10.5px', color: 'var(--accent-cyan)', textTransform: 'uppercase', fontWeight: 600 }}>🎓 2026 Batch Eligible</div>
+          <div style={{ fontSize: '10.5px', color: 'var(--accent-cyan)', textTransform: 'uppercase', fontWeight: 600 }}>2026 Batch Eligible</div>
           <div style={{ fontSize: '18px', fontWeight: 700, color: 'var(--accent-cyan)', marginTop: '2px' }}>{metrics.graduates2026}</div>
           <div style={{ fontSize: '10px', color: 'var(--text-muted)' }}>Class of 2026 / Campus</div>
         </button>
@@ -661,7 +648,7 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
             textAlign: 'left',
           }}
         >
-          <div style={{ fontSize: '10.5px', color: '#34d399', textTransform: 'uppercase', fontWeight: 600 }}>🇮🇳 Open in India</div>
+          <div style={{ fontSize: '10.5px', color: '#34d399', textTransform: 'uppercase', fontWeight: 600 }}>Open in India</div>
           <div style={{ fontSize: '18px', fontWeight: 700, color: '#34d399', marginTop: '2px' }}>{metrics.indiaExplicit}</div>
           <div style={{ fontSize: '10px', color: 'var(--text-muted)' }}>On-Site, Hybrid, Remote</div>
         </button>
@@ -683,7 +670,7 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
             textAlign: 'left',
           }}
         >
-          <div style={{ fontSize: '10.5px', color: 'var(--accent-cyan)', textTransform: 'uppercase', fontWeight: 600 }}>🌐 Worldwide Remote</div>
+          <div style={{ fontSize: '10.5px', color: 'var(--accent-cyan)', textTransform: 'uppercase', fontWeight: 600 }}>Worldwide Remote</div>
           <div style={{ fontSize: '18px', fontWeight: 700, color: 'var(--accent-cyan)', marginTop: '2px' }}>{metrics.worldwideRemoteIndia}</div>
           <div style={{ fontSize: '10px', color: 'var(--text-muted)' }}>Confirmed open to India</div>
         </button>
@@ -728,7 +715,7 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
               borderColor: only2026Graduates ? 'var(--accent-cyan)' : undefined,
             }}
           >
-            🎓 2026 Graduates ({metrics.graduates2026})
+            2026 Graduates ({metrics.graduates2026})
           </button>
           <button
             type="button"
@@ -738,7 +725,7 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
               setCurrentPage(1)
             }}
           >
-            🐣 Freshers (0 YOE) ({confirmedFresher})
+            Freshers (0 YOE) ({confirmedFresher})
           </button>
           <button
             type="button"
@@ -748,7 +735,7 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
               setCurrentPage(1)
             }}
           >
-            💼 0–2 YOE ({metrics.confirmed0to2})
+            0–2 YOE ({metrics.confirmed0to2})
           </button>
           <button
             type="button"
@@ -758,7 +745,7 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
               setCurrentPage(1)
             }}
           >
-            🎒 Internships ({eligibleInternships})
+            Internships ({eligibleInternships})
           </button>
           <button
             type="button"
@@ -768,35 +755,35 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
               setCurrentPage(1)
             }}
           >
-            ❓ Exp. Unspecified ({metrics.unspecifiedExp})
+            Exp. Unspecified ({metrics.unspecifiedExp})
           </button>
           <button
             type="button"
             className={`filter-pill-btn ${onlyJavaSpringBoot ? 'active' : ''}`}
             onClick={() => setOnlyJavaSpringBoot(!onlyJavaSpringBoot)}
           >
-            ☕ Java & Spring Boot
+            Java & Spring Boot
           </button>
           <button
             type="button"
             className={`filter-pill-btn ${onlyIndiaEligible ? 'active' : ''}`}
             onClick={() => setOnlyIndiaEligible(!onlyIndiaEligible)}
           >
-            🇮🇳 India & Remote
+            India & Remote
           </button>
           <button
             type="button"
             className={`filter-pill-btn ${only2026OrFresher ? 'active' : ''}`}
             onClick={() => setOnly2026OrFresher(!only2026OrFresher)}
           >
-            🎓 2026 Batch & Freshers
+            2026 Batch & Freshers
           </button>
           <button
             type="button"
             className={`filter-pill-btn ${selectedType === 'full_time' ? 'active' : ''}`}
             onClick={() => setSelectedType(prev => (prev === 'full_time' ? 'all' : 'full_time'))}
           >
-            🏢 Full-Time Roles
+            Full-Time Roles
           </button>
         </div>
         <div>
@@ -885,7 +872,7 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
               onClick={() => setOnly2026OrFresher(!only2026OrFresher)}
               title="Shortcut to show only 2026 Graduate or Fresher eligible listings"
             >
-              🎓 2026 / Fresher Only
+              2026 / Fresher Only
             </button>
 
             <button
@@ -893,7 +880,7 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
               onClick={() => setOnlyIndiaEligible(!onlyIndiaEligible)}
               title="Filter to roles legal and available to candidates based in India"
             >
-              🇮🇳 India Eligible
+              India Eligible
             </button>
 
             <button
@@ -901,7 +888,7 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
               onClick={() => setOnlyExactJobPages(!onlyExactJobPages)}
               title="Filter strictly to confirmed exact job posting pages"
             >
-              🎯 Direct Job Links Only
+              Direct Job Links Only
             </button>
 
             <button
@@ -910,7 +897,7 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
               title="Show only live ingested jobs from official APIs"
               style={provenanceFilter === 'live' ? { background: 'rgba(56, 189, 248, 0.2)', borderColor: 'var(--accent-cyan)', color: 'var(--accent-cyan)' } : {}}
             >
-              📡 Live API ({liveCount})
+              Live API ({liveCount})
             </button>
 
             <button
@@ -918,7 +905,7 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
               onClick={() => setProvenanceFilter(provenanceFilter === 'sample' ? 'all' : 'sample')}
               title="Show only demonstration records"
             >
-              📋 Demo Data ({sampleCount})
+              Demo Data ({sampleCount})
             </button>
 
             <button
@@ -967,10 +954,12 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
         </div>
       </section>
 
+      </details>
+
       {/* Result Count and Active Indicators */}
       <div className="index-results-heading" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
         <div style={{ fontSize: '13px', color: 'var(--text-secondary)' }}>
-          Showing <strong>{filteredJobs.length}</strong> matching software engineering opportunities
+          {filteredJobs.length} of {jobs.length} roles shown
         </div>
         {hasActiveFilters && (
           <div style={{ fontSize: '12px', color: 'var(--accent-cyan)' }}>

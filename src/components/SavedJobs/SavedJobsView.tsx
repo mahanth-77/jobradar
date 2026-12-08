@@ -38,7 +38,6 @@ export const SavedJobsView: React.FC<SavedJobsViewProps> = ({
     <div className="view-content-area index-saved-view">
       <header className="index-page-intro">
         <div>
-          <p className="index-eyebrow">YOUR SHORTLIST / 01</p>
           <h1>Saved opportunities</h1>
           <p>Roles worth a closer look. Keep your shortlist separate from applications in progress.</p>
         </div>
@@ -49,7 +48,7 @@ export const SavedJobsView: React.FC<SavedJobsViewProps> = ({
       </header>
 
       <div className="index-section-rule">
-        <span>BOOKMARKED ROLES</span>
+        <span>Saved roles</span>
         <span>{savedJobs.length} {savedJobs.length === 1 ? 'RECORD' : 'RECORDS'}</span>
       </div>
 

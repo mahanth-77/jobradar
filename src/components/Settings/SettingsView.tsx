@@ -55,15 +55,13 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
 
   return (
     <div className="view-content-area requisition-settings-view">
-      <header className="settings-page-intro">
+      <header className="index-page-intro settings-page-intro">
         <div>
-          <p className="settings-eyebrow">ACCOUNT / PREFERENCES</p>
-          <h2>Settings</h2>
+          <h1>Settings</h1>
           <p className="settings-intro-copy">
             Set the candidate criteria used by your JobRadar profile. Review how this browser stores your personal data before making changes.
           </p>
         </div>
-        <span className="settings-record-mark" aria-hidden="true">JR / 08</span>
       </header>
 
       <form className="settings-section settings-preferences" onSubmit={handleSavePreferences}>
