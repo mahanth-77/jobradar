@@ -61,6 +61,18 @@ describe('LocalJobRepository', () => {
     expect(savedAfter.includes(testJobId)).toBe(!wasSavedInitially)
   })
 
+  it('persists the first applied date through creation and later stage changes', async () => {
+    const tracked = new Set((await repo.getApplications()).map(app => app.jobId))
+    const job = (await repo.getJobs()).find(job => !tracked.has(job.id))!
+    const app = await repo.saveOrUpdateApplication({ jobId: job.id, stage: 'applied', notes: 'Keep this' })
+    expect(Date.parse(app.appliedAt!)).toBeGreaterThan(0)
+    await repo.updateApplicationStage(app.id, 'interviewing')
+    await repo.saveOrUpdateApplication({ jobId: job.id, stage: 'applied' })
+    expect(await new LocalJobRepository().getApplicationByJobId(job.id)).toMatchObject({
+      appliedAt: app.appliedAt, notes: 'Keep this', stage: 'applied',
+    })
+  })
+
   it('updates application pipeline stages accurately', async () => {
     const apps = await repo.getApplications()
     const targetApp = apps[0]
