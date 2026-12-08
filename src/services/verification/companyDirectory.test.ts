@@ -110,8 +110,8 @@ describe('Company Directory Comprehensive Audit & Verification', () => {
     }
 
     expect(companyVerifiedCount).toBe(452); // All confirmed real organizations
-    expect(automatedScanCount).toBe(102);   // 102 companies with operational API connectors (Greenhouse, SmartRecruiters, Workday, Ashby, Lever)
-    expect(manualLinkOnlyCount).toBe(350);  // Remaining manual portal link companies (324 careers-link-only + 20 blocked + 5 endpoint-unavailable + 1 recheck = 350)
+    expect(automatedScanCount).toBe(103);   // 103 companies with operational API connectors (Greenhouse, SmartRecruiters, Workday, Ashby, Lever)
+    expect(manualLinkOnlyCount).toBe(349);  // Remaining manual portal link companies (323 careers-link-only + 20 blocked + 5 endpoint-unavailable + 1 recheck = 349)
   });
 
   it('marks unverified careers pages transparently', () => {

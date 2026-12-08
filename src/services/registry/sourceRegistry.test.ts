@@ -1,4 +1,7 @@
 import { describe, it, expect, vi } from 'vitest'
+import canonicalInventory from '../../data/canonicalCompanyInventory.json'
+import type { CanonicalCompanyRecord } from '../../types/canonicalCompany'
+import { resolveScanAttribution } from './companyCoverage'
 import {
   EMPLOYER_SOURCE_REGISTRY,
   convertDefToJobSource,
@@ -19,6 +22,60 @@ describe('Employer Source Registry & Automated Discovery', () => {
 
     const thoughtworks = EMPLOYER_SOURCE_REGISTRY.find(r => r.id === 'src-gh-thoughtworks')!
     expect(thoughtworks.verifiedWorking).toBe(false)
+  })
+
+  it('scans Zynga through its verified Greenhouse board and attributes jobs to the canonical company', async () => {
+    const zynga = EMPLOYER_SOURCE_REGISTRY.find(source => source.id === 'src-gh-zynga')!
+    expect(zynga).toMatchObject({
+      companyName: 'Zynga',
+      platform: 'greenhouse',
+      boardToken: 'zyngacareers',
+      verifiedWorking: true,
+    })
+    const applicationUrl = 'https://job-boards.greenhouse.io/zyngacareers/jobs/6241750004'
+    const mockFetch = vi.fn<typeof fetch>().mockResolvedValue(Response.json({
+      jobs: [{
+        id: 6241750004,
+        title: 'Senior Software Engineer II',
+        absolute_url: applicationUrl,
+        location: { name: 'Bengaluru, India' },
+        content: 'Build and maintain production software systems.',
+      }],
+      meta: { total: 1 },
+    }))
+
+    const connector = createConnectorForSource(zynga, mockFetch)
+    const result = await connector.fetchListings()
+    expect(mockFetch).toHaveBeenCalledWith(
+      'https://boards-api.greenhouse.io/v1/boards/zyngacareers/jobs?content=true',
+      expect.objectContaining({ cache: 'no-store' })
+    )
+    expect(result.errors).toEqual([])
+    expect(result.freshListingSourceId).toBe(zynga.id)
+    expect(result.validListings).toMatchObject([{
+      sourceId: zynga.id,
+      sourceJobId: '6241750004',
+      employerApplyUrl: applicationUrl + '#app',
+    }])
+    expect(resolveScanAttribution(
+      {
+        sourceId: result.sourceId,
+        companyName: connector.sourceInfo.name,
+        platform: connector.sourceInfo.type,
+        atsPlatform: zynga.platform,
+        outcome: 'success',
+        itemsProcessed: result.itemsProcessed,
+        relevantSWECount: result.validListings.length,
+        strictlyEligibleCount: 0,
+        durationMs: result.durationMs,
+        lastSuccessfulScan: null,
+      },
+      EMPLOYER_SOURCE_REGISTRY,
+      canonicalInventory as CanonicalCompanyRecord[]
+    )).toMatchObject({
+      kind: 'canonical',
+      company: { id: 'comp-zynga', atsProvider: 'greenhouse', scanningStatus: 'Automated scanning enabled' },
+    })
   })
 
   it('limits Sony Workday source metadata to its verified Europe board', () => {
