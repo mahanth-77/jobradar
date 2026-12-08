@@ -64,7 +64,11 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
         </div>
       </header>
 
-      <form className="settings-section settings-preferences" onSubmit={handleSavePreferences}>
+      <nav className="settings-jump" aria-label="Settings sections">
+        <a href="#discovery-preferences">Discovery preferences</a>
+        <a href="#local-data">Local data</a>
+      </nav>
+      <form id="discovery-preferences" className="settings-section settings-preferences" onSubmit={handleSavePreferences}>
         <div className="settings-section-heading">
           <div className="settings-section-icon"><UserRound size={17} aria-hidden="true" /></div>
           <div>
@@ -157,7 +161,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
         </div>
       </form>
 
-      <section className="settings-section settings-storage" aria-labelledby="settings-storage-title">
+      <section id="local-data" className="settings-section settings-storage" aria-labelledby="settings-storage-title">
         <div className="settings-section-heading">
           <div className="settings-section-icon"><Database size={17} aria-hidden="true" /></div>
           <div>

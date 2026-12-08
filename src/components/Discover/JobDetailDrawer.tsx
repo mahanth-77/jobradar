@@ -30,6 +30,7 @@ import { JobFreshness } from './JobFreshness'
 interface JobDetailDrawerProps {
   job: JobListing | null
   isOpen: boolean
+  inline?: boolean
   isSaved: boolean
   onClose: () => void
   onToggleSave: (jobId: string) => void
@@ -39,6 +40,7 @@ interface JobDetailDrawerProps {
 export const JobDetailDrawer: React.FC<JobDetailDrawerProps> = ({
   job,
   isOpen,
+  inline = false,
   isSaved,
   onClose,
   onToggleSave,
@@ -67,7 +69,7 @@ export const JobDetailDrawer: React.FC<JobDetailDrawerProps> = ({
         onCloseRef.current()
         return
       }
-      if (event.key !== 'Tab' || !panel) return
+      if (inline || event.key !== 'Tab' || !panel) return
 
       const focusable = Array.from(panel.querySelectorAll<HTMLElement>(
         'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
@@ -94,7 +96,7 @@ export const JobDetailDrawer: React.FC<JobDetailDrawerProps> = ({
       document.removeEventListener('keydown', handleKeyDown)
       previousActiveElement?.focus()
     }
-  }, [isOpen, job?.id])
+  }, [isOpen, job?.id, inline])
 
   if (!isOpen || !job) return null
 
@@ -123,14 +125,14 @@ export const JobDetailDrawer: React.FC<JobDetailDrawerProps> = ({
   )
 
   return (
-    <div className="drawer-backdrop job-detail-backdrop" onClick={onClose}>
+    <div className={inline ? "job-reader-inline" : "drawer-backdrop job-detail-backdrop"} onClick={inline ? undefined : onClose}>
       <aside
         className="drawer-panel job-detail-panel"
         ref={panelRef}
         tabIndex={-1}
         onClick={e => e.stopPropagation()}
-        role="dialog"
-        aria-modal="true"
+        role={inline ? "region" : "dialog"}
+        aria-modal={inline ? undefined : true}
         aria-labelledby="job-detail-title"
       >
         <div className="drawer-header job-detail-header">

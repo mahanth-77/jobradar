@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react'
+import React, { useState, useMemo, useCallback, useRef } from 'react'
 import {
   Building2,
   ExternalLink,
@@ -34,7 +34,7 @@ interface SourcesViewProps {
   sources: JobSource[]
   jobs?: JobListing[]
   onSyncSource?: (sourceId: string) => Promise<void>
-  onTriggerFullScan?: () => Promise<unknown>
+  onTriggerFullScan?: () => Promise<{ outcome: string; newJobsAdded: number; validJobsIngested: number } | void>
 }
 
 const CATEGORY_LABELS: Record<EmployerCategory, string> = {
@@ -74,12 +74,18 @@ export const SourcesView: React.FC<SourcesViewProps> = ({
   const [activeTab, setActiveTab] = useState<'scanners' | 'directory'>('scanners')
 
   // Scanners Tab State
+  const focusMobileRecord = useCallback((node: HTMLElement | null) => {
+    if (node && window.matchMedia?.('(max-width: 680px)').matches) node.focus()
+  }, [])
+  const sourceTrigger = useRef<HTMLButtonElement>(null)
+  const [selectedSourceId, setSelectedSourceId] = useState<string | null>(null)
   const [scannerSearch, setScannerSearch] = useState('')
   const [selectedCategory, setSelectedCategory] = useState<EmployerCategory | 'all'>('all')
   const [selectedPlatform, setSelectedPlatform] = useState<ATSPlatform | 'all'>('all')
   const [onlyIndiaHiring, setOnlyIndiaHiring] = useState(false)
   const [syncingSourceId, setSyncingSourceId] = useState<string | null>(null)
   const [isFullSyncing, setIsFullSyncing] = useState(false)
+  const [fullScanMessage, setFullScanMessage] = useState('')
   const [syncMessage, setSyncMessage] = useState<{ sourceId: string; text: string } | null>(null)
 
   // Directory Tab State
@@ -131,7 +137,6 @@ export const SourcesView: React.FC<SourcesViewProps> = ({
   }, [jobs])
 
   // Aggregated metrics for Scanners Tab
-  const totalDiscoveredCompanies = EMPLOYER_SOURCE_REGISTRY.length
   const verifiedWorkingIntegrations = EMPLOYER_SOURCE_REGISTRY.filter(r => r.verifiedWorking).length
   const uniqueCatalogedJobs = jobs.length
   const currentOpenJobs = jobs.filter(j => j.verificationStatus === 'Verified').length
@@ -265,10 +270,16 @@ export const SourcesView: React.FC<SourcesViewProps> = ({
   }
 
   const handleTriggerFullScan = async () => {
-    if (!onTriggerFullScan) return
+    if (!onTriggerFullScan || !window.confirm('JobRadar loads the published catalog automatically. This optional scan contacts enabled public ATS sources and updates this browser only. Continue?')) return
     setIsFullSyncing(true)
+    setFullScanMessage('Syncing enabled sources…')
     try {
-      await onTriggerFullScan()
+      const result = await onTriggerFullScan()
+      setFullScanMessage(result?.outcome === 'failed' ? 'Source sync failed'
+        : result?.newJobsAdded ? `Source sync added +${result.newJobsAdded} jobs`
+        : `Source sync reviewed ${result?.validJobsIngested ?? 0} jobs`)
+    } catch {
+      setFullScanMessage('Source sync failed')
     } finally {
       setIsFullSyncing(false)
     }
@@ -634,6 +645,9 @@ export const SourcesView: React.FC<SourcesViewProps> = ({
     )
   }
 
+  const selectedSource = filteredEmployers.find(source => source.id === selectedSourceId)
+  const selectedHealth = selectedSource && sourceStatsMap.get(selectedSource.id)
+
   return (
     <div className="view-content-area requisition-source-view" style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
       <header className="index-page-intro source-intro">
@@ -650,92 +664,104 @@ export const SourcesView: React.FC<SourcesViewProps> = ({
             style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '9px 16px', cursor: 'pointer' }}
           >
             <RefreshCw size={14} className={isFullSyncing ? 'spin' : ''} />
-            <span>{isFullSyncing ? 'Scanning All Sources...' : `Scan All ${totalDiscoveredCompanies} Sources`}</span>
+            <span>{isFullSyncing ? 'Scanning all sources…' : 'Sync All Sources'}</span>
           </button>
         )}
       </header>
 
-      {/* Primary Tab Navigation */}
-      <div
-        style={{
-          display: 'flex',
-          gap: '10px',
-          borderBottom: '1px solid var(--border-color)',
-          paddingBottom: '8px',
-        }}
-      >
-        <button
-          onClick={() => setActiveTab('scanners')}
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            gap: '8px',
-            padding: '10px 18px',
-            borderRadius: '8px',
-            border: activeTab === 'scanners' ? '1px solid var(--primary-accent)' : '1px solid transparent',
-            background: activeTab === 'scanners' ? 'rgba(59, 130, 246, 0.12)' : 'var(--bg-surface)',
-            color: activeTab === 'scanners' ? 'var(--text-primary)' : 'var(--text-muted)',
-            fontWeight: 700,
-            fontSize: '13.5px',
-            cursor: 'pointer',
-            transition: 'all 0.2s ease',
-          }}
-        >
-          <Radio size={15} style={{ color: activeTab === 'scanners' ? '#3b82f6' : 'inherit' }} />
-          <span>Source registry</span>
-          <span
-            style={{
-              padding: '2px 8px',
-              borderRadius: '12px',
-              background: activeTab === 'scanners' ? '#3b82f6' : 'var(--border-color)',
-              color: '#fff',
-              fontSize: '11px',
-              fontWeight: 800,
-            }}
-          >
-            {EMPLOYER_SOURCE_REGISTRY.length}
-          </span>
-        </button>
+      {fullScanMessage && <p className="source-scan-feedback" role="status">{fullScanMessage}</p>}
 
-        <button
-          onClick={() => setActiveTab('directory')}
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            gap: '8px',
-            padding: '10px 18px',
-            borderRadius: '8px',
-            border: activeTab === 'directory' ? '1px solid #10b981' : '1px solid transparent',
-            background: activeTab === 'directory' ? 'rgba(16, 185, 129, 0.12)' : 'var(--bg-surface)',
-            color: activeTab === 'directory' ? 'var(--text-primary)' : 'var(--text-muted)',
-            fontWeight: 700,
-            fontSize: '13.5px',
-            cursor: 'pointer',
-            transition: 'all 0.2s ease',
-          }}
-        >
-          <Building2 size={15} style={{ color: activeTab === 'directory' ? '#10b981' : 'inherit' }} />
-          <span>Complete Employer Inventory (Sections A–N)</span>
-          <span
-            style={{
-              padding: '2px 8px',
-              borderRadius: '12px',
-              background: activeTab === 'directory' ? '#10b981' : 'var(--border-color)',
-              color: '#fff',
-              fontSize: '11px',
-              fontWeight: 800,
-            }}
-          >
-            452 Canonical / 469 Raw
-          </span>
+      <nav className="source-modes" aria-label="Source views">
+        <button type="button" aria-pressed={activeTab === 'scanners'} onClick={() => setActiveTab('scanners')}>
+          <Radio size={15} aria-hidden="true" /> <span>Source registry</span>
+          <strong>{EMPLOYER_SOURCE_REGISTRY.length}</strong>
         </button>
-      </div>
+        <button type="button" aria-pressed={activeTab === 'directory'} onClick={() => setActiveTab('directory')}>
+          <Building2 size={15} aria-hidden="true" /> <span>Employer inventory</span>
+          <strong>{canonicalInventory.length}</strong>
+        </button>
+      </nav>
 
       {/* ============================================================== */}
       {/* TAB 1: ACTIVE LIVE SCANNERS                                   */}
       {/* ============================================================== */}
       {activeTab === 'scanners' && (
         <>
+          {/* Employer Registry Filter Bar */}
+          <div
+            style={{
+              display: 'flex',
+              flexDirection: 'column',
+              gap: '12px',
+              padding: '16px 20px',
+              background: 'var(--bg-surface)',
+              borderRadius: '10px',
+              border: '1px solid var(--border-color)',
+            }}
+          >
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', alignItems: 'center', justifyContent: 'space-between' }}>
+              <div style={{ position: 'relative', flex: '1 1 240px', maxWidth: '380px' }}>
+                <Search
+                  size={15}
+                  style={{ position: 'absolute', left: '10px', top: '50%', transform: 'translateY(-50%)', color: 'var(--text-muted)' }}
+                />
+                <input
+                  type="text"
+                  aria-label="Search employer sources" placeholder="Search employer, location, or board token..."
+                  value={scannerSearch}
+                  onChange={e => setScannerSearch(e.target.value)}
+                  className="input-search"
+                  style={{ paddingLeft: '32px', width: '100%', fontSize: '13px' }}
+                />
+              </div>
+
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', alignItems: 'center' }}>
+                <button
+                  onClick={() => setOnlyIndiaHiring(!onlyIndiaHiring)}
+                  className={`filter-chip ${onlyIndiaHiring ? 'active' : ''}`}
+                  style={{ fontSize: '12px', padding: '5px 10px', cursor: 'pointer' }}
+                >
+                  🇮🇳 India Hiring Only
+                </button>
+
+                <select
+                  value={selectedPlatform}
+                  onChange={e => setSelectedPlatform(e.target.value as ATSPlatform | 'all')}
+                  className="select-filter"
+                  style={{ fontSize: '12px', padding: '5px 10px' }}
+                >
+                  <option value="all">All ATS Platforms</option>
+                  <option value="greenhouse">Greenhouse Only</option>
+                  <option value="lever">Lever Only</option>
+                  <option value="ashby">Ashby Only</option>
+                </select>
+              </div>
+            </div>
+
+            {/* Sector Filter Chips */}
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
+              <button
+                onClick={() => setSelectedCategory('all')}
+                className={`filter-chip ${selectedCategory === 'all' ? 'active' : ''}`}
+                style={{ fontSize: '11.5px', padding: '4px 10px', cursor: 'pointer' }}
+              >
+                All Sectors ({EMPLOYER_SOURCE_REGISTRY.length})
+              </button>
+              {(Object.keys(CATEGORY_LABELS) as EmployerCategory[]).map(cat => (
+                <button
+                  key={cat}
+                  onClick={() => setSelectedCategory(cat)}
+                  className={`filter-chip ${selectedCategory === cat ? 'active' : ''}`}
+                  style={{ fontSize: '11.5px', padding: '4px 10px', cursor: 'pointer' }}
+                >
+                  {CATEGORY_LABELS[cat]} ({EMPLOYER_SOURCE_REGISTRY.filter(r => r.category === cat).length})
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <details className="operations-coverage">
+            <summary>Coverage and connector breakdown</summary>
           {/* KPI Cards Grid */}
           <div
             style={{
@@ -914,79 +940,24 @@ export const SourcesView: React.FC<SourcesViewProps> = ({
             </div>
           </div>
 
-          {/* Employer Registry Filter Bar */}
-          <div
-            style={{
-              display: 'flex',
-              flexDirection: 'column',
-              gap: '12px',
-              padding: '16px 20px',
-              background: 'var(--bg-surface)',
-              borderRadius: '10px',
-              border: '1px solid var(--border-color)',
-            }}
-          >
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', alignItems: 'center', justifyContent: 'space-between' }}>
-              <div style={{ position: 'relative', flex: '1 1 240px', maxWidth: '380px' }}>
-                <Search
-                  size={15}
-                  style={{ position: 'absolute', left: '10px', top: '50%', transform: 'translateY(-50%)', color: 'var(--text-muted)' }}
-                />
-                <input
-                  type="text"
-                  aria-label="Search employer sources" placeholder="Search employer, location, or board token..."
-                  value={scannerSearch}
-                  onChange={e => setScannerSearch(e.target.value)}
-                  className="input-search"
-                  style={{ paddingLeft: '32px', width: '100%', fontSize: '13px' }}
-                />
-              </div>
-
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', alignItems: 'center' }}>
-                <button
-                  onClick={() => setOnlyIndiaHiring(!onlyIndiaHiring)}
-                  className={`filter-chip ${onlyIndiaHiring ? 'active' : ''}`}
-                  style={{ fontSize: '12px', padding: '5px 10px', cursor: 'pointer' }}
-                >
-                  🇮🇳 India Hiring Only
-                </button>
-
-                <select
-                  value={selectedPlatform}
-                  onChange={e => setSelectedPlatform(e.target.value as ATSPlatform | 'all')}
-                  className="select-filter"
-                  style={{ fontSize: '12px', padding: '5px 10px' }}
-                >
-                  <option value="all">All ATS Platforms</option>
-                  <option value="greenhouse">Greenhouse Only</option>
-                  <option value="lever">Lever Only</option>
-                  <option value="ashby">Ashby Only</option>
-                </select>
-              </div>
-            </div>
-
-            {/* Sector Filter Chips */}
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
-              <button
-                onClick={() => setSelectedCategory('all')}
-                className={`filter-chip ${selectedCategory === 'all' ? 'active' : ''}`}
-                style={{ fontSize: '11.5px', padding: '4px 10px', cursor: 'pointer' }}
-              >
-                All Sectors ({EMPLOYER_SOURCE_REGISTRY.length})
-              </button>
-              {(Object.keys(CATEGORY_LABELS) as EmployerCategory[]).map(cat => (
-                <button
-                  key={cat}
-                  onClick={() => setSelectedCategory(cat)}
-                  className={`filter-chip ${selectedCategory === cat ? 'active' : ''}`}
-                  style={{ fontSize: '11.5px', padding: '4px 10px', cursor: 'pointer' }}
-                >
-                  {CATEGORY_LABELS[cat]} ({EMPLOYER_SOURCE_REGISTRY.filter(r => r.category === cat).length})
-                </button>
-              ))}
-            </div>
-          </div>
-
+          </details>
+          <div className="operations-registry">
+          {selectedSource && <aside className="source-record" aria-label="Source details" tabIndex={-1} key={selectedSource.id} ref={focusMobileRecord}>
+            <button type="button" className="btn-secondary" onClick={() => { setSelectedSourceId(null); sourceTrigger.current?.focus() }}>Close source details</button>
+            <h2>{selectedSource.companyName}</h2>
+            <p>{selectedSource.platform} · {CATEGORY_LABELS[selectedSource.category]}</p>
+            {renderStatusBadge(selectedHealth?.status)}
+            <dl className="run-evidence">
+              <div><dt>Last attempted</dt><dd>{selectedHealth?.lastAttemptedAt ? new Date(selectedHealth.lastAttemptedAt).toLocaleString() : 'No recorded attempt'}</dd></div>
+              <div><dt>Last outcome</dt><dd>{selectedHealth?.lastOutcome ?? 'No recorded outcome'}</dd></div>
+              <div><dt>Last successful sync</dt><dd>{selectedHealth?.lastSyncAt ? new Date(selectedHealth.lastSyncAt).toLocaleString() : 'No recorded sync'}</dd></div>
+            </dl>
+            {selectedHealth?.lastErrorDetails && <p>{selectedHealth.lastErrorDetails}</p>}
+            {selectedHealth?.coverageGaps && <p>{selectedHealth.coverageGaps}</p>}
+            <a href={selectedSource.careersUrl} target="_blank" rel="noopener noreferrer">Official careers site</a>
+            {onSyncSource && <button type="button" className="btn-secondary" disabled={syncingSourceId === selectedSource.id} onClick={() => handleSyncClick(selectedSource.id)}>Sync this source</button>}
+            {syncMessage?.sourceId === selectedSource.id && <p role="status">{syncMessage.text}</p>}
+          </aside>}
           {/* Employer Registry Table */}
           <div
             style={{
@@ -1046,9 +1017,9 @@ export const SourcesView: React.FC<SourcesViewProps> = ({
                         {/* Company Name & Category */}
                         <td style={{ padding: '14px 18px' }}>
                           <div style={{ display: 'flex', flexDirection: 'column', gap: '3px' }}>
-                            <span style={{ fontWeight: 600, color: 'var(--text-primary)' }}>
+                            <button type="button" className="record-select" aria-pressed={selectedSourceId === def.id} onClick={event => { sourceTrigger.current = event.currentTarget; setSelectedSourceId(def.id) }}>
                               {def.companyName}
-                            </span>
+                            </button>
                             <span style={{ fontSize: '11.5px', color: 'var(--text-muted)' }}>
                               {CATEGORY_LABELS[def.category]}
                             </span>
@@ -1189,6 +1160,7 @@ export const SourcesView: React.FC<SourcesViewProps> = ({
                 </tbody>
               </table>
             </div>
+          </div>
           </div>
         </>
       )}

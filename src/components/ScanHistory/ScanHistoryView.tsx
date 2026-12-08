@@ -148,59 +148,31 @@ export const ScanHistoryView: React.FC<ScanHistoryViewProps> = ({ scans }) => {
             <button type="button" className="scan-clear-filters" onClick={clearFilters}>Clear filters</button>
           </div>
         ) : (
-          <div className="scan-ledger-scroll">
-            <table className="scan-ledger-table">
-              <caption className="sr-only">Stored source scan history and listing-change counts</caption>
-              <thead>
-                <tr>
-                  <th scope="col">Run started</th>
-                  <th scope="col">Source</th>
-                  <th scope="col">Outcome</th>
-                  <th scope="col">Duration</th>
-                  <th scope="col">Fetched</th>
-                  <th scope="col">New</th>
-                  <th scope="col">Updated</th>
-                  <th scope="col">Closed</th>
-                  <th scope="col">Unverified</th>
-                  <th scope="col">Record notes</th>
-                </tr>
-              </thead>
-              <tbody>
-                {filteredScans.map(scan => (
-                  <tr key={scan.id}>
-                    <td>
-                      <span className="scan-time-label">Started</span>
-                      <time dateTime={scan.startedAt}>{formatTimestamp(scan.startedAt)}</time>
-                      <span className="scan-time-label scan-completed-label">Completed</span>
-                      <time dateTime={scan.completedAt}>{formatTimestamp(scan.completedAt)}</time>
-                      <span className="scan-run-type">{scan.isManualTrigger ? 'Manual run' : 'Scheduled run'}</span>
-                    </td>
-                    <td>
-                      <strong className="scan-source-name">{scan.sourceName}</strong>
-                      <span className="scan-source-id">{scan.sourceId}</span>
-                    </td>
-                    <td><OutcomeMark outcome={scan.outcome} /></td>
-                    <td className="scan-mono">{formatDuration(scan.durationMs)}</td>
-                    <td className="scan-mono">{numberFormat.format(scan.totalFetched)}</td>
-                    <td className="scan-mono">{numberFormat.format(scan.newJobsDiscovered)}</td>
-                    <td className="scan-mono">{numberFormat.format(scan.existingJobsUpdated)}</td>
-                    <td className="scan-mono">{numberFormat.format(scan.jobsMarkedClosed)}</td>
-                    <td className="scan-mono">{numberFormat.format(scan.unverifiedCount)}</td>
-                    <td className="scan-notes-cell">
-                      {scan.errorDetails ? (
-                        <details>
-                          <summary>{scan.outcome === 'failed' ? 'View failure details' : 'View run details'}</summary>
-                          <p>{scan.errorDetails}</p>
-                        </details>
-                      ) : (
-                        <span className="scan-no-error">No error details recorded</span>
-                      )}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          <ol className="run-timeline" aria-label="Stored source scan history and listing-change counts">
+            {filteredScans.map(scan => (
+              <li key={scan.id}>
+                <details>
+                  <summary>
+                    <time dateTime={scan.startedAt}>{formatTimestamp(scan.startedAt)}</time>
+                    <strong>{scan.sourceName}</strong>
+                    <OutcomeMark outcome={scan.outcome} />
+                  </summary>
+                  <dl className="run-evidence">
+                    <div><dt>Source ID</dt><dd>{scan.sourceId}</dd></div>
+                    <div><dt>Completed</dt><dd><time dateTime={scan.completedAt}>{formatTimestamp(scan.completedAt)}</time></dd></div>
+                    <div><dt>Run type</dt><dd>{scan.isManualTrigger ? 'Manual run' : 'Scheduled run'}</dd></div>
+                    <div><dt>Duration</dt><dd>{formatDuration(scan.durationMs)}</dd></div>
+                    <div><dt>Fetched</dt><dd>{numberFormat.format(scan.totalFetched)}</dd></div>
+                    <div><dt>New</dt><dd>{numberFormat.format(scan.newJobsDiscovered)}</dd></div>
+                    <div><dt>Updated</dt><dd>{numberFormat.format(scan.existingJobsUpdated)}</dd></div>
+                    <div><dt>Closed</dt><dd>{numberFormat.format(scan.jobsMarkedClosed)}</dd></div>
+                    <div><dt>Unverified</dt><dd>{numberFormat.format(scan.unverifiedCount)}</dd></div>
+                  </dl>
+                  <p className="run-notes">{scan.errorDetails || 'No error details recorded'}</p>
+                </details>
+              </li>
+            ))}
+          </ol>
         )}
       </section>
       <p className="scan-history-footnote">

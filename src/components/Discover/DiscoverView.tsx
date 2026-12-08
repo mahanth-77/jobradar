@@ -29,6 +29,9 @@ import { JobCard } from './JobCard'
 import { JobDetailDrawer } from './JobDetailDrawer'
 
 interface DiscoverViewProps {
+  onSelectJob?: (job: JobListing) => void
+  reader?: React.ReactNode
+  selectedJobId?: string
   jobs: JobListing[]
   catalogState?: PublishedCatalogState
   onRetryCatalog?: () => void
@@ -74,6 +77,9 @@ const FRESHER_CATEGORY_OPTIONS: { id: FresherCategory; label: string }[] = [
 
 export const DiscoverView: React.FC<DiscoverViewProps> = ({
   jobs,
+  onSelectJob,
+  reader,
+  selectedJobId,
   catalogState = 'loaded',
   onRetryCatalog,
   savedJobIds,
@@ -449,13 +455,14 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
           <h1 id="index-search-title">Software engineering jobs</h1>
           <p>Explore roles across employers, locations, and experience levels.</p>
         </div>
+        <div className="workspace-query">
         <label className="index-search-label" htmlFor="job-search-input">Search opportunities</label>
         <div className="search-input-wrapper">
           <Search size={16} className="search-icon" />
           <input
             type="text"
             className="search-input"
-            placeholder="Search titles, employers, locations, or skills"
+            placeholder="Title, employer, location, or skill"
             value={searchQuery}
             onChange={e => setSearchQuery(e.target.value)}
             id="job-search-input"
@@ -470,6 +477,7 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
               <X size={14} />
             </button>
           )}
+        </div>
         </div>
       </section>
       {onlyTargetCriteria && (
@@ -1000,15 +1008,18 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
           )}
         </div>
       ) : (
-        <>
+        <div className={reader ? "reading-workspace" : undefined}>
+          <section className="reading-results" aria-label="Matching roles">
           <div className="job-cards-grid">
             {paginatedJobs.map(job => (
               <JobCard
                 key={job.id}
                 job={job}
+                compact={Boolean(onSelectJob)}
+                selected={selectedJobId === job.id}
                 isSaved={savedJobIds.includes(job.id)}
                 onToggleSave={onToggleSave}
-                onSelectJob={setActiveJobForDrawer}
+                onSelectJob={onSelectJob ?? setActiveJobForDrawer}
               />
             ))}
           </div>
@@ -1078,11 +1089,17 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
               </div>
             </div>
           )}
-        </>
+          </section>
+          {reader && <aside className="reading-side" aria-label="Job reader">
+            {reader}
+          </aside>}
+        </div>
       )}
 
+      {filteredJobs.length === 0 && reader}
+
       {/* Drawer */}
-      <JobDetailDrawer
+      {!onSelectJob && <JobDetailDrawer
         job={activeJobForDrawer}
         isOpen={activeJobForDrawer !== null}
         isSaved={activeJobForDrawer ? savedJobIds.includes(activeJobForDrawer.id) : false}
@@ -1092,7 +1109,7 @@ export const DiscoverView: React.FC<DiscoverViewProps> = ({
           onTrackApplication(jobId)
           setActiveJobForDrawer(null)
         }}
-      />
+      />}
     </div>
   )
 }

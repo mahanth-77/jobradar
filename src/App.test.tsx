@@ -85,6 +85,7 @@ it('shows published loading on first visit, then renders the catalog without sca
   pending.resolve(Response.json([publicJob]))
   expect(await screen.findByText('Published Employer')).toBeVisible()
   expect(screen.queryByText('Loading the published job catalog…')).not.toBeInTheDocument()
+  fireEvent.click(screen.getByRole('button', { name: 'Operations' }))
   fireEvent.click(screen.getByRole('button', { name: 'Sync All Sources' }))
   expect(confirm).toHaveBeenCalledWith(expect.stringMatching(/optional scan.*this browser only/))
   expect(scan).not.toHaveBeenCalled()
@@ -182,7 +183,7 @@ it('closes mobile navigation with Escape or the backdrop and restores focus to i
   const trigger = screen.getByRole('button', { name: 'Open navigation' })
   fireEvent.click(trigger)
   expect(screen.getByRole('button', { name: 'Close navigation' })).toBeInTheDocument()
-  expect(screen.getByRole('button', { name: 'Close sidebar' })).toBeInTheDocument()
+  expect(screen.getByRole('navigation', { name: 'All destinations' })).toBeInTheDocument()
 
   fireEvent.keyDown(window, { key: 'Escape' })
   expect(screen.queryByRole('button', { name: 'Close navigation' })).not.toBeInTheDocument()
