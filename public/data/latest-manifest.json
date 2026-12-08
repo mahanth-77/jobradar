@@ -1,48 +1,48 @@
 {
-  "scanId": "scan-2026-12-08T12-58-49-693Z",
-  "catalogueVersion": "scan-2026-12-08T12-58-49-693Z",
+  "scanId": "scan-2026-12-08T16-40-49-526Z",
+  "catalogueVersion": "scan-2026-12-08T16-40-49-526Z",
   "provenance": {
-    "sourceRevision": "e29f1b422dcd14eab170e7c7bf44465d0ebc6a77",
-    "workflowRunId": "48065058479",
+    "sourceRevision": "e4cb5ad7ea3bcd260c471bfc75c82615047e0df6",
+    "workflowRunId": "48108741757",
     "workflowRunAttempt": "1",
-    "inventoryBaselineSha256": "d004b87781b48f19c0e5470a86442a95c55f116146d9d4adef59a9d1266b2dd5"
+    "inventoryBaselineSha256": "46464fe28ef9168983bab2c6aadc66156471f463a06680b63642974cb6abf749"
   },
-  "generatedAt": "2026-12-08T12:58:50.193Z",
-  "totalRecords": 11596,
-  "activeVerifiedCount": 8463,
-  "confirmedClosedCount": 3133,
+  "generatedAt": "2026-12-08T16:40:50.004Z",
+  "totalRecords": 11615,
+  "activeVerifiedCount": 8452,
+  "confirmedClosedCount": 3163,
   "unverifiedCount": 0,
   "scanMetrics": {
-    "rawSourceItemsFetched": 20813,
-    "validJobsIngestedThisScan": 4476,
-    "newJobsAdded": 104,
-    "existingJobsUpdated": 629,
-    "unchangedJobsReverified": 3743,
-    "jobsMarkedClosedThisScan": 115,
-    "recordsRetainedFromPreviousScans": 7120
+    "rawSourceItemsFetched": 20844,
+    "validJobsIngestedThisScan": 4463,
+    "newJobsAdded": 19,
+    "existingJobsUpdated": 596,
+    "unchangedJobsReverified": 3848,
+    "jobsMarkedClosedThisScan": 30,
+    "recordsRetainedFromPreviousScans": 7152
   },
   "eligibilityAccounting": {
-    "targetEligibleFeedCount": 2635,
+    "targetEligibleFeedCount": 2636,
     "confirmedFresherNewGrad": 50,
-    "confirmed0to2Yoe": 158,
+    "confirmed0to2Yoe": 157,
     "relevantInternships": 373,
-    "experienceUnspecified": 2054,
-    "excludedOver2Yoe": 5719,
+    "experienceUnspecified": 2056,
+    "excludedOver2Yoe": 5707,
     "manualReview": 109,
     "crossCuttingCohorts": {
       "confirmed2026Batch": 31,
-      "indiaEligible": 1336
+      "indiaEligible": 1335
     },
-    "confirmedClosed": 3133,
+    "confirmedClosed": 3163,
     "invariantsVerified": true
   },
   "directoryAccounting": {
     "totalCanonicalCompanies": 452,
-    "automatedCompanies": 102,
+    "automatedCompanies": 103,
     "automatedSuccesses": 40,
     "automatedPartialFailures": 2,
-    "automatedFailures": 60,
-    "careersLinkOnly": 324,
+    "automatedFailures": 61,
+    "careersLinkOnly": 323,
     "blockedOrRestricted": 20,
     "endpointUnavailable": 5,
     "needsVerification": 1,
@@ -85,26 +85,20 @@
         "reason": "Workday API returned HTTP 429 on page 1 (offset: 0)"
       },
       {
-        "companyName": "PayPal",
-        "sourceId": "src-workday-paypal",
-        "status": "failed",
-        "reason": "Workday API returned HTTP 429 on page 1 (offset: 0)"
-      },
-      {
         "companyName": "Target",
         "sourceId": "src-workday-target",
         "status": "failed",
-        "reason": "Workday API returned HTTP 429 on page 1 (offset: 0)"
-      },
-      {
-        "companyName": "Red Hat",
-        "sourceId": "src-workday-redhat",
-        "status": "failed",
-        "reason": "Workday API returned HTTP 429 on page 1 (offset: 0)"
+        "reason": "Workday API returned HTTP 429 on page 2 (offset: 20)"
       },
       {
         "companyName": "HP Inc.",
         "sourceId": "src-workday-hp-inc",
+        "status": "failed",
+        "reason": "Workday API returned HTTP 429 on page 1 (offset: 0)"
+      },
+      {
+        "companyName": "Cisco",
+        "sourceId": "src-workday-cisco",
         "status": "failed",
         "reason": "Workday API returned HTTP 429 on page 1 (offset: 0)"
       },
@@ -121,8 +115,32 @@
         "reason": "Workday API returned HTTP 429 on page 1 (offset: 0)"
       },
       {
+        "companyName": "Cadence Design Systems",
+        "sourceId": "src-workday-cadence",
+        "status": "failed",
+        "reason": "Workday API returned HTTP 429 on page 1 (offset: 0)"
+      },
+      {
+        "companyName": "PayPal",
+        "sourceId": "src-workday-paypal",
+        "status": "failed",
+        "reason": "Source PayPal (WORKDAY) failed: Timeout after 120000ms waiting for PayPal (WORKDAY)"
+      },
+      {
+        "companyName": "Red Hat",
+        "sourceId": "src-workday-redhat",
+        "status": "failed",
+        "reason": "Source Red Hat (WORKDAY) failed: Timeout after 120000ms waiting for Red Hat (WORKDAY)"
+      },
+      {
         "companyName": "BrowserStack",
         "sourceId": "src-workday-browserstack",
+        "status": "failed",
+        "reason": "Workday API returned HTTP 429 on page 1 (offset: 0)"
+      },
+      {
+        "companyName": "F5",
+        "sourceId": "src-workday-f5",
         "status": "failed",
         "reason": "Workday API returned HTTP 429 on page 1 (offset: 0)"
       },
@@ -130,19 +148,7 @@
         "companyName": "Mastercard",
         "sourceId": "src-workday-mastercard",
         "status": "failed",
-        "reason": "Workday API returned HTTP 429 on page 1 (offset: 0)"
-      },
-      {
-        "companyName": "Cadence Design Systems",
-        "sourceId": "src-workday-cadence",
-        "status": "failed",
-        "reason": "Source Cadence Design Systems (WORKDAY) failed: Timeout after 120000ms waiting for Cadence Design Systems (WORKDAY)"
-      },
-      {
-        "companyName": "Unity",
-        "sourceId": "src-workday-unity",
-        "status": "failed",
-        "reason": "Workday API returned HTTP 429 on page 1 (offset: 0)"
+        "reason": "Source Mastercard (WORKDAY) failed: Timeout after 120000ms waiting for Mastercard (WORKDAY)"
       },
       {
         "companyName": "Salesforce",
@@ -151,14 +157,14 @@
         "reason": "Source Salesforce (WORKDAY) failed: Timeout after 120000ms waiting for Salesforce (WORKDAY)"
       },
       {
-        "companyName": "Cisco",
-        "sourceId": "src-workday-cisco",
+        "companyName": "Unity",
+        "sourceId": "src-workday-unity",
         "status": "failed",
         "reason": "Workday API returned HTTP 429 on page 1 (offset: 0)"
       },
       {
-        "companyName": "IQVIA",
-        "sourceId": "src-workday-iqvia",
+        "companyName": "Airbus",
+        "sourceId": "src-workday-airbus",
         "status": "failed",
         "reason": "Workday API returned HTTP 429 on page 1 (offset: 0)"
       },
@@ -169,14 +175,20 @@
         "reason": "Workday API returned HTTP 429 on page 1 (offset: 0)"
       },
       {
-        "companyName": "Micron Technology",
-        "sourceId": "src-workday-micron",
+        "companyName": "Hewlett Packard Enterprise (HPE)",
+        "sourceId": "src-workday-hpe",
         "status": "failed",
         "reason": "Workday API returned HTTP 429 on page 1 (offset: 0)"
       },
       {
-        "companyName": "Cohesity",
-        "sourceId": "src-workday-cohesity",
+        "companyName": "Micron Technology",
+        "sourceId": "src-workday-micron",
+        "status": "failed",
+        "reason": "Source Micron Technology (WORKDAY) failed: Timeout after 120000ms waiting for Micron Technology (WORKDAY)"
+      },
+      {
+        "companyName": "GE HealthCare",
+        "sourceId": "src-workday-ge-healthcare",
         "status": "failed",
         "reason": "Workday API returned HTTP 429 on page 1 (offset: 0)"
       },
@@ -187,40 +199,10 @@
         "reason": "Source Postman (WORKDAY) failed: Timeout after 120000ms waiting for Postman (WORKDAY)"
       },
       {
-        "companyName": "F5",
-        "sourceId": "src-workday-f5",
-        "status": "failed",
-        "reason": "Workday API returned HTTP 429 on page 1 (offset: 0)"
-      },
-      {
-        "companyName": "GE HealthCare",
-        "sourceId": "src-workday-ge-healthcare",
-        "status": "failed",
-        "reason": "Workday API returned HTTP 429 on page 1 (offset: 0)"
-      },
-      {
-        "companyName": "Intel",
-        "sourceId": "src-wd-intel",
-        "status": "failed",
-        "reason": "Workday API returned HTTP 429 on page 1 (offset: 0)"
-      },
-      {
         "companyName": "Broadridge",
         "sourceId": "src-wd-broadridge",
         "status": "failed",
         "reason": "Workday API returned HTTP 429 on page 1 (offset: 0)"
-      },
-      {
-        "companyName": "Fractal Analytics",
-        "sourceId": "src-wd-fractal-analytics",
-        "status": "failed",
-        "reason": "Workday API returned HTTP 429 on page 1 (offset: 0)"
-      },
-      {
-        "companyName": "Airbus",
-        "sourceId": "src-workday-airbus",
-        "status": "failed",
-        "reason": "Source Airbus (WORKDAY) failed: Timeout after 120000ms waiting for Airbus (WORKDAY)"
       },
       {
         "companyName": "Fiserv",
@@ -229,8 +211,14 @@
         "reason": "Workday API returned HTTP 429 on page 1 (offset: 0)"
       },
       {
-        "companyName": "AstraZeneca",
-        "sourceId": "src-wd-astrazeneca",
+        "companyName": "IQVIA",
+        "sourceId": "src-workday-iqvia",
+        "status": "failed",
+        "reason": "Workday API returned HTTP 429 on page 1 (offset: 0)"
+      },
+      {
+        "companyName": "Cohesity",
+        "sourceId": "src-workday-cohesity",
         "status": "failed",
         "reason": "Workday API returned HTTP 429 on page 1 (offset: 0)"
       },
@@ -241,20 +229,32 @@
         "reason": "Workday API returned HTTP 429 on page 1 (offset: 0)"
       },
       {
-        "companyName": "Hewlett Packard Enterprise (HPE)",
-        "sourceId": "src-workday-hpe",
-        "status": "failed",
-        "reason": "Source Hewlett Packard Enterprise (HPE) (WORKDAY) failed: Timeout after 120000ms waiting for Hewlett Packard Enterprise (HPE) (WORKDAY)"
-      },
-      {
-        "companyName": "Roche",
-        "sourceId": "src-wd-roche",
+        "companyName": "AstraZeneca",
+        "sourceId": "src-wd-astrazeneca",
         "status": "failed",
         "reason": "Workday API returned HTTP 429 on page 1 (offset: 0)"
       },
       {
-        "companyName": "Thales",
-        "sourceId": "src-wd-thales",
+        "companyName": "Motorola Solutions",
+        "sourceId": "src-wd-motorola-solutions",
+        "status": "failed",
+        "reason": "Workday API returned HTTP 429 on page 1 (offset: 0)"
+      },
+      {
+        "companyName": "KLA",
+        "sourceId": "src-wd-kla",
+        "status": "failed",
+        "reason": "Workday API returned HTTP 429 on page 1 (offset: 0)"
+      },
+      {
+        "companyName": "Intel",
+        "sourceId": "src-wd-intel",
+        "status": "failed",
+        "reason": "Source Intel (WORKDAY) failed: Timeout after 120000ms waiting for Intel (WORKDAY)"
+      },
+      {
+        "companyName": "Fractal Analytics",
+        "sourceId": "src-wd-fractal-analytics",
         "status": "failed",
         "reason": "Workday API returned HTTP 429 on page 1 (offset: 0)"
       },
@@ -271,6 +271,12 @@
         "reason": "Workday API returned HTTP 429 on page 1 (offset: 0)"
       },
       {
+        "companyName": "Boeing",
+        "sourceId": "src-wd-boeing",
+        "status": "failed",
+        "reason": "Workday API returned HTTP 429 on page 1 (offset: 0)"
+      },
+      {
         "companyName": "Rockwell Automation",
         "sourceId": "src-wd-rockwell-automation",
         "status": "failed",
@@ -283,10 +289,22 @@
         "reason": "Workday API returned HTTP 429 on page 1 (offset: 0)"
       },
       {
+        "companyName": "Roche",
+        "sourceId": "src-wd-roche",
+        "status": "failed",
+        "reason": "Workday API returned HTTP 429 on page 1 (offset: 0)"
+      },
+      {
         "companyName": "Medtronic",
         "sourceId": "src-wd-medtronic",
         "status": "failed",
         "reason": "Workday API returned HTTP 429 on page 1 (offset: 0)"
+      },
+      {
+        "companyName": "Thales",
+        "sourceId": "src-wd-thales",
+        "status": "failed",
+        "reason": "Source Thales (WORKDAY) failed: Timeout after 120000ms waiting for Thales (WORKDAY)"
       },
       {
         "companyName": "Wolters Kluwer",
@@ -295,20 +313,8 @@
         "reason": "Workday API returned HTTP 429 on page 1 (offset: 0)"
       },
       {
-        "companyName": "Motorola Solutions",
-        "sourceId": "src-wd-motorola-solutions",
-        "status": "failed",
-        "reason": "Source Motorola Solutions (WORKDAY) failed: Timeout after 120000ms waiting for Motorola Solutions (WORKDAY)"
-      },
-      {
-        "companyName": "KLA",
-        "sourceId": "src-wd-kla",
-        "status": "failed",
-        "reason": "Source KLA (WORKDAY) failed: Timeout after 120000ms waiting for KLA (WORKDAY)"
-      },
-      {
-        "companyName": "Quantiphi",
-        "sourceId": "src-wd-quantiphi",
+        "companyName": "Kyndryl",
+        "sourceId": "src-wd-kyndryl",
         "status": "failed",
         "reason": "Workday API returned HTTP 429 on page 1 (offset: 0)"
       },
@@ -317,6 +323,12 @@
         "sourceId": "src-wd-mercer",
         "status": "failed",
         "reason": "Source Mercer (WORKDAY) failed: Timeout after 120000ms waiting for Mercer (WORKDAY)"
+      },
+      {
+        "companyName": "Quantiphi",
+        "sourceId": "src-wd-quantiphi",
+        "status": "failed",
+        "reason": "Workday API returned HTTP 429 on page 1 (offset: 0)"
       },
       {
         "companyName": "Elsevier",
@@ -328,13 +340,7 @@
         "companyName": "Temenos",
         "sourceId": "src-wd-temenos",
         "status": "failed",
-        "reason": "Workday retrieval is incomplete (provider total 35 exceeds unique retrieved 34). Jobs absent from this response will not be closed."
-      },
-      {
-        "companyName": "Boeing",
-        "sourceId": "src-wd-boeing",
-        "status": "failed",
-        "reason": "Source Boeing (WORKDAY) failed: Timeout after 120000ms waiting for Boeing (WORKDAY)"
+        "reason": "Workday API returned HTTP 429 on page 1 (offset: 0)"
       },
       {
         "companyName": "Palo Alto Networks",
@@ -343,16 +349,16 @@
         "reason": "Workday API returned HTTP 429 on page 1 (offset: 0)"
       },
       {
+        "companyName": "Bank of America",
+        "sourceId": "src-wd-bank-of-america",
+        "status": "failed",
+        "reason": "Workday API returned HTTP 429 on page 2 (offset: 20)"
+      },
+      {
         "companyName": "AIG",
         "sourceId": "src-wd-aig",
         "status": "failed",
-        "reason": "Workday API returned HTTP 429 on page 1 (offset: 0)"
-      },
-      {
-        "companyName": "Barclays",
-        "sourceId": "src-wd-barclays",
-        "status": "failed",
-        "reason": "Workday API returned HTTP 429 on page 1 (offset: 0)"
+        "reason": "Workday API returned HTTP 429 on page 2 (offset: 20)"
       },
       {
         "companyName": "Northern Trust",
@@ -373,6 +379,12 @@
         "reason": "Workday API returned HTTP 429 on page 1 (offset: 0)"
       },
       {
+        "companyName": "Expedia Group",
+        "sourceId": "src-wd-expedia-group",
+        "status": "failed",
+        "reason": "Source Expedia Group (WORKDAY) failed: Timeout after 120000ms waiting for Expedia Group (WORKDAY)"
+      },
+      {
         "companyName": "Citi",
         "sourceId": "src-wd-citi",
         "status": "failed",
@@ -385,14 +397,26 @@
         "reason": "Workday API returned HTTP 429 on page 1 (offset: 0)"
       },
       {
-        "companyName": "Expedia Group",
-        "sourceId": "src-wd-expedia-group",
-        "status": "failed",
-        "reason": "Source Expedia Group (WORKDAY) failed: Timeout after 120000ms waiting for Expedia Group (WORKDAY)"
-      },
-      {
         "companyName": "Pfizer",
         "sourceId": "src-wd-pfizer",
+        "status": "failed",
+        "reason": "Workday API returned HTTP 429 on page 1 (offset: 0)"
+      },
+      {
+        "companyName": "Prudential",
+        "sourceId": "src-wd-prudential",
+        "status": "failed",
+        "reason": "Workday API returned HTTP 429 on page 1 (offset: 0)"
+      },
+      {
+        "companyName": "Sanofi",
+        "sourceId": "src-wd-sanofi",
+        "status": "failed",
+        "reason": "Workday API returned HTTP 429 on page 1 (offset: 0)"
+      },
+      {
+        "companyName": "Barclays",
+        "sourceId": "src-wd-barclays",
         "status": "failed",
         "reason": "Workday API returned HTTP 429 on page 1 (offset: 0)"
       },
@@ -401,24 +425,6 @@
         "sourceId": "src-wd-genpact",
         "status": "failed",
         "reason": "Source Genpact (WORKDAY) failed: Timeout after 120000ms waiting for Genpact (WORKDAY)"
-      },
-      {
-        "companyName": "Bank of America",
-        "sourceId": "src-wd-bank-of-america",
-        "status": "failed",
-        "reason": "Workday API returned HTTP 429 on page 1 (offset: 0)"
-      },
-      {
-        "companyName": "Prudential",
-        "sourceId": "src-wd-prudential",
-        "status": "failed",
-        "reason": "Source Prudential (WORKDAY) failed: Timeout after 120000ms waiting for Prudential (WORKDAY)"
-      },
-      {
-        "companyName": "Sanofi",
-        "sourceId": "src-wd-sanofi",
-        "status": "failed",
-        "reason": "Workday API returned HTTP 429 on page 1 (offset: 0)"
       }
     ]
   }
