@@ -326,7 +326,7 @@ describe('evaluateCompanyCoverage', () => {
   })
 
   it('keeps the live registry unique and verified sources representable', () => {
-    expect(EMPLOYER_SOURCE_REGISTRY).toHaveLength(148)
+    expect(EMPLOYER_SOURCE_REGISTRY).toHaveLength(149)
     expect(findDuplicateSourceIds(EMPLOYER_SOURCE_REGISTRY)).toEqual([])
     expect(() => assertUniqueSourceIds(EMPLOYER_SOURCE_REGISTRY)).not.toThrow()
     expect(EMPLOYER_SOURCE_REGISTRY.some(entry => entry.id === 'src-gh-thoughtworks' && !entry.verifiedWorking)).toBe(true)

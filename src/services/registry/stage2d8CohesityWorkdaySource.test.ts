@@ -103,8 +103,8 @@ describe('Stage 2D.8.2 — Cohesity Workday source', () => {
       expect(record!.scanningStatus).toBe('Manual careers link only')
     }
 
-    expect(canonicalInventory.filter(c => c.integrationStatus === 'AUTOMATED_SUCCESS' || c.integrationStatus === 'AUTOMATED_PARTIAL')).toHaveLength(102)
-    expect(EMPLOYER_SOURCE_REGISTRY).toHaveLength(148)
+    expect(canonicalInventory.filter(c => c.integrationStatus === 'AUTOMATED_SUCCESS' || c.integrationStatus === 'AUTOMATED_PARTIAL')).toHaveLength(103)
+    expect(EMPLOYER_SOURCE_REGISTRY).toHaveLength(149)
   })
 
   it('keeps the source and public inventory JSON copies byte-identical', () => {
