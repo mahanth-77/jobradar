@@ -704,4 +704,137 @@ describe('DiscoveryEngine incomplete retrieval', () => {
     }
   })
 
+
+  it('scans both Workday and non-Workday sources when concurrency is one', async () => {
+    const workdaySource = EMPLOYER_SOURCE_REGISTRY.find(def => def.verifiedWorking && def.platform === 'workday')
+    const greenhouseSource = EMPLOYER_SOURCE_REGISTRY.find(def => def.verifiedWorking && def.platform === 'greenhouse')
+    expect(workdaySource).toBeDefined()
+    expect(greenhouseSource).toBeDefined()
+    if (!workdaySource || !greenhouseSource) throw new Error('Expected verified Workday and Greenhouse fixture sources')
+
+    const completed: string[] = []
+    const engine = new DiscoveryEngine()
+    engine.clearConnectors()
+    for (const def of [workdaySource, greenhouseSource]) {
+      engine.registerConnector(def.id, {
+        sourceInfo: { ...source, id: def.id, name: def.companyName },
+        checkHealth: async () => ({ healthy: true, message: 'ok' }),
+        fetchListings: async () => {
+          completed.push(def.id)
+          return { sourceId: def.id, itemsProcessed: 0, validListings: [], errors: [], durationMs: 0 }
+        },
+        verifyListing: async () => ({ isOpen: true }),
+      })
+    }
+
+    const report = await engine.runSync({ concurrency: 1 })
+    expect(completed).toHaveLength(2)
+    expect(report.totalSourcesChecked).toBe(2)
+  })
+
+  it('lets a non-Workday ATS source complete while all Workday orchestration slots are waiting', async () => {
+    const workdaySources = EMPLOYER_SOURCE_REGISTRY
+      .filter(def => def.verifiedWorking && def.platform === 'workday')
+      .slice(0, 10)
+    const greenhouseSource = EMPLOYER_SOURCE_REGISTRY.find(def => def.verifiedWorking && def.platform === 'greenhouse')
+    expect(workdaySources).toHaveLength(10)
+    expect(greenhouseSource).toBeDefined()
+    if (!greenhouseSource) throw new Error('Expected a verified Greenhouse fixture source')
+
+    let releaseWorkday!: () => void
+    const workdayWait = new Promise<void>(resolve => { releaseWorkday = resolve })
+    let waitingWorkdaySources = 0
+    let greenhouseCompleted = false
+    const engine = new DiscoveryEngine()
+    engine.clearConnectors()
+
+    for (const def of workdaySources) {
+      const sourceInfo = { ...source, id: def.id, name: def.companyName }
+      engine.registerConnector(def.id, {
+        sourceInfo,
+        checkHealth: async () => ({ healthy: true, message: 'ok' }),
+        fetchListings: async () => {
+          waitingWorkdaySources++
+          await workdayWait // Represents a transport request held behind Workday cooldown.
+          return {
+            sourceId: def.id, itemsProcessed: 0, validListings: [], errors: [], durationMs: 0,
+          }
+        },
+        verifyListing: async () => ({ isOpen: true }),
+      })
+    }
+
+    const nonWorkdayInfo = { ...source, id: greenhouseSource.id, name: greenhouseSource.companyName }
+    engine.registerConnector(greenhouseSource.id, {
+      sourceInfo: nonWorkdayInfo,
+      checkHealth: async () => ({ healthy: true, message: 'ok' }),
+      fetchListings: async () => {
+        greenhouseCompleted = true
+        return {
+          sourceId: greenhouseSource.id, itemsProcessed: 0, validListings: [], errors: [], durationMs: 0,
+        }
+      },
+      verifyListing: async () => ({ isOpen: true }),
+    })
+
+    const sync = engine.runSync({ concurrency: 10 })
+    try {
+      await vi.waitFor(() => expect(greenhouseCompleted).toBe(true))
+      expect(waitingWorkdaySources).toBeGreaterThan(0)
+      expect(waitingWorkdaySources).toBeLessThanOrEqual(2)
+    } finally {
+      releaseWorkday()
+      await sync
+    }
+  })
+
+
+  it('keeps Greenhouse progressing while real Workday connectors wait in the production cooldown queue', async () => {
+    vi.useFakeTimers()
+    vi.setSystemTime(new Date('2030-01-01T00:00:00Z'))
+    const workdaySources = EMPLOYER_SOURCE_REGISTRY
+      .filter(def => def.verifiedWorking && def.platform === 'workday')
+      .slice(0, 2)
+      .map(def => ({
+        ...def,
+        workdayConfig: { ...def.workdayConfig!, host: 'worker-isolation-integration-test' },
+      }))
+    const greenhouseSource = EMPLOYER_SOURCE_REGISTRY.find(def => def.verifiedWorking && def.platform === 'greenhouse')
+    expect(workdaySources).toHaveLength(2)
+    expect(greenhouseSource).toBeDefined()
+    if (!greenhouseSource) throw new Error('Expected a verified Greenhouse fixture source')
+
+    const throttledFetch = vi.fn<typeof fetch>(async () => new Response(null, { status: 429 }))
+    const setupConnector = createConnectorForSource(workdaySources[0], throttledFetch)
+    await setupConnector.fetchListings()
+    expect(throttledFetch).toHaveBeenCalledTimes(1) // Establish a real host cooldown.
+
+    const waitingFetch = vi.fn<typeof fetch>(async () => new Response(null, { status: 429 }))
+    const greenhouseFetch = vi.fn<typeof fetch>(async () => Response.json({ jobs: [] }))
+    const engine = new DiscoveryEngine()
+    engine.clearConnectors()
+    for (const def of workdaySources) {
+      engine.registerConnector(def.id, createConnectorForSource(def, waitingFetch))
+    }
+    engine.registerConnector(
+      greenhouseSource.id,
+      createConnectorForSource(greenhouseSource, greenhouseFetch)
+    )
+
+    const sync = engine.runSync({ concurrency: 3 })
+    try {
+      await vi.advanceTimersByTimeAsync(0)
+      expect(greenhouseFetch).toHaveBeenCalledTimes(1)
+      expect(waitingFetch).not.toHaveBeenCalled() // Both real Workday connectors are still queued behind cooldown.
+      await vi.advanceTimersByTimeAsync(1500)
+      await sync
+      expect(waitingFetch).toHaveBeenCalledTimes(2)
+    } finally {
+      // Drain cooldown timers and finish queued connector work even if an assertion fails.
+      await vi.advanceTimersByTimeAsync(1500)
+      await sync
+      vi.useRealTimers()
+    }
+  })
+
 })
