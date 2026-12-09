@@ -1,6 +1,6 @@
 import canonicalInventory from '../data/canonicalCompanyInventory.json'
 import { DiscoveryEngine } from '../services/connectors/discoveryEngineCore'
-import { WorkdayCanaryScheduler, type WorkdayCanaryPolicy } from '../services/connectors/workdayCanaryScheduler'
+import { WorkdayCanaryScheduler, isWorkdayCanaryPolicy, type WorkdayCanaryPolicy } from '../services/connectors/workdayCanaryScheduler'
 import type { WorkdayAttemptDiagnostic } from '../services/connectors/workdayDiagnostics'
 import type { WorkdayMeasurement } from '../services/connectors/workdayConnector'
 import { evaluateCompanyCoverage, resolveScanAttribution } from '../services/registry/companyCoverage'
@@ -26,7 +26,7 @@ export interface WorkdayCanaryOptions {
 }
 
 export function parseWorkdayCanaryOptions(policy: string, sources: string, budget: string): WorkdayCanaryOptions {
-  if (policy !== 'global' && policy !== 'hybrid') throw new Error('Invalid Workday canary policy')
+  if (!isWorkdayCanaryPolicy(policy)) throw new Error('Invalid Workday canary policy')
   if (!/^[1-9][0-9]*$/.test(budget)) throw new Error('Invalid Workday canary request budget')
   return { policy, sourceIds: sources.split(',').map(id => id.trim()), requestBudget: Number(budget) }
 }
