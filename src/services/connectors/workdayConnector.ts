@@ -443,6 +443,7 @@ export class WorkdayConnector implements IJobSourceConnector {
       let page = 0
       let maxTotal: number | null = null
       let contradictoryTotal = false
+      let sawIncreasingTotal = false
       let sawZeroWithPostingsBeforePositiveTotal = false
       const totalDiagnostics: string[] = []
       const postings: WorkdayJobPostingSummary[] = []
@@ -506,6 +507,7 @@ export class WorkdayConnector implements IJobSourceConnector {
           contradictoryTotal = true
           totalDiagnostics.push(`page=${page}, offset=${offset}, reportedTotal=${reportedTotal}, baselineTotal=${maxTotal}`)
         } else {
+          if (maxTotal !== null && reportedTotal > maxTotal) sawIncreasingTotal = true
           maxTotal = maxTotal === null ? reportedTotal : Math.max(maxTotal, reportedTotal)
         }
         if (payload.jobPostings.length === 0) {
@@ -539,8 +541,8 @@ export class WorkdayConnector implements IJobSourceConnector {
       const confirmedEmpty = maxTotal === 0 && uniqueCount === 0
       const providerSaysMore = maxTotal !== null && uniqueCount < maxTotal
       const missingMetadata = maxTotal === null && !confirmedEmpty
-      if (diagnostics) diagnostics.paginationComplete = !providerSaysMore && !contradictoryTotal &&
-        !missingMetadata && result.errors.length === 0
+      if (diagnostics) diagnostics.paginationComplete = maxTotal === uniqueCount && !contradictoryTotal &&
+        !sawIncreasingTotal && result.errors.length === 0
       if (!confirmedEmpty && (providerSaysMore || contradictoryTotal || missingMetadata)) {
         result.retrievalIncomplete = true
         const reason = contradictoryTotal
@@ -629,14 +631,21 @@ export class WorkdayConnector implements IJobSourceConnector {
                   : (await detailRes.json()) as WorkdayJobDetailResponse
                 if (!detailJson.jobPostingInfo) cleanObservation = false
                 if (detailJson.jobPostingInfo) {
-                  if (diagnostics) diagnostics.detailsCompleted++
                   const info = detailJson.jobPostingInfo
+                  const description = info.jobDescription ? sanitizeHtmlContent(info.jobDescription) : ''
+                  if (this.canaryScheduler && (
+                    typeof info !== 'object' || Array.isArray(info) ||
+                    [info.jobDescription, info.location, info.timeType].some(value => value != null && typeof value !== 'string') ||
+                    (info.additionalLocations != null && (!Array.isArray(info.additionalLocations) ||
+                      info.additionalLocations.some(location => typeof location !== 'string')))
+                  )) throw new Error('Invalid Workday detail fields')
                   detailMap.set(cand.item.externalPath, {
-                    description: info.jobDescription ? sanitizeHtmlContent(info.jobDescription) : '',
+                    description,
                     detailLocation: info.location,
                     additionalLocations: info.additionalLocations,
                     timeType: info.timeType,
                   })
+                  if (diagnostics) diagnostics.detailsCompleted++
                 }
               }
             } catch {

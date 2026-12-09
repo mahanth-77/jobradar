@@ -125,7 +125,7 @@ export async function measureWorkday(
     workdaySourcesChecked: report.totalSourcesChecked,
     workdaySourceOutcomes,
     canonicalTerminalListing429,
-    workday,
+    workday: scheduler ? { requests: workday.requests, attemptTimeouts: workday.attemptTimeouts } : workday,
     ...(scheduler ? {
       experiment: {
         policy: scheduler.policy,
@@ -143,7 +143,7 @@ export async function measureWorkday(
             paginationComplete: finalAttempt?.paginationComplete ?? false,
             detailsPlanned: finalAttempt?.detailsPlanned ?? 0,
             detailsCompleted: finalAttempt?.detailsCompleted ?? 0,
-            completed: outcome === 'success' && finalAttempt?.paginationComplete === true &&
+            completed: outcome === 'success' && finalAttempt?.timedOut === false && finalAttempt.paginationComplete === true &&
               finalAttempt.detailsCompleted === finalAttempt.detailsPlanned,
           }
         }),

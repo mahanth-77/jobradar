@@ -142,6 +142,7 @@ it('reports aggregate Workday behavior without writing production data', async (
   expect(report.workday.requests.firstPage).toMatchObject({ exhausted: 1 })
   expect(report.workday.requests.laterPage).toEqual({ started: 4, rateLimited: 4, exhausted: 1 })
   expect(report.workday.requests.detail).toEqual({ started: 5, rateLimited: 4, exhausted: 1 })
+  if (!('cooldownTimerArms' in report.workday)) throw new Error('Expected aggregate observation metrics')
   expect(report.workday.cooldownTimerArms).toBeGreaterThan(0)
   expect(report.workday.cooldownTimerDelayMs).toBeGreaterThanOrEqual(125_000)
   expect(report.workday.attemptTimeouts).toBeGreaterThan(0)
@@ -190,6 +191,8 @@ it.each(['global', 'hybrid'] as const)('caps even retries and detail requests in
   const report = await pending
   expect(customFetch).toHaveBeenCalledTimes(2)
   expect(customFetch.mock.calls.every(([, init]) => init?.redirect === 'error')).toBe(true)
+  expect(report.schemaVersion).toBe(2)
+  expect(Object.keys(report.workday).sort()).toEqual(['attemptTimeouts', 'requests'])
   expect(report.experiment).toMatchObject({
     policy, sourceIds: ['src-workday-nvidia'], started: 2, completed: 2,
     http429: 1, http200: 1, retryCount: 1, budgetDenied: 1,
@@ -245,4 +248,96 @@ it('counts listing pagination and health requests against the same transport bud
   expect(result.errors).toEqual(['Error executing Workday scan: Workday canary request budget exhausted'])
   expect(result.freshListingSourceId).toBeUndefined()
   expect(scheduler.summary()).toMatchObject({ started: 2, budgetDenied: 1 })
+})
+
+it.each([
+  {
+    scenario: 'malformed description fails sanitization',
+    detailBody: { jobPostingInfo: { jobDescription: 42 } },
+    detailStatus: 200,
+    recovered429: false,
+    complete: false,
+  },
+  {
+    scenario: 'malformed detail object falls back to listing metadata',
+    detailBody: { jobPostingInfo: [] },
+    detailStatus: 200,
+    recovered429: false,
+    complete: false,
+  },
+  {
+    scenario: 'HTTP detail failure falls back to listing metadata',
+    detailBody: {},
+    detailStatus: 503,
+    recovered429: false,
+    complete: false,
+  },
+  {
+    scenario: 'listing and detail are processed successfully',
+    detailBody: { jobPostingInfo: { jobDescription: '<p>Software Engineer</p>', location: 'Pune' } },
+    detailStatus: 200,
+    recovered429: false,
+    complete: true,
+  },
+  {
+    scenario: 'listing and detail are processed successfully after a recovered 429',
+    detailBody: { jobPostingInfo: { jobDescription: '<p>Software Engineer</p>', location: 'Pune' } },
+    detailStatus: 200,
+    recovered429: true,
+    complete: true,
+  },
+])('classifies completion when $scenario', async ({ detailBody, detailStatus, recovered429, complete }) => {
+  vi.useFakeTimers({ now: 10_000 })
+  vi.spyOn(Math, 'random').mockReturnValue(0)
+  const customFetch = vi.fn<typeof fetch>()
+  if (recovered429) {
+    customFetch.mockResolvedValueOnce(new Response(null, { status: 429, headers: { 'Retry-After': '1' } }))
+  }
+  customFetch
+    .mockResolvedValueOnce(Response.json({
+      total: 1, jobPostings: [{ title: 'Software Engineer', externalPath: '/job/item' }],
+    }))
+    .mockResolvedValueOnce(Response.json(detailBody, { status: detailStatus }))
+
+  const pending = measureWorkday(sha, undefined, {
+    policy: 'hybrid', sourceIds: ['src-workday-nvidia'], requestBudget: 10, customFetch,
+  })
+  await vi.runAllTimersAsync()
+  const report = await pending
+  expect(report.experiment).toMatchObject({
+    retryCount: recovered429 ? 1 : 0,
+    sources: [{
+      outcome: 'success', paginationComplete: true,
+      detailsPlanned: 1, detailsCompleted: Number(complete), completed: complete,
+    }],
+  })
+})
+
+it.each([
+  { totals: [1], pageSizes: [2], complete: false },
+  { totals: [2, 3], pageSizes: [1, 2], complete: false },
+  { totals: [3, 2], pageSizes: [1, 2], complete: false },
+  { totals: [2, 2], pageSizes: [1, 1], complete: true },
+  { totals: [2, 0], pageSizes: [1, 1], complete: true },
+])('classifies unique listing counts against page totals $totals', async ({ totals, pageSizes, complete }) => {
+  vi.useFakeTimers({ now: 10_000 })
+  const customFetch = vi.fn<typeof fetch>()
+  for (const [index, total] of totals.entries()) {
+    customFetch.mockResolvedValueOnce(Response.json({
+      total,
+      jobPostings: Array.from({ length: pageSizes[index] }, (_, item) => ({
+        title: 'Finance Analyst', externalPath: `/job/item-${index}-${item}`,
+      })),
+    }))
+  }
+
+  const pending = measureWorkday(sha, undefined, {
+    policy: 'global', sourceIds: ['src-workday-nvidia'], requestBudget: 10, customFetch,
+  })
+  await vi.runAllTimersAsync()
+  const report = await pending
+  expect(customFetch).toHaveBeenCalledTimes(totals.length)
+  expect(report.experiment?.sources).toMatchObject([{
+    paginationComplete: complete, detailsPlanned: 0, completed: complete,
+  }])
 })
