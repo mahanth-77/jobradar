@@ -170,7 +170,7 @@ it.each([
   expect(createConnectorForSource).not.toHaveBeenCalled()
 })
 
-it.each(['global', 'hybrid', 'slow-global'] as const)('caps even retries and detail requests in the read-only %s observation', async policy => {
+it.each(['global', 'hybrid', 'slow-global'] as const)('keeps detail retries within the request budget in the read-only %s observation', async policy => {
   vi.useFakeTimers({ now: 10_000 })
   vi.spyOn(Math, 'random').mockReturnValue(0)
   const writes = [
@@ -182,8 +182,8 @@ it.each(['global', 'hybrid', 'slow-global'] as const)('caps even retries and det
   ]
   const privatePosting = { title: 'Software Engineer', externalPath: '/job/private-fixture' }
   const customFetch = vi.fn<typeof fetch>()
-    .mockResolvedValueOnce(new Response(null, { status: 429, headers: { 'Retry-After': '1' } }))
     .mockResolvedValueOnce(Response.json({ total: 1, jobPostings: [privatePosting] }))
+    .mockResolvedValueOnce(new Response(null, { status: 429, headers: { 'Retry-After': '1' } }))
   const pending = measureWorkday(sha, undefined, {
     policy, sourceIds: ['src-workday-nvidia'], requestBudget: 2, customFetch,
   })
@@ -195,20 +195,19 @@ it.each(['global', 'hybrid', 'slow-global'] as const)('caps even retries and det
   expect(Object.keys(report.workday).sort()).toEqual(['attemptTimeouts', 'requests'])
   expect(report.experiment).toMatchObject({
     policy, sourceIds: ['src-workday-nvidia'], started: 2, completed: 2,
-    http429: 1, http200: 1, retryCount: 1, budgetDenied: 1,
-    queueWaitMs: 0, cooldownWaitMs: 1_000, deadlineExpirations: 0,
+    http429: 1, http200: 1, retryCount: 0, budgetDenied: 1,
+    queueWaitMs: 0, cooldownWaitMs: 0, deadlineExpirations: 0,
     sources: [{ paginationComplete: true, detailsPlanned: 1, detailsCompleted: 0, completed: false }],
     attempts: [{ requests: [
-      { kind: 'firstPage', status: 429, retryAfterMs: 1_000 },
-      { kind: 'firstPage', status: 200, cooldownWaitMs: 1_000 },
-      { kind: 'detail', httpDurationMs: null },
+      { kind: 'firstPage', status: 200 },
+      { kind: 'detail', status: 429, retryAfterMs: 1_000 },
     ] }],
   })
   expect(JSON.stringify(report)).not.toMatch(/private-fixture|Software Engineer|https:\/\//)
   for (const write of writes) expect(write).not.toHaveBeenCalled()
 })
 
-it.each(['hybrid', 'slow-global'] as const)('cancels %s retries at the engine deadline and reports both expired attempts', async policy => {
+it.each(['hybrid', 'slow-global'] as const)('does not wait through a first-page 429 Retry-After in the %s canary', async policy => {
   vi.useFakeTimers({ now: 10_000 })
   vi.spyOn(Math, 'random').mockReturnValue(0)
   const customFetch = vi.fn<typeof fetch>().mockResolvedValueOnce(
@@ -217,15 +216,15 @@ it.each(['hybrid', 'slow-global'] as const)('cancels %s retries at the engine de
   const pending = measureWorkday(sha, undefined, {
     policy, sourceIds: ['src-workday-nvidia'], requestBudget: 10, customFetch,
   })
-  await vi.advanceTimersByTimeAsync(301_000)
+  await vi.runAllTimersAsync()
   const { experiment } = await pending
   expect(customFetch).toHaveBeenCalledOnce()
   expect(experiment).toMatchObject({
-    started: 1, deadlineExpirations: 2, globalCooldownActivations: 1,
-    attempts: [
-      { timedOut: true, timeoutPhases: ['before_request'] },
-      { timedOut: true, timeoutPhases: ['before_request'] },
-    ],
+    started: 1, retryCount: 0, deadlineExpirations: 0, globalCooldownActivations: 1,
+    attempts: [{
+      timedOut: false,
+      requests: [{ kind: 'firstPage', status: 429, retryAfterMs: 300_000 }],
+    }],
   })
 })
 
@@ -290,14 +289,17 @@ it.each([
   vi.useFakeTimers({ now: 10_000 })
   vi.spyOn(Math, 'random').mockReturnValue(0)
   const customFetch = vi.fn<typeof fetch>()
-  if (recovered429) {
-    customFetch.mockResolvedValueOnce(new Response(null, { status: 429, headers: { 'Retry-After': '1' } }))
-  }
   customFetch
     .mockResolvedValueOnce(Response.json({
       total: 1, jobPostings: [{ title: 'Software Engineer', externalPath: '/job/item' }],
     }))
-    .mockResolvedValueOnce(Response.json(detailBody, { status: detailStatus }))
+  if (recovered429) {
+    customFetch
+      .mockResolvedValueOnce(new Response(null, { status: 429, headers: { 'Retry-After': '1' } }))
+      .mockResolvedValueOnce(Response.json(detailBody, { status: detailStatus }))
+  } else {
+    customFetch.mockResolvedValueOnce(Response.json(detailBody, { status: detailStatus }))
+  }
 
   const pending = measureWorkday(sha, undefined, {
     policy: 'hybrid', sourceIds: ['src-workday-nvidia'], requestBudget: 10, customFetch,
@@ -438,6 +440,9 @@ it('records only bounded 429 metadata and distinguishes missing, malformed and v
   vi.spyOn(Math, 'random').mockReturnValue(0)
   const rateLimit = (headers?: HeadersInit) => new Response('private-429-response-body', { status: 429, headers })
   const responses = [
+    Response.json({
+      total: 1, jobPostings: [{ title: 'Software Engineer', externalPath: '/job/private-posting-path' }],
+    }),
     rateLimit({
       Server: 'private-server-value'.repeat(500),
       'CF-Ray': 'private-ray-id',
@@ -450,10 +455,6 @@ it('records only bounded 429 metadata and distinguishes missing, malformed and v
       Authorization: 'private-authorization',
     }),
     rateLimit({ 'Retry-After': '3.5' }),
-    Response.json({
-      total: 1, jobPostings: [{ title: 'Software Engineer', externalPath: '/job/private-posting-path' }],
-    }),
-    rateLimit(),
     Response.json({ jobPostingInfo: { jobDescription: 'private-job-description' } }),
   ]
   const starts: number[] = []
@@ -467,26 +468,25 @@ it('records only bounded 429 metadata and distinguishes missing, malformed and v
   const pending = measureWorkday(sha, undefined, { ...options, customFetch })
   await vi.runAllTimersAsync()
   const report = await pending
-  // Missing and malformed values use 1s and 2s fallback. A valid value
-  // applies its full 3.5s delay despite the shorter profile pacing.
-  expect(starts).toEqual([10_000, 11_000, 13_000, 16_500, 17_500, 18_500])
+  // Detail retries retain the bounded fallback and Retry-After delays.
+  expect(starts).toEqual([10_000, 11_000, 13_000, 16_500, 20_000])
   expect(report.experiment).toMatchObject({
     policy: 'slow-global', maxConcurrentRequests: 1, minStartIntervalMs: 1_000,
-    http429: 4, budgetExhausted: false, started: 6,
+    http429: 3, budgetExhausted: false, started: 5,
     sources: [{ completed: true }],
   })
   const observations = report.experiment?.rateLimitResponses
   expect(observations).toEqual([
     {
-      attempt: 1, category: 'firstPage', retryAfterPresent: false, retryAfterValid: false,
+      attempt: 1, category: 'detail', retryAfterPresent: false, retryAfterValid: false,
       headersPresent: { server: true, via: false, 'retry-after': false, 'cf-ray': true, 'x-request-id': false },
     },
     {
-      attempt: 2, category: 'firstPage', retryAfterPresent: true, retryAfterValid: false,
+      attempt: 2, category: 'detail', retryAfterPresent: true, retryAfterValid: false,
       headersPresent: { server: false, via: true, 'retry-after': true, 'cf-ray': false, 'x-request-id': true },
     },
     {
-      attempt: 3, category: 'firstPage', retryAfterPresent: true, retryAfterValid: true,
+      attempt: 3, category: 'detail', retryAfterPresent: true, retryAfterValid: true,
       headersPresent: { server: false, via: false, 'retry-after': true, 'cf-ray': false, 'x-request-id': false },
     },
     {
