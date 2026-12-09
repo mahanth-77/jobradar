@@ -299,7 +299,11 @@ export class WorkdayConnector implements IJobSourceConnector {
     onThrottle?: () => void,
     context?: WorkdayRequestContext
   ): Promise<Response> {
-    const maxRetries = 3
+    // A first-page 429 is a tenant-level admission failure in the read-only canary.
+    // Retrying it three times consumed budget without recovering any of the four
+    // repeatedly throttled tenants in the December 9 observation. Keep the
+    // production retry policy and later-page/detail recovery behavior unchanged.
+    const maxRetries = this.canaryScheduler && kind === 'firstPage' ? 0 : 3
     // Redirects would cause additional HTTP requests outside the canary gate.
     const requestInit = this.canaryScheduler ? { ...init, redirect: 'error' as const } : init
     const counters = kind && this.measurement?.requests[kind]

@@ -851,6 +851,39 @@ describe('WorkdayConnector', () => {
     expect(result.retrievalIncomplete).not.toBe(true)
     expect(result.validListings.map(job => job.title)).toContain('Software Engineer')
   })
+  it('does not retry a first-page 429 in the read-only canary', async () => {
+    vi.useFakeTimers()
+    try {
+      vi.setSystemTime(new Date('2030-01-01T00:00:00Z'))
+      const { WorkdayCanaryScheduler } = await import('./workdayCanaryScheduler')
+      const scheduler = new WorkdayCanaryScheduler('global', 10)
+      const fetchFn = vi.fn<typeof fetch>().mockResolvedValue(
+        new Response('rate limited', { status: 429, headers: { 'Retry-After': '0' } })
+      )
+      const connector = new WorkdayConnector({
+        sourceInfo: dummySource,
+        tenant: 'adobe',
+        host: 'wd5',
+        site: 'external',
+        employerName: 'Adobe',
+        maxResults: 10,
+        customFetch: fetchFn,
+        canaryScheduler: scheduler,
+      })
+
+      const pending = connector.fetchListings()
+      await vi.runAllTimersAsync()
+      const result = await pending
+
+      expect(fetchFn).toHaveBeenCalledTimes(1)
+      expect(result.errors).toContain('Workday API returned HTTP 429 on page 1 (offset: 0)')
+      expect(result.validListings).toHaveLength(0)
+      expect(scheduler.summary()).toMatchObject({ started: 1, completed: 1, http429: 1 })
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
   it('bounds retries when Workday continues returning HTTP 429', async () => {
     let calls = 0
     const connector = new WorkdayConnector({
