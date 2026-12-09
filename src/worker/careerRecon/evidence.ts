@@ -18,15 +18,29 @@ function provider(url: URL) {
   }
 }
 
+// Retain route vocabulary only. Tenant slugs and short identifiers can look
+// identical, so unrecognized segments are never copied to the artifact.
+const routeSegments = new Set([
+  'api', 'embed', 'widget', 'board', 'boards', 'career', 'careers', 'job', 'jobs',
+  'job-board', 'jobboard', 'job-search', 'jobpostings', 'posting', 'postings',
+  'position', 'positions', 'opening', 'openings', 'vacancies', 'requisition',
+  'search', 'listing', 'listings', 'apply', 'candidateexperience', 'candidate',
+  'hcmui', 'hcmrestapi', 'external', 'sites', 'site', 'wday', 'cxs',
+  'assets', 'static', 'app.js', 'jobs.js', 'jobs.json', 'positions.json', 'sitemap.xml',
+])
+
 export function reportUrl(url: URL): string {
-  // Query strings, fragments and opaque path segments can carry session data.
-  const segments = url.pathname.split('/')
-  const sensitive = segments.findIndex(segment => /^(?:session(?:id)?|token|auth|credentials?|password|reset|invite|key)$/i.test(segment))
-  const visible = sensitive < 0 ? segments : [...segments.slice(0, sensitive + 1), '_']
-  const path = visible.map(segment => /^[a-z0-9._~-]{1,48}$/i.test(segment) &&
-    !/^(?:[a-f0-9]{16,}|[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}|eyJ[a-z0-9_-]+\.)/i.test(segment)
-    ? segment : segment ? '_' : '').join('/')
-  return (url.origin + path).slice(0, 300)
+  const path = []
+  for (const segment of url.pathname.split('/')) {
+    const key = segment.toLowerCase()
+    if (/^(?:session(?:id)?|token|auth|credentials?|password|reset|invite|key)$/.test(key)) {
+      path.push(key, '_')
+      break
+    }
+    path.push(!segment ? '' : routeSegments.has(key) ? key
+      : /^(?:v[1-9]|en-us|en-gb|en-in)$/.test(key) ? key : '_')
+  }
+  return (url.origin + path.join('/')).slice(0, 300)
 }
 
 export function inspectPage(page: Page, url: URL) {
@@ -79,7 +93,7 @@ export function inspectPage(page: Page, url: URL) {
     try {
       const data = JSON.parse(page.body)
       const collections = [data?.jobs, data?.jobPostings, data?.positions, data?.openings]
-      if (/(?:jobs|careers|positions|openings|vacancies)(?:[/.]|$)/i.test(url.pathname)) collections.push(data)
+      if (/\/(?:jobs|careers|positions|openings|vacancies)(?:\/|\.json$|$)/i.test(url.pathname)) collections.push(data)
       feed = collections.some(rows => Array.isArray(rows))
       jsonListingObserved = page.status === 200 && !page.truncated && collections.some(rows =>
         Array.isArray(rows) && rows.length > 0 && rows.every(row =>

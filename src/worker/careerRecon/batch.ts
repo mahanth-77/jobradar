@@ -53,8 +53,6 @@ export async function auditTargets(targets: Target[], transport: Transport = get
   async function inspect(input: string) {
     let originalUrl: string | undefined
     let finalUrl: string | undefined
-    let status: number | undefined
-    let contentType: string | undefined
     const redirectChain: Array<{ from: string; status: number; to?: string }> = []
     const visited = new Set<string>()
     try {
@@ -62,16 +60,14 @@ export async function auditTargets(targets: Target[], transport: Transport = get
       originalUrl = reportUrl(url)
       for (let hops = 0; ; hops++) {
         finalUrl = reportUrl(url)
-        status = undefined
-        contentType = undefined
         visited.add(url.href)
         const page = await request(url)
-        status = page.status
-        contentType = /^[a-z0-9.+-]{1,30}\/[a-z0-9.+-]{1,50}$/.test(page.contentType) ? page.contentType : undefined
+        const { status } = page
+        const contentType = /^[a-z0-9.+-]{1,30}\/[a-z0-9.+-]{1,50}$/.test(page.contentType) ? page.contentType : undefined
         if (redirects.has(status)) {
           const hop: (typeof redirectChain)[number] = { from: finalUrl, status }
           redirectChain.push(hop)
-          if (!page.location) throw new Error('redirect_limit_or_missing_location')
+          if (!page.location?.trim()) throw new Error('redirect_limit_or_missing_location')
           const destination = safeUrl(page.location, url)
           hop.to = reportUrl(destination)
           if (hops >= MAX_REDIRECTS) throw new Error('redirect_limit_or_missing_location')
@@ -93,7 +89,7 @@ export async function auditTargets(targets: Target[], transport: Transport = get
       const message = error instanceof Error ? error.message : ''
       const reason = ['unsafe_url', 'unsafe_dns', 'timeout', 'redirect_limit_or_missing_location', 'redirect_loop', 'host_rate_limited'].includes(message)
         ? message : error instanceof TypeError ? 'invalid_url_or_response' : 'network_error'
-      return { originalUrl, finalUrl, status, contentType, redirectChain, reason,
+      return { originalUrl, finalUrl, redirectChain, reason,
         classification: reason === 'host_rate_limited' ? 'BLOCKED_OR_RESTRICTED' : /^(unsafe|invalid|redirect)/.test(reason) ? 'NEEDS_MANUAL_REVIEW' : 'ENDPOINT_UNAVAILABLE' }
     }
   }

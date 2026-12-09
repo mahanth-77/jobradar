@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs'
 import { describe, expect, it, vi } from 'vitest'
 import inventory from '../../data/canonicalCompanyInventory.json'
 import { auditTargets } from './batch'
-import { inspectPage } from './evidence'
+import { inspectPage, reportUrl } from './evidence'
 import { boundedRequest, publicAddress, safeUrl, type Page, type Transport } from './transport'
 
 const page = (body = '', status = 200): Page => ({ body, status, contentType: 'text/html' })
@@ -22,15 +22,69 @@ describe('career reconnaissance', () => {
     expect(publicAddress('8.8.8.8')).toBe(true)
   })
 
-  it('revalidates redirect destinations and stops after three hops', async () => {
-    const redirect = (location: string) => ({ ...page('', 302), location })
-    const transport = vi.fn<Transport>().mockResolvedValue(redirect('https://127.0.0.1/admin'))
-    const input = [target('https://careers.example.com/')]
-    expect((await auditTargets(input, transport, 0)).results[0].reason).toBe('unsafe_url')
+  it.each([
+    ['https://127.0.0.1/admin', 'unsafe_url'],
+    ['https://10.0.0.1/admin', 'unsafe_url'],
+    ['https://[broken', 'invalid_url_or_response'],
+    ['   ', 'redirect_limit_or_missing_location'],
+  ])('rejects a 302 to %j without attaching hop status to the result', async (location, reason) => {
+    const transport = vi.fn<Transport>().mockResolvedValue({ ...page('', 302), location })
+    const url = 'https://careers.example.com/jobs'
+    const report = await auditTargets([target(url)], transport, 0)
+    expect(report.results[0]).toMatchObject({
+      finalUrl: url, classification: 'NEEDS_MANUAL_REVIEW', reason,
+      redirectChain: [{ from: url, status: 302 }],
+    })
+    expect(report.results[0].redirectChain[0].to).toBeUndefined()
+    expect(report.results[0].status).toBeUndefined()
+    expect(report.results[0].contentType).toBeUndefined()
     expect(transport).toHaveBeenCalledTimes(1)
-    transport.mockReset().mockImplementation(async url => redirect(url.pathname + 'next/'))
-    expect((await auditTargets(input, transport, 0)).results[0].reason).toBe('redirect_limit_or_missing_location')
+  })
+
+  it('records the redirect that exceeds the limit without attempting its target', async () => {
+    const transport = vi.fn<Transport>().mockImplementation(async url => ({
+      ...page('', 302), location: url.pathname + 'jobs/',
+    }))
+    const input = 'https://careers.example.com/'
+    const { results: [result] } = await auditTargets([target(input)], transport, 0)
+    expect(result).toMatchObject({
+      finalUrl: input + 'jobs/jobs/jobs/', classification: 'NEEDS_MANUAL_REVIEW',
+      reason: 'redirect_limit_or_missing_location',
+    })
+    expect(result.redirectChain).toHaveLength(4)
+    expect(result.redirectChain[3]).toEqual({
+      from: input + 'jobs/jobs/jobs/', status: 302, to: input + 'jobs/jobs/jobs/jobs/',
+    })
+    expect(result.status).toBeUndefined()
+    expect(result.contentType).toBeUndefined()
     expect(transport).toHaveBeenCalledTimes(4)
+  })
+
+  it('reports only the final response status and content type after a successful chain', async () => {
+    const transport = vi.fn<Transport>()
+      .mockResolvedValueOnce({ ...page('', 302), location: '/careers' })
+      .mockResolvedValueOnce({ ...page('', 307), location: 'https://boards.example.com/api/jobs.json' })
+      .mockResolvedValueOnce({ ...page('{"jobs":[{"title":"Fixture","id":4}]}'), contentType: 'application/json' })
+    const host = 'https://careers.example.com'
+    const finalUrl = 'https://boards.example.com/api/jobs.json'
+    const { results: [result], successfulResponses } = await auditTargets([target(host + '/jobs')], transport, 0)
+    expect(result).toMatchObject({
+      finalUrl, status: 200, contentType: 'application/json', publicListingsVerified: true,
+      redirectChain: [
+        { from: host + '/jobs', status: 302, to: host + '/careers' },
+        { from: host + '/careers', status: 307, to: finalUrl },
+      ],
+    })
+    expect(transport).toHaveBeenCalledTimes(3)
+    expect(successfulResponses).toBe(1)
+  })
+
+  it('retains fixed provider routes while redacting free-form path identifiers', () => {
+    const url = new URL('https://example.fa.oraclecloud.com/hcmUI/CandidateExperience/sites/AcmeTeam/jobs/' +
+      'alice.smith/alice%40mail.example/EMP204/Az12x7Qp/v1?user=hidden#private')
+    expect(reportUrl(url)).toBe('https://example.fa.oraclecloud.com/hcmui/candidateexperience/sites/_/jobs/_/_/_/_/v1')
+    expect(reportUrl(new URL('https://api.greenhouse.io/v1/boards/SomeCompany/jobs/1234')))
+      .toBe('https://api.greenhouse.io/v1/boards/_/jobs/_')
   })
 
   it('aborts a timed-out transport', async () => {
@@ -163,6 +217,7 @@ it('records sanitized redirect history without assigning a stale HTTP status to 
     redirectChain: [{ from: 'https://jobs.example.com/jobs', status: 302, to: 'https://jobs.example.com/token/_' }],
   })
   expect(report.results[0].status).toBeUndefined()
+  expect(report.results[0].contentType).toBeUndefined()
   expect(JSON.stringify(report)).not.toMatch(/path-secret|query-secret/)
 })
 
@@ -170,11 +225,23 @@ it('stops redirect loops and avoids further requests to a rate-limited hostname'
   const transport = vi.fn<Transport>().mockResolvedValueOnce({ ...page('', 302), location: '/loop' })
     .mockResolvedValueOnce(page('', 429)).mockResolvedValueOnce(page())
   const loop = await auditTargets([target('https://jobs.example.com/loop')], transport, 0)
-  expect(loop.results[0].reason).toBe('redirect_loop')
+  expect(loop.results[0]).toMatchObject({
+    reason: 'redirect_loop', classification: 'NEEDS_MANUAL_REVIEW', finalUrl: 'https://jobs.example.com/_',
+    redirectChain: [{ from: 'https://jobs.example.com/_', status: 302, to: 'https://jobs.example.com/_' }],
+  })
+  expect(loop.results[0].status).toBeUndefined()
+  expect(loop.results[0].contentType).toBeUndefined()
+  expect(transport).toHaveBeenCalledTimes(1)
   const report = await auditTargets([
     target('https://jobs.example.com/a', 'a'), target('https://jobs.example.com/b', 'b'),
     target('https://health.example.com/', 'healthy'),
   ], transport, 0)
   expect(report.results.map(row => row.reason)).toEqual(['http_429', 'host_rate_limited', undefined])
   expect(transport).toHaveBeenCalledTimes(3)
+})
+
+it('only treats a root JSON array as listing evidence on a recognized job route', () => {
+  const response = { ...page('[{"title":"Fixture","id":5}]'), contentType: 'application/json' }
+  expect(inspectPage(response, new URL('https://jobs.example.com/notjobs')).publicListingsVerified).toBe(false)
+  expect(inspectPage(response, new URL('https://jobs.example.com/api/jobs.json')).publicListingsVerified).toBe(true)
 })
