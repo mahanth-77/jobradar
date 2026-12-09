@@ -1,0 +1,163 @@
+import { parse } from 'parse5'
+import { attr, elements, nodeText } from '../directoryExtraction/htmlIndex'
+import { inspectPage } from '../careerRecon/evidence'
+import { safeUrl, type Page } from '../careerRecon/transport'
+import type { VerifiedListing } from './verify'
+
+const MAX_DETAILS = 35
+const category = /^\/go\/[\w%-]+\/[1-9]\d{0,12}\/$/
+const posting = /^\/job\/[^/]+\/([1-9]\d{0,15})\/$/
+const dom = (page: Page) => elements(parse(page.body, { scriptingEnabled: false }))
+const hasClass = (node: ReturnType<typeof dom>[number], name: string) => attr(node, 'class')?.split(/\s+/).includes(name)
+const nameKey = (name: string) => name.replace(/[®™]/g, '').normalize('NFKC').trim().toLowerCase()
+
+function sameOrigin(raw: string | undefined, base: URL, allowEmptySearch = false) {
+  if (!raw) return
+  try {
+    const link = safeUrl(raw, base)
+    if (link.origin === base.origin && (!link.search || allowEmptySearch &&
+      [...link.searchParams].every(([key, value]) =>
+        link.searchParams.getAll(key).length === 1 &&
+        (key === 'q' && value === '' || key === 'sortColumn' && value === 'referencedate' ||
+          key === 'sortDirection' && value === 'desc'))) && !/%(?:2f|5c)/i.test(link.pathname)) return link
+  } catch { /* Ignore unsafe routes. */ }
+}
+
+// This public Recruiting Marketing template identifies the provider without
+// fetching its CDN, and links to a country category without search filters.
+export function successFactorsScope(career: URL, page: Page) {
+  if (page.contentType !== 'text/html' || page.truncated) return
+  const nodes = dom(page)
+  if (!nodes.some(node => node.tagName === 'link' && attr(node, 'rel') === 'stylesheet' &&
+    /^(?:https:)?\/\/rmkcdn\.successfactors\.com\//.test(attr(node, 'href') ?? ''))) return
+  const scopes = new Map<string, URL>()
+  for (const node of nodes) {
+    if (node.tagName !== 'a' || nodeText(node).toLowerCase() !== 'india') continue
+    const url = sameOrigin(attr(node, 'href'), career)
+    if (url && category.test(url.pathname)) scopes.set(url.href, url)
+  }
+  if (scopes.size === 1) return scopes.values().next().value
+}
+
+function parseListings(page: Page, scope: URL, offset: number) {
+  const nodes = dom(page)
+  const labels = nodes.filter(node => hasClass(node, 'paginationLabel'))
+  const tables = nodes.filter(node => node.tagName === 'table' && attr(node, 'id') === 'searchresults')
+  if (!offset && !tables.length && !labels.length && nodes.some(node => hasClass(node, 'noresults') &&
+    /^No (?:jobs|results) (?:found|matching)/i.test(nodeText(node)))) return { total: 0, rows: [], next: undefined }
+  if (tables.length !== 1 || labels.length !== 1) return
+  const counts = /^Results ([\d,]+)\s*[–-]\s*([\d,]+) of ([\d,]+)$/.exec(nodeText(labels[0]))
+  if (!counts) return
+  const [first, last, total] = counts.slice(1).map(value => Number(value.replaceAll(',', '')))
+  if (![first, last, total].every(Number.isSafeInteger) || first !== offset + 1 || last < first || last > total) return
+  const rows = []
+  for (const row of elements(tables[0]).filter(node => node.tagName === 'tr' && hasClass(node, 'data-row'))) {
+    const links = new Map<string, { id: string; title: string; url: URL }>()
+    for (const node of elements(row).filter(node => node.tagName === 'a' && hasClass(node, 'jobTitle-link'))) {
+      const url = sameOrigin(attr(node, 'href'), scope)
+      const id = url && posting.exec(url.pathname)?.[1]
+      const title = nodeText(node)
+      if (!url || !id || !title || title.length > 300 || links.has(url.href) && links.get(url.href)?.title !== title) return
+      links.set(url.href, { id, title, url })
+    }
+    if (links.size !== 1) return
+    rows.push([...links.values()][0])
+  }
+  if (rows.length !== last - offset) return
+  const next = last < total ? nodes.filter(node => node.tagName === 'a')
+    .map(node => sameOrigin(attr(node, 'href'), scope, true))
+    .find(url => url?.pathname === scope.pathname + last + '/') : undefined
+  if (last < total && !next) return
+  return { total, rows, next }
+}
+
+function parseDetail(page: Page, record: { id: string; title: string; url: URL }, names: string[], now: number): VerifiedListing | undefined {
+  const nodes = dom(page)
+  const canonical = nodes.filter(node => node.tagName === 'link' && attr(node, 'rel') === 'canonical')
+  if (canonical.length !== 1 || sameOrigin(attr(canonical[0], 'href'), record.url)?.href !== record.url.href) return
+  const scopes = nodes.filter(node => attr(node, 'itemscope') !== undefined &&
+    /^https?:\/\/schema\.org\/JobPosting$/.test(attr(node, 'itemtype') ?? ''))
+  if (scopes.length !== 1) return
+  const fields = elements(scopes[0])
+  const values = (property: string) => [...new Set(fields.filter(node => attr(node, 'itemprop') === property)
+    .map(node => attr(node, 'content') ?? nodeText(node)).filter(Boolean))]
+  const employers = values('hiringOrganization')
+  if (employers.length !== 1 || !names.some(name => nameKey(name) === nameKey(employers[0]))) return
+  const titles = values('title')
+  if (titles.length !== 1 || titles[0] !== record.title) return
+  const statuses = values('employmentStatus').concat(values('jobPostingStatus'))
+  if (statuses.some(status => !/^(?:active|open|published)$/i.test(status)) ||
+      values('validThrough').some(value => !(Date.parse(value) > now))) return
+  const applications = new Set<string>()
+  for (const node of fields.filter(node => node.tagName === 'a' && hasClass(node, 'dialogApplyBtn'))) {
+    try {
+      const link = safeUrl(attr(node, 'href') ?? '', record.url)
+      if (link.origin !== record.url.origin || link.pathname !== '/talentcommunity/apply/' + record.id + '/' ||
+        [...link.searchParams].some(([key, value]) => key !== 'locale' || !/^[a-z]{2}_[A-Z]{2}$/.test(value))) return
+      link.search = ''
+      applications.add(link.href)
+    } catch { return }
+  }
+  if (applications.size !== 1) return
+  return { id: record.id, title: record.title, postingUrl: record.url.href, applicationUrl: [...applications][0],
+    description: values('description')[0]?.slice(0, 20_000) ?? '',
+    location: ['addressLocality', 'addressRegion', 'addressCountry'].flatMap(values).join(', ').slice(0, 120),
+    employment: values('employmentType')[0] }
+}
+
+export async function verifySuccessFactors(scope: URL, names: string[], maxPages: number, now: number,
+  read: (url: URL, phase: 'listing' | 'detail', offset?: number) => Promise<Page>) {
+  const records: VerifiedListing[] = []
+  const ids = new Set<string>()
+  const rows: Array<{ id: string; title: string; url: URL }> = []
+  let url: URL | undefined = scope
+  let total: number | undefined
+  let pages = 0
+  let accessible = false
+  const finish = (state: 'BLOCKED' | 'UNAVAILABLE' | 'INCOMPLETE' | 'ENDPOINT_ACCESSIBLE' |
+    'LISTINGS_VERIFIED' | 'PAGINATION_VERIFIED', reason: string, complete = false) =>
+    ({ state, reason, complete, pages, accessible, records })
+  async function request(route: URL, phase: 'listing' | 'detail', offset?: number) {
+    try { return await read(route, phase, offset) } catch (error) {
+      if (error instanceof Error && error.message === 'host_rate_limited') {
+        return { status: 429, body: '', contentType: '' }
+      }
+      return undefined
+    }
+  }
+  function unavailable(page: Page | undefined, route: URL) {
+    if (page && ([401, 403, 407, 429, 451].includes(page.status) || page.status === 503 && page.retryAfter ||
+      inspectPage(page, route).classification === 'BLOCKED_OR_RESTRICTED')) return 'BLOCKED'
+    return 'UNAVAILABLE'
+  }
+  while (url && pages < maxPages) {
+    const page = await request(url, 'listing', rows.length)
+    if (page?.status !== 200 || unavailable(page, url) === 'BLOCKED') {
+      return finish(pages ? 'INCOMPLETE' : unavailable(page, url), 'successfactors_listing_unavailable')
+    }
+    accessible = true
+    if (page.truncated || page.contentType !== 'text/html') return finish('INCOMPLETE', 'successfactors_invalid_listing_response')
+    const parsed = parseListings(page, scope, rows.length)
+    if (!parsed || total !== undefined && parsed.total !== total) return finish('INCOMPLETE', 'successfactors_invalid_listing_contract')
+    total = parsed.total
+    pages++
+    if (total > MAX_DETAILS) return finish('INCOMPLETE', 'successfactors_verification_budget')
+    for (const row of parsed.rows) {
+      if (ids.has(row.id)) return finish('INCOMPLETE', 'duplicate_listing_id')
+      ids.add(row.id)
+      rows.push(row)
+    }
+    url = parsed.next
+  }
+  if (url || rows.length !== total || rows.length > MAX_DETAILS) return finish('INCOMPLETE', 'successfactors_verification_budget')
+  if (!rows.length) return finish('ENDPOINT_ACCESSIBLE', 'explicit_empty_scope', true)
+  for (const row of rows) {
+    const detail = await request(row.url, 'detail')
+    if (detail?.status !== 200 || detail.contentType !== 'text/html' || detail.truncated ||
+        unavailable(detail, row.url) === 'BLOCKED') return finish('INCOMPLETE', 'successfactors_detail_unavailable')
+    const verified = parseDetail(detail, row, names, now)
+    if (!verified) return finish('INCOMPLETE', 'successfactors_invalid_job_identity_or_application')
+    records.push(verified)
+  }
+  return finish(pages > 1 ? 'PAGINATION_VERIFIED' : 'LISTINGS_VERIFIED', 'successfactors_india_scope_verified', true)
+}

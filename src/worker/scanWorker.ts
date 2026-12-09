@@ -217,7 +217,7 @@ export async function executeScheduledDailyScan(
     for (const job of allRepoJobs) {
       if (!job.isSampleData && job.verificationStatus === 'Verified') {
         activeBySource.set(job.sourceId, (activeBySource.get(job.sourceId) ?? 0) + 1)
-        const companyId = /^directory-(?:html|structured|ats-[a-z]+)-(comp-.+)$/.exec(job.sourceId)?.[1]
+        const companyId = /^directory-(?:html|structured|ats-[a-z_]+)-(comp-.+)$/.exec(job.sourceId)?.[1]
         if (companyId) activeSupplemental.set(companyId, (activeSupplemental.get(companyId) ?? 0) + 1)
       }
     }

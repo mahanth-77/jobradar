@@ -2,6 +2,9 @@ import { inspectPage, reportUrl } from '../careerRecon/evidence'
 import { createPageReader, MAX_REDIRECTS, redirects, safeUrl, type Page, type Transport } from '../careerRecon/transport'
 import { boardFromUrl, object, pageUrl, type Board, type Listing } from './adapters'
 
+import { firstParty } from '../directoryExtraction/ownership'
+import { successFactorsScope, verifySuccessFactors } from './successFactors'
+
 const MAX_PAGES = 5
 const WORKERS = 6
 const MAX_DETAILS = 5
@@ -35,6 +38,7 @@ interface VerificationResult extends Omit<VerificationTarget, 'url' | 'aliases' 
   requests: Array<{ phase: 'career' | 'listing' | 'detail'; route: string; status?: number; offset?: number; retryAfter?: boolean }>
   uniqueListings: number
   pagesParsed: number
+  listingScope?: 'india_category'
 }
 
 function requestFailure(error: unknown): string {
@@ -126,6 +130,7 @@ export async function verifyTargets(targets: VerificationTarget[], options: {
   transport?: Transport; signal?: AbortSignal; hostGap?: number
   read?: ReturnType<typeof createPageReader>; maxPages?: number; maxDetails?: number
   onVerifiedListings?: (target: VerificationTarget, board: Board, career: URL, listings: VerifiedListing[], evidence: BoardEvidence) => Promise<void> | void
+  onVerifiedScopedListings?: (target: VerificationTarget, listings: VerifiedListing[], scope: URL) => void
   reviewedBoard?: (target: VerificationTarget, career: URL) => URL | undefined
   careerEntry?: (target: VerificationTarget) => URL | undefined
   preferStructured?: (target: VerificationTarget, career: URL) => boolean
@@ -200,6 +205,27 @@ export async function verifyTargets(targets: VerificationTarget[], options: {
     if (!boards.size) {
       const reviewed = options.reviewedBoard?.(target, career)
       if (reviewed) observe(reviewed)
+    }
+    if (!boards.size && firstParty(target, career) && redirectSources.every(url => firstParty(target, url))) {
+      const scope = successFactorsScope(career, page)
+      if (scope) {
+        result.adapter = 'sap_successfactors'
+        result.providers = [...new Set([...result.providers, result.adapter])].sort()
+        result.endpoint = reportUrl(scope)
+        result.listingScope = 'india_category'
+        const verified = await verifySuccessFactors(scope, [target.name, ...(target.aliases ?? [])], maxPages,
+          Date.now(), request)
+        result.endpointAccessible = verified.accessible
+        result.pagesParsed = verified.pages
+        result.uniqueListings = verified.records.length
+        result.listingsVerified = verified.records.length > 0
+        result.paginationVerified = verified.state === 'PAGINATION_VERIFIED'
+        if (verified.complete) {
+          result.completeness = 'complete'
+          if (verified.records.length) options.onVerifiedScopedListings?.(target, verified.records, scope)
+        }
+        return finish(verified.state, verified.reason)
+      }
     }
     if (!boards.size) await options.onUnresolvedCareer?.(target, career, page)
     if (boards.size !== 1) return finish(boards.size ? 'MANUAL_REVIEW' : result.providers.length ? 'PROVIDER_DETECTED' : 'MANUAL_REVIEW',

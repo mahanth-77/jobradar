@@ -31,7 +31,7 @@ export function boardKey(board: Board) {
 const registeredBoards = new Set(EMPLOYER_SOURCE_REGISTRY.map(source =>
   source.platform + ':' + source.boardToken.toLowerCase()))
 
-function firstParty(target: VerificationTarget, url: URL) {
+export function firstParty(target: VerificationTarget, url: URL) {
   return [target.careersVerified === false ? undefined : target.url, target.officialWebsite].some(value => {
     if (!value) return false
     try { return new URL(value).origin === url.origin } catch { return false }

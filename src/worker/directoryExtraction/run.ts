@@ -30,6 +30,7 @@ interface CompanyExtraction {
   mechanism?: string
   strategy: 'registered_connector' | 'public_ats' | 'configured_html' | 'structured_detail'
   platform?: string
+  listingScope?: 'india_category'
   status: Status
   listings: number
   publishable: number
@@ -199,6 +200,14 @@ export async function extractDirectory(targets: VerificationTarget[], companySca
         target, options.timestamp, sourceId, 'Verified public ATS listing from an employer-bound board.') ?? [])
       approvedAts.set(target.id, { sourceId, key, jobs: accepted })
     },
+    onVerifiedScopedListings: (target, listings, scope) => {
+      const key = 'sap_successfactors:' + scope.origin
+      const sourceId = 'directory-ats-sap_successfactors-' + target.id
+      boardClaims.set(key, (boardClaims.get(key) ?? 0) + 1)
+      const accepted = listings.flatMap(listing => normalize({ ...listing, url: listing.postingUrl, experience: '' },
+        target, options.timestamp, sourceId, 'Verified employer posting from a complete India category.') ?? [])
+      approvedAts.set(target.id, { sourceId, key, jobs: accepted })
+    },
     preferStructured: (target, url) => !!structuredOwnership(target, url).index,
     onUnresolvedCareer: async (target, url, page) => {
       const ownership = structuredOwnership(target, url)
@@ -243,7 +252,7 @@ export async function extractDirectory(targets: VerificationTarget[], companySca
       : row.state === 'PROVIDER_DETECTED' ? 'unsupported' : 'manual_review'
     results.set(row.id, {
       id: row.id, name: row.name, careerPage: row.officialPage, mechanism: row.endpoint, strategy: 'public_ats',
-      platform: row.adapter ?? (row.providers.length === 1 ? row.providers[0] : undefined), status,
+      listingScope: row.listingScope, platform: row.adapter ?? (row.providers.length === 1 ? row.providers[0] : undefined), status,
       listings: row.uniqueListings, publishable: approved?.jobs.length ?? 0, sourceId: approved?.sourceId, paginationVerified: row.paginationVerified,
       lastAttemptRestricted: restricted || undefined,
       lastSuccessfulVerification: complete || row.listingsVerified ? options.timestamp : undefined,

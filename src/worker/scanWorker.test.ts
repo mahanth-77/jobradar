@@ -454,6 +454,16 @@ describe('scanWorker & Background Ingestion Hardening', () => {
           id: '11111111-1111-4111-8111-111111111111', text: 'Junior Backend Engineer',
           applyUrl: 'https://jobs.lever.co/epifi/11111111-1111-4111-8111-111111111111/apply',
         }] : []) }
+        : url.hostname === 'jobs.foundever.com'
+        ? { status: 200, contentType: 'text/html', body: url.pathname === '/'
+          ? '<link rel="stylesheet" href="//rmkcdn.successfactors.com/fixture/main.css"><a href="/go/India/100/">India</a>'
+          : url.pathname === '/go/India/100/'
+          ? '<span class="paginationLabel">Results 1 – 1 of 1</span><table id="searchresults"><tr class="data-row"><td><a class="jobTitle-link" href="/job/Junior-Engineer/101/">Junior Backend Engineer</a></td></tr></table>'
+          : `<link rel="canonical" href="/job/Junior-Engineer/101/">
+            <div itemscope itemtype="http://schema.org/JobPosting">
+              <meta itemprop="hiringOrganization" content="Foundever®"><span itemprop="title">Junior Backend Engineer</span>
+              <a class="dialogApplyBtn" href="/talentcommunity/apply/101/">Apply</a>
+            </div>` }
         : url.hostname === 'www.tigeranalytics.com'
         ? { status: 200, contentType: 'text/html', body: `
           <section id="job-listing"><div class="all-jobs-list-wrap">
@@ -473,6 +483,8 @@ describe('scanWorker & Background Ingestion Hardening', () => {
     expect(JSON.parse(fs.readFileSync(first.outputPaths.jobsJson!, 'utf8'))).toEqual(expect.arrayContaining([
       expect.objectContaining({ sourceId: 'directory-ats-lever-comp-fi', employer: 'Fi', verificationStatus: 'Verified' }),
     ]))
+    expect(manifest.directoryExtraction.find((row: { id: string }) => row.id === 'comp-foundever'))
+      .toMatchObject({ listingScope: 'india_category', publishable: 1, published: 1 })
     expect(manifest.eligibilityAccounting.invariantsVerified).toBe(true)
     expect(upsert).toHaveBeenCalledTimes(1)
     expect(upsert.mock.calls[0]).toHaveLength(1) // No closure options or source verification.
@@ -497,6 +509,9 @@ describe('scanWorker & Background Ingestion Hardening', () => {
     expect(published.filter(job => job.sourceId === 'directory-html-comp-tiger-analytics')).toMatchObject([
       { sourceJobId: '012345678A', verificationStatus: 'Verified' },
     ])
+    expect(published).toContainEqual(expect.objectContaining({
+      sourceId: 'directory-ats-sap_successfactors-comp-foundever', sourceJobId: '101', verificationStatus: 'Verified',
+    }))
     const nextManifest = JSON.parse(fs.readFileSync(second.outputPaths.manifestJson!, 'utf8'))
     expect(nextManifest.directoryExtraction.find((row: { id: string }) => row.id === 'comp-tiger-analytics'))
       .toMatchObject({ status: 'blocked', publishable: 0, published: 1, lastSuccessfulVerification: refreshedRow.lastSuccessfulVerification })
