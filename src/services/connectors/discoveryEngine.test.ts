@@ -781,7 +781,7 @@ describe('DiscoveryEngine incomplete retrieval', () => {
     try {
       await vi.waitFor(() => expect(greenhouseCompleted).toBe(true))
       expect(waitingWorkdaySources).toBeGreaterThan(0)
-      expect(waitingWorkdaySources).toBeLessThanOrEqual(9)
+      expect(waitingWorkdaySources).toBeLessThanOrEqual(2)
     } finally {
       releaseWorkday()
       await sync
