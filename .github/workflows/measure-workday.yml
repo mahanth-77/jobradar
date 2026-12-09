@@ -7,6 +7,21 @@ on:
         description: 'Full SHA of the authorized master revision'
         required: true
         type: string
+      policy:
+        description: 'Cooldown policy to measure'
+        required: true
+        type: choice
+        options:
+          - global
+          - hybrid
+      sources:
+        description: 'Comma-separated approved Workday source IDs, at most six'
+        required: true
+        type: string
+      request_budget:
+        description: 'Hard cap on request starts (1–120)'
+        required: true
+        type: number
 
 permissions:
   contents: read
@@ -40,17 +55,21 @@ jobs:
           node-version: 22.23.3
           cache: npm
       - run: npm ci
-      - name: Collect aggregate diagnostics
+      - name: Collect bounded canary diagnostics
         env:
           NODE_ENV: production
+          CANARY_POLICY: ${{ inputs.policy }}
+          CANARY_SOURCES: ${{ inputs.sources }}
+          CANARY_REQUEST_BUDGET: ${{ inputs.request_budget }}
         run: |
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           mkdir -m 700 "$RUNNER_TEMP/jobradar-workday-observation"
-          exec node --import tsx src/worker/measureWorkdayCli.ts "$RUNNER_TEMP/jobradar-workday-observation/summary.json"
+          exec node --import tsx src/worker/measureWorkdayCli.ts "$RUNNER_TEMP/jobradar-workday-observation/summary.json" \
+            "$CANARY_POLICY" "$CANARY_SOURCES" "$CANARY_REQUEST_BUDGET"
       - name: Upload aggregate report
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: workday-observation-${{ github.sha }}
+          name: workday-observation-${{ inputs.policy }}-${{ github.sha }}
           path: ${{ runner.temp }}/jobradar-workday-observation/summary.json
           retention-days: 7
           if-no-files-found: error

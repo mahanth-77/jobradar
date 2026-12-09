@@ -26,6 +26,10 @@ export class WorkdayAttemptTiming {
   readonly startedAtMs = Date.now()
   readonly requests: WorkdayRequestTiming[] = []
   readonly details: Array<{ startedAtMs: number; endedAtMs?: number }> = []
+  deadlineAtMs?: number
+  paginationComplete = false
+  detailsPlanned = 0
+  detailsCompleted = 0
   paginationStartedAtMs?: number
   paginationEndedAtMs?: number
 
@@ -60,6 +64,11 @@ export class WorkdayAttemptTiming {
       startedAtMs: this.startedAtMs,
       attemptDurationMs: now - this.startedAtMs,
       timedOut,
+      ...(this.deadlineAtMs === undefined ? {} : {
+        paginationComplete: this.paginationComplete,
+        detailsPlanned: this.detailsPlanned,
+        detailsCompleted: this.detailsCompleted,
+      }),
       timeoutPhases: [...timeoutPhases],
       paginationDurationMs: this.paginationStartedAtMs === undefined ? null :
         (this.paginationEndedAtMs ?? now) - this.paginationStartedAtMs,

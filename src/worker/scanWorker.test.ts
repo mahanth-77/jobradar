@@ -26,17 +26,6 @@ describe('scanWorker & Background Ingestion Hardening', () => {
     } catch {
       // ignore
     }
-    // Worker persistence updates the source inventory as a side effect.
-    // Restore it so parallel coverage tests read the committed catalog.
-    const inventoryPath = path.resolve(process.cwd(), 'src', 'data', 'canonicalCompanyInventory.json')
-    try {
-      fs.copyFileSync(
-        path.resolve(process.cwd(), 'public', 'data', 'canonicalCompanyInventory.json'),
-        inventoryPath
-      )
-    } catch {
-      // ignore if the committed public copy is unavailable
-    }
   })
 
   const mockSourceA: JobSource = {
