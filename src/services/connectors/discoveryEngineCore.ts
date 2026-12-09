@@ -7,9 +7,9 @@ import {
 } from '../registry/sourceRegistry'
 import type { ATSPlatform } from '../registry/sourceRegistry'
 import { WorkdayConnector, type WorkdayMeasurement } from './workdayConnector'
-import { WORKDAY_MAX_CONCURRENT_REQUESTS } from './workdayCanaryScheduler'
+
 import { WorkdayAttemptTiming, workdayDiagnostics, type WorkdayAttemptDiagnostic } from './workdayDiagnostics'
-import type { WorkdayCanaryScheduler } from './workdayCanaryScheduler'
+import { WORKDAY_MAX_CONCURRENT_REQUESTS, type WorkdayCanaryScheduler } from './workdayCanaryScheduler'
 import { jobRepository } from '../storage/jobRepository'
 
 export interface CompanyScanResult {
