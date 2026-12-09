@@ -3,7 +3,7 @@ import { sameJobRequisition } from '../../services/storage/jobIdentity'
 import type { JobListing } from '../../types/job'
 import type { CompanyScanResult } from '../../services/connectors/discoveryEngineCore'
 import { isSoftwareEngineeringRole } from '../../services/verification/roleClassifier'
-import { followCareerPage, verifyTargets, type VerificationTarget } from '../atsVerification/verify'
+import { followCareerPage, verifyTargets, type VerificationFailure, type VerificationTarget } from '../atsVerification/verify'
 import { reportUrl, inspectPage } from '../careerRecon/evidence'
 import { createPageReader, safeUrl, type Transport } from '../careerRecon/transport'
 import { cleanDescription, employmentAttributes, experienceAttributes } from './attributes'
@@ -31,6 +31,10 @@ interface CompanyExtraction {
   strategy: 'registered_connector' | 'public_ats' | 'configured_html' | 'structured_detail'
   platform?: string
   listingScope?: 'india_category'
+  listingPagesVerified?: number
+  detailsAttempted?: number
+  detailsVerified?: number
+  failure?: VerificationFailure
   status: Status
   listings: number
   publishable: number
@@ -252,10 +256,12 @@ export async function extractDirectory(targets: VerificationTarget[], companySca
       : row.state === 'PROVIDER_DETECTED' ? 'unsupported' : 'manual_review'
     results.set(row.id, {
       id: row.id, name: row.name, careerPage: row.officialPage, mechanism: row.endpoint, strategy: 'public_ats',
-      listingScope: row.listingScope, platform: row.adapter ?? (row.providers.length === 1 ? row.providers[0] : undefined), status,
+      listingScope: row.listingScope, listingPagesVerified: row.listingScope ? row.pagesParsed : undefined,
+      detailsAttempted: row.detailsAttempted, detailsVerified: row.detailsVerified, failure: row.failure,
+      platform: row.adapter ?? (row.providers.length === 1 ? row.providers[0] : undefined), status,
       listings: row.uniqueListings, publishable: approved?.jobs.length ?? 0, sourceId: approved?.sourceId, paginationVerified: row.paginationVerified,
       lastAttemptRestricted: restricted || undefined,
-      lastSuccessfulVerification: complete || row.listingsVerified ? options.timestamp : undefined,
+      lastSuccessfulVerification: complete || (!row.listingScope && row.listingsVerified) ? options.timestamp : undefined,
       reason: complete && row.listingsVerified && !approved ? claim ? 'conflicting_employer_board_claims' : 'board_ownership_review_required' : row.reason,
     })
   }

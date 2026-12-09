@@ -1,10 +1,9 @@
 import { parse } from 'parse5'
 import { attr, elements, nodeText } from '../directoryExtraction/htmlIndex'
 import { inspectPage } from '../careerRecon/evidence'
-import { safeUrl, type Page } from '../careerRecon/transport'
-import type { VerifiedListing } from './verify'
+import { safeUrl, transportFailure, type Page } from '../careerRecon/transport'
+import type { VerificationFailure, VerifiedListing } from './verify'
 
-const MAX_DETAILS = 35
 const category = /^\/go\/[\w%-]+\/[1-9]\d{0,12}\/$/
 const posting = /^\/job\/[^/]+\/([1-9]\d{0,15})\/$/
 const dom = (page: Page) => elements(parse(page.body, { scriptingEnabled: false }))
@@ -105,8 +104,9 @@ function parseDetail(page: Page, record: { id: string; title: string; url: URL }
     employment: values('employmentType')[0] }
 }
 
-export async function verifySuccessFactors(scope: URL, names: string[], maxPages: number, now: number,
-  read: (url: URL, phase: 'listing' | 'detail', offset?: number) => Promise<Page>) {
+export async function verifySuccessFactors(scope: URL, names: string[], options: {
+  maxPages: number; maxDetails: number; now: number
+}, read: (url: URL, phase: 'listing' | 'detail', offset?: number) => Promise<Page>) {
   const records: VerifiedListing[] = []
   const ids = new Set<string>()
   const rows: Array<{ id: string; title: string; url: URL }> = []
@@ -114,49 +114,58 @@ export async function verifySuccessFactors(scope: URL, names: string[], maxPages
   let total: number | undefined
   let pages = 0
   let accessible = false
-  const finish = (state: 'BLOCKED' | 'UNAVAILABLE' | 'INCOMPLETE' | 'ENDPOINT_ACCESSIBLE' |
+  let detailsAttempted = 0
+  let failure: VerificationFailure | undefined
+  const finish = (state: 'BLOCKED' | 'UNAVAILABLE' | 'MANUAL_REVIEW' | 'INCOMPLETE' | 'ENDPOINT_ACCESSIBLE' |
     'LISTINGS_VERIFIED' | 'PAGINATION_VERIFIED', reason: string, complete = false) =>
-    ({ state, reason, complete, pages, accessible, records })
+    ({ state, reason, complete, pages, accessible, records, detailsAttempted, failure })
+  const incomplete = (phase: 'listing' | 'detail', reason: string) => {
+    failure = { phase, reason }
+    return finish('INCOMPLETE', reason)
+  }
   async function request(route: URL, phase: 'listing' | 'detail', offset?: number) {
-    try { return await read(route, phase, offset) } catch (error) {
-      if (error instanceof Error && error.message === 'host_rate_limited') {
-        return { status: 429, body: '', contentType: '' }
-      }
-      return undefined
+    try {
+      const page = await read(route, phase, offset)
+      if (phase === 'listing' && page.status === 200) accessible = true
+      const blocked = [401, 403, 407, 429, 451].includes(page.status) || (page.status === 503 && page.retryAfter)
+      const reason = blocked ? 'upstream_restricted' : page.status !== 200 ? 'upstream_http_status'
+        : page.truncated ? 'response_truncated' : page.contentType !== 'text/html' ? 'unexpected_content_type'
+        : inspectPage(page, route).classification === 'BLOCKED_OR_RESTRICTED' ? 'restriction_marker' : undefined
+      if (!reason) return page
+      failure = { phase, reason, status: page.status }
+    } catch (error) {
+      failure = { phase, ...transportFailure(error) }
     }
   }
-  function unavailable(page: Page | undefined, route: URL) {
-    if (page && ([401, 403, 407, 429, 451].includes(page.status) || page.status === 503 && page.retryAfter ||
-      inspectPage(page, route).classification === 'BLOCKED_OR_RESTRICTED')) return 'BLOCKED'
-    return 'UNAVAILABLE'
-  }
-  while (url && pages < maxPages) {
+  while (url && pages < options.maxPages) {
     const page = await request(url, 'listing', rows.length)
-    if (page?.status !== 200 || unavailable(page, url) === 'BLOCKED') {
-      return finish(pages ? 'INCOMPLETE' : unavailable(page, url), 'successfactors_listing_unavailable')
+    if (!page) {
+      const reason = failure?.reason
+      const state = reason === 'upstream_restricted' || reason === 'restriction_marker' || reason === 'host_rate_limited'
+        ? 'BLOCKED' : reason === 'unsafe_dns' || reason === 'unsafe_url' ? 'MANUAL_REVIEW'
+        : accessible ? 'INCOMPLETE' : 'UNAVAILABLE'
+      return finish(pages ? 'INCOMPLETE' : state, 'successfactors_listing_unavailable')
     }
-    accessible = true
-    if (page.truncated || page.contentType !== 'text/html') return finish('INCOMPLETE', 'successfactors_invalid_listing_response')
     const parsed = parseListings(page, scope, rows.length)
-    if (!parsed || total !== undefined && parsed.total !== total) return finish('INCOMPLETE', 'successfactors_invalid_listing_contract')
+    if (!parsed || total !== undefined && parsed.total !== total) return incomplete('listing', 'successfactors_invalid_listing_contract')
     total = parsed.total
-    pages++
-    if (total > MAX_DETAILS) return finish('INCOMPLETE', 'successfactors_verification_budget')
     for (const row of parsed.rows) {
-      if (ids.has(row.id)) return finish('INCOMPLETE', 'duplicate_listing_id')
+      if (ids.has(row.id)) return incomplete('listing', 'duplicate_listing_id')
       ids.add(row.id)
       rows.push(row)
     }
+    pages++
+    if (total > options.maxDetails) return incomplete('detail', 'successfactors_detail_budget')
     url = parsed.next
   }
-  if (url || rows.length !== total || rows.length > MAX_DETAILS) return finish('INCOMPLETE', 'successfactors_verification_budget')
+  if (url || rows.length !== total) return incomplete('listing', 'successfactors_verification_budget')
   if (!rows.length) return finish('ENDPOINT_ACCESSIBLE', 'explicit_empty_scope', true)
   for (const row of rows) {
+    detailsAttempted++
     const detail = await request(row.url, 'detail')
-    if (detail?.status !== 200 || detail.contentType !== 'text/html' || detail.truncated ||
-        unavailable(detail, row.url) === 'BLOCKED') return finish('INCOMPLETE', 'successfactors_detail_unavailable')
-    const verified = parseDetail(detail, row, names, now)
-    if (!verified) return finish('INCOMPLETE', 'successfactors_invalid_job_identity_or_application')
+    if (!detail) return finish('INCOMPLETE', 'successfactors_detail_unavailable')
+    const verified = parseDetail(detail, row, names, options.now)
+    if (!verified) return incomplete('detail', 'successfactors_invalid_job_identity_or_application')
     records.push(verified)
   }
   return finish(pages > 1 ? 'PAGINATION_VERIFIED' : 'LISTINGS_VERIFIED', 'successfactors_india_scope_verified', true)

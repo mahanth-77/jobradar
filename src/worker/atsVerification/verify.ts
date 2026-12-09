@@ -1,5 +1,5 @@
 import { inspectPage, reportUrl } from '../careerRecon/evidence'
-import { createPageReader, MAX_REDIRECTS, redirects, safeUrl, type Page, type Transport } from '../careerRecon/transport'
+import { createPageReader, MAX_REDIRECTS, redirects, safeUrl, transportFailure, type Page, type Transport } from '../careerRecon/transport'
 import { boardFromUrl, object, pageUrl, type Board, type Listing } from './adapters'
 
 import { firstParty } from '../directoryExtraction/ownership'
@@ -21,6 +21,13 @@ export interface VerificationTarget {
   careersVerified?: boolean
 }
 
+export interface VerificationFailure {
+  phase: 'career' | 'listing' | 'detail'
+  reason: string
+  code?: string
+  status?: number
+}
+
 interface VerificationResult extends Omit<VerificationTarget, 'url' | 'aliases' | 'officialWebsite' | 'careersVerified'> {
   officialPage?: string
   finalCareerPage?: string
@@ -35,17 +42,20 @@ interface VerificationResult extends Omit<VerificationTarget, 'url' | 'aliases' 
   listingsVerified: boolean
   paginationVerified: boolean
   completeness: 'complete' | 'partial' | 'inconclusive'
-  requests: Array<{ phase: 'career' | 'listing' | 'detail'; route: string; status?: number; offset?: number; retryAfter?: boolean }>
+  requests: Array<{ phase: 'career' | 'listing' | 'detail'; route: string; status?: number; offset?: number; retryAfter?: boolean; failure?: ReturnType<typeof transportFailure> }>
   uniqueListings: number
   pagesParsed: number
   listingScope?: 'india_category'
+  detailsAttempted?: number
+  detailsVerified?: number
+  failure?: VerificationFailure
 }
 
 function requestFailure(error: unknown): string {
   if (error instanceof TypeError && (error as NodeJS.ErrnoException).code === 'ERR_INVALID_URL') return 'invalid_url'
   const reason = error instanceof Error ? error.message : ''
   return ['unsafe_url', 'unsafe_dns', 'host_rate_limited', 'timeout', 'cancelled', 'unsafe_career_query',
-    'redirect_limit_or_missing_location', 'redirect_loop'].includes(reason) ? reason : 'network_error'
+    'redirect_limit_or_missing_location', 'redirect_loop'].includes(reason) ? reason : transportFailure(error).reason
 }
 
 function stateFor(reason: string, status?: number): State {
@@ -155,10 +165,15 @@ export async function verifyTargets(targets: VerificationTarget[], options: {
     const request = async (url: URL, phase: 'career' | 'listing' | 'detail', offset?: number) => {
       const entry: VerificationResult['requests'][number] = { phase, route: reportUrl(url), offset }
       result.requests.push(entry)
-      const response = await read(url)
-      entry.status = response.status
-      if (response.retryAfter) entry.retryAfter = true
-      return response
+      try {
+        const response = await read(url)
+        entry.status = response.status
+        if (response.retryAfter) entry.retryAfter = true
+        return response
+      } catch (error) {
+        entry.failure = transportFailure(error)
+        throw error
+      }
     }
 
     let career: URL
@@ -176,10 +191,12 @@ export async function verifyTargets(targets: VerificationTarget[], options: {
       redirectSources = response.redirectSources
     } catch (error) {
       const reason = requestFailure(error)
+      result.failure = { phase: 'career', reason, code: result.requests.at(-1)?.failure?.code }
       return finish(stateFor(reason), reason)
     }
     if (page.status !== 200) {
       const reason = page.status === 503 && page.retryAfter ? 'retry_after' : 'career_http_status'
+      result.failure = { phase: 'career', reason, status: page.status }
       return finish(stateFor(reason, page.status), reason)
     }
 
@@ -213,10 +230,12 @@ export async function verifyTargets(targets: VerificationTarget[], options: {
         result.providers = [...new Set([...result.providers, result.adapter])].sort()
         result.endpoint = reportUrl(scope)
         result.listingScope = 'india_category'
-        const verified = await verifySuccessFactors(scope, [target.name, ...(target.aliases ?? [])], maxPages,
-          Date.now(), request)
+        const verified = await verifySuccessFactors(scope, [target.name, ...(target.aliases ?? [])], { maxPages, maxDetails, now: Date.now() }, request)
         result.endpointAccessible = verified.accessible
         result.pagesParsed = verified.pages
+        result.detailsAttempted = verified.detailsAttempted
+        result.detailsVerified = verified.records.length
+        result.failure = verified.failure
         result.uniqueListings = verified.records.length
         result.listingsVerified = verified.records.length > 0
         result.paginationVerified = verified.state === 'PAGINATION_VERIFIED'

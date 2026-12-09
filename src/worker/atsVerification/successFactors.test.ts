@@ -83,3 +83,43 @@ it('leaves incomplete pagination unpublished when the page budget expires', asyn
   expect(report.results[0]).toMatchObject({ state: 'INCOMPLETE', reason: 'successfactors_verification_budget' })
   expect(published).not.toHaveBeenCalled()
 })
+
+it('reports the pinned DNS failure on the career phase without leaking the resolver message', async () => {
+  const dnsError = Object.assign(new Error('getaddrinfo EAI_AGAIN private-diagnostic-data'), {
+    code: 'EAI_AGAIN', syscall: 'getaddrinfo',
+  })
+  const transport = vi.fn<Transport>().mockRejectedValueOnce(dnsError)
+  const output = await extractDirectory([target], [], { timestamp: '2026-12-09T00:00:00Z', transport, hostGap: 0 })
+  expect(output.companies[0]).toMatchObject({ status: 'temporarily_unavailable', publishable: 0,
+    failure: { phase: 'career', reason: 'dns_failure', code: 'EAI_AGAIN' } })
+  expect(transport).toHaveBeenCalledTimes(1)
+  expect(JSON.stringify(output)).not.toContain('private-diagnostic-data')
+})
+
+it('withholds the batch when a detail fails and releases it after a later complete scan', async () => {
+  const transport = transportWith(index(101, 0), index(102, 1), detail(101))
+    .mockRejectedValueOnce(Object.assign(new Error('socket hang up'), { code: 'ECONNRESET' }))
+  const options = { timestamp: '2026-12-09T00:00:00Z', transport, hostGap: 0, maxDetails: 2 }
+  const failed = await extractDirectory([target], [], options)
+  expect(failed.companies[0]).toMatchObject({ listingPagesVerified: 2, detailsAttempted: 2, detailsVerified: 1,
+    status: 'partial', paginationVerified: false, publishable: 0,
+    failure: { phase: 'detail', reason: 'connection_reset', code: 'ECONNRESET' } })
+  expect(failed.companies[0].lastSuccessfulVerification).toBeUndefined()
+  expect(failed.jobs).toEqual([])
+  expect(transport).toHaveBeenCalledTimes(5)
+
+  const complete = await extractDirectory([target], [], { ...options,
+    transport: transportWith(index(101, 0), index(102, 1), detail(101), detail(102)) })
+  expect(complete.companies[0]).toMatchObject({ status: 'complete_with_listings', listingPagesVerified: 2,
+    detailsAttempted: 2, detailsVerified: 2, paginationVerified: true, publishable: 2 })
+  expect(complete.jobs).toHaveLength(2)
+})
+
+it.each([0, 1])('records an incomplete scope when the configured detail limit is %i', async maxDetails => {
+  const transport = transportWith(index(101, 0))
+  const output = await extractDirectory([target], [], { timestamp: '2026-12-09T00:00:00Z', transport, hostGap: 0, maxDetails })
+  expect(output.companies[0]).toMatchObject({ status: 'incomplete', listingPagesVerified: 1, detailsAttempted: 0,
+    detailsVerified: 0, publishable: 0, reason: 'successfactors_detail_budget',
+    failure: { phase: 'detail', reason: 'successfactors_detail_budget' } })
+  expect(transport).toHaveBeenCalledTimes(2)
+})

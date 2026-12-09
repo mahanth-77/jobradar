@@ -41,6 +41,23 @@ export interface Page {
 
 export type Transport = (url: URL, signal: AbortSignal) => Promise<Page>
 
+export function transportFailure(error: unknown): { reason: string; code?: string } {
+  const { code, message } = error instanceof Error ? error as NodeJS.ErrnoException : {}
+  if (['unsafe_url', 'unsafe_dns', 'host_rate_limited', 'timeout', 'cancelled'].includes(message ?? '')) {
+    return { reason: message! }
+  }
+  switch (code) {
+    case 'EAI_AGAIN': case 'ENOTFOUND': case 'ENODATA': return { reason: 'dns_failure', code }
+    case 'ECONNRESET': case 'EPIPE': return { reason: 'connection_reset', code }
+    case 'ECONNREFUSED': case 'ENETUNREACH': case 'EHOSTUNREACH': return { reason: 'connection_failure', code }
+    case 'ETIMEDOUT': return { reason: 'timeout', code }
+    case 'CERT_HAS_EXPIRED': case 'DEPTH_ZERO_SELF_SIGNED_CERT': case 'SELF_SIGNED_CERT_IN_CHAIN':
+    case 'UNABLE_TO_VERIFY_LEAF_SIGNATURE': case 'UNABLE_TO_GET_ISSUER_CERT_LOCALLY':
+    case 'ERR_TLS_CERT_ALTNAME_INVALID': case 'ERR_SSL_WRONG_VERSION_NUMBER': return { reason: 'tls_failure', code }
+    default: return { reason: 'network_error' }
+  }
+}
+
 export const getPage: Transport = async (url, signal) => {
   url = safeUrl(url.href)
   signal.throwIfAborted()
