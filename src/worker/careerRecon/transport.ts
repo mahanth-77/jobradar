@@ -34,6 +34,7 @@ export interface Page {
   status: number
   contentType: string
   location?: string
+  retryAfter?: boolean
   body: string
   truncated?: boolean
 }
@@ -41,22 +42,24 @@ export interface Page {
 export type Transport = (url: URL, signal: AbortSignal) => Promise<Page>
 
 export const getPage: Transport = async (url, signal) => {
+  url = safeUrl(url.href)
+  signal.throwIfAborted()
   // The caller bounds DNS waiting too. Late DNS results cannot start a request.
   const answers = await lookup(url.hostname, { all: true, family: 4 })
   signal.throwIfAborted()
-  if (!answers.length || answers.some(answer => !publicAddress(answer.address))) {
+  if (!answers.length || answers.some(answer => answer.family !== 4 || !publicAddress(answer.address))) {
     throw new Error('unsafe_dns')
   }
   const [{ address }] = answers
   return new Promise((resolve, reject) => {
     const req = request(url, {
-      agent: false, family: 4, signal,
+      agent: false, family: 4, signal, rejectUnauthorized: true, maxHeaderSize: 16 * 1024,
       lookup: (_host, _options, callback) => callback(null, address, 4),
       headers: { 'User-Agent': 'JobRadar-CareerRecon/1.0', Accept: 'text/html, application/json', 'Accept-Encoding': 'identity' },
     }, res => {
       const status = res.statusCode ?? 0
       const contentType = String(res.headers['content-type'] ?? '').split(';')[0].trim().toLowerCase()
-      const page = { status, contentType, location: res.headers.location, body: '' }
+      const page = { status, contentType, location: res.headers.location, retryAfter: !!res.headers['retry-after'], body: '' }
       res.on('error', reject)
       if (status < 200 || status >= 300 || !/^(?:text\/html|application\/(?:xhtml\+xml|json))$/.test(contentType)
           || (res.headers['content-encoding'] && res.headers['content-encoding'] !== 'identity')) {

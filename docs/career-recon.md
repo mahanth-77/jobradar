@@ -17,3 +17,11 @@ Only HTTPS via default port is accepted. All IPv4 DNS answers must be public and
 Reports omit queries, fragments and opaque URL segments, limit reference counts, and retain only generic career titles. No HTML or posting content is saved. Path metadata can still contain readable identifiers, so review artifacts before redistribution. Provider matches indicate host or link evidence. A JSON/feed hint still needs endpoint and schema validation. Schema.org JobPosting alone receives a detail-only classification. Truncation and JavaScript rendering can hide signals.
 
 The backlog sorts unregistered provider candidates by direct provider-host observations, company reach and existing connector support. Existing ATS configuration validation is usually the lowest-effort path. Confirm terms, unauthenticated listing access, pagination completeness and closure safety before implementing a new provider. The ranking uses live artifact evidence once an authorized batch has run.
+
+## Report schema version 2
+
+Each company has a primary classification, secondary signals, confidence, a sanitized redirect chain, adapter candidates, and an explicit verification reason. The final URL is the last attempted safe URL. A failed hop has no HTTP status, and an unsafe redirect target is omitted. The worker stops contacting a hostname for the rest of the batch after HTTP 429 or a 503 with Retry-After.
+
+`publicListingsVerified` means the fetched HTTP 200 JSON response itself contained a nonempty job collection with titles and identifiers or suitable HTTPS links. It does not certify completeness, pagination, ownership, or production readiness. HTML link patterns, multiple distinct Schema.org jobs, ATS hosts and links, and script shells remain candidates. A single detail page stays detail-only. The report never adds jobs to the catalog.
+
+The JSON backlog groups reusable evidence by adapter, ranks groups by uncovered company reach with stronger signals as a tiebreaker, and links each group to its company IDs. Individual leads remain available when only one company matches. A matching extraction pattern is an investigation lead and may need provider-specific normalization.

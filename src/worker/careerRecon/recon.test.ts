@@ -28,7 +28,7 @@ describe('career reconnaissance', () => {
     const input = [target('https://careers.example.com/')]
     expect((await auditTargets(input, transport, 0)).results[0].reason).toBe('unsafe_url')
     expect(transport).toHaveBeenCalledTimes(1)
-    transport.mockReset().mockResolvedValue(redirect('/next'))
+    transport.mockReset().mockImplementation(async url => redirect(url.pathname + 'next/'))
     expect((await auditTargets(input, transport, 0)).results[0].reason).toBe('redirect_limit_or_missing_location')
     expect(transport).toHaveBeenCalledTimes(4)
   })
@@ -113,4 +113,68 @@ describe('career reconnaissance', () => {
     expect(workflow).toMatch(/workflow_dispatch:[\s\S]*contents: read[\s\S]*upload-artifact/)
     expect(workflow).not.toMatch(/deploy|latest-jobs|git push|npm run scan/)
   })
+})
+
+it('ranks non-ATS evidence and keeps verified responses distinct from suggested adapters', async () => {
+  const structured = JSON.stringify([
+    { '@type': 'JobPosting', title: 'Fixture A', url: '/jobs/a' },
+    { '@type': 'https://schema.org/JobPosting', title: 'Fixture B', url: '/jobs/b' },
+  ])
+  const transport = vi.fn<Transport>()
+    .mockResolvedValueOnce({ ...page('{"jobs":[{"title":"Fixture","id":123}]}'), contentType: 'application/json' })
+    .mockResolvedValueOnce(page(`<script type="application/ld+json">${structured}</script>`))
+    .mockResolvedValueOnce(page('<a href="/jobs/a">A</a><a href="/jobs/b">B</a>'))
+    .mockResolvedValueOnce(page('<div id="root"></div><script src="/app.js"></script>'))
+    .mockResolvedValueOnce(page('<a href="/jobs.json">Job API</a>'))
+  const result = await auditTargets(['json', 'schema', 'static', 'js', 'hint'].map(id =>
+    target(`https://${id}.example.com/jobs`, id)), transport, 0)
+  expect(result.results.map(row => [row.classification, row.publicListingsVerified])).toEqual([
+    ['PUBLIC_JSON_FEED_CANDIDATE', true], ['PUBLIC_STRUCTURED_DATA_CANDIDATE', false],
+    ['STATIC_HTML_CANDIDATE', false], ['JS_RENDERED_CANDIDATE', false], ['PUBLIC_JSON_FEED_CANDIDATE', false],
+  ])
+  expect(result.backlog[0]).toMatchObject({ adapter: 'public-json-listings', companyIds: ['json', 'hint'], strongSignals: 1 })
+  expect(result.individualOpportunities.map(row => row.companyId)).toEqual(['json', 'hint', 'js', 'schema', 'static'])
+  expect(result.results[0].manualVerificationReason).toBe('verify_pagination_and_coverage')
+  expect(JSON.stringify(result)).not.toContain('Fixture')
+})
+
+it('does not promote duplicate, navigational or malformed evidence', () => {
+  const url = new URL('https://jobs.example.com/jobs')
+  const evidence = inspectPage(page(`
+    <a href="/jobs/a?first">A</a><a href="/jobs/a/?second">A</a>
+    <a href="/jobs/search">Search</a><a href="https://example.com/jobs/other">External</a>
+    <link rel="alternate" type="application/json" href="/metadata.json">
+    <script type="application/ld+json">{"@type":"JobPosting"</script>
+    <a href="https://account.oraclecloud.com/login">Account</a>`), url)
+  expect(evidence).toMatchObject({ classification: 'UNKNOWN', detailLinks: 1, feedEvidence: false, providers: [] })
+  const json = { ...page('{"jobs":[{"title":"Fixture","id":1}]}'), contentType: 'application/json' }
+  expect(inspectPage({ ...json, truncated: true }, url).publicListingsVerified).toBe(false)
+  expect(inspectPage({ ...json, status: 206 }, url).publicListingsVerified).toBe(false)
+  expect(inspectPage({ ...json, body: '{"jobs":[{"title":"Fixture"}]}' }, url).publicListingsVerified).toBe(false)
+})
+
+it('records sanitized redirect history without assigning a stale HTTP status to a failed hop', async () => {
+  const transport = vi.fn<Transport>()
+    .mockResolvedValueOnce({ ...page('', 302), location: '/token/path-secret?session=query-secret' })
+    .mockRejectedValueOnce(new Error('unsafe_dns'))
+  const report = await auditTargets([target('https://jobs.example.com/jobs')], transport, 0)
+  expect(report.results[0]).toMatchObject({
+    finalUrl: 'https://jobs.example.com/token/_', reason: 'unsafe_dns',
+    redirectChain: [{ from: 'https://jobs.example.com/jobs', status: 302, to: 'https://jobs.example.com/token/_' }],
+  })
+  expect(report.results[0].status).toBeUndefined()
+  expect(JSON.stringify(report)).not.toMatch(/path-secret|query-secret/)
+})
+
+it('stops redirect loops and avoids further requests to a rate-limited hostname', async () => {
+  const transport = vi.fn<Transport>().mockResolvedValueOnce({ ...page('', 302), location: '/loop' })
+    .mockResolvedValueOnce(page('', 429)).mockResolvedValueOnce(page())
+  const loop = await auditTargets([target('https://jobs.example.com/loop')], transport, 0)
+  expect(loop.results[0].reason).toBe('redirect_loop')
+  const report = await auditTargets([
+    target('https://jobs.example.com/a', 'a'), target('https://jobs.example.com/b', 'b'),
+    target('https://health.example.com/', 'healthy'),
+  ], transport, 0)
+  expect(report.results.map(row => row.reason)).toEqual(['http_429', 'host_rate_limited', undefined])
+  expect(transport).toHaveBeenCalledTimes(3)
 })

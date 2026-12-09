@@ -10,13 +10,22 @@ const domains = new Map([
   ['icims.com', 'icims'], ['workable.com', 'workable'], ['bamboohr.com', 'bamboohr'],
   ['taleo.net', 'taleo'], ['jobvite.com', 'jobvite'], ['recruitee.com', 'recruitee'],
 ])
-const provider = (host: string) => [...domains].find(([domain]) => host === domain || host.endsWith('.' + domain))?.[1]
+function provider(url: URL) {
+  for (const [domain, name] of domains) {
+    if (url.hostname !== domain && !url.hostname.endsWith('.' + domain)) continue
+    if (name === 'oracle_cloud' && !/\/(?:hcmUI\/CandidateExperience|hcmRestApi)\b/i.test(url.pathname)) return undefined
+    return name
+  }
+}
 
 export function reportUrl(url: URL): string {
   // Query strings, fragments and opaque path segments can carry session data.
-  const path = url.pathname.split('/').map(segment =>
-    /^[a-z0-9._~-]{1,48}$/i.test(segment) && !/^[a-f0-9]{16,}$/i.test(segment) ? segment : segment ? '_' : '',
-  ).join('/')
+  const segments = url.pathname.split('/')
+  const sensitive = segments.findIndex(segment => /^(?:session(?:id)?|token|auth|credentials?|password|reset|invite|key)$/i.test(segment))
+  const visible = sensitive < 0 ? segments : [...segments.slice(0, sensitive + 1), '_']
+  const path = visible.map(segment => /^[a-z0-9._~-]{1,48}$/i.test(segment) &&
+    !/^(?:[a-f0-9]{16,}|[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}|eyJ[a-z0-9_-]+\.)/i.test(segment)
+    ? segment : segment ? '_' : '').join('/')
   return (url.origin + path).slice(0, 300)
 }
 
@@ -25,23 +34,37 @@ export function inspectPage(page: Page, url: URL) {
   const structured = new Set<string>()
   let title: string | undefined
   let canonicalUrl: string | undefined
-  let detailLinks = 0
+  const detailUrls = new Set<string>()
+  const structuredJobs = new Set<string>()
+  let scriptSeen = false
+  let jsonListingObserved = false
+  function publicLink(value: unknown) {
+    if (typeof value !== 'string' || !/^(?:https:\/\/|\/(?!\/))/.test(value)) return undefined
+    try {
+      const link = safeUrl(value, url)
+      return link.origin + link.pathname.replace(/\/$/, '')
+    } catch { return undefined }
+  }
   let appShell = false
   let restricted = false
   let feed = false
   const matches = new Map<string, string>()
-  const direct = provider(url.hostname)
+  const direct = provider(url)
   if (direct) matches.set(direct, 'page_host')
 
   function record(raw: string, kind: string) {
     try {
       const link = safeUrl(raw, url)
-      const detected = provider(link.hostname)
+      const detected = provider(link)
       const path = link.pathname
       const feedLink = kind === 'feed' || (kind === 'link' && /\/(?:api\/[^?#]*jobs|jobs\.json|positions\.json)\/?$/i.test(path))
       if (feedLink) feed = true
-      if (kind === 'link' && /\/(?:job|jobs|position|requisition)\/[^/]+/i.test(path)) detailLinks++
-      if (detected && !matches.has(detected)) matches.set(detected, kind)
+      if (kind === 'link' && link.origin === url.origin && path.replace(/\/$/, '') !== url.pathname.replace(/\/$/, '') &&
+          /\/(?:job|jobs|position|requisition)\/[^/]+/i.test(path) &&
+          !/\/(?:apply|search|filter|category|locations?|departments?|login|faq|benefits?)\b/i.test(path)) {
+        detailUrls.add(path.replace(/\/$/, ''))
+      }
+      if (detected && ['link', 'iframe', 'script', 'feed'].includes(kind) && !matches.has(detected)) matches.set(detected, kind)
       if (detected || feedLink || ['iframe', 'script', 'sitemap'].includes(kind)) {
         const item = { kind: feedLink ? 'feed' : kind, url: reportUrl(link), provider: detected }
         if (references.length < 24 && !references.some(prior => prior.url === item.url && prior.kind === item.kind)) references.push(item)
@@ -55,8 +78,15 @@ export function inspectPage(page: Page, url: URL) {
   if (page.contentType === 'application/json') {
     try {
       const data = JSON.parse(page.body)
-      feed = [data?.jobs, data?.jobPostings, data?.positions, data?.openings].some(
-        rows => Array.isArray(rows) && rows.some(row => typeof row?.title === 'string'),
+      const collections = [data?.jobs, data?.jobPostings, data?.positions, data?.openings]
+      if (/(?:jobs|careers|positions|openings|vacancies)(?:[/.]|$)/i.test(url.pathname)) collections.push(data)
+      feed = collections.some(rows => Array.isArray(rows))
+      jsonListingObserved = page.status === 200 && !page.truncated && collections.some(rows =>
+        Array.isArray(rows) && rows.length > 0 && rows.every(row =>
+          typeof row?.title === 'string' && row.title.trim() && (
+            (typeof row.id === 'string' && row.id.trim()) || Number.isSafeInteger(row.id) ||
+            [row.url, row.absolute_url, row.externalPath].some(publicLink)
+          )),
       )
     } catch { /* An invalid JSON response is not feed evidence. */ }
   } else if (page.contentType.includes('html')) {
@@ -78,20 +108,41 @@ export function inspectPage(page: Page, url: URL) {
         if (/^https?:\/\/schema\.org\/JobPosting$/.test(itemtype)) structured.add('JobPosting')
       }
       if (node.tagName === 'script' && attrs.type === 'application/ld+json') {
-        for (const match of text().matchAll(/"@type"\s*:\s*(?:"([^"]+)"|\[([^\]]{0,200})\])/g)) {
-          for (const type of match[1] ? [match[1]] : (match[2].match(/[A-Za-z]+/g) ?? [])) {
-            if (['JobPosting', 'ItemList', 'Organization', 'WebSite', 'WebPage', 'BreadcrumbList'].includes(type)) structured.add(type)
+        try {
+          const values: unknown[] = [JSON.parse(text())]
+          while (values.length) {
+            const value = values.pop()
+            if (Array.isArray(value)) {
+              for (const entry of value) values.push(entry)
+            } else if (value && typeof value === 'object') {
+              const record = value as Record<string, unknown>
+              const types = Array.isArray(record['@type']) ? record['@type'] : [record['@type']]
+              for (const type of types) {
+                if (typeof type !== 'string') continue
+                const name = type.replace(/^https?:\/\/schema\.org\//, '')
+                if (['JobPosting', 'ItemList', 'Organization', 'WebSite', 'WebPage', 'BreadcrumbList'].includes(name)) structured.add(name)
+                if (name === 'JobPosting' && typeof record.title === 'string' && record.title.trim()) {
+                  const identifier = record.identifier
+                  const value = typeof identifier === 'object' && identifier
+                    ? (identifier as { value?: unknown }).value : identifier
+                  const identity = publicLink(record.url) ?? publicLink(record['@id']) ??
+                    (typeof value === 'string' && value.trim() ? value.trim() : undefined)
+                  if (identity) structuredJobs.add(identity)
+                }
+              }
+              for (const child of Object.values(record)) if (child && typeof child === 'object') values.push(child)
+            }
           }
-        }
+        } catch { /* Invalid JSON-LD cannot establish structured data evidence. */ }
       }
-      if (node.tagName === 'script' && attrs.src) record(attrs.src, 'script')
+      if (node.tagName === 'script' && attrs.src && record(attrs.src, 'script')) scriptSeen = true
       if (node.tagName === 'iframe' && attrs.src) record(attrs.src, 'iframe')
       if (node.tagName === 'a' && attrs.href) record(attrs.href, /sitemap/i.test(attrs.href) ? 'sitemap' : 'link')
       if (node.tagName === 'link' && attrs.href) {
         const rel = (attrs.rel ?? '').toLowerCase().split(/\s+/)
         if (rel.includes('canonical')) canonicalUrl ??= record(attrs.href, 'canonical')
         if (rel.includes('sitemap')) record(attrs.href, 'sitemap')
-        if (rel.includes('alternate') && /^(application\/(?:json|rss\+xml|atom\+xml))$/i.test(attrs.type ?? '')) record(attrs.href, 'feed')
+        if (rel.includes('alternate') && /(?:job|career|position|opening|vacanc|requisition)/i.test(attrs.href.split(/[?#]/, 1)[0]) && /^(application\/(?:json|rss\+xml|atom\+xml))$/i.test(attrs.type ?? '')) record(attrs.href, 'feed')
       }
     }
   }
@@ -99,15 +150,21 @@ export function inspectPage(page: Page, url: URL) {
   const providers = [...matches].map(([name, signal]) => ({
     name, signal, confidence: signal === 'page_host' ? 'high' : 'candidate', supported: supported.has(name),
   }))
+  const detailLinks = detailUrls.size
+  const signals = [
+    ...(jsonListingObserved || feed ? ['PUBLIC_JSON_FEED_CANDIDATE'] : []),
+    ...(structuredJobs.size >= 2 ? ['PUBLIC_STRUCTURED_DATA_CANDIDATE'] : []),
+    ...(detailLinks >= 2 ? ['STATIC_HTML_CANDIDATE'] : []),
+    ...(providers.some(match => match.supported) ? ['EXISTING_ATS_SUPPORTED'] : []),
+    ...(providers.some(match => !match.supported) ? ['NEW_ATS_CANDIDATE'] : []),
+    ...(structured.has('JobPosting') && structuredJobs.size < 2 ? ['DETAIL_PAGE_STRUCTURED_DATA_ONLY'] : []),
+    ...(appShell && scriptSeen ? ['JS_RENDERED_CANDIDATE'] : []),
+  ]
   const classification = restricted ? 'BLOCKED_OR_RESTRICTED'
-    : providers.some(match => match.supported) ? 'EXISTING_ATS_SUPPORTED'
-    : providers.length ? 'NEW_ATS_CANDIDATE'
-    : feed ? 'PUBLIC_JSON_FEED_CANDIDATE'
-    : detailLinks >= 2 ? 'STATIC_HTML_CANDIDATE'
-    : structured.has('JobPosting') ? 'DETAIL_PAGE_STRUCTURED_DATA_ONLY'
-    : appShell && references.some(ref => ref.kind === 'script') ? 'JS_RENDERED_CANDIDATE'
-    : page.truncated || page.contentType === 'application/json' ? 'NEEDS_MANUAL_REVIEW'
-    : 'UNKNOWN'
+    : jsonListingObserved ? 'PUBLIC_JSON_FEED_CANDIDATE'
+    : signals.find(signal => signal !== 'PUBLIC_JSON_FEED_CANDIDATE') ?? signals[0] ??
+      (page.truncated || page.contentType === 'application/json' ? 'NEEDS_MANUAL_REVIEW' : 'UNKNOWN')
   return { title, canonicalUrl, providers, references, structuredTypes: [...structured].sort(),
-    feedEvidence: feed, detailLinks, classification, truncated: !!page.truncated }
+    structuredJobCount: structuredJobs.size, publicListingsVerified: !restricted && jsonListingObserved,
+    signals, feedEvidence: feed, detailLinks, classification, truncated: !!page.truncated }
 }

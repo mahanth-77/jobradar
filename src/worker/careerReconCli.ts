@@ -33,8 +33,10 @@ try {
     '## Most frequent provider signals', '',
     ...Object.entries(report.providerCounts).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
       .map(([key, count]) => `- ${key}: ${count}`), '',
-    '## Provider candidates without attributed registry coverage', '',
-    ...report.backlog.slice(0, 10).map(row => `- ${row.provider}: ${row.companies} signals, ${row.direct} on provider host. ${row.supported ? 'Check board configuration' : 'Validate a reusable public endpoint'}.`),
+    '## Adapter opportunities without attributed registry coverage', '',
+    ...report.backlog.slice(0, 10).map(row => `- ${row.adapter}: ${row.companies} companies, ${row.strongSignals} stronger signals. ${row.nextStep}.`),
+    '', '## Individual opportunities', '',
+    ...report.individualOpportunities.slice(0, 10).map(row => `- ${row.companyId}: ${row.classification}. ${row.nextStep}.`),
     '', 'Signals require verification before enabling production ingestion.', '',
   ].join('\n')
   await Promise.all([
