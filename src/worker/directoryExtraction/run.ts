@@ -8,7 +8,8 @@ import { reportUrl, inspectPage } from '../careerRecon/evidence'
 import { createPageReader, safeUrl, type Transport } from '../careerRecon/transport'
 import { cleanDescription, employmentAttributes, experienceAttributes } from './attributes'
 import { retrieveStructuredJobs, type StructuredJob } from './structured'
-import { ownsBoard, reviewedBoard, structuredEntry, structuredOwnership } from './ownership'
+import { boardKey, ownsBoard, reviewedBoard, structuredEntry, structuredOwnership } from './ownership'
+import { directoryHints } from './priorEvidence'
 import { parseHtmlIndex, type IndexDefinition, type IndexJob } from './htmlIndex'
 
 const indexes: Readonly<Record<string, IndexDefinition>> = {
@@ -36,6 +37,8 @@ interface CompanyExtraction {
   published?: number
   paginationVerified: boolean
   lastSuccessfulVerification?: string
+  lastAttemptedAt?: string
+  lastAttemptRestricted?: boolean
   reason?: string
 }
 
@@ -117,15 +120,26 @@ export function selectDirectoryJobs(incoming: JobListing[], catalog: JobListing[
 }
 
 export async function extractDirectory(targets: VerificationTarget[], companyScans: CompanyScanResult[], options: {
-  timestamp: string; signal?: AbortSignal; transport?: Transport; hostGap?: number; maxPages?: number; maxDetails?: number; structuredDetails?: number
+  timestamp: string; signal?: AbortSignal; transport?: Transport; hostGap?: number; maxPages?: number; maxDetails?: number; structuredDetails?: number; priorReports?: unknown[]
 }) {
   options.signal?.throwIfAborted()
   const read = createPageReader(options.transport, options.hostGap, options.signal)
   const jobs: JobListing[] = []
   const bySource = new Map(companyScans.map(scan => [scan.sourceId, scan]))
-  const candidates = targets.filter(target => !target.registrySources.length)
-  const configured = candidates.filter(target => Object.hasOwn(indexes, target.id))
   const results = new Map<string, CompanyExtraction>()
+  const now = Date.parse(options.timestamp)
+  const hints = directoryHints(options.priorReports ?? [], now)
+  const candidates = targets.filter(target => {
+    if (target.registrySources.length) return false
+    const hint = hints.get(target.id)
+    if (!hint || hint.deferUntil <= now) return true
+    results.set(target.id, { id: target.id, name: target.name, careerPage: publicRoute(target.url),
+      strategy: 'public_ats', status: hint.status === 'blocked' ? 'blocked' : 'temporarily_unavailable',
+      listings: 0, publishable: 0, paginationVerified: false, reason: 'deferred_after_recent_failure',
+      lastAttemptedAt: hint.observedAt, lastAttemptRestricted: hint.status === 'blocked' })
+    return false
+  }).sort((a, b) => (hints.get(b.id)?.rank ?? 0) - (hints.get(a.id)?.rank ?? 0))
+  const configured = candidates.filter(target => Object.hasOwn(indexes, target.id))
 
   // Reviewed sources go first. They share their network budget with the
   // board-verification workers and never compete for production source IDs.
@@ -171,17 +185,19 @@ export async function extractDirectory(targets: VerificationTarget[], companySca
 
   options.signal?.throwIfAborted()
   const structured = new Map<string, { count: number; jobs: StructuredJob[] }>()
-  const approvedAts = new Map<string, { sourceId: string; count: number }>()
+  const approvedAts = new Map<string, { sourceId: string; key: string; jobs: JobListing[] }>()
+  const boardClaims = new Map<string, number>()
   const verified = await verifyTargets(candidates.filter(target => !results.has(target.id)), {
     read, signal: options.signal, maxPages: options.maxPages ?? 16, maxDetails: options.maxDetails ?? 12,
     reviewedBoard, careerEntry: structuredEntry,
-    onVerifiedListings: (target, board, career, listings) => {
-      if (!ownsBoard(target, career, board)) return
+    onVerifiedListings: async (target, board, career, listings, evidence) => {
+      if (!await ownsBoard(target, career, board, evidence, read)) return
+      const key = boardKey(board)
+      boardClaims.set(key, (boardClaims.get(key) ?? 0) + 1)
       const sourceId = `directory-ats-${board.provider.name}-${target.id}`
       const accepted = listings.flatMap(listing => normalize({ ...listing, url: listing.postingUrl, experience: '' },
-        target, options.timestamp, sourceId, 'Verified public ATS listing from the reviewed employer board.') ?? [])
-      jobs.push(...accepted)
-      approvedAts.set(target.id, { sourceId, count: accepted.length })
+        target, options.timestamp, sourceId, 'Verified public ATS listing from an employer-bound board.') ?? [])
+      approvedAts.set(target.id, { sourceId, key, jobs: accepted })
     },
     preferStructured: (target, url) => !!structuredOwnership(target, url).index,
     onUnresolvedCareer: async (target, url, page) => {
@@ -213,9 +229,13 @@ export async function extractDirectory(targets: VerificationTarget[], companySca
         lastSuccessfulVerification: options.timestamp, reason: 'detail_pages_do_not_establish_board_coverage' })
       continue
     }
-    const approved = approvedAts.get(row.id)
+    const claim = approvedAts.get(row.id)
+    const approved = claim && boardClaims.get(claim.key) === 1 ? claim : undefined
+    if (approved) jobs.push(...approved.jobs)
     const complete = row.completeness === 'complete'
-    const status: Status = complete ? row.listingsVerified ? 'complete_with_listings' : 'complete_empty'
+    const restricted = row.requests.some(request => [401, 403, 407, 429, 451].includes(request.status ?? 0) ||
+      (request.status === 503 && request.retryAfter))
+    const status: Status = complete ? row.listingsVerified ? approved ? 'complete_with_listings' : 'manual_review' : 'complete_empty'
       : row.state === 'BLOCKED' ? 'blocked'
       : row.state === 'UNAVAILABLE' ? 'temporarily_unavailable'
       : row.reason === 'cancelled' ? 'incomplete'
@@ -224,10 +244,16 @@ export async function extractDirectory(targets: VerificationTarget[], companySca
     results.set(row.id, {
       id: row.id, name: row.name, careerPage: row.officialPage, mechanism: row.endpoint, strategy: 'public_ats',
       platform: row.adapter ?? (row.providers.length === 1 ? row.providers[0] : undefined), status,
-      listings: row.uniqueListings, publishable: approved?.count ?? 0, sourceId: approved?.sourceId, paginationVerified: row.paginationVerified,
+      listings: row.uniqueListings, publishable: approved?.jobs.length ?? 0, sourceId: approved?.sourceId, paginationVerified: row.paginationVerified,
+      lastAttemptRestricted: restricted || undefined,
       lastSuccessfulVerification: complete || row.listingsVerified ? options.timestamp : undefined,
-      reason: complete && row.listingsVerified && !approved ? 'board_ownership_review_required' : row.reason,
+      reason: complete && row.listingsVerified && !approved ? claim ? 'conflicting_employer_board_claims' : 'board_ownership_review_required' : row.reason,
     })
+  }
+
+  for (const target of candidates) {
+    const result = results.get(target.id)
+    if (result) result.lastAttemptedAt = options.timestamp
   }
 
   for (const target of targets.filter(target => target.registrySources.length)) {

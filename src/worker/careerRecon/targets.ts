@@ -16,6 +16,8 @@ export function canonicalTargets(canonical = inventory as CanonicalCompanyRecord
   }
   return canonical.map(company => ({
     id: company.id, name: company.canonicalName, url: company.officialCareersUrl,
+    aliases: company.aliases, officialWebsite: company.officialWebsiteUrl,
+    careersVerified: company.careersVerificationStatus === 'Careers page verified',
     registrySources: registry.get(company.id) ?? [],
   }))
 }

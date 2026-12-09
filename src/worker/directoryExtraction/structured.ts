@@ -34,6 +34,45 @@ function link(raw: string, base: URL) {
   } catch { /* Ignore nonpublic or malformed URLs. */ }
 }
 
+// Read only explicit schema.org properties and stay inside the declared item
+// scope. Plain HTML headings and links remain discovery evidence.
+function microdata(nodes: ReturnType<typeof elements>) {
+  type Element = (typeof nodes)[number]
+  function properties(root: Element) {
+    const values = new Map<string, string | Element>()
+    const ambiguous = new Set<string>()
+    for (const field of elements(root).slice(1)) {
+      let parent = field.parentNode
+      while (parent && parent !== root && !('attrs' in parent && attr(parent, 'itemscope') !== undefined)) {
+        parent = 'parentNode' in parent ? parent.parentNode : null
+      }
+      if (parent !== root) continue
+      const key = attr(field, 'itemprop')
+      if (!key) continue
+      if (values.has(key)) ambiguous.add(key)
+      values.set(key, attr(field, 'itemscope') !== undefined ? field
+        : attr(field, 'content') ?? attr(field, 'href') ?? attr(field, 'datetime') ?? nodeText(field))
+    }
+    for (const key of ambiguous) values.delete(key)
+    return values
+  }
+  return nodes.filter(node => attr(node, 'itemscope') !== undefined &&
+    attr(node, 'itemtype') === 'https://schema.org/JobPosting').map(node => {
+    const fields = properties(node)
+    const employer = fields.get('hiringOrganization')
+    const value = (key: string) => {
+      const field = fields.get(key)
+      return typeof field === 'string' ? field : undefined
+    }
+    const rawName = employer && typeof employer !== 'string' && attr(employer, 'itemtype') === 'https://schema.org/Organization'
+      ? properties(employer).get('name') : undefined
+    return { '@type': 'JobPosting', title: value('title'), url: value('url'),
+      hiringOrganization: { name: typeof rawName === 'string' ? rawName : undefined }, directApply: value('directApply') === 'true',
+      validThrough: value('validThrough'), description: value('description'),
+      employmentType: value('employmentType'), jobLocationType: value('jobLocationType') }
+  })
+}
+
 export interface StructuredJob {
   vacancyId?: string
   title: string
@@ -69,55 +108,62 @@ export async function retrieveStructuredJobs(career: URL, page: Page, employer: 
       const url = link(attr(node, 'href') ?? '', career)
       return !url || routeKey(url) !== routeKey(expected)
     })) return
+    const pending: unknown[] = microdata(nodes)
     for (const node of nodes) {
       if (node.tagName !== 'script' || attr(node, 'type') !== 'application/ld+json') continue
-      try {
-        const pending: unknown[] = [JSON.parse(nodeText(node, true))]
-        while (pending.length) {
-          const value = pending.pop()
-          if (Array.isArray(value)) {
-            for (const child of value) pending.push(child)
-            continue
-          }
-          const row = object(value)
-          const type = Array.isArray(row['@type']) ? row['@type'] : [row['@type']]
-          const org = object(row.hiringOrganization).name
-          if (type.some(name => name === 'JobPosting' || name === 'https://schema.org/JobPosting') &&
-              typeof org === 'string' && [employer, ...(ownership?.names ?? [])].some(name => nameKey(org) === nameKey(name)) &&
-              typeof row.title === 'string' && /[\p{L}]/u.test(row.title) &&
-              (row.validThrough === undefined || typeof row.validThrough === 'string' && Date.parse(row.validThrough) > now) &&
-              typeof row.url === 'string') {
-            const url = link(row.url, career)
-            if (url && (expected ? routeKey(url) === routeKey(expected) : candidates.has(routeKey(url)))) {
-              const key = routeKey(url)
-              jobs.add(key)
-              if (!expected || !ownership?.names.some(name => nameKey(org) === nameKey(name))) continue
-              const application = ownership.tiedApplication ? tiedApplication(nodes, expected)
-                : row.directApply === true ? key : undefined
-              if (!application) continue
-              const vacancyId = ownership.tiedApplication ? /-jid-(\d+)\/?$/.exec(expected.pathname)?.[1] : undefined
-              const places = Array.isArray(row.jobLocation) ? row.jobLocation : [row.jobLocation]
-              const locations = places.map(place => {
-                const address = object(object(place).address)
-                return [address.addressLocality, address.addressRegion, address.addressCountry]
-                  .filter(value => typeof value === 'string' && value.trim()).join(', ')
-              }).filter(Boolean)
-              const record = { vacancyId, title: row.title.trim(), url: key, applicationUrl: application,
-                description: typeof row.description === 'string' ? row.description.slice(0, 20_000) : '',
-                location: [...new Set(locations)].join('; ').slice(0, 120),
-                experience: typeof row.experienceRequirements === 'string' ? row.experienceRequirements : '',
-                employment: typeof row.employmentType === 'string' ? row.employmentType
-                  : Array.isArray(row.employmentType) && row.employmentType.every(value => typeof value === 'string')
-                    ? row.employmentType : undefined,
-                workplace: row.jobLocationType === 'TELECOMMUTE' ? 'remote' : undefined }
-              const prior = verified.get(key)
-              if (prior && (prior.title !== record.title || prior.applicationUrl !== record.applicationUrl)) ambiguous.add(key)
-              verified.set(key, record)
-            }
-          }
-          for (const child of Object.values(row)) if (child && typeof child === 'object') pending.push(child)
+      try { pending.push(JSON.parse(nodeText(node, true))) } catch { /* Ignore malformed JSON-LD. */ }
+    }
+    while (pending.length) {
+      const value = pending.pop()
+      if (Array.isArray(value)) {
+        for (const child of value) pending.push(child)
+        continue
+      }
+      const row = object(value)
+      const type = Array.isArray(row['@type']) ? row['@type'] : [row['@type']]
+      const org = object(row.hiringOrganization).name
+      if (expected && type.some(name => name === 'JobPosting' || name === 'https://schema.org/JobPosting') &&
+          typeof row.url === 'string' && typeof org === 'string') {
+        const declared = link(row.url, career)
+        if (declared && routeKey(declared) === routeKey(expected) &&
+            ownership?.names.length && !ownership.names.some(name => nameKey(org) === nameKey(name))) {
+          ambiguous.add(routeKey(expected))
         }
-      } catch { /* Malformed JSON-LD is not job evidence. */ }
+      }
+      if (type.some(name => name === 'JobPosting' || name === 'https://schema.org/JobPosting') &&
+          typeof org === 'string' && [employer, ...(ownership?.names ?? [])].some(name => nameKey(org) === nameKey(name)) &&
+          typeof row.title === 'string' && /[\p{L}]/u.test(row.title) &&
+          (row.validThrough === undefined || typeof row.validThrough === 'string' && Date.parse(row.validThrough) > now) &&
+          typeof row.url === 'string') {
+        const url = link(row.url, career)
+        if (url && (expected ? routeKey(url) === routeKey(expected) : candidates.has(routeKey(url)))) {
+          const key = routeKey(url)
+          jobs.add(key)
+          if (!expected || !ownership?.names.some(name => nameKey(org) === nameKey(name))) continue
+          const application = ownership.tiedApplication ? tiedApplication(nodes, expected)
+            : row.directApply === true ? key : undefined
+          if (!application) continue
+          const vacancyId = ownership.tiedApplication ? /-jid-(\d+)\/?$/.exec(expected.pathname)?.[1] : undefined
+          const places = Array.isArray(row.jobLocation) ? row.jobLocation : [row.jobLocation]
+          const locations = places.map(place => {
+            const address = object(object(place).address)
+            return [address.addressLocality, address.addressRegion, address.addressCountry]
+              .filter(value => typeof value === 'string' && value.trim()).join(', ')
+          }).filter(Boolean)
+          const record = { vacancyId, title: row.title.trim(), url: key, applicationUrl: application,
+            description: typeof row.description === 'string' ? row.description.slice(0, 20_000) : '',
+            location: [...new Set(locations)].join('; ').slice(0, 120),
+            experience: typeof row.experienceRequirements === 'string' ? row.experienceRequirements : '',
+            employment: typeof row.employmentType === 'string' ? row.employmentType
+              : Array.isArray(row.employmentType) && row.employmentType.every(value => typeof value === 'string')
+                ? row.employmentType : undefined,
+            workplace: row.jobLocationType === 'TELECOMMUTE' ? 'remote' : undefined }
+          const prior = verified.get(key)
+          if (prior && (prior.title !== record.title || prior.applicationUrl !== record.applicationUrl)) ambiguous.add(key)
+          verified.set(key, record)
+        }
+      }
+      for (const child of Object.values(row)) if (child && typeof child === 'object') pending.push(child)
     }
   }
 

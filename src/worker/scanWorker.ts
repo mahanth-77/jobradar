@@ -38,6 +38,7 @@ export interface ScanWorkerOptions {
   dryRun?: boolean
   directoryExtraction?: boolean
   directoryTransport?: Transport
+  directoryEvidencePaths?: string[]
   customFetch?: typeof fetch
 }
 
@@ -135,6 +136,12 @@ export async function executeScheduledDailyScan(
   let directoryExtractionRun: DirectoryExtractionRun | undefined
   if (options.directoryExtraction) {
     const targets = canonicalTargets(inventory)
+    const priorReports: unknown[] = []
+    for (const file of [path.join(targetDir, 'latest-manifest.json'), ...(options.directoryEvidencePaths ?? [])]) {
+      try {
+        if (fs.statSync(file).size <= 16 * 1024 * 1024) priorReports.push(JSON.parse(fs.readFileSync(file, 'utf-8')))
+      } catch { /* Historical evidence is optional. */ }
+    }
     const controller = new AbortController()
     const startedAt = performance.now()
     let deadline: ReturnType<typeof setTimeout> | undefined
@@ -151,6 +158,7 @@ export async function executeScheduledDailyScan(
         timestamp: syncReport.timestamp,
         transport: options.directoryTransport,
         signal: controller.signal,
+        priorReports,
       }), timeout])
       // Cooperative readers can catch an abort and still return accumulated jobs.
       if (controller.signal.aborted || performance.now() - startedAt >= DIRECTORY_BUDGET_MS) {
@@ -189,7 +197,7 @@ export async function executeScheduledDailyScan(
     }
 
     try {
-      const previous: unknown = JSON.parse(fs.readFileSync(path.join(targetDir, 'latest-manifest.json'), 'utf-8'))
+      const previous = priorReports.find(report => Array.isArray((report as { directoryExtraction?: unknown } | null)?.directoryExtraction))
       const prior = (previous as { directoryExtraction?: unknown } | null)?.directoryExtraction
       if (Array.isArray(prior)) {
         const dates = new Map(prior.flatMap(row => typeof row?.id === 'string' &&
@@ -392,7 +400,8 @@ const isDirectExecution =
   (process.argv[1].endsWith('scanWorker.ts') || process.argv[1].endsWith('scanWorker.js'))
 
 if (isDirectExecution) {
-  executeScheduledDailyScan({ directoryExtraction: process.env.JOBRADAR_DIRECTORY_EXTRACTION === '1' })
+  executeScheduledDailyScan({ directoryExtraction: process.env.JOBRADAR_DIRECTORY_EXTRACTION === '1',
+    directoryEvidencePaths: process.env.JOBRADAR_DIRECTORY_EVIDENCE?.split(path.delimiter).filter(Boolean) })
     .then(result => {
       console.log(`[JobRadar Worker] Scan finished successfully. ID: ${result.scanId}`)
       if (result.syncReport.outcome === 'failed') {

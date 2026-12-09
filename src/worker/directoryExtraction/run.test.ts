@@ -207,3 +207,140 @@ it('rejects the whole supplemental pass on cancellation after accumulating a ver
     .rejects.toBe(cancelled)
   expect(transport).toHaveBeenCalledTimes(2)
 })
+
+const greenhousePage = 'https://job-boards.greenhouse.io/fixture-tech'
+const greenhousePosting = greenhousePage + '/jobs/123'
+const greenhouseJson = apiJson({ jobs: [{ id: 123, title: 'Junior Backend Engineer',
+  absolute_url: greenhousePosting }], meta: { total: 1 } })
+
+it('binds a recognized board from an exact first-party link and provider branding', async () => {
+  const transport = vi.fn<Transport>(async url => {
+    if (url.href === custom.url) return html('<a href="' + greenhousePage + '">Open roles</a>')
+    if (url.href === greenhousePage) return html('<title>Jobs at Fixture Technologies</title>')
+    return greenhouseJson
+  })
+  const result = await extractDirectory([{ ...custom, aliases: ['Fixture Technologies'] }], [],
+    { timestamp, transport, hostGap: 0 })
+  expect(result.jobs).toMatchObject([{ employer: custom.name, sourceId: 'directory-ats-greenhouse-fixture',
+    sourceJobId: '123', employerApplyUrl: greenhousePosting }])
+  expect(result.companies[0]).toMatchObject({ status: 'complete_with_listings', publishable: 1 })
+})
+
+it.each([
+  ['iframe', '<iframe src="' + greenhousePage + '"></iframe>', '<title>Jobs at Fixture Tech</title>'],
+  ['deep link', '<a href="' + greenhousePosting + '">A role</a>', '<title>Jobs at Fixture Tech</title>'],
+  ['conflicting branding', '<a href="' + greenhousePage + '">Open roles</a>',
+    '<title>Jobs at Fixture Tech</title><h1>Other Employer</h1>'],
+  ['substring', '<a href="' + greenhousePage + '">Open roles</a>', '<title>Jobs at Fixture Technologies</title>'],
+])('withholds %s board evidence even with valid records', async (_reason, career, branding) => {
+  const transport = vi.fn<Transport>(async url => {
+    if (url.href === custom.url) return html(career)
+    if (url.href === greenhousePage) return html(branding)
+    return greenhouseJson
+  })
+  const result = await extractDirectory([custom], [], { timestamp, transport, hostGap: 0 })
+  expect(result.jobs).toEqual([])
+  expect(result.companies[0]).toMatchObject({ listings: 1, publishable: 0, reason: 'board_ownership_review_required' })
+})
+
+it('rejects conflicting canonical employer claims for the same board', async () => {
+  const other = { ...custom, id: 'other', name: 'Other', aliases: [custom.name], url: 'https://other.example.org/careers' }
+  const transport = vi.fn<Transport>(async url => {
+    if ([custom.url, other.url].includes(url.href)) return html('<a href="' + greenhousePage + '">Open roles</a>')
+    if (url.href === greenhousePage) return html('<title>Jobs at Fixture Tech</title>')
+    return greenhouseJson
+  })
+  const result = await extractDirectory([custom, other], [], { timestamp, transport, hostGap: 0 })
+  expect(result.jobs).toEqual([])
+  expect(result.companies.map(row => row.reason)).toEqual(['conflicting_employer_board_claims', 'conflicting_employer_board_claims'])
+})
+
+it('accepts provider branding on a direct official redirect without another request to the board page', async () => {
+  const transport = vi.fn<Transport>(async url => {
+    if (url.href === custom.url) return { ...html('', 302), location: greenhousePage }
+    if (url.href === greenhousePage) return html('<title>Jobs at Fixture Tech</title>')
+    return greenhouseJson
+  })
+  const result = await extractDirectory([custom], [], { timestamp, transport, hostGap: 0 })
+  expect(result.jobs).toHaveLength(1)
+  expect(transport.mock.calls.filter(([url]) => url.href === greenhousePage)).toHaveLength(1)
+})
+
+it('defers recent restrictions without trusting historical URLs or renewing the cooldown', async () => {
+  const transport = vi.fn<Transport>().mockResolvedValue(html(''))
+  const observedAt = '2026-12-08T00:00:00Z'
+  const priorReports = [{ auditedAt: observedAt, results: [{ id: custom.id,
+    classification: 'BLOCKED_OR_RESTRICTED', finalUrl: 'https://not-official.example.org' }] }]
+  const deferred = await extractDirectory([custom], [], { timestamp, transport, priorReports })
+  expect(transport).not.toHaveBeenCalled()
+  expect(deferred.companies[0]).toMatchObject({ reason: 'deferred_after_recent_failure', lastAttemptedAt: observedAt,
+    status: 'blocked', listings: 0, publishable: 0 })
+  await extractDirectory([custom], [], { timestamp: '2026-12-11T00:00:01Z', transport,
+    priorReports: [{ directoryExtraction: deferred.companies }] })
+  expect(transport.mock.calls.map(([url]) => url.href)).toEqual([custom.url])
+})
+
+it('corroborates two static Microdata details against exact employer routes', async () => {
+  const transport = vi.fn<Transport>(async url => {
+    if (url.href === custom.url) return html('<a href="/jobs/a">A</a><a href="/jobs/b">B</a>')
+    return html(`<article itemscope itemtype="https://schema.org/JobPosting">
+      <h1 itemprop="title">Junior Backend Engineer</h1>
+      <a itemprop="url" href="${url.pathname}">Posting</a>
+      <meta itemprop="directApply" content="true">
+      <div itemprop="hiringOrganization" itemscope itemtype="https://schema.org/Organization">
+        <span itemprop="name">Fixture Tech</span>
+      </div>
+    </article>`)
+  })
+  const result = await extractDirectory([custom], [], { timestamp, transport, hostGap: 0 })
+  expect(result.jobs.map(job => job.employerApplyUrl)).toEqual([
+    'https://jobs.example.com/jobs/a', 'https://jobs.example.com/jobs/b',
+  ])
+  expect(result.companies[0]).toMatchObject({ status: 'partial', publishable: 2, paginationVerified: false })
+})
+
+it('uses the same employer binding for a regional Lever board and complete pagination', async () => {
+  const boardUrl = 'https://jobs.eu.lever.co/fixture-tech'
+  const applyUrl = boardUrl + '/' + leverId + '/apply'
+  const transport = vi.fn<Transport>(async url => {
+    if (url.href === custom.url) return html('<a href="' + boardUrl + '">Open roles</a>')
+    if (url.href === boardUrl) return html('<title>Fixture Tech - Lever</title>')
+    return apiJson(url.searchParams.get('skip') === '0' ? [{ id: leverId, text: 'Software Engineer', applyUrl }] : [])
+  })
+  const result = await extractDirectory([custom], [], { timestamp, transport, hostGap: 0 })
+  expect(transport.mock.calls.some(([url]) => url.hostname === 'api.eu.lever.co')).toBe(true)
+  expect(result.jobs).toMatchObject([{ employerApplyUrl: applyUrl, sourceId: 'directory-ats-lever-fixture' }])
+  expect(result.companies[0]).toMatchObject({ paginationVerified: true })
+})
+
+it('prioritizes verified historical candidates using only canonical target URLs', async () => {
+  const other = { ...custom, id: 'unknown', url: 'https://other.example.org/careers' }
+  const transport = vi.fn<Transport>().mockResolvedValue(html(''))
+  await extractDirectory([other, custom], [], { timestamp, transport, priorReports: [{
+    verifiedAt: '2026-12-08T00:00:00Z',
+    results: [{ id: custom.id, state: 'PAGINATION_VERIFIED', endpoint: 'https://not-official.example.org' }],
+  }] })
+  expect(transport.mock.calls.map(([url]) => url.href)).toEqual([custom.url, other.url])
+})
+
+it('does not accept a canonical ATS URL marked unverified without a first-party tie', async () => {
+  const candidate = { ...custom, url: greenhousePage, careersVerified: false,
+    officialWebsite: 'https://www.example.org' }
+  const transport = vi.fn<Transport>(async url =>
+    url.href === greenhousePage ? html('<title>Jobs at Fixture Tech</title>') : greenhouseJson)
+  const result = await extractDirectory([candidate], [], { timestamp, transport, hostGap: 0 })
+  expect(result.jobs).toEqual([])
+  expect(result.companies[0]).toMatchObject({ status: 'manual_review', listings: 1, publishable: 0 })
+})
+
+it('withholds a structured route when the exact detail names different hiring organizations', async () => {
+  const transport = vi.fn<Transport>(async url => {
+    if (url.href === custom.url) return html('<a href="/jobs/a">A</a><a href="/jobs/b">B</a>')
+    const record = { '@type': 'JobPosting', title: 'Junior Backend Engineer', url: url.href,
+      hiringOrganization: { name: custom.name }, directApply: true }
+    return html('<script type="application/ld+json">' + JSON.stringify(url.pathname === '/jobs/a'
+      ? [record, { ...record, hiringOrganization: { name: 'Different Employer' } }] : [record]) + '</script>')
+  })
+  const result = await extractDirectory([custom], [], { timestamp, transport, hostGap: 0 })
+  expect(result.jobs).toEqual([])
+})

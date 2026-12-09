@@ -13,9 +13,12 @@ export interface VerificationTarget {
   name: string
   url: string
   registrySources: string[]
+  aliases?: string[]
+  officialWebsite?: string
+  careersVerified?: boolean
 }
 
-interface VerificationResult extends Omit<VerificationTarget, 'url'> {
+interface VerificationResult extends Omit<VerificationTarget, 'url' | 'aliases' | 'officialWebsite' | 'careersVerified'> {
   officialPage?: string
   finalCareerPage?: string
   endpoint?: string
@@ -105,7 +108,7 @@ export async function followCareerPage(start: URL, fetchPage: (url: URL) => Prom
     }
     visited.add(url.href)
     const page = await fetchPage(url)
-    if (!redirects.has(page.status)) return { url, page }
+    if (!redirects.has(page.status)) return { url, page, redirectSources: [...visited].slice(0, -1).map(value => new URL(value)) }
     if (hop >= MAX_REDIRECTS || !page.location?.trim()) throw new Error('redirect_limit_or_missing_location')
     const next = safeUrl(page.location, url)
     if (visited.has(next.href)) throw new Error('redirect_loop')
@@ -113,15 +116,22 @@ export async function followCareerPage(start: URL, fetchPage: (url: URL) => Prom
   }
 }
 
+export interface BoardEvidence {
+  finalPage: Page
+  redirectSources: URL[]
+  links: URL[]
+}
+
 export async function verifyTargets(targets: VerificationTarget[], options: {
   transport?: Transport; signal?: AbortSignal; hostGap?: number
   read?: ReturnType<typeof createPageReader>; maxPages?: number; maxDetails?: number
-  onVerifiedListings?: (target: VerificationTarget, board: Board, career: URL, listings: VerifiedListing[]) => void
+  onVerifiedListings?: (target: VerificationTarget, board: Board, career: URL, listings: VerifiedListing[], evidence: BoardEvidence) => Promise<void> | void
   reviewedBoard?: (target: VerificationTarget, career: URL) => URL | undefined
   careerEntry?: (target: VerificationTarget) => URL | undefined
   preferStructured?: (target: VerificationTarget, career: URL) => boolean
   onUnresolvedCareer?: (target: VerificationTarget, url: URL, page: Page) => Promise<void>
 } = {}) {
+  const verifiedAt = new Date().toISOString()
   const read = options.read ?? createPageReader(options.transport, options.hostGap, options.signal)
   const maxPages = Number.isSafeInteger(options.maxPages) ? Math.min(40, Math.max(1, options.maxPages!)) : MAX_PAGES
   const maxDetails = Number.isSafeInteger(options.maxDetails) ? Math.min(30, Math.max(0, options.maxDetails!)) : MAX_DETAILS
@@ -148,6 +158,7 @@ export async function verifyTargets(targets: VerificationTarget[], options: {
 
     let career: URL
     let page: Page
+    let redirectSources: URL[]
     try {
       const start = safeUrl(target.url)
       result.officialPage = reportUrl(start)
@@ -157,6 +168,7 @@ export async function verifyTargets(targets: VerificationTarget[], options: {
       })
       career = response.url
       page = response.page
+      redirectSources = response.redirectSources
     } catch (error) {
       const reason = requestFailure(error)
       return finish(stateFor(reason), reason)
@@ -172,7 +184,11 @@ export async function verifyTargets(targets: VerificationTarget[], options: {
       if (board) boards.set(board.endpoint.href, board)
     }
     observe(career)
-    const evidence = inspectPage(page, career, observe)
+    const links = new Map<string, URL>()
+    const evidence = inspectPage(page, career, (url, kind) => {
+      observe(url)
+      if (kind === 'link' && boardFromUrl(url)) links.set(url.href, url)
+    })
     result.providers = [...new Set([...evidence.providers.map(provider => provider.name),
       ...[...boards.values()].map(board => board.provider.name)])].sort()
     if (evidence.classification === 'BLOCKED_OR_RESTRICTED') return finish('BLOCKED', 'career_restriction_marker')
@@ -295,7 +311,7 @@ export async function verifyTargets(targets: VerificationTarget[], options: {
       if (invalid) return finish('INCOMPLETE', 'invalid_job_identity_title_or_application_url')
       if (parsed.done && (total === undefined || records.size === total)) {
         result.completeness = 'complete'
-        options.onVerifiedListings?.(target, board, career, [...records.values()])
+        if (records.size) await options.onVerifiedListings?.(target, board, career, [...records.values()], { finalPage: page, redirectSources, links: [...links.values()] })
         result.paginationVerified = board.provider.pagination === 'offset' && index > 0
         return finish(result.paginationVerified ? 'PAGINATION_VERIFIED' : 'LISTINGS_VERIFIED',
           result.paginationVerified ? 'pagination_contract_satisfied' : 'single_response_contract_satisfied')
@@ -334,5 +350,5 @@ export async function verifyTargets(targets: VerificationTarget[], options: {
       completeReviewCandidates: reviewCandidates.filter(result => result.adapter === provider).length }
   }).sort((a, b) => b.completeReviewCandidates - a.completeReviewCandidates || b.uncovered - a.uncovered ||
     a.provider.localeCompare(b.provider))
-  return { schemaVersion: 1, total: results.length, counts, providerSummary, reviewCandidates, results }
+  return { schemaVersion: 1, verifiedAt, total: results.length, counts, providerSummary, reviewCandidates, results }
 }
