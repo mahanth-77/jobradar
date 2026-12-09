@@ -21,6 +21,8 @@ export interface Listing {
   id: unknown
   title: unknown
   application: unknown
+  description?: unknown
+  location?: unknown
 }
 export interface ListingPage {
   records: Listing[]
@@ -43,7 +45,10 @@ const segments = (url: URL) => url.pathname.split('/').filter(Boolean)
 const api = (origin: string, path: string, token: string) => new URL(path + token, origin)
 const row = (raw: unknown, id: string, title: string, ...urls: string[]): Listing => {
   const data = object(raw)
-  return { id: data[id], title: data[title], application: urls.map(key => data[key]).find(value => value != null) }
+  const location = object(data.location)
+  return { id: data[id], title: data[title], application: urls.map(key => data[key]).find(value => value != null),
+    location: object(data.categories).location ?? location.name ?? [location.city, location.country].filter(Boolean).join(', '),
+    description: data.descriptionPlain ?? data.content ?? data.description }
 }
 
 const greenhouse: Adapter = {
@@ -121,7 +126,7 @@ const ashby: Adapter = {
           if (!rest.length && this.application(url, board, candidate ?? '')) id = candidate
         } catch { /* Invalid job URL does not provide an identifier. */ }
       }
-      return { id, title, application: applyUrl }
+      return { ...row(job, 'id', 'title', 'applyUrl'), id, title, application: applyUrl, location: object(job).location }
     })
     return { records, count: listed.length, done: true }
   },

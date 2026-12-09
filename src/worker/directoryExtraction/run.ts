@@ -1,3 +1,6 @@
+import { createHash } from 'node:crypto'
+import { sameJobRequisition } from '../../services/storage/jobIdentity'
+import { sanitizeHtmlContent } from '../../services/connectors/greenhouseConnector'
 import type { JobListing } from '../../types/job'
 import type { CompanyScanResult } from '../../services/connectors/discoveryEngineCore'
 import { evaluateCandidateEligibility } from '../../services/verification/eligibilityClassifier'
@@ -5,7 +8,8 @@ import { isSoftwareEngineeringRole } from '../../services/verification/roleClass
 import { followCareerPage, verifyTargets, type VerificationTarget } from '../atsVerification/verify'
 import { reportUrl, inspectPage } from '../careerRecon/evidence'
 import { createPageReader, safeUrl, type Transport } from '../careerRecon/transport'
-import { retrieveStructuredJobs } from './structured'
+import { retrieveStructuredJobs, type StructuredJob } from './structured'
+import { ownsBoard, reviewedBoard, structuredEntry, structuredOwnership } from './ownership'
 import { parseHtmlIndex, type IndexDefinition, type IndexJob } from './htmlIndex'
 
 const indexes: Readonly<Record<string, IndexDefinition>> = {
@@ -29,22 +33,27 @@ interface CompanyExtraction {
   status: Status
   listings: number
   publishable: number
+  sourceId?: string
+  published?: number
   paginationVerified: boolean
   lastSuccessfulVerification?: string
   reason?: string
 }
 
-function normalize(job: IndexJob, target: VerificationTarget, timestamp: string): JobListing | undefined {
-  const role = isSoftwareEngineeringRole(job.title)
+function normalize(job: IndexJob & { description?: string; applicationUrl?: string }, target: Pick<VerificationTarget, 'id' | 'name'>,
+  timestamp: string, sourceId: string, evidence: string): JobListing | undefined {
+  if (!job.title.trim() || job.title.length > 300) return
+  const description = sanitizeHtmlContent(job.description)
+  const role = isSoftwareEngineeringRole(job.title, undefined, description)
   if (!role.isSoftwareEngineering || role.category === 'non_technical') return
-  const eligibility = evaluateCandidateEligibility(job.title, job.experience.replace(/^Exp\.\s*/i, '').replace(/^NA$/i, ''))
-  const sourceId = 'directory-html-' + target.id
-  const countries: Record<string, string> = { India: 'India', US: 'United States', USA: 'United States', UK: 'United Kingdom',
+  const experience = job.experience.replace(/^Exp\.\s*/i, '').replace(/^NA$/i, '')
+  const eligibility = evaluateCandidateEligibility(job.title, [experience, description].filter(Boolean).join(' '))
+  const countries: Record<string, string> = { IN: 'India', India: 'India', US: 'United States', USA: 'United States', UK: 'United Kingdom',
     Canada: 'Canada', Australia: 'Australia', Singapore: 'Singapore' }
-  const country = countries[job.location]
+  const country = countries[job.location.split(',').at(-1)?.trim() ?? '']
   return {
     id: 'job-' + sourceId + ':' + job.id, sourceId, sourceJobId: job.id, sourceName: target.name + ' (careers)',
-    employer: target.name, title: job.title, category: role.category, description: '',
+    employer: target.name, title: job.title, category: role.category, description: description.slice(0, 360),
     experienceLevel: eligibility.level, experienceLabel: eligibility.label,
     isExperienceUnspecified: eligibility.isUnspecified, fresherCategory: eligibility.fresherCategory,
     employmentType: eligibility.fresherCategory === 'eligible_internship' ? 'internship'
@@ -55,10 +64,10 @@ function normalize(job: IndexJob, target: VerificationTarget, timestamp: string)
     // The source does not certify remote eligibility.
     workArrangement: 'on_site', remoteEligibility: 'not_remote',
     location: country ?? (job.location || 'Not specified'), allowedCountries: country ? [country] : [],
-    originalSourceUrl: job.url, employerApplyUrl: job.url, destinationType: 'exact_job_page',
+    originalSourceUrl: job.url, employerApplyUrl: job.applicationUrl ?? job.url, destinationType: 'exact_job_page',
     applyDestinationType: 'exact_job_page', isSampleData: false, firstDiscoveredAt: timestamp,
     lastCheckedAt: timestamp, lastChangedAt: timestamp, verificationStatus: 'Verified', tags: [],
-    lastVerificationResult: 'Exact posting linked from the official employer job index. Board coverage is partial.',
+    lastVerificationResult: evidence,
   }
 }
 
@@ -72,24 +81,49 @@ export function selectDirectoryJobs(incoming: JobListing[], catalog: JobListing[
       const url = safeUrl(value)
       const workableId = url.hostname === 'apply.workable.com'
         ? /^\/(?:[a-z0-9-]+\/)?j\/([a-z0-9]{10})(?:\/apply)?\/?$/i.exec(url.pathname)?.[1] : undefined
-      return workableId ? 'workable:' + workableId.toUpperCase() : url.origin + url.pathname.replace(/\/$/, '')
+      if (workableId) return 'workable:' + workableId.toUpperCase()
+      const parts = url.pathname.replace(/\/$/, '').split('/').slice(1)
+      const [board, posting, suffix] = parts
+      if (['boards.greenhouse.io', 'job-boards.greenhouse.io'].includes(url.hostname) &&
+          parts.length === 3 && posting === 'jobs' && /^\d+$/.test(suffix)) return `greenhouse:${board}:${suffix}`
+      if (['jobs.lever.co', 'jobs.eu.lever.co', 'jobs.ashbyhq.com'].includes(url.hostname) &&
+          /^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i.test(posting ?? '') &&
+          (parts.length === 2 || parts.length === 3 && suffix === (url.hostname === 'jobs.ashbyhq.com' ? 'application' : 'apply'))) {
+        return `${url.hostname}:${board}:${posting.toLowerCase()}`
+      }
+      if (['jobs.smartrecruiters.com', 'www.smartrecruiters.com'].includes(url.hostname) && parts.length === 2) {
+        const id = /^(\d+)(?:-|$)/.exec(posting)?.[1]
+        if (id) return `smartrecruiters:${board.toLowerCase()}:${id}`
+      }
+      if (url.hostname === 'careers.tieto.com') {
+        const id = /-jid-(\d+)\/?$/.exec(url.pathname)?.[1] ??
+          (url.pathname === '/Workflow' ? url.searchParams.get('vacancyId') : undefined)
+        if (id && /^\d+$/.test(id)) return 'tieto:' + id
+      }
+      return url.origin + url.pathname.replace(/\/$/, '')
     } catch { return undefined }
   }
-  const owners = new Map<string, string>()
+  const owners = new Map<string, JobListing>()
+  const byId = new Map(catalog.map(job => [job.id, job]))
   for (const job of catalog) {
     for (const value of [job.originalSourceUrl, job.employerApplyUrl]) {
       const route = key(value)
-      if (route && !owners.has(route)) owners.set(route, job.sourceId)
+      if (route && !owners.has(route)) owners.set(route, job)
     }
   }
   const accepted = new Set<string>()
+  const acceptedIds = new Set<string>()
   return incoming.filter(job => {
-    const route = key(job.originalSourceUrl)
-    if (!route || accepted.has(route)) return false
-    const owner = owners.get(route)
-    if (owner && owner !== job.sourceId) return false
-    owners.set(route, job.sourceId)
-    accepted.add(route)
+    const routes = [key(job.originalSourceUrl), key(job.employerApplyUrl)].filter((route): route is string => !!route)
+    if (!routes.length || acceptedIds.has(job.id) || routes.some(route => accepted.has(route))) return false
+    const sameId = byId.get(job.id)
+    if (sameId && !sameJobRequisition(sameId, job)) return false
+    if (routes.some(route => {
+      const owner = owners.get(route)
+      return owner && (owner.id !== job.id || !sameJobRequisition(owner, job))
+    })) return false
+    for (const route of routes) accepted.add(route)
+    acceptedIds.add(job.id)
     return true
   })
 }
@@ -109,7 +143,7 @@ export async function extractDirectory(targets: VerificationTarget[], companySca
   for (const target of configured) {
     const definition = indexes[target.id]
     const result: CompanyExtraction = { id: target.id, name: target.name, careerPage: publicRoute(target.url),
-      strategy: 'configured_html', platform: 'workable', status: 'incomplete', listings: 0, publishable: 0,
+      strategy: 'configured_html', platform: 'workable', sourceId: 'directory-html-' + target.id, status: 'incomplete', listings: 0, publishable: 0,
       paginationVerified: false }
     results.set(target.id, result)
     try {
@@ -128,7 +162,8 @@ export async function extractDirectory(targets: VerificationTarget[], companySca
         result.reason = 'career_restriction_marker'
       } else {
         const extracted = parseHtmlIndex(page.body, url, definition)
-        const normalized = extracted.jobs.flatMap(job => normalize(job, target, options.timestamp) ?? [])
+        const normalized = extracted.jobs.flatMap(job => normalize(job, target, options.timestamp,
+          result.sourceId!, 'Exact posting linked from the official employer job index. Board coverage is partial.') ?? [])
         jobs.push(...normalized)
         result.listings = extracted.jobs.length
         result.publishable = normalized.length
@@ -145,26 +180,59 @@ export async function extractDirectory(targets: VerificationTarget[], companySca
     }
   }
 
-  const structured = new Map<string, number>()
+  const structured = new Map<string, { count: number; jobs: StructuredJob[] }>()
+  const approvedAts = new Map<string, { sourceId: string; count: number }>()
   const verified = await verifyTargets(candidates.filter(target => !results.has(target.id)), {
     read, signal: options.signal, maxPages: options.maxPages ?? 16, maxDetails: options.maxDetails ?? 12,
+    reviewedBoard, careerEntry: structuredEntry,
+    onVerifiedListings: (target, board, career, listings) => {
+      if (!ownsBoard(target, career, board)) return
+      const sourceId = `directory-ats-${board.provider.name}-${target.id}`
+      const accepted = listings.flatMap(listing => {
+        const original = new URL(listing.applicationUrl)
+        if (board.provider.name === 'lever' || board.provider.name === 'ashby') {
+          original.pathname = original.pathname.replace(/\/(?:apply|application)\/?$/, '')
+        } else if (board.provider.name === 'smartrecruiters') {
+          original.hostname = 'jobs.smartrecruiters.com'
+          original.pathname = `/${board.token.toLowerCase()}/${listing.id}`
+        } else if (board.provider.name === 'greenhouse') original.hostname = 'job-boards.greenhouse.io'
+        return normalize({ ...listing, url: original.href, experience: '' }, target, options.timestamp, sourceId,
+          'Verified public ATS listing from the reviewed employer board.') ?? []
+      })
+      jobs.push(...accepted)
+      approvedAts.set(target.id, { sourceId, count: accepted.length })
+    },
+    preferStructured: (target, url) => !!structuredOwnership(target, url).index,
     onUnresolvedCareer: async (target, url, page) => {
+      const ownership = structuredOwnership(target, url)
       const limit = Number.isSafeInteger(options.structuredDetails)
-        ? Math.max(0, Math.min(10, options.structuredDetails!)) : 3
+        ? Math.max(0, Math.min(10, options.structuredDetails!)) : ownership.index ? 10 : 3
       if (!limit) return
-      const listings = await retrieveStructuredJobs(url, page, target.name, read, Date.parse(options.timestamp), limit)
-      if (listings.size) structured.set(target.id, listings.size)
+      const index = ownership.index ?? url
+      let indexPage = page
+      if (index.href !== url.href) {
+        try { indexPage = await read(index) } catch { return }
+      }
+      if (indexPage.status !== 200 || inspectPage(indexPage, index).classification === 'BLOCKED_OR_RESTRICTED') return
+      const listings = await retrieveStructuredJobs(index, indexPage, target.name, read, Date.parse(options.timestamp), limit, ownership)
+      if (listings.jobs.size) structured.set(target.id, { count: listings.jobs.size, jobs: listings.verified })
     },
   })
   for (const row of verified.results) {
     const observed = structured.get(row.id)
     if (observed) {
+      const sourceId = 'directory-structured-' + row.id
+      const accepted = observed.jobs.flatMap(job => normalize({ ...job, experience: '',
+        id: job.vacancyId ?? createHash('sha256').update(job.url).digest('hex') }, row, options.timestamp, sourceId,
+        'Exact public application corroborated by the employer index and structured job detail.') ?? [])
+      jobs.push(...accepted)
       results.set(row.id, { id: row.id, name: row.name, careerPage: row.officialPage, mechanism: row.finalCareerPage,
         strategy: 'structured_detail', platform: row.providers.length === 1 ? row.providers[0] : undefined,
-        status: 'partial', listings: observed, publishable: 0, paginationVerified: false,
+        status: 'partial', listings: observed.count, publishable: accepted.length, sourceId, paginationVerified: false,
         lastSuccessfulVerification: options.timestamp, reason: 'detail_pages_do_not_establish_board_coverage' })
       continue
     }
+    const approved = approvedAts.get(row.id)
     const complete = row.completeness === 'complete'
     const status: Status = complete ? row.listingsVerified ? 'complete_with_listings' : 'complete_empty'
       : row.state === 'BLOCKED' ? 'blocked'
@@ -175,9 +243,9 @@ export async function extractDirectory(targets: VerificationTarget[], companySca
     results.set(row.id, {
       id: row.id, name: row.name, careerPage: row.officialPage, mechanism: row.endpoint, strategy: 'public_ats',
       platform: row.adapter ?? (row.providers.length === 1 ? row.providers[0] : undefined), status,
-      listings: row.uniqueListings, publishable: 0, paginationVerified: row.paginationVerified,
+      listings: row.uniqueListings, publishable: approved?.count ?? 0, sourceId: approved?.sourceId, paginationVerified: row.paginationVerified,
       lastSuccessfulVerification: complete || row.listingsVerified ? options.timestamp : undefined,
-      reason: complete && row.listingsVerified ? 'board_ownership_review_required' : row.reason,
+      reason: complete && row.listingsVerified && !approved ? 'board_ownership_review_required' : row.reason,
     })
   }
 

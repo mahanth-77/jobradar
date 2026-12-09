@@ -75,3 +75,83 @@ it('distinguishes explicit empty ATS boards from unproven empty pages and reuses
   expect(result.jobs).toHaveLength(0)
   expect(transport).toHaveBeenCalledTimes(2)
 })
+
+const fi = { id: 'comp-fi', name: 'Fi', url: 'https://fi.money/careers', registrySources: [] }
+const leverId = '7c199550-ff3d-4b0f-ab70-0f470617619e'
+const apiJson = (value: unknown) => ({ status: 200, contentType: 'application/json', body: JSON.stringify(value) })
+
+it('publishes only the reviewed board after the complete pagination contract', async () => {
+  const posting = { id: leverId, text: 'Junior Backend Engineer', descriptionPlain: 'Requires 0 to 2 years of experience',
+    categories: { location: 'Bengaluru, India' }, applyUrl: 'https://jobs.lever.co/epifi/' + leverId + '/apply?token=discard' }
+  const transport = vi.fn<Transport>()
+    .mockResolvedValueOnce(html('<a href="https://jobs.lever.co/epifi">Open jobs</a>'))
+    .mockResolvedValueOnce(apiJson([posting]))
+    .mockResolvedValueOnce(apiJson([]))
+  const output = await extractDirectory([fi], [], { timestamp, transport, hostGap: 0 })
+  expect(output.jobs).toMatchObject([{ sourceId: 'directory-ats-lever-comp-fi', sourceJobId: leverId,
+    employer: 'Fi', employerApplyUrl: 'https://jobs.lever.co/epifi/' + leverId + '/apply', allowedCountries: ['India'] }])
+  expect(output.companies[0]).toMatchObject({ status: 'complete_with_listings', publishable: 1, paginationVerified: true })
+  const [job] = output.jobs
+  expect(selectDirectoryJobs([job], [{ ...job, id: 'registered-job', sourceId: 'src-registered',
+    originalSourceUrl: job.employerApplyUrl }])).toHaveLength(0)
+  expect(JSON.stringify(output)).not.toContain('token=discard')
+
+  transport.mockReset().mockResolvedValueOnce(html('')).mockResolvedValueOnce(apiJson([posting])).mockResolvedValueOnce(html('', 429))
+  const incomplete = await extractDirectory([fi], [], { timestamp, transport, hostGap: 0 })
+  expect(incomplete.jobs).toEqual([])
+  expect(incomplete.companies[0]).toMatchObject({ status: 'partial', publishable: 0, paginationVerified: false })
+})
+
+it('withholds an observed but unapproved board even after valid pagination', async () => {
+  const transport = vi.fn<Transport>()
+    .mockResolvedValueOnce(html('<a href="https://jobs.lever.co/unrelated">Other jobs</a>'))
+    .mockResolvedValueOnce(apiJson([{ id: leverId, text: 'Software Engineer',
+      applyUrl: 'https://jobs.lever.co/unrelated/' + leverId }]))
+    .mockResolvedValueOnce(apiJson([]))
+  const result = await extractDirectory([fi], [], { timestamp, transport, hostGap: 0 })
+  expect(result.jobs).toEqual([])
+  expect(result.companies[0]).toMatchObject({ reason: 'board_ownership_review_required', listings: 1, publishable: 0 })
+})
+
+it('requires two same-origin structured jobs with independent employer and exact application evidence', async () => {
+  const index = html('<a href="/jobs/a">A</a><a href="/jobs/b">B</a>')
+  function detail(slug: string, org: string, directApply = true) {
+    return html('<script type="application/ld+json">' + JSON.stringify({
+      '@type': 'JobPosting', title: 'Junior Backend Engineer', url: 'https://jobs.example.com/jobs/' + slug,
+      hiringOrganization: { name: org }, directApply, description: '0 to 2 years of experience',
+    }) + '</script>')
+  }
+  const transport = vi.fn<Transport>().mockResolvedValueOnce(index)
+    .mockResolvedValueOnce(detail('a', custom.name)).mockResolvedValueOnce(detail('b', custom.name))
+  const ready = await extractDirectory([custom], [], { timestamp, transport, hostGap: 0 })
+  expect(ready.jobs.map(job => job.employerApplyUrl)).toEqual(['https://jobs.example.com/jobs/a', 'https://jobs.example.com/jobs/b'])
+  expect(ready.companies[0]).toMatchObject({ status: 'partial', publishable: 2, paginationVerified: false })
+  transport.mockReset().mockResolvedValueOnce(index)
+    .mockResolvedValueOnce(detail('a', custom.name)).mockResolvedValueOnce(detail('b', 'Unrelated employer'))
+  const isolated = await extractDirectory([custom], [], { timestamp, transport, hostGap: 0 })
+  expect(isolated.jobs).toEqual([])
+  transport.mockReset().mockResolvedValueOnce(index)
+    .mockResolvedValueOnce(detail('a', custom.name)).mockResolvedValueOnce(detail('b', custom.name, false))
+  expect((await extractDirectory([custom], [], { timestamp, transport, hostGap: 0 })).jobs).toEqual([])
+})
+
+it('matches a reviewed first-party vacancy ID to its exact application workflow', async () => {
+  const host = 'https://careers.tieto.com'
+  const target = { id: 'comp-tietoevry', name: 'Tietoevry', url: 'https://www.tietoevry.com/en/careers/', registrySources: [] }
+  const detail = (id: string, vacancy = id) => html('<script type="application/ld+json">' + JSON.stringify({
+    '@type': 'JobPosting', title: 'Junior Software Engineer', url: `${host}/job/engineer-jid-${id}`,
+    hiringOrganization: { name: 'Tieto' },
+  }) + `</script><a href="/Workflow?vacancyId=${vacancy}&amp;workflowId=${leverId}">Apply</a>`)
+  const transport = vi.fn<Transport>().mockResolvedValueOnce(html('<a href="/job/engineer-jid-10">A</a><a href="/job/engineer-jid-20">B</a>'))
+    .mockResolvedValueOnce(detail('10')).mockResolvedValueOnce(detail('20'))
+  const ready = await extractDirectory([target], [], { timestamp, transport, hostGap: 0 })
+  expect(ready.jobs).toHaveLength(2)
+  expect(ready.jobs[0]).toMatchObject({ employer: 'Tietoevry', sourceJobId: '10',
+    employerApplyUrl: `${host}/Workflow?vacancyId=10&workflowId=${leverId}`, sourceId: 'directory-structured-comp-tietoevry' })
+  const [job] = ready.jobs
+  expect(selectDirectoryJobs([job], [{ ...job, originalSourceUrl: host + '/job/renamed-jid-10' }])).toEqual([job])
+  expect(transport.mock.calls[0][0].href).toBe(host + '/jobs')
+  transport.mockReset().mockResolvedValueOnce(html('<a href="/job/engineer-jid-10">A</a><a href="/job/engineer-jid-20">B</a>'))
+    .mockResolvedValueOnce(detail('10')).mockResolvedValueOnce(detail('20', '99'))
+  expect((await extractDirectory([target], [], { timestamp, transport, hostGap: 0 })).jobs).toEqual([])
+})

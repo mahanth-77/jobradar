@@ -5,6 +5,25 @@ import { attr, elements, nodeText } from './htmlIndex'
 
 const nameKey = (value: string) => value.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]/gu, '')
 const routeKey = (url: URL) => url.origin + url.pathname.replace(/\/$/, '')
+function tiedApplication(nodes: ReturnType<typeof elements>, expected: URL): string | undefined {
+  const id = /-jid-(\d+)\/?$/.exec(expected.pathname)?.[1]
+  if (!id) return
+  const choices = new Set<string>()
+  for (const node of nodes) {
+    if (node.tagName !== 'a' || !/^apply(?: now)?$/i.test(nodeText(node))) continue
+    try {
+      const url = safeUrl(attr(node, 'href') ?? '', expected)
+      const workflow = url.searchParams.get('workflowId')
+      if (url.origin !== expected.origin || url.pathname !== '/Workflow' ||
+          url.searchParams.get('vacancyId') !== id || !workflow ||
+          !/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i.test(workflow) ||
+          [...url.searchParams].length !== 2) continue
+      choices.add(url.origin + '/Workflow?vacancyId=' + id + '&workflowId=' + workflow)
+    } catch { /* Do not accept off-site or ambiguous application links. */ }
+  }
+  if (choices.size === 1) return [...choices][0]
+}
+
 const detailShape = /\/(?:job|jobs|opening|openings|position|positions|requisition)\/[^/]+\/?$/i
 
 function link(raw: string, base: URL) {
@@ -15,10 +34,21 @@ function link(raw: string, base: URL) {
   } catch { /* Ignore nonpublic or malformed URLs. */ }
 }
 
+export interface StructuredJob {
+  vacancyId?: string
+  title: string
+  url: string
+  applicationUrl: string
+  description: string
+  location: string
+}
+
 export async function retrieveStructuredJobs(career: URL, page: Page, employer: string,
-  read: (url: URL) => Promise<Page>, now: number, limit: number) {
+  read: (url: URL) => Promise<Page>, now: number, limit: number, ownership?: { names: string[]; tiedApplication: boolean }) {
   const jobs = new Set<string>()
-  if (page.contentType !== 'text/html' || page.truncated) return jobs
+  const verified = new Map<string, StructuredJob>()
+  const ambiguous = new Set<string>()
+  if (page.contentType !== 'text/html' || page.truncated) return { jobs, verified: [] as StructuredJob[] }
   const index = elements(parse(page.body, { scriptingEnabled: false }))
   const candidates = new Map<string, URL>()
   for (const node of index) {
@@ -30,7 +60,13 @@ export async function retrieveStructuredJobs(career: URL, page: Page, employer: 
   }
 
   function extract(body: string, expected?: URL) {
-    for (const node of elements(parse(body, { scriptingEnabled: false }))) {
+    const nodes = elements(parse(body, { scriptingEnabled: false }))
+    const canonical = nodes.filter(node => node.tagName === 'link' && attr(node, 'rel')?.split(/\s+/).includes('canonical'))
+    if (expected && canonical.some(node => {
+      const url = link(attr(node, 'href') ?? '', career)
+      return !url || routeKey(url) !== routeKey(expected)
+    })) return
+    for (const node of nodes) {
       if (node.tagName !== 'script' || attr(node, 'type') !== 'application/ld+json') continue
       try {
         const pending: unknown[] = [JSON.parse(nodeText(node, true))]
@@ -44,13 +80,26 @@ export async function retrieveStructuredJobs(career: URL, page: Page, employer: 
           const type = Array.isArray(row['@type']) ? row['@type'] : [row['@type']]
           const org = object(row.hiringOrganization).name
           if (type.some(name => name === 'JobPosting' || name === 'https://schema.org/JobPosting') &&
-              typeof org === 'string' && nameKey(org) === nameKey(employer) &&
+              typeof org === 'string' && [employer, ...(ownership?.names ?? [])].some(name => nameKey(org) === nameKey(name)) &&
               typeof row.title === 'string' && /[\p{L}]/u.test(row.title) &&
               (row.validThrough === undefined || typeof row.validThrough === 'string' && Date.parse(row.validThrough) > now) &&
               typeof row.url === 'string') {
             const url = link(row.url, career)
             if (url && (expected ? routeKey(url) === routeKey(expected) : candidates.has(routeKey(url)))) {
-              jobs.add(routeKey(url))
+              const key = routeKey(url)
+              jobs.add(key)
+              if (!expected || !ownership?.names.some(name => nameKey(org) === nameKey(name))) continue
+              const application = row.directApply === true ? key
+                : ownership.tiedApplication ? tiedApplication(nodes, expected) : undefined
+              if (!application) continue
+              const vacancyId = ownership.tiedApplication ? /-jid-(\d+)\/?$/.exec(expected.pathname)?.[1] : undefined
+              const record = { vacancyId, title: row.title.trim(), url: key, applicationUrl: application,
+                description: typeof row.description === 'string' ? row.description.slice(0, 20_000) : '',
+                location: typeof object(object(row.jobLocation).address).addressCountry === 'string'
+                  ? String(object(object(row.jobLocation).address).addressCountry).slice(0, 120) : '' }
+              const prior = verified.get(key)
+              if (prior && (prior.title !== record.title || prior.applicationUrl !== record.applicationUrl)) ambiguous.add(key)
+              verified.set(key, record)
             }
           }
           for (const child of Object.values(row)) if (child && typeof child === 'object') pending.push(child)
@@ -61,12 +110,13 @@ export async function retrieveStructuredJobs(career: URL, page: Page, employer: 
 
   extract(page.body)
   for (const [key, url] of candidates) {
-    if (jobs.has(key)) continue
+    if (jobs.has(key) && !ownership?.names.length) continue
     try {
       const detail = await read(url)
       if (detail.status === 200 && detail.contentType === 'text/html' && !detail.truncated) extract(detail.body, url)
       if ([401, 403, 407, 429, 451].includes(detail.status) || (detail.status === 503 && detail.retryAfter)) break
     } catch { break }
   }
-  return jobs
+  const distinct = [...verified].filter(([key]) => !ambiguous.has(key)).map(([, job]) => job)
+  return { jobs, verified: distinct.length >= 2 ? distinct : [] }
 }

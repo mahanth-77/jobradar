@@ -56,11 +56,25 @@ function recordId(listing: Listing): string | undefined {
   return id
 }
 
-function verifiedId(listing: Listing, board: Board): string | undefined {
+export interface VerifiedListing {
+  id: string
+  title: string
+  applicationUrl: string
+  description: string
+  location: string
+}
+
+function validateListing(listing: Listing, board: Board): VerifiedListing | undefined {
   const id = recordId(listing)
   if (!id || typeof listing.application !== 'string') return
   try {
-    if (board.provider.application(safeUrl(listing.application), board, id)) return id.toLowerCase()
+    const url = safeUrl(listing.application)
+    if (!board.provider.application(url, board, id)) return
+    // Validated provider routes identify the posting without query parameters.
+    url.search = ''
+    return { id: id.toLowerCase(), title: (listing.title as string).trim(), applicationUrl: url.href,
+      description: typeof listing.description === 'string' ? listing.description.slice(0, 20_000) : '',
+      location: typeof listing.location === 'string' ? listing.location.slice(0, 120) : '' }
   } catch { /* Unsafe application URL, even when supplied by a provider. */ }
 }
 
@@ -85,6 +99,10 @@ export async function followCareerPage(start: URL, fetchPage: (url: URL) => Prom
 export async function verifyTargets(targets: VerificationTarget[], options: {
   transport?: Transport; signal?: AbortSignal; hostGap?: number
   read?: ReturnType<typeof createPageReader>; maxPages?: number; maxDetails?: number
+  onVerifiedListings?: (target: VerificationTarget, board: Board, career: URL, listings: VerifiedListing[]) => void
+  reviewedBoard?: (target: VerificationTarget, career: URL) => URL | undefined
+  careerEntry?: (target: VerificationTarget) => URL | undefined
+  preferStructured?: (target: VerificationTarget, career: URL) => boolean
   onUnresolvedCareer?: (target: VerificationTarget, url: URL, page: Page) => Promise<void>
 } = {}) {
   const read = options.read ?? createPageReader(options.transport, options.hostGap, options.signal)
@@ -116,7 +134,7 @@ export async function verifyTargets(targets: VerificationTarget[], options: {
     try {
       const start = safeUrl(target.url)
       result.officialPage = reportUrl(start)
-      const response = await followCareerPage(start, url => {
+      const response = await followCareerPage(options.careerEntry?.(target) ?? start, url => {
         result.finalCareerPage = reportUrl(url)
         return request(url, 'career')
       })
@@ -141,7 +159,15 @@ export async function verifyTargets(targets: VerificationTarget[], options: {
     result.providers = [...new Set([...evidence.providers.map(provider => provider.name),
       ...[...boards.values()].map(board => board.provider.name)])].sort()
     if (evidence.classification === 'BLOCKED_OR_RESTRICTED') return finish('BLOCKED', 'career_restriction_marker')
+    if (options.preferStructured?.(target, career)) {
+      await options.onUnresolvedCareer?.(target, career, page)
+      return finish('MANUAL_REVIEW', 'structured_index_configured')
+    }
     if (page.truncated && !boardFromUrl(career)) return finish('MANUAL_REVIEW', 'career_response_truncated')
+    if (!boards.size) {
+      const reviewed = options.reviewedBoard?.(target, career)
+      if (reviewed) observe(reviewed)
+    }
     if (!boards.size) await options.onUnresolvedCareer?.(target, career, page)
     if (boards.size !== 1) return finish(boards.size ? 'MANUAL_REVIEW' : result.providers.length ? 'PROVIDER_DETECTED' : 'MANUAL_REVIEW',
       boards.size ? 'ambiguous_board_evidence' : result.providers.length ? 'no_supported_public_board_contract_from_observed_url' : 'no_documented_board')
@@ -152,7 +178,7 @@ export async function verifyTargets(targets: VerificationTarget[], options: {
     // families. Board ownership and registry enablement are independent.
     result.productionAdapterImplemented = true
     result.endpoint = reportUrl(board.endpoint)
-    const ids = new Set<string>()
+    const records = new Map<string, VerifiedListing>()
     const observedIds = new Set<string>()
     let detailRequests = 0
     let offset = 0
@@ -213,8 +239,8 @@ export async function verifyTargets(targets: VerificationTarget[], options: {
           continue
         }
         observedIds.add(rawId.toLowerCase())
-        let id = verifiedId(listing, board)
-        const detail = !id && listing.application == null ? board.provider.detail?.(board, rawId) : undefined
+        let validated = validateListing(listing, board)
+        const detail = !validated && listing.application == null ? board.provider.detail?.(board, rawId) : undefined
         if (detail) {
           if (detailRequests >= maxDetails) detailLimit = true
           else {
@@ -225,17 +251,20 @@ export async function verifyTargets(targets: VerificationTarget[], options: {
               if (response.truncated || response.contentType !== 'application/json') return finish('INCOMPLETE', 'application_detail_invalid_response')
               const data = object(JSON.parse(response.body))
               if (String(data.id) === rawId && data.active !== false && !data.error && !data.errors) {
-                id = verifiedId({ ...listing, application: data.applyUrl }, board)
+                validated = validateListing({ ...listing, application: data.applyUrl,
+                  description: Object.values(object(object(data.jobAd).sections)).map(section => object(section).text)
+                    .filter(value => typeof value === 'string').join(' ') || listing.description,
+                }, board)
               }
             } catch (error) {
               return finish('INCOMPLETE', error instanceof SyntaxError ? 'application_detail_invalid_response' : requestFailure(error))
             }
           }
         }
-        if (!id) invalid = true
+        if (!validated) invalid = true
         else {
-          ids.add(id)
-          result.uniqueListings = ids.size
+          records.set(validated.id, validated)
+          result.uniqueListings = records.size
           result.listingsVerified = true
           added++
         }
@@ -243,8 +272,9 @@ export async function verifyTargets(targets: VerificationTarget[], options: {
       if (duplicate) return finish('INCOMPLETE', added ? 'duplicate_listing_id' : 'pagination_no_progress')
       if (detailLimit) return finish('INCOMPLETE', 'application_detail_limit')
       if (invalid) return finish('INCOMPLETE', 'invalid_job_identity_title_or_application_url')
-      if (parsed.done && (total === undefined || ids.size === total)) {
+      if (parsed.done && (total === undefined || records.size === total)) {
         result.completeness = 'complete'
+        options.onVerifiedListings?.(target, board, career, [...records.values()])
         result.paginationVerified = board.provider.pagination === 'offset' && index > 0
         return finish(result.paginationVerified ? 'PAGINATION_VERIFIED' : 'LISTINGS_VERIFIED',
           result.paginationVerified ? 'pagination_contract_satisfied' : 'single_response_contract_satisfied')

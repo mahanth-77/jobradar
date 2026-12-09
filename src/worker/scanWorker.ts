@@ -136,8 +136,8 @@ export async function executeScheduledDailyScan(
     for (const job of eligible) {
       byCompany.set(job.sourceId, (byCompany.get(job.sourceId) ?? 0) + 1)
     }
-    for (const company of directoryExtraction) company.publishable = byCompany.get('directory-html-' + company.id) ?? 0
-    syncReport.totalItemsFetched += directoryExtraction.filter(company => company.strategy === 'configured_html')
+    for (const company of directoryExtraction) company.publishable = company.sourceId ? byCompany.get(company.sourceId) ?? 0 : 0
+    syncReport.totalItemsFetched += directoryExtraction.filter(company => company.sourceId)
       .reduce((sum, company) => sum + company.listings, 0)
     if (eligible.length) {
       const upsert = await jobRepository.upsertJobs(eligible)
@@ -149,6 +149,23 @@ export async function executeScheduledDailyScan(
 
   // 3. Get updated full catalog, ensuring zero sample records
   const allRepoJobs = await jobRepository.getJobs()
+  if (directoryExtraction) {
+    const registeredByCompany = new Map(canonicalTargets(inventory).map(target => [target.id, target.registrySources]))
+    const activeBySource = new Map<string, number>()
+    const activeSupplemental = new Map<string, number>()
+    for (const job of allRepoJobs) {
+      if (!job.isSampleData && job.verificationStatus === 'Verified') {
+        activeBySource.set(job.sourceId, (activeBySource.get(job.sourceId) ?? 0) + 1)
+        const companyId = /^directory-(?:html|structured|ats-[a-z]+)-(comp-.+)$/.exec(job.sourceId)?.[1]
+        if (companyId) activeSupplemental.set(companyId, (activeSupplemental.get(companyId) ?? 0) + 1)
+      }
+    }
+    for (const company of directoryExtraction) {
+      const sources = registeredByCompany.get(company.id) ?? []
+      company.published = (activeSupplemental.get(company.id) ?? 0) +
+        sources.reduce((count, source) => count + (activeBySource.get(source) ?? 0), 0)
+    }
+  }
   let currentCatalog = allRepoJobs.filter(j => !j.isSampleData)
 
   // Safety guard: Preserve previous catalog if sync completely failed or yielded 0 records

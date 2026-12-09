@@ -27,6 +27,10 @@ function requisitionEvidence(job: JobListing): string {
   const url = officialUrl(job.originalSourceUrl)
   if (!url) return job.originalSourceUrl
   const host = url.hostname
+  if (host === 'careers.tieto.com' && job.sourceId === 'directory-structured-comp-tietoevry') {
+    const vacancy = /-jid-(\d+)\/?$/.exec(url.pathname)?.[1]
+    if (vacancy === job.sourceJobId) return `tieto/${vacancy}`
+  }
   if (host.endsWith('.myworkdayjobs.com')) {
     const board = url.pathname.split('/job/')[0]
     return `${host}${board}:${workdayRequisition(url)}`

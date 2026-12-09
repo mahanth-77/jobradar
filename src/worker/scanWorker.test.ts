@@ -446,7 +446,14 @@ describe('scanWorker & Background Ingestion Hardening', () => {
     const upsert = vi.spyOn(jobRepository, 'upsertJobs')
     const options = {
       outputDir: tempDir, directoryExtraction: true,
-      directoryTransport: async (url: URL) => url.hostname === 'www.tigeranalytics.com'
+      directoryTransport: async (url: URL) => url.hostname === 'fi.money'
+        ? { status: 200, contentType: 'text/html', body: '<a href="https://jobs.lever.co/epifi">Careers</a>' }
+        : url.hostname === 'api.lever.co' && url.pathname === '/v0/postings/epifi'
+        ? { status: 200, contentType: 'application/json', body: JSON.stringify(url.searchParams.get('skip') === '0' ? [{
+          id: '11111111-1111-4111-8111-111111111111', text: 'Junior Backend Engineer',
+          applyUrl: 'https://jobs.lever.co/epifi/11111111-1111-4111-8111-111111111111/apply',
+        }] : []) }
+        : url.hostname === 'www.tigeranalytics.com'
         ? { status: 200, contentType: 'text/html', body: `
           <section id="job-listing"><div class="all-jobs-list-wrap">
             <div class="jobs-title">Junior Backend Engineer</div><div class="jobs-location">India</div>
@@ -458,7 +465,12 @@ describe('scanWorker & Background Ingestion Hardening', () => {
     const manifest = JSON.parse(fs.readFileSync(first.outputPaths.manifestJson!, 'utf8'))
     const firstRow = manifest.directoryExtraction.find((row: { id: string }) => row.id === 'comp-tiger-analytics')
     expect(manifest.directoryExtraction).toHaveLength(452)
-    expect(firstRow).toMatchObject({ status: 'partial', publishable: 1 })
+    expect(firstRow).toMatchObject({ status: 'partial', publishable: 1, published: 1 })
+    expect(manifest.directoryExtraction.find((row: { id: string }) => row.id === 'comp-fi'))
+      .toMatchObject({ status: 'complete_with_listings', publishable: 1, published: 1 })
+    expect(JSON.parse(fs.readFileSync(first.outputPaths.jobsJson!, 'utf8'))).toEqual(expect.arrayContaining([
+      expect.objectContaining({ sourceId: 'directory-ats-lever-comp-fi', employer: 'Fi', verificationStatus: 'Verified' }),
+    ]))
     expect(manifest.eligibilityAccounting.invariantsVerified).toBe(true)
     expect(upsert).toHaveBeenCalledTimes(1)
     expect(upsert.mock.calls[0]).toHaveLength(1) // No closure options or source verification.
@@ -472,7 +484,9 @@ describe('scanWorker & Background Ingestion Hardening', () => {
     ])
     const nextManifest = JSON.parse(fs.readFileSync(second.outputPaths.manifestJson!, 'utf8'))
     expect(nextManifest.directoryExtraction.find((row: { id: string }) => row.id === 'comp-tiger-analytics'))
-      .toMatchObject({ status: 'blocked', publishable: 0, lastSuccessfulVerification: firstRow.lastSuccessfulVerification })
+      .toMatchObject({ status: 'blocked', publishable: 0, published: 1, lastSuccessfulVerification: firstRow.lastSuccessfulVerification })
+    expect(nextManifest.directoryExtraction.find((row: { id: string }) => row.id === 'comp-fi'))
+      .toMatchObject({ status: 'blocked', publishable: 0, published: 1 })
   })
 
   it('verifies manifest invariant checks and count agreements across manifest, catalog, and target feed on current snapshot', async () => {
