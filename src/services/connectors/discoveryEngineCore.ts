@@ -400,10 +400,16 @@ export class DiscoveryEngine {
       await Promise.all(workers)
     }
 
-    await Promise.all([
-      runPool(workdayConnectors, workdayPoolLimit),
-      runPool(nonWorkdayConnectors, nonWorkdayPoolLimit),
-    ])
+    if (poolLimit === 1) {
+      // With one total slot there is no capacity to reserve. Preserve the original
+      // serial behavior so neither platform class is silently skipped.
+      await runPool(targetConnectors, 1)
+    } else {
+      await Promise.all([
+        runPool(workdayConnectors, workdayPoolLimit),
+        runPool(nonWorkdayConnectors, nonWorkdayPoolLimit),
+      ])
+    }
 
     const overallOutcome: ScanOutcome =
       companyScans.every(scan => scan.outcome === 'success')
