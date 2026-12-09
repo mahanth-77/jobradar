@@ -1,0 +1,31 @@
+name: Career page reconnaissance (artifact only)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: career-recon
+  cancel-in-progress: false
+jobs:
+  recon:
+    if: github.ref == 'refs/heads/master' && github.run_attempt == '1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: 22.23.3
+          cache: npm
+      - run: npm ci
+      - run: node --import tsx src/worker/careerReconCli.ts "$RUNNER_TEMP/career-recon"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: career-recon-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/career-recon/recon.json
+            ${{ runner.temp }}/career-recon/summary.md
+          if-no-files-found: error
+          retention-days: 7
