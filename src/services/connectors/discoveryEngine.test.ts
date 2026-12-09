@@ -761,4 +761,50 @@ describe('DiscoveryEngine incomplete retrieval', () => {
     }
   })
 
+
+  it('keeps Greenhouse progressing while real Workday connectors wait in the production cooldown queue', async () => {
+    vi.useFakeTimers()
+    vi.setSystemTime(new Date('2030-01-01T00:00:00Z'))
+    const workdaySources = EMPLOYER_SOURCE_REGISTRY
+      .filter(def => def.verifiedWorking && def.platform === 'workday')
+      .slice(0, 2)
+      .map(def => ({
+        ...def,
+        workdayConfig: { ...def.workdayConfig!, host: 'worker-isolation-integration-test' },
+      }))
+    const greenhouseSource = EMPLOYER_SOURCE_REGISTRY.find(def => def.verifiedWorking && def.platform === 'greenhouse')
+    expect(workdaySources).toHaveLength(2)
+    expect(greenhouseSource).toBeDefined()
+    if (!greenhouseSource) throw new Error('Expected a verified Greenhouse fixture source')
+
+    const throttledFetch = vi.fn<typeof fetch>(async () => new Response(null, { status: 429 }))
+    const setupConnector = createConnectorForSource(workdaySources[0], throttledFetch)
+    await setupConnector.fetchListings()
+    expect(throttledFetch).toHaveBeenCalledTimes(1) // Establish a real host cooldown.
+
+    const waitingFetch = vi.fn<typeof fetch>(async () => new Response(null, { status: 429 }))
+    const greenhouseFetch = vi.fn<typeof fetch>(async () => Response.json({ jobs: [] }))
+    const engine = new DiscoveryEngine()
+    engine.clearConnectors()
+    for (const def of workdaySources) {
+      engine.registerConnector(def.id, createConnectorForSource(def, waitingFetch))
+    }
+    engine.registerConnector(
+      greenhouseSource.id,
+      createConnectorForSource(greenhouseSource, greenhouseFetch)
+    )
+
+    const sync = engine.runSync({ concurrency: 3 })
+    try {
+      await vi.advanceTimersByTimeAsync(0)
+      expect(greenhouseFetch).toHaveBeenCalledTimes(1)
+      expect(waitingFetch).not.toHaveBeenCalled() // Both real Workday connectors are still queued behind cooldown.
+      await vi.advanceTimersByTimeAsync(1500)
+      await sync
+      expect(waitingFetch).toHaveBeenCalledTimes(2)
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
 })
