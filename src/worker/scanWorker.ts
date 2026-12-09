@@ -28,6 +28,7 @@ type DirectoryExtractionRow = DirectoryResult['companies'][number] | {
   paginationVerified: false
   published?: number
   lastSuccessfulVerification?: string
+  successFactorsProgress?: DirectoryResult['companies'][number]['successFactorsProgress']
 }
 type DirectoryExtractionRun =
   | { status: 'completed' }
@@ -203,7 +204,13 @@ export async function executeScheduledDailyScan(
         const dates = new Map(prior.flatMap(row => typeof row?.id === 'string' &&
           typeof row.lastSuccessfulVerification === 'string' && Number.isFinite(Date.parse(row.lastSuccessfulVerification))
           ? [[row.id, row.lastSuccessfulVerification] as const] : []))
-        for (const company of directoryExtraction ?? []) company.lastSuccessfulVerification ??= dates.get(company.id)
+        const progress = new Map(prior.map(row => [row?.id, row?.successFactorsProgress]))
+        for (const company of directoryExtraction ?? []) {
+          company.lastSuccessfulVerification ??= dates.get(company.id)
+          if (!('listingIndexComplete' in company) || !company.listingIndexComplete) {
+            company.successFactorsProgress ??= progress.get(company.id)
+          }
+        }
       }
     } catch { /* A missing prior report does not affect current extraction. */ }
   }

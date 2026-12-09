@@ -59,7 +59,9 @@ it.each([
   const published = vi.fn()
   const report = await verifyTargets([target], { hostGap: 0, transport: transportWith(...pages), onVerifiedScopedListings: published })
   expect(report.results[0]).toMatchObject({ state: 'INCOMPLETE', reason })
-  expect(published).not.toHaveBeenCalled()
+  if (_name === 'failed detail after a valid one') expect(published).toHaveBeenCalledWith(target,
+    [expect.objectContaining({ id: '101' })], expect.any(URL))
+  else expect(published).not.toHaveBeenCalled()
 })
 
 it.each([[403, 'BLOCKED'], [429, 'BLOCKED'], [404, 'UNAVAILABLE'], [503, 'UNAVAILABLE']] as const)(
@@ -96,30 +98,63 @@ it('reports the pinned DNS failure on the career phase without leaking the resol
   expect(JSON.stringify(output)).not.toContain('private-diagnostic-data')
 })
 
-it('withholds the batch when a detail fails and releases it after a later complete scan', async () => {
+it('withholds only the failed detail and finishes coverage on a later scan', async () => {
   const transport = transportWith(index(101, 0), index(102, 1), detail(101))
     .mockRejectedValueOnce(Object.assign(new Error('socket hang up'), { code: 'ECONNRESET' }))
   const options = { timestamp: '2026-12-09T00:00:00Z', transport, hostGap: 0, maxDetails: 2 }
   const failed = await extractDirectory([target], [], options)
   expect(failed.companies[0]).toMatchObject({ listingPagesVerified: 2, detailsAttempted: 2, detailsVerified: 1,
-    status: 'partial', paginationVerified: false, publishable: 0,
+    status: 'partial', paginationVerified: false, publishable: 1,
     failure: { phase: 'detail', reason: 'connection_reset', code: 'ECONNRESET' } })
-  expect(failed.companies[0].lastSuccessfulVerification).toBeUndefined()
-  expect(failed.jobs).toEqual([])
+  expect(failed.companies[0].lastSuccessfulVerification).toBe(options.timestamp)
+  expect(failed.jobs.map(job => job.sourceJobId)).toEqual(['101'])
   expect(transport).toHaveBeenCalledTimes(5)
 
   const complete = await extractDirectory([target], [], { ...options,
-    transport: transportWith(index(101, 0), index(102, 1), detail(101), detail(102)) })
+    priorReports: [{ directoryExtraction: failed.companies }],
+    transport: transportWith(index(101, 0), index(102, 1), detail(102)) })
   expect(complete.companies[0]).toMatchObject({ status: 'complete_with_listings', listingPagesVerified: 2,
-    detailsAttempted: 2, detailsVerified: 2, paginationVerified: true, publishable: 2 })
-  expect(complete.jobs).toHaveLength(2)
+    detailsAttempted: 1, detailsVerified: 1, pendingDetails: 0, paginationVerified: true, publishable: 1 })
+  expect(complete.jobs.map(job => job.sourceJobId)).toEqual(['102'])
 })
 
 it.each([0, 1])('records an incomplete scope when the configured detail limit is %i', async maxDetails => {
-  const transport = transportWith(index(101, 0))
+  const transport = transportWith(index(101, 0), index(102, 1), detail(101))
   const output = await extractDirectory([target], [], { timestamp: '2026-12-09T00:00:00Z', transport, hostGap: 0, maxDetails })
-  expect(output.companies[0]).toMatchObject({ status: 'incomplete', listingPagesVerified: 1, detailsAttempted: 0,
-    detailsVerified: 0, publishable: 0, reason: 'successfactors_detail_budget',
+  expect(output.companies[0]).toMatchObject({ status: maxDetails ? 'partial' : 'incomplete', listingPagesVerified: 2, detailsAttempted: maxDetails,
+    detailsVerified: maxDetails, publishable: maxDetails, reason: 'successfactors_detail_budget',
     failure: { phase: 'detail', reason: 'successfactors_detail_budget' } })
-  expect(transport).toHaveBeenCalledTimes(2)
+  expect(transport).toHaveBeenCalledTimes(3 + maxDetails)
+})
+
+it('verifies 27 requisitions over three bounded scans and resets on a changed index', async () => {
+  const makeTransport = (first = 101) => vi.fn<Transport>(async url => {
+    if (url.pathname === '/') return home
+    if (url.pathname.startsWith(scope)) {
+      const offset = Number(url.pathname.slice(scope.length).replace('/', '')) || 0
+      const count = Math.min(10, 27 - offset)
+      const rows = Array.from({ length: count }, (_, index) =>
+        `<tr class="data-row"><td><a class="jobTitle-link" href="${posting(first + offset + index)}">${title}</a></td></tr>`)
+      return html(`<span class="paginationLabel">Results ${offset + 1} – ${offset + count} of 27</span>
+        <table id="searchresults">${rows.join('')}</table><a href="${scope + (offset + count)}/">Next</a>`)
+    }
+    return detail(Number(url.pathname.split('/').at(-2)))
+  })
+  let previous: Awaited<ReturnType<typeof extractDirectory>>['companies'] = []
+  const allIds = new Set<string>()
+  for (const [attempts, pending] of [[12, 15], [12, 3], [3, 0]]) {
+    const result = await extractDirectory([target], [], { timestamp: '2026-12-09T00:00:00Z',
+      hostGap: 0, maxDetails: 12, transport: makeTransport(), priorReports: [{ directoryExtraction: previous }] })
+    expect(result.companies[0]).toMatchObject({ listingIndexComplete: true, listingPagesVerified: 3,
+      totalRequisitions: 27, detailsAttempted: attempts, detailsVerified: attempts, pendingDetails: pending,
+      paginationVerified: pending === 0, publishable: attempts })
+    result.jobs.forEach(job => allIds.add(job.sourceJobId!))
+    if (pending === 15) {
+      const changed = await extractDirectory([target], [], { timestamp: '2026-12-09T00:00:00Z',
+        hostGap: 0, maxDetails: 12, transport: makeTransport(102), priorReports: [{ directoryExtraction: result.companies }] })
+      expect(changed.jobs.map(job => job.sourceJobId)).toEqual(Array.from({ length: 12 }, (_, i) => String(i + 102)))
+    }
+    previous = result.companies
+  }
+  expect(allIds.size).toBe(27)
 })

@@ -3,7 +3,7 @@ import { createPageReader, MAX_REDIRECTS, redirects, safeUrl, transportFailure, 
 import { boardFromUrl, object, pageUrl, type Board, type Listing } from './adapters'
 
 import { firstParty } from '../directoryExtraction/ownership'
-import { successFactorsScope, verifySuccessFactors } from './successFactors'
+import { successFactorsScope, verifySuccessFactors, type SuccessFactorsProgress } from './successFactors'
 
 const MAX_PAGES = 5
 const WORKERS = 6
@@ -46,6 +46,10 @@ interface VerificationResult extends Omit<VerificationTarget, 'url' | 'aliases' 
   uniqueListings: number
   pagesParsed: number
   listingScope?: 'india_category'
+  listingIndexComplete?: boolean
+  totalRequisitions?: number
+  pendingDetails?: number
+  successFactorsProgress?: SuccessFactorsProgress
   detailsAttempted?: number
   detailsVerified?: number
   failure?: VerificationFailure
@@ -140,6 +144,7 @@ export async function verifyTargets(targets: VerificationTarget[], options: {
   transport?: Transport; signal?: AbortSignal; hostGap?: number
   read?: ReturnType<typeof createPageReader>; maxPages?: number; maxDetails?: number
   onVerifiedListings?: (target: VerificationTarget, board: Board, career: URL, listings: VerifiedListing[], evidence: BoardEvidence) => Promise<void> | void
+  scopedProgress?: ReadonlyMap<string, unknown>
   onVerifiedScopedListings?: (target: VerificationTarget, listings: VerifiedListing[], scope: URL) => void
   reviewedBoard?: (target: VerificationTarget, career: URL) => URL | undefined
   careerEntry?: (target: VerificationTarget) => URL | undefined
@@ -230,9 +235,15 @@ export async function verifyTargets(targets: VerificationTarget[], options: {
         result.providers = [...new Set([...result.providers, result.adapter])].sort()
         result.endpoint = reportUrl(scope)
         result.listingScope = 'india_category'
-        const verified = await verifySuccessFactors(scope, [target.name, ...(target.aliases ?? [])], { maxPages, maxDetails, now: Date.now() }, request)
+        const verified = await verifySuccessFactors(scope, [target.name, ...(target.aliases ?? [])], {
+          maxPages, maxDetails, now: Date.now(), previous: options.scopedProgress?.get(target.id),
+        }, request)
         result.endpointAccessible = verified.accessible
         result.pagesParsed = verified.pages
+        result.listingIndexComplete = verified.listingIndexComplete
+        result.totalRequisitions = verified.total
+        result.pendingDetails = verified.pendingDetails
+        result.successFactorsProgress = verified.progress
         result.detailsAttempted = verified.detailsAttempted
         result.detailsVerified = verified.records.length
         result.failure = verified.failure
@@ -241,8 +252,8 @@ export async function verifyTargets(targets: VerificationTarget[], options: {
         result.paginationVerified = verified.state === 'PAGINATION_VERIFIED'
         if (verified.complete) {
           result.completeness = 'complete'
-          if (verified.records.length) options.onVerifiedScopedListings?.(target, verified.records, scope)
         }
+        if (verified.listingIndexComplete && verified.records.length) options.onVerifiedScopedListings?.(target, verified.records, scope)
         return finish(verified.state, verified.reason)
       }
     }

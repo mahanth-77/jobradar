@@ -1,3 +1,4 @@
+import type { SuccessFactorsProgress } from '../atsVerification/successFactors'
 import { createHash } from 'node:crypto'
 import { sameJobRequisition } from '../../services/storage/jobIdentity'
 import type { JobListing } from '../../types/job'
@@ -32,6 +33,10 @@ interface CompanyExtraction {
   platform?: string
   listingScope?: 'india_category'
   listingPagesVerified?: number
+  listingIndexComplete?: boolean
+  totalRequisitions?: number
+  pendingDetails?: number
+  successFactorsProgress?: SuccessFactorsProgress
   detailsAttempted?: number
   detailsVerified?: number
   failure?: VerificationFailure
@@ -192,9 +197,12 @@ export async function extractDirectory(targets: VerificationTarget[], companySca
   const structured = new Map<string, { count: number; jobs: StructuredJob[] }>()
   const approvedAts = new Map<string, { sourceId: string; key: string; jobs: JobListing[] }>()
   const boardClaims = new Map<string, number>()
+  const prior = options.priorReports?.[0] as { directoryExtraction?: Array<{ id: string; successFactorsProgress?: unknown }> } | undefined
+  const scopedProgress = new Map(Array.isArray(prior?.directoryExtraction)
+    ? prior.directoryExtraction.filter(row => typeof row?.id === 'string').map(row => [row.id, row.successFactorsProgress]) : [])
   const verified = await verifyTargets(candidates.filter(target => !results.has(target.id)), {
     read, signal: options.signal, maxPages: options.maxPages ?? 16, maxDetails: options.maxDetails ?? 12,
-    reviewedBoard, careerEntry: structuredEntry,
+    scopedProgress, reviewedBoard, careerEntry: structuredEntry,
     onVerifiedListings: async (target, board, career, listings, evidence) => {
       if (!await ownsBoard(target, career, board, evidence, read)) return
       const key = boardKey(board)
@@ -209,7 +217,7 @@ export async function extractDirectory(targets: VerificationTarget[], companySca
       const sourceId = 'directory-ats-sap_successfactors-' + target.id
       boardClaims.set(key, (boardClaims.get(key) ?? 0) + 1)
       const accepted = listings.flatMap(listing => normalize({ ...listing, url: listing.postingUrl, experience: '' },
-        target, options.timestamp, sourceId, 'Verified employer posting from a complete India category.') ?? [])
+        target, options.timestamp, sourceId, 'Independently verified employer posting from a complete India listing index.') ?? [])
       approvedAts.set(target.id, { sourceId, key, jobs: accepted })
     },
     preferStructured: (target, url) => !!structuredOwnership(target, url).index,
@@ -257,11 +265,14 @@ export async function extractDirectory(targets: VerificationTarget[], companySca
     results.set(row.id, {
       id: row.id, name: row.name, careerPage: row.officialPage, mechanism: row.endpoint, strategy: 'public_ats',
       listingScope: row.listingScope, listingPagesVerified: row.listingScope ? row.pagesParsed : undefined,
+      listingIndexComplete: row.listingIndexComplete, totalRequisitions: row.totalRequisitions,
+      pendingDetails: row.pendingDetails, successFactorsProgress: claim && !approved ? undefined : row.successFactorsProgress,
       detailsAttempted: row.detailsAttempted, detailsVerified: row.detailsVerified, failure: row.failure,
       platform: row.adapter ?? (row.providers.length === 1 ? row.providers[0] : undefined), status,
       listings: row.uniqueListings, publishable: approved?.jobs.length ?? 0, sourceId: approved?.sourceId, paginationVerified: row.paginationVerified,
       lastAttemptRestricted: restricted || undefined,
-      lastSuccessfulVerification: complete || (!row.listingScope && row.listingsVerified) ? options.timestamp : undefined,
+      lastSuccessfulVerification: row.listingScope ? (approved ? options.timestamp : undefined)
+        : complete || row.listingsVerified ? options.timestamp : undefined,
       reason: complete && row.listingsVerified && !approved ? claim ? 'conflicting_employer_board_claims' : 'board_ownership_review_required' : row.reason,
     })
   }

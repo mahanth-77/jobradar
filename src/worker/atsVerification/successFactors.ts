@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto'
 import { parse } from 'parse5'
 import { attr, elements, nodeText } from '../directoryExtraction/htmlIndex'
 import { inspectPage } from '../careerRecon/evidence'
@@ -104,8 +105,16 @@ function parseDetail(page: Page, record: { id: string; title: string; url: URL }
     employment: values('employmentType')[0] }
 }
 
+export interface SuccessFactorsProgress {
+  fingerprint: string
+  verifiedIds: string[]
+  cursor: number
+}
+
+const MAX_INDEX_RECORDS = 500
+
 export async function verifySuccessFactors(scope: URL, names: string[], options: {
-  maxPages: number; maxDetails: number; now: number
+  maxPages: number; maxDetails: number; now: number; previous?: unknown
 }, read: (url: URL, phase: 'listing' | 'detail', offset?: number) => Promise<Page>) {
   const records: VerifiedListing[] = []
   const ids = new Set<string>()
@@ -116,9 +125,12 @@ export async function verifySuccessFactors(scope: URL, names: string[], options:
   let accessible = false
   let detailsAttempted = 0
   let failure: VerificationFailure | undefined
+  let listingIndexComplete = false
+  let pendingDetails: number | undefined
+  let progress: SuccessFactorsProgress | undefined
   const finish = (state: 'BLOCKED' | 'UNAVAILABLE' | 'MANUAL_REVIEW' | 'INCOMPLETE' | 'ENDPOINT_ACCESSIBLE' |
     'LISTINGS_VERIFIED' | 'PAGINATION_VERIFIED', reason: string, complete = false) =>
-    ({ state, reason, complete, pages, accessible, records, detailsAttempted, failure })
+    ({ state, reason, complete, pages, accessible, records, detailsAttempted, failure, listingIndexComplete, total, pendingDetails, progress })
   const incomplete = (phase: 'listing' | 'detail', reason: string) => {
     failure = { phase, reason }
     return finish('INCOMPLETE', reason)
@@ -155,18 +167,46 @@ export async function verifySuccessFactors(scope: URL, names: string[], options:
       rows.push(row)
     }
     pages++
-    if (total > options.maxDetails) return incomplete('detail', 'successfactors_detail_budget')
+    if (total > MAX_INDEX_RECORDS) return incomplete('listing', 'successfactors_index_limit')
     url = parsed.next
   }
   if (url || rows.length !== total) return incomplete('listing', 'successfactors_verification_budget')
+  listingIndexComplete = true
+  pendingDetails = rows.length
   if (!rows.length) return finish('ENDPOINT_ACCESSIBLE', 'explicit_empty_scope', true)
-  for (const row of rows) {
+  // Stable order and a fingerprint tying the cursor to the entire validated index.
+  rows.sort((a, b) => a.id.localeCompare(b.id))
+  const fingerprint = createHash('sha256').update(JSON.stringify([scope.href, names,
+    rows.map(row => [row.id, row.title, row.url.href])])).digest('hex')
+  const previous = options.previous as Partial<SuccessFactorsProgress> | undefined
+  const verified = new Set<string>()
+  let cursor = 0
+  if (previous?.fingerprint === fingerprint && Array.isArray(previous.verifiedIds) &&
+      previous.verifiedIds.length < rows.length && previous.verifiedIds.every(id => ids.has(id)) &&
+      typeof previous.cursor === 'number' && Number.isInteger(previous.cursor) &&
+      previous.cursor >= 0 && previous.cursor < rows.length) {
+    for (const id of previous.verifiedIds) verified.add(id)
+    cursor = previous.cursor
+  }
+  const batch = [...rows.slice(cursor), ...rows.slice(0, cursor)]
+    .filter(row => !verified.has(row.id)).slice(0, options.maxDetails)
+  for (const row of batch) {
+    cursor = (rows.indexOf(row) + 1) % rows.length
     detailsAttempted++
     const detail = await request(row.url, 'detail')
-    if (!detail) return finish('INCOMPLETE', 'successfactors_detail_unavailable')
-    const verified = parseDetail(detail, row, names, options.now)
-    if (!verified) return incomplete('detail', 'successfactors_invalid_job_identity_or_application')
-    records.push(verified)
+    if (!detail) break
+    const record = parseDetail(detail, row, names, options.now)
+    if (!record) {
+      failure ??= { phase: 'detail', reason: 'successfactors_invalid_job_identity_or_application' }
+      continue
+    }
+    records.push(record)
+    verified.add(row.id)
   }
+  pendingDetails = rows.length - verified.size
+  progress = { fingerprint, verifiedIds: [...verified], cursor }
+  if (failure) return finish('INCOMPLETE', failure.reason === 'successfactors_invalid_job_identity_or_application'
+    ? failure.reason : 'successfactors_detail_unavailable')
+  if (pendingDetails) return incomplete('detail', 'successfactors_detail_budget')
   return finish(pages > 1 ? 'PAGINATION_VERIFIED' : 'LISTINGS_VERIFIED', 'successfactors_india_scope_verified', true)
 }
