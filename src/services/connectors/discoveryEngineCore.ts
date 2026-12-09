@@ -7,6 +7,7 @@ import {
 } from '../registry/sourceRegistry'
 import type { ATSPlatform } from '../registry/sourceRegistry'
 import { WorkdayConnector, type WorkdayMeasurement } from './workdayConnector'
+import { WORKDAY_MAX_CONCURRENT_REQUESTS } from './workdayCanaryScheduler'
 import { WorkdayAttemptTiming, workdayDiagnostics, type WorkdayAttemptDiagnostic } from './workdayDiagnostics'
 import type { WorkdayCanaryScheduler } from './workdayCanaryScheduler'
 import { jobRepository } from '../storage/jobRepository'
@@ -373,9 +374,15 @@ export class DiscoveryEngine {
     const nonWorkdayConnectors = targetConnectors.filter(connector =>
       EMPLOYER_SOURCE_REGISTRY.find(def => def.id === connector.sourceInfo.id)?.platform !== 'workday'
     )
-    const reserveNonWorkdayWorker =
-      workdayConnectors.length > 0 && nonWorkdayConnectors.length > 0 && poolLimit > 1 ? 1 : 0
-    const workdayPoolLimit = Math.min(workdayConnectors.length, poolLimit - reserveNonWorkdayWorker)
+    // Workday's transport scheduler allows at most WORKDAY_MAX_CONCURRENT_REQUESTS
+    // requests in flight. Do not let more discovery workers than that wait on its
+    // cooldown queue; the remaining discovery capacity stays available to other ATSes.
+    // Always reserve at least one non-Workday worker when both groups are present.
+    const workdayWorkerBudget = Math.min(
+      WORKDAY_MAX_CONCURRENT_REQUESTS,
+      Math.max(1, poolLimit - (nonWorkdayConnectors.length > 0 ? 1 : 0))
+    )
+    const workdayPoolLimit = Math.min(workdayConnectors.length, workdayWorkerBudget)
     const nonWorkdayPoolLimit = Math.min(nonWorkdayConnectors.length, poolLimit - workdayPoolLimit)
 
     const runPool = async (connectors: IJobSourceConnector[], workerLimit: number) => {
