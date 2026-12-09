@@ -390,6 +390,10 @@ export class WorkdayConnector implements IJobSourceConnector {
     return `https://${this.tenant}.${this.host}.myworkdayjobs.com/wday/cxs/${this.tenant}/${this.site}`
   }
 
+  private jobPageUrl(externalPath: string): string {
+    return `https://${this.tenant}.${this.host}.myworkdayjobs.com/en-US/${this.site}${externalPath}`
+  }
+
   async checkHealth(): Promise<{ healthy: boolean; message: string }> {
     const url = `${this.baseUrl}/jobs`
     try {
@@ -448,6 +452,7 @@ export class WorkdayConnector implements IJobSourceConnector {
       const totalDiagnostics: string[] = []
       const postings: WorkdayJobPostingSummary[] = []
       const seenPaths = new Set<string>()
+      const canaryPostings = this.canaryScheduler ? new Map<string, WorkdayJobPostingSummary>() : undefined
 
       if (diagnostics) diagnostics.paginationStartedAtMs = Date.now()
       while ((maxTotal === null || offset < maxTotal) && page < MAX_PAGES && postings.length < this.maxResults) {
@@ -515,6 +520,32 @@ export class WorkdayConnector implements IJobSourceConnector {
         }
 
         for (const posting of payload.jobPostings) {
+          if (canaryPostings) {
+            const title = posting?.title
+            const path = posting?.externalPath
+            const location = posting?.locationsText
+            const identity = typeof title === 'string' && title.trim() &&
+              typeof path === 'string' && /^\/[^/?#\s\\][^\s\\]*$/.test(path) &&
+              (location == null || typeof location === 'string')
+              ? workdayJobIdentity(this.sourceInfo.id, this.jobPageUrl(path))
+              : undefined
+
+            if (!identity) {
+              result.retrievalIncomplete = true
+              result.errors.push('Malformed Workday listing or invalid posting identity')
+            } else {
+              const prior = canaryPostings.get(identity.sourceJobId)
+              if (!prior) {
+                canaryPostings.set(identity.sourceJobId, posting)
+              } else if (prior.title.trim() !== title.trim() ||
+                (prior.locationsText ?? '').trim() !== (location ?? '').trim()) {
+                result.retrievalIncomplete = true
+                result.errors.push('Conflicting Workday listings share a posting identity')
+              }
+            }
+          }
+
+          // Keep raw-path pagination bookkeeping separate from canary coverage.
           const key = posting?.externalPath
           if (key && seenPaths.has(key)) {
             cleanObservation = false
@@ -531,8 +562,9 @@ export class WorkdayConnector implements IJobSourceConnector {
       }
 
       if (diagnostics) diagnostics.paginationEndedAtMs = Date.now()
-      result.itemsProcessed = postings.length
-      const uniqueCount = seenPaths.size
+      const retrievedPostings = canaryPostings ? [...canaryPostings.values()] : postings
+      result.itemsProcessed = retrievedPostings.length
+      const uniqueCount = canaryPostings?.size ?? seenPaths.size
       if (maxTotal !== null && uniqueCount > maxTotal) cleanObservation = false
       if (sawZeroWithPostingsBeforePositiveTotal && maxTotal !== null && maxTotal > 0 && uniqueCount > maxTotal) {
         contradictoryTotal = true
@@ -569,7 +601,7 @@ export class WorkdayConnector implements IJobSourceConnector {
 
       const candidateList: SweItemCandidate[] = []
 
-      for (const item of postings) {
+      for (const item of retrievedPostings) {
         if (!item?.title || !item.externalPath) {
           result.errors.push('Malformed Workday listing title or external path')
           continue
@@ -681,7 +713,7 @@ export class WorkdayConnector implements IJobSourceConnector {
             ? 'graduate_program'
             : 'full_time'
 
-        const publicJobPageUrl = `https://${this.tenant}.${this.host}.myworkdayjobs.com/en-US/${this.site}${item.externalPath}`
+        const publicJobPageUrl = this.jobPageUrl(item.externalPath)
         const directApplyUrl = `${publicJobPageUrl}/apply`
 
         const tags: string[] = []

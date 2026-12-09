@@ -341,3 +341,94 @@ it.each([
     paginationComplete: complete, detailsPlanned: 0, completed: complete,
   }])
 })
+
+const engineer = { title: 'Software Engineer', externalPath: '/job/Engineer_R123' }
+
+it.each([
+  {
+    scenario: 'numeric path',
+    total: 1,
+    rows: [{ title: 'Finance Analyst', externalPath: 42 }],
+    unique: 0,
+    complete: false,
+  },
+  {
+    scenario: 'missing title',
+    total: 1,
+    rows: [{ externalPath: '/job/item' }],
+    unique: 0,
+    complete: false,
+  },
+  {
+    scenario: 'invalid path',
+    total: 1,
+    rows: [{ ...engineer, externalPath: 'https://example.org/job/Engineer_R123' }],
+    unique: 0,
+    complete: false,
+  },
+  {
+    scenario: 'a malformed extra row even when the canonical count matches',
+    total: 1,
+    rows: [engineer, { externalPath: '/job/item' }],
+    unique: 1,
+    complete: false,
+  },
+  {
+    scenario: 'exact duplicate paths and a canonical total',
+    total: 1,
+    rows: [engineer, { ...engineer }],
+    unique: 1,
+    complete: true,
+  },
+  {
+    scenario: 'URL variants of one requisition and a canonical total',
+    total: 1,
+    rows: [
+      { ...engineer, externalPath: '/job/Engineer_R123?view=1' },
+      { ...engineer, externalPath: '/job/Engineer_R123?view=2' },
+    ],
+    unique: 1,
+    complete: true,
+  },
+  {
+    scenario: 'URL variants of one requisition and a raw-row total',
+    total: 2,
+    rows: [
+      { ...engineer, externalPath: '/job/Engineer_R123?view=1' },
+      { ...engineer, externalPath: '/job/Engineer_R123?view=2' },
+    ],
+    unique: 1,
+    complete: false,
+  },
+  {
+    scenario: 'conflicting listings for one requisition',
+    total: 1,
+    rows: [engineer, { title: 'Backend Engineer', externalPath: '/job/Backend-Engineer_R123' }],
+    unique: 1,
+    complete: false,
+  },
+  {
+    scenario: 'two distinct requisitions',
+    total: 2,
+    rows: [engineer, { ...engineer, externalPath: '/job/Engineer_R124' }],
+    unique: 2,
+    complete: true,
+  },
+])('validates canary pagination with $scenario', async ({ total, rows, unique, complete }) => {
+  vi.useFakeTimers({ now: 10_000 })
+  const customFetch = vi.fn<typeof fetch>()
+    .mockResolvedValueOnce(Response.json({ total, jobPostings: rows }))
+    .mockImplementation(async () => Response.json({
+      jobPostingInfo: { jobDescription: '<p>Software Engineer</p>', location: 'Pune' },
+    }))
+
+  const pending = measureWorkday(sha, undefined, {
+    policy: 'hybrid', sourceIds: ['src-workday-nvidia'], requestBudget: 10, customFetch,
+  })
+  await vi.runAllTimersAsync()
+  const report = await pending
+  expect(customFetch).toHaveBeenCalledTimes(1 + unique)
+  expect(report.experiment?.sources).toMatchObject([{
+    paginationComplete: complete, detailsPlanned: unique, detailsCompleted: unique, completed: complete,
+  }])
+})
