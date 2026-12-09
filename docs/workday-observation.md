@@ -1,29 +1,47 @@
-# Workday observation for Issue #10
+# Workday cooldown canary
 
-The November 30, 2026 manifest at `b51b868162ffc0f65a6f930bf429e6981b706383` records 61 canonical Workday sources with a terminal listing HTTP 429. Of those, 53 stopped on the first page and eight stopped on a later page. The manifest records 57 failed and four partial source outcomes among those 61. It came from a scan before the shared Workday queue and cooldown were added. The two historical scanner jobs ran sequentially. Their logs and the manifest do not expose per-request 429 counts, detail 429s, or the provider's throttling scope.
+Use **Measure Workday (artifact only)** to compare the existing shared cooldown with the experimental hybrid. The daily scanner uses the production scheduler, and its workflow and worker do not accept a canary policy. The observation has read-only repository permissions and shares the daily scanner's `jobradar-daily-scan` concurrency group. It writes a summary artifact without updating the job catalog, closing jobs, publishing feeds, or deploying. The run uses existing GitHub Actions infrastructure.
 
-## Authorization and isolation
+## Cohort
 
-Dispatch **Measure Workday (artifact only)** on `master` only after explicit approval for that observation. Supply the full, reviewed current `master` SHA as `commit`. The workflow rejects SHA mismatches before checkout, checks out the event SHA without persisting credentials, and verifies HEAD before starting the scan. A rerun skips the measurement job. Each separate dispatch requires separate approval.
+All six IDs were checked against the current verified Workday registry. The decision to include each source comes from the [production scanner log](https://github.com/mahanth-77/jobradar/actions/runs/48238339558/job/148078913965) and [published manifest](https://github.com/mahanth-77/jobradar/blob/3219cb6b3103787dced35671411094d1b2e38928/public/data/latest-manifest.json).
 
-The job shares the daily workflow's concurrency group with cancellation of running jobs disabled. GitHub serializes the running jobs in this group and can replace an already-pending run. Use a window with no daily run queued and avoid its scheduled dispatch window. This group does not coordinate independent processes, browser sessions, or other repositories.
+| Source | Registry ID | Observed outcome |
+| --- | --- | --- |
+| NVIDIA | `src-workday-nvidia` | Four first-page 429s |
+| Adobe | `src-workday-adobe` | Four first-page 429s |
+| Salesforce | `src-workday-salesforce` | Six 200s, then deadline failure across two attempts |
+| Postman | `src-workday-postman` | Sixteen 200s, then deadline failure across two attempts |
+| Thermo Fisher Scientific | `src-workday-thermo-fisher` | Two 200s, seven 429s, then deadline failure |
+| Kyndryl | `src-wd-kyndryl` | Successful empty board |
 
-The observation validates the pinned, read-only 452-company canonical inventory and selects only verified Workday connectors. It uses the existing relative source order and includes any verified supplemental Workday sources. It verifies that every expected Workday source produced exactly one outcome. It runs DiscoveryEngine's existing connector paths with repository writes disabled. It does not call the daily worker, read the previous catalog, seed a repository, or compute catalog deltas. The daily worker's dry-run flag would still allow repository changes, so the observation has a separate entry point.
+Both arms must use the same explicit cohort and request budget. The harness accepts one to six distinct IDs from this allowlist and rechecks that each remains verified on the pinned revision. The published six-source comparison uses the complete list above.
 
-The workflow uses a GitHub-hosted runner, read-only repository permissions, and no publishing or deployment credentials. It has no push, publisher, deployment, or workflow-dispatch step. It only uploads `summary.json` from a dedicated runner temporary directory as `workday-observation-<SHA>` with seven-day retention. It leaves the repository inventories, feeds, scan history, production catalog, and frontend untouched. Treat the artifact for this public repository as public. The report includes only counts, timings, the commit, and a schema version. No raw errors, headers, URLs, employer names, individual jobs, personal data, or provider response bodies are stored in the report.
+## Dispatch after approval
 
-## Runtime and progress
+Obtain approval for each arm. Recheck that neither Workday workflow has an active or pending scanner run, and avoid the daily schedule window. The shared group serializes running jobs, and GitHub can replace a pending run when another is queued. Independently launched scanners are outside that group.
 
-[Run 46644427275](https://github.com/mahanth-77/jobradar/actions/runs/46644427275) was cancelled during collection at the previous 15-minute job limit. Setup succeeded and artifact upload was skipped. The run emitted no collection counters, so it cannot show whether a cooldown, request latency, or source deadline drove the runtime.
+1. Visit [Measure Workday (artifact only)](https://github.com/mahanth-77/jobradar/actions/workflows/measure-workday.yml), select **Run workflow**, and choose `master`.
+2. Enter the full approved current `master` SHA, a policy (`global` or `hybrid`), the comma-separated cohort, and the agreed integer request budget (1–120). The workflow rejects mismatched SHAs and skips reruns.
+3. Wait for completion before starting the other approved arm. Use the same SHA, source IDs, and budget. Pick the order before dispatch and record the time and order with the results.
 
-The current 63 verified Workday sources share 10 source workers, two active fetch slots, and a 250 ms minimum interval between native request starts. Listing pagination can request up to 25 pages per source, with up to 50 detail lookups. Queueing and cooldown consume the existing 120-second attempt budget. If attempts repeatedly reach that deadline, two attempts plus the 400 ms retry delay give a conservative worker-pool estimate of `ceil(63 / 10) × 240.4 seconds`, or about 28 minutes before runner setup and upload. The 35-minute job limit leaves headroom for those steps and runner overhead. This is a budget estimate, not a prediction of provider performance.
+Equivalent CLI procedure for one approved arm, using a budget of 60 as an example:
 
-Collection logs the stage and aggregate completed-source count, including failed and partial source outcomes, as each source reaches a final result. Validation and summary writing have separate stages. A delivered SIGINT or SIGTERM logs the current stage and count and exits unsuccessfully. If the runner terminates the process before the handler runs, use the last progress line and the cancelled workflow step. The artifact step only follows a successful collection and summary write.
+```bash
+APPROVED_SHA='<full-approved-master-sha>'
+COHORT='src-workday-nvidia,src-workday-adobe,src-workday-salesforce,src-workday-postman,src-workday-thermo-fisher,src-wd-kyndryl'
+BUDGET=60
+POLICY=global
+gh workflow run measure-workday.yml --repo mahanth-77/jobradar --ref master \
+  -f commit="$APPROVED_SHA" -f policy="$POLICY" -f sources="$COHORT" -f request_budget="$BUDGET"
+```
 
-## Interpret the artifact
+Use `POLICY=hybrid` for the other approved arm. Download `workday-observation-<policy>-<sha>` from each run page or use `gh run download <run-id> --repo mahanth-77/jobradar`. The artifact contains `summary.json` and is retained for seven days. Treat artifacts as public. They contain source IDs, outcome labels, status codes and timings, with no request URLs, credentials, raw headers, job content, or raw error strings.
 
-- Canonical and supplemental Workday source outcomes are reported separately using the existing source-ID attribution. Compare canonical Workday terminal listing 429s by first or later page and by failed or partial outcome with the November 30 manifest. Request counters cover all verified Workday sources. Other automated providers are outside the observation.
-- Started requests include retries. The 429 and exhaustion counters cover first-page listings, later-page listings, and detail requests separately. Exhaustion means the fourth response was a 429. Detail exhaustion can coexist with a successful source outcome because the connector falls back to listing metadata.
-- Cooldown timer arms and their summed scheduled delay describe timer activity, including timers later canceled or rearmed. The sum is neither elapsed wall time nor total wait across requests. Queued deadline expirations count request entries removed by the engine deadline, with a subset counted during an active cooldown. Attempt timeouts count Workday source attempts, including any retry that also times out.
-- A successful job and its artifact describe one observation. They can show differences in terminal 429 frequency, where requests ran out of retries, and whether the queue consumed attempt deadlines. The historical catalog includes only terminal listing errors, so request-level counters have no historical denominator. A failed or timed-out workflow may yield no artifact.
-- One observation cannot identify a tenant, host, egress IP, or provider-wide throttling boundary, establish causation, or demonstrate sustained recovery. It does not validate production catalog publication or record retention. Keep Issue #10 open until the operational evidence is reviewed.
+## Policies and comparison
+
+- **Global** applies the production FIFO and full shared cooldown rules inside an isolated scheduler with the experiment's start budget.
+- **Hybrid** applies the full fallback delay to the affected tenant and pauses all new starts for at least one second on a fallback 429. The oldest eligible queued request proceeds when that pause ends. A valid `Retry-After` keeps its existing shared scope and full delay, including jitter. Two distinct tenants returning 429 within ten seconds switch the arm to full shared cooldown for the rest of the run. The switch also promotes outstanding tenant cooldowns to the shared gate.
+- Both arms allow two fetch slots and space starts by at least 250 ms. Budget is consumed at transport entry across all request kinds and never replenishes. A queued request canceled before starting consumes no budget. Redirects fail in both arms so a redirect cannot start an unbudgeted request. Attempt deadlines, request and source retry limits, pagination, and detail caps keep their production values. A budget-limited source can have a valid listing result with incomplete details. The artifact distinguishes that from a complete source.
+
+Compare completed sources, complete pagination and detail counts, HTTP 429s per start, retries, separate queue and cooldown durations, deadline expirations, and starts per minute. The minute bins start at the first request and omit empty bins. `completed` in the transport summary counts settled fetches, including rejections. Pagination and detail completion use separately recorded connector outcomes. The report also records tenant and shared cooldown activations and the time of any reversion. Neither arm establishes what a request would have returned at a different time or identifies the scope of Workday's throttle. Interpret differences in light of order and time-of-day effects.

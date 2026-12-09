@@ -1,3 +1,4 @@
+import { WORKDAY_MAX_CONCURRENT_REQUESTS, WORKDAY_MIN_REQUEST_INTERVAL_MS, MAX_TIMER_DELAY_MS, type WorkdayCanaryScheduler } from './workdayCanaryScheduler'
 import { workdayDiagnostics, type WorkdayAttemptTiming, type WorkdayRequestTiming } from './workdayDiagnostics'
 import { isCachedListingResponse } from './listingResponse'
 import { workdayJobIdentity } from '../storage/jobIdentity'
@@ -71,6 +72,7 @@ export interface WorkdayConnectorOptions {
   customFetch?: typeof fetch
   maxResults?: number
   measurement?: WorkdayMeasurement
+  canaryScheduler?: WorkdayCanaryScheduler
   /** Minimum delay between scheduled requests; defaults to zero for injected fetches and 250 ms for native fetch. */
   requestMinIntervalMs?: number
 }
@@ -145,10 +147,6 @@ export function normalizeWorkdayEmploymentType(title: string, _timeType?: string
   return 'full_time'
 }
 
-const WORKDAY_MAX_CONCURRENT_REQUESTS = 2
-const WORKDAY_MIN_REQUEST_INTERVAL_MS = 250
-// A longer individual timer overflows and fires after 1 ms in Node.js.
-const MAX_TIMER_DELAY_MS = 2_147_483_647
 const workdayRequestQueue: Array<{ run: () => void; minIntervalMs: number; measurement?: WorkdayMeasurement }> = []
 let activeWorkdayRequests = 0
 let lastWorkdayRequestStartedAt = 0
@@ -270,6 +268,7 @@ export class WorkdayConnector implements IJobSourceConnector {
   private readonly customFetch?: typeof fetch
   private readonly maxResults: number
   private readonly measurement?: WorkdayMeasurement
+  private readonly canaryScheduler?: WorkdayCanaryScheduler
   private readonly requestMinIntervalMs: number
 
   constructor(options: WorkdayConnectorOptions) {
@@ -280,12 +279,17 @@ export class WorkdayConnector implements IJobSourceConnector {
     this.employerName = options.employerName
     this.customFetch = options.customFetch
     this.measurement = options.measurement
+    this.canaryScheduler = options.canaryScheduler
     this.maxResults = options.maxResults || 500
     this.requestMinIntervalMs = options.requestMinIntervalMs ?? (options.customFetch ? 0 : WORKDAY_MIN_REQUEST_INTERVAL_MS)
   }
 
   private get fetchFn(): typeof fetch {
     return this.customFetch || (typeof fetch !== 'undefined' ? fetch : (globalThis.fetch as typeof fetch))
+  }
+
+  cooldownElapsed(now: number): number {
+    return this.canaryScheduler?.cooldownElapsed(this.tenant, now) ?? workdayCooldownElapsed(now)
   }
 
   private async fetchWithRateLimit(
@@ -296,6 +300,8 @@ export class WorkdayConnector implements IJobSourceConnector {
     context?: WorkdayRequestContext
   ): Promise<Response> {
     const maxRetries = 3
+    // Redirects would cause additional HTTP requests outside the canary gate.
+    const requestInit = this.canaryScheduler ? { ...init, redirect: 'error' as const } : init
     const counters = kind && this.measurement?.requests[kind]
 
     const diagnostics = kind && init?.signal ? workdayDiagnostics.get(init.signal) : undefined
@@ -305,62 +311,63 @@ export class WorkdayConnector implements IJobSourceConnector {
         const queuedAtMs = Date.now()
         timing = {
           kind, page: context?.page, detail: context?.detail, retry: attempt,
-          queuedAtMs, cooldownAtEnqueueMs: workdayCooldownElapsed(queuedAtMs),
+          queuedAtMs, cooldownAtEnqueueMs: this.cooldownElapsed(queuedAtMs),
         }
         diagnostics.requests.push(timing)
         if (context) context.last = timing
       }
       let response: Response
+      const request = () => {
+        if (counters) counters.started++
+        if (timing) {
+          const now = Date.now()
+          timing.startedAtMs = timing.queueEndedAtMs = now
+          timing.cooldownWaitMs = this.cooldownElapsed(now) - timing.cooldownAtEnqueueMs
+        }
+        return this.fetchFn(input, requestInit)
+      }
+      const onResponse = (value: Response) => {
+        if (timing) {
+          timing.headersAtMs = Date.now()
+          timing.status = value.status
+        }
+        if (!(value instanceof Response) || value.status !== 429) return
+
+        if (counters) {
+          counters.rateLimited++
+          if (attempt >= maxRetries) counters.exhausted++
+        }
+        const now = Date.now()
+        const retryDelayMs = parseRetryAfterMs(value.headers.get('Retry-After'), now)
+
+        // Apply cooldown before releasing the queue slot.
+        const backoffMs = Math.min(30_000, 1_000 * 2 ** attempt)
+        const cooldownMs = (retryDelayMs ?? backoffMs) + Math.floor(Math.random() * 250)
+        const proposedCooldownUntil = now + cooldownMs
+        if (this.canaryScheduler) {
+          this.canaryScheduler.record429(this.tenant, now, proposedCooldownUntil, retryDelayMs !== null)
+        } else {
+          if (now >= workdayCooldownUntil) {
+            previousCooldownMs = workdayCooldownElapsed(now)
+            cooldownStartedAt = now
+          }
+          workdayCooldownUntil = Math.max(workdayCooldownUntil, proposedCooldownUntil)
+        }
+        if (timing) {
+          timing.retryAfterMs = retryDelayMs === Infinity ? 'overflow' : retryDelayMs
+          timing.cooldownStartedAtMs = now
+          timing.cooldownUntilMs = proposedCooldownUntil === Infinity ? 'overflow' : proposedCooldownUntil
+        }
+      }
       try {
-        response = await scheduleWorkdayRequest(
-          () => {
-            if (counters) counters.started++
-            if (timing) {
-              const now = Date.now()
-              timing.startedAtMs = timing.queueEndedAtMs = now
-              timing.cooldownWaitMs = workdayCooldownElapsed(now) - timing.cooldownAtEnqueueMs
-            }
-            return this.fetchFn(input, init)
-          },
-          value => {
-            if (timing) {
-              timing.headersAtMs = Date.now()
-              timing.status = value.status
-            }
-            if (!(value instanceof Response) || value.status !== 429) return
-
-            if (counters) {
-              counters.rateLimited++
-              if (attempt >= maxRetries) counters.exhausted++
-            }
-            const now = Date.now()
-            const retryDelayMs = parseRetryAfterMs(value.headers.get('Retry-After'), now)
-
-            // Apply a shared cooldown before releasing the queue slot so other
-            // company connectors stop sending requests while Workday is rate-limiting.
-            const backoffMs = Math.min(30_000, 1_000 * 2 ** attempt)
-            const cooldownMs = (retryDelayMs ?? backoffMs) + Math.floor(Math.random() * 250)
-            if (now >= workdayCooldownUntil) {
-              previousCooldownMs = workdayCooldownElapsed(now)
-              cooldownStartedAt = now
-            }
-            const proposedCooldownUntil = now + cooldownMs
-            workdayCooldownUntil = Math.max(workdayCooldownUntil, proposedCooldownUntil)
-            if (timing) {
-              timing.retryAfterMs = retryDelayMs === Infinity ? 'overflow' : retryDelayMs
-              timing.cooldownStartedAtMs = now
-              timing.cooldownUntilMs = proposedCooldownUntil === Infinity ? 'overflow' : proposedCooldownUntil
-            }
-          },
-          this.requestMinIntervalMs,
-          init?.signal ?? undefined,
-          kind ? this.measurement : undefined
-        )
+        response = this.canaryScheduler
+          ? await this.canaryScheduler.schedule(this.tenant, request, onResponse, init?.signal ?? undefined, diagnostics?.deadlineAtMs)
+          : await scheduleWorkdayRequest(request, onResponse, this.requestMinIntervalMs, init?.signal ?? undefined, kind ? this.measurement : undefined)
       } finally {
         if (timing) {
           const now = Date.now()
           timing.queueEndedAtMs ??= now
-          timing.cooldownWaitMs ??= workdayCooldownElapsed(now) - timing.cooldownAtEnqueueMs
+          timing.cooldownWaitMs ??= this.cooldownElapsed(now) - timing.cooldownAtEnqueueMs
           if (timing.startedAtMs !== undefined) timing.headersAtMs ??= now
         }
       }
@@ -532,6 +539,8 @@ export class WorkdayConnector implements IJobSourceConnector {
       const confirmedEmpty = maxTotal === 0 && uniqueCount === 0
       const providerSaysMore = maxTotal !== null && uniqueCount < maxTotal
       const missingMetadata = maxTotal === null && !confirmedEmpty
+      if (diagnostics) diagnostics.paginationComplete = !providerSaysMore && !contradictoryTotal &&
+        !missingMetadata && result.errors.length === 0
       if (!confirmedEmpty && (providerSaysMore || contradictoryTotal || missingMetadata)) {
         result.retrievalIncomplete = true
         const reason = contradictoryTotal
@@ -593,6 +602,7 @@ export class WorkdayConnector implements IJobSourceConnector {
       // Fetch full description for top 50 prioritized candidates using bounded concurrency (batch of 5)
       const detailMap = new Map<string, { description: string; detailLocation?: string; additionalLocations?: string[]; timeType?: string }>()
       const itemsToFetch = candidateList.slice(0, 50)
+      if (diagnostics) diagnostics.detailsPlanned = itemsToFetch.length
       const BATCH_SIZE = 5
 
       for (let i = 0; i < itemsToFetch.length; i += BATCH_SIZE) {
@@ -619,6 +629,7 @@ export class WorkdayConnector implements IJobSourceConnector {
                   : (await detailRes.json()) as WorkdayJobDetailResponse
                 if (!detailJson.jobPostingInfo) cleanObservation = false
                 if (detailJson.jobPostingInfo) {
+                  if (diagnostics) diagnostics.detailsCompleted++
                   const info = detailJson.jobPostingInfo
                   detailMap.set(cand.item.externalPath, {
                     description: info.jobDescription ? sanitizeHtmlContent(info.jobDescription) : '',

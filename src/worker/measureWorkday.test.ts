@@ -154,3 +154,95 @@ it('reports aggregate Workday behavior without writing production data', async (
   for (const write of persistence) expect(write).not.toHaveBeenCalled()
   expect(snapshot()).toEqual(before)
 })
+
+it.each([
+  { sourceIds: ['unknown-source'], error: 'Unapproved or unverified' },
+  { sourceIds: ['src-workday-broadcom'], error: 'Unapproved or unverified' },
+  { sourceIds: Array.from({ length: 7 }, (_, i) => `source-${i}`), error: 'one to six' },
+  { sourceIds: ['src-workday-nvidia', 'src-workday-nvidia'], error: 'one to six' },
+])('rejects invalid canary selection $sourceIds', async ({ sourceIds, error }) => {
+  const customFetch = vi.fn()
+  await expect(measureWorkday(sha, undefined, {
+    policy: 'hybrid', sourceIds, requestBudget: 20, customFetch,
+  })).rejects.toThrow(error)
+  expect(customFetch).not.toHaveBeenCalled()
+  expect(createConnectorForSource).not.toHaveBeenCalled()
+})
+
+it.each(['global', 'hybrid'] as const)('caps even retries and detail requests in the read-only %s observation', async policy => {
+  vi.useFakeTimers({ now: 10_000 })
+  vi.spyOn(Math, 'random').mockReturnValue(0)
+  const writes = [
+    vi.spyOn(jobRepository, 'loadRemoteCatalog'),
+    vi.spyOn(jobRepository, 'recordScan'),
+    vi.spyOn(jobRepository, 'upsertJobs'),
+    vi.spyOn(jobRepository, 'updateSourceStats'),
+    vi.spyOn(Storage.prototype, 'setItem'),
+  ]
+  const privatePosting = { title: 'Software Engineer', externalPath: '/job/private-fixture' }
+  const customFetch = vi.fn<typeof fetch>()
+    .mockResolvedValueOnce(new Response(null, { status: 429, headers: { 'Retry-After': '1' } }))
+    .mockResolvedValueOnce(Response.json({ total: 1, jobPostings: [privatePosting] }))
+  const pending = measureWorkday(sha, undefined, {
+    policy, sourceIds: ['src-workday-nvidia'], requestBudget: 2, customFetch,
+  })
+  await vi.runAllTimersAsync()
+  const report = await pending
+  expect(customFetch).toHaveBeenCalledTimes(2)
+  expect(customFetch.mock.calls.every(([, init]) => init?.redirect === 'error')).toBe(true)
+  expect(report.experiment).toMatchObject({
+    policy, sourceIds: ['src-workday-nvidia'], started: 2, completed: 2,
+    http429: 1, http200: 1, retryCount: 1, budgetDenied: 1,
+    queueWaitMs: 0, cooldownWaitMs: 1_000, deadlineExpirations: 0,
+    sources: [{ paginationComplete: true, detailsPlanned: 1, detailsCompleted: 0, completed: false }],
+    attempts: [{ requests: [
+      { kind: 'firstPage', status: 429, retryAfterMs: 1_000 },
+      { kind: 'firstPage', status: 200, cooldownWaitMs: 1_000 },
+      { kind: 'detail', httpDurationMs: null },
+    ] }],
+  })
+  expect(JSON.stringify(report)).not.toMatch(/private-fixture|Software Engineer|https:\/\//)
+  for (const write of writes) expect(write).not.toHaveBeenCalled()
+})
+
+it('cancels retries at the engine deadline and reports both expired attempts', async () => {
+  vi.useFakeTimers({ now: 10_000 })
+  vi.spyOn(Math, 'random').mockReturnValue(0)
+  const customFetch = vi.fn<typeof fetch>().mockResolvedValueOnce(
+    new Response(null, { status: 429, headers: { 'Retry-After': '300' } })
+  )
+  const pending = measureWorkday(sha, undefined, {
+    policy: 'hybrid', sourceIds: ['src-workday-nvidia'], requestBudget: 10, customFetch,
+  })
+  await vi.advanceTimersByTimeAsync(301_000)
+  const { experiment } = await pending
+  expect(customFetch).toHaveBeenCalledOnce()
+  expect(experiment).toMatchObject({
+    started: 1, deadlineExpirations: 2, globalCooldownActivations: 1,
+    attempts: [
+      { timedOut: true, timeoutPhases: ['before_request'] },
+      { timedOut: true, timeoutPhases: ['before_request'] },
+    ],
+  })
+})
+
+it('counts listing pagination and health requests against the same transport budget', async () => {
+  vi.useFakeTimers({ now: 10_000 })
+  const { WorkdayCanaryScheduler } = await import('../services/connectors/workdayCanaryScheduler')
+  const source = EMPLOYER_SOURCE_REGISTRY.find(entry => entry.id === 'src-workday-nvidia')!
+  const customFetch = vi.fn<typeof fetch>()
+    .mockResolvedValueOnce(Response.json({ total: 2, jobPostings: [] }))
+    .mockResolvedValueOnce(Response.json({
+      total: 2, jobPostings: [{ title: 'Finance Analyst', externalPath: '/job/item' }],
+    }))
+  const scheduler = new WorkdayCanaryScheduler('hybrid', 2)
+  const connector = createConnectorForSource(source, customFetch, undefined, scheduler)
+  expect((await connector.checkHealth()).healthy).toBe(true)
+  const pending = connector.fetchListings()
+  await vi.runAllTimersAsync()
+  const result = await pending
+  expect(customFetch).toHaveBeenCalledTimes(2)
+  expect(result.errors).toEqual(['Error executing Workday scan: Workday canary request budget exhausted'])
+  expect(result.freshListingSourceId).toBeUndefined()
+  expect(scheduler.summary()).toMatchObject({ started: 2, budgetDenied: 1 })
+})

@@ -6,8 +6,9 @@ import {
   createConnectorForSource,
 } from '../registry/sourceRegistry'
 import type { ATSPlatform } from '../registry/sourceRegistry'
-import { workdayCooldownElapsed, type WorkdayMeasurement } from './workdayConnector'
+import { WorkdayConnector, workdayCooldownElapsed, type WorkdayMeasurement } from './workdayConnector'
 import { WorkdayAttemptTiming, workdayDiagnostics, type WorkdayAttemptDiagnostic } from './workdayDiagnostics'
+import type { WorkdayCanaryScheduler } from './workdayCanaryScheduler'
 import { jobRepository } from '../storage/jobRepository'
 
 export interface CompanyScanResult {
@@ -59,18 +60,25 @@ interface SyncOptions {
   onWorkdayAttempt?: (diagnostic: WorkdayAttemptDiagnostic) => void
 }
 
+interface WorkdayCanaryObservation {
+  sourceIds: ReadonlySet<string>
+  scheduler: WorkdayCanaryScheduler
+  onAttempt: (diagnostic: WorkdayAttemptDiagnostic) => void
+  customFetch?: typeof fetch
+}
+
 export class DiscoveryEngine {
   private connectors: Map<string, IJobSourceConnector> = new Map()
 
-  constructor(workdayMeasurement?: WorkdayMeasurement) {
-    this.registerDefaultConnectors(workdayMeasurement)
+  constructor(workdayMeasurement?: WorkdayMeasurement, initialize = true) {
+    if (initialize) this.registerDefaultConnectors(workdayMeasurement)
   }
 
-  private registerDefaultConnectors(workdayMeasurement?: WorkdayMeasurement) {
+  private registerDefaultConnectors(workdayMeasurement?: WorkdayMeasurement, canary?: WorkdayCanaryObservation) {
     for (const def of EMPLOYER_SOURCE_REGISTRY) {
-      if (def.verifiedWorking && (!workdayMeasurement || def.platform === 'workday')) {
+      if (def.verifiedWorking && (!workdayMeasurement || def.platform === 'workday') && (!canary || canary.sourceIds.has(def.id))) {
         try {
-          const connector = createConnectorForSource(def, undefined, workdayMeasurement)
+          const connector = createConnectorForSource(def, canary?.customFetch, workdayMeasurement, canary?.scheduler)
           this.connectors.set(def.id, connector)
         } catch (err) {
           if (workdayMeasurement) throw new Error('Could not initialize observation connector')
@@ -113,17 +121,23 @@ export class DiscoveryEngine {
 
   static observe(
     workdayMeasurement: WorkdayMeasurement,
-    onSourceCompleted?: (completed: number) => void
+    onSourceCompleted?: (completed: number) => void,
+    canary?: WorkdayCanaryObservation
   ): Promise<DiscoverySyncReport> {
-    return new DiscoveryEngine(workdayMeasurement).run({}, workdayMeasurement, onSourceCompleted)
+    const engine = new DiscoveryEngine(workdayMeasurement, !canary)
+    if (canary) engine.registerDefaultConnectors(workdayMeasurement, canary)
+    if (canary && engine.connectors.size !== canary.sourceIds.size) throw new Error('Invalid observation sources')
+    return engine.run({}, workdayMeasurement, onSourceCompleted, canary)
   }
 
   private async run(
     options: SyncOptions,
     workdayMeasurement?: WorkdayMeasurement,
-    onSourceCompleted?: (completed: number) => void
+    onSourceCompleted?: (completed: number) => void,
+    canary?: WorkdayCanaryObservation
   ): Promise<DiscoverySyncReport> {
-    const { isManual = false, sourceId, concurrency = 10, onWorkdayAttempt } = options
+    const { isManual = false, sourceId, concurrency = 10 } = options
+    const onWorkdayAttempt = canary?.onAttempt ?? options.onWorkdayAttempt
     const nowIso = new Date().toISOString()
 
     let targetConnectors = sourceId
@@ -182,7 +196,13 @@ export class DiscoveryEngine {
         const timing = onWorkdayAttempt && registeredSource?.platform === 'workday'
           ? new WorkdayAttemptTiming()
           : undefined
-        if (timing) workdayDiagnostics.set(controller.signal, timing)
+        const cooldownElapsed = canary && connector instanceof WorkdayConnector
+          ? (now: number) => connector.cooldownElapsed(now)
+          : workdayCooldownElapsed
+        if (timing) {
+          if (canary) timing.deadlineAtMs = timing.startedAtMs + TIMEOUT_MS
+          workdayDiagnostics.set(controller.signal, timing)
+        }
         let timeoutSnapshot: ReturnType<WorkdayAttemptTiming['snapshot']> | undefined
         let timer: ReturnType<typeof setTimeout> | undefined
         try {
@@ -192,7 +212,7 @@ export class DiscoveryEngine {
               if (workdayMeasurement && registeredSource?.platform === 'workday') {
                 workdayMeasurement.attemptTimeouts++
               }
-              timeoutSnapshot = timing?.snapshot(true, workdayCooldownElapsed)
+              timeoutSnapshot = timing?.snapshot(true, cooldownElapsed)
               reject(error)
               controller.abort(error)
             }, TIMEOUT_MS)
@@ -216,7 +236,7 @@ export class DiscoveryEngine {
             onWorkdayAttempt?.({
               sourceId: connector.sourceInfo.id,
               attempt: attempts,
-              ...(timeoutSnapshot ?? timing.snapshot(false, workdayCooldownElapsed)),
+              ...(timeoutSnapshot ?? timing.snapshot(false, cooldownElapsed)),
             })
           }
         }

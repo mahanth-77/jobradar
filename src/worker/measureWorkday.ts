@@ -1,13 +1,40 @@
 import canonicalInventory from '../data/canonicalCompanyInventory.json'
 import { DiscoveryEngine } from '../services/connectors/discoveryEngineCore'
+import { WorkdayCanaryScheduler, type WorkdayCanaryPolicy } from '../services/connectors/workdayCanaryScheduler'
+import type { WorkdayAttemptDiagnostic } from '../services/connectors/workdayDiagnostics'
 import type { WorkdayMeasurement } from '../services/connectors/workdayConnector'
 import { evaluateCompanyCoverage, resolveScanAttribution } from '../services/registry/companyCoverage'
 import { EMPLOYER_SOURCE_REGISTRY } from '../services/registry/sourceRegistry'
 import type { CanonicalCompanyRecord } from '../types/canonicalCompany'
 
+// Production evidence: run 48238339558, manifest 3219cb6. Both arms use
+// this same approved set, or the same explicit subset of it.
+const approvedCanarySources = new Set([
+  'src-workday-nvidia',
+  'src-workday-adobe',
+  'src-workday-salesforce',
+  'src-workday-postman',
+  'src-workday-thermo-fisher',
+  'src-wd-kyndryl',
+])
+
+export interface WorkdayCanaryOptions {
+  policy: WorkdayCanaryPolicy
+  sourceIds: readonly string[]
+  requestBudget: number
+  customFetch?: typeof fetch
+}
+
+export function parseWorkdayCanaryOptions(policy: string, sources: string, budget: string): WorkdayCanaryOptions {
+  if (policy !== 'global' && policy !== 'hybrid') throw new Error('Invalid Workday canary policy')
+  if (!/^[1-9][0-9]*$/.test(budget)) throw new Error('Invalid Workday canary request budget')
+  return { policy, sourceIds: sources.split(',').map(id => id.trim()), requestBudget: Number(budget) }
+}
+
 export async function measureWorkday(
   commit: string,
-  onProgress?: (stage: 'collecting' | 'validating report', completed: number, total: number) => void
+  onProgress?: (stage: 'collecting' | 'validating report', completed: number, total: number) => void,
+  experiment?: WorkdayCanaryOptions
 ) {
   if (!/^[0-9a-f]{40}$/.test(commit)) throw new Error('Expected a full commit SHA')
 
@@ -22,8 +49,22 @@ export async function measureWorkday(
   const verifiedWorkdaySources = EMPLOYER_SOURCE_REGISTRY.filter(
     source => source.verifiedWorking && source.platform === 'workday'
   )
-  const expectedWorkdaySources = verifiedWorkdaySources.length
-  const remainingSourceIds = new Set(verifiedWorkdaySources.map(source => source.id))
+  const selectedIds = experiment ? new Set(experiment.sourceIds) : undefined
+  if (experiment && selectedIds) {
+    if (selectedIds.size < 1 || selectedIds.size > 6 || selectedIds.size !== experiment.sourceIds.length) {
+      throw new Error('Expected one to six distinct Workday canary source IDs')
+    }
+    for (const id of selectedIds) {
+      if (!approvedCanarySources.has(id) || !verifiedWorkdaySources.some(source => source.id === id)) {
+        throw new Error('Unapproved or unverified Workday canary source')
+      }
+    }
+  }
+  const selectedSources = verifiedWorkdaySources.filter(source => !selectedIds || selectedIds.has(source.id))
+  const expectedWorkdaySources = selectedSources.length
+  const remainingSourceIds = new Set(selectedSources.map(source => source.id))
+  const scheduler = experiment && new WorkdayCanaryScheduler(experiment.policy, experiment.requestBudget)
+  const attempts: WorkdayAttemptDiagnostic[] = []
 
   const workday: WorkdayMeasurement = {
     requests: {
@@ -40,7 +81,13 @@ export async function measureWorkday(
   onProgress?.('collecting', 0, expectedWorkdaySources)
   const report = await DiscoveryEngine.observe(workday, completed => {
     onProgress?.('collecting', completed, expectedWorkdaySources)
-  })
+  }, scheduler && selectedIds ? {
+    sourceIds: selectedIds,
+    scheduler,
+    customFetch: experiment?.customFetch,
+    onAttempt: entry => attempts.push(entry),
+  } : undefined)
+  if (scheduler) await scheduler.waitForTransport()
   onProgress?.('validating report', report.totalSourcesChecked, expectedWorkdaySources)
   const workdaySourceOutcomes = {
     canonical: { success: 0, partial_failure: 0, failed: 0 },
@@ -67,8 +114,9 @@ export async function measureWorkday(
     throw new Error('Workday source count validation failed')
   }
 
+  const requests = attempts.flatMap(attempt => attempt.requests)
   return {
-    schemaVersion: 1,
+    schemaVersion: scheduler ? 2 : 1,
     commit,
     startedAt: report.timestamp,
     completedAt: new Date().toISOString(),
@@ -78,5 +126,29 @@ export async function measureWorkday(
     workdaySourceOutcomes,
     canonicalTerminalListing429,
     workday,
+    ...(scheduler ? {
+      experiment: {
+        policy: scheduler.policy,
+        sourceIds: selectedSources.map(source => source.id),
+        ...scheduler.summary(),
+        retryCount: attempts.reduce((sum, attempt) => sum + attempt.retryCount, 0),
+        queueWaitMs: requests.reduce((sum, request) => sum + request.queueWaitMs, 0),
+        cooldownWaitMs: requests.reduce((sum, request) => sum + request.cooldownWaitMs, 0),
+        deadlineExpirations: attempts.filter(attempt => attempt.timedOut).length,
+        sources: report.companyScans?.map(({ sourceId, outcome }) => {
+          const finalAttempt = attempts.findLast(attempt => attempt.sourceId === sourceId)
+          return {
+            sourceId,
+            outcome,
+            paginationComplete: finalAttempt?.paginationComplete ?? false,
+            detailsPlanned: finalAttempt?.detailsPlanned ?? 0,
+            detailsCompleted: finalAttempt?.detailsCompleted ?? 0,
+            completed: outcome === 'success' && finalAttempt?.paginationComplete === true &&
+              finalAttempt.detailsCompleted === finalAttempt.detailsPlanned,
+          }
+        }),
+        attempts,
+      },
+    } : {}),
   }
 }
