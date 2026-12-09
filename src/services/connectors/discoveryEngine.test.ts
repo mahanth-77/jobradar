@@ -704,4 +704,61 @@ describe('DiscoveryEngine incomplete retrieval', () => {
     }
   })
 
+
+  it('lets a non-Workday ATS source complete while all Workday orchestration slots are waiting', async () => {
+    const workdaySources = EMPLOYER_SOURCE_REGISTRY
+      .filter(def => def.verifiedWorking && def.platform === 'workday')
+      .slice(0, 10)
+    const greenhouseSource = EMPLOYER_SOURCE_REGISTRY.find(def => def.verifiedWorking && def.platform === 'greenhouse')
+    expect(workdaySources).toHaveLength(10)
+    expect(greenhouseSource).toBeDefined()
+    if (!greenhouseSource) throw new Error('Expected a verified Greenhouse fixture source')
+
+    let releaseWorkday!: () => void
+    const workdayWait = new Promise<void>(resolve => { releaseWorkday = resolve })
+    let waitingWorkdaySources = 0
+    let greenhouseCompleted = false
+    const engine = new DiscoveryEngine()
+    engine.clearConnectors()
+
+    for (const def of workdaySources) {
+      const sourceInfo = { ...source, id: def.id, name: def.companyName }
+      engine.registerConnector(def.id, {
+        sourceInfo,
+        checkHealth: async () => ({ healthy: true, message: 'ok' }),
+        fetchListings: async () => {
+          waitingWorkdaySources++
+          await workdayWait // Represents a transport request held behind Workday cooldown.
+          return {
+            sourceId: def.id, itemsProcessed: 0, validListings: [], errors: [], durationMs: 0,
+          }
+        },
+        verifyListing: async () => ({ isOpen: true }),
+      })
+    }
+
+    const nonWorkdayInfo = { ...source, id: greenhouseSource.id, name: greenhouseSource.companyName }
+    engine.registerConnector(greenhouseSource.id, {
+      sourceInfo: nonWorkdayInfo,
+      checkHealth: async () => ({ healthy: true, message: 'ok' }),
+      fetchListings: async () => {
+        greenhouseCompleted = true
+        return {
+          sourceId: greenhouseSource.id, itemsProcessed: 0, validListings: [], errors: [], durationMs: 0,
+        }
+      },
+      verifyListing: async () => ({ isOpen: true }),
+    })
+
+    const sync = engine.runSync({ concurrency: 10 })
+    try {
+      await vi.waitFor(() => expect(greenhouseCompleted).toBe(true))
+      expect(waitingWorkdaySources).toBeGreaterThan(0)
+      expect(waitingWorkdaySources).toBeLessThanOrEqual(9)
+    } finally {
+      releaseWorkday()
+      await sync
+    }
+  })
+
 })
