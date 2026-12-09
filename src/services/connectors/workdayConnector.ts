@@ -1,5 +1,6 @@
-import { WORKDAY_MAX_CONCURRENT_REQUESTS, WORKDAY_MIN_REQUEST_INTERVAL_MS, MAX_TIMER_DELAY_MS, type WorkdayCanaryScheduler } from './workdayCanaryScheduler'
+import { WORKDAY_MIN_REQUEST_INTERVAL_MS, type WorkdayCanaryScheduler } from './workdayCanaryScheduler'
 import { workdayDiagnostics, type WorkdayAttemptTiming, type WorkdayRequestTiming } from './workdayDiagnostics'
+import { WorkdayRequestScheduler } from './workdayRequestScheduler'
 import { isCachedListingResponse } from './listingResponse'
 import { workdayJobIdentity } from '../storage/jobIdentity'
 import type {
@@ -147,18 +148,7 @@ export function normalizeWorkdayEmploymentType(title: string, _timeType?: string
   return 'full_time'
 }
 
-const workdayRequestQueue: Array<{ run: () => void; minIntervalMs: number; measurement?: WorkdayMeasurement }> = []
-let activeWorkdayRequests = 0
-let lastWorkdayRequestStartedAt = 0
-let workdayCooldownUntil = 0
-let cooldownStartedAt = 0
-let previousCooldownMs = 0
-
-// Integrate the union of cooldown windows so overlapping 429s count only once.
-export function workdayCooldownElapsed(now: number): number {
-  return previousCooldownMs + Math.max(0, Math.min(now, workdayCooldownUntil) - cooldownStartedAt)
-}
-let workdayQueueTimer: ReturnType<typeof setTimeout> | undefined
+const workdayScheduler = new WorkdayRequestScheduler()
 
 function parseRetryAfterMs(header: string | null, now: number): number | null {
   if (!header) return null
@@ -175,85 +165,11 @@ function parseRetryAfterMs(header: string | null, now: number): number | null {
   return Number.isFinite(retryAt) ? Math.max(0, retryAt - now) : null
 }
 
-function drainWorkdayRequestQueue(): void {
-  if (workdayQueueTimer) return
-
-  while (activeWorkdayRequests < WORKDAY_MAX_CONCURRENT_REQUESTS && workdayRequestQueue.length > 0) {
-    const nextRequest = workdayRequestQueue[0]
-    const minIntervalMs = nextRequest?.minIntervalMs ?? WORKDAY_MIN_REQUEST_INTERVAL_MS
-    const waitMs = Math.max(
-      0,
-      lastWorkdayRequestStartedAt + minIntervalMs - Date.now(),
-      workdayCooldownUntil - Date.now()
-    )
-    if (waitMs > 0) {
-      const timerDelay = Math.min(waitMs, MAX_TIMER_DELAY_MS)
-      if (nextRequest.measurement && workdayCooldownUntil > Date.now()) {
-        nextRequest.measurement.cooldownTimerArms++
-        nextRequest.measurement.cooldownTimerDelayMs += timerDelay
-      }
-      workdayQueueTimer = setTimeout(() => {
-        workdayQueueTimer = undefined
-        drainWorkdayRequestQueue()
-      }, timerDelay)
-      return
-    }
-
-    const queuedRequest = workdayRequestQueue.shift()
-    if (!queuedRequest) return
-    activeWorkdayRequests++
-    lastWorkdayRequestStartedAt = Date.now()
-    queuedRequest.run()
+function checkWorkdayDeadline(deadlineAtMs?: number): void {
+  if (deadlineAtMs !== undefined && Date.now() >= deadlineAtMs) {
+    throw new Error('Workday attempt deadline reached')
   }
 }
-
-function scheduleWorkdayRequest<T>(
-  request: () => Promise<T>,
-  onResponse?: (value: T) => void,
-  minIntervalMs = WORKDAY_MIN_REQUEST_INTERVAL_MS,
-  signal?: AbortSignal,
-  measurement?: WorkdayMeasurement
-): Promise<T> {
-  return new Promise<T>((resolve, reject) => {
-    signal?.throwIfAborted()
-    const entry = { minIntervalMs, measurement, run: () => {
-      signal?.removeEventListener('abort', cancelQueued)
-      void Promise.resolve()
-        .then(() => {
-          signal?.throwIfAborted()
-          return request()
-        })
-        .then(value => {
-          onResponse?.(value)
-          resolve(value)
-        }, reject)
-        .finally(() => {
-          activeWorkdayRequests--
-          drainWorkdayRequestQueue()
-        })
-    } }
-    function cancelQueued() {
-      const index = workdayRequestQueue.indexOf(entry)
-      if (index >= 0) {
-        workdayRequestQueue.splice(index, 1)
-        // Measured requests only receive the engine's attempt deadline signal.
-        if (measurement) {
-          measurement.queuedDeadlineExpirations++
-          if (workdayCooldownUntil > Date.now()) measurement.queuedDeadlineExpirationsDuringCooldown++
-        }
-      }
-      if (!workdayRequestQueue.length && workdayQueueTimer) {
-        clearTimeout(workdayQueueTimer)
-        workdayQueueTimer = undefined
-      }
-      reject(signal?.reason)
-    }
-    signal?.addEventListener('abort', cancelQueued, { once: true })
-    workdayRequestQueue.push(entry)
-    drainWorkdayRequestQueue()
-  })
-}
-
 
 /**
  * Production connector for Workday unauthenticated public CXS APIs.
@@ -289,7 +205,7 @@ export class WorkdayConnector implements IJobSourceConnector {
   }
 
   cooldownElapsed(now: number): number {
-    return this.canaryScheduler?.cooldownElapsed(this.tenant, now) ?? workdayCooldownElapsed(now)
+    return this.canaryScheduler?.cooldownElapsed(this.tenant, now) ?? workdayScheduler.cooldownElapsed(this.host, now)
   }
 
   private async fetchWithRateLimit(
@@ -297,13 +213,11 @@ export class WorkdayConnector implements IJobSourceConnector {
     init?: RequestInit,
     kind?: WorkdayRequestKind,
     onThrottle?: () => void,
-    context?: WorkdayRequestContext
+    context?: WorkdayRequestContext,
+    deadlineAtMs?: number,
   ): Promise<Response> {
-    // A first-page 429 is a tenant-level admission failure in the read-only canary.
-    // Retrying it three times consumed budget without recovering any of the four
-    // repeatedly throttled tenants in the December 9 observation. Keep the
-    // production retry policy and later-page/detail recovery behavior unchanged.
-    const maxRetries = this.canaryScheduler && kind === 'firstPage' ? 0 : 3
+    // A first-page 429 ends this scan attempt without amplifying the throttle.
+    const maxRetries = kind === 'firstPage' ? 0 : 3
     // Redirects would cause additional HTTP requests outside the canary gate.
     const requestInit = this.canaryScheduler ? { ...init, redirect: 'error' as const } : init
     const counters = kind && this.measurement?.requests[kind]
@@ -322,6 +236,7 @@ export class WorkdayConnector implements IJobSourceConnector {
       }
       let response: Response
       const request = () => {
+        checkWorkdayDeadline(deadlineAtMs)
         if (counters) counters.started++
         if (timing) {
           const now = Date.now()
@@ -355,11 +270,7 @@ export class WorkdayConnector implements IJobSourceConnector {
             category: kind ?? (init?.method === 'HEAD' ? 'verification' : 'health'),
           })
         } else {
-          if (now >= workdayCooldownUntil) {
-            previousCooldownMs = workdayCooldownElapsed(now)
-            cooldownStartedAt = now
-          }
-          workdayCooldownUntil = Math.max(workdayCooldownUntil, proposedCooldownUntil)
+          workdayScheduler.record429(this.host, now, proposedCooldownUntil)
         }
         if (timing) {
           timing.retryAfterMs = retryDelayMs === Infinity ? 'overflow' : retryDelayMs
@@ -370,7 +281,7 @@ export class WorkdayConnector implements IJobSourceConnector {
       try {
         response = this.canaryScheduler
           ? await this.canaryScheduler.schedule(this.tenant, request, onResponse, init?.signal ?? undefined, diagnostics?.deadlineAtMs)
-          : await scheduleWorkdayRequest(request, onResponse, this.requestMinIntervalMs, init?.signal ?? undefined, kind ? this.measurement : undefined)
+          : await workdayScheduler.schedule(this.host, request, onResponse, this.requestMinIntervalMs, init?.signal ?? undefined, kind ? this.measurement : undefined)
       } finally {
         if (timing) {
           const now = Date.now()
@@ -379,8 +290,12 @@ export class WorkdayConnector implements IJobSourceConnector {
           if (timing.startedAtMs !== undefined) timing.headersAtMs ??= now
         }
       }
-      if (response.status === 429) onThrottle?.()
-      if (response.status !== 429 || attempt >= maxRetries) return response
+      if (response.status !== 429) return response
+      onThrottle?.()
+      if (attempt >= maxRetries) {
+        if (!this.canaryScheduler) void response.body?.cancel().catch(() => undefined)
+        return response
+      }
       if (response.body) await response.body.cancel().catch(() => undefined)
     }
   }
@@ -433,7 +348,7 @@ export class WorkdayConnector implements IJobSourceConnector {
     }
   }
 
-  async fetchListings(_since?: Date, signal?: AbortSignal): Promise<ConnectorScanResult> {
+  async fetchListings(_since?: Date, signal?: AbortSignal, deadlineAtMs?: number): Promise<ConnectorScanResult> {
     const startTime = Date.now()
     const url = `${this.baseUrl}/jobs`
     const result: ConnectorScanResult = {
@@ -482,7 +397,7 @@ export class WorkdayConnector implements IJobSourceConnector {
             offset,
             searchText: '',
           }),
-        }, page === 1 ? 'firstPage' : 'laterPage', onThrottle, context)
+        }, page === 1 ? 'firstPage' : 'laterPage', onThrottle, context, deadlineAtMs)
 
         if (isCachedListingResponse(response)) result.errors.push('Board response contains cached data')
         if (!response.ok || response.status === 206) {
@@ -663,7 +578,7 @@ export class WorkdayConnector implements IJobSourceConnector {
                   'Accept': 'application/json',
                   'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36',
                 },
-              }, 'detail', onThrottle, context)
+              }, 'detail', onThrottle, context, deadlineAtMs)
               if (!detailRes.ok) cleanObservation = false
               if (detailRes.ok) {
                 const detailJson = context?.last
@@ -775,6 +690,7 @@ export class WorkdayConnector implements IJobSourceConnector {
         result.validListings.push(listing)
       }
 
+      checkWorkdayDeadline(deadlineAtMs)
       result.durationMs = Date.now() - startTime
       if (cleanObservation && !result.errors.length && !result.retrievalIncomplete) result.freshListingSourceId = this.sourceInfo.id
       return result

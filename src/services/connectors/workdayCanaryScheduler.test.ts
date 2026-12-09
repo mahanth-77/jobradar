@@ -110,7 +110,7 @@ it.each(['hybrid', 'slow-global'] as const)('does not start a queued %s request 
   expect(scheduler.summary().started).toBe(0)
 })
 
-it('keeps default connectors on the production shared scheduler when a hybrid experiment exists', async () => {
+it('keeps production host scheduling independent of diagnostic experiments', async () => {
   vi.useFakeTimers({ now: 10_000 })
   const random = vi.spyOn(Math, 'random').mockReturnValue(0)
   try {
@@ -123,9 +123,7 @@ it('keeps default connectors on the production shared scheduler when a hybrid ex
     ]
     for (const scheduler of experimentalSchedulers) scheduler.record429('nvidia', Date.now(), Infinity, true)
     const emptyBoard = () => Response.json({ total: 0, jobPostings: [] })
-    const firstFetch = vi.fn<typeof fetch>()
-      .mockResolvedValueOnce(new Response(null, { status: 429 }))
-      .mockImplementation(async () => emptyBoard())
+    const firstFetch = vi.fn<typeof fetch>().mockResolvedValue(new Response(null, { status: 429 }))
     const secondFetch = vi.fn<typeof fetch>().mockImplementation(async () => emptyBoard())
     vi.stubGlobal('fetch', (input: RequestInfo | URL) =>
       String(input).includes('nvidia.') ? firstFetch(input) : secondFetch(input)
@@ -137,12 +135,10 @@ it('keeps default connectors on the production shared scheduler when a hybrid ex
     await vi.advanceTimersByTimeAsync(999)
     expect(secondFetch).not.toHaveBeenCalled()
     await vi.advanceTimersByTimeAsync(1)
-    expect(firstFetch).toHaveBeenCalledTimes(2)
-    await vi.advanceTimersByTimeAsync(249)
-    expect(secondFetch).not.toHaveBeenCalled()
-    await vi.advanceTimersByTimeAsync(1)
-    await Promise.all([first, second])
-    expect(firstFetch).toHaveBeenCalledTimes(2)
+    const [throttled, healthy] = await Promise.all([first, second])
+    expect(throttled.retrievalIncomplete).toBe(true)
+    expect(healthy.errors).toEqual([])
+    expect(firstFetch).toHaveBeenCalledOnce()
     expect(secondFetch).toHaveBeenCalledOnce()
     for (const scheduler of experimentalSchedulers) expect(scheduler.summary().started).toBe(0)
   } finally {
