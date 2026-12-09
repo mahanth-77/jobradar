@@ -9,6 +9,10 @@ const allApprovedIds = [
   'src-workday-postman',
   'src-workday-thermo-fisher',
   'src-wd-kyndryl',
+  'src-workday-target',
+  'src-workday-redhat',
+  'src-workday-broadcom',
+  'src-workday-micron',
 ]
 
 describe('Workday first-page isolation probe', () => {
@@ -36,20 +40,20 @@ describe('Workday first-page isolation probe', () => {
     expect(report.requestCount).toBe(2)
   })
 
-  it('enforces the six-request ceiling and makes one request for each approved source', async () => {
+  it('enforces the eight-request ceiling and makes one request for each approved source', async () => {
     const fetcher = vi.fn<typeof fetch>().mockResolvedValue(
       Response.json({ total: 0, jobPostings: [] }),
     )
     const report = await probeWorkdayFirstPages({
       sourceIds: allApprovedIds, intervalMs: 5_000, customFetch: fetcher, sleep: async () => {},
     })
-    expect(fetcher).toHaveBeenCalledTimes(6)
-    expect(report.requestCount).toBe(6)
+    expect(fetcher).toHaveBeenCalledTimes(8)
+    expect(report.requestCount).toBe(8)
     await expect(probeWorkdayFirstPages({
       sourceIds: [...allApprovedIds, 'src-workday-nvidia'],
       intervalMs: 5_000, customFetch: fetcher,
     })).rejects.toThrow()
-    expect(fetcher).toHaveBeenCalledTimes(6)
+    expect(fetcher).toHaveBeenCalledTimes(8)
   })
 
   it('does not expose URLs, response bodies, or raw header values', async () => {
