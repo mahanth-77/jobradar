@@ -5,6 +5,7 @@ import { SmartRecruitersJobBoardConnector } from './smartRecruitersConnector'
 import { createConnectorForSource, EMPLOYER_SOURCE_REGISTRY } from '../registry/sourceRegistry'
 import { jobRepository } from '../storage/jobRepository'
 import type { IJobSourceConnector } from './types'
+import type { WorkdayAttemptDiagnostic } from './workdayDiagnostics'
 import type { JobSource } from '../../types/source'
 
 const source: JobSource = {
@@ -493,6 +494,7 @@ describe('DiscoveryEngine incomplete retrieval', () => {
       // Each scenario gets a fresh process-wide Workday queue and cooldown.
       vi.resetModules()
       const { WorkdayConnector } = await import('./workdayConnector')
+      const { DiscoveryEngine } = await import('./discoveryEngineCore')
       const sourceId = 'src-workday-adobe'
       const fetchFn = vi.fn<typeof fetch>()
         .mockResolvedValueOnce(new Response(null, { status: 429, headers: { 'Retry-After': '300' } }))
@@ -504,11 +506,26 @@ describe('DiscoveryEngine incomplete retrieval', () => {
       const engine = new DiscoveryEngine()
       engine.clearConnectors()
       engine.registerConnector(sourceId, connector)
-      const sync = engine.runSync({ sourceId })
+      const diagnostics: WorkdayAttemptDiagnostic[] = []
+      const sync = engine.runSync({ sourceId, onWorkdayAttempt: entry => diagnostics.push(entry) })
       await vi.advanceTimersByTimeAsync(241_000)
       const report = await sync
       expect(report.companyScans?.[0]?.outcome).toBe('failed')
       expect(report.jobsMarkedClosed).toBe(0)
+      expect(diagnostics).toMatchObject([
+        {
+          sourceId, attempt: 1, attemptDurationMs: 120_000, timedOut: true,
+          timeoutPhases: ['before_request'], retryCount: 0,
+          requests: [
+            { kind: 'firstPage', page: 1, status: 429, retryAfterMs: 300_000 },
+            { page: 1, retry: 1, queueWaitMs: 0, cooldownWaitMs: 120_000, httpDurationMs: null },
+          ],
+        },
+        {
+          sourceId, attempt: 2, timedOut: true, timeoutPhases: ['before_request'],
+          requests: [{ retry: 0, queueWaitMs: 0, cooldownWaitMs: 120_000, httpDurationMs: null }],
+        },
+      ])
       expect(fetchFn).toHaveBeenCalledTimes(1)
       await vi.advanceTimersByTimeAsync(61_000)
       expect(fetchFn).toHaveBeenCalledTimes(1)
@@ -523,6 +540,7 @@ describe('DiscoveryEngine incomplete retrieval', () => {
       // Each scenario gets a fresh process-wide Workday queue and cooldown.
       vi.resetModules()
       const { WorkdayConnector } = await import('./workdayConnector')
+      const { DiscoveryEngine } = await import('./discoveryEngineCore')
       const sourceId = 'src-workday-adobe'
       const signals: AbortSignal[] = []
       const fetchFn: typeof fetch = async (_input, init) => {
@@ -542,12 +560,138 @@ describe('DiscoveryEngine incomplete retrieval', () => {
         sourceInfo: { ...source, id: sourceId }, employerName: 'Fixture',
         tenant: 'fixture', host: 'wd1', site: 'jobs', customFetch: fetchFn,
       }))
-      const sync = engine.runSync({ sourceId })
+      const diagnostics: WorkdayAttemptDiagnostic[] = []
+      const sync = engine.runSync({ sourceId, onWorkdayAttempt: entry => diagnostics.push(entry) })
       await vi.advanceTimersByTimeAsync(121_000)
       expect((await sync).companyScans?.[0]?.outcome).toBe('success')
       expect(signals.map(signal => signal.aborted)).toEqual([true, false])
+      expect(diagnostics).toMatchObject([
+        {
+          attempt: 1, timedOut: true, timeoutPhases: ['during_request'],
+          paginationDurationMs: 120_000, requests: [{ httpDurationMs: 120_000, bodyDurationMs: null }],
+        },
+        {
+          attempt: 2, timedOut: false, timeoutPhases: [], requests: [{ status: 200 }],
+        },
+      ])
     } finally {
       vi.useRealTimers()
     }
   })
+
+  it('records pagination, detail timing and cooldown imposed by another Workday tenant', async () => {
+    vi.useFakeTimers()
+    const random = vi.spyOn(Math, 'random').mockReturnValue(0)
+    try {
+      vi.resetModules()
+      const { WorkdayConnector } = await import('./workdayConnector')
+      const { DiscoveryEngine } = await import('./discoveryEngineCore')
+      const engine = new DiscoveryEngine()
+      engine.clearConnectors()
+      const diagnostics: WorkdayAttemptDiagnostic[] = []
+      const delay = (ms: number) => new Promise(resolve => setTimeout(resolve, ms))
+      const firstId = 'src-workday-adobe'
+      const secondId = 'src-workday-redhat'
+      const firstFetch = vi.fn<typeof fetch>()
+        .mockResolvedValueOnce(new Response(null, { status: 429, headers: { 'Retry-After': '2' } }))
+        .mockResolvedValueOnce(Response.json({ total: 0, jobPostings: [] }))
+      const secondFetch = vi.fn<typeof fetch>()
+        .mockImplementationOnce(async () => {
+          await delay(20)
+          return Response.json({
+            total: 2,
+            jobPostings: [{ title: 'Software Engineer', externalPath: '/job/Private-Fixture_R1' }],
+          })
+        })
+        .mockResolvedValueOnce(Response.json({
+          total: 2, jobPostings: [{ title: 'Accountant', externalPath: '/job/Fixture_R2' }],
+        }))
+        .mockImplementationOnce(async () => {
+          await delay(40)
+          return Response.json({ jobPostingInfo: { jobDescription: 'Private fixture description' } })
+        })
+      for (const [id, tenant, customFetch] of [
+        [firstId, 'fixture-a', firstFetch],
+        [secondId, 'fixture-b', secondFetch],
+      ] as const) {
+        engine.registerConnector(id, new WorkdayConnector({
+          sourceInfo: { ...source, id }, employerName: 'Fixture', tenant, host: 'wd1',
+          site: 'jobs', customFetch, requestMinIntervalMs: 250,
+        }))
+      }
+      const sync = engine.runSync({ onWorkdayAttempt: entry => diagnostics.push(entry) })
+      await vi.advanceTimersByTimeAsync(4_000)
+      await sync
+      const first = diagnostics.find(entry => entry.sourceId === firstId)
+      const second = diagnostics.find(entry => entry.sourceId === secondId)
+      expect(first).toMatchObject({
+        retryCount: 1,
+        requests: [{ status: 429, retryAfterMs: 2000 }, { status: 200, retry: 1 }],
+      })
+      expect(second).toMatchObject({
+        paginationDurationMs: 2500,
+        detailDurationsMs: [290],
+        attemptDurationMs: 2790,
+        requests: [
+          { kind: 'firstPage', page: 1, cooldownWaitMs: 2000, queueWaitMs: 0, httpDurationMs: 20 },
+          { kind: 'laterPage', page: 2, cooldownWaitMs: 0, queueWaitMs: 480 },
+          { kind: 'detail', detail: 1, cooldownWaitMs: 0, queueWaitMs: 250, httpDurationMs: 40 },
+        ],
+      })
+      expect(JSON.stringify(diagnostics)).not.toMatch(/Private-Fixture|fixture description|https?:|Retry-After/)
+      expect(firstFetch).toHaveBeenCalledTimes(2)
+      expect(secondFetch).toHaveBeenCalledTimes(3)
+    } finally {
+      random.mockRestore()
+      vi.useRealTimers()
+    }
+  })
+
+  it.each(['during_request', 'processing'] as const)('classifies a deadline during %s after response headers', async phase => {
+    vi.useFakeTimers()
+    const random = vi.spyOn(Math, 'random').mockReturnValue(0)
+    try {
+      vi.resetModules()
+      const { WorkdayConnector } = await import('./workdayConnector')
+      const { DiscoveryEngine } = await import('./discoveryEngineCore')
+      const sourceId = 'src-workday-adobe'
+      const diagnostics: WorkdayAttemptDiagnostic[] = []
+      const fetchFn = vi.fn<typeof fetch>()
+        .mockImplementationOnce(async (_input, init) => {
+          const signal = init?.signal
+          if (!signal) throw new Error('Expected an attempt signal')
+          const untilAbort = (callback: () => void) => signal.addEventListener('abort', callback, { once: true })
+          if (phase === 'during_request') {
+            return new Response(new ReadableStream({
+              start(controller) {
+                untilAbort(() => controller.error(signal.reason))
+              },
+            }))
+          }
+          return new Response(new ReadableStream({
+            cancel: () => new Promise<void>(resolve => untilAbort(resolve)),
+          }), { status: 429, headers: { 'Retry-After': '0' } })
+        })
+        .mockImplementation(async () => Response.json({ total: 0, jobPostings: [] }))
+      const engine = new DiscoveryEngine()
+      engine.clearConnectors()
+      engine.registerConnector(sourceId, new WorkdayConnector({
+        sourceInfo: { ...source, id: sourceId }, employerName: 'Fixture', tenant: 'fixture',
+        host: 'wd1', site: 'jobs', customFetch: fetchFn,
+      }))
+      const sync = engine.runSync({ sourceId, onWorkdayAttempt: entry => diagnostics.push(entry) })
+      await vi.advanceTimersByTimeAsync(121_000)
+      expect((await sync).jobsMarkedClosed).toBe(0)
+      expect(diagnostics[0]).toMatchObject({
+        attempt: 1, timedOut: true, timeoutPhases: [phase],
+        requests: [{ bodyDurationMs: phase === 'during_request' ? 120_000 : null }],
+      })
+      expect(diagnostics[1]).toMatchObject({ attempt: 2, timedOut: false })
+      expect(fetchFn).toHaveBeenCalledTimes(2)
+    } finally {
+      random.mockRestore()
+      vi.useRealTimers()
+    }
+  })
+
 })

@@ -1,3 +1,4 @@
+import { workdayDiagnostics, type WorkdayAttemptTiming, type WorkdayRequestTiming } from './workdayDiagnostics'
 import { isCachedListingResponse } from './listingResponse'
 import { workdayJobIdentity } from '../storage/jobIdentity'
 import type {
@@ -44,7 +45,13 @@ export interface WorkdayJobDetailResponse {
   }
 }
 
-type WorkdayRequestKind = 'firstPage' | 'laterPage' | 'detail'
+type WorkdayRequestKind = WorkdayRequestTiming['kind']
+
+interface WorkdayRequestContext {
+  page?: number
+  detail?: number
+  last?: WorkdayRequestTiming
+}
 
 export interface WorkdayMeasurement {
   requests: Record<WorkdayRequestKind, { started: number; rateLimited: number; exhausted: number }>
@@ -146,6 +153,13 @@ const workdayRequestQueue: Array<{ run: () => void; minIntervalMs: number; measu
 let activeWorkdayRequests = 0
 let lastWorkdayRequestStartedAt = 0
 let workdayCooldownUntil = 0
+let cooldownStartedAt = 0
+let previousCooldownMs = 0
+
+// Integrate the union of cooldown windows so overlapping 429s count only once.
+export function workdayCooldownElapsed(now: number): number {
+  return previousCooldownMs + Math.max(0, Math.min(now, workdayCooldownUntil) - cooldownStartedAt)
+}
 let workdayQueueTimer: ReturnType<typeof setTimeout> | undefined
 
 function parseRetryAfterMs(header: string | null, now: number): number | null {
@@ -274,39 +288,94 @@ export class WorkdayConnector implements IJobSourceConnector {
     return this.customFetch || (typeof fetch !== 'undefined' ? fetch : (globalThis.fetch as typeof fetch))
   }
 
-  private async fetchWithRateLimit(input: RequestInfo | URL, init?: RequestInit, kind?: WorkdayRequestKind, onThrottle?: () => void): Promise<Response> {
+  private async fetchWithRateLimit(
+    input: RequestInfo | URL,
+    init?: RequestInit,
+    kind?: WorkdayRequestKind,
+    onThrottle?: () => void,
+    context?: WorkdayRequestContext
+  ): Promise<Response> {
     const maxRetries = 3
     const counters = kind && this.measurement?.requests[kind]
 
+    const diagnostics = kind && init?.signal ? workdayDiagnostics.get(init.signal) : undefined
     for (let attempt = 0; ; attempt++) {
-      const response = await scheduleWorkdayRequest(
-        () => {
-          if (counters) counters.started++
-          return this.fetchFn(input, init)
-        },
-        value => {
-          if (!(value instanceof Response) || value.status !== 429) return
+      let timing: WorkdayRequestTiming | undefined
+      if (diagnostics && kind) {
+        const queuedAtMs = Date.now()
+        timing = {
+          kind, page: context?.page, detail: context?.detail, retry: attempt,
+          queuedAtMs, cooldownAtEnqueueMs: workdayCooldownElapsed(queuedAtMs),
+        }
+        diagnostics.requests.push(timing)
+        if (context) context.last = timing
+      }
+      let response: Response
+      try {
+        response = await scheduleWorkdayRequest(
+          () => {
+            if (counters) counters.started++
+            if (timing) {
+              const now = Date.now()
+              timing.startedAtMs = timing.queueEndedAtMs = now
+              timing.cooldownWaitMs = workdayCooldownElapsed(now) - timing.cooldownAtEnqueueMs
+            }
+            return this.fetchFn(input, init)
+          },
+          value => {
+            if (timing) {
+              timing.headersAtMs = Date.now()
+              timing.status = value.status
+            }
+            if (!(value instanceof Response) || value.status !== 429) return
 
-          if (counters) {
-            counters.rateLimited++
-            if (attempt >= maxRetries) counters.exhausted++
-          }
+            if (counters) {
+              counters.rateLimited++
+              if (attempt >= maxRetries) counters.exhausted++
+            }
+            const now = Date.now()
+            const retryDelayMs = parseRetryAfterMs(value.headers.get('Retry-After'), now)
+
+            // Apply a shared cooldown before releasing the queue slot so other
+            // company connectors stop sending requests while Workday is rate-limiting.
+            const backoffMs = Math.min(30_000, 1_000 * 2 ** attempt)
+            const cooldownMs = (retryDelayMs ?? backoffMs) + Math.floor(Math.random() * 250)
+            if (now >= workdayCooldownUntil) {
+              previousCooldownMs = workdayCooldownElapsed(now)
+              cooldownStartedAt = now
+            }
+            const proposedCooldownUntil = now + cooldownMs
+            workdayCooldownUntil = Math.max(workdayCooldownUntil, proposedCooldownUntil)
+            if (timing) {
+              timing.retryAfterMs = retryDelayMs === Infinity ? 'overflow' : retryDelayMs
+              timing.cooldownStartedAtMs = now
+              timing.cooldownUntilMs = proposedCooldownUntil === Infinity ? 'overflow' : proposedCooldownUntil
+            }
+          },
+          this.requestMinIntervalMs,
+          init?.signal ?? undefined,
+          kind ? this.measurement : undefined
+        )
+      } finally {
+        if (timing) {
           const now = Date.now()
-          const retryDelayMs = parseRetryAfterMs(value.headers.get('Retry-After'), now)
-
-          // Apply a shared cooldown before releasing the queue slot so other
-          // company connectors stop sending requests while Workday is rate-limiting.
-          const backoffMs = Math.min(30_000, 1_000 * 2 ** attempt)
-          const cooldownMs = (retryDelayMs ?? backoffMs) + Math.floor(Math.random() * 250)
-          workdayCooldownUntil = Math.max(workdayCooldownUntil, now + cooldownMs)
-        },
-        this.requestMinIntervalMs,
-        init?.signal ?? undefined,
-        kind ? this.measurement : undefined
-      )
+          timing.queueEndedAtMs ??= now
+          timing.cooldownWaitMs ??= workdayCooldownElapsed(now) - timing.cooldownAtEnqueueMs
+          if (timing.startedAtMs !== undefined) timing.headersAtMs ??= now
+        }
+      }
       if (response.status === 429) onThrottle?.()
       if (response.status !== 429 || attempt >= maxRetries) return response
       if (response.body) await response.body.cancel().catch(() => undefined)
+    }
+  }
+
+  private async readJson<T>(response: Response, timing: WorkdayRequestTiming): Promise<T> {
+    timing.bodyStartedAtMs = Date.now()
+    try {
+      return (await response.json()) as T
+    } finally {
+      timing.bodyEndedAtMs = Date.now()
     }
   }
 
@@ -356,6 +425,7 @@ export class WorkdayConnector implements IJobSourceConnector {
       durationMs: 0,
     }
 
+    const diagnostics = signal && workdayDiagnostics.get(signal)
     let cleanObservation = true
     const onThrottle = () => { cleanObservation = false }
     try {
@@ -371,9 +441,11 @@ export class WorkdayConnector implements IJobSourceConnector {
       const postings: WorkdayJobPostingSummary[] = []
       const seenPaths = new Set<string>()
 
+      if (diagnostics) diagnostics.paginationStartedAtMs = Date.now()
       while ((maxTotal === null || offset < maxTotal) && page < MAX_PAGES && postings.length < this.maxResults) {
         page++
         const fetchLimit = Math.min(PAGE_SIZE, this.maxResults - postings.length)
+        const context: WorkdayRequestContext | undefined = diagnostics && { page }
         const response = await this.fetchWithRateLimit(url, {
           signal,
           method: 'POST',
@@ -389,7 +461,7 @@ export class WorkdayConnector implements IJobSourceConnector {
             offset,
             searchText: '',
           }),
-        }, page === 1 ? 'firstPage' : 'laterPage', onThrottle)
+        }, page === 1 ? 'firstPage' : 'laterPage', onThrottle, context)
 
         if (isCachedListingResponse(response)) result.errors.push('Board response contains cached data')
         if (!response.ok || response.status === 206) {
@@ -397,7 +469,9 @@ export class WorkdayConnector implements IJobSourceConnector {
           break
         }
 
-        const payload = (await response.json()) as WorkdayApiResponse
+        const payload = context?.last
+          ? await this.readJson<WorkdayApiResponse>(response, context.last)
+          : (await response.json()) as WorkdayApiResponse
         if (!payload || !Array.isArray(payload.jobPostings)) {
           result.errors.push(`Invalid Workday payload schema on page ${page}: missing jobPostings array`)
           break
@@ -447,6 +521,7 @@ export class WorkdayConnector implements IJobSourceConnector {
         }
       }
 
+      if (diagnostics) diagnostics.paginationEndedAtMs = Date.now()
       result.itemsProcessed = postings.length
       const uniqueCount = seenPaths.size
       if (maxTotal !== null && uniqueCount > maxTotal) cleanObservation = false
@@ -524,7 +599,10 @@ export class WorkdayConnector implements IJobSourceConnector {
         signal?.throwIfAborted()
         const batch = itemsToFetch.slice(i, i + BATCH_SIZE)
         await Promise.all(
-          batch.map(async (cand) => {
+          batch.map(async (cand, index) => {
+            const detail: WorkdayAttemptTiming['details'][number] | undefined = diagnostics && { startedAtMs: Date.now() }
+            const context: WorkdayRequestContext | undefined = diagnostics && { detail: i + index + 1 }
+            if (detail) diagnostics?.details.push(detail)
             try {
               const detailUrl = `${this.baseUrl}${cand.item.externalPath}`
               const detailRes = await this.fetchWithRateLimit(detailUrl, {
@@ -533,10 +611,12 @@ export class WorkdayConnector implements IJobSourceConnector {
                   'Accept': 'application/json',
                   'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36',
                 },
-              }, 'detail', onThrottle)
+              }, 'detail', onThrottle, context)
               if (!detailRes.ok) cleanObservation = false
               if (detailRes.ok) {
-                const detailJson = (await detailRes.json()) as WorkdayJobDetailResponse
+                const detailJson = context?.last
+                  ? await this.readJson<WorkdayJobDetailResponse>(detailRes, context.last)
+                  : (await detailRes.json()) as WorkdayJobDetailResponse
                 if (!detailJson.jobPostingInfo) cleanObservation = false
                 if (detailJson.jobPostingInfo) {
                   const info = detailJson.jobPostingInfo
@@ -550,6 +630,8 @@ export class WorkdayConnector implements IJobSourceConnector {
               }
             } catch {
               cleanObservation = false
+            } finally {
+              if (detail) detail.endedAtMs = Date.now()
             }
           })
         )
@@ -637,6 +719,7 @@ export class WorkdayConnector implements IJobSourceConnector {
       if (cleanObservation && !result.errors.length && !result.retrievalIncomplete) result.freshListingSourceId = this.sourceInfo.id
       return result
     } catch (err: unknown) {
+      if (diagnostics?.paginationStartedAtMs !== undefined) diagnostics.paginationEndedAtMs ??= Date.now()
       result.errors.push(`Error executing Workday scan: ${err instanceof Error ? err.message : String(err)}`)
       result.durationMs = Date.now() - startTime
       return result

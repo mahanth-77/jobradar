@@ -95,7 +95,12 @@ export async function executeScheduledDailyScan(
   // 2. Run sync across all registered connectors
   console.log(`[JobRadar Worker] Running multi-source sync via DiscoveryEngine...`)
   const expectedSourceIds = discoveryEngine.getRegisteredSourceIds()
-  const syncReport = await discoveryEngine.runSync({ isManual: false })
+  const syncReport = await discoveryEngine.runSync({
+    isManual: false,
+    onWorkdayAttempt: diagnostic => {
+      console.log(`[Workday attempt] ${JSON.stringify({ scanId, ...diagnostic })}`)
+    },
+  })
 
   console.log(`[JobRadar Worker] Sync complete. Outcome: ${syncReport.outcome}`)
   console.log(`[JobRadar Worker] Items Fetched: ${syncReport.totalItemsFetched}, Ingested: ${syncReport.validJobsIngested}`)

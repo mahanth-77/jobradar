@@ -6,7 +6,8 @@ import {
   createConnectorForSource,
 } from '../registry/sourceRegistry'
 import type { ATSPlatform } from '../registry/sourceRegistry'
-import type { WorkdayMeasurement } from './workdayConnector'
+import { workdayCooldownElapsed, type WorkdayMeasurement } from './workdayConnector'
+import { WorkdayAttemptTiming, workdayDiagnostics, type WorkdayAttemptDiagnostic } from './workdayDiagnostics'
 import { jobRepository } from '../storage/jobRepository'
 
 export interface CompanyScanResult {
@@ -49,6 +50,13 @@ function computeQuickHash(str: string): string {
     hash |= 0 // Convert to 32bit integer
   }
   return hash.toString(36)
+}
+
+interface SyncOptions {
+  isManual?: boolean
+  sourceId?: string
+  concurrency?: number
+  onWorkdayAttempt?: (diagnostic: WorkdayAttemptDiagnostic) => void
 }
 
 export class DiscoveryEngine {
@@ -99,7 +107,7 @@ export class DiscoveryEngine {
    * per-connector timeout protection, bounded retries with backoff, and content hashing.
    * A failure in one source does NOT prevent other sources from syncing.
    */
-  runSync(options: { isManual?: boolean; sourceId?: string; concurrency?: number } = {}): Promise<DiscoverySyncReport> {
+  runSync(options: SyncOptions = {}): Promise<DiscoverySyncReport> {
     return this.run(options)
   }
 
@@ -111,11 +119,11 @@ export class DiscoveryEngine {
   }
 
   private async run(
-    options: { isManual?: boolean; sourceId?: string; concurrency?: number },
+    options: SyncOptions,
     workdayMeasurement?: WorkdayMeasurement,
     onSourceCompleted?: (completed: number) => void
   ): Promise<DiscoverySyncReport> {
-    const { isManual = false, sourceId, concurrency = 10 } = options
+    const { isManual = false, sourceId, concurrency = 10, onWorkdayAttempt } = options
     const nowIso = new Date().toISOString()
 
     let targetConnectors = sourceId
@@ -171,6 +179,11 @@ export class DiscoveryEngine {
       while (attempts < MAX_ATTEMPTS) {
         attempts++
         const controller = new AbortController()
+        const timing = onWorkdayAttempt && registeredSource?.platform === 'workday'
+          ? new WorkdayAttemptTiming()
+          : undefined
+        if (timing) workdayDiagnostics.set(controller.signal, timing)
+        let timeoutSnapshot: ReturnType<WorkdayAttemptTiming['snapshot']> | undefined
         let timer: ReturnType<typeof setTimeout> | undefined
         try {
           const timeoutPromise = new Promise<never>((_, reject) => {
@@ -179,6 +192,7 @@ export class DiscoveryEngine {
               if (workdayMeasurement && registeredSource?.platform === 'workday') {
                 workdayMeasurement.attemptTimeouts++
               }
+              timeoutSnapshot = timing?.snapshot(true, workdayCooldownElapsed)
               reject(error)
               controller.abort(error)
             }, TIMEOUT_MS)
@@ -197,6 +211,14 @@ export class DiscoveryEngine {
           }
         } finally {
           clearTimeout(timer)
+          if (timing) {
+            workdayDiagnostics.delete(controller.signal)
+            onWorkdayAttempt?.({
+              sourceId: connector.sourceInfo.id,
+              attempt: attempts,
+              ...(timeoutSnapshot ?? timing.snapshot(false, workdayCooldownElapsed)),
+            })
+          }
         }
       }
 
