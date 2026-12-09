@@ -1,5 +1,5 @@
 import { inspectPage, reportUrl } from './evidence'
-import { boundedRequest, getPage, MAX_REDIRECTS, safeUrl, type Transport } from './transport'
+import { createPageReader, getPage, MAX_REDIRECTS, redirects, safeUrl, type Transport } from './transport'
 
 export interface Target {
   id: string
@@ -8,7 +8,6 @@ export interface Target {
   registrySources: string[]
 }
 
-const redirects = new Set([301, 302, 303, 307, 308])
 const classifications = [
   'EXISTING_ATS_SUPPORTED', 'NEW_ATS_CANDIDATE', 'PUBLIC_JSON_FEED_CANDIDATE',
   'STATIC_HTML_CANDIDATE', 'PUBLIC_STRUCTURED_DATA_CANDIDATE', 'JS_RENDERED_CANDIDATE', 'DETAIL_PAGE_STRUCTURED_DATA_ONLY',
@@ -33,22 +32,7 @@ const manualReasons: Record<string, string> = {
 export async function auditTargets(targets: Target[], transport: Transport = getPage, hostGap = 500) {
   if (new Set(targets.map(target => target.id)).size !== targets.length) throw new Error('Duplicate company ID')
   const auditedAt = new Date().toISOString()
-  const rateLimitedHosts = new Set<string>()
-  const hostTurns = new Map<string, Promise<void>>()
-  async function request(url: URL) {
-    const previous = hostTurns.get(url.hostname)
-    const pending = (async () => {
-      await previous
-      if (rateLimitedHosts.has(url.hostname)) throw new Error('host_rate_limited')
-      const page = await boundedRequest(transport, url)
-      if (page.status === 429 || (page.status === 503 && page.retryAfter)) rateLimitedHosts.add(url.hostname)
-      return page
-    })()
-    hostTurns.set(url.hostname, pending.catch(() => undefined).then(() =>
-      new Promise<void>(resolve => setTimeout(resolve, hostGap)),
-    ))
-    return pending
-  }
+  const request = createPageReader(transport, hostGap)
 
   async function inspect(input: string) {
     let originalUrl: string | undefined

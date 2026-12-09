@@ -44,7 +44,7 @@ export function reportUrl(url: URL): string {
   return (url.origin + path.join('/')).slice(0, 300)
 }
 
-export function inspectPage(page: Page, url: URL) {
+export function inspectPage(page: Page, url: URL, onBoardLink?: (url: URL) => void) {
   const references: Array<{ kind: string; url: string; provider?: string }> = []
   const structured = new Set<string>()
   let title: string | undefined
@@ -70,6 +70,7 @@ export function inspectPage(page: Page, url: URL) {
   function record(raw: string, kind: string) {
     try {
       const link = safeUrl(raw, url)
+      if (kind === 'link' || kind === 'iframe') onBoardLink?.(link)
       const detected = provider(link)
       const path = link.pathname
       const feedLink = kind === 'feed' || (kind === 'link' && /\/(?:api\/[^?#]*jobs|jobs\.json|positions\.json)\/?$/i.test(path))

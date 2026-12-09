@@ -85,14 +85,48 @@ export const getPage: Transport = async (url, signal) => {
   })
 }
 
-export function boundedRequest(transport: Transport, url: URL, timeout = TIMEOUT_MS): Promise<Page> {
+export function boundedRequest(transport: Transport, url: URL, timeout = TIMEOUT_MS, signal?: AbortSignal): Promise<Page> {
+  if (signal?.aborted) return Promise.reject(new Error('cancelled'))
   const controller = new AbortController()
   return new Promise<Page>((resolve, reject) => {
+    const abort = () => {
+      clearTimeout(timer)
+      reject(new Error('cancelled'))
+      controller.abort()
+    }
     const timer = setTimeout(() => {
       reject(new Error('timeout'))
       controller.abort()
     }, timeout)
+    signal?.addEventListener('abort', abort, { once: true })
     Promise.resolve().then(() => transport(url, controller.signal)).then(resolve, reject)
-      .finally(() => clearTimeout(timer))
+      .finally(() => {
+        clearTimeout(timer)
+        signal?.removeEventListener('abort', abort)
+      })
   })
+}
+
+export const redirects = new Set([301, 302, 303, 307, 308])
+
+// A rate-limited hostname is deferred for the whole batch. In particular we
+// never retry earlier than Retry-After or park a worker waiting for it.
+export function createPageReader(transport: Transport = getPage, hostGap = 500, signal?: AbortSignal) {
+  const deferred = new Set<string>()
+  const turns = new Map<string, Promise<void>>()
+  return async (url: URL) => {
+    const previous = turns.get(url.hostname)
+    const pending = (async () => {
+      await previous
+      if (signal?.aborted) throw new Error('cancelled')
+      if (deferred.has(url.hostname)) throw new Error('host_rate_limited')
+      const page = await boundedRequest(transport, url, TIMEOUT_MS, signal)
+      if (page.status === 429 || (page.status === 503 && page.retryAfter)) deferred.add(url.hostname)
+      return page
+    })()
+    turns.set(url.hostname, pending.catch(() => undefined).then(() =>
+      new Promise<void>(resolve => setTimeout(resolve, hostGap)),
+    ))
+    return pending
+  }
 }
