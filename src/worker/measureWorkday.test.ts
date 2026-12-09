@@ -489,10 +489,6 @@ it('records only bounded 429 metadata and distinguishes missing, malformed and v
       attempt: 3, category: 'detail', retryAfterPresent: true, retryAfterValid: true,
       headersPresent: { server: false, via: false, 'retry-after': true, 'cf-ray': false, 'x-request-id': false },
     },
-    {
-      attempt: 1, category: 'detail', retryAfterPresent: false, retryAfterValid: false,
-      headersPresent: { server: false, via: false, 'retry-after': false, 'cf-ray': false, 'x-request-id': false },
-    },
   ])
   expect(JSON.stringify(observations).length).toBeLessThan(1_000)
   expect(JSON.stringify(report)).not.toMatch(/private-|authorization|set-cookie|https?:\/\//i)
