@@ -13,7 +13,7 @@ const approvedSourceIds = new Set([
   'src-workday-micron',
 ])
 const SAFE_HEADERS = ['server', 'via', 'retry-after', 'cf-ray', 'x-request-id'] as const
-const MAX_SOURCES = 8
+const MAX_SOURCES = 10
 const MAX_INTERVAL_MS = 30_000
 const REQUEST_TIMEOUT_MS = 20_000
 
@@ -34,7 +34,7 @@ function validRetryAfter(value: string | null): boolean {
 export async function probeWorkdayFirstPages(options: FirstPageProbeOptions) {
   const ids = new Set(options.sourceIds)
   if (ids.size < 1 || ids.size > MAX_SOURCES || ids.size !== options.sourceIds.length) {
-    throw new Error('Expected one to eight distinct approved Workday source IDs')
+    throw new Error('Expected one to ten distinct approved Workday source IDs')
   }
   if (!Number.isInteger(options.intervalMs) || options.intervalMs < 5_000 || options.intervalMs > MAX_INTERVAL_MS) {
     throw new Error('Probe interval must be between 5000 and 30000 milliseconds')
