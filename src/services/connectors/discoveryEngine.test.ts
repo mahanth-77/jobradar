@@ -705,6 +705,33 @@ describe('DiscoveryEngine incomplete retrieval', () => {
   })
 
 
+  it('scans both Workday and non-Workday sources when concurrency is one', async () => {
+    const workdaySource = EMPLOYER_SOURCE_REGISTRY.find(def => def.verifiedWorking && def.platform === 'workday')
+    const greenhouseSource = EMPLOYER_SOURCE_REGISTRY.find(def => def.verifiedWorking && def.platform === 'greenhouse')
+    expect(workdaySource).toBeDefined()
+    expect(greenhouseSource).toBeDefined()
+    if (!workdaySource || !greenhouseSource) throw new Error('Expected verified Workday and Greenhouse fixture sources')
+
+    const completed: string[] = []
+    const engine = new DiscoveryEngine()
+    engine.clearConnectors()
+    for (const def of [workdaySource, greenhouseSource]) {
+      engine.registerConnector(def.id, {
+        sourceInfo: { ...source, id: def.id, name: def.companyName },
+        checkHealth: async () => ({ healthy: true, message: 'ok' }),
+        fetchListings: async () => {
+          completed.push(def.id)
+          return { sourceId: def.id, itemsProcessed: 0, validListings: [], errors: [], durationMs: 0 }
+        },
+        verifyListing: async () => ({ isOpen: true }),
+      })
+    }
+
+    const report = await engine.runSync({ concurrency: 1 })
+    expect(completed).toHaveLength(2)
+    expect(report.totalSourcesChecked).toBe(2)
+  })
+
   it('lets a non-Workday ATS source complete while all Workday orchestration slots are waiting', async () => {
     const workdaySources = EMPLOYER_SOURCE_REGISTRY
       .filter(def => def.verifiedWorking && def.platform === 'workday')
