@@ -170,7 +170,6 @@ export class DiscoveryEngine {
 
     // 2. High-performance bounded concurrency worker pool
     const poolLimit = Math.max(1, Math.min(concurrency, targetConnectors.length))
-    let nextIndex = 0
 
     const executeConnector = async (connector: IJobSourceConnector) => {
       const registeredSource = EMPLOYER_SOURCE_REGISTRY.find(def => def.id === connector.sourceInfo.id)
