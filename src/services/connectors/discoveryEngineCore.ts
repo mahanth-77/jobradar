@@ -6,7 +6,7 @@ import {
   createConnectorForSource,
 } from '../registry/sourceRegistry'
 import type { ATSPlatform } from '../registry/sourceRegistry'
-import { WorkdayConnector, workdayCooldownElapsed, type WorkdayMeasurement } from './workdayConnector'
+import { WorkdayConnector, type WorkdayMeasurement } from './workdayConnector'
 import { WorkdayAttemptTiming, workdayDiagnostics, type WorkdayAttemptDiagnostic } from './workdayDiagnostics'
 import type { WorkdayCanaryScheduler } from './workdayCanaryScheduler'
 import { jobRepository } from '../storage/jobRepository'
@@ -196,13 +196,14 @@ export class DiscoveryEngine {
         const timing = onWorkdayAttempt && registeredSource?.platform === 'workday'
           ? new WorkdayAttemptTiming()
           : undefined
-        const cooldownElapsed = canary && connector instanceof WorkdayConnector
+        const cooldownElapsed = connector instanceof WorkdayConnector
           ? (now: number) => connector.cooldownElapsed(now)
-          : workdayCooldownElapsed
+          : () => 0
         if (timing) {
           if (canary) timing.deadlineAtMs = timing.startedAtMs + TIMEOUT_MS
           workdayDiagnostics.set(controller.signal, timing)
         }
+        const deadlineAtMs = Date.now() + TIMEOUT_MS
         let timeoutSnapshot: ReturnType<WorkdayAttemptTiming['snapshot']> | undefined
         let timer: ReturnType<typeof setTimeout> | undefined
         try {
@@ -219,7 +220,10 @@ export class DiscoveryEngine {
             if (typeof timer.unref === 'function') timer.unref()
           })
 
-          result = (await Promise.race([connector.fetchListings(undefined, controller.signal), timeoutPromise])) as any
+          const listings = connector instanceof WorkdayConnector
+            ? connector.fetchListings(undefined, controller.signal, canary ? undefined : deadlineAtMs)
+            : connector.fetchListings(undefined, controller.signal)
+          result = (await Promise.race([listings, timeoutPromise])) as any
           break // Success
         } catch (err: unknown) {
           const errorMsg = `Source ${connector.sourceInfo.name} failed: ${err instanceof Error ? err.message : String(err)}`

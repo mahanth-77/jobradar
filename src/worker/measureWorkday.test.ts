@@ -91,17 +91,14 @@ it('reports aggregate Workday behavior without writing production data', async (
   const inventoryBefore = JSON.stringify(canonicalInventory)
   const privatePosting = { title: 'Software Engineer', externalPath: '/job/private-fixture' }
   const limited = (seconds: string) => new Response(null, { status: 429, headers: { 'Retry-After': seconds } })
-  let longCooldownStarted = false
   const fetch = vi.fn<typeof globalThis.fetch>(async (input, init) => {
     const url = new URL(String(input))
     if (url.hostname.startsWith('supplemental-fixture.')) return new Response(null, { status: 503 })
     if (url.hostname.startsWith('broadcom.')) return limited('1')
-    if (url.hostname.startsWith('nvidia.')) {
-      if (!longCooldownStarted) {
-        longCooldownStarted = true
-        return limited('125')
-      }
-      if (JSON.parse(String(init?.body)).offset > 0) return limited('1')
+    if (url.hostname.startsWith('nvidia.')) return limited('125')
+    if (url.hostname.startsWith('salesforce.')) {
+      if (init?.method !== 'POST') return Response.json({ jobPostingInfo: {} })
+      if (JSON.parse(String(init.body)).offset > 0) return limited('1')
       return Response.json({ total: 2, jobPostings: [privatePosting] })
     }
     if (url.hostname.startsWith('adobe.')) {
@@ -137,9 +134,9 @@ it('reports aggregate Workday behavior without writing production data', async (
     .toEqual(new Set(expectedBoards))
   expect(fetch.mock.calls.every(([url]) => new URL(String(url)).hostname.endsWith('.myworkdayjobs.com'))).toBe(true)
   expect(report.canonicalTerminalListing429).toEqual({
-    firstPage: 1, laterPage: 1, failed: 1, partialFailure: 1,
+    firstPage: 2, laterPage: 1, failed: 2, partialFailure: 1,
   })
-  expect(report.workday.requests.firstPage).toMatchObject({ exhausted: 1 })
+  expect(report.workday.requests.firstPage).toMatchObject({ rateLimited: 2, exhausted: 2 })
   expect(report.workday.requests.laterPage).toEqual({ started: 4, rateLimited: 4, exhausted: 1 })
   expect(report.workday.requests.detail).toEqual({ started: 5, rateLimited: 4, exhausted: 1 })
   if (!('cooldownTimerArms' in report.workday)) throw new Error('Expected aggregate observation metrics')
@@ -148,7 +145,7 @@ it('reports aggregate Workday behavior without writing production data', async (
   expect(report.workday.attemptTimeouts).toBeGreaterThan(0)
   expect(report.workday.queuedDeadlineExpirationsDuringCooldown).toBeGreaterThan(0)
   expect(report.workdaySourceOutcomes).toEqual({
-    canonical: { success: verifiedWorkday.length - 2, partial_failure: 1, failed: 1 },
+    canonical: { success: verifiedWorkday.length - 3, partial_failure: 1, failed: 2 },
     supplemental: { success: 0, partial_failure: 0, failed: 1 },
   })
   expect(JSON.stringify(report)).not.toMatch(/private-fixture|Software Engineer|https:\/\/|Broadcom/)

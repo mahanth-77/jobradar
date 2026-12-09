@@ -432,7 +432,7 @@ describe('DiscoveryEngine incomplete retrieval', () => {
     }
   })
 
-  it.each(['recovered 429', 'duplicate path', 'failed detail', 'incomplete detail', 'clean board'])(
+  it.each(['first-page 429', 'duplicate path', 'failed detail', 'incomplete detail', 'clean board'])(
     'requires complete Workday board evidence for closure after %s',
     async scenario => {
       vi.useFakeTimers()
@@ -450,7 +450,7 @@ describe('DiscoveryEngine incomplete retrieval', () => {
         const fetchFn: typeof fetch = async (_input, init) => {
           if (init?.method === 'POST') {
             boardCalls++
-            if (scenario === 'recovered 429' && boardCalls === 1) {
+            if (scenario === 'first-page 429' && boardCalls === 1) {
               return new Response(null, { status: 429, headers: { 'Retry-After': '0' } })
             }
             return Response.json({
@@ -474,13 +474,15 @@ describe('DiscoveryEngine incomplete retrieval', () => {
         await vi.advanceTimersByTimeAsync(300)
         const report = await sync
         const clean = scenario === 'clean board'
-        expect(report.scans[0].outcome).toBe('success')
-        expect(report.validJobsIngested).toBe(1)
+        const throttled = scenario === 'first-page 429'
+        expect(report.scans[0].outcome).toBe(throttled ? 'failed' : 'success')
+        expect(report.validJobsIngested).toBe(throttled ? 0 : 1)
+        expect(boardCalls).toBe(1)
         expect(report.jobsMarkedClosed).toBe(clean ? 1 : 0)
         const retained = await jobRepository.getJobById(previous.id)
         if (!clean) expect(retained).toEqual(previous)
         const observed = (await jobRepository.getJobs()).find(job => job.sourceJobId === 'R12345')
-        expect(observed?.discoveryRecorded).toBe(true)
+        expect(observed?.discoveryRecorded).toBe(throttled ? undefined : true)
         expect(observed?.lastVerifiedAt).toBe(clean ? report.scans[0].completedAt : undefined)
       } finally {
         vi.useRealTimers()
@@ -488,7 +490,7 @@ describe('DiscoveryEngine incomplete retrieval', () => {
     }
   )
 
-  it('does not send queued Workday retries after the engine deadline', async () => {
+  it('does not dispatch Workday requests queued past the engine deadline', async () => {
     vi.useFakeTimers()
     try {
       // Each scenario gets a fresh process-wide Workday queue and cooldown.
@@ -506,6 +508,7 @@ describe('DiscoveryEngine incomplete retrieval', () => {
       const engine = new DiscoveryEngine()
       engine.clearConnectors()
       engine.registerConnector(sourceId, connector)
+      await connector.fetchListings() // Establish host cooldown before the engine attempt.
       const diagnostics: WorkdayAttemptDiagnostic[] = []
       const sync = engine.runSync({ sourceId, onWorkdayAttempt: entry => diagnostics.push(entry) })
       await vi.advanceTimersByTimeAsync(241_000)
@@ -516,10 +519,7 @@ describe('DiscoveryEngine incomplete retrieval', () => {
         {
           sourceId, attempt: 1, attemptDurationMs: 120_000, timedOut: true,
           timeoutPhases: ['before_request'], retryCount: 0,
-          requests: [
-            { kind: 'firstPage', page: 1, status: 429, retryAfterMs: 300_000 },
-            { page: 1, retry: 1, queueWaitMs: 0, cooldownWaitMs: 120_000, httpDurationMs: null },
-          ],
+          requests: [{ kind: 'firstPage', retry: 0, queueWaitMs: 0, cooldownWaitMs: 120_000, httpDurationMs: null }],
         },
         {
           sourceId, attempt: 2, timedOut: true, timeoutPhases: ['before_request'],
@@ -527,6 +527,7 @@ describe('DiscoveryEngine incomplete retrieval', () => {
         },
       ])
       expect(fetchFn).toHaveBeenCalledTimes(1)
+      expect(vi.getTimerCount()).toBe(0)
       await vi.advanceTimersByTimeAsync(61_000)
       expect(fetchFn).toHaveBeenCalledTimes(1)
     } finally {
@@ -625,21 +626,21 @@ describe('DiscoveryEngine incomplete retrieval', () => {
       const first = diagnostics.find(entry => entry.sourceId === firstId)
       const second = diagnostics.find(entry => entry.sourceId === secondId)
       expect(first).toMatchObject({
-        retryCount: 1,
-        requests: [{ status: 429, retryAfterMs: 2000 }, { status: 200, retry: 1 }],
+        retryCount: 0,
+        requests: [{ status: 429, retryAfterMs: 2000 }],
       })
       expect(second).toMatchObject({
-        paginationDurationMs: 2500,
+        paginationDurationMs: 2250,
         detailDurationsMs: [290],
-        attemptDurationMs: 2790,
+        attemptDurationMs: 2540,
         requests: [
           { kind: 'firstPage', page: 1, cooldownWaitMs: 2000, queueWaitMs: 0, httpDurationMs: 20 },
-          { kind: 'laterPage', page: 2, cooldownWaitMs: 0, queueWaitMs: 480 },
+          { kind: 'laterPage', page: 2, cooldownWaitMs: 0, queueWaitMs: 230 },
           { kind: 'detail', detail: 1, cooldownWaitMs: 0, queueWaitMs: 250, httpDurationMs: 40 },
         ],
       })
       expect(JSON.stringify(diagnostics)).not.toMatch(/Private-Fixture|fixture description|https?:|Retry-After/)
-      expect(firstFetch).toHaveBeenCalledTimes(2)
+      expect(firstFetch).toHaveBeenCalledTimes(1)
       expect(secondFetch).toHaveBeenCalledTimes(3)
     } finally {
       random.mockRestore()
@@ -656,22 +657,29 @@ describe('DiscoveryEngine incomplete retrieval', () => {
       const { DiscoveryEngine } = await import('./discoveryEngineCore')
       const sourceId = 'src-workday-adobe'
       const diagnostics: WorkdayAttemptDiagnostic[] = []
-      const fetchFn = vi.fn<typeof fetch>()
-        .mockImplementationOnce(async (_input, init) => {
-          const signal = init?.signal
-          if (!signal) throw new Error('Expected an attempt signal')
-          const untilAbort = (callback: () => void) => signal.addEventListener('abort', callback, { once: true })
-          if (phase === 'during_request') {
-            return new Response(new ReadableStream({
-              start(controller) {
-                untilAbort(() => controller.error(signal.reason))
-              },
-            }))
-          }
+      const stalledResponse: typeof fetch = async (_input, init) => {
+        const signal = init?.signal
+        if (!signal) throw new Error('Expected an attempt signal')
+        const untilAbort = (callback: () => void) => signal.addEventListener('abort', callback, { once: true })
+        if (phase === 'during_request') {
           return new Response(new ReadableStream({
-            cancel: () => new Promise<void>(resolve => untilAbort(resolve)),
-          }), { status: 429, headers: { 'Retry-After': '0' } })
-        })
+            start(controller) {
+              untilAbort(() => controller.error(signal.reason))
+            },
+          }))
+        }
+        return new Response(new ReadableStream({
+          cancel: () => new Promise<void>(resolve => untilAbort(resolve)),
+        }), { status: 429, headers: { 'Retry-After': '0' } })
+      }
+      const fetchFn = vi.fn<typeof fetch>()
+      if (phase === 'processing') {
+        // Reach later-page retry processing, where a 429 body still needs draining.
+        fetchFn.mockImplementationOnce(async () => Response.json({
+          total: 2, jobPostings: [{ title: 'Accountant', externalPath: '/job/accountant_R1' }],
+        }))
+      }
+      fetchFn.mockImplementationOnce(stalledResponse)
         .mockImplementation(async () => Response.json({ total: 0, jobPostings: [] }))
       const engine = new DiscoveryEngine()
       engine.clearConnectors()
@@ -684,10 +692,12 @@ describe('DiscoveryEngine incomplete retrieval', () => {
       expect((await sync).jobsMarkedClosed).toBe(0)
       expect(diagnostics[0]).toMatchObject({
         attempt: 1, timedOut: true, timeoutPhases: [phase],
-        requests: [{ bodyDurationMs: phase === 'during_request' ? 120_000 : null }],
+        requests: phase === 'during_request'
+          ? [{ kind: 'firstPage', bodyDurationMs: 120_000 }]
+          : [{ kind: 'firstPage', status: 200 }, { kind: 'laterPage', status: 429, bodyDurationMs: null }],
       })
       expect(diagnostics[1]).toMatchObject({ attempt: 2, timedOut: false })
-      expect(fetchFn).toHaveBeenCalledTimes(2)
+      expect(fetchFn).toHaveBeenCalledTimes(phase === 'during_request' ? 2 : 3)
     } finally {
       random.mockRestore()
       vi.useRealTimers()

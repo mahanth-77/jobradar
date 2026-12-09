@@ -823,34 +823,26 @@ describe('WorkdayConnector', () => {
     expect(result.validListings).toHaveLength(0)
   })
 
-  it('retries Workday page requests after HTTP 429 and recovers without marking the scan incomplete', async () => {
-    let listingCalls = 0
+  it('recovers a throttled later page without certifying full coverage', async () => {
+    const fetchFn = vi.fn<typeof fetch>()
+      .mockImplementationOnce(async () => page(['Accountant'], 2))
+      .mockResolvedValueOnce(new Response(null, { status: 429, headers: { 'Retry-After': '0' } }))
+      .mockImplementationOnce(async () => Response.json({
+        total: 2, jobPostings: [{ title: 'Recruiter', externalPath: '/job/recruiter_R2' }],
+      }))
     const connector = new WorkdayConnector({
-      sourceInfo: dummySource,
-      tenant: 'adobe',
-      host: 'wd5',
-      site: 'external',
-      employerName: 'Adobe',
-      maxResults: 10,
-      customFetch: (async (input: string | URL | Request) => {
-        if (String(input).endsWith('/jobs')) listingCalls++
-        if (listingCalls === 1) {
-          return new Response('rate limited', {
-            status: 429,
-            headers: { 'Retry-After': '0' },
-          })
-        }
-        return page(['Software Engineer'], 1)
-      }) as unknown as typeof fetch,
+      sourceInfo: dummySource, tenant: 'fixture', host: 'wd3', site: 'jobs',
+      employerName: 'Fixture', customFetch: fetchFn,
     })
 
     const result = await connector.fetchListings()
-    expect(result.freshListingSourceId).toBeUndefined()
-    expect(listingCalls).toBe(2)
-    expect(result.errors).toHaveLength(0)
+    expect(fetchFn).toHaveBeenCalledTimes(3)
+    expect(result.itemsProcessed).toBe(2)
+    expect(result.errors).toEqual([])
     expect(result.retrievalIncomplete).not.toBe(true)
-    expect(result.validListings.map(job => job.title)).toContain('Software Engineer')
+    expect(result.freshListingSourceId).toBeUndefined()
   })
+
   it('does not retry a first-page 429 in the read-only canary', async () => {
     vi.useFakeTimers()
     try {
@@ -884,7 +876,7 @@ describe('WorkdayConnector', () => {
     }
   })
 
-  it('bounds retries when Workday continues returning HTTP 429', async () => {
+  it('ends a production scan after its first-page HTTP 429', async () => {
     let calls = 0
     const connector = new WorkdayConnector({
       sourceInfo: dummySource,
@@ -903,7 +895,7 @@ describe('WorkdayConnector', () => {
     })
 
     const result = await connector.fetchListings()
-    expect(calls).toBe(4)
+    expect(calls).toBe(1)
     expect(result.errors).toContain('Workday API returned HTTP 429 on page 1 (offset: 0)')
     expect(result.validListings).toHaveLength(0)
   })
@@ -923,12 +915,12 @@ describe('WorkdayConnector', () => {
       vi.restoreAllMocks()
     })
 
-    async function makeConnector(customFetch: typeof fetch, requestMinIntervalMs = 0) {
+    async function makeConnector(customFetch: typeof fetch, requestMinIntervalMs = 0, host = 'wd1') {
       const { WorkdayConnector } = await import('./workdayConnector')
       return new WorkdayConnector({
         sourceInfo: dummySource,
         tenant: 'fixture',
-        host: 'wd1',
+        host,
         site: 'jobs',
         employerName: 'Fixture',
         customFetch,
@@ -957,7 +949,7 @@ describe('WorkdayConnector', () => {
         .mockResolvedValueOnce(rateLimited(header))
         .mockImplementation(async () => emptyPage())
       const connector = await makeConnector(fetchFn)
-      const scan = connector.fetchListings()
+      const scan = connector.checkHealth()
 
       if (delay > 0) {
         await vi.advanceTimersByTimeAsync(delay - 1)
@@ -968,7 +960,43 @@ describe('WorkdayConnector', () => {
       }
       // Check dispatch before awaiting the scan, including if the retry was scheduled too late.
       expect(fetchFn).toHaveBeenCalledTimes(2)
-      expect((await scan).errors).toEqual([])
+      expect((await scan).healthy).toBe(true)
+    })
+
+    it('feeds actual first-page 429s into the host cooldown and global breaker', async () => {
+      const wd5 = await makeConnector(vi.fn<typeof fetch>().mockResolvedValue(rateLimited('60')), 250, 'wd5')
+      const wd1 = await makeConnector(vi.fn<typeof fetch>().mockResolvedValue(rateLimited('60')), 250, 'wd1')
+      const healthyFetch = vi.fn<typeof fetch>().mockImplementation(async () => emptyPage())
+      const wd12 = await makeConnector(healthyFetch, 250, 'wd12')
+      const wd108 = await makeConnector(healthyFetch, 250, 'wd108')
+
+      expect((await wd5.fetchListings()).retrievalIncomplete).toBe(true)
+      const firstHealthy = wd12.fetchListings()
+      await vi.advanceTimersByTimeAsync(250)
+      expect((await firstHealthy).errors).toEqual([])
+      const secondThrottle = wd1.fetchListings()
+      await vi.advanceTimersByTimeAsync(250)
+      expect((await secondThrottle).retrievalIncomplete).toBe(true)
+      const secondHealthy = wd108.fetchListings()
+      await vi.advanceTimersByTimeAsync(9999)
+      expect(healthyFetch).toHaveBeenCalledTimes(1)
+      await vi.advanceTimersByTimeAsync(1)
+      expect((await secondHealthy).errors).toEqual([])
+      expect(healthyFetch).toHaveBeenCalledTimes(2)
+      expect(vi.getTimerCount()).toBe(0)
+    })
+
+    it('does not dispatch when the cooldown ends exactly at the scan deadline', async () => {
+      const fetchFn = vi.fn<typeof fetch>().mockResolvedValue(rateLimited('2'))
+      const connector = await makeConnector(fetchFn)
+      await connector.fetchListings()
+      const pending = connector.fetchListings(undefined, undefined, Date.now() + 2000)
+      await vi.advanceTimersByTimeAsync(2000)
+      const result = await pending
+      expect(result.errors.join(' ')).toContain('deadline')
+      expect(result.freshListingSourceId).toBeUndefined()
+      expect(fetchFn).toHaveBeenCalledTimes(1)
+      expect(vi.getTimerCount()).toBe(0)
     })
 
     it('waits across the timer limit without releasing a long cooldown early', async () => {
@@ -977,7 +1005,7 @@ describe('WorkdayConnector', () => {
         .mockImplementation(async () => emptyPage())
       const connector = await makeConnector(fetchFn)
       const startedAt = Date.now()
-      const scan = connector.fetchListings()
+      const scan = connector.checkHealth()
       await vi.advanceTimersByTimeAsync(0)
       await vi.advanceTimersToNextTimerAsync()
       expect(Date.now() - startedAt).toBe(2147483647)
@@ -985,7 +1013,7 @@ describe('WorkdayConnector', () => {
       await vi.advanceTimersToNextTimerAsync()
       expect(Date.now() - startedAt).toBe(3000000000)
       expect(fetchFn).toHaveBeenCalledTimes(2)
-      expect((await scan).errors).toEqual([])
+      expect((await scan).healthy).toBe(true)
     })
 
     it('keeps an unrepresentably large decimal cooldown cancellable', async () => {
@@ -994,12 +1022,27 @@ describe('WorkdayConnector', () => {
         .mockImplementation(async () => emptyPage())
       const connector = await makeConnector(fetchFn)
       const controller = new AbortController()
+      await connector.fetchListings()
       const scan = connector.fetchListings(undefined, controller.signal)
       await vi.advanceTimersByTimeAsync(10000)
       expect(fetchFn).toHaveBeenCalledTimes(1)
 
       controller.abort(new Error('test deadline'))
       expect((await scan).errors.join(' ')).toContain('test deadline')
+      expect(vi.getTimerCount()).toBe(0)
+    })
+
+    it('bounds fallback delays and stops retrying after four health requests', async () => {
+      const starts: number[] = []
+      const start = Date.now()
+      const connector = await makeConnector(vi.fn<typeof fetch>().mockImplementation(async () => {
+        starts.push(Date.now() - start)
+        return rateLimited('invalid')
+      }))
+      const health = connector.checkHealth()
+      await vi.runAllTimersAsync()
+      expect((await health).healthy).toBe(false)
+      expect(starts).toEqual([0, 1000, 3000, 7000])
       expect(vi.getTimerCount()).toBe(0)
     })
 
@@ -1014,13 +1057,13 @@ describe('WorkdayConnector', () => {
       const otherFetch = vi.fn<typeof fetch>().mockImplementation(async () => emptyPage())
       const other = await makeConnector(otherFetch, 250)
 
-      const firstScan = connector.fetchListings()
+      const firstScan = connector.checkHealth()
       await vi.advanceTimersByTimeAsync(0)
       expect(fetchFn).toHaveBeenCalledTimes(4)
       const otherScan = other.fetchListings()
       expect(otherFetch).not.toHaveBeenCalled()
       finishFourth(rateLimited('2'))
-      expect((await firstScan).errors.join(' ')).toContain('HTTP 429')
+      expect((await firstScan).message).toContain('HTTP 429')
       await vi.advanceTimersByTimeAsync(1999)
       expect(otherFetch).not.toHaveBeenCalled()
       await vi.advanceTimersByTimeAsync(1)
@@ -1028,124 +1071,6 @@ describe('WorkdayConnector', () => {
       expect(fetchFn).toHaveBeenCalledTimes(4)
       expect((await otherScan).errors).toEqual([])
     })
-  })
-
-  it('honors an HTTP-date Retry-After value', async () => {
-    const randomSpy = vi.spyOn(Math, 'random').mockReturnValue(0)
-    let calls = 0
-    const connector = new WorkdayConnector({
-      sourceInfo: dummySource,
-      tenant: 'adobe',
-      host: 'wd5',
-      site: 'external',
-      employerName: 'Adobe',
-      maxResults: 10,
-      customFetch: (async (input: string | URL | Request) => {
-        if (!String(input).endsWith('/jobs')) return new Response('{}', { status: 200 })
-        calls++
-        if (calls === 1) {
-          return new Response('rate limited', {
-            status: 429,
-            headers: { 'Retry-After': new Date(Date.now() + 1_100).toUTCString() },
-          })
-        }
-        return new Response(JSON.stringify({ total: 0, jobPostings: [] }), { status: 200 })
-      }) as unknown as typeof fetch,
-    })
-
-    try {
-      const result = await connector.fetchListings()
-      expect(calls).toBe(2)
-      expect(result.errors).toHaveLength(0)
-      expect(result.retrievalIncomplete).not.toBe(true)
-    } finally {
-      randomSpy.mockRestore()
-    }
-  })
-
-  it('shares Retry-After cooldown across concurrent Workday connector instances', async () => {
-    const randomSpy = vi.spyOn(Math, 'random').mockReturnValue(0)
-    let firstConnectorCalls = 0
-    let thirdConnectorCalls = 0
-    let firstRateLimitAt = 0
-    let thirdConnectorStartedAt = 0
-    let signalFirstStarted!: () => void
-    let signalSecondStarted!: () => void
-    const firstStarted = new Promise<void>(resolve => { signalFirstStarted = resolve })
-    const secondStarted = new Promise<void>(resolve => { signalSecondStarted = resolve })
-    let releaseSecond!: (response: Response) => void
-
-    const firstConnector = new WorkdayConnector({
-      sourceInfo: dummySource,
-      tenant: 'adobe',
-      host: 'wd5',
-      site: 'external',
-      employerName: 'Adobe',
-      customFetch: (async () => {
-        firstConnectorCalls++
-        signalFirstStarted()
-        if (firstConnectorCalls === 1) {
-          firstRateLimitAt = Date.now()
-          return new Response('rate limited', {
-            status: 429,
-            headers: { 'Retry-After': '0.08' },
-          })
-        }
-        return new Response(JSON.stringify({ total: 0, jobPostings: [] }), { status: 200 })
-      }) as unknown as typeof fetch,
-    })
-    const secondConnector = new WorkdayConnector({
-      sourceInfo: dummySource,
-      tenant: 'broadcom',
-      host: 'wd1',
-      site: 'external',
-      employerName: 'Broadcom',
-      customFetch: (() => {
-        signalSecondStarted()
-        return new Promise<Response>(resolve => { releaseSecond = resolve })
-      }) as unknown as typeof fetch,
-    })
-    const thirdConnector = new WorkdayConnector({
-      sourceInfo: dummySource,
-      tenant: 'salesforce',
-      host: 'wd12',
-      site: 'external',
-      employerName: 'Salesforce',
-      customFetch: (async () => {
-        thirdConnectorCalls++
-        thirdConnectorStartedAt = Date.now()
-        return new Response(JSON.stringify({ total: 0, jobPostings: [] }), { status: 200 })
-      }) as unknown as typeof fetch,
-    })
-
-    try {
-      const firstPromise = firstConnector.checkHealth()
-      const secondPromise = secondConnector.checkHealth()
-      const thirdPromise = thirdConnector.checkHealth()
-      await Promise.all([firstStarted, secondStarted])
-      await Promise.resolve()
-      await Promise.resolve()
-
-      expect(firstConnectorCalls).toBe(1)
-      expect(thirdConnectorCalls).toBe(0)
-
-      releaseSecond(new Response(JSON.stringify({ total: 0, jobPostings: [] }), { status: 200 }))
-      const [firstHealth, secondHealth, thirdHealth] = await Promise.all([
-        firstPromise,
-        secondPromise,
-        thirdPromise,
-      ])
-
-      expect(firstHealth.healthy).toBe(true)
-      expect(secondHealth.healthy).toBe(true)
-      expect(thirdHealth.healthy).toBe(true)
-      expect(firstConnectorCalls).toBe(2)
-      expect(thirdConnectorCalls).toBe(1)
-      expect(thirdConnectorStartedAt - firstRateLimitAt).toBeGreaterThanOrEqual(75)
-    } finally {
-      releaseSecond?.(new Response(JSON.stringify({ total: 0, jobPostings: [] }), { status: 200 }))
-      randomSpy.mockRestore()
-    }
   })
 
 })
