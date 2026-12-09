@@ -364,27 +364,47 @@ export class DiscoveryEngine {
       }
     }
 
-    const workers = Array.from({ length: poolLimit }, async () => {
-      while (nextIndex < targetConnectors.length) {
-        const idx = nextIndex++
-        if (idx >= targetConnectors.length) break
-        const connector = targetConnectors[idx]
-        if (!connector) break
-        const res = await executeConnector(connector)
+    // Keep one bounded orchestration slot available to non-Workday ATS sources
+    // whenever Workday sources are present. A Workday connector may spend most of
+    // its attempt waiting for transport cooldown; that wait must not starve the
+    // unrelated ATS platforms. The two pools share the original total pool limit.
+    const workdayConnectors = targetConnectors.filter(connector =>
+      EMPLOYER_SOURCE_REGISTRY.find(def => def.id === connector.sourceInfo.id)?.platform === 'workday'
+    )
+    const nonWorkdayConnectors = targetConnectors.filter(connector =>
+      EMPLOYER_SOURCE_REGISTRY.find(def => def.id === connector.sourceInfo.id)?.platform !== 'workday'
+    )
+    const reserveNonWorkdayWorker =
+      workdayConnectors.length > 0 && nonWorkdayConnectors.length > 0 && poolLimit > 1 ? 1 : 0
+    const workdayPoolLimit = Math.min(workdayConnectors.length, poolLimit - reserveNonWorkdayWorker)
+    const nonWorkdayPoolLimit = Math.min(nonWorkdayConnectors.length, poolLimit - workdayPoolLimit)
 
-        totalFetched += res.itemsProcessed
-        totalIngested += res.validCount
-        totalNew += res.newCount
-        totalUpdated += res.updatedCount
-        totalClosed += res.closedCount
-        allErrors.push(...res.errors)
-        generatedScans.push(res.scanEntry)
-        companyScans.push(res.compResult)
-        onSourceCompleted?.(companyScans.length)
-      }
-    })
+    const runPool = async (connectors: IJobSourceConnector[], workerLimit: number) => {
+      let index = 0
+      const workers = Array.from({ length: workerLimit }, async () => {
+        while (index < connectors.length) {
+          const connector = connectors[index++]
+          if (!connector) break
+          const res = await executeConnector(connector)
 
-    await Promise.all(workers)
+          totalFetched += res.itemsProcessed
+          totalIngested += res.validCount
+          totalNew += res.newCount
+          totalUpdated += res.updatedCount
+          totalClosed += res.closedCount
+          allErrors.push(...res.errors)
+          generatedScans.push(res.scanEntry)
+          companyScans.push(res.compResult)
+          onSourceCompleted?.(companyScans.length)
+        }
+      })
+      await Promise.all(workers)
+    }
+
+    await Promise.all([
+      runPool(workdayConnectors, workdayPoolLimit),
+      runPool(nonWorkdayConnectors, nonWorkdayPoolLimit),
+    ])
 
     const overallOutcome: ScanOutcome =
       companyScans.every(scan => scan.outcome === 'success')
