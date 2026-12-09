@@ -1,9 +1,43 @@
-export type WorkdayCanaryPolicy = 'global' | 'hybrid'
+import type { WorkdayRequestTiming } from './workdayDiagnostics'
 
 export const WORKDAY_MAX_CONCURRENT_REQUESTS = 2
 export const WORKDAY_MIN_REQUEST_INTERVAL_MS = 250
 export const MAX_TIMER_DELAY_MS = 2_147_483_647
 export const MAX_CANARY_REQUESTS = 120
+
+const defaultLimits = {
+  maxConcurrentRequests: WORKDAY_MAX_CONCURRENT_REQUESTS,
+  minStartIntervalMs: WORKDAY_MIN_REQUEST_INTERVAL_MS,
+}
+
+const canaryLimits = {
+  global: defaultLimits,
+  hybrid: defaultLimits,
+  'slow-global': { maxConcurrentRequests: 1, minStartIntervalMs: 1_000 },
+} as const
+
+export type WorkdayCanaryPolicy = keyof typeof canaryLimits
+
+export function isWorkdayCanaryPolicy(policy: string): policy is WorkdayCanaryPolicy {
+  return Object.hasOwn(canaryLimits, policy)
+}
+
+type RequestCategory = WorkdayRequestTiming['kind'] | 'health' | 'verification'
+const infrastructureHeaders = ['server', 'via', 'retry-after', 'cf-ray', 'x-request-id'] as const
+
+interface RateLimitContext {
+  headers: Headers
+  attempt: number
+  category: RequestCategory
+}
+
+interface RateLimitObservation {
+  attempt: number
+  category: RequestCategory
+  retryAfterPresent: boolean
+  retryAfterValid: boolean
+  headersPresent: Record<(typeof infrastructureHeaders)[number], boolean>
+}
 
 const BURST_WINDOW_MS = 10_000
 const GLOBAL_FALLBACK_PAUSE_MS = 1_000
@@ -18,8 +52,8 @@ type Window = { start: number; until: number }
 const budgetError = new Error('Workday canary request budget exhausted')
 
 /**
- * Dedicated to one read-only experiment. Both arms use the production fetch
- * limits and retry decisions, with a hard cap at the point of transport.
+ * Dedicated to one read-only experiment. Scheduler limits come from the
+ * selected profile. All profiles share the same hard transport budget.
  */
 export class WorkdayCanaryScheduler {
   private readonly queue: QueueEntry[] = []
@@ -27,6 +61,7 @@ export class WorkdayCanaryScheduler {
   private readonly tenantWindows = new Map<string, Window[]>()
   private readonly last429 = new Map<string, number>()
   private readonly starts: number[] = []
+  private readonly rateLimitResponses: RateLimitObservation[] = []
   private readonly statuses: Record<number, number> = {}
   private readonly drained: Array<() => void> = []
   private timer?: ReturnType<typeof setTimeout>
@@ -39,7 +74,7 @@ export class WorkdayCanaryScheduler {
   readonly requestBudget: number
 
   constructor(policy: WorkdayCanaryPolicy, requestBudget: number) {
-    if (policy !== 'global' && policy !== 'hybrid') throw new Error('Invalid Workday canary policy')
+    if (!isWorkdayCanaryPolicy(policy)) throw new Error('Invalid Workday canary policy')
     if (!Number.isInteger(requestBudget) || requestBudget < 1 || requestBudget > MAX_CANARY_REQUESTS) {
       throw new Error('Invalid Workday canary request budget')
     }
@@ -55,14 +90,28 @@ export class WorkdayCanaryScheduler {
     return this.tenantWindows.get(tenant)?.at(-1)?.until ?? 0
   }
 
-  record429(tenant: string, now: number, until: number, hasRetryAfter: boolean): void {
+  record429(tenant: string, now: number, until: number, retryAfterValid: boolean, context?: RateLimitContext): void {
+    if (context) {
+      // Store only presence flags for this fixed list. No header value leaves
+      // the response, even if a provider uses a header to echo request data.
+      const headersPresent = Object.fromEntries(
+        infrastructureHeaders.map(name => [name, context.headers.has(name)])
+      ) as RateLimitObservation['headersPresent']
+      this.rateLimitResponses.push({
+        attempt: context.attempt,
+        category: context.category,
+        retryAfterPresent: headersPresent['retry-after'],
+        retryAfterValid,
+        headersPresent,
+      })
+    }
     if (this.policy === 'hybrid' && this.revertedAt === undefined) {
       this.last429.set(tenant, now)
       if ([...this.last429.values()].filter(at => now - at <= BURST_WINDOW_MS).length >= 2) {
         this.revertedAt = now
         // Promote any still-active tenant cooldown when switching back.
         until = Math.max(until, ...[...this.tenantWindows.keys()].map(key => this.tenantUntil(key)))
-      } else if (!hasRetryAfter) {
+      } else if (!retryAfterValid) {
         const windows = this.tenantWindows.get(tenant) ?? []
         windows.push({ start: now, until: Math.max(until, this.tenantUntil(tenant)) })
         this.tenantWindows.set(tenant, windows)
@@ -99,13 +148,14 @@ export class WorkdayCanaryScheduler {
       }
       return
     }
-    if (this.timer || this.active >= WORKDAY_MAX_CONCURRENT_REQUESTS || !this.queue.length) return
+    const { maxConcurrentRequests, minStartIntervalMs } = canaryLimits[this.policy]
+    if (this.timer || this.active >= maxConcurrentRequests || !this.queue.length) return
     const now = Date.now()
     const earliestTenant = Math.min(...this.queue.map(entry => this.tenantUntil(entry.tenant)))
     const startAfter = Math.max(
       this.globalUntil(),
       earliestTenant,
-      (this.starts.at(-1) ?? -Infinity) + WORKDAY_MIN_REQUEST_INTERVAL_MS
+      (this.starts.at(-1) ?? -Infinity) + minStartIntervalMs
     )
     if (startAfter > now) {
       this.timer = setTimeout(() => {
@@ -200,10 +250,12 @@ export class WorkdayCanaryScheduler {
     }
     return {
       requestBudget: this.requestBudget,
+      ...canaryLimits[this.policy],
       started: this.starts.length,
       completed: this.completed,
       http200: this.statuses[200] ?? 0,
       http429: this.statuses[429] ?? 0,
+      rateLimitResponses: this.rateLimitResponses.slice(),
       budgetExhausted: this.starts.length === this.requestBudget,
       budgetDenied: this.budgetDenied,
       firstRequestAtMs: first ?? null,

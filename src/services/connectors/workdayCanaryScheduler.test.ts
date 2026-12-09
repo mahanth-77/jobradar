@@ -6,7 +6,7 @@ afterEach(() => vi.useRealTimers())
 const ok = () => Promise.resolve(new Response(null, { status: 200 }))
 const ignoreResponse = () => undefined
 
-it.each(['global', 'hybrid'] as const)('keeps the %s arm within its budget, fetch slots and pacing', async policy => {
+it.each(['global', 'hybrid', 'slow-global'] as const)('keeps the %s arm within its budget, fetch slots and pacing', async policy => {
   vi.useFakeTimers({ now: 1_000 })
   const scheduler = new WorkdayCanaryScheduler(policy, 4)
   const starts: number[] = []
@@ -15,7 +15,8 @@ it.each(['global', 'hybrid'] as const)('keeps the %s arm within its budget, fetc
   const request = async () => {
     starts.push(Date.now())
     peak = Math.max(peak, ++inFlight)
-    await new Promise(resolve => setTimeout(resolve, 1_000))
+    const duration = policy === 'slow-global' ? (starts.length === 1 ? 1_300 : 100) : 1_000
+    await new Promise(resolve => setTimeout(resolve, duration))
     inFlight--
     return ok()
   }
@@ -27,10 +28,12 @@ it.each(['global', 'hybrid'] as const)('keeps the %s arm within its budget, fetc
   expect(results.map(result => result.status)).toEqual([
     'fulfilled', 'fulfilled', 'fulfilled', 'fulfilled', 'rejected', 'rejected', 'rejected', 'rejected',
   ])
-  expect(starts).toEqual([1_000, 1_250, 2_000, 2_250])
-  expect(peak).toBe(2)
+  expect(starts).toEqual(policy === 'slow-global' ? [1_000, 2_300, 3_300, 4_300] : [1_000, 1_250, 2_000, 2_250])
+  expect(peak).toBe(policy === 'slow-global' ? 1 : 2)
   expect(scheduler.summary()).toMatchObject({
     started: 4, completed: 4, http200: 4,
+    maxConcurrentRequests: policy === 'slow-global' ? 1 : 2,
+    minStartIntervalMs: policy === 'slow-global' ? 1_000 : 250,
   })
   expect(scheduler.summary()).toMatchObject({ budgetExhausted: true, budgetDenied: 4, startsPerMinute: { 0: 4 } })
 })
@@ -88,9 +91,9 @@ it('honors Retry-After globally without waiting for a burst', async () => {
   expect(scheduler.summary().revertedToSharedCooldown).toBe(false)
 })
 
-it('does not start a queued request at its deadline, before the engine abort callback, or after cancellation', async () => {
+it.each(['hybrid', 'slow-global'] as const)('does not start a queued %s request at its deadline or after cancellation', async policy => {
   vi.useFakeTimers({ now: 1_000 })
-  const scheduler = new WorkdayCanaryScheduler('hybrid', 5)
+  const scheduler = new WorkdayCanaryScheduler(policy, 5)
   scheduler.record429('tenant', 1_000, 2_000, true)
   const request = vi.fn(ok)
   const deadline = new AbortController()
@@ -114,25 +117,36 @@ it('keeps default connectors on the production shared scheduler when a hybrid ex
     const { createConnectorForSource, EMPLOYER_SOURCE_REGISTRY } = await import('../registry/sourceRegistry')
     const source = EMPLOYER_SOURCE_REGISTRY.find(entry => entry.id === 'src-workday-nvidia')!
     const other = EMPLOYER_SOURCE_REGISTRY.find(entry => entry.id === 'src-workday-adobe')!
-    const scheduler = new WorkdayCanaryScheduler('hybrid', 1)
-    scheduler.record429('nvidia', Date.now(), Infinity, true)
+    const experimentalSchedulers = [
+      new WorkdayCanaryScheduler('hybrid', 1),
+      new WorkdayCanaryScheduler('slow-global', 1),
+    ]
+    for (const scheduler of experimentalSchedulers) scheduler.record429('nvidia', Date.now(), Infinity, true)
     const emptyBoard = () => Response.json({ total: 0, jobPostings: [] })
     const firstFetch = vi.fn<typeof fetch>()
       .mockResolvedValueOnce(new Response(null, { status: 429 }))
       .mockImplementation(async () => emptyBoard())
     const secondFetch = vi.fn<typeof fetch>().mockImplementation(async () => emptyBoard())
-    const first = createConnectorForSource(source, firstFetch).fetchListings()
+    vi.stubGlobal('fetch', (input: RequestInfo | URL) =>
+      String(input).includes('nvidia.') ? firstFetch(input) : secondFetch(input)
+    )
+    const first = createConnectorForSource(source).fetchListings()
     await vi.advanceTimersByTimeAsync(0)
-    const second = createConnectorForSource(other, secondFetch).fetchListings()
+    const second = createConnectorForSource(other).fetchListings()
     expect(firstFetch).toHaveBeenCalledOnce()
     await vi.advanceTimersByTimeAsync(999)
+    expect(secondFetch).not.toHaveBeenCalled()
+    await vi.advanceTimersByTimeAsync(1)
+    expect(firstFetch).toHaveBeenCalledTimes(2)
+    await vi.advanceTimersByTimeAsync(249)
     expect(secondFetch).not.toHaveBeenCalled()
     await vi.advanceTimersByTimeAsync(1)
     await Promise.all([first, second])
     expect(firstFetch).toHaveBeenCalledTimes(2)
     expect(secondFetch).toHaveBeenCalledOnce()
-    expect(scheduler.summary().started).toBe(0)
+    for (const scheduler of experimentalSchedulers) expect(scheduler.summary().started).toBe(0)
   } finally {
+    vi.unstubAllGlobals()
     random.mockRestore()
   }
 })

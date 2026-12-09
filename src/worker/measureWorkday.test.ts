@@ -8,7 +8,7 @@ import { LeverJobBoardConnector } from '../services/connectors/leverConnector'
 import { SmartRecruitersJobBoardConnector } from '../services/connectors/smartRecruitersConnector'
 import { createConnectorForSource, EMPLOYER_SOURCE_REGISTRY } from '../services/registry/sourceRegistry'
 import { jobRepository } from '../services/storage/jobRepository'
-import { measureWorkday } from './measureWorkday'
+import { measureWorkday, parseWorkdayCanaryOptions } from './measureWorkday'
 
 vi.mock(import('../services/registry/sourceRegistry'), async importOriginal => {
   const registry = await importOriginal()
@@ -170,7 +170,7 @@ it.each([
   expect(createConnectorForSource).not.toHaveBeenCalled()
 })
 
-it.each(['global', 'hybrid'] as const)('caps even retries and detail requests in the read-only %s observation', async policy => {
+it.each(['global', 'hybrid', 'slow-global'] as const)('caps even retries and detail requests in the read-only %s observation', async policy => {
   vi.useFakeTimers({ now: 10_000 })
   vi.spyOn(Math, 'random').mockReturnValue(0)
   const writes = [
@@ -208,14 +208,14 @@ it.each(['global', 'hybrid'] as const)('caps even retries and detail requests in
   for (const write of writes) expect(write).not.toHaveBeenCalled()
 })
 
-it('cancels retries at the engine deadline and reports both expired attempts', async () => {
+it.each(['hybrid', 'slow-global'] as const)('cancels %s retries at the engine deadline and reports both expired attempts', async policy => {
   vi.useFakeTimers({ now: 10_000 })
   vi.spyOn(Math, 'random').mockReturnValue(0)
   const customFetch = vi.fn<typeof fetch>().mockResolvedValueOnce(
     new Response(null, { status: 429, headers: { 'Retry-After': '300' } })
   )
   const pending = measureWorkday(sha, undefined, {
-    policy: 'hybrid', sourceIds: ['src-workday-nvidia'], requestBudget: 10, customFetch,
+    policy, sourceIds: ['src-workday-nvidia'], requestBudget: 10, customFetch,
   })
   await vi.advanceTimersByTimeAsync(301_000)
   const { experiment } = await pending
@@ -431,4 +431,69 @@ it.each([
   expect(report.experiment?.sources).toMatchObject([{
     paginationComplete: complete, detailsPlanned: unique, detailsCompleted: unique, completed: complete,
   }])
+})
+
+it('records only bounded 429 metadata and distinguishes missing, malformed and valid Retry-After', async () => {
+  vi.useFakeTimers({ now: 10_000 })
+  vi.spyOn(Math, 'random').mockReturnValue(0)
+  const rateLimit = (headers?: HeadersInit) => new Response('private-429-response-body', { status: 429, headers })
+  const responses = [
+    rateLimit({
+      Server: 'private-server-value'.repeat(500),
+      'CF-Ray': 'private-ray-id',
+      'Set-Cookie': 'private-cookie',
+    }),
+    rateLimit({
+      Via: 'private-via-value',
+      'Retry-After': 'private-malformed-retry-after',
+      'X-Request-ID': 'private-request-id',
+      Authorization: 'private-authorization',
+    }),
+    rateLimit({ 'Retry-After': '3.5' }),
+    Response.json({
+      total: 1, jobPostings: [{ title: 'Software Engineer', externalPath: '/job/private-posting-path' }],
+    }),
+    rateLimit(),
+    Response.json({ jobPostingInfo: { jobDescription: 'private-job-description' } }),
+  ]
+  const starts: number[] = []
+  const customFetch = vi.fn<typeof fetch>(async () => {
+    starts.push(Date.now())
+    const response = responses.shift()
+    if (!response) throw new Error('Unexpected fetch')
+    return response
+  })
+  const options = parseWorkdayCanaryOptions('slow-global', 'src-workday-nvidia', '7')
+  const pending = measureWorkday(sha, undefined, { ...options, customFetch })
+  await vi.runAllTimersAsync()
+  const report = await pending
+  // Missing and malformed values use 1s and 2s fallback. A valid value
+  // applies its full 3.5s delay despite the shorter profile pacing.
+  expect(starts).toEqual([10_000, 11_000, 13_000, 16_500, 17_500, 18_500])
+  expect(report.experiment).toMatchObject({
+    policy: 'slow-global', maxConcurrentRequests: 1, minStartIntervalMs: 1_000,
+    http429: 4, budgetExhausted: false, started: 6,
+    sources: [{ completed: true }],
+  })
+  const observations = report.experiment?.rateLimitResponses
+  expect(observations).toEqual([
+    {
+      attempt: 1, category: 'firstPage', retryAfterPresent: false, retryAfterValid: false,
+      headersPresent: { server: true, via: false, 'retry-after': false, 'cf-ray': true, 'x-request-id': false },
+    },
+    {
+      attempt: 2, category: 'firstPage', retryAfterPresent: true, retryAfterValid: false,
+      headersPresent: { server: false, via: true, 'retry-after': true, 'cf-ray': false, 'x-request-id': true },
+    },
+    {
+      attempt: 3, category: 'firstPage', retryAfterPresent: true, retryAfterValid: true,
+      headersPresent: { server: false, via: false, 'retry-after': true, 'cf-ray': false, 'x-request-id': false },
+    },
+    {
+      attempt: 1, category: 'detail', retryAfterPresent: false, retryAfterValid: false,
+      headersPresent: { server: false, via: false, 'retry-after': false, 'cf-ray': false, 'x-request-id': false },
+    },
+  ])
+  expect(JSON.stringify(observations).length).toBeLessThan(1_000)
+  expect(JSON.stringify(report)).not.toMatch(/private-|authorization|set-cookie|https?:\/\//i)
 })

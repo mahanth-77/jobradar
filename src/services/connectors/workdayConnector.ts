@@ -345,7 +345,11 @@ export class WorkdayConnector implements IJobSourceConnector {
         const cooldownMs = (retryDelayMs ?? backoffMs) + Math.floor(Math.random() * 250)
         const proposedCooldownUntil = now + cooldownMs
         if (this.canaryScheduler) {
-          this.canaryScheduler.record429(this.tenant, now, proposedCooldownUntil, retryDelayMs !== null)
+          this.canaryScheduler.record429(this.tenant, now, proposedCooldownUntil, retryDelayMs !== null, {
+            headers: value.headers,
+            attempt: attempt + 1,
+            category: kind ?? (init?.method === 'HEAD' ? 'verification' : 'health'),
+          })
         } else {
           if (now >= workdayCooldownUntil) {
             previousCooldownMs = workdayCooldownElapsed(now)
