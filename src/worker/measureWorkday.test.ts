@@ -196,11 +196,13 @@ it.each(['global', 'hybrid', 'slow-global'] as const)('keeps detail retries with
   expect(report.experiment).toMatchObject({
     policy, sourceIds: ['src-workday-nvidia'], started: 2, completed: 2,
     http429: 1, http200: 1, retryCount: 0, budgetDenied: 1,
-    queueWaitMs: 0, cooldownWaitMs: 0, deadlineExpirations: 0,
+    queueWaitMs: policy === 'slow-global' ? 1_000 : 250,
+    cooldownWaitMs: 0, deadlineExpirations: 0,
     sources: [{ paginationComplete: true, detailsPlanned: 1, detailsCompleted: 0, completed: false }],
     attempts: [{ requests: [
       { kind: 'firstPage', status: 200 },
       { kind: 'detail', status: 429, retryAfterMs: 1_000 },
+      { kind: 'detail', retry: 1 },
     ] }],
   })
   expect(JSON.stringify(report)).not.toMatch(/private-fixture|Software Engineer|https:\/\//)
@@ -469,7 +471,7 @@ it('records only bounded 429 metadata and distinguishes missing, malformed and v
   await vi.runAllTimersAsync()
   const report = await pending
   // Detail retries retain the bounded fallback and Retry-After delays.
-  expect(starts).toEqual([10_000, 11_000, 13_000, 16_500, 20_000])
+  expect(starts).toEqual([10_000, 11_000, 12_000, 14_000, 17_500])
   expect(report.experiment).toMatchObject({
     policy: 'slow-global', maxConcurrentRequests: 1, minStartIntervalMs: 1_000,
     http429: 3, budgetExhausted: false, started: 5,
