@@ -60,7 +60,11 @@ export async function probeWorkdayFirstPages(options: FirstPageProbeOptions) {
     try {
       const response = await fetcher(url, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        headers: {
+          'Content-Type': 'application/json',
+          'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36',
+          Accept: 'application/json',
+        },
         body: JSON.stringify({ appliedFacets: {}, limit: 1, offset: 0, searchText: '' }),
         redirect: 'error',
         signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
