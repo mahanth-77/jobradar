@@ -12,6 +12,11 @@ describe('Workday first-page isolation probe', () => {
       sourceIds: ids, intervalMs: 5_000, customFetch: fetcher, sleep: async () => {},
     })
     expect(fetcher).toHaveBeenCalledTimes(2)
+    expect(fetcher.mock.calls[0][1]?.headers).toMatchObject({
+      'Content-Type': 'application/json',
+      'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36',
+      Accept: 'application/json',
+    })
     expect(fetcher.mock.calls.map(([, init]) => JSON.parse(String(init?.body)))).toEqual([
       { appliedFacets: {}, limit: 1, offset: 0, searchText: '' },
       { appliedFacets: {}, limit: 1, offset: 0, searchText: '' },
