@@ -803,6 +803,9 @@ describe('DiscoveryEngine incomplete retrieval', () => {
       await sync
       expect(waitingFetch).toHaveBeenCalledTimes(2)
     } finally {
+      // Drain cooldown timers and finish queued connector work even if an assertion fails.
+      await vi.advanceTimersByTimeAsync(1500)
+      await sync
       vi.useRealTimers()
     }
   })
