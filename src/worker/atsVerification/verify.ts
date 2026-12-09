@@ -37,7 +37,8 @@ interface VerificationResult extends Omit<VerificationTarget, 'url'> {
 function requestFailure(error: unknown): string {
   if (error instanceof TypeError && (error as NodeJS.ErrnoException).code === 'ERR_INVALID_URL') return 'invalid_url'
   const reason = error instanceof Error ? error.message : ''
-  return ['unsafe_url', 'unsafe_dns', 'host_rate_limited', 'timeout', 'cancelled'].includes(reason) ? reason : 'network_error'
+  return ['unsafe_url', 'unsafe_dns', 'host_rate_limited', 'timeout', 'cancelled', 'unsafe_career_query',
+    'redirect_limit_or_missing_location', 'redirect_loop'].includes(reason) ? reason : 'network_error'
 }
 
 function stateFor(reason: string, status?: number): State {
@@ -63,10 +64,32 @@ function verifiedId(listing: Listing, board: Board): string | undefined {
   } catch { /* Unsafe application URL, even when supplied by a provider. */ }
 }
 
+export async function followCareerPage(start: URL, fetchPage: (url: URL) => Promise<Page>) {
+  const visited = new Set<string>()
+  let url = start
+  for (let hop = 0; ; hop++) {
+    if ([...url.searchParams.keys()].some(key =>
+      /(?:token|session|credential|password|secret|auth|signature|api[_-]?key|email|assertion)/i.test(key))) {
+      throw new Error('unsafe_career_query')
+    }
+    visited.add(url.href)
+    const page = await fetchPage(url)
+    if (!redirects.has(page.status)) return { url, page }
+    if (hop >= MAX_REDIRECTS || !page.location?.trim()) throw new Error('redirect_limit_or_missing_location')
+    const next = safeUrl(page.location, url)
+    if (visited.has(next.href)) throw new Error('redirect_loop')
+    url = next
+  }
+}
+
 export async function verifyTargets(targets: VerificationTarget[], options: {
   transport?: Transport; signal?: AbortSignal; hostGap?: number
+  read?: ReturnType<typeof createPageReader>; maxPages?: number; maxDetails?: number
+  onUnresolvedCareer?: (target: VerificationTarget, url: URL, page: Page) => Promise<void>
 } = {}) {
-  const read = createPageReader(options.transport, options.hostGap, options.signal)
+  const read = options.read ?? createPageReader(options.transport, options.hostGap, options.signal)
+  const maxPages = Number.isSafeInteger(options.maxPages) ? Math.min(40, Math.max(1, options.maxPages!)) : MAX_PAGES
+  const maxDetails = Number.isSafeInteger(options.maxDetails) ? Math.min(30, Math.max(0, options.maxDetails!)) : MAX_DETAILS
 
   async function verify(target: VerificationTarget): Promise<VerificationResult> {
     const { id, name, registrySources } = target
@@ -91,23 +114,14 @@ export async function verifyTargets(targets: VerificationTarget[], options: {
     let career: URL
     let page: Page
     try {
-      career = safeUrl(target.url)
-      result.officialPage = reportUrl(career)
-      const visited = new Set<string>()
-      for (let hop = 0; ; hop++) {
-        if ([...career.searchParams.keys()].some(key =>
-          /(?:token|session|credential|password|secret|auth|signature|api[_-]?key|email|assertion)/i.test(key))) {
-          return finish('MANUAL_REVIEW', 'unsafe_career_query')
-        }
-        result.finalCareerPage = reportUrl(career)
-        visited.add(career.href)
-        page = await request(career, 'career')
-        if (!redirects.has(page.status)) break
-        if (hop >= MAX_REDIRECTS || !page.location?.trim()) return finish('MANUAL_REVIEW', 'redirect_limit_or_missing_location')
-        const next = safeUrl(page.location, career)
-        if (visited.has(next.href)) return finish('MANUAL_REVIEW', 'redirect_loop')
-        career = next
-      }
+      const start = safeUrl(target.url)
+      result.officialPage = reportUrl(start)
+      const response = await followCareerPage(start, url => {
+        result.finalCareerPage = reportUrl(url)
+        return request(url, 'career')
+      })
+      career = response.url
+      page = response.page
     } catch (error) {
       const reason = requestFailure(error)
       return finish(stateFor(reason), reason)
@@ -128,6 +142,7 @@ export async function verifyTargets(targets: VerificationTarget[], options: {
       ...[...boards.values()].map(board => board.provider.name)])].sort()
     if (evidence.classification === 'BLOCKED_OR_RESTRICTED') return finish('BLOCKED', 'career_restriction_marker')
     if (page.truncated && !boardFromUrl(career)) return finish('MANUAL_REVIEW', 'career_response_truncated')
+    if (!boards.size) await options.onUnresolvedCareer?.(target, career, page)
     if (boards.size !== 1) return finish(boards.size ? 'MANUAL_REVIEW' : result.providers.length ? 'PROVIDER_DETECTED' : 'MANUAL_REVIEW',
       boards.size ? 'ambiguous_board_evidence' : result.providers.length ? 'no_supported_public_board_contract_from_observed_url' : 'no_documented_board')
 
@@ -142,7 +157,7 @@ export async function verifyTargets(targets: VerificationTarget[], options: {
     let detailRequests = 0
     let offset = 0
     let total: number | undefined
-    for (let index = 0; index < MAX_PAGES; index++) {
+    for (let index = 0; index < maxPages; index++) {
       let response: Page
       try {
         // A listing redirect can switch contracts or destinations. The adapter
@@ -175,7 +190,13 @@ export async function verifyTargets(targets: VerificationTarget[], options: {
       result.pagesParsed++
       if (index === 0) total = parsed.total
       if (parsed.total !== total) return finish('INCOMPLETE', 'listing_total_changed')
-      if (!parsed.count && !offset) return finish('ENDPOINT_ACCESSIBLE', 'empty_board')
+      if (!parsed.count && !offset) {
+        if (parsed.total === 0 && parsed.done) {
+          result.completeness = 'complete'
+          return finish('ENDPOINT_ACCESSIBLE', 'explicit_empty_board')
+        }
+        return finish('ENDPOINT_ACCESSIBLE', 'empty_board')
+      }
 
       let invalid = false
       let detailLimit = false
@@ -195,7 +216,7 @@ export async function verifyTargets(targets: VerificationTarget[], options: {
         let id = verifiedId(listing, board)
         const detail = !id && listing.application == null ? board.provider.detail?.(board, rawId) : undefined
         if (detail) {
-          if (detailRequests >= MAX_DETAILS) detailLimit = true
+          if (detailRequests >= maxDetails) detailLimit = true
           else {
             detailRequests++
             try {
@@ -248,7 +269,7 @@ export async function verifyTargets(targets: VerificationTarget[], options: {
     INCOMPLETE: 0, BLOCKED: 0, UNAVAILABLE: 0, MANUAL_REVIEW: 0,
   }
   for (const result of results) counts[result.state]++
-  const reviewCandidates = results.filter(result => !result.productionSourceEnabled && result.completeness === 'complete')
+  const reviewCandidates = results.filter(result => !result.productionSourceEnabled && result.listingsVerified && result.completeness === 'complete')
     .map(({ id, adapter, state, uniqueListings }) => ({ id, adapter, state, uniqueListings }))
     .sort((a, b) => Number(b.state === 'PAGINATION_VERIFIED') - Number(a.state === 'PAGINATION_VERIFIED') ||
       b.uniqueListings - a.uniqueListings || a.id.localeCompare(b.id))

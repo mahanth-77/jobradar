@@ -10,11 +10,16 @@ import type { DailyDigest } from '../types/digest'
 import type { CanonicalCompanyRecord } from '../types/canonicalCompany'
 import { EMPLOYER_SOURCE_REGISTRY } from '../services/registry/sourceRegistry'
 import { applyScanMetricsToInventory, evaluateCompanyCoverage } from '../services/registry/companyCoverage'
+import type { Transport } from './careerRecon/transport'
+import { canonicalTargets } from './careerRecon/targets'
+import { extractDirectory, selectDirectoryJobs } from './directoryExtraction/run'
 import { fingerprintInventory, readWorkflowIdentity, summarizeEligibility } from './scanSnapshot'
 
 export interface ScanWorkerOptions {
   outputDir?: string
   dryRun?: boolean
+  directoryExtraction?: boolean
+  directoryTransport?: Transport
   customFetch?: typeof fetch
 }
 
@@ -105,6 +110,42 @@ export async function executeScheduledDailyScan(
   console.log(`[JobRadar Worker] Sync complete. Outcome: ${syncReport.outcome}`)
   console.log(`[JobRadar Worker] Items Fetched: ${syncReport.totalItemsFetched}, Ingested: ${syncReport.validJobsIngested}`)
   console.log(`[JobRadar Worker] New: +${syncReport.newJobsAdded}, Updated: ${syncReport.existingJobsUpdated}, Closed: ${syncReport.jobsMarkedClosed}`)
+
+  // Directory retrieval is additive. Unreviewed boards do not enter ingestion
+  // and the supplemental batch never supplies an absence-closure certificate.
+  let directoryExtraction: Awaited<ReturnType<typeof extractDirectory>>['companies'] | undefined
+  if (options.directoryExtraction) {
+    const extracted = await extractDirectory(canonicalTargets(inventory), syncReport.companyScans ?? [], {
+      timestamp: syncReport.timestamp,
+      transport: options.directoryTransport,
+      signal: AbortSignal.timeout(8 * 60_000),
+    })
+    directoryExtraction = extracted.companies
+    try {
+      const previous: unknown = JSON.parse(fs.readFileSync(path.join(targetDir, 'latest-manifest.json'), 'utf-8'))
+      const prior = (previous as { directoryExtraction?: unknown } | null)?.directoryExtraction
+      if (Array.isArray(prior)) {
+        const dates = new Map(prior.flatMap(row => typeof row?.id === 'string' &&
+          typeof row.lastSuccessfulVerification === 'string' && Number.isFinite(Date.parse(row.lastSuccessfulVerification))
+          ? [[row.id, row.lastSuccessfulVerification] as const] : []))
+        for (const company of directoryExtraction) company.lastSuccessfulVerification ??= dates.get(company.id)
+      }
+    } catch { /* A missing prior report does not affect current extraction. */ }
+    const eligible = selectDirectoryJobs(extracted.jobs, await jobRepository.getJobs())
+    const byCompany = new Map<string, number>()
+    for (const job of eligible) {
+      byCompany.set(job.sourceId, (byCompany.get(job.sourceId) ?? 0) + 1)
+    }
+    for (const company of directoryExtraction) company.publishable = byCompany.get('directory-html-' + company.id) ?? 0
+    syncReport.totalItemsFetched += directoryExtraction.filter(company => company.strategy === 'configured_html')
+      .reduce((sum, company) => sum + company.listings, 0)
+    if (eligible.length) {
+      const upsert = await jobRepository.upsertJobs(eligible)
+      syncReport.validJobsIngested += eligible.length
+      syncReport.newJobsAdded += upsert.inserted
+      syncReport.existingJobsUpdated += upsert.updated
+    }
+  }
 
   // 3. Get updated full catalog, ensuring zero sample records
   const allRepoJobs = await jobRepository.getJobs()
@@ -223,6 +264,7 @@ export async function executeScheduledDailyScan(
           invariantIngestedPlusRetained,
       },
       directoryAccounting: coverage.directoryHealth,
+      directoryExtraction,
     }
 
     fs.writeFileSync(jobsJsonPath, JSON.stringify(compactedCatalog), 'utf-8')
@@ -279,7 +321,7 @@ const isDirectExecution =
   (process.argv[1].endsWith('scanWorker.ts') || process.argv[1].endsWith('scanWorker.js'))
 
 if (isDirectExecution) {
-  executeScheduledDailyScan()
+  executeScheduledDailyScan({ directoryExtraction: process.env.JOBRADAR_DIRECTORY_EXTRACTION === '1' })
     .then(result => {
       console.log(`[JobRadar Worker] Scan finished successfully. ID: ${result.scanId}`)
       if (result.syncReport.outcome === 'failed') {

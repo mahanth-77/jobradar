@@ -436,6 +436,45 @@ describe('scanWorker & Background Ingestion Hardening', () => {
     ).toBe(activeInJobs)
   })
 
+  it('publishes exact configured index jobs through the daily snapshot and retains them on a later failure', async () => {
+    vi.spyOn(discoveryEngine, 'getRegisteredSourceIds').mockReturnValue([])
+    vi.spyOn(discoveryEngine, 'runSync').mockImplementation(async () => ({
+      timestamp: new Date().toISOString(), totalSourcesChecked: 0, totalItemsFetched: 0,
+      validJobsIngested: 0, newJobsAdded: 0, existingJobsUpdated: 0, jobsMarkedClosed: 0,
+      errors: [], outcome: 'success', scans: [], companyScans: [],
+    }))
+    const upsert = vi.spyOn(jobRepository, 'upsertJobs')
+    const options = {
+      outputDir: tempDir, directoryExtraction: true,
+      directoryTransport: async (url: URL) => url.hostname === 'www.tigeranalytics.com'
+        ? { status: 200, contentType: 'text/html', body: `
+          <section id="job-listing"><div class="all-jobs-list-wrap">
+            <div class="jobs-title">Junior Backend Engineer</div><div class="jobs-location">India</div>
+            <div class="jobs-apply"><a href="https://apply.workable.com/j/012345678A">Apply</a></div>
+          </div></section>` }
+        : { status: 404, contentType: 'text/html', body: '' },
+    }
+    const first = await executeScheduledDailyScan(options)
+    const manifest = JSON.parse(fs.readFileSync(first.outputPaths.manifestJson!, 'utf8'))
+    const firstRow = manifest.directoryExtraction.find((row: { id: string }) => row.id === 'comp-tiger-analytics')
+    expect(manifest.directoryExtraction).toHaveLength(452)
+    expect(firstRow).toMatchObject({ status: 'partial', publishable: 1 })
+    expect(manifest.eligibilityAccounting.invariantsVerified).toBe(true)
+    expect(upsert).toHaveBeenCalledTimes(1)
+    expect(upsert.mock.calls[0]).toHaveLength(1) // No closure options or source verification.
+    const second = await executeScheduledDailyScan({
+      ...options, directoryTransport: async () => ({ status: 403, contentType: 'text/html', body: '' }),
+    })
+    expect(upsert).toHaveBeenCalledTimes(1)
+    const published: JobListing[] = JSON.parse(fs.readFileSync(second.outputPaths.jobsJson!, 'utf8'))
+    expect(published.filter(job => job.sourceId === 'directory-html-comp-tiger-analytics')).toMatchObject([
+      { sourceJobId: '012345678A', verificationStatus: 'Verified' },
+    ])
+    const nextManifest = JSON.parse(fs.readFileSync(second.outputPaths.manifestJson!, 'utf8'))
+    expect(nextManifest.directoryExtraction.find((row: { id: string }) => row.id === 'comp-tiger-analytics'))
+      .toMatchObject({ status: 'blocked', publishable: 0, lastSuccessfulVerification: firstRow.lastSuccessfulVerification })
+  })
+
   it('verifies manifest invariant checks and count agreements across manifest, catalog, and target feed on current snapshot', async () => {
     const manifestPath = path.resolve(process.cwd(), 'public', 'data', 'latest-manifest.json')
     if (fs.existsSync(manifestPath)) {
