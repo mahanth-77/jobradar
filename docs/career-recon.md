@@ -16,7 +16,7 @@ Only HTTPS via default port is accepted. All IPv4 DNS answers must be public and
 
 Reports retain hostnames and an allowlist of fixed route segments. Other path segments are replaced with placeholders, and query strings and fragments are omitted. This keeps provider route shapes visible while removing free-form tenant slugs, usernames, and identifiers. The worker limits reference counts and retains only generic career titles. No HTML or posting content is saved. Provider matches indicate host or link evidence. A JSON/feed hint still needs endpoint and schema validation. Schema.org JobPosting alone receives a detail-only classification. Truncation and JavaScript rendering can hide signals.
 
-The backlog sorts unregistered provider candidates by direct provider-host observations, company reach and existing connector support. Existing ATS configuration validation is usually the lowest-effort path. Confirm terms, unauthenticated listing access, pagination completeness and closure safety before implementing a new provider. The ranking uses live artifact evidence once an authorized batch has run.
+The backlog ranks adapter candidates by uncovered company reach, using stronger evidence to break ties. Existing ATS configuration validation is usually the lowest-effort path. Confirm terms, unauthenticated listing access, pagination completeness and closure safety before implementing a new provider. The ranking uses live artifact evidence once an authorized batch has run.
 
 ## Report schema version 2
 

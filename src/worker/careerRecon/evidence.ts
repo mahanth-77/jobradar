@@ -33,7 +33,8 @@ export function reportUrl(url: URL): string {
   const path = []
   for (const segment of url.pathname.split('/')) {
     const key = segment.toLowerCase()
-    if (/^(?:session(?:id)?|token|auth|credentials?|password|reset|invite|key)$/.test(key)) {
+    // An allowlisted word can also be an identifier on these routes.
+    if (/^(?:session(?:id)?|token|auth|credentials?|password|reset|invite|key|(?:user|profile|account|employee)s?)$/.test(key)) {
       path.push(key, '_')
       break
     }
@@ -156,7 +157,7 @@ export function inspectPage(page: Page, url: URL) {
         const rel = (attrs.rel ?? '').toLowerCase().split(/\s+/)
         if (rel.includes('canonical')) canonicalUrl ??= record(attrs.href, 'canonical')
         if (rel.includes('sitemap')) record(attrs.href, 'sitemap')
-        if (rel.includes('alternate') && /(?:job|career|position|opening|vacanc|requisition)/i.test(attrs.href.split(/[?#]/, 1)[0]) && /^(application\/(?:json|rss\+xml|atom\+xml))$/i.test(attrs.type ?? '')) record(attrs.href, 'feed')
+        if (rel.includes('alternate') && /(?:job|career|position|opening|vacanc|requisition)/i.test(attrs.href.split(/[?#]/, 1)[0]) && /^application\/json$/i.test(attrs.type ?? '')) record(attrs.href, 'feed')
       }
     }
   }

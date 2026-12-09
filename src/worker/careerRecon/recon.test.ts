@@ -87,6 +87,29 @@ describe('career reconnaissance', () => {
       .toBe('https://api.greenhouse.io/v1/boards/_/jobs/_')
   })
 
+  it('redacts identifiers consistently in original, final, redirect, canonical and reference URLs', async () => {
+    const origin = 'https://jobs.example.com'
+    const provider = 'https://tenant.oraclecloud.com'
+    const transport = vi.fn<Transport>()
+      .mockResolvedValueOnce({ ...page('', 302), location: '/careers/users/search/detail' })
+      .mockResolvedValueOnce(page(`
+        <link rel="canonical" href="/careers/alice%40mail.com">
+        <iframe src="${provider}/hcmUI/CandidateExperience/sites/alicesmith/jobs/emp0007"></iframe>
+        <link rel="alternate" type="application/json" href="/api/v1/alice/jobs.json">
+      `))
+    const report = await auditTargets([target(origin + '/jobs/alice@corp.com/aZ8bYe3')], transport, 0)
+    expect(report.results[0]).toMatchObject({
+      originalUrl: origin + '/jobs/_/_', finalUrl: origin + '/careers/users/_',
+      canonicalUrl: origin + '/careers/_',
+      redirectChain: [{ from: origin + '/jobs/_/_', status: 302, to: origin + '/careers/users/_' }],
+      references: [
+        { kind: 'iframe', provider: 'oracle_cloud', url: provider + '/hcmui/candidateexperience/sites/_/jobs/_' },
+        { kind: 'feed', url: origin + '/api/v1/_/jobs.json' },
+      ],
+    })
+    expect(JSON.stringify(report)).not.toMatch(/alice|emp0007|aZ8bYe3|search/i)
+  })
+
   it('aborts a timed-out transport', async () => {
     let signal: AbortSignal | undefined
     const pending = boundedRequest((_url, next) => {
@@ -198,6 +221,8 @@ it('does not promote duplicate, navigational or malformed evidence', () => {
     <a href="/jobs/a?first">A</a><a href="/jobs/a/?second">A</a>
     <a href="/jobs/search">Search</a><a href="https://example.com/jobs/other">External</a>
     <link rel="alternate" type="application/json" href="/metadata.json">
+    <link rel="alternate" type="application/rss+xml" href="/jobs.rss">
+    <link rel="alternate" type="application/atom+xml" href="/jobs.atom">
     <script type="application/ld+json">{"@type":"JobPosting"</script>
     <a href="https://account.oraclecloud.com/login">Account</a>`), url)
   expect(evidence).toMatchObject({ classification: 'UNKNOWN', detailLinks: 1, feedEvidence: false, providers: [] })
