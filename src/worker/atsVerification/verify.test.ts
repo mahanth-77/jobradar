@@ -224,3 +224,11 @@ it('has an artifact-only workflow and no production lifecycle import', async () 
   expect(report.reviewCandidates).toEqual([])
   expect(report.results[0].state).toBe('INCOMPLETE')
 })
+
+it('rejects mismatched provider employer identity even when an application link has the right shape', async () => {
+  const { result, verified } = await run(hosted(smartBoard), smartPage(0, 1, [
+    { ...smart('123'), company: { identifier: 'another-employer' } },
+  ]))
+  expect(result).toMatchObject({ state: 'INCOMPLETE', reason: 'invalid_job_identity_title_or_application_url' })
+  expect(verified).not.toHaveBeenCalled()
+})

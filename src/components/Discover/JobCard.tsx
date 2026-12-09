@@ -99,6 +99,9 @@ export const JobCard: React.FC<JobCardProps> = ({
             <span>Remote (Country/TZ Restricted)</span>
           </span>
         )
+      case 'unspecified':
+        return <span className="job-pill">{job.workArrangement === 'remote' ? 'Remote · scope unspecified'
+          : job.workArrangement === 'hybrid' ? 'Hybrid' : 'Work arrangement unspecified'}</span>
       case 'not_remote':
         return (
           <span className="job-pill">

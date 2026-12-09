@@ -474,17 +474,30 @@ describe('scanWorker & Background Ingestion Hardening', () => {
     expect(manifest.eligibilityAccounting.invariantsVerified).toBe(true)
     expect(upsert).toHaveBeenCalledTimes(1)
     expect(upsert.mock.calls[0]).toHaveLength(1) // No closure options or source verification.
+    const original: JobListing[] = JSON.parse(fs.readFileSync(first.outputPaths.jobsJson!, 'utf8'))
+    const stale = original.find(job => job.sourceId === 'directory-html-comp-tiger-analytics')!
+    Object.assign(stale, { employmentType: 'full_time', workArrangement: 'on_site', remoteEligibility: 'not_remote',
+      allowedCountries: ['India'] })
+    fs.writeFileSync(first.outputPaths.jobsJson!, JSON.stringify(original), 'utf8')
+    const refreshed = await executeScheduledDailyScan(options)
+    const current: JobListing[] = JSON.parse(fs.readFileSync(refreshed.outputPaths.jobsJson!, 'utf8'))
+    expect(current.find(job => job.id === stale.id)).toMatchObject({
+      employmentType: 'unspecified', workArrangement: 'unspecified', remoteEligibility: 'unspecified',
+      allowedCountries: [],
+    })
+    const refreshedManifest = JSON.parse(fs.readFileSync(refreshed.outputPaths.manifestJson!, 'utf8'))
+    const refreshedRow = refreshedManifest.directoryExtraction.find((row: { id: string }) => row.id === 'comp-tiger-analytics')
     const second = await executeScheduledDailyScan({
       ...options, directoryTransport: async () => ({ status: 403, contentType: 'text/html', body: '' }),
     })
-    expect(upsert).toHaveBeenCalledTimes(1)
+    expect(upsert).toHaveBeenCalledTimes(2)
     const published: JobListing[] = JSON.parse(fs.readFileSync(second.outputPaths.jobsJson!, 'utf8'))
     expect(published.filter(job => job.sourceId === 'directory-html-comp-tiger-analytics')).toMatchObject([
       { sourceJobId: '012345678A', verificationStatus: 'Verified' },
     ])
     const nextManifest = JSON.parse(fs.readFileSync(second.outputPaths.manifestJson!, 'utf8'))
     expect(nextManifest.directoryExtraction.find((row: { id: string }) => row.id === 'comp-tiger-analytics'))
-      .toMatchObject({ status: 'blocked', publishable: 0, published: 1, lastSuccessfulVerification: firstRow.lastSuccessfulVerification })
+      .toMatchObject({ status: 'blocked', publishable: 0, published: 1, lastSuccessfulVerification: refreshedRow.lastSuccessfulVerification })
     expect(nextManifest.directoryExtraction.find((row: { id: string }) => row.id === 'comp-fi'))
       .toMatchObject({ status: 'blocked', publishable: 0, published: 1 })
   })

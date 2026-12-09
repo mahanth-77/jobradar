@@ -142,6 +142,7 @@ export function evaluateIndiaEligibility(job: {
     .filter(c => !NON_SPECIFIC_COUNTRY_TOKENS.has(c))
 
   const isIndianLocation = INDIAN_LOCATIONS_REGEX.test(locLower)
+  const hasIndiaRemoteLocation = /\b(?:india\s*[(-]?\s*remote|remote[,\s-]+india|anywhere\s*in\s*india)\b/i.test(locLower)
   const isRemoteArrangement =
     job.workArrangement === 'remote' ||
     /\bremote\b/i.test(locLower) ||
@@ -173,12 +174,33 @@ export function evaluateIndiaEligibility(job: {
     }
   }
 
+  // Directory records preserve missing arrangements explicitly. A location
+  // alone cannot establish whether the job is on-site or remote.
+  if (job.workArrangement === 'unspecified' && !isRemoteArrangement) {
+    return {
+      status: 'manual_review',
+      isIndiaEligible: false,
+      label: 'Work arrangement unspecified',
+      evidence: loc && locLower !== 'unspecified' ? `Posted location: ${loc}.` : 'Location and work arrangement were not confirmed.',
+    }
+  }
+
+  if (job.workArrangement === 'remote' && remote === 'unspecified' &&
+      !hasIndiaRemoteLocation) {
+    return {
+      status: 'remote_authorization_unclear',
+      isIndiaEligible: false,
+      label: 'Remote — India authorization unconfirmed',
+      evidence: 'The posting identifies a remote arrangement without a confirmed hiring scope.',
+    }
+  }
+
   // 2. Confirmed India on-site or hybrid
   if (isIndianLocation) {
     if (
       isRemoteArrangement &&
       (remote === 'india_only' ||
-        /\b(?:india\s*[\(-]?\s*remote|remote[,\s-]+india|anywhere\s*in\s*india)\b/i.test(locLower))
+        hasIndiaRemoteLocation)
     ) {
       return {
         status: 'confirmed_india_remote',

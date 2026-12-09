@@ -60,21 +60,38 @@ export interface VerifiedListing {
   id: string
   title: string
   applicationUrl: string
+  postingUrl: string
   description: string
   location: string
+  employment?: string
+  workplace?: string
 }
 
 function validateListing(listing: Listing, board: Board): VerifiedListing | undefined {
   const id = recordId(listing)
-  if (!id || typeof listing.application !== 'string') return
+  if (!id || typeof listing.application !== 'string' ||
+      listing.employerBoard !== undefined && (typeof listing.employerBoard !== 'string' ||
+        listing.employerBoard.toLowerCase() !== board.token.toLowerCase())) return
   try {
     const url = safeUrl(listing.application)
     if (!board.provider.application(url, board, id)) return
     // Validated provider routes identify the posting without query parameters.
     url.search = ''
-    return { id: id.toLowerCase(), title: (listing.title as string).trim(), applicationUrl: url.href,
+    let postingUrl = url.href
+    if (typeof listing.posting === 'string') {
+      try {
+        const posting = safeUrl(listing.posting)
+        if (board.provider.application(posting, board, id)) {
+          posting.search = ''
+          postingUrl = posting.href
+        }
+      } catch { /* Keep the validated application URL as posting evidence. */ }
+    }
+    return { id: id.toLowerCase(), postingUrl, title: (listing.title as string).trim(), applicationUrl: url.href,
       description: typeof listing.description === 'string' ? listing.description.slice(0, 20_000) : '',
-      location: typeof listing.location === 'string' ? listing.location.slice(0, 120) : '' }
+      location: typeof listing.location === 'string' ? listing.location.slice(0, 120) : '',
+      employment: typeof listing.employment === 'string' ? listing.employment : undefined,
+      workplace: typeof listing.workplace === 'string' ? listing.workplace : undefined }
   } catch { /* Unsafe application URL, even when supplied by a provider. */ }
 }
 
@@ -250,8 +267,12 @@ export async function verifyTargets(targets: VerificationTarget[], options: {
               if (response.status !== 200) return finish('INCOMPLETE', 'application_detail_http_status')
               if (response.truncated || response.contentType !== 'application/json') return finish('INCOMPLETE', 'application_detail_invalid_response')
               const data = object(JSON.parse(response.body))
-              if (String(data.id) === rawId && data.active !== false && !data.error && !data.errors) {
+              const detailBoard = object(data.company).identifier
+              if (String(data.id) === rawId && data.active !== false && !data.error && !data.errors &&
+                  (detailBoard === undefined || typeof detailBoard === 'string' &&
+                    detailBoard.toLowerCase() === board.token.toLowerCase())) {
                 validated = validateListing({ ...listing, application: data.applyUrl,
+                  employerBoard: listing.employerBoard ?? object(data.company).identifier,
                   description: Object.values(object(object(data.jobAd).sections)).map(section => object(section).text)
                     .filter(value => typeof value === 'string').join(' ') || listing.description,
                 }, board)

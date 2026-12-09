@@ -41,6 +41,9 @@ export interface StructuredJob {
   applicationUrl: string
   description: string
   location: string
+  experience: string
+  employment?: string | string[]
+  workplace?: string
 }
 
 export async function retrieveStructuredJobs(career: URL, page: Page, employer: string,
@@ -89,14 +92,24 @@ export async function retrieveStructuredJobs(career: URL, page: Page, employer: 
               const key = routeKey(url)
               jobs.add(key)
               if (!expected || !ownership?.names.some(name => nameKey(org) === nameKey(name))) continue
-              const application = row.directApply === true ? key
-                : ownership.tiedApplication ? tiedApplication(nodes, expected) : undefined
+              const application = ownership.tiedApplication ? tiedApplication(nodes, expected)
+                : row.directApply === true ? key : undefined
               if (!application) continue
               const vacancyId = ownership.tiedApplication ? /-jid-(\d+)\/?$/.exec(expected.pathname)?.[1] : undefined
+              const places = Array.isArray(row.jobLocation) ? row.jobLocation : [row.jobLocation]
+              const locations = places.map(place => {
+                const address = object(object(place).address)
+                return [address.addressLocality, address.addressRegion, address.addressCountry]
+                  .filter(value => typeof value === 'string' && value.trim()).join(', ')
+              }).filter(Boolean)
               const record = { vacancyId, title: row.title.trim(), url: key, applicationUrl: application,
                 description: typeof row.description === 'string' ? row.description.slice(0, 20_000) : '',
-                location: typeof object(object(row.jobLocation).address).addressCountry === 'string'
-                  ? String(object(object(row.jobLocation).address).addressCountry).slice(0, 120) : '' }
+                location: [...new Set(locations)].join('; ').slice(0, 120),
+                experience: typeof row.experienceRequirements === 'string' ? row.experienceRequirements : '',
+                employment: typeof row.employmentType === 'string' ? row.employmentType
+                  : Array.isArray(row.employmentType) && row.employmentType.every(value => typeof value === 'string')
+                    ? row.employmentType : undefined,
+                workplace: row.jobLocationType === 'TELECOMMUTE' ? 'remote' : undefined }
               const prior = verified.get(key)
               if (prior && (prior.title !== record.title || prior.applicationUrl !== record.applicationUrl)) ambiguous.add(key)
               verified.set(key, record)

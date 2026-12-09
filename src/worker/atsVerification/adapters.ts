@@ -21,8 +21,12 @@ export interface Listing {
   id: unknown
   title: unknown
   application: unknown
+  posting?: unknown
   description?: unknown
   location?: unknown
+  employment?: unknown
+  workplace?: unknown
+  employerBoard?: unknown
 }
 export interface ListingPage {
   records: Listing[]
@@ -46,8 +50,11 @@ const api = (origin: string, path: string, token: string) => new URL(path + toke
 const row = (raw: unknown, id: string, title: string, ...urls: string[]): Listing => {
   const data = object(raw)
   const location = object(data.location)
+  const categories = object(data.categories)
   return { id: data[id], title: data[title], application: urls.map(key => data[key]).find(value => value != null),
-    location: object(data.categories).location ?? location.name ?? [location.city, location.country].filter(Boolean).join(', '),
+    posting: data.hostedUrl ?? data.jobUrl ?? data.absolute_url ?? data.postingUrl ?? data.jobAdUrl,
+    location: categories.location ?? (typeof data.location === 'string' ? data.location : location.name) ??
+      [location.city, location.region, location.country].filter(value => typeof value === 'string' && value.trim()).join(', '),
     description: data.descriptionPlain ?? data.content ?? data.description }
 }
 
@@ -90,7 +97,10 @@ const lever: Adapter = {
   },
   parse(payload) {
     if (!Array.isArray(payload) || payload.length > PAGE_SIZE) return
-    return { records: payload.map(job => row(job, 'id', 'text', 'applyUrl', 'hostedUrl')),
+    return { records: payload.map(job => ({
+      ...row(job, 'id', 'text', 'applyUrl', 'hostedUrl'),
+      employment: object(object(job).categories).commitment, workplace: object(job).workplaceType,
+    })),
       count: payload.length, done: payload.length === 0 }
   },
   application(url, board, id) {
@@ -126,7 +136,8 @@ const ashby: Adapter = {
           if (!rest.length && this.application(url, board, candidate ?? '')) id = candidate
         } catch { /* Invalid job URL does not provide an identifier. */ }
       }
-      return { ...row(job, 'id', 'title', 'applyUrl'), id, title, application: applyUrl, location: object(job).location }
+      return { ...row(job, 'id', 'title', 'applyUrl'), id, title, application: applyUrl, location: object(job).location,
+        employment: object(job).employmentType, workplace: object(job).workplaceType }
     })
     return { records, count: listed.length, done: true }
   },
@@ -155,7 +166,10 @@ const smartrecruiters: Adapter = {
     const total = integer(totalFound)
     if (!Array.isArray(content) || reportedOffset !== offset || total === undefined || content.length > PAGE_SIZE ||
         offset + content.length > total) return
-    return { records: content.map(job => row(job, 'id', 'name', 'applyUrl', 'jobAdUrl', 'postingUrl')),
+    return { records: content.map(job => ({
+      ...row(job, 'id', 'name', 'applyUrl', 'jobAdUrl', 'postingUrl'),
+      employment: object(object(job).typeOfEmployment).label, employerBoard: object(object(job).company).identifier,
+    })),
       count: content.length, total, done: offset + content.length === total }
   },
   detail(board, id) {

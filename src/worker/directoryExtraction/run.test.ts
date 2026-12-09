@@ -89,7 +89,8 @@ it('publishes only the reviewed board after the complete pagination contract', a
     .mockResolvedValueOnce(apiJson([]))
   const output = await extractDirectory([fi], [], { timestamp, transport, hostGap: 0 })
   expect(output.jobs).toMatchObject([{ sourceId: 'directory-ats-lever-comp-fi', sourceJobId: leverId,
-    employer: 'Fi', employerApplyUrl: 'https://jobs.lever.co/epifi/' + leverId + '/apply', allowedCountries: ['India'] }])
+    employer: 'Fi', employerApplyUrl: 'https://jobs.lever.co/epifi/' + leverId + '/apply', allowedCountries: [], location: 'Bengaluru, India',
+    employmentType: 'unspecified', workArrangement: 'unspecified', remoteEligibility: 'unspecified' }])
   expect(output.companies[0]).toMatchObject({ status: 'complete_with_listings', publishable: 1, paginationVerified: true })
   const [job] = output.jobs
   expect(selectDirectoryJobs([job], [{ ...job, id: 'registered-job', sourceId: 'src-registered',
@@ -140,13 +141,15 @@ it('matches a reviewed first-party vacancy ID to its exact application workflow'
   const target = { id: 'comp-tietoevry', name: 'Tietoevry', url: 'https://www.tietoevry.com/en/careers/', registrySources: [] }
   const detail = (id: string, vacancy = id) => html('<script type="application/ld+json">' + JSON.stringify({
     '@type': 'JobPosting', title: 'Junior Software Engineer', url: `${host}/job/engineer-jid-${id}`,
-    hiringOrganization: { name: 'Tieto' },
+    hiringOrganization: { name: 'Tieto' }, employmentType: ['Full-time'],
+    jobLocation: [{ address: { addressLocality: 'Pune, India' } }],
   }) + `</script><a href="/Workflow?vacancyId=${vacancy}&amp;workflowId=${leverId}">Apply</a>`)
   const transport = vi.fn<Transport>().mockResolvedValueOnce(html('<a href="/job/engineer-jid-10">A</a><a href="/job/engineer-jid-20">B</a>'))
     .mockResolvedValueOnce(detail('10')).mockResolvedValueOnce(detail('20'))
   const ready = await extractDirectory([target], [], { timestamp, transport, hostGap: 0 })
   expect(ready.jobs).toHaveLength(2)
-  expect(ready.jobs[0]).toMatchObject({ employer: 'Tietoevry', sourceJobId: '10',
+  expect(ready.jobs[0]).toMatchObject({ employer: 'Tietoevry', sourceJobId: '10', employmentType: 'full_time',
+    location: 'Pune, India', allowedCountries: [], workArrangement: 'unspecified', remoteEligibility: 'unspecified',
     employerApplyUrl: `${host}/Workflow?vacancyId=10&workflowId=${leverId}`, sourceId: 'directory-structured-comp-tietoevry' })
   const [job] = ready.jobs
   expect(selectDirectoryJobs([job], [{ ...job, originalSourceUrl: host + '/job/renamed-jid-10' }])).toEqual([job])
@@ -154,4 +157,37 @@ it('matches a reviewed first-party vacancy ID to its exact application workflow'
   transport.mockReset().mockResolvedValueOnce(html('<a href="/job/engineer-jid-10">A</a><a href="/job/engineer-jid-20">B</a>'))
     .mockResolvedValueOnce(detail('10')).mockResolvedValueOnce(detail('20', '99'))
   expect((await extractDirectory([target], [], { timestamp, transport, hostGap: 0 })).jobs).toEqual([])
+})
+
+it('retains sourced ATS attributes and posting URLs without deriving authorization from a location', async () => {
+  const posted = 'https://jobs.lever.co/epifi/' + leverId
+  const transport = vi.fn<Transport>().mockResolvedValueOnce(html(''))
+    .mockResolvedValueOnce(apiJson([{ id: leverId, text: 'Software Engineer',
+      description: '<script>Must have 8 years of experience</script><p>We have operated for 20 years.</p>' +
+        '<ul><li>Must have 1–2 years of software engineering experience.</li></ul>',
+      categories: { commitment: 'Full-time', location: 'Bengaluru, India' }, workplaceType: 'remote',
+      hostedUrl: posted + '?tracking=excluded', applyUrl: posted + '/apply?token=excluded',
+    }])).mockResolvedValueOnce(apiJson([]))
+  const { jobs: [job] } = await extractDirectory([fi], [], { timestamp, transport, hostGap: 0 })
+  expect(job).toMatchObject({ employer: 'Fi', originalSourceUrl: posted, employerApplyUrl: posted + '/apply',
+    employmentType: 'full_time', workArrangement: 'remote', remoteEligibility: 'unspecified',
+    location: 'Bengaluru, India', allowedCountries: [], experienceLevel: '1_to_2_yoe',
+    eligibility: { sourceQuote: 'Must have 1–2 years of software engineering experience',
+      maxExperienceYearsRequired: 2, acceptsFreshers: false } })
+  expect(job.description).not.toContain('8 years')
+  expect(job.description).toContain('20 years')
+})
+
+it('does not infer employment, arrangement or numeric requirements from job titles and company prose', async () => {
+  const posted = 'https://jobs.lever.co/epifi/' + leverId + '/apply'
+  const transport = vi.fn<Transport>().mockResolvedValueOnce(html(''))
+    .mockResolvedValueOnce(apiJson([{ id: leverId, text: 'Senior Remote Platform Engineer',
+      descriptionPlain: 'Our team has 20 years of engineering experience.', applyUrl: posted }]))
+    .mockResolvedValueOnce(apiJson([]))
+  const { jobs: [job] } = await extractDirectory([fi], [], { timestamp, transport, hostGap: 0 })
+  expect(job).toMatchObject({ originalSourceUrl: posted, employerApplyUrl: posted,
+    employmentType: 'unspecified', workArrangement: 'unspecified', remoteEligibility: 'unspecified',
+    experienceLevel: 'experience_not_specified', isExperienceUnspecified: true, location: 'unspecified',
+    eligibility: { sourceQuote: '', acceptsFreshers: false, accepts2026Grads: false } })
+  expect(job.eligibility.maxExperienceYearsRequired).toBeUndefined()
 })

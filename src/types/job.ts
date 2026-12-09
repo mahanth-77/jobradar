@@ -29,17 +29,20 @@ export type EmploymentType =
   | 'internship'
   | 'graduate_program'
   | 'apprenticeship'
+  | 'unspecified'
 
 export type WorkArrangement =
   | 'on_site'
   | 'hybrid'
   | 'remote'
+  | 'unspecified'
 
 export type RemoteEligibility =
   | 'india_only'
   | 'open_worldwide'
   | 'restricted_regions'
   | 'not_remote'
+  | 'unspecified'
 
 export type VerificationStatus =
   | 'Verified'

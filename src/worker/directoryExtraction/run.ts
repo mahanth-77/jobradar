@@ -1,13 +1,12 @@
 import { createHash } from 'node:crypto'
 import { sameJobRequisition } from '../../services/storage/jobIdentity'
-import { sanitizeHtmlContent } from '../../services/connectors/greenhouseConnector'
 import type { JobListing } from '../../types/job'
 import type { CompanyScanResult } from '../../services/connectors/discoveryEngineCore'
-import { evaluateCandidateEligibility } from '../../services/verification/eligibilityClassifier'
 import { isSoftwareEngineeringRole } from '../../services/verification/roleClassifier'
 import { followCareerPage, verifyTargets, type VerificationTarget } from '../atsVerification/verify'
 import { reportUrl, inspectPage } from '../careerRecon/evidence'
 import { createPageReader, safeUrl, type Transport } from '../careerRecon/transport'
+import { cleanDescription, employmentAttributes, experienceAttributes } from './attributes'
 import { retrieveStructuredJobs, type StructuredJob } from './structured'
 import { ownsBoard, reviewedBoard, structuredEntry, structuredOwnership } from './ownership'
 import { parseHtmlIndex, type IndexDefinition, type IndexJob } from './htmlIndex'
@@ -40,30 +39,19 @@ interface CompanyExtraction {
   reason?: string
 }
 
-function normalize(job: IndexJob & { description?: string; applicationUrl?: string }, target: Pick<VerificationTarget, 'id' | 'name'>,
-  timestamp: string, sourceId: string, evidence: string): JobListing | undefined {
+function normalize(job: IndexJob & { description?: string; applicationUrl?: string; employment?: unknown; workplace?: unknown },
+  target: Pick<VerificationTarget, 'id' | 'name'>, timestamp: string, sourceId: string, evidence: string): JobListing | undefined {
   if (!job.title.trim() || job.title.length > 300) return
-  const description = sanitizeHtmlContent(job.description)
+  const description = cleanDescription(job.description)
   const role = isSoftwareEngineeringRole(job.title, undefined, description)
   if (!role.isSoftwareEngineering || role.category === 'non_technical') return
-  const experience = job.experience.replace(/^Exp\.\s*/i, '').replace(/^NA$/i, '')
-  const eligibility = evaluateCandidateEligibility(job.title, [experience, description].filter(Boolean).join(' '))
-  const countries: Record<string, string> = { IN: 'India', India: 'India', US: 'United States', USA: 'United States', UK: 'United Kingdom',
-    Canada: 'Canada', Australia: 'Australia', Singapore: 'Singapore' }
-  const country = countries[job.location.split(',').at(-1)?.trim() ?? '']
   return {
     id: 'job-' + sourceId + ':' + job.id, sourceId, sourceJobId: job.id, sourceName: target.name + ' (careers)',
     employer: target.name, title: job.title, category: role.category, description: description.slice(0, 360),
-    experienceLevel: eligibility.level, experienceLabel: eligibility.label,
-    isExperienceUnspecified: eligibility.isUnspecified, fresherCategory: eligibility.fresherCategory,
-    employmentType: eligibility.fresherCategory === 'eligible_internship' ? 'internship'
-      : eligibility.accepts2026 && eligibility.maxExperienceYears === 0 ? 'graduate_program' : 'full_time',
-    eligibility: { summary: eligibility.summary, sourceQuote: eligibility.sourceQuote,
-      accepts2026Grads: eligibility.accepts2026, acceptsFreshers: eligibility.acceptsFreshers,
-      maxExperienceYearsRequired: eligibility.maxExperienceYears },
-    // The source does not certify remote eligibility.
-    workArrangement: 'on_site', remoteEligibility: 'not_remote',
-    location: country ?? (job.location || 'Not specified'), allowedCountries: country ? [country] : [],
+    ...experienceAttributes(job.experience, description),
+    ...employmentAttributes(job.employment, job.workplace),
+    // Physical location is neither work arrangement nor right-to-work evidence.
+    location: job.location.trim() || 'unspecified', allowedCountries: [],
     originalSourceUrl: job.url, employerApplyUrl: job.applicationUrl ?? job.url, destinationType: 'exact_job_page',
     applyDestinationType: 'exact_job_page', isSampleData: false, firstDiscoveredAt: timestamp,
     lastCheckedAt: timestamp, lastChangedAt: timestamp, verificationStatus: 'Verified', tags: [],
@@ -188,17 +176,8 @@ export async function extractDirectory(targets: VerificationTarget[], companySca
     onVerifiedListings: (target, board, career, listings) => {
       if (!ownsBoard(target, career, board)) return
       const sourceId = `directory-ats-${board.provider.name}-${target.id}`
-      const accepted = listings.flatMap(listing => {
-        const original = new URL(listing.applicationUrl)
-        if (board.provider.name === 'lever' || board.provider.name === 'ashby') {
-          original.pathname = original.pathname.replace(/\/(?:apply|application)\/?$/, '')
-        } else if (board.provider.name === 'smartrecruiters') {
-          original.hostname = 'jobs.smartrecruiters.com'
-          original.pathname = `/${board.token.toLowerCase()}/${listing.id}`
-        } else if (board.provider.name === 'greenhouse') original.hostname = 'job-boards.greenhouse.io'
-        return normalize({ ...listing, url: original.href, experience: '' }, target, options.timestamp, sourceId,
-          'Verified public ATS listing from the reviewed employer board.') ?? []
-      })
+      const accepted = listings.flatMap(listing => normalize({ ...listing, url: listing.postingUrl, experience: '' },
+        target, options.timestamp, sourceId, 'Verified public ATS listing from the reviewed employer board.') ?? [])
       jobs.push(...accepted)
       approvedAts.set(target.id, { sourceId, count: accepted.length })
     },
@@ -222,7 +201,7 @@ export async function extractDirectory(targets: VerificationTarget[], companySca
     const observed = structured.get(row.id)
     if (observed) {
       const sourceId = 'directory-structured-' + row.id
-      const accepted = observed.jobs.flatMap(job => normalize({ ...job, experience: '',
+      const accepted = observed.jobs.flatMap(job => normalize({ ...job,
         id: job.vacancyId ?? createHash('sha256').update(job.url).digest('hex') }, row, options.timestamp, sourceId,
         'Exact public application corroborated by the employer index and structured job detail.') ?? [])
       jobs.push(...accepted)
