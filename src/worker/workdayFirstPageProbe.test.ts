@@ -1,0 +1,60 @@
+import { describe, expect, it, vi } from 'vitest'
+import { probeWorkdayFirstPages } from './workdayFirstPageProbe'
+
+const ids = ['src-workday-nvidia', 'src-workday-adobe']
+
+describe('Workday first-page isolation probe', () => {
+  it('makes exactly one first-page request per source, sequentially, without retries', async () => {
+    const fetcher = vi.fn<typeof fetch>()
+      .mockResolvedValueOnce(new Response(null, { status: 429 }))
+      .mockResolvedValueOnce(Response.json({ total: 0, jobPostings: [] }))
+    const report = await probeWorkdayFirstPages({
+      sourceIds: ids, intervalMs: 5_000, customFetch: fetcher, sleep: async () => {},
+    })
+    expect(fetcher).toHaveBeenCalledTimes(2)
+    expect(fetcher.mock.calls.map(([, init]) => JSON.parse(String(init?.body)))).toEqual([
+      { appliedFacets: {}, limit: 1, offset: 0, searchText: '' },
+      { appliedFacets: {}, limit: 1, offset: 0, searchText: '' },
+    ])
+    expect(report.results.map(result => result.outcome)).toEqual(['rate_limited', 'success'])
+    expect(report.requestCount).toBe(2)
+  })
+
+  it('does not expose URLs, response bodies, or raw header values', async () => {
+    const fetcher = vi.fn<typeof fetch>().mockResolvedValueOnce(new Response(
+      JSON.stringify({ total: 0, jobPostings: [] }),
+      { status: 200, headers: { 'x-request-id': 'secret-value', server: 'edge' } },
+    ))
+    const report = await probeWorkdayFirstPages({
+      sourceIds: [ids[0]], intervalMs: 5_000, customFetch: fetcher,
+    })
+    const serialized = JSON.stringify(report)
+    expect(serialized).not.toMatch(/https:\/\/|secret-value|edge|jobPostings/)
+    expect(report.results[0].headersPresent).toMatchObject({ server: true, 'x-request-id': true })
+  })
+
+  it('rejects duplicate, unapproved, or overly fast selections before fetching', async () => {
+    const fetcher = vi.fn<typeof fetch>()
+    await expect(probeWorkdayFirstPages({
+      sourceIds: [ids[0], ids[0]], intervalMs: 5_000, customFetch: fetcher,
+    })).rejects.toThrow()
+    await expect(probeWorkdayFirstPages({
+      sourceIds: ['unknown'], intervalMs: 5_000, customFetch: fetcher,
+    })).rejects.toThrow()
+    await expect(probeWorkdayFirstPages({
+      sourceIds: [ids[0]], intervalMs: 1_000, customFetch: fetcher,
+    })).rejects.toThrow()
+    expect(fetcher).not.toHaveBeenCalled()
+  })
+
+  it('classifies a request timeout without leaking the exception', async () => {
+    const fetcher = vi.fn<typeof fetch>().mockRejectedValueOnce(
+      new DOMException('timed out', 'TimeoutError')
+    )
+    const report = await probeWorkdayFirstPages({
+      sourceIds: [ids[0]], intervalMs: 5_000, customFetch: fetcher,
+    })
+    expect(report.results[0].outcome).toBe('timeout')
+    expect(JSON.stringify(report)).not.toContain('timed out')
+  })
+})
