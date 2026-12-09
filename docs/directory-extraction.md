@@ -11,6 +11,8 @@ The daily scanner previously contacted only verified registry connectors. Stage-
 
 The supplemental network pass is capped at eight minutes, uses six board workers, enforces the existing per-host pacing and deferral, and respects the shared TLS, public-DNS, byte and timeout rules. No browser runtime or paid service is added to scheduled scans. The workflow continues on the existing standard GitHub-hosted runner with a 55-minute total budget. No HTML or raw unreviewed records are retained.
 
+The worker discards the entire supplemental result on an exception or budget expiry, including jobs collected before cancellation. It continues to publish the registered scan and retained catalog. The manifest records `directoryExtractionRun.status` as `failed` or `timed_out` and uses `not_checked` for supplemental rows without a completed pass. Historical verification dates and the counts of retained published jobs remain visible. Registered outcomes are still available in the normal directory accounting.
+
 The published manifest gains per-company extraction status, redacted mechanism, verified listing count, eligible nonduplicate publishable count, active rows present in the snapshot (including retained rows), pagination evidence, failure reason, and last successful observation. The existing directory registry counters remain governed by verified source attribution. Supplemental records use a stable exact requisition ID. The pass suppresses exact URLs already owned by another source, and always uses upsert without absence-based closure. A partial index may require separate retirement evidence for stale jobs.
 
 ## Live evidence and limitations

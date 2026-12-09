@@ -119,6 +119,7 @@ export function selectDirectoryJobs(incoming: JobListing[], catalog: JobListing[
 export async function extractDirectory(targets: VerificationTarget[], companyScans: CompanyScanResult[], options: {
   timestamp: string; signal?: AbortSignal; transport?: Transport; hostGap?: number; maxPages?: number; maxDetails?: number; structuredDetails?: number
 }) {
+  options.signal?.throwIfAborted()
   const read = createPageReader(options.transport, options.hostGap, options.signal)
   const jobs: JobListing[] = []
   const bySource = new Map(companyScans.map(scan => [scan.sourceId, scan]))
@@ -168,6 +169,7 @@ export async function extractDirectory(targets: VerificationTarget[], companySca
     }
   }
 
+  options.signal?.throwIfAborted()
   const structured = new Map<string, { count: number; jobs: StructuredJob[] }>()
   const approvedAts = new Map<string, { sourceId: string; count: number }>()
   const verified = await verifyTargets(candidates.filter(target => !results.has(target.id)), {
@@ -244,5 +246,8 @@ export async function extractDirectory(targets: VerificationTarget[], companySca
   }
 
   const companies = targets.map(target => results.get(target.id)!)
+  // Cancellation invalidates the supplemental batch as a whole, including
+  // records accumulated before the deadline.
+  options.signal?.throwIfAborted()
   return { jobs, companies }
 }

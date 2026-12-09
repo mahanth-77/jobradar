@@ -191,3 +191,19 @@ it('does not infer employment, arrangement or numeric requirements from job titl
     eligibility: { sourceQuote: '', acceptsFreshers: false, accepts2026Grads: false } })
   expect(job.eligibility.maxExperienceYearsRequired).toBeUndefined()
 })
+
+
+it('rejects the whole supplemental pass on cancellation after accumulating a verified listing', async () => {
+  const controller = new AbortController()
+  const cancelled = new Error('supplemental cancelled')
+  const transport = vi.fn<Transport>()
+    .mockResolvedValueOnce(html('<section id="job-listing">' +
+      row('Junior Backend Engineer', 'https://apply.workable.com/j/012345678A') + '</section>'))
+    .mockImplementationOnce(async () => {
+      controller.abort(cancelled)
+      return html('')
+    })
+  await expect(extractDirectory([tiger, custom], [], { timestamp, transport, hostGap: 0, signal: controller.signal }))
+    .rejects.toBe(cancelled)
+  expect(transport).toHaveBeenCalledTimes(2)
+})
