@@ -1,0 +1,90 @@
+name: Directory extraction diagnostic (artifact only)
+on:
+  workflow_dispatch:
+    inputs:
+      head_sha:
+        description: Exact current PR 91 head SHA
+        required: true
+        type: string
+      mode:
+        description: Focused subset or inventory-wide scan
+        required: true
+        default: focused
+        type: choice
+        options: [focused, full]
+      company_ids:
+        description: Comma-separated canonical IDs in focused mode (1–25)
+        default: comp-foundever
+        type: string
+      prior_run:
+        description: Optional earlier directory diagnostic Actions run ID
+        type: string
+permissions:
+  contents: read
+  pull-requests: read
+  actions: read
+concurrency:
+  group: directory-diagnostic-pr-91
+  cancel-in-progress: false
+jobs:
+  diagnostic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Verify dispatch ref is the current PR head
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REQUESTED_SHA: ${{ inputs.head_sha }}
+          EVENT_SHA: ${{ github.sha }}
+          EVENT_REF: ${{ github.ref }}
+        run: |
+          set -euo pipefail
+          [[ "$REQUESTED_SHA" =~ ^[a-f0-9]{40}$ && "$EVENT_SHA" == "$REQUESTED_SHA" ]]
+          gh api "repos/$GITHUB_REPOSITORY/pulls/91" | jq -e \
+            --arg repo "$GITHUB_REPOSITORY" --arg sha "$REQUESTED_SHA" --arg ref "$EVENT_REF" \
+            '.state == "open" and .head.repo.full_name == $repo and .head.sha == $sha and ("refs/heads/" + .head.ref) == $ref' >/dev/null
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ inputs.head_sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: 22.23.3
+          cache: npm
+      - run: npm ci
+      - name: Download optional prior diagnostic
+        if: inputs.prior_run != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PRIOR_RUN: ${{ inputs.prior_run }}
+        run: |
+          set -euo pipefail
+          [[ "$PRIOR_RUN" =~ ^[0-9]+$ ]]
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$PRIOR_RUN" | jq -e \
+            '.path == ".github/workflows/directory-diagnostic.yml" and .event == "workflow_dispatch"' >/dev/null
+          gh run download "$PRIOR_RUN" --repo "$GITHUB_REPOSITORY" --name directory-diagnostic --dir "$RUNNER_TEMP/prior-directory"
+      - name: Extract directory evidence
+        env:
+          MODE: ${{ inputs.mode }}
+          COMPANY_IDS: ${{ inputs.company_ids }}
+          PRIOR_RUN: ${{ inputs.prior_run }}
+          REQUESTED_SHA: ${{ inputs.head_sha }}
+        run: |
+          set -euo pipefail
+          [[ "$(git rev-parse HEAD)" == "$REQUESTED_SHA" ]]
+          if [[ "$MODE" == focused ]]; then
+            export DIRECTORY_DIAGNOSTIC_IDS="$COMPANY_IDS"
+          fi
+          if [[ -n "$PRIOR_RUN" ]]; then
+            export DIRECTORY_DIAGNOSTIC_PRIOR="$RUNNER_TEMP/prior-directory/diagnostic.json"
+          fi
+          timeout 9m node --import tsx src/worker/directoryDiagnosticCli.ts "$RUNNER_TEMP/directory-diagnostic"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: directory-diagnostic
+          path: |
+            ${{ runner.temp }}/directory-diagnostic/diagnostic.json
+            ${{ runner.temp }}/directory-diagnostic/summary.md
+          if-no-files-found: warn
+          retention-days: 7
