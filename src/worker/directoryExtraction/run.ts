@@ -31,6 +31,7 @@ interface CompanyExtraction {
   mechanism?: string
   strategy: 'registered_connector' | 'public_ats' | 'configured_html' | 'structured_detail'
   platform?: string
+  diagnosticAts?: { providers: string[]; listingsVerified: boolean; ownership: 'verified' | 'rejected' | 'not_evaluated' }
   listingScope?: 'india_category'
   listingPagesVerified?: number
   listingIndexComplete?: boolean
@@ -130,7 +131,7 @@ export function selectDirectoryJobs(incoming: JobListing[], catalog: JobListing[
 }
 
 export async function extractDirectory(targets: VerificationTarget[], companyScans: CompanyScanResult[], options: {
-  timestamp: string; signal?: AbortSignal; transport?: Transport; hostGap?: number; maxPages?: number; maxDetails?: number; structuredDetails?: number; priorReports?: unknown[]
+  timestamp: string; signal?: AbortSignal; transport?: Transport; hostGap?: number; maxPages?: number; maxDetails?: number; structuredDetails?: number; priorReports?: unknown[]; diagnostic?: boolean
 }) {
   options.signal?.throwIfAborted()
   const read = createPageReader(options.transport, options.hostGap, options.signal)
@@ -270,6 +271,8 @@ export async function extractDirectory(targets: VerificationTarget[], companySca
       detailsAttempted: row.detailsAttempted, detailsVerified: row.detailsVerified, failure: row.failure,
       platform: row.adapter ?? (row.providers.length === 1 ? row.providers[0] : undefined), status,
       listings: row.uniqueListings, publishable: approved?.jobs.length ?? 0, sourceId: approved?.sourceId, paginationVerified: row.paginationVerified,
+      ...(options.diagnostic ? { diagnosticAts: { providers: row.providers, listingsVerified: row.listingsVerified,
+        ownership: approved ? 'verified' : complete && row.listingsVerified ? 'rejected' : 'not_evaluated' } } : {}),
       lastAttemptRestricted: restricted || undefined,
       lastSuccessfulVerification: row.listingScope ? (approved ? options.timestamp : undefined)
         : complete || row.listingsVerified ? options.timestamp : undefined,

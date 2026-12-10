@@ -22,3 +22,9 @@ The manifest records `listingScope: india_category`. A complete category is limi
 | iCIMS | 6 | AMD, Booking.com, Arm, MSCI, Aon, Charles Schwab. The sampled pages exposed candidate UI, regional portals, login links, or scripts. No reusable, bounded listing and application contract was verified. |
 | SAP SuccessFactors | 5 | Moody's, Dolby, Atos, Foundever, Swiss Re. Foundever's first-party careers page exposed the public [India category](https://jobs.foundever.com/go/India-Locations/9247200/). The SAP OData integration requires [recruiting permissions](https://help.sap.com/docs/SAP_SUCCESSFACTORS_RECRUITING/8477193265ea4172a1dda118505ca631/9f128f19419b464e87ccc291f8e80515.html). |
 | Taleo | 3 | Societe Generale, Optum, UnitedHealth Group. The documented optional [candidate RSS feed](https://docs.oracle.com/en/cloud/saas/taleo-enterprise/24b/otcug/implementing-career-section.pdf#page=289) returns up to ten jobs. No suitable full listing contract was verified for the observed boards. |
+
+## Live directory diagnostic
+
+The manually triggered **Directory extraction diagnostic (artifact only)** workflow runs the directory extractor with the normal pinned transport and an eight-minute deadline. It uses the canonical inventory and skips registered-connector companies. The artifact contains counts and sanitized evidence with no job payloads or feed writes.
+
+GitHub requires a workflow file to exist on the default branch before it accepts manual dispatch. Once this workflow is registered there, choose the PR #91 head branch in **Run workflow**, enter its exact head SHA, and choose `focused` with 1–25 canonical IDs or `full` for the inventory. Set `prior_run` to an earlier run ID of this workflow to resume valid SuccessFactors progress. Download the `directory-diagnostic` artifact from the run page. Retention is seven days. A failed or timed-out pass reports the selected companies whose attempt state is unknown.
