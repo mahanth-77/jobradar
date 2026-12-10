@@ -161,13 +161,14 @@ export async function verifySuccessFactors(scope: URL, names: string[], options:
     const parsed = parseListings(page, scope, rows.length)
     if (!parsed || total !== undefined && parsed.total !== total) return incomplete('listing', 'successfactors_invalid_listing_contract')
     total = parsed.total
-    for (const row of parsed.rows) {
+    for (let index = 0; index < parsed.rows.length; index++) {
+      const row = parsed.rows[index]
       const firstOffset = ids.get(row.id)
       if (firstOffset !== undefined) {
         const idHash = createHash('sha256').update(row.id).digest('hex').slice(0, 16)
-        return incomplete('listing', 'duplicate_listing_id', { idHash, firstOffset, duplicateOffset: rows.length })
+        return incomplete('listing', 'duplicate_listing_id', { idHash, firstOffset, duplicateOffset: rows.length + index })
       }
-      ids.set(row.id, rows.length)
+      ids.set(row.id, rows.length + index)
       rows.push(row)
     }
     pages++
