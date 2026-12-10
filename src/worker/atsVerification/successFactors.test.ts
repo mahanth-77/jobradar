@@ -59,6 +59,10 @@ it.each([
   const published = vi.fn()
   const report = await verifyTargets([target], { hostGap: 0, transport: transportWith(...pages), onVerifiedScopedListings: published })
   expect(report.results[0]).toMatchObject({ state: 'INCOMPLETE', reason })
+  if (_name === 'duplicate requisition') expect(report.results[0].failure).toMatchObject({
+    phase: 'listing', reason: 'duplicate_listing_id',
+    duplicateListing: { idHash: expect.stringMatching(/^[a-f0-9]{16}$/), firstOffset: 0, duplicateOffset: 1 },
+  })
   if (_name === 'failed detail after a valid one') expect(published).toHaveBeenCalledWith(target,
     [expect.objectContaining({ id: '101' })], expect.any(URL))
   else expect(published).not.toHaveBeenCalled()

@@ -57,8 +57,13 @@ export async function runDirectoryDiagnostic(options: {
     const target = candidates.find(candidate => candidate.id === id)
     let careerPage: string | undefined
     try { if (target) careerPage = reportUrl(safeUrl(target.url)) } catch { /* Omit unsafe URLs. */ }
+    const duplicate = row.failure?.duplicateListing
     const failure = row.failure && { phase: row.failure.phase, reason: reasonCode(row.failure.reason),
-      status: row.failure.status }
+      status: row.failure.status,
+      duplicateListing: duplicate && /^[a-f0-9]{16}$/.test(duplicate.idHash) &&
+        Number.isInteger(duplicate.firstOffset) && duplicate.firstOffset >= 0 &&
+        Number.isInteger(duplicate.duplicateOffset) && duplicate.duplicateOffset >= 0
+        ? duplicate : undefined }
     return { id, strategy, status, platform, careerPage, listingScope, listingIndexComplete, totalRequisitions,
       listingPagesVerified, detailsAttempted, detailsVerified, pendingDetails, successFactorsProgress, lastAttemptedAt,
       lastAttemptRestricted, paginationVerified, listings, failure, reason: reasonCode(row.reason),

@@ -26,6 +26,7 @@ export interface VerificationFailure {
   reason: string
   code?: string
   status?: number
+  duplicateListing?: { idHash: string; firstOffset: number; duplicateOffset: number }
 }
 
 interface VerificationResult extends Omit<VerificationTarget, 'url' | 'aliases' | 'officialWebsite' | 'careersVerified'> {
