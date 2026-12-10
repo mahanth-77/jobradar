@@ -117,7 +117,7 @@ export async function verifySuccessFactors(scope: URL, names: string[], options:
   maxPages: number; maxDetails: number; now: number; previous?: unknown
 }, read: (url: URL, phase: 'listing' | 'detail', offset?: number) => Promise<Page>) {
   const records: VerifiedListing[] = []
-  const ids = new Set<string>()
+  const ids = new Map<string, { offset: number; row: number }>()
   const rows: Array<{ id: string; title: string; url: URL }> = []
   let url: URL | undefined = scope
   let total: number | undefined
@@ -161,9 +161,16 @@ export async function verifySuccessFactors(scope: URL, names: string[], options:
     const parsed = parseListings(page, scope, rows.length)
     if (!parsed || total !== undefined && parsed.total !== total) return incomplete('listing', 'successfactors_invalid_listing_contract')
     total = parsed.total
-    for (const row of parsed.rows) {
-      if (ids.has(row.id)) return incomplete('listing', 'duplicate_listing_id')
-      ids.add(row.id)
+    const offset = rows.length
+    for (const [index, row] of parsed.rows.entries()) {
+      const first = ids.get(row.id)
+      if (first) {
+        const reason = first.offset === offset ? 'duplicate_listing_id_within_page' : 'overlapping_listing_pages'
+        failure = { phase: 'listing', reason, duplicate: { requisitionId: row.id, firstOffset: first.offset,
+          repeatedOffset: offset, firstRow: first.row, repeatedRow: index + 1 } }
+        return finish('INCOMPLETE', reason)
+      }
+      ids.set(row.id, { offset, row: index + 1 })
       rows.push(row)
     }
     pages++

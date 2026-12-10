@@ -26,6 +26,7 @@ export interface VerificationFailure {
   reason: string
   code?: string
   status?: number
+  duplicate?: { requisitionId: string; firstOffset: number; repeatedOffset: number; firstRow: number; repeatedRow: number }
 }
 
 interface VerificationResult extends Omit<VerificationTarget, 'url' | 'aliases' | 'officialWebsite' | 'careersVerified'> {

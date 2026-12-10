@@ -48,7 +48,7 @@ it('publishes a complete observed SAP category through the existing directory no
 
 it.each([
   ['changed total', [index(101, 0), index(102, 1, 1)], 'successfactors_invalid_listing_contract'],
-  ['duplicate requisition', [index(101, 0), index(101, 1)], 'duplicate_listing_id'],
+  ['duplicate requisition', [index(101, 0), index(101, 1)], 'overlapping_listing_pages'],
   ['filtered pagination', [index(101, 0, 2, scope + '1/?q=engineering')], 'successfactors_invalid_listing_contract'],
   ['external pagination', [index(101, 0, 2, 'https://alternate.example.com' + scope + '1/')], 'successfactors_invalid_listing_contract'],
   ['different employer', [index(101, 0, 1), detail(101, { employer: 'Other' })], 'successfactors_invalid_job_identity_or_application'],
@@ -157,4 +157,29 @@ it('verifies 27 requisitions over three bounded scans and resets on a changed in
     previous = result.companies
   }
   expect(allIds.size).toBe(27)
+})
+
+it.each([false, true])('reports exact duplicate positions (within page: %s) without requesting details', async within => {
+  const first = index(101, 0)
+  const row = first.body.match(/<tr class="data-row">[\s\S]*?<\/tr>/)![0]
+  const transport = within ? transportWith(html(first.body.replace('1 – 1', '1 – 2')
+    .replace('</table>', row + '</table>'))) : transportWith(first, index(101, 1))
+  const publish = vi.fn()
+  const result = await verifyTargets([target], { transport, hostGap: 0, onVerifiedScopedListings: publish })
+  expect(result.results[0]).toMatchObject({ listingIndexComplete: false, detailsAttempted: 0,
+    pagesParsed: within ? 0 : 1, failure: { phase: 'listing',
+      reason: within ? 'duplicate_listing_id_within_page' : 'overlapping_listing_pages',
+      duplicate: { requisitionId: '101', firstOffset: 0, repeatedOffset: within ? 0 : 1,
+        firstRow: 1, repeatedRow: within ? 2 : 1 } },
+  })
+  expect(transport).toHaveBeenCalledTimes(within ? 2 : 3)
+  expect(publish).not.toHaveBeenCalled()
+})
+
+it('rejects an offset link that would skip a result', async () => {
+  const transport = transportWith(index(101, 0, 2, scope + '2/'))
+  const result = await verifyTargets([target], { transport, hostGap: 0 })
+  expect(result.results[0]).toMatchObject({ listingIndexComplete: false, detailsAttempted: 0,
+    reason: 'successfactors_invalid_listing_contract' })
+  expect(transport).toHaveBeenCalledTimes(2)
 })

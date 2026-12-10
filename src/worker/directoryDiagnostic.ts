@@ -7,7 +7,7 @@ import { extractDirectory, selectDirectoryJobs } from './directoryExtraction/run
 
 const budget = 8 * 60_000
 const notice = 'Diagnostic evidence from directory extraction. No jobs were published.'
-const safeReasons = new Set(('dns_failure connection_reset connection_failure tls_failure network_error timeout cancelled unsafe_dns unsafe_url host_rate_limited invalid_url unsafe_career_query redirect_limit_or_missing_location redirect_loop career_http_status career_restriction_marker retry_after deferred_after_recent_failure upstream_restricted upstream_http_status response_truncated unexpected_content_type restriction_marker no_documented_board no_supported_public_board_contract_from_observed_url ambiguous_board_evidence board_ownership_review_required conflicting_employer_board_claims successfactors_listing_unavailable successfactors_detail_unavailable successfactors_invalid_listing_contract successfactors_invalid_job_identity_or_application successfactors_detail_budget successfactors_verification_budget successfactors_index_limit successfactors_india_scope_verified duplicate_listing_id page_limit explicit_empty_scope explicit_empty_board empty_board listing_http_status invalid_listing_contract pagination_contract_satisfied single_response_contract_satisfied').split(' '))
+const safeReasons = new Set(('dns_failure connection_reset connection_failure tls_failure network_error timeout cancelled unsafe_dns unsafe_url host_rate_limited invalid_url unsafe_career_query redirect_limit_or_missing_location redirect_loop career_http_status career_restriction_marker retry_after deferred_after_recent_failure upstream_restricted upstream_http_status response_truncated unexpected_content_type restriction_marker no_documented_board no_supported_public_board_contract_from_observed_url ambiguous_board_evidence board_ownership_review_required conflicting_employer_board_claims successfactors_listing_unavailable successfactors_detail_unavailable successfactors_invalid_listing_contract successfactors_invalid_job_identity_or_application successfactors_detail_budget successfactors_verification_budget successfactors_index_limit successfactors_india_scope_verified duplicate_listing_id duplicate_listing_id_within_page overlapping_listing_pages page_limit explicit_empty_scope explicit_empty_board empty_board listing_http_status invalid_listing_contract pagination_contract_satisfied single_response_contract_satisfied').split(' '))
 const reasonCode = (reason?: string) => reason && (safeReasons.has(reason) || /^http_\d{3}$/.test(reason)
   ? reason : 'other_verification_outcome')
 
@@ -57,8 +57,14 @@ export async function runDirectoryDiagnostic(options: {
     const target = candidates.find(candidate => candidate.id === id)
     let careerPage: string | undefined
     try { if (target) careerPage = reportUrl(safeUrl(target.url)) } catch { /* Omit unsafe URLs. */ }
+    const repeated = row.failure?.duplicate
+    const duplicate = repeated && /^[1-9]\d{0,15}$/.test(repeated.requisitionId) &&
+      [repeated.firstOffset, repeated.repeatedOffset, repeated.firstRow, repeated.repeatedRow]
+        .every(value => Number.isSafeInteger(value) && value >= 0 && value <= 500)
+      ? { requisitionId: repeated.requisitionId, firstOffset: repeated.firstOffset, repeatedOffset: repeated.repeatedOffset,
+        firstRow: repeated.firstRow, repeatedRow: repeated.repeatedRow } : undefined
     const failure = row.failure && { phase: row.failure.phase, reason: reasonCode(row.failure.reason),
-      status: row.failure.status }
+      status: row.failure.status, duplicate }
     return { id, strategy, status, platform, careerPage, listingScope, listingIndexComplete, totalRequisitions,
       listingPagesVerified, detailsAttempted, detailsVerified, pendingDetails, successFactorsProgress, lastAttemptedAt,
       lastAttemptRestricted, paginationVerified, listings, failure, reason: reasonCode(row.reason),
