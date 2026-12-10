@@ -117,7 +117,7 @@ export async function verifySuccessFactors(scope: URL, names: string[], options:
   maxPages: number; maxDetails: number; now: number; previous?: unknown
 }, read: (url: URL, phase: 'listing' | 'detail', offset?: number) => Promise<Page>) {
   const records: VerifiedListing[] = []
-  const ids = new Set<string>()
+  const ids = new Map<string, number>()
   const rows: Array<{ id: string; title: string; url: URL }> = []
   let url: URL | undefined = scope
   let total: number | undefined
@@ -131,8 +131,8 @@ export async function verifySuccessFactors(scope: URL, names: string[], options:
   const finish = (state: 'BLOCKED' | 'UNAVAILABLE' | 'MANUAL_REVIEW' | 'INCOMPLETE' | 'ENDPOINT_ACCESSIBLE' |
     'LISTINGS_VERIFIED' | 'PAGINATION_VERIFIED', reason: string, complete = false) =>
     ({ state, reason, complete, pages, accessible, records, detailsAttempted, failure, listingIndexComplete, total, pendingDetails, progress })
-  const incomplete = (phase: 'listing' | 'detail', reason: string) => {
-    failure = { phase, reason }
+  const incomplete = (phase: 'listing' | 'detail', reason: string, duplicateListing?: { idHash: string; firstOffset: number; duplicateOffset: number }) => {
+    failure = { phase, reason, duplicateListing }
     return finish('INCOMPLETE', reason)
   }
   async function request(route: URL, phase: 'listing' | 'detail', offset?: number) {
@@ -162,8 +162,12 @@ export async function verifySuccessFactors(scope: URL, names: string[], options:
     if (!parsed || total !== undefined && parsed.total !== total) return incomplete('listing', 'successfactors_invalid_listing_contract')
     total = parsed.total
     for (const row of parsed.rows) {
-      if (ids.has(row.id)) return incomplete('listing', 'duplicate_listing_id')
-      ids.add(row.id)
+      const firstOffset = ids.get(row.id)
+      if (firstOffset !== undefined) {
+        const idHash = createHash('sha256').update(row.id).digest('hex').slice(0, 16)
+        return incomplete('listing', 'duplicate_listing_id', { idHash, firstOffset, duplicateOffset: rows.length })
+      }
+      ids.set(row.id, rows.length)
       rows.push(row)
     }
     pages++
