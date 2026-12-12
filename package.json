@@ -28,7 +28,7 @@
     "oxlint": "^1.81.0",
     "parse5": "^8.1.1",
     "tsx": "^4.23.15",
-    "typescript": "~6.0.2",
+    "typescript": "~7.0.2",
     "vite": "^8.4.0",
     "vitest": "^5.0.5",
     "wrangler": "^4.169.1"
