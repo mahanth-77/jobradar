@@ -20,6 +20,8 @@ export interface CompanyScanResult {
   /** Registered ATS platform from the source definition. Absent for injected non-registry connectors. */
   atsPlatform?: ATSPlatform
   itemsProcessed: number
+  /** The existing full-source sync gate certified coverage for this scan. */
+  fullSourceSync?: boolean
   relevantSWECount: number
   strictlyEligibleCount: number
   outcome: ScanOutcome
@@ -344,6 +346,7 @@ export class DiscoveryEngine {
         platform: connector.sourceInfo.type,
         atsPlatform: registeredSource?.platform,
         itemsProcessed: result.itemsProcessed,
+        fullSourceSync: isFullSourceSync,
         relevantSWECount: result.validListings.length,
         strictlyEligibleCount,
         outcome,

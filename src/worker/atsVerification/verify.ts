@@ -1,6 +1,9 @@
 import { inspectPage, reportUrl } from '../careerRecon/evidence'
-import { createPageReader, MAX_REDIRECTS, redirects, safeUrl, type Page, type Transport } from '../careerRecon/transport'
+import { createPageReader, MAX_REDIRECTS, redirects, safeUrl, transportFailure, type Page, type Transport } from '../careerRecon/transport'
 import { boardFromUrl, object, pageUrl, type Board, type Listing } from './adapters'
+
+import { firstParty } from '../directoryExtraction/ownership'
+import { successFactorsScope, verifySuccessFactors, type SuccessFactorsProgress } from './successFactors'
 
 const MAX_PAGES = 5
 const WORKERS = 6
@@ -13,9 +16,20 @@ export interface VerificationTarget {
   name: string
   url: string
   registrySources: string[]
+  aliases?: string[]
+  officialWebsite?: string
+  careersVerified?: boolean
 }
 
-interface VerificationResult extends Omit<VerificationTarget, 'url'> {
+export interface VerificationFailure {
+  phase: 'career' | 'listing' | 'detail'
+  reason: string
+  code?: string
+  status?: number
+  duplicate?: { requisitionId: string; firstOffset: number; repeatedOffset: number; firstRow: number; repeatedRow: number }
+}
+
+interface VerificationResult extends Omit<VerificationTarget, 'url' | 'aliases' | 'officialWebsite' | 'careersVerified'> {
   officialPage?: string
   finalCareerPage?: string
   endpoint?: string
@@ -29,15 +43,24 @@ interface VerificationResult extends Omit<VerificationTarget, 'url'> {
   listingsVerified: boolean
   paginationVerified: boolean
   completeness: 'complete' | 'partial' | 'inconclusive'
-  requests: Array<{ phase: 'career' | 'listing' | 'detail'; route: string; status?: number; offset?: number; retryAfter?: boolean }>
+  requests: Array<{ phase: 'career' | 'listing' | 'detail'; route: string; status?: number; offset?: number; retryAfter?: boolean; failure?: ReturnType<typeof transportFailure> }>
   uniqueListings: number
   pagesParsed: number
+  listingScope?: 'india_category'
+  listingIndexComplete?: boolean
+  totalRequisitions?: number
+  pendingDetails?: number
+  successFactorsProgress?: SuccessFactorsProgress
+  detailsAttempted?: number
+  detailsVerified?: number
+  failure?: VerificationFailure
 }
 
 function requestFailure(error: unknown): string {
   if (error instanceof TypeError && (error as NodeJS.ErrnoException).code === 'ERR_INVALID_URL') return 'invalid_url'
   const reason = error instanceof Error ? error.message : ''
-  return ['unsafe_url', 'unsafe_dns', 'host_rate_limited', 'timeout', 'cancelled'].includes(reason) ? reason : 'network_error'
+  return ['unsafe_url', 'unsafe_dns', 'host_rate_limited', 'timeout', 'cancelled', 'unsafe_career_query',
+    'redirect_limit_or_missing_location', 'redirect_loop'].includes(reason) ? reason : transportFailure(error).reason
 }
 
 function stateFor(reason: string, status?: number): State {
@@ -55,18 +78,84 @@ function recordId(listing: Listing): string | undefined {
   return id
 }
 
-function verifiedId(listing: Listing, board: Board): string | undefined {
+export interface VerifiedListing {
+  id: string
+  title: string
+  applicationUrl: string
+  postingUrl: string
+  description: string
+  location: string
+  employment?: string
+  workplace?: string
+}
+
+function validateListing(listing: Listing, board: Board): VerifiedListing | undefined {
   const id = recordId(listing)
-  if (!id || typeof listing.application !== 'string') return
+  if (!id || typeof listing.application !== 'string' ||
+      listing.employerBoard !== undefined && (typeof listing.employerBoard !== 'string' ||
+        listing.employerBoard.toLowerCase() !== board.token.toLowerCase())) return
   try {
-    if (board.provider.application(safeUrl(listing.application), board, id)) return id.toLowerCase()
+    const url = safeUrl(listing.application)
+    if (!board.provider.application(url, board, id)) return
+    // Validated provider routes identify the posting without query parameters.
+    url.search = ''
+    let postingUrl = url.href
+    if (typeof listing.posting === 'string') {
+      try {
+        const posting = safeUrl(listing.posting)
+        if (board.provider.application(posting, board, id)) {
+          posting.search = ''
+          postingUrl = posting.href
+        }
+      } catch { /* Keep the validated application URL as posting evidence. */ }
+    }
+    return { id: id.toLowerCase(), postingUrl, title: (listing.title as string).trim(), applicationUrl: url.href,
+      description: typeof listing.description === 'string' ? listing.description.slice(0, 20_000) : '',
+      location: typeof listing.location === 'string' ? listing.location.slice(0, 120) : '',
+      employment: typeof listing.employment === 'string' ? listing.employment : undefined,
+      workplace: typeof listing.workplace === 'string' ? listing.workplace : undefined }
   } catch { /* Unsafe application URL, even when supplied by a provider. */ }
+}
+
+export async function followCareerPage(start: URL, fetchPage: (url: URL) => Promise<Page>) {
+  const visited = new Set<string>()
+  let url = start
+  for (let hop = 0; ; hop++) {
+    if ([...url.searchParams.keys()].some(key =>
+      /(?:token|session|credential|password|secret|auth|signature|api[_-]?key|email|assertion)/i.test(key))) {
+      throw new Error('unsafe_career_query')
+    }
+    visited.add(url.href)
+    const page = await fetchPage(url)
+    if (!redirects.has(page.status)) return { url, page, redirectSources: [...visited].slice(0, -1).map(value => new URL(value)) }
+    if (hop >= MAX_REDIRECTS || !page.location?.trim()) throw new Error('redirect_limit_or_missing_location')
+    const next = safeUrl(page.location, url)
+    if (visited.has(next.href)) throw new Error('redirect_loop')
+    url = next
+  }
+}
+
+export interface BoardEvidence {
+  finalPage: Page
+  redirectSources: URL[]
+  links: URL[]
 }
 
 export async function verifyTargets(targets: VerificationTarget[], options: {
   transport?: Transport; signal?: AbortSignal; hostGap?: number
+  read?: ReturnType<typeof createPageReader>; maxPages?: number; maxDetails?: number
+  onVerifiedListings?: (target: VerificationTarget, board: Board, career: URL, listings: VerifiedListing[], evidence: BoardEvidence) => Promise<void> | void
+  scopedProgress?: ReadonlyMap<string, unknown>
+  onVerifiedScopedListings?: (target: VerificationTarget, listings: VerifiedListing[], scope: URL) => void
+  reviewedBoard?: (target: VerificationTarget, career: URL) => URL | undefined
+  careerEntry?: (target: VerificationTarget) => URL | undefined
+  preferStructured?: (target: VerificationTarget, career: URL) => boolean
+  onUnresolvedCareer?: (target: VerificationTarget, url: URL, page: Page) => Promise<void>
 } = {}) {
-  const read = createPageReader(options.transport, options.hostGap, options.signal)
+  const verifiedAt = new Date().toISOString()
+  const read = options.read ?? createPageReader(options.transport, options.hostGap, options.signal)
+  const maxPages = Number.isSafeInteger(options.maxPages) ? Math.min(40, Math.max(1, options.maxPages!)) : MAX_PAGES
+  const maxDetails = Number.isSafeInteger(options.maxDetails) ? Math.min(30, Math.max(0, options.maxDetails!)) : MAX_DETAILS
 
   async function verify(target: VerificationTarget): Promise<VerificationResult> {
     const { id, name, registrySources } = target
@@ -82,38 +171,38 @@ export async function verifyTargets(targets: VerificationTarget[], options: {
     const request = async (url: URL, phase: 'career' | 'listing' | 'detail', offset?: number) => {
       const entry: VerificationResult['requests'][number] = { phase, route: reportUrl(url), offset }
       result.requests.push(entry)
-      const response = await read(url)
-      entry.status = response.status
-      if (response.retryAfter) entry.retryAfter = true
-      return response
+      try {
+        const response = await read(url)
+        entry.status = response.status
+        if (response.retryAfter) entry.retryAfter = true
+        return response
+      } catch (error) {
+        entry.failure = transportFailure(error)
+        throw error
+      }
     }
 
     let career: URL
     let page: Page
+    let redirectSources: URL[]
     try {
-      career = safeUrl(target.url)
-      result.officialPage = reportUrl(career)
-      const visited = new Set<string>()
-      for (let hop = 0; ; hop++) {
-        if ([...career.searchParams.keys()].some(key =>
-          /(?:token|session|credential|password|secret|auth|signature|api[_-]?key|email|assertion)/i.test(key))) {
-          return finish('MANUAL_REVIEW', 'unsafe_career_query')
-        }
-        result.finalCareerPage = reportUrl(career)
-        visited.add(career.href)
-        page = await request(career, 'career')
-        if (!redirects.has(page.status)) break
-        if (hop >= MAX_REDIRECTS || !page.location?.trim()) return finish('MANUAL_REVIEW', 'redirect_limit_or_missing_location')
-        const next = safeUrl(page.location, career)
-        if (visited.has(next.href)) return finish('MANUAL_REVIEW', 'redirect_loop')
-        career = next
-      }
+      const start = safeUrl(target.url)
+      result.officialPage = reportUrl(start)
+      const response = await followCareerPage(options.careerEntry?.(target) ?? start, url => {
+        result.finalCareerPage = reportUrl(url)
+        return request(url, 'career')
+      })
+      career = response.url
+      page = response.page
+      redirectSources = response.redirectSources
     } catch (error) {
       const reason = requestFailure(error)
+      result.failure = { phase: 'career', reason, code: result.requests.at(-1)?.failure?.code }
       return finish(stateFor(reason), reason)
     }
     if (page.status !== 200) {
       const reason = page.status === 503 && page.retryAfter ? 'retry_after' : 'career_http_status'
+      result.failure = { phase: 'career', reason, status: page.status }
       return finish(stateFor(reason, page.status), reason)
     }
 
@@ -123,11 +212,53 @@ export async function verifyTargets(targets: VerificationTarget[], options: {
       if (board) boards.set(board.endpoint.href, board)
     }
     observe(career)
-    const evidence = inspectPage(page, career, observe)
+    const links = new Map<string, URL>()
+    const evidence = inspectPage(page, career, (url, kind) => {
+      observe(url)
+      if (kind === 'link' && boardFromUrl(url)) links.set(url.href, url)
+    })
     result.providers = [...new Set([...evidence.providers.map(provider => provider.name),
       ...[...boards.values()].map(board => board.provider.name)])].sort()
     if (evidence.classification === 'BLOCKED_OR_RESTRICTED') return finish('BLOCKED', 'career_restriction_marker')
+    if (options.preferStructured?.(target, career)) {
+      await options.onUnresolvedCareer?.(target, career, page)
+      return finish('MANUAL_REVIEW', 'structured_index_configured')
+    }
     if (page.truncated && !boardFromUrl(career)) return finish('MANUAL_REVIEW', 'career_response_truncated')
+    if (!boards.size) {
+      const reviewed = options.reviewedBoard?.(target, career)
+      if (reviewed) observe(reviewed)
+    }
+    if (!boards.size && firstParty(target, career) && redirectSources.every(url => firstParty(target, url))) {
+      const scope = successFactorsScope(career, page)
+      if (scope) {
+        result.adapter = 'sap_successfactors'
+        result.providers = [...new Set([...result.providers, result.adapter])].sort()
+        result.endpoint = reportUrl(scope)
+        result.listingScope = 'india_category'
+        const verified = await verifySuccessFactors(scope, [target.name, ...(target.aliases ?? [])], {
+          maxPages, maxDetails, now: Date.now(), previous: options.scopedProgress?.get(target.id),
+        }, request)
+        result.endpointAccessible = verified.accessible
+        result.pagesParsed = verified.pages
+        result.listingIndexComplete = verified.listingIndexComplete
+        result.totalRequisitions = verified.total
+        result.pendingDetails = verified.pendingDetails
+        result.successFactorsProgress = verified.progress
+        result.detailsAttempted = verified.detailsAttempted
+        result.detailsVerified = verified.records.length
+        result.failure = verified.failure
+        result.uniqueListings = verified.records.length
+        result.listingsVerified = verified.records.length > 0
+        result.paginationVerified = verified.state === 'PAGINATION_VERIFIED'
+        if (verified.complete) {
+          result.completeness = 'complete'
+        }
+        if (verified.listingIndexComplete && verified.records.length) options.onVerifiedScopedListings?.(target, verified.records, scope)
+        return finish(verified.state, verified.reason)
+      }
+    }
+    if (!boards.size) await options.onUnresolvedCareer?.(target, career, page)
     if (boards.size !== 1) return finish(boards.size ? 'MANUAL_REVIEW' : result.providers.length ? 'PROVIDER_DETECTED' : 'MANUAL_REVIEW',
       boards.size ? 'ambiguous_board_evidence' : result.providers.length ? 'no_supported_public_board_contract_from_observed_url' : 'no_documented_board')
 
@@ -137,12 +268,12 @@ export async function verifyTargets(targets: VerificationTarget[], options: {
     // families. Board ownership and registry enablement are independent.
     result.productionAdapterImplemented = true
     result.endpoint = reportUrl(board.endpoint)
-    const ids = new Set<string>()
+    const records = new Map<string, VerifiedListing>()
     const observedIds = new Set<string>()
     let detailRequests = 0
     let offset = 0
     let total: number | undefined
-    for (let index = 0; index < MAX_PAGES; index++) {
+    for (let index = 0; index < maxPages; index++) {
       let response: Page
       try {
         // A listing redirect can switch contracts or destinations. The adapter
@@ -175,7 +306,13 @@ export async function verifyTargets(targets: VerificationTarget[], options: {
       result.pagesParsed++
       if (index === 0) total = parsed.total
       if (parsed.total !== total) return finish('INCOMPLETE', 'listing_total_changed')
-      if (!parsed.count && !offset) return finish('ENDPOINT_ACCESSIBLE', 'empty_board')
+      if (!parsed.count && !offset) {
+        if (parsed.total === 0 && parsed.done) {
+          result.completeness = 'complete'
+          return finish('ENDPOINT_ACCESSIBLE', 'explicit_empty_board')
+        }
+        return finish('ENDPOINT_ACCESSIBLE', 'empty_board')
+      }
 
       let invalid = false
       let detailLimit = false
@@ -192,10 +329,10 @@ export async function verifyTargets(targets: VerificationTarget[], options: {
           continue
         }
         observedIds.add(rawId.toLowerCase())
-        let id = verifiedId(listing, board)
-        const detail = !id && listing.application == null ? board.provider.detail?.(board, rawId) : undefined
+        let validated = validateListing(listing, board)
+        const detail = !validated && listing.application == null ? board.provider.detail?.(board, rawId) : undefined
         if (detail) {
-          if (detailRequests >= MAX_DETAILS) detailLimit = true
+          if (detailRequests >= maxDetails) detailLimit = true
           else {
             detailRequests++
             try {
@@ -203,18 +340,25 @@ export async function verifyTargets(targets: VerificationTarget[], options: {
               if (response.status !== 200) return finish('INCOMPLETE', 'application_detail_http_status')
               if (response.truncated || response.contentType !== 'application/json') return finish('INCOMPLETE', 'application_detail_invalid_response')
               const data = object(JSON.parse(response.body))
-              if (String(data.id) === rawId && data.active !== false && !data.error && !data.errors) {
-                id = verifiedId({ ...listing, application: data.applyUrl }, board)
+              const detailBoard = object(data.company).identifier
+              if (String(data.id) === rawId && data.active !== false && !data.error && !data.errors &&
+                  (detailBoard === undefined || typeof detailBoard === 'string' &&
+                    detailBoard.toLowerCase() === board.token.toLowerCase())) {
+                validated = validateListing({ ...listing, application: data.applyUrl,
+                  employerBoard: listing.employerBoard ?? object(data.company).identifier,
+                  description: Object.values(object(object(data.jobAd).sections)).map(section => object(section).text)
+                    .filter(value => typeof value === 'string').join(' ') || listing.description,
+                }, board)
               }
             } catch (error) {
               return finish('INCOMPLETE', error instanceof SyntaxError ? 'application_detail_invalid_response' : requestFailure(error))
             }
           }
         }
-        if (!id) invalid = true
+        if (!validated) invalid = true
         else {
-          ids.add(id)
-          result.uniqueListings = ids.size
+          records.set(validated.id, validated)
+          result.uniqueListings = records.size
           result.listingsVerified = true
           added++
         }
@@ -222,8 +366,9 @@ export async function verifyTargets(targets: VerificationTarget[], options: {
       if (duplicate) return finish('INCOMPLETE', added ? 'duplicate_listing_id' : 'pagination_no_progress')
       if (detailLimit) return finish('INCOMPLETE', 'application_detail_limit')
       if (invalid) return finish('INCOMPLETE', 'invalid_job_identity_title_or_application_url')
-      if (parsed.done && (total === undefined || ids.size === total)) {
+      if (parsed.done && (total === undefined || records.size === total)) {
         result.completeness = 'complete'
+        if (records.size) await options.onVerifiedListings?.(target, board, career, [...records.values()], { finalPage: page, redirectSources, links: [...links.values()] })
         result.paginationVerified = board.provider.pagination === 'offset' && index > 0
         return finish(result.paginationVerified ? 'PAGINATION_VERIFIED' : 'LISTINGS_VERIFIED',
           result.paginationVerified ? 'pagination_contract_satisfied' : 'single_response_contract_satisfied')
@@ -248,7 +393,7 @@ export async function verifyTargets(targets: VerificationTarget[], options: {
     INCOMPLETE: 0, BLOCKED: 0, UNAVAILABLE: 0, MANUAL_REVIEW: 0,
   }
   for (const result of results) counts[result.state]++
-  const reviewCandidates = results.filter(result => !result.productionSourceEnabled && result.completeness === 'complete')
+  const reviewCandidates = results.filter(result => !result.productionSourceEnabled && result.listingsVerified && result.completeness === 'complete')
     .map(({ id, adapter, state, uniqueListings }) => ({ id, adapter, state, uniqueListings }))
     .sort((a, b) => Number(b.state === 'PAGINATION_VERIFIED') - Number(a.state === 'PAGINATION_VERIFIED') ||
       b.uniqueListings - a.uniqueListings || a.id.localeCompare(b.id))
@@ -262,5 +407,5 @@ export async function verifyTargets(targets: VerificationTarget[], options: {
       completeReviewCandidates: reviewCandidates.filter(result => result.adapter === provider).length }
   }).sort((a, b) => b.completeReviewCandidates - a.completeReviewCandidates || b.uncovered - a.uncovered ||
     a.provider.localeCompare(b.provider))
-  return { schemaVersion: 1, total: results.length, counts, providerSummary, reviewCandidates, results }
+  return { schemaVersion: 1, verifiedAt, total: results.length, counts, providerSummary, reviewCandidates, results }
 }

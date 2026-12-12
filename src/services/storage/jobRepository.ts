@@ -343,7 +343,18 @@ export class LocalJobRepository implements IJobRepository {
         if (!sameJobRequisition(existing, newJob)) {
           throw new Error(`Conflicting job identity for ${newJob.id}`)
         }
-        const hasMeaningfulChange =
+        const directoryEvidenceChanged = newJob.sourceId.startsWith('directory-') && (
+          existing.employmentType !== newJob.employmentType ||
+          existing.workArrangement !== newJob.workArrangement ||
+          existing.remoteEligibility !== newJob.remoteEligibility ||
+          existing.experienceLevel !== newJob.experienceLevel ||
+          existing.experienceLabel !== newJob.experienceLabel ||
+          existing.isExperienceUnspecified !== newJob.isExperienceUnspecified ||
+          existing.fresherCategory !== newJob.fresherCategory ||
+          JSON.stringify(existing.eligibility) !== JSON.stringify(newJob.eligibility) ||
+          JSON.stringify(existing.allowedCountries) !== JSON.stringify(newJob.allowedCountries)
+        )
+        const hasMeaningfulChange = directoryEvidenceChanged ||
           existing.title !== newJob.title ||
           existing.description !== newJob.description ||
           existing.verificationStatus !== newJob.verificationStatus ||

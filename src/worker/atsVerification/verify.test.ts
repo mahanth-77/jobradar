@@ -20,39 +20,43 @@ const smartPage = (offset: number, totalFound: number, content: unknown[]) => js
 async function run(...steps: Page[]) {
   const transport = vi.fn<Transport>()
   for (const step of steps) transport.mockResolvedValueOnce(step)
-  const report = await verifyTargets([org], { transport, hostGap: 0 })
-  return { result: report.results[0], report, transport }
+  const verified = vi.fn()
+  const report = await verifyTargets([org], { transport, hostGap: 0, onVerifiedListings: verified })
+  return { result: report.results[0], report, transport, verified }
 }
 
 it('verifies Greenhouse totals and drops private payload and URL fields', async () => {
-  const { result, report, transport } = await run(hosted('https://job-boards.greenhouse.io/fixture?secret=private-marker'),
+  const { result, report, transport, verified } = await run(hosted('https://job-boards.greenhouse.io/fixture?secret=private-marker'),
     json({ jobs: [{ id: 123, title: 'Fixture Engineer', absolute_url: 'https://boards.greenhouse.io/fixture/jobs/123',
       description: 'person@example.com' }], meta: { total: 1 } }))
   expect(result).toMatchObject({ adapter: 'greenhouse', endpointAccessible: true, listingsVerified: true,
     paginationVerified: false, completeness: 'complete', state: 'LISTINGS_VERIFIED',
     productionAdapterImplemented: true, productionSourceEnabled: false, uniqueListings: 1 })
   expect(transport.mock.calls[1][0].href).toBe('https://boards-api.greenhouse.io/v1/boards/fixture/jobs')
+  expect(verified.mock.calls[0][3]).toMatchObject([{ id: '123', applicationUrl: 'https://boards.greenhouse.io/fixture/jobs/123' }])
   expect(JSON.stringify(report)).not.toMatch(/private-marker|person@example|Fixture Engineer|\/123|boards\/fixture/)
   expect(report.reviewCandidates).toEqual([{ id: 'fixture', adapter: 'greenhouse', state: 'LISTINGS_VERIFIED', uniqueListings: 1 }])
 })
 
 it('reports an apparent Greenhouse listing with an inconsistent total as incomplete', async () => {
-  const { result, report } = await run(hosted('https://boards.greenhouse.io/fixture'), json({
+  const { result, report, verified } = await run(hosted('https://boards.greenhouse.io/fixture'), json({
     jobs: [{ id: 123, title: 'Fixture title', absolute_url: 'https://boards.greenhouse.io/fixture/jobs/123' }],
     meta: { total: 10 },
   }))
   expect(result).toMatchObject({ state: 'INCOMPLETE', listingsVerified: true, paginationVerified: false, completeness: 'partial' })
   expect(report.reviewCandidates).toEqual([])
+  expect(verified).not.toHaveBeenCalled()
 })
 
 it('derives Ashby identity from its hosted job URL and excludes unlisted jobs', async () => {
   const url = 'https://jobs.ashbyhq.com/fixture/' + one
-  const { result, transport } = await run(hosted(url), json({ jobs: [
+  const { result, transport, verified } = await run(hosted(url), json({ jobs: [
     { title: 'Fixture', jobUrl: url, applyUrl: url + '/application', isListed: true },
     { isListed: false, title: 'Private marker' },
   ] }))
   expect(result).toMatchObject({ adapter: 'ashby', state: 'LISTINGS_VERIFIED', uniqueListings: 1 })
   expect(transport.mock.calls[1][0].href).toBe('https://api.ashbyhq.com/posting-api/job-board/fixture')
+  expect(verified.mock.calls[0][3]).toMatchObject([{ id: one, applicationUrl: url + '/application' }])
 })
 
 it('requires an observed empty continuation for Lever and preserves regional domains', async () => {
@@ -65,11 +69,12 @@ it('requires an observed empty continuation for Lever and preserves regional dom
 })
 
 it('uses only public SmartRecruiters pagination and verifies stable totals', async () => {
-  const { result, transport } = await run(hosted(smartBoard + '/123-fixture'), smartPage(0, 2, [smart('123')]),
+  const { result, transport, verified } = await run(hosted(smartBoard + '/123-fixture'), smartPage(0, 2, [smart('123')]),
     smartPage(1, 2, [smart('456')]))
   expect(result).toMatchObject({ adapter: 'smartrecruiters', state: 'PAGINATION_VERIFIED', uniqueListings: 2 })
   expect(transport.mock.calls[2][0].pathname).toBe('/v1/companies/Fixture/postings')
   expect(transport.mock.calls[2][0].searchParams.get('destination')).toBe('PUBLIC')
+  expect(verified.mock.calls[0][3].map((job: { id: string }) => job.id)).toEqual(['123', '456'])
 })
 
 it('validates SmartRecruiters application URLs from bounded first-party details', async () => {
@@ -218,4 +223,12 @@ it('has an artifact-only workflow and no production lifecycle import', async () 
   const { report } = await run(hosted(leverBoard), json([lever()]), html(''))
   expect(report.reviewCandidates).toEqual([])
   expect(report.results[0].state).toBe('INCOMPLETE')
+})
+
+it('rejects mismatched provider employer identity even when an application link has the right shape', async () => {
+  const { result, verified } = await run(hosted(smartBoard), smartPage(0, 1, [
+    { ...smart('123'), company: { identifier: 'another-employer' } },
+  ]))
+  expect(result).toMatchObject({ state: 'INCOMPLETE', reason: 'invalid_job_identity_title_or_application_url' })
+  expect(verified).not.toHaveBeenCalled()
 })

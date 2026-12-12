@@ -10,11 +10,36 @@ import type { DailyDigest } from '../types/digest'
 import type { CanonicalCompanyRecord } from '../types/canonicalCompany'
 import { EMPLOYER_SOURCE_REGISTRY } from '../services/registry/sourceRegistry'
 import { applyScanMetricsToInventory, evaluateCompanyCoverage } from '../services/registry/companyCoverage'
+import type { Transport } from './careerRecon/transport'
+import { canonicalTargets } from './careerRecon/targets'
+import { extractDirectory, selectDirectoryJobs } from './directoryExtraction/run'
 import { fingerprintInventory, readWorkflowIdentity, summarizeEligibility } from './scanSnapshot'
+
+const DIRECTORY_BUDGET_MS = 8 * 60_000
+
+type DirectoryResult = Awaited<ReturnType<typeof extractDirectory>>
+type DirectoryExtractionRow = DirectoryResult['companies'][number] | {
+  id: string
+  name: string
+  status: 'not_checked'
+  reason: 'supplemental_pass_failed' | 'supplemental_budget_exceeded'
+  listings: 0
+  publishable: 0
+  paginationVerified: false
+  published?: number
+  lastSuccessfulVerification?: string
+  successFactorsProgress?: DirectoryResult['companies'][number]['successFactorsProgress']
+}
+type DirectoryExtractionRun =
+  | { status: 'completed' }
+  | { status: 'failed' | 'timed_out'; reason: 'supplemental_pass_failed' | 'supplemental_budget_exceeded' }
 
 export interface ScanWorkerOptions {
   outputDir?: string
   dryRun?: boolean
+  directoryExtraction?: boolean
+  directoryTransport?: Transport
+  directoryEvidencePaths?: string[]
   customFetch?: typeof fetch
 }
 
@@ -106,8 +131,109 @@ export async function executeScheduledDailyScan(
   console.log(`[JobRadar Worker] Items Fetched: ${syncReport.totalItemsFetched}, Ingested: ${syncReport.validJobsIngested}`)
   console.log(`[JobRadar Worker] New: +${syncReport.newJobsAdded}, Updated: ${syncReport.existingJobsUpdated}, Closed: ${syncReport.jobsMarkedClosed}`)
 
+  // Directory retrieval is additive. Unreviewed boards do not enter ingestion
+  // and the supplemental batch never supplies an absence-closure certificate.
+  let directoryExtraction: DirectoryExtractionRow[] | undefined
+  let directoryExtractionRun: DirectoryExtractionRun | undefined
+  if (options.directoryExtraction) {
+    const targets = canonicalTargets(inventory)
+    const priorReports: unknown[] = []
+    for (const file of [path.join(targetDir, 'latest-manifest.json'), ...(options.directoryEvidencePaths ?? [])]) {
+      try {
+        if (fs.statSync(file).size <= 16 * 1024 * 1024) priorReports.push(JSON.parse(fs.readFileSync(file, 'utf-8')))
+      } catch { /* Historical evidence is optional. */ }
+    }
+    const controller = new AbortController()
+    const startedAt = performance.now()
+    let deadline: ReturnType<typeof setTimeout> | undefined
+    let extracted: DirectoryResult | undefined
+    try {
+      const timeout = new Promise<never>((_, reject) => {
+        deadline = setTimeout(() => {
+          const error = new Error('Supplemental directory budget exceeded')
+          controller.abort(error)
+          reject(error)
+        }, DIRECTORY_BUDGET_MS)
+      })
+      const result = await Promise.race([extractDirectory(targets, syncReport.companyScans ?? [], {
+        timestamp: syncReport.timestamp,
+        transport: options.directoryTransport,
+        signal: controller.signal,
+        priorReports,
+      }), timeout])
+      // Cooperative readers can catch an abort and still return accumulated jobs.
+      if (controller.signal.aborted || performance.now() - startedAt >= DIRECTORY_BUDGET_MS) {
+        throw new Error('Supplemental directory budget exceeded')
+      }
+      extracted = result
+      directoryExtractionRun = { status: 'completed' }
+    } catch {
+      const timedOut = controller.signal.aborted || performance.now() - startedAt >= DIRECTORY_BUDGET_MS
+      const reason = timedOut ? 'supplemental_budget_exceeded' : 'supplemental_pass_failed'
+      directoryExtractionRun = { status: timedOut ? 'timed_out' : 'failed', reason }
+      directoryExtraction = targets.map(({ id, name }) => ({
+        id, name, status: 'not_checked', reason, listings: 0, publishable: 0, paginationVerified: false,
+      }))
+      console.warn(`[JobRadar Worker] Supplemental directory extraction ${directoryExtractionRun.status}. Continuing with registered results and retained jobs.`)
+    } finally {
+      clearTimeout(deadline)
+    }
+
+    if (extracted) {
+      directoryExtraction = extracted.companies
+      const eligible = selectDirectoryJobs(extracted.jobs, await jobRepository.getJobs())
+      const byCompany = new Map<string, number>()
+      for (const job of eligible) {
+        byCompany.set(job.sourceId, (byCompany.get(job.sourceId) ?? 0) + 1)
+      }
+      for (const company of extracted.companies) company.publishable = company.sourceId ? byCompany.get(company.sourceId) ?? 0 : 0
+      syncReport.totalItemsFetched += extracted.companies.filter(company => company.sourceId)
+        .reduce((sum, company) => sum + company.listings, 0)
+      if (eligible.length) {
+        const upsert = await jobRepository.upsertJobs(eligible)
+        syncReport.validJobsIngested += eligible.length
+        syncReport.newJobsAdded += upsert.inserted
+        syncReport.existingJobsUpdated += upsert.updated
+      }
+    }
+
+    try {
+      const previous = priorReports.find(report => Array.isArray((report as { directoryExtraction?: unknown } | null)?.directoryExtraction))
+      const prior = (previous as { directoryExtraction?: unknown } | null)?.directoryExtraction
+      if (Array.isArray(prior)) {
+        const dates = new Map(prior.flatMap(row => typeof row?.id === 'string' &&
+          typeof row.lastSuccessfulVerification === 'string' && Number.isFinite(Date.parse(row.lastSuccessfulVerification))
+          ? [[row.id, row.lastSuccessfulVerification] as const] : []))
+        const progress = new Map(prior.map(row => [row?.id, row?.successFactorsProgress]))
+        for (const company of directoryExtraction ?? []) {
+          company.lastSuccessfulVerification ??= dates.get(company.id)
+          if (!('listingIndexComplete' in company) || !company.listingIndexComplete) {
+            company.successFactorsProgress ??= progress.get(company.id)
+          }
+        }
+      }
+    } catch { /* A missing prior report does not affect current extraction. */ }
+  }
+
   // 3. Get updated full catalog, ensuring zero sample records
   const allRepoJobs = await jobRepository.getJobs()
+  if (directoryExtraction) {
+    const registeredByCompany = new Map(canonicalTargets(inventory).map(target => [target.id, target.registrySources]))
+    const activeBySource = new Map<string, number>()
+    const activeSupplemental = new Map<string, number>()
+    for (const job of allRepoJobs) {
+      if (!job.isSampleData && job.verificationStatus === 'Verified') {
+        activeBySource.set(job.sourceId, (activeBySource.get(job.sourceId) ?? 0) + 1)
+        const companyId = /^directory-(?:html|structured|ats-[a-z_]+)-(comp-.+)$/.exec(job.sourceId)?.[1]
+        if (companyId) activeSupplemental.set(companyId, (activeSupplemental.get(companyId) ?? 0) + 1)
+      }
+    }
+    for (const company of directoryExtraction) {
+      const sources = registeredByCompany.get(company.id) ?? []
+      company.published = (activeSupplemental.get(company.id) ?? 0) +
+        sources.reduce((count, source) => count + (activeBySource.get(source) ?? 0), 0)
+    }
+  }
   let currentCatalog = allRepoJobs.filter(j => !j.isSampleData)
 
   // Safety guard: Preserve previous catalog if sync completely failed or yielded 0 records
@@ -223,6 +349,8 @@ export async function executeScheduledDailyScan(
           invariantIngestedPlusRetained,
       },
       directoryAccounting: coverage.directoryHealth,
+      directoryExtraction,
+      directoryExtractionRun,
     }
 
     fs.writeFileSync(jobsJsonPath, JSON.stringify(compactedCatalog), 'utf-8')
@@ -279,7 +407,8 @@ const isDirectExecution =
   (process.argv[1].endsWith('scanWorker.ts') || process.argv[1].endsWith('scanWorker.js'))
 
 if (isDirectExecution) {
-  executeScheduledDailyScan()
+  executeScheduledDailyScan({ directoryExtraction: process.env.JOBRADAR_DIRECTORY_EXTRACTION === '1',
+    directoryEvidencePaths: process.env.JOBRADAR_DIRECTORY_EVIDENCE?.split(path.delimiter).filter(Boolean) })
     .then(result => {
       console.log(`[JobRadar Worker] Scan finished successfully. ID: ${result.scanId}`)
       if (result.syncReport.outcome === 'failed') {

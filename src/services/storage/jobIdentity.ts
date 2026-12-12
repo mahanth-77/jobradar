@@ -27,6 +27,10 @@ function requisitionEvidence(job: JobListing): string {
   const url = officialUrl(job.originalSourceUrl)
   if (!url) return job.originalSourceUrl
   const host = url.hostname
+  if (host === 'careers.tieto.com' && job.sourceId === 'directory-structured-comp-tietoevry') {
+    const vacancy = /-jid-(\d+)\/?$/.exec(url.pathname)?.[1]
+    if (vacancy === job.sourceJobId) return `tieto/${vacancy}`
+  }
   if (host.endsWith('.myworkdayjobs.com')) {
     const board = url.pathname.split('/job/')[0]
     return `${host}${board}:${workdayRequisition(url)}`
@@ -35,10 +39,13 @@ function requisitionEvidence(job: JobListing): string {
   const parts = url.pathname.replace(/\/$/, '').slice(1).split('/')
   const [board, posting, greenhouseId] = parts
   const id = job.sourceJobId
-  if (parts.length === 2) {
-    if (host === 'jobs.smartrecruiters.com' && /^\d+$/.test(id) &&
+  const directoryAts = job.sourceId.startsWith('directory-ats-')
+  if (parts.length === 2 || directoryAts && parts.length === 3 &&
+      ((host === 'jobs.lever.co' || host === 'jobs.eu.lever.co') && greenhouseId === 'apply' ||
+        host === 'jobs.ashbyhq.com' && greenhouseId === 'application')) {
+    if ((host === 'jobs.smartrecruiters.com' || directoryAts && host === 'www.smartrecruiters.com') && /^\d+$/.test(id) &&
       (posting === id || posting.startsWith(`${id}-`))) {
-      return `${host}/${board.toLowerCase()}/${id}`
+      return `jobs.smartrecruiters.com/${board.toLowerCase()}/${id}`
     }
     if (host === 'jobs.ashbyhq.com' && posting.toLowerCase() === id.toLowerCase()) {
       return `${host}/${board.toLowerCase()}/${id.toLowerCase()}`

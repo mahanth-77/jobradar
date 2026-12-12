@@ -2,6 +2,7 @@ import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
 import * as fs from 'node:fs'
 import * as path from 'node:path'
 import * as os from 'node:os'
+import * as directory from './directoryExtraction/run'
 import { executeScheduledDailyScan } from './scanWorker'
 import { fingerprintInventory } from './scanSnapshot'
 import { jobRepository } from '../services/storage/jobRepository'
@@ -435,6 +436,175 @@ describe('scanWorker & Background Ingestion Hardening', () => {
         parsedManifest.eligibilityAccounting.manualReview
     ).toBe(activeInJobs)
   })
+
+  it('publishes exact configured index jobs through the daily snapshot and retains them on a later failure', async () => {
+    vi.spyOn(discoveryEngine, 'getRegisteredSourceIds').mockReturnValue([])
+    vi.spyOn(discoveryEngine, 'runSync').mockImplementation(async () => ({
+      timestamp: new Date().toISOString(), totalSourcesChecked: 0, totalItemsFetched: 0,
+      validJobsIngested: 0, newJobsAdded: 0, existingJobsUpdated: 0, jobsMarkedClosed: 0,
+      errors: [], outcome: 'success', scans: [], companyScans: [],
+    }))
+    const upsert = vi.spyOn(jobRepository, 'upsertJobs')
+    const options = {
+      outputDir: tempDir, directoryExtraction: true,
+      directoryTransport: async (url: URL) => url.hostname === 'fi.money'
+        ? { status: 200, contentType: 'text/html', body: '<a href="https://jobs.lever.co/epifi">Careers</a>' }
+        : url.hostname === 'api.lever.co' && url.pathname === '/v0/postings/epifi'
+        ? { status: 200, contentType: 'application/json', body: JSON.stringify(url.searchParams.get('skip') === '0' ? [{
+          id: '11111111-1111-4111-8111-111111111111', text: 'Junior Backend Engineer',
+          applyUrl: 'https://jobs.lever.co/epifi/11111111-1111-4111-8111-111111111111/apply',
+        }] : []) }
+        : url.hostname === 'jobs.foundever.com'
+        ? { status: 200, contentType: 'text/html', body: url.pathname === '/'
+          ? '<link rel="stylesheet" href="//rmkcdn.successfactors.com/fixture/main.css"><a href="/go/India/100/">India</a>'
+          : url.pathname === '/go/India/100/'
+          ? '<span class="paginationLabel">Results 1 – 1 of 1</span><table id="searchresults"><tr class="data-row"><td><a class="jobTitle-link" href="/job/Junior-Engineer/101/">Junior Backend Engineer</a></td></tr></table>'
+          : `<link rel="canonical" href="/job/Junior-Engineer/101/">
+            <div itemscope itemtype="http://schema.org/JobPosting">
+              <meta itemprop="hiringOrganization" content="Foundever®"><span itemprop="title">Junior Backend Engineer</span>
+              <a class="dialogApplyBtn" href="/talentcommunity/apply/101/">Apply</a>
+            </div>` }
+        : url.hostname === 'www.tigeranalytics.com'
+        ? { status: 200, contentType: 'text/html', body: `
+          <section id="job-listing"><div class="all-jobs-list-wrap">
+            <div class="jobs-title">Junior Backend Engineer</div><div class="jobs-location">India</div>
+            <div class="jobs-apply"><a href="https://apply.workable.com/j/012345678A">Apply</a></div>
+          </div></section>` }
+        : { status: 404, contentType: 'text/html', body: '' },
+    }
+    const first = await executeScheduledDailyScan(options)
+    const manifest = JSON.parse(fs.readFileSync(first.outputPaths.manifestJson!, 'utf8'))
+    const firstRow = manifest.directoryExtraction.find((row: { id: string }) => row.id === 'comp-tiger-analytics')
+    expect(manifest.directoryExtraction).toHaveLength(452)
+    expect(manifest.directoryExtractionRun).toEqual({ status: 'completed' })
+    expect(firstRow).toMatchObject({ status: 'partial', publishable: 1, published: 1 })
+    expect(manifest.directoryExtraction.find((row: { id: string }) => row.id === 'comp-fi'))
+      .toMatchObject({ status: 'complete_with_listings', publishable: 1, published: 1 })
+    expect(JSON.parse(fs.readFileSync(first.outputPaths.jobsJson!, 'utf8'))).toEqual(expect.arrayContaining([
+      expect.objectContaining({ sourceId: 'directory-ats-lever-comp-fi', employer: 'Fi', verificationStatus: 'Verified' }),
+    ]))
+    expect(manifest.directoryExtraction.find((row: { id: string }) => row.id === 'comp-foundever'))
+      .toMatchObject({ listingScope: 'india_category', publishable: 1, published: 1 })
+    expect(manifest.eligibilityAccounting.invariantsVerified).toBe(true)
+    expect(upsert).toHaveBeenCalledTimes(1)
+    expect(upsert.mock.calls[0]).toHaveLength(1) // No closure options or source verification.
+    const original: JobListing[] = JSON.parse(fs.readFileSync(first.outputPaths.jobsJson!, 'utf8'))
+    const stale = original.find(job => job.sourceId === 'directory-html-comp-tiger-analytics')!
+    Object.assign(stale, { employmentType: 'full_time', workArrangement: 'on_site', remoteEligibility: 'not_remote',
+      allowedCountries: ['India'] })
+    fs.writeFileSync(first.outputPaths.jobsJson!, JSON.stringify(original), 'utf8')
+    const refreshed = await executeScheduledDailyScan(options)
+    const current: JobListing[] = JSON.parse(fs.readFileSync(refreshed.outputPaths.jobsJson!, 'utf8'))
+    expect(current.find(job => job.id === stale.id)).toMatchObject({
+      employmentType: 'unspecified', workArrangement: 'unspecified', remoteEligibility: 'unspecified',
+      allowedCountries: [],
+    })
+    const refreshedManifest = JSON.parse(fs.readFileSync(refreshed.outputPaths.manifestJson!, 'utf8'))
+    const refreshedRow = refreshedManifest.directoryExtraction.find((row: { id: string }) => row.id === 'comp-tiger-analytics')
+    const second = await executeScheduledDailyScan({
+      ...options, directoryTransport: async () => ({ status: 403, contentType: 'text/html', body: '' }),
+    })
+    expect(upsert).toHaveBeenCalledTimes(2)
+    const published: JobListing[] = JSON.parse(fs.readFileSync(second.outputPaths.jobsJson!, 'utf8'))
+    expect(published.filter(job => job.sourceId === 'directory-html-comp-tiger-analytics')).toMatchObject([
+      { sourceJobId: '012345678A', verificationStatus: 'Verified' },
+    ])
+    expect(published).toContainEqual(expect.objectContaining({
+      sourceId: 'directory-ats-sap_successfactors-comp-foundever', sourceJobId: '101', verificationStatus: 'Verified',
+    }))
+    const nextManifest = JSON.parse(fs.readFileSync(second.outputPaths.manifestJson!, 'utf8'))
+    expect(nextManifest.directoryExtraction.find((row: { id: string }) => row.id === 'comp-tiger-analytics'))
+      .toMatchObject({ status: 'blocked', publishable: 0, published: 1, lastSuccessfulVerification: refreshedRow.lastSuccessfulVerification })
+    expect(nextManifest.directoryExtraction.find((row: { id: string }) => row.id === 'comp-fi'))
+      .toMatchObject({ status: 'blocked', publishable: 0, published: 1 })
+  })
+
+  it.each(['throw', 'abort_returns_partial', 'ignores_abort'] as const)(
+    'generates a normal snapshot when supplemental extraction fails with %s', async mode => {
+      const priorVerification = '2026-10-17T10:00:00.000Z'
+      const priorJob: JobListing = {
+        ...sampleJobA, id: 'directory-fi-prior', sourceId: 'directory-ats-lever-comp-fi',
+        employer: 'Fi', firstDiscoveredAt: priorVerification, lastVerifiedAt: priorVerification,
+      }
+      const newRegisteredJob = { ...sampleJobB, sourceId: 'src-ashby-atlan', employer: 'Atlan' }
+      const discardedJob = { ...priorJob, id: 'directory-fi-uncommitted', sourceJobId: 'uncommitted' }
+      fs.writeFileSync(path.join(tempDir, 'latest-jobs.json'), JSON.stringify([priorJob]))
+      fs.writeFileSync(path.join(tempDir, 'latest-manifest.json'), JSON.stringify({
+        directoryExtraction: [{ id: 'comp-fi', status: 'complete_with_listings', publishable: 1,
+          lastSuccessfulVerification: priorVerification }],
+      }))
+      vi.spyOn(discoveryEngine, 'getRegisteredSourceIds').mockReturnValue(['src-ashby-atlan'])
+      vi.spyOn(discoveryEngine, 'runSync').mockImplementation(async () => {
+        await jobRepository.upsertJobs([newRegisteredJob])
+        return {
+          timestamp: '2026-10-18T12:00:00.000Z', totalSourcesChecked: 1, totalItemsFetched: 1,
+          validJobsIngested: 1, newJobsAdded: 1, existingJobsUpdated: 0, jobsMarkedClosed: 0,
+          errors: [], outcome: 'success', scans: [], companyScans: [{
+            sourceId: 'src-ashby-atlan', companyName: 'Atlan', platform: 'official_api', atsPlatform: 'ashby',
+            itemsProcessed: 1, relevantSWECount: 1, strictlyEligibleCount: 1, outcome: 'success',
+            durationMs: 100, lastSuccessfulScan: '2026-10-18T12:00:00.000Z',
+          }],
+        }
+      })
+      const upsert = vi.spyOn(jobRepository, 'upsertJobs')
+      const extract = vi.spyOn(directory, 'extractDirectory').mockImplementation((_targets, _scans, options) => {
+        if (mode === 'throw') throw new Error('private request details must not appear in manifest')
+        return new Promise(resolve => {
+          if (mode === 'abort_returns_partial') {
+            options.signal!.addEventListener('abort', () => resolve({
+              jobs: [discardedJob],
+              companies: [{
+                id: 'comp-fi', name: 'Fi', strategy: 'public_ats', status: 'complete_with_listings',
+                sourceId: discardedJob.sourceId, listings: 1, publishable: 1, paginationVerified: true,
+                lastSuccessfulVerification: options.timestamp,
+              }],
+            }), { once: true })
+          }
+        })
+      })
+
+      const timesOut = mode !== 'throw'
+      if (timesOut) vi.useFakeTimers()
+      let result
+      try {
+        const scan = executeScheduledDailyScan({ outputDir: tempDir, directoryExtraction: true })
+        if (timesOut) {
+          await vi.advanceTimersByTimeAsync(8 * 60_000 - 1)
+          expect(extract).toHaveBeenCalledTimes(1)
+          expect(extract.mock.calls[0][2].signal?.aborted).toBe(false)
+          expect(fs.existsSync(path.join(tempDir, 'latest-digest.json'))).toBe(false)
+          await vi.advanceTimersByTimeAsync(1)
+          expect(extract.mock.calls[0][2].signal?.aborted).toBe(true)
+        }
+        result = await scan
+      } finally {
+        if (timesOut) vi.useRealTimers()
+      }
+
+      expect(upsert).toHaveBeenCalledTimes(1)
+      expect(result.syncReport).toMatchObject({ outcome: 'success', validJobsIngested: 1, jobsMarkedClosed: 0 })
+      expect(result.coverageErrors).toEqual([])
+      for (const file of Object.values(result.outputPaths)) expect(fs.existsSync(file!)).toBe(true)
+      const jobs: JobListing[] = JSON.parse(fs.readFileSync(result.outputPaths.jobsJson!, 'utf8'))
+      expect(jobs).toHaveLength(2)
+      expect(jobs).toEqual(expect.arrayContaining([
+        expect.objectContaining({ id: newRegisteredJob.id, sourceId: 'src-ashby-atlan' }),
+        expect.objectContaining({ id: priorJob.id, firstDiscoveredAt: priorVerification,
+          lastVerifiedAt: priorVerification, verificationStatus: 'Verified' }),
+      ]))
+      const manifestText = fs.readFileSync(result.outputPaths.manifestJson!, 'utf8')
+      expect(manifestText).not.toContain('private request details')
+      const manifest = JSON.parse(manifestText)
+      const reason = timesOut ? 'supplemental_budget_exceeded' : 'supplemental_pass_failed'
+      expect(manifest.directoryExtractionRun).toEqual({ status: timesOut ? 'timed_out' : 'failed', reason })
+      expect(manifest.directoryExtraction).toHaveLength(452)
+      expect(manifest.directoryExtraction.every((row: { status: string; publishable: number; listings: number }) =>
+        row.status === 'not_checked' && row.publishable === 0 && row.listings === 0)).toBe(true)
+      expect(manifest.directoryExtraction.find((row: { id: string }) => row.id === 'comp-fi'))
+        .toMatchObject({ reason, paginationVerified: false, published: 1, lastSuccessfulVerification: priorVerification })
+      expect(manifest.scanMetrics).toMatchObject({ newJobsAdded: 1, jobsMarkedClosedThisScan: 0 })
+    },
+  )
 
   it('verifies manifest invariant checks and count agreements across manifest, catalog, and target feed on current snapshot', async () => {
     const manifestPath = path.resolve(process.cwd(), 'public', 'data', 'latest-manifest.json')
